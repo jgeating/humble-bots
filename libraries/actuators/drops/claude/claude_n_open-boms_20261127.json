@@ -1,0 +1,3208 @@
+{
+ "drop": "claude_n_open-boms_20261127",
+ "kind": "actuators",
+ "author": "claude-subagent",
+ "date": "2026-11-27",
+ "note": "CNY converted at 7.2/USD. GitHub (API code search, raw, git clone) only; other hosts unreachable by cloud network policy.",
+ "searched": [
+  "GitHub code search: 'robstride BOM' (pages 1), 'FSA actuator Fourier BOM', 'agibot x1 BOM actuator', 'M3508 P19 BOM', 'AK70-10 BOM', 'qdd100 mjbots BOM',",
+  "GitHub code search: 'XM430-W350 robotis.us BOM', '2XC430-W250 BOM', 'MX-64AT BOM price', 'dynamixel BOM price xc330', 'M2006 P36 price', 'STS3215 C046 torque kg.cm 1/147'",
+  "GitHub code search scoped: repo:generalroboticslab/Duke_Humanoid_V2_OpenSource RS03; repo:nickthelegend/thenar-jx1 1199 / robstride.com; repo:hshi74/toddlerbot XC330/2xl430/xm430/'bill of materials'; repo:tonyzhaozh/aloha XM430; repo:Westwood-Robotics/EN02-OP dynamixel; repo:molanocortes/takto-one XC330; repo:enactic/openarm DM8009; org:RobStride; org:FFTAI 'torque constant' / 'FSA ratio'; org:mjbots qdd100",
+  "GitHub repo search: 'humanoid BOM' (stars sort, page 1)",
+  "git clone --filter=blob:none (tree listing + selected blobs): RobStride/Product_Information, ROBOTIS-GIT/emanual, Red-Rabbit-Robotics/rx1_bom, em0sh/ondroid, TheWisp/Fourier-N1 (empty repo)",
+  "raw.githubusercontent.com reads: huggingface/lerobot-humanoid-hardware hardware/bom/bom_buy.md; Duke_Humanoid_V2 actuators.csv, actuator-selection.md, full-specifications.md, toddlerbot_BOM_release.csv; thenar-jx1 actuator_catalog.yaml, build_bom.py, alibaba_robstride_prices; kool-robot-open stage2-motors.md; SO-ARM100 README; low_cost_robot README; EN02-OP README; takto-one bom.csv; toddlerbot BOM rst + sysID config_motors.json; openarm motor.mdx; RoboRTS-Tutorial hardware_specifications; njupt rmpp M3508 guide transcription; elizaOS erobot BOM.md; mesozoic-labs PARTS_AND_COSTS.md; KinRT BOM.csv; primo bom.csv; hr30w-bom.csv; FFTAI fourier_actuator_sdk intro"
+ ],
+ "blocked": [
+  {
+   "url": "https://api.github.com/repos/<owner>/<repo> (repo metadata / git trees API)",
+   "why": "sandbox GitHub integration answers 'access to this repository is not enabled for this session' for repos API; worked around with git clone --filter=blob:none, not a site refusal"
+  },
+  {
+   "url": "https://github.com/<owner>/<repo> (HTML pages)",
+   "why": "proxy 403 on HTML; cloud network policy, not refused by site"
+  },
+  {
+   "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmoxJnTnUaQ_-WAAjnchBhaX5HZ4ElUV5pXksEV6GEbeEjiie1E_BdN9XCMt6FtfBaopXoaeSOeMDg/pubhtml (ToddlerBot BOM)",
+   "why": "cloud network policy, not refused by site; used the CSV copy in the Duke repo instead"
+  },
+  {
+   "url": "https://www.amazon.com/, https://aifitlab.com/, https://www.alibaba.com/, https://www.robotis.us/, https://store.dji.com/, https://www.seeedstudio.com/ (listings linked from BOMs)",
+   "why": "cloud network policy, not refused by site; prices taken from the BOM text only"
+  }
+ ],
+ "leads": [
+  {
+   "name": "Mosrac U16025 (EtherCAT joint)",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/_archive/hardware-site-docs-before-slim/design/actuator-selection.md",
+   "why_not_ingested": "vendor absent from registry; only a team trade-study sheet row (mass 'rotor only', 9/18 N.m, US$888), marked UNVERIFIED by the repo itself; maker page not reachable"
+  },
+  {
+   "name": "MyActuator RMD-X6-P20-60-C, RMD-X10-P7-40-C, RMD-X8-20, RMD-X12-150 (CAN variants)",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/_archive/hardware-site-docs-before-slim/design/actuator-selection.md",
+   "why_not_ingested": "team sheet numbers (X6-P20-60-C est. $650; X10-P7-40-C $645, 15/40 N.m, 1.15 kg) disagree internally per the repo; X10-P7-40 and -C suffixes not in registry; need MyActuator datasheet"
+  },
+  {
+   "name": "Steadywin GIM10015-10-DE",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/_archive/hardware-site-docs-before-slim/design/actuator-selection.md",
+   "why_not_ingested": "ratio-10 dual-encoder variant not in registry (registry has GIM10015-9); team sheet only: 25/45 N.m, 1.21 kg, $390"
+  },
+  {
+   "name": "RobStride RS00/02/03/04/05/06 CAN-FD variants",
+   "url": "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CANFD",
+   "why_not_ingested": "separate CAN-FD manuals (rev 260529) exist in the maker repo; registry treats comm 'CAN 2.0 / CAN FD' as one row. Not read this tick; may hold different Kt/currents"
+  },
+  {
+   "name": "RobStride RS04/RS03/RS06/RS02/RS00/RS05/EduLite05 Alibaba reseller prices (INR)",
+   "url": "https://github.com/nickthelegend/thenar-jx1/blob/main/research/raw/alibaba_robstride_prices_2026-09-24.md",
+   "why_not_ingested": "prices in INR, delivery India, sale prices; no CNY/USD and no INR rate rule in the brief (repo uses 95.96 INR/USD). e.g. RS04 INR 20,245-50,151, EduLite05 INR 6,823"
+  },
+  {
+   "name": "RobStride 03/04/06/00 via Seeed Studio (primo BOM)",
+   "url": "https://github.com/AlessioPagliai/primo/blob/main/bom/bom.csv",
+   "why_not_ingested": "unit prices 235/214/200/116 with Seeed links but currency not stated in the CSV (Italian project); seeedstudio.com not reachable to confirm USD"
+  },
+  {
+   "name": "Feetech SCS0009 and STS3032 micro servos",
+   "url": "https://github.com/Red-Rabbit-Robotics/rx1_bom",
+   "why_not_ingested": "RX1 BOM xlsx gives $6.67 and $25.92 (Alibaba) but no spec numbers in repo; far below focus (<1 N.m)"
+  },
+  {
+   "name": "Feetech STS3215 '30kg.cm ver.' at $13.89 (RX1 BOM)",
+   "url": "https://github.com/Red-Rabbit-Robotics/rx1_bom",
+   "why_not_ingested": "variant code not stated (C018 is the registry's 12 V 30 kg.cm SKU, but the BOM does not name it); would be a cheaper route than registry $26"
+  },
+  {
+   "name": "Feetech STS3250 (12 V) $55 (Jul 2026) / $89 (Nov 2026)",
+   "url": "https://github.com/kuds/mesozoic-labs/blob/main/docs/hardware/PARTS_AND_COSTS.md",
+   "why_not_ingested": "C001 vs C002 not stated; registry STS3250-C001 has price null"
+  },
+  {
+   "name": "Feetech HL-3915-C001 (12 V) gripper servo",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/reference/full-specifications.md",
+   "why_not_ingested": "model not in registry; repo gives no specs or price"
+  },
+  {
+   "name": "DYNAMIXEL XC430-T240BB-T",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+   "why_not_ingested": "ToddlerBot BOM price $137.89 / $119.99 (robotis.us); not found in ROBOTIS-GIT/emanual _data/dxl_x_info.yml, so no maker spec numbers read"
+  },
+  {
+   "name": "DYNAMIXEL XC330-M181-T price 130.00",
+   "url": "https://github.com/molanocortes/takto-one/blob/main/docs/bom.csv",
+   "why_not_ingested": "seller 'Robotis / mybotshop.de', currency not stated (likely EUR); record ingested without price"
+  },
+  {
+   "name": "DJI RoboMaster M2006 P36",
+   "url": "https://github.com/RoboMaster/RoboRTS-Tutorial/blob/master/en/hardware_specifications.md",
+   "why_not_ingested": "geared BLDC unit named in DJI's RoboMaster repo; no spec numbers or price read in any repo this tick (search for an M2006 guide transcription returned noise)"
+  },
+  {
+   "name": "Waveshare ST3215 (Feetech STS3215 white label?)",
+   "url": "https://github.com/nickthelegend/thenar-jx1/blob/main/actuators/actuator_catalog.yaml",
+   "why_not_ingested": "INR 2,159 at robu.in, 19.5 kg.cm at 7.4 V; candidate white label for the lineage drop, not a new product row"
+  },
+  {
+   "name": "Fourier FSA actuators",
+   "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/doc/EN/fourier_actuator_intro.md",
+   "why_not_ingested": "maker SDK repo describes Kt/ratio/pole pairs symbolically only; TheWisp/Fourier-N1 BOM repo is empty"
+  },
+  {
+   "name": "Miyamura80/actuatorlist (compiled actuator database incl. open-source fleet bodies)",
+   "url": "https://github.com/Miyamura80/actuatorlist",
+   "why_not_ingested": "third-party compilation; use only to discover models, re-source every number"
+  },
+  {
+   "name": "AgiBot X1 (Lingxi) PowerFlow joints, open_mabel BOM",
+   "url": "https://github.com/robotmabel/open_mabel/blob/main/hardware/bom/generated/bom_summary.json",
+   "why_not_ingested": "hits in code search for 'agibot x1 BOM actuator', not read this tick (time)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-boms",
+   "queries": [
+    "GitHub code search: 'robstride BOM' (pages 1), 'FSA actuator Fourier BOM', 'agibot x1 BOM actuator', 'M3508 P19 BOM', 'AK70-10 BOM', 'qdd100 mjbots BOM',",
+    "GitHub code search: 'XM430-W350 robotis.us BOM', '2XC430-W250 BOM', 'MX-64AT BOM price', 'dynamixel BOM price xc330', 'M2006 P36 price', 'STS3215 C046 torque kg.cm 1/147'",
+    "GitHub code search scoped: repo:generalroboticslab/Duke_Humanoid_V2_OpenSource RS03; repo:nickthelegend/thenar-jx1 1199 / robstride.com; repo:hshi74/toddlerbot XC330/2xl430/xm430/'bill of materials'; repo:tonyzhaozh/aloha XM430; repo:Westwood-Robotics/EN02-OP dynamixel; repo:molanocortes/takto-one XC330; repo:enactic/openarm DM8009; org:RobStride; org:FFTAI 'torque constant' / 'FSA ratio'; org:mjbots qdd100",
+    "GitHub repo search: 'humanoid BOM' (stars sort, page 1)",
+    "git clone --filter=blob:none (tree listing + selected blobs): RobStride/Product_Information, ROBOTIS-GIT/emanual, Red-Rabbit-Robotics/rx1_bom, em0sh/ondroid, TheWisp/Fourier-N1 (empty repo)",
+    "raw.githubusercontent.com reads: huggingface/lerobot-humanoid-hardware hardware/bom/bom_buy.md; Duke_Humanoid_V2 actuators.csv, actuator-selection.md, full-specifications.md, toddlerbot_BOM_release.csv; thenar-jx1 actuator_catalog.yaml, build_bom.py, alibaba_robstride_prices; kool-robot-open stage2-motors.md; SO-ARM100 README; low_cost_robot README; EN02-OP README; takto-one bom.csv; toddlerbot BOM rst + sysID config_motors.json; openarm motor.mdx; RoboRTS-Tutorial hardware_specifications; njupt rmpp M3508 guide transcription; elizaOS erobot BOM.md; mesozoic-labs PARTS_AND_COSTS.md; KinRT BOM.csv; primo bom.csv; hr30w-bom.csv; FFTAI fourier_actuator_sdk intro"
+   ],
+   "pages_read": 44,
+   "new_records": 17,
+   "new_fields": 44,
+   "saturated": false,
+   "notes": "GitHub-only tick. Rich: Duke Humanoid V2 BOM (RobStride Amazon/AiFitLab prices), RobStride maker repo (10 manuals + CNY list), ROBOTIS e-manual source YAML (all DYNAMIXEL X/MX specs), Koch/ToddlerBot/EN02-OP/SO-ARM100 BOM prices. Not yet paged: code search page 2+ for 'robstride BOM' (884 hits), open_mabel, AgiBot X1 hardware, K-Scale kbot/zbot repos, Pupper v3, Reachy Mini, Berkeley Humanoid Lite (custom actuators), mini-cheetah clones, RobStride CAN-FD manuals, other vendors' GitHub doc repos (dmBots, HighTorque, MyActuator, Unitree actuator SDK)."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 00",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS00/RS00User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "28 poles stated -> 14 pole pairs. Rated 5 N.m tested at 100 rpm. Manual gives 24-60 V; registry/older sheet 15-60 V.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 14,
+   "speed_noload_rpm": 315,
+   "I_rated_A": 4.7,
+   "I_peak_A": 15.5,
+   "Kt_out_NmA": 1.48,
+   "mass_g": 310,
+   "pole_pairs": 14,
+   "ratio": 10,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 598,
+   "price_currency_orig": "CNY",
+   "price_usd": 83.06,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.5,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.5,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "90 x 85",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 01",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS01/RS01User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:T_rated: manual 6 N.m vs README table 7 N.m @100 rpm",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "Manual: 36 VDC rated, 24-50 V range, winding limit 135 C, control board 103 C.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 36,
+   "voltage_min_V": 24,
+   "voltage_max_V": 50,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 315,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "Kt_out_NmA": 1.22,
+   "mass_g": 380,
+   "pole_pairs": 14,
+   "ratio": 7.75,
+   "temp_max_C": 135,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 599,
+   "price_currency_orig": "CNY",
+   "price_usd": 83.19,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.5,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "260 x 280",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 103,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 02",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS02/RS02User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:T_rated: manual 6 N.m vs README table 7 N.m @100 rpm",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 410,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "Kt_out_NmA": 1.22,
+   "mass_g": 380,
+   "pole_pairs": 14,
+   "ratio": 7.75,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 699,
+   "price_currency_orig": "CNY",
+   "price_usd": 97.08,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.5,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "260 x 280",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RS02-IP67",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS02/RS02-IP67User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:mass: IP67 manual says 380 g (same text as RS02), README spec table 490 g; mass left null here",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "IP67 rating per README note.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 410,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "Kt_out_NmA": 1.22,
+   "pole_pairs": 14,
+   "ratio": 7.75,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 999,
+   "price_currency_orig": "CNY",
+   "price_usd": 138.75,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.5,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "260 x 280",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "ip_rating": "IP67",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 03",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS03/RS03User%20Manual261013.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 261013, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:speed_noload: manual 261013 200 rpm vs README table 195 rpm",
+    "conflict:voltage_min: manual 24 V vs README table 15 V",
+    "conflict:T_rated: manual 20 vs README 21 N.m",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "Driver table rated phase current 12 Apk vs 13 Apk in electrical section.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 60,
+   "speed_noload_rpm": 200,
+   "I_rated_A": 13,
+   "I_peak_A": 43,
+   "Kt_out_NmA": 2.36,
+   "mass_g": 880,
+   "pole_pairs": 21,
+   "ratio": 9,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 999,
+   "price_currency_orig": "CNY",
+   "price_usd": 138.75,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 17,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.6,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "215 x 220",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 04",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS04/RS04User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:voltage_min: manual 24 V vs README table 15 V",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 40,
+   "T_peak_Nm": 120,
+   "speed_noload_rpm": 200,
+   "I_rated_A": 27,
+   "I_peak_A": 90,
+   "Kt_out_NmA": 2.1,
+   "mass_g": 1420,
+   "pole_pairs": 21,
+   "ratio": 9,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 1199,
+   "price_currency_orig": "CNY",
+   "price_usd": 166.53,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 16.9,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 2,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "345 x 345 (35 N.m on 220 x 200)",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 05",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS05/RS05User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "conflict:T_rated: manual 1.6 vs README 1.8 N.m",
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 1.6,
+   "T_peak_Nm": 5.5,
+   "speed_noload_rpm": 480,
+   "I_rated_A": 2.4,
+   "I_peak_A": 11,
+   "Kt_out_NmA": 0.94,
+   "mass_g": 191,
+   "pole_pairs": 10,
+   "ratio": 7.75,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 499,
+   "price_currency_orig": "CNY",
+   "price_usd": 69.31,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.14,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "70 x 70",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 135,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 06",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS06/RS06User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "price_is_maker_cny_list_in_spec_doc_260713",
+    "cny_converted_at_7.2",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 11,
+   "T_peak_Nm": 36,
+   "speed_noload_rpm": 480,
+   "I_rated_A": 14.3,
+   "I_peak_A": 57,
+   "Kt_out_NmA": 1.09,
+   "mass_g": 621,
+   "pole_pairs": 14,
+   "ratio": 9,
+   "temp_max_C": 145,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "price_orig": 849,
+   "price_currency_orig": "CNY",
+   "price_usd": 117.92,
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cn_only",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 7.6,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.98,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "130 x 160 (curve page says 130 x 155)",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride EduLite 05",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/EL05/EL05User%20Manual260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260713, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0
+   },
+   "flags": [
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "EL05 not in README price table.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 1.8,
+   "T_peak_Nm": 6,
+   "speed_noload_rpm": 430,
+   "I_rated_A": 2.6,
+   "I_peak_A": 11,
+   "Kt_out_NmA": 0.94,
+   "mass_g": 242,
+   "pole_pairs": 10,
+   "ratio": 9,
+   "temp_max_C": 135,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.14,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "70 x 70",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 103,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 10P",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/10P/RS10PUser%20Manual260907.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker user manual rev 260907, sections 1.2-2.1"
+    },
+    {
+     "url": "https://github.com/RobStride/Product_Information/blob/main/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "maker's own GitHub repo; product selection table from spec document dated 2026-07-13 (CNY list prices)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "temp_max_C": 0,
+    "warranty_months": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0
+   },
+   "flags": [
+    "conflict:Kt_out: manual 7.73 N.m/Arms vs registry 3.73",
+    "encoder_side_assumed_motor: manual gives driver encoder 14 bit absolute single-turn",
+    "temp_max_is_winding_limit_constraint (manual: actual 180 C)"
+   ],
+   "notes": "Rated 14 N.m tested at 50 rpm. Not in README price table.",
+   "Kt_basis": "out_Arms",
+   "I_basis": "peak",
+   "comm": "CAN 2.0B 1 Mbit/s",
+   "brake": false,
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 14,
+   "T_peak_Nm": 42,
+   "speed_noload_rpm": 125,
+   "I_rated_A": 5.3,
+   "I_peak_A": 19,
+   "Kt_out_NmA": 7.73,
+   "mass_g": 460,
+   "pole_pairs": 14,
+   "ratio": 25,
+   "temp_max_C": 135,
+   "warranty_months": 12,
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 14,
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.5,
+     "unit": "Vrms/krpm",
+     "basis": "manual 'motor back potential', +-10%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.4,
+     "unit": "Arms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "rated_test_heatsink",
+     "value": "210 x 210",
+     "unit": "mm",
+     "basis": "aluminium heat sink for rated torque (text)",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 145,
+     "unit": "C",
+     "basis": "driver spec table",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 00",
+   "gear": "planetary",
+   "price_usd": 125,
+   "price_orig": 125,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://www.amazon.com/RobStride-14N-m-Integrated-Actuator-Module/dp/B0GS4XFK7Z/",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 02",
+   "gear": "planetary",
+   "price_usd": 145,
+   "price_orig": 145,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://www.amazon.com/RobStride-Integrated-Actuator-Module-Encoders/dp/B0GS5945VP",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 03",
+   "gear": "planetary",
+   "price_usd": 225,
+   "price_orig": 225,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://www.amazon.com/RobStride-60N-m-Integrated-Actuator-Module/dp/B0GY8PJ1MF",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 04",
+   "gear": "planetary",
+   "price_usd": 255,
+   "price_orig": 255,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://www.amazon.com/RobStride-120N-m-Integrated-Actuator-Module/dp/B0GY8T32L9",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 05",
+   "gear": "planetary",
+   "price_usd": 110,
+   "price_orig": 110,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://aifitlab.com/products/robstride-05-motor",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 06",
+   "gear": "planetary",
+   "price_usd": 210,
+   "price_orig": 210,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-09-19",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/hardware-site/docs/data/actuators.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "open humanoid BOM (Duke Humanoid V2), unit_cost_usd priced_as_of 2026-09-19, vendor link in BOM row"
+    },
+    {
+     "url": "https://aifitlab.com/products/robstride-06-motor",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "link given in the BOM row; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-09-19",
+    "listing_not_fetched"
+   ],
+   "notes": "Duke Humanoid V2 BOM line; its own design page lists two other undated team prices for the same models (UNVERIFIED there).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4310-2EC V1.1",
+   "gear": "planetary",
+   "encoder_motor_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/enactic/openarm/blob/main/website/docs/hardware/openarm-2.0/motor.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "OpenArm 2.0 motor spec table (open arm project, mirrors DAMIAO datasheets)"
+    }
+   ],
+   "field_src": {
+    "encoder_motor_bits": 0
+   },
+   "specs_extra": [
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "two 14-bit single-turn magnetic encoders (side not stated)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source_open_project_doc",
+    "encoder_side_assumed_motor"
+   ],
+   "notes": "OpenArm 2.0 uses these at J1-J7.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4340-2EC",
+   "gear": "planetary",
+   "encoder_motor_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/enactic/openarm/blob/main/website/docs/hardware/openarm-2.0/motor.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "OpenArm 2.0 motor spec table (open arm project, mirrors DAMIAO datasheets)"
+    }
+   ],
+   "field_src": {
+    "encoder_motor_bits": 0
+   },
+   "specs_extra": [
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "two 14-bit single-turn magnetic encoders (side not stated)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source_open_project_doc",
+    "encoder_side_assumed_motor"
+   ],
+   "notes": "OpenArm 2.0 uses these at J1-J7.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8009P-2EC",
+   "gear": "planetary",
+   "encoder_motor_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/enactic/openarm/blob/main/website/docs/hardware/openarm-2.0/motor.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "OpenArm 2.0 motor spec table (open arm project, mirrors DAMIAO datasheets)"
+    }
+   ],
+   "field_src": {
+    "encoder_motor_bits": 0
+   },
+   "specs_extra": [
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "two 14-bit single-turn magnetic encoders (side not stated)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source_open_project_doc",
+    "encoder_side_assumed_motor"
+   ],
+   "notes": "OpenArm 2.0 uses these at J1-J7.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "country": "CN"
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XL330-M288-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xl330-m288' (renders emanual.robotis.com/docs/en/dxl/.../xl330-m288)"
+    },
+    {
+     "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Koch low-cost arm BOM: 4x = $96, link robotis.us (BOM undated)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 288.4,
+   "mass_g": 18,
+   "width_mm": 20.0,
+   "height_mm": 34.0,
+   "L_mm": 26.0,
+   "T_stall_Nm": 0.52,
+   "I_peak_A": 1.47,
+   "speed_noload_rpm": 103,
+   "voltage_V": 5.0,
+   "voltage_min_V": 3.7,
+   "voltage_max_V": 6.0,
+   "temp_ambient_max_C": 70,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_3.7V",
+     "value": 0.42,
+     "unit": "N.m",
+     "basis": "1.11 A, 0.378 Nm/A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_6.0V",
+     "value": 0.6,
+     "unit": "N.m",
+     "basis": "1.74 A, 0.345 Nm/A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_per_amp_at_5V",
+     "value": 0.354,
+     "unit": "N.m/A",
+     "basis": "e-manual, supply current at stall",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 17,
+     "unit": "mA",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "price_usd": 24,
+   "price_orig": 24,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 0.52
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XL330-M077-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xl330-m077' (renders emanual.robotis.com/docs/en/dxl/.../xl330-m077)"
+    },
+    {
+     "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Koch leader arm BOM: 6x = $144, link robotis.us (BOM undated)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 77.5,
+   "mass_g": 18,
+   "width_mm": 20.0,
+   "height_mm": 34.0,
+   "L_mm": 26.0,
+   "T_stall_Nm": 0.215,
+   "I_peak_A": 1.47,
+   "speed_noload_rpm": 383,
+   "voltage_V": 5.0,
+   "voltage_min_V": 3.7,
+   "voltage_max_V": 6.0,
+   "temp_ambient_max_C": 70,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_3.7V",
+     "value": 0.18,
+     "unit": "N.m",
+     "basis": "1.11 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_6.0V",
+     "value": 0.228,
+     "unit": "N.m",
+     "basis": "1.74 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_per_amp_at_5V",
+     "value": 0.146,
+     "unit": "N.m/A",
+     "basis": "e-manual",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 17,
+     "unit": "mA",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "price_usd": 24,
+   "price_orig": 24,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 0.215
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XC330-M288-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xc330-m288' (renders emanual.robotis.com/docs/en/dxl/.../xc330-m288)"
+    },
+    {
+     "url": "https://github.com/Westwood-Robotics/EN02-OP/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Westwood EN02-OP README: 'XC-330-M288-T ($98.89/ea)', seller not named"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "price_seller_unstated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 288.35,
+   "mass_g": 23,
+   "width_mm": 20.0,
+   "height_mm": 34.0,
+   "L_mm": 26.0,
+   "T_stall_Nm": 0.93,
+   "I_peak_A": 1.8,
+   "speed_noload_rpm": 81,
+   "voltage_V": 5.0,
+   "voltage_min_V": 3.7,
+   "voltage_max_V": 6.0,
+   "temp_ambient_max_C": 70,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_3.7V",
+     "value": 0.69,
+     "unit": "N.m",
+     "basis": "1.34 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_6.0V",
+     "value": 1.1,
+     "unit": "N.m",
+     "basis": "2.15 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_per_amp_at_5V",
+     "value": 0.517,
+     "unit": "N.m/A",
+     "basis": "e-manual",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 17,
+     "unit": "mA",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "price_usd": 98.89,
+   "price_orig": 98.89,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 0.93
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XC330-M181-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xc330-m181' (renders emanual.robotis.com/docs/en/dxl/.../xc330-m181)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 180.62,
+   "mass_g": 23,
+   "width_mm": 20.0,
+   "height_mm": 34.0,
+   "L_mm": 26.0,
+   "T_stall_Nm": 0.6,
+   "I_peak_A": 1.8,
+   "speed_noload_rpm": 129,
+   "voltage_V": 5.0,
+   "voltage_min_V": 3.7,
+   "voltage_max_V": 6.0,
+   "temp_ambient_max_C": 70,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_3.7V",
+     "value": 0.52,
+     "unit": "N.m",
+     "basis": "1.34 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_6.0V",
+     "value": 0.66,
+     "unit": "N.m",
+     "basis": "2.15 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_per_amp_at_5V",
+     "value": 0.333,
+     "unit": "N.m/A",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 0.6
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XC330-T288-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xc330-t288' (renders emanual.robotis.com/docs/en/dxl/.../xc330-t288)"
+    },
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "ToddlerBot BOM (copy in Duke repo reference/bom): vendor ROBOTIS, $103.39"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 288.35,
+   "mass_g": 23,
+   "width_mm": 20.0,
+   "height_mm": 34.0,
+   "L_mm": 26.0,
+   "T_stall_Nm": 0.92,
+   "I_peak_A": 0.8,
+   "speed_noload_rpm": 65,
+   "voltage_V": 11.1,
+   "voltage_min_V": 6.5,
+   "voltage_max_V": 12.0,
+   "temp_ambient_max_C": 70,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_9.0V",
+     "value": 0.76,
+     "unit": "N.m",
+     "basis": "0.61 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_12.0V",
+     "value": 1.0,
+     "unit": "N.m",
+     "basis": "0.88 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_per_amp_at_11.1V",
+     "value": 1.15,
+     "unit": "N.m/A",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "price_usd": 103.39,
+   "price_orig": 103.39,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 0.92
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XL430-W250-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xl430-w250' (renders emanual.robotis.com/docs/en/dxl/.../xl430-w250)"
+    },
+    {
+     "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Koch arm BOM: 2x = $100, link robotis.us"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_peak_nulled_20261128_stall_kept_in_T_stall_Nm(ANS-0172 OB-24)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 258.5,
+   "mass_g": 57.2,
+   "width_mm": 28.5,
+   "height_mm": 46.5,
+   "L_mm": 34,
+   "T_stall_Nm": 1.4,
+   "I_peak_A": 1.3,
+   "speed_noload_rpm": 57,
+   "voltage_V": 11.1,
+   "voltage_min_V": 6.5,
+   "voltage_max_V": 12.0,
+   "temp_ambient_max_C": 72,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_9.0V",
+     "value": 1.0,
+     "unit": "N.m",
+     "basis": "1.0 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_12.0V",
+     "value": 1.5,
+     "unit": "N.m",
+     "basis": "1.4 A",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 52,
+     "unit": "mA",
+     "basis": "e-manual",
+     "src": 0
+    }
+   ],
+   "price_usd": 50,
+   "price_orig": 50,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL 2XL430-W250-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key '2xl430-w250' (renders emanual.robotis.com/docs/en/dxl/.../2xl430-w250)"
+    },
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "ToddlerBot BOM teleop row, link robotis.us $129.90 (robot row lists $149.39)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "conflict:price: same BOM lists $149.39 and $129.90",
+    "out_of_focus",
+    "T_peak_nulled_20261128_stall_kept_in_T_stall_Nm(ANS-0172 OB-24)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 257.4,
+   "mass_g": 98.2,
+   "width_mm": 36,
+   "height_mm": 46.5,
+   "L_mm": 36,
+   "T_stall_Nm": 1.4,
+   "I_peak_A": 1.3,
+   "speed_noload_rpm": 57,
+   "voltage_V": 11.1,
+   "voltage_min_V": 6.5,
+   "voltage_max_V": 12.0,
+   "temp_ambient_max_C": 72,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "axes",
+     "value": 2,
+     "unit": "",
+     "basis": "dual-axis unit; torque per axis",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_12.0V",
+     "value": 1.5,
+     "unit": "N.m",
+     "basis": "1.4 A",
+     "src": 0
+    }
+   ],
+   "price_usd": 129.9,
+   "price_orig": 129.9,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL 2XC430-W250-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key '2xc430-w250' (renders emanual.robotis.com/docs/en/dxl/.../2xc430-w250)"
+    },
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "ToddlerBot BOM: vendor ROBOTIS, $298.89"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 257.4,
+   "mass_g": 102,
+   "width_mm": 36,
+   "height_mm": 46.5,
+   "L_mm": 36,
+   "T_stall_Nm": 1.8,
+   "I_peak_A": 1.4,
+   "speed_noload_rpm": 64,
+   "voltage_V": 12.0,
+   "voltage_min_V": 6.5,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 72,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "axes",
+     "value": 2,
+     "unit": "",
+     "basis": "dual-axis unit; torque per axis",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_11.1V",
+     "value": 1.6,
+     "unit": "N.m",
+     "basis": "1.3 A",
+     "src": 0
+    }
+   ],
+   "price_usd": 298.89,
+   "price_orig": 298.89,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 1.8
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XM430-W210-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xm430-w210' (renders emanual.robotis.com/docs/en/dxl/.../xm430-w210)"
+    },
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "ToddlerBot BOM: vendor ROBOTIS, $310.39"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "backlash_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 212.6,
+   "mass_g": 82,
+   "width_mm": 28.5,
+   "height_mm": 46.5,
+   "L_mm": 34,
+   "T_stall_Nm": 3.0,
+   "I_peak_A": 2.3,
+   "speed_noload_rpm": 77,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 80,
+   "backlash_arcmin": 15,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_11.1V",
+     "value": 2.7,
+     "unit": "N.m",
+     "basis": "2.1 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_14.8V",
+     "value": 3.7,
+     "unit": "N.m",
+     "basis": "2.7 A",
+     "src": 0
+    },
+    {
+     "key": "radial_load_reference_distance",
+     "value": 10,
+     "unit": "mm",
+     "basis": "from horn",
+     "src": 0
+    }
+   ],
+   "price_usd": 310.39,
+   "price_orig": 310.39,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 3.0
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL XM430-W350-T",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_x_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'xm430-w350' (renders emanual.robotis.com/docs/en/dxl/.../xm430-w350)"
+    },
+    {
+     "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource/blob/main/reference/bom/toddlerbot_BOM_release.csv",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "ToddlerBot BOM (2XM variant): vendor ROBOTIS, $310.39; also ALOHA wrist motor"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "backlash_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "price_usd": 1,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "price_from_open_bom",
+    "bom_price_undated",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 353.5,
+   "mass_g": 82,
+   "width_mm": 28.5,
+   "height_mm": 46.5,
+   "L_mm": 34,
+   "T_stall_Nm": 4.1,
+   "I_peak_A": 2.3,
+   "speed_noload_rpm": 46,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 80,
+   "backlash_arcmin": 15,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "comm": "TTL half-duplex multidrop, DYNAMIXEL protocol",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_11.1V",
+     "value": 3.8,
+     "unit": "N.m",
+     "basis": "2.1 A",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_at_14.8V",
+     "value": 4.8,
+     "unit": "N.m",
+     "basis": "2.7 A",
+     "src": 0
+    },
+    {
+     "key": "radial_load_reference_distance",
+     "value": 10,
+     "unit": "mm",
+     "basis": "from horn",
+     "src": 0
+    }
+   ],
+   "price_usd": 310.39,
+   "price_orig": 310.39,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 4.1
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL MX-28AT (2.0)",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'mx-28-2' (renders emanual.robotis.com/docs/en/dxl/.../mx-28-2)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "backlash_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "no_open_bom_price_found (used in Poppy-class robots)",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 193,
+   "mass_g": 77,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "T_stall_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "speed_noload_rpm": 55,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 80,
+   "backlash_arcmin": 20,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "comm": "TTL half-duplex multidrop (AT/T), DYNAMIXEL protocol 1.0/2.0",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_14.8V",
+     "value": 3.1,
+     "unit": "N.m",
+     "basis": "1.7 A",
+     "src": 0
+    },
+    {
+     "key": "radial_load_reference_distance",
+     "value": 10,
+     "unit": "mm",
+     "basis": "from horn",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 2.5
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL MX-64AT (2.0)",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'mx-64-2' (renders emanual.robotis.com/docs/en/dxl/.../mx-64-2)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "backlash_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "no_open_bom_price_found (used in Poppy-class robots)",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 200,
+   "mass_g": 135,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "T_stall_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "speed_noload_rpm": 63,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 80,
+   "backlash_arcmin": 20,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "comm": "TTL half-duplex multidrop (AT/T), DYNAMIXEL protocol 1.0/2.0",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_14.8V",
+     "value": 7.3,
+     "unit": "N.m",
+     "basis": "5.2 A",
+     "src": 0
+    },
+    {
+     "key": "radial_load_reference_distance",
+     "value": 10,
+     "unit": "mm",
+     "basis": "from horn",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 6.0
+  },
+  {
+   "vendor": "ROBOTIS",
+   "country": "KR",
+   "name": "DYNAMIXEL MX-106T (2.0)",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "ROBOTIS e-manual source data, key 'mx-106-2' (renders emanual.robotis.com/docs/en/dxl/.../mx-106-2)"
+    },
+    {
+     "url": "https://emanual.robotis.com/",
+     "kind": "manual",
+     "accessed": "2026-12-07",
+     "note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "T_stall_Nm": 0,
+    "I_peak_A": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0,
+    "backlash_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "comm": 0,
+    "encoder_out_bits": 0,
+    "T_max_Nm": 0
+   },
+   "flags": [
+    "gear_type_unstated",
+    "box_shape_OD_null",
+    "T_stall_at_recommended_voltage",
+    "no_open_bom_price_found (used in Poppy-class robots)",
+    "out_of_focus",
+    "T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+   ],
+   "Kt_basis": "unknown",
+   "I_basis": "dc",
+   "brake": false,
+   "ratio": 225,
+   "mass_g": 153,
+   "width_mm": 40.2,
+   "height_mm": 65.1,
+   "L_mm": 46,
+   "T_stall_Nm": 8.4,
+   "I_peak_A": 5.2,
+   "speed_noload_rpm": 45,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "temp_ambient_max_C": 80,
+   "backlash_arcmin": 20,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "comm": "TTL half-duplex multidrop (AT/T), DYNAMIXEL protocol 1.0/2.0",
+   "T_peak_Nm": null,
+   "encoder_out_bits": 12,
+   "specs_extra": [
+    {
+     "key": "stall_torque_at_14.8V",
+     "value": 10.0,
+     "unit": "N.m",
+     "basis": "6.3 A",
+     "src": 0
+    },
+    {
+     "key": "radial_load_reference_distance",
+     "value": 10,
+     "unit": "mm",
+     "basis": "from horn",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "T_max_Nm": 8.4
+  },
+  {
+   "vendor": "Feetech",
+   "vendor_local": "飞特",
+   "country": "CN",
+   "name": "STS3215-C001 (7.4 V)",
+   "gear": "other",
+   "ratio": 345,
+   "voltage_V": 7.4,
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "comm": "TTL half-duplex serial bus",
+   "price_usd": 13.89,
+   "price_orig": 13.89,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "SO-ARM100/SO-101 BOM table: 'STS3215 Servo 7.4V, 1/345 gear (C001)', $13.89 US via Alibaba, CNY 97.72 Taobao, JPY 2,980 Akizuki"
+    },
+    {
+     "url": "https://www.alibaba.com/product-detail/Top-Seller-Low-Cost-Feetech-STS3215_1600999461525.html",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Alibaba listing linked from the BOM; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "price_usd": 0,
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "route_is_alibaba_com",
+    "bom_price_undated",
+    "out_of_focus",
+    "box_shape_OD_null",
+    "stall_torque_converted_from_kgf_cm",
+    "stall_measured_at_6V_not_7.4V"
+   ],
+   "notes": "Ratio from the BOM's SKU description (gear 1/345).",
+   "T_stall_Nm": 1.618,
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 16.5,
+     "unit": "kgf*cm",
+     "basis": "README: 7.4 V version, at 6 V",
+     "src": 0
+    },
+    {
+     "key": "price_taobao",
+     "value": 97.72,
+     "unit": "CNY",
+     "basis": "same BOM, CN route",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "vendor_local": "飞特",
+   "country": "CN",
+   "name": "STS3215-C044 (7.4 V)",
+   "gear": "other",
+   "ratio": 191,
+   "voltage_V": 7.4,
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "comm": "TTL half-duplex serial bus",
+   "price_usd": 13.89,
+   "price_orig": 13.89,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "SO-ARM100/SO-101 BOM table: 'STS3215 Servo 7.4V, 1/191 gear (C044)', $13.89 US via Alibaba, CNY 97.72 Taobao, JPY 2,980 Akizuki"
+    },
+    {
+     "url": "https://www.alibaba.com/product-detail/Feetech-STS3215-SO-ARM101-Servo-7_1601430747897.html",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Alibaba listing linked from the BOM; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "route_is_alibaba_com",
+    "bom_price_undated",
+    "out_of_focus",
+    "box_shape_OD_null"
+   ],
+   "notes": "Ratio from the BOM's SKU description (gear 1/191).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "vendor_local": "飞特",
+   "country": "CN",
+   "name": "STS3215-C046 (7.4 V)",
+   "gear": "other",
+   "ratio": 147,
+   "voltage_V": 7.4,
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "comm": "TTL half-duplex serial bus",
+   "price_usd": 13.89,
+   "price_orig": 13.89,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-11-27",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/README.md",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "SO-ARM100/SO-101 BOM table: 'STS3215 Servo 7.4V, 1/147 gear (C046)', $13.89 US via Alibaba, CNY 97.72 Taobao, JPY 2,980 Akizuki"
+    },
+    {
+     "url": "https://www.alibaba.com/product-detail/Feetech-STS3215-SO-ARM101-Servo-7_1601430760797.html",
+     "kind": "store",
+     "accessed": "2026-11-27",
+     "note": "Alibaba listing linked from the BOM; not fetched (cloud network policy)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_open_bom",
+    "route_is_alibaba_com",
+    "bom_price_undated",
+    "out_of_focus",
+    "box_shape_OD_null"
+   ],
+   "notes": "Ratio from the BOM's SKU description (gear 1/147).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "DJI",
+   "name": "RoboMaster M3508 P19",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 19,
+   "voltage_V": 24,
+   "integration": [
+    "encoder_motor"
+   ],
+   "T_rated_Nm": 3,
+   "T_stall_Nm": 4.5,
+   "speed_rated_rpm": 469,
+   "speed_noload_rpm": 482,
+   "efficiency_pct": 70,
+   "I_rated_A": 10,
+   "I_basis": "dc",
+   "sources": [
+    {
+     "url": "https://github.com/njupt-robomasters/rmpp/blob/master/reference/%E7%94%B5%E6%9C%BA/RoboMaster%20M3508%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8EV1.0%EF%BC%88%E4%B8%AD%E8%8B%B1%E6%97%A5%EF%BC%89.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "markdown transcription of DJI 'RoboMaster M3508 user guide V1.0' in a RoboMaster team repo; table 'Using C620 at rated voltage'"
+    },
+    {
+     "url": "https://github.com/RoboMaster/RoboRTS-Tutorial/blob/master/en/hardware_specifications.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-27",
+     "note": "DJI RoboMaster org: names M3508 P19 + C620 ESC and store link https://store.dji.com/product/rm-m3508-p19-brushless-dc-gear-motor"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "efficiency_pct": 0,
+    "I_rated_A": 0
+   },
+   "flags": [
+    "mirror_transcription_of_maker_manual",
+    "ratio_stated_approximately_19",
+    "efficiency_is_system_incl_ESC",
+    "current_is_ESC_input_current",
+    "driver_separate_C620_ESC",
+    "stall_current_2.5A_in_transcription_implausible_not_used",
+    "out_of_focus"
+   ],
+   "specs_extra": [
+    {
+     "key": "rated_torque_with_Z650_ESC",
+     "value": 4.6,
+     "unit": "N.m",
+     "basis": "same guide, Z650 ESC at rated voltage, 15.7 A",
+     "src": 0
+    },
+    {
+     "key": "noload_speed_with_Z650_ESC",
+     "value": 589,
+     "unit": "rpm",
+     "basis": "same guide",
+     "src": 0
+    },
+    {
+     "key": "noload_current",
+     "value": 0.78,
+     "unit": "A",
+     "basis": "C620 input",
+     "src": 0
+    }
+   ],
+   "notes": "Geared BLDC sold as one unit (motor + P19 planetary + position/temperature sensor); needs a C620/C610-class ESC. Price not in any repo read.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  }
+ ]
+}

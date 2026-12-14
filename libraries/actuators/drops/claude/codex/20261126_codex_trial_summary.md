@@ -1,0 +1,5 @@
+[drop.json](<scratch>/codex_trial.HHCR/drop.json) contains **75 actuators from 20 vendors**. The deep pass contributed **57 records**, including 10 cycloidal joints from PHYBOT and HighTorque. Other deep-pass finds include ENCOS, Jiangsu Fulling Motor, Kunshan Jingyue, and Lingshu Zhike.
+
+Two priced comparisons bracket the 30 N·m target. Damiao’s **Ø57 mm DM4340P** lists **27 N·m peak at $175**. DEEP Robotics’ **Ø76.5 mm J60-10** lists **30.5 N·m peak at $370** and carries a backorder notice. [Damiao listing](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html) · [J60-10 listing](https://aifitlab.com/products/deep-robotics-j60-10-motor)
+
+**50 records have single-unit prices** and 25 require a quote. I validated the JSON, numeric source references, and CNY conversions. I found no verifiable one-unit offer on 1688 or Xianyu.

@@ -1,0 +1,2269 @@
+{
+ "drop": "claude_n_cobots-datasheets_20261213",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-13",
+ "searched": [
+  "maker pages and datasheets via curl: universal-robots.com, ufactory.cc, franka.de, kinovarobotics.com, manual.doosanrobotics.com, dobot-robots.com, jaka.com, global.agilex.ai, unitree.com, trossenrobotics.com, tm-robot.com",
+  "distributor copy of Elite EC66 datasheet (unchainedrobotics.de)",
+  "web search for datasheet URLs (Elite, AUBO, Doosan, Techman, JAKA, Dobot)"
+ ],
+ "blocked": [],
+ "leads": [
+  {
+   "name": "AUBO i-series",
+   "url": "https://www.aubo-cobot.com/public/i5",
+   "why_not_ingested": "connection failed (no response), no datasheet read"
+  },
+  {
+   "name": "ABB GoFa CRB 15000",
+   "url": "https://new.abb.com/products/robotics/robots/collaborative-robots/crb-15000",
+   "why_not_ingested": "connection failed, not read"
+  },
+  {
+   "name": "FANUC CRX",
+   "url": "https://www.fanucamerica.com/products/robots/series/collaborative-robot/crx-10ia-collaborative-robot",
+   "why_not_ingested": "page 404"
+  },
+  {
+   "name": "KUKA LBR iisy",
+   "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/lbr-iisy",
+   "why_not_ingested": "page is JS-rendered, no spec text in HTML"
+  },
+  {
+   "name": "Flexiv Rizon",
+   "url": "https://www.flexiv.com/products/rizon",
+   "why_not_ingested": "404; not found"
+  },
+  {
+   "name": "Realman RM65/RM75",
+   "url": "https://www.realman-robotics.com/rm75-b.html",
+   "why_not_ingested": "404; right URL unknown"
+  },
+  {
+   "name": "Dobot Nova 2/5",
+   "url": "https://de.dobot-robots.com/products/nova-series/nova5.html",
+   "why_not_ingested": "spec table not found in page text"
+  },
+  {
+   "name": "Techman TM12/14/16/20, Han's, Rokae, ARX, Galaxea, Kassow",
+   "url": "",
+   "why_not_ingested": "not reached within the fetch budget; Kassow homepage fetched but no specs"
+  },
+  {
+   "name": "Elite EC63/EC612/EC616 and CS series",
+   "url": "",
+   "why_not_ingested": "only EC66 datasheet found (distributor copy)"
+  },
+  {
+   "name": "UR joints for UR3e, UR10e/UR16e partial",
+   "url": "",
+   "why_not_ingested": "PDF text extraction dropped some table cells; re-read with a layout-aware pass"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "cobots-west",
+   "queries": [
+    "UR datasheets",
+    "UFactory store",
+    "Franka datasheet",
+    "Kinova Gen3 page",
+    "Doosan manual",
+    "Kassow home"
+   ],
+   "pages_read": 14,
+   "new_records": 1,
+   "new_fields": 60,
+   "saturated": false,
+   "notes": "UR3e/5e/10e/16e/20/30, Franka FR3, Kinova Gen3 x3, Doosan M/H/A series (8 incl. M0617 new) from maker pages; ABB, FANUC, KUKA not read (404 / JS / no connection)."
+  },
+  {
+   "space": "cobots-asia",
+   "queries": [
+    "Dobot CR pages",
+    "JAKA Zu pages",
+    "Elite EC66 datasheet",
+    "UFactory pages",
+    "Techman TM5-900"
+   ],
+   "pages_read": 16,
+   "new_records": 0,
+   "new_fields": 70,
+   "saturated": false,
+   "notes": "Dobot CR3/5/10/16, JAKA Zu 3/5/7/12/18, Elite EC66, UFactory xArm5/6/7/Lite6/850, TM5-900 conflicting; AUBO, Flexiv, Rokae, Han's, Nova not read."
+  },
+  {
+   "space": "research",
+   "queries": [
+    "AgileX PiPER manual and store",
+    "Trossen WidowX AI / ViperX",
+    "Unitree Z1",
+    "Franka",
+    "Kinova"
+   ],
+   "pages_read": 8,
+   "new_records": 0,
+   "new_fields": 40,
+   "saturated": false,
+   "notes": "PiPER full spec from user manual plus store price; Z1 Air/Pro spec table with joints; ARX, Galaxea not reached."
+  }
+ ],
+ "records": [
+  {
+   "id": "universal_robots_ur3e",
+   "name": "UR3e",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR3e_techsheet_pdf_online/UR3e_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Datasheet \"Updated November 2026\". Reach and payload text not cleanly extracted from the PDF; joint ranges/speeds not read (wrist 3 differs); mass is \"weight including cable\".",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "mass_kg": 11.2,
+   "tcp_speed_max_mps": 3,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "PolyScope"
+   ]
+  },
+  {
+   "id": "universal_robots_ur5e",
+   "name": "UR5e",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR5e_techsheet_pdf_online/UR5e_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Ranges given as ±360 deg. Mass is weight including cable. Datasheet updated November 2026.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "reach_mm": 850,
+   "payload_kg": 5,
+   "mass_kg": 20.7,
+   "tcp_speed_max_mps": 4,
+   "repeatability_mm": 0.03,
+   "power_max_W": 570,
+   "ip_rating": "IP54",
+   "controller": "Control box 460x449x254 mm, 12 kg, IP44, 100-240 VAC; 12 inch PolyScope pendant",
+   "interfaces": [
+    "PolyScope",
+    "Modbus TCP",
+    "EtherNet/IP",
+    "PROFINET",
+    "PROFIsafe",
+    "ROS/ROS2"
+   ]
+  },
+  {
+   "id": "universal_robots_ur10e",
+   "name": "UR10e",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR10e_techsheet_pdf_online/UR10e_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Joints 2 and 5 not read from the text extraction. Mass is weight including cable.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "reach_mm": 1300,
+   "payload_kg": 12.5,
+   "mass_kg": 33.3,
+   "tcp_speed_max_mps": 4,
+   "repeatability_mm": 0.05,
+   "power_max_W": 615,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "PolyScope"
+   ]
+  },
+  {
+   "id": "universal_robots_ur16e",
+   "name": "UR16e",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR16e_techsheet_pdf_online/UR16e_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass and max power not cleanly extracted. Joint 4 not read.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "reach_mm": 900,
+   "payload_kg": 16,
+   "tcp_speed_max_mps": 3,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "PolyScope"
+   ]
+  },
+  {
+   "id": "universal_robots_ur20",
+   "name": "UR20",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR20-1750_techsheet_pdf_online/UR20-1750_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Datasheet \"UR20-1750\" Generation 7, updated November 2026. Payload_max is the \"with boundary conditions\" figure (25 kg). Footprint Ø245 mm. Mass is weight without cable. Noise <65 dB(A).",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 210
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 210
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 210
+    }
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "reach_mm": 1750,
+   "payload_kg": 20,
+   "payload_max_kg": 25,
+   "mass_kg": 64,
+   "tcp_speed_max_mps": 5,
+   "repeatability_mm": 0.1,
+   "power_max_W": 750,
+   "power_W": 500,
+   "ip_rating": "IP65",
+   "controller": "CB7 Core / Core Compact; TP7 pendant; PolyScope X",
+   "interfaces": [
+    "PolyScope X"
+   ],
+   "specs_extra": [
+    {
+     "key": "ft_sensor_range_force",
+     "value": 200,
+     "unit": "N",
+     "basis": "integrated tool-flange sensor",
+     "src": 0
+    },
+    {
+     "key": "ft_sensor_range_torque",
+     "value": 20,
+     "unit": "N·m",
+     "basis": "integrated tool-flange sensor",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "universal_robots_ur30",
+   "name": "UR30",
+   "family": "UR",
+   "vendor": "Universal Robots",
+   "country": "DK",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/DataSheets/UR30-1300_techsheet_pdf_online/UR30-1300_techsheet_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Datasheet \"UR30-1300\" Generation 7, updated November 2026. Payload_max is the \"with boundary conditions\" figure (35 kg). Footprint Ø245 mm. Mass is weight without cable. Noise <67 dB(A).",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 210
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 210
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 210
+    }
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {},
+   "reach_mm": 1300,
+   "payload_kg": 30,
+   "payload_max_kg": 35,
+   "mass_kg": 63.5,
+   "tcp_speed_max_mps": 4,
+   "repeatability_mm": 0.1,
+   "power_max_W": 750,
+   "power_W": 300,
+   "ip_rating": "IP65",
+   "controller": "CB7 Core / Core Compact; TP7 pendant; PolyScope X",
+   "interfaces": [
+    "PolyScope X"
+   ],
+   "specs_extra": [
+    {
+     "key": "ft_sensor_range_force",
+     "value": 200,
+     "unit": "N",
+     "basis": "integrated tool-flange sensor",
+     "src": 0
+    },
+    {
+     "key": "ft_sensor_range_torque",
+     "value": 20,
+     "unit": "N·m",
+     "basis": "integrated tool-flange sensor",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ufactory_xarm_5",
+   "name": "xArm 5",
+   "family": "xArm",
+   "vendor": "UFactory",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 5,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "price_is_series_from_price"
+   ],
+   "notes": "Store page: \"Price from US$ 5,299\" is the series entry price, taken for xArm 5. AC control box 269x178x86 mm 3.4 kg or DC box 2.5 kg; footprint Ø126 mm.",
+   "open_source": "open_sw",
+   "buy": "cc_direct",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "price_currency_orig": "USD",
+   "field_src": {},
+   "payload_kg": 3,
+   "reach_mm": 700,
+   "mass_kg": 11.3,
+   "price_usd": 5299,
+   "price_orig": 5299
+  },
+  {
+   "id": "ufactory_xarm_6",
+   "name": "xArm 6",
+   "family": "xArm",
+   "vendor": "UFactory",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass 12.5 kg per maker page; series \"from\" price not attributed to this model. Footprint Ø126 mm.",
+   "open_source": "open_sw",
+   "buy": "cc_direct",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "price_currency_orig": "USD",
+   "field_src": {},
+   "payload_kg": 5,
+   "reach_mm": 700,
+   "mass_kg": 12.5
+  },
+  {
+   "id": "ufactory_xarm_7",
+   "name": "xArm 7",
+   "family": "xArm",
+   "vendor": "UFactory",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 7,
+   "kinematics": "7R",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Footprint Ø126 mm.",
+   "open_source": "open_sw",
+   "buy": "cc_direct",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "price_currency_orig": "USD",
+   "field_src": {},
+   "payload_kg": 3.5,
+   "reach_mm": 700,
+   "mass_kg": 14.3
+  },
+  {
+   "id": "ufactory_lite_6",
+   "name": "Lite 6",
+   "family": "Lite",
+   "vendor": "UFactory",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-lite-6",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Price from US$ 2,999; footprint 130x140 mm.",
+   "open_source": "open_sw",
+   "buy": "cc_direct",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "price_currency_orig": "USD",
+   "field_src": {},
+   "payload_kg": 0.6,
+   "reach_mm": 440,
+   "price_usd": 2999,
+   "price_orig": 2999
+  },
+  {
+   "id": "ufactory_ufactory_850",
+   "name": "UFACTORY 850",
+   "family": "UFACTORY",
+   "vendor": "UFactory",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-850",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Price from US$ 8,999; footprint Ø190 mm; AC control box 3.8 kg, DC box 2.5 kg.",
+   "open_source": "open_sw",
+   "buy": "cc_direct",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "price_currency_orig": "USD",
+   "field_src": {},
+   "payload_kg": 5,
+   "reach_mm": 850,
+   "repeatability_mm": 0.02,
+   "mass_kg": 20,
+   "price_usd": 8999,
+   "price_orig": 8999
+  },
+  {
+   "id": "franka_robotics_franka_research_3",
+   "name": "Franka Research 3",
+   "family": "FR3",
+   "vendor": "Franka Robotics",
+   "country": "DE",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "sources": [
+    {
+     "url": "https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.4_EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "joint_range_min_max_keys_nonstandard"
+   ],
+   "notes": "Datasheet release 2.4 (Oct 2025). Mass ~18.3 kg is the arm (earlier research-drop value 17.8). Repeatability <±0.1 mm per ISO 9283 in a 0.4 m cube. A5-A7 speed 301 deg/s footnoted (FCI use). Power ~80 W is the control unit.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg_min": -166,
+     "range_deg_max": 166,
+     "speed_dps": 150,
+     "torque_Nm": 87,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 2,
+     "range_deg_min": -105,
+     "range_deg_max": 105,
+     "speed_dps": 150,
+     "torque_Nm": 87,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 3,
+     "range_deg_min": -166,
+     "range_deg_max": 166,
+     "speed_dps": 150,
+     "torque_Nm": 87,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 4,
+     "range_deg_min": -176,
+     "range_deg_max": -7,
+     "speed_dps": 150,
+     "torque_Nm": 87,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 5,
+     "range_deg_min": -165,
+     "range_deg_max": 165,
+     "speed_dps": 301,
+     "torque_Nm": 12,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 6,
+     "range_deg_min": 25,
+     "range_deg_max": 265,
+     "speed_dps": 301,
+     "torque_Nm": 12,
+     "torque_basis": "joint torque limit"
+    },
+    {
+     "j": 7,
+     "range_deg_min": -175,
+     "range_deg_max": 175,
+     "speed_dps": 301,
+     "torque_Nm": 12,
+     "torque_basis": "joint torque limit"
+    }
+   ],
+   "reach_mm": 855,
+   "payload_kg": 3,
+   "mass_kg": 18.3,
+   "repeatability_mm": 0.1,
+   "tcp_speed_max_mps": 2,
+   "ip_rating": "IP40",
+   "controller": "Franka Control 19-inch rack, ~7 kg, ~80 W, IP20, 100-240 VAC",
+   "interfaces": [
+    "Ethernet TCP/IP",
+    "FCI 1 kHz",
+    "Modbus/TCP",
+    "OPC UA"
+   ],
+   "power_W": 80,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "kinova_gen3_7dof",
+   "name": "Gen3 7DoF",
+   "family": "Gen3",
+   "vendor": "Kinova",
+   "country": "CA",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page: payload 2 kg full-range continuous, 4 kg mid-range continuous; maximum speed 50 cm/s; joint range infinite; supply 20-30 VDC; average power 36 W. For plain \"Gen3\" the earlier row used 4 kg (mid-range), kept as payload and the 2 kg full-range figure noted here.",
+   "reach_mm": 902,
+   "mass_kg": 8.2,
+   "payload_kg": 2,
+   "payload_max_kg": 4,
+   "tcp_speed_max_mps": 0.5,
+   "power_W": 36,
+   "voltage_V": 24,
+   "ip_rating": "IP33",
+   "interfaces": [
+    "Kortex API"
+   ],
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "kinova_gen3_6dof",
+   "name": "Gen3 6DoF",
+   "family": "Gen3",
+   "vendor": "Kinova",
+   "country": "CA",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page: payload 2 kg full-range continuous, 4 kg mid-range continuous; maximum speed 50 cm/s; joint range infinite; supply 20-30 VDC; average power 36 W. For plain \"Gen3\" the earlier row used 4 kg (mid-range), kept as payload and the 2 kg full-range figure noted here.",
+   "reach_mm": 891,
+   "mass_kg": 7.2,
+   "payload_kg": 2,
+   "payload_max_kg": 4,
+   "tcp_speed_max_mps": 0.5,
+   "power_W": 36,
+   "voltage_V": 24,
+   "ip_rating": "IP33",
+   "interfaces": [
+    "Kortex API"
+   ],
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "kinova_gen3",
+   "name": "Gen3",
+   "family": "Gen3",
+   "vendor": "Kinova",
+   "country": "CA",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page: payload 2 kg full-range continuous, 4 kg mid-range continuous; maximum speed 50 cm/s; joint range infinite; supply 20-30 VDC; average power 36 W. For plain \"Gen3\" the earlier row used 4 kg (mid-range), kept as payload and the 2 kg full-range figure noted here.",
+   "reach_mm": 902,
+   "mass_kg": 8.2,
+   "payload_kg": 4,
+   "payload_max_kg": 4,
+   "tcp_speed_max_mps": 0.5,
+   "power_W": 36,
+   "voltage_V": 24,
+   "ip_rating": "IP33",
+   "interfaces": [
+    "Kortex API"
+   ],
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_m0609",
+   "name": "M0609",
+   "family": "M series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 150,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 225
+    }
+   ],
+   "reach_mm": 900,
+   "payload_kg": 6,
+   "mass_kg": 27,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_m0617",
+   "name": "M0617",
+   "family": "M series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 100
+    },
+    {
+     "j": 3,
+     "range_deg": 165,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 225
+    }
+   ],
+   "reach_mm": 1700,
+   "payload_kg": 6,
+   "mass_kg": 34,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_m1013",
+   "name": "M1013",
+   "family": "M series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 225
+    }
+   ],
+   "reach_mm": 1300,
+   "payload_kg": 10,
+   "mass_kg": 33,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_m1509",
+   "name": "M1509",
+   "family": "M series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 150,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 225
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 225
+    }
+   ],
+   "reach_mm": 900,
+   "payload_kg": 15,
+   "mass_kg": 32,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_h2017",
+   "name": "H2017",
+   "family": "H series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 125,
+     "speed_dps": 80
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 100
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 1700,
+   "payload_kg": 20,
+   "mass_kg": 79,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_h2515",
+   "name": "H2515",
+   "family": "H series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/1-m-h-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "repeatability_column_mapping_inferred",
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0. Joint ranges are the software limits (TP limits differ: J2 ±95, J3 ±125..145, J5 ±135 on the pendant); speeds at rated payload. TCP speed given as \"over 1 m/s\" (1 stored as floor). Repeatability column mapping: manual lists 5 values for 6 models, mapped M0609 0.03, M0617 0.1, M1013 0.05, M1509 0.03, H-series 0.1.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 125,
+     "speed_dps": 80
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 100
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 1500,
+   "payload_kg": 25,
+   "mass_kg": 77,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP54",
+   "controller": "Doosan Controller & Teach Pendant",
+   "tcp_speed_max_mps": 1,
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_a0509",
+   "name": "A0509",
+   "family": "A series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/2-a-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0 A series. TCP speed \"over 1 m/s\". S variants (A0509S/A0912S) have an integrated F/T sensor and 903/1203 mm reach.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 360
+    }
+   ],
+   "reach_mm": 900,
+   "payload_kg": 5,
+   "mass_kg": 21,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "tcp_speed_max_mps": 1,
+   "controller": "Doosan Controller, DART Platform, Smart Pendant (option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "doosan_robotics_a0912",
+   "name": "A0912",
+   "family": "A series",
+   "vendor": "Doosan Robotics",
+   "country": "KR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://manual.doosanrobotics.com/en/user-manual/3.5.0/2-a-series/robot-specifications",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "tcp_speed_is_floor"
+   ],
+   "notes": "Doosan user manual V3.5.0 A series. TCP speed \"over 1 m/s\". S variants (A0509S/A0912S) have an integrated F/T sensor and 903/1203 mm reach.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 360
+    }
+   ],
+   "reach_mm": 1200,
+   "payload_kg": 9,
+   "mass_kg": 31,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "tcp_speed_max_mps": 1,
+   "controller": "Doosan Controller, DART Platform, Smart Pendant (option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "elite_robots_ec66",
+   "name": "EC66",
+   "family": "EC",
+   "vendor": "Elite Robots",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://uploads.unchainedrobotics.de/media/file_upload/Elite-Robots_Cobots-Datasheets_3.2_EC66_a40d696d.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "datasheet_hosted_by_distributor"
+   ],
+   "notes": "Elite Robots datasheet v3.2 as hosted by Unchained Robotics (distributor copy of the maker datasheet). Footprint Ø150 mm; typical power 250 W.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 360,
+     "speed_dps": 190
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 260
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 260
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 260
+    }
+   ],
+   "reach_mm": 914,
+   "payload_kg": 6,
+   "repeatability_mm": 0.03,
+   "mass_kg": 17.5,
+   "tcp_speed_max_mps": 2.8,
+   "ip_rating": "IP54",
+   "power_W": 250,
+   "controller": "MINI controller (1.2 kg, 205x135x44 mm, 45-55 VDC, IP40) or standard controller 15 kg IP44",
+   "interfaces": [
+    "Ethernet TCP/IP",
+    "UDP",
+    "Modbus TCP/RTU",
+    "RS485/RS232",
+    "Profinet slave",
+    "EtherNet/IP slave",
+    "CC-Link slave"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "dobot_cr3",
+   "name": "CR3",
+   "family": "CR",
+   "vendor": "Dobot",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr3.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker product page spec table. Page \"Maximum Reach\" is stored as reach; \"Working Radius\" is the smaller figure (CR3 620, CR5 900, CR10 1300, CR16 1000 mm). Power Consumption row is typical consumption as published. Page header is the German locale of the English spec table.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 155,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 795,
+   "payload_kg": 3,
+   "mass_kg": 16.5,
+   "repeatability_mm": 0.02,
+   "tcp_speed_max_mps": 2,
+   "power_W": 120,
+   "voltage_V": 48,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus",
+    "Wi-Fi",
+    "RS485"
+   ],
+   "controller": "Control box IP20 (IP66 option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "dobot_cr5",
+   "name": "CR5",
+   "family": "CR",
+   "vendor": "Dobot",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr5.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker product page spec table. Page \"Maximum Reach\" is stored as reach; \"Working Radius\" is the smaller figure (CR3 620, CR5 900, CR10 1300, CR16 1000 mm). Power Consumption row is typical consumption as published. Page header is the German locale of the English spec table.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 1096,
+   "payload_kg": 5,
+   "mass_kg": 25,
+   "repeatability_mm": 0.02,
+   "tcp_speed_max_mps": 3,
+   "power_W": 150,
+   "voltage_V": 48,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus",
+    "Wi-Fi",
+    "RS485"
+   ],
+   "controller": "Control box IP20 (IP66 option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "dobot_cr10",
+   "name": "CR10",
+   "family": "CR",
+   "vendor": "Dobot",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr10.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker product page spec table. Page \"Maximum Reach\" is stored as reach; \"Working Radius\" is the smaller figure (CR3 620, CR5 900, CR10 1300, CR16 1000 mm). Power Consumption row is typical consumption as published. Page header is the German locale of the English spec table.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 1525,
+   "payload_kg": 10,
+   "mass_kg": 40,
+   "repeatability_mm": 0.03,
+   "tcp_speed_max_mps": 4,
+   "power_W": 350,
+   "voltage_V": 48,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus",
+    "Wi-Fi",
+    "RS485"
+   ],
+   "controller": "Control box IP20 (IP66 option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "dobot_cr16",
+   "name": "CR16",
+   "family": "CR",
+   "vendor": "Dobot",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker product page spec table. Page \"Maximum Reach\" is stored as reach; \"Working Radius\" is the smaller figure (CR3 620, CR5 900, CR10 1300, CR16 1000 mm). Power Consumption row is typical consumption as published. Page header is the German locale of the English spec table.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 360,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 160,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 1223,
+   "payload_kg": 16,
+   "mass_kg": 40,
+   "repeatability_mm": 0.03,
+   "tcp_speed_max_mps": 3,
+   "power_W": 350,
+   "voltage_V": 48,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus",
+    "Wi-Fi",
+    "RS485"
+   ],
+   "controller": "Control box IP20 (IP66 option)",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "jaka_zu_3",
+   "name": "Zu 3",
+   "family": "Zu",
+   "vendor": "JAKA",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA_Zu3",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "JAKA product page; weight includes cables. The \"+0.02\" repeatability sign is as printed on the page; stored as ±.",
+   "reach_mm": 626.0,
+   "payload_kg": 3.0,
+   "mass_kg": 12.0,
+   "repeatability_mm": 0.02,
+   "power_W": 350.0,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus TCP",
+    "Modbus RTU",
+    "Profinet",
+    "EtherNet/IP"
+   ],
+   "controller": "Control cabinet 410x307x235 mm, 15.4 kg, IP44, 16 DI/16 DO/2 AI-AO",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "jaka_zu_5",
+   "name": "Zu 5",
+   "family": "Zu",
+   "vendor": "JAKA",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA_Zu5",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "JAKA product page; weight includes cables. The \"+0.02\" repeatability sign is as printed on the page; stored as ±.",
+   "reach_mm": 954.0,
+   "payload_kg": 5.0,
+   "mass_kg": 23.0,
+   "repeatability_mm": 0.02,
+   "power_W": 350.0,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus TCP",
+    "Modbus RTU",
+    "Profinet",
+    "EtherNet/IP"
+   ],
+   "controller": "Control cabinet 410x307x235 mm, 15.4 kg, IP44, 16 DI/16 DO/2 AI-AO",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "jaka_zu_7",
+   "name": "Zu 7",
+   "family": "Zu",
+   "vendor": "JAKA",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA_Zu7",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "JAKA product page; weight includes cables. The \"+0.02\" repeatability sign is as printed on the page; stored as ±.",
+   "reach_mm": 819.0,
+   "payload_kg": 7.0,
+   "mass_kg": 22.0,
+   "repeatability_mm": 0.02,
+   "power_W": 350.0,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus TCP",
+    "Modbus RTU",
+    "Profinet",
+    "EtherNet/IP"
+   ],
+   "controller": "Control cabinet 410x307x235 mm, 15.4 kg, IP44, 16 DI/16 DO/2 AI-AO",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "jaka_zu_12",
+   "name": "Zu 12",
+   "family": "Zu",
+   "vendor": "JAKA",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA_Zu12",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "JAKA product page; weight includes cables. The \"+0.02\" repeatability sign is as printed on the page; stored as ±.",
+   "reach_mm": 1327.0,
+   "payload_kg": 12.0,
+   "mass_kg": 41.0,
+   "repeatability_mm": 0.03,
+   "power_W": 500.0,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus TCP",
+    "Modbus RTU",
+    "Profinet",
+    "EtherNet/IP"
+   ],
+   "controller": "Control cabinet 410x307x235 mm, 15.4 kg, IP44, 16 DI/16 DO/2 AI-AO",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "jaka_zu_18",
+   "name": "Zu 18",
+   "family": "Zu",
+   "vendor": "JAKA",
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA_Zu18",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "JAKA product page; weight includes cables. The \"+0.02\" repeatability sign is as printed on the page; stored as ±.",
+   "reach_mm": 1073.0,
+   "payload_kg": 18.0,
+   "mass_kg": 35.0,
+   "repeatability_mm": 0.03,
+   "power_W": 500.0,
+   "ip_rating": "IP54",
+   "interfaces": [
+    "TCP/IP",
+    "Modbus TCP",
+    "Modbus RTU",
+    "Profinet",
+    "EtherNet/IP"
+   ],
+   "controller": "Control cabinet 410x307x235 mm, 15.4 kg, IP44, 16 DI/16 DO/2 AI-AO",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  },
+  {
+   "id": "agilex_robotics_piper",
+   "name": "PiPER",
+   "family": "PiPER",
+   "vendor": "AgileX Robotics",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://global.agilex.ai/products/piper",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://global.agilex.ai/products/piper-6-dof-robotic-arm.js",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "joint_range_min_max_keys_nonstandard"
+   ],
+   "notes": "User manual (PIPER Product User Manual EN): working radius 626.75 mm, DC24V (24-26 V), max power <=120 W, average <=40 W, IP22 unless custom, CAN. Source 0 URL is the shopify CDN copy (cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf). Price from the maker store JSON (PiPER Default Title 1999 USD).",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg_min": -154,
+     "range_deg_max": 154,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg_min": 0,
+     "range_deg_max": 195,
+     "speed_dps": 195
+    },
+    {
+     "j": 3,
+     "range_deg_min": -175,
+     "range_deg_max": 0,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg_min": -102,
+     "range_deg_max": 102,
+     "speed_dps": 225
+    },
+    {
+     "j": 5,
+     "range_deg_min": -75,
+     "range_deg_max": 75,
+     "speed_dps": 225
+    },
+    {
+     "j": 6,
+     "range_deg_min": -120,
+     "range_deg_max": 120,
+     "speed_dps": 225
+    }
+   ],
+   "reach_mm": 626.75,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.2,
+   "power_W": 40,
+   "power_max_W": 120,
+   "voltage_V": 24,
+   "ip_rating": "IP22",
+   "controller": "Integrated",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS/ROS2",
+    "URDF",
+    "Isaac Sim",
+    "Gazebo"
+   ],
+   "price_usd": 1999,
+   "price_orig": 1999,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "field_src": {}
+  },
+  {
+   "id": "agilex_robotics_piper_x",
+   "name": "PiPER-X",
+   "family": "PiPER",
+   "vendor": "AgileX Robotics",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://global.agilex.ai/products/piper-x-6-dof-robotic-arm-spherical-wrist.js",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker store page lists price only in the data read (wider wrist range than PiPER); no other numbers read.",
+   "price_usd": 1999,
+   "price_orig": 1999,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "field_src": {}
+  },
+  {
+   "id": "trossen_robotics_widowx_ai_follower",
+   "name": "WidowX AI Follower",
+   "family": "WidowX AI",
+   "vendor": "Trossen Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.trossenrobotics.com/widowx-ai",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "price_config_ambiguous"
+   ],
+   "notes": "Page lists configurations with prices $4,545.95 / $4,685.95 / $4,995.95; the first is stored, mapping to a configuration name was ambiguous in the text extraction. Repeatability printed as \"1mm\".",
+   "reach_mm": 700,
+   "payload_kg": 1.5,
+   "repeatability_mm": 1,
+   "mass_kg": 4,
+   "price_usd": 4545.95,
+   "price_orig": 4545.95,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-13",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "span",
+     "value": 1400,
+     "unit": "mm",
+     "basis": "maker page",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "trossen_robotics_viperx_300_6dof",
+   "name": "ViperX 300 6DOF",
+   "family": "ViperX",
+   "vendor": "Trossen Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.trossenrobotics.com/viperx-300",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [],
+   "notes": "Product page: ViperX 300 S, 750 mm reach, 1500 mm span, 6 DoF, 750 g payload. No price extracted.",
+   "reach_mm": 750,
+   "payload_kg": 0.75,
+   "open_source": "open_sw",
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "span",
+     "value": 1500,
+     "unit": "mm",
+     "basis": "maker page",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "unitree_z1_air",
+   "name": "Z1 Air",
+   "family": "Z1",
+   "vendor": "Unitree",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "joint_range_min_max_keys_nonstandard"
+   ],
+   "notes": "Unitree spec table; Z1 Pro payload printed as \">=3 kg\"; repeatability printed as \"~0.1 mm\"; supply 24 V >20 A; max power 500 W. Maker footnote: low reduction ratios give low position-control stiffness.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg_min": -150,
+     "range_deg_max": 150,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg_min": 0,
+     "range_deg_max": 180,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg_min": -165,
+     "range_deg_max": 0,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg_min": -80,
+     "range_deg_max": 80,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg_min": -85,
+     "range_deg_max": 85,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg_min": -160,
+     "range_deg_max": 160,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 740,
+   "payload_kg": 2,
+   "mass_kg": 4.3,
+   "repeatability_mm": 0.1,
+   "voltage_V": 24,
+   "power_max_W": 500,
+   "interfaces": [
+    "Ethernet",
+    "Ubuntu"
+   ],
+   "open_source": "open_sw",
+   "field_src": {},
+   "price_route": "rfq",
+   "buy": "rfq"
+  },
+  {
+   "id": "unitree_z1_pro",
+   "name": "Z1 Pro",
+   "family": "Z1",
+   "vendor": "Unitree",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "joint_range_min_max_keys_nonstandard"
+   ],
+   "notes": "Unitree spec table; Z1 Pro payload printed as \">=3 kg\"; repeatability printed as \"~0.1 mm\"; supply 24 V >20 A; max power 500 W. Maker footnote: low reduction ratios give low position-control stiffness.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg_min": -150,
+     "range_deg_max": 150,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg_min": 0,
+     "range_deg_max": 180,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg_min": -165,
+     "range_deg_max": 0,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg_min": -80,
+     "range_deg_max": 80,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg_min": -85,
+     "range_deg_max": 85,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg_min": -160,
+     "range_deg_max": 160,
+     "speed_dps": 180
+    }
+   ],
+   "reach_mm": 740,
+   "payload_kg": 3,
+   "mass_kg": 4.5,
+   "repeatability_mm": 0.1,
+   "voltage_V": 24,
+   "power_max_W": 500,
+   "interfaces": [
+    "Ethernet",
+    "Ubuntu"
+   ],
+   "open_source": "open_sw",
+   "field_src": {},
+   "price_route": "rfq",
+   "buy": "rfq"
+  },
+  {
+   "id": "techman_robot_tm5_900",
+   "name": "TM5-900",
+   "family": "TM5",
+   "vendor": "Techman Robot",
+   "country": "TW",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "sources": [
+    {
+     "url": "https://www.tm-robot.com/en/product/tm-ai-cobot-series/tm5-900",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "flags": [
+    "conflicts_with_earlier_drop_expected"
+   ],
+   "notes": "Maker page headline: reach 946 mm, payload 4 kg, weight 22 kg, IP54. Earlier drop had 900 mm and 22.6 kg.",
+   "reach_mm": 946,
+   "payload_kg": 4,
+   "mass_kg": 22,
+   "ip_rating": "IP54",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {}
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+  "values": {
+    "T_center_60s_C": 111.5195,
+    "T_surface_60s_C": 105.4168,
+    "t_to_60C_center_s": 524.331
+  },
+  "unit": {
+    "T_center_60s_C": "degC",
+    "T_surface_60s_C": "degC",
+    "t_to_60C_center_s": "s"
+  },
+  "method": "Route A (headline): exact eigenfunction series for a plane wall, insulated x=0, convective x=L: theta/theta_i = sum C_n exp(-zeta_n^2 Fo) cos(zeta_n x/L), zeta_n tan zeta_n = Bi, C_n = 4 sin zeta_n/(2 zeta_n + sin 2 zeta_n); Bi = hL/k = 0.15, alpha = k/(rho cp) = 4.914e-7 m^2/s, Fo(60 s) = 0.819. Eigenvalues by bracketed root-finding, crossing time by brentq on the series. Route B: Crank-Nicolson vertex-centred finite-difference march with ghost-node BCs, four grid/timestep levels (dx and dt refined together, dt ~ dx^2), crossing time by linear interpolation between steps. Headline is the series: exact and converged to machine precision at Fo=0.82; FD converges to it monotonically at 2nd order.",
+  "wall_s": 5.12,
+  "model": "claude-opus-5-5 (blind subagent of the claude-fable-5.1 orchestrator session)",
+  "convergence": {
+    "series_terms": "n = 1,2,4,10,50,200: one term already within 0.0007 degC; n>=2 identical to 1e-12 (higher modes decay as exp(-zeta^2*0.819))",
+    "fd_levels": [
+      {
+        "nx": 31,
+        "nt": 600,
+        "T0": 111.52048276383289,
+        "TL": 105.417588416338,
+        "t60": 524.330822994319
+      },
+      {
+        "nx": 61,
+        "nt": 2400,
+        "T0": 111.51976501160149,
+        "TL": 105.41702723747876,
+        "t60": 524.330699603242
+      },
+      {
+        "nx": 121,
+        "nt": 9600,
+        "T0": 111.5195855917964,
+        "TL": 105.41688693507623,
+        "t60": 524.3306689200103
+      },
+      {
+        "nx": 241,
+        "nt": 38400,
+        "T0": 111.51954073914835,
+        "TL": 105.41685186009293,
+        "t60": 524.3306613352545
+      }
+    ],
+    "route_disagreement": "finest FD (nx=241, nt=38400) minus series: center +1.50e-05 degC, surface +1.17e-05 degC, t60 +2.63e-06 s"
+  },
+  "assumptions": [
+    "constant properties",
+    "1-D, uniform initial 120 degC, step to ambient 25 degC with constant h at t=0",
+    "no radiation; back face perfectly insulated"
+  ]
+}

@@ -1,0 +1,30 @@
+source_class: paper
+title: "Measurement and Modelling of a Cycloidal Gearbox in Actuator with Permanent Magnet Synchronous Machine"
+authors: "V. Slapak, J. Ivan, K. Kyslan, M. Hric, F. Durovsky, D. Paulisin, M. Kocisko"
+venue: "Machines 2022, 10(5), 344 (open access)"
+doi: 10.3390/machines10050344
+url: https://doi.org/10.3390/machines10050344
+url_pdf_used: https://mdpi-res.com/d_attachment/machines/machines-10-00344/article_deploy/machines-10-00344.pdf
+accessed: 2026-11-08
+retrieved_by: claude
+geometry:
+  ratio: {number: 32, unit: "-", condition: "Table A1 'Gearbox ratio i = -32' (sign = reversed rotation)"}
+  pins_eccentricity_lubricant: {value: "not stated"}
+values:
+  motor_rated_voltage: {number: 560, unit: V, condition: "DC link"}
+  motor_rated_current: {number: 2.81, unit: A}
+  motor_phase_resistance: {number: 2.61, unit: Ohm}
+  motor_Ld_Lq: {number: 18.5, unit: mH}
+  motor_kt: {number: 1.25, unit: N*m/A}
+  pole_pairs: {number: 5, unit: "-"}
+  stiction_torque: {number: 0.2, unit: N*m, condition: "Table A4, breakaway speed 0.5 s^-1 (motor side, unverified side)"}
+  efficiency: {value: "four-quadrant efficiency points from -2000 to +2000 rpm in 100 rpm steps, 5 s torque steps, ~50 samples per point - ONLY IN FIGURE 4 (not digitised); efficiency -> 0 near zero torque due to stiction; >100% in generator mode by their definition"}
+test_method: "Siemens Sinamics S120 drives; Magtrol TF213 torque transducer (500 N*m, 0.1%) on DUT output; input torque inferred from motor current x kt (no input torque sensor)."
+notes: |
+  Real servo-actuator cycloid (ratio 32) with full motor parameters, but no reducer geometry and efficiency only as a scatter
+  plot. Not usable for B-004 without digitising Fig. 4 and without geometry. Kept as a third, low-geometry dataset showing
+  the stiction/light-load collapse. Confidence: medium for the tabulated motor values, low usefulness for benchmark.
+raw_quotes:
+  - "Torque constant k t 1.25 NmA-1"
+  - "Phase resistance R 2.61"
+  - "from -2000 rpm to 2000 rpm, with a 100 rpm step"

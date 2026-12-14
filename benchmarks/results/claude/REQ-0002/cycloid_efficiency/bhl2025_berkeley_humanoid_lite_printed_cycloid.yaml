@@ -1,0 +1,19 @@
+source_class: paper
+title: "Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot"
+venue: "arXiv:2504.17249v1 (RSS 2025 demo track per arXiv listing - venue unverified)"
+url: https://arxiv.org/html/2504.17249v1
+accessed: 2026-11-08
+retrieved_by: claude
+geometry: {value: "3D-printed PLA cycloidal reducer (housing, cycloid disc, shafts printed); ratio, pin count, pin diameter, eccentricity and lubricant NOT reported in the text"}
+values:
+  reducer_mechanical_efficiency: {number: 90, unit: "%", condition: "'approximately 90%' across most operating conditions; drops at high torque and velocity (heating). Curves only in Fig. 8"}
+  transmission_stiffness: {number: 319.49, unit: N*m/rad, condition: "6512 actuator, linear fit 4-10 N*m"}
+  backlash_max: {number: 0.0229, unit: rad, condition: "max over six fresh 6512 units; std 0.0042 rad"}
+  motor: {value: "6512 actuator: MAD Components M6C12 150KV; 5010 actuator: 5010 drone motor; B-G431B-ESC1 driver"}
+test_method: "Custom dynamometer: DUT in torque mode, second actuator in velocity mode as damper, two load cells, electrical power board; three speeds; 1 s hold per point; 60 h pendulum durability test."
+notes: |
+  Only a headline number for the reducer; no geometry -> not usable for B-004. Interesting as evidence that even a printed
+  PLA cycloid can reach ~90% at moderate load. Confidence: low-medium (single rounded number, figure not digitised).
+raw_quotes:
+  - "approximately 90%"
+  - "across most operating conditions"

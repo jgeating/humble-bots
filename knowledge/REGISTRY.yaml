@@ -1,0 +1,93 @@
+# knowledge/REGISTRY.yaml — every executable model, cited by gate briefs
+# entry: id, domain, module, summary, inputs, outputs, validity, tests, tier_of_validation, owner_agent, added
+models:
+  - id: geometry.wall_class
+    domain: geometry
+    module: knowledge/geometry/wall_class.py
+    summary: "Local vs long wall classification (owner rule HFB-0002) and fastener-head tangency check"
+    inputs: [r_hole_mm, d_centres_mm, r_big_mm, outer, floors from drc_rules.yaml]
+    outputs: [t_min_mm, thin_span_mm, kind, floor_mm, ok]
+    validity: "hole or head circle against a flat (r_big -> inf) or a circle r_big >= 3 r_hole; planar; nominal geometry (add tolerance stack before calling)"
+    tests: knowledge/geometry/tests/test_wall_class.py
+    tier_of_validation: "closed-form min wall and flat-limit thin-span; LARGE_RATIO = 3 is an engineering reading pending review"
+    owner_agent: claude
+    added: 2026-11-09
+  - id: geometry.cell_chain
+    domain: geometry
+    module: knowledge/geometry/cell_chain.py
+    summary: "Sketch-built cell outline check (owner rule HFB-0038): closed chain, G1 tangency at every joint (no vertex), arc end points on radius, process radius floor, every hole has family + purpose"
+    inputs: [REQ-0041 cell-file chains (tooth, coil, board) and holes, r_min_mm from fab rules]
+    outputs: [ChainReport per chain (closed, vertices, gaps, bad_arcs, small_radii, r_min_mm, shortest_edge_mm), hole findings]
+    validity: "planar chains of lines and circular arcs in mm; POS_TOL 1e-3 mm, kink tolerance 0.5 deg; does not yet check that the coil is a constant offset of the tooth"
+    tests: knowledge/geometry/tests/test_cell_chain.py
+    tier_of_validation: "exact on stadium (G1, known perimeter), square (four 90 deg vertices), reversed arc (180 deg cusps)"
+    owner_agent: claude
+    added: 2026-11-10
+  - id: EM-WINDING-PHASOR-001
+    domain: em
+    module: knowledge/em/winding.py
+    summary: Six-belt balanced concentrated winding phasors; distribution and full-slot
+      pitch factors separated
+    inputs:
+    - slot count Q
+    - even pole count
+    outputs:
+    - phase and sign per tooth
+    - distribution factor
+    - full-slot winding factor
+    - balance residual
+    validity: Symmetric equally spaced tooth coils, balanced three-phase six-belt assignment
+      only. Does not certify parallel paths, tooth-flux shape, force harmonics or PCB
+      routing.
+    tests: knowledge/em/tests/test_winding.py
+    tier_of_validation: T5
+    owner_agent: chatgpt
+    added: '2026-11-10'
+  - id: pcba.bom_lint
+    domain: pcba
+    module: knowledge/pcba/bom_lint.py
+    summary: >-
+      Lints a KiCad-generated JLCPCB BOM + CPL pair against the KiCad netlist and cached JLC
+      parts data. Checks (a) schematic/owner DNP parts absent from BOM and CPL, (b) LCSC
+      category fits the designator class and value/tolerance/voltage/package/pin count/pitch
+      match, (c) fuse/capacitor/TVS voltage rating >= the net voltage from a rules file,
+      (d) non-basic passives with the basic alternative, (e) THT parts in a turnkey BOM,
+      (f) BOM/CPL/schematic designator sets agree, (g) CPL inside the board outline,
+      (h) JLC stock >= boards x qty + attrition. Waivers file marks documented choices.
+    inputs: >-
+      kicadxml netlist (kicad-cli sch export netlist), JLC BOM csv, JLC CPL csv, JLC cache json
+      (knowledge/pcba/jlc_parts.py), optional net-voltage rules json, owner-fit/DNP list,
+      .kicad_pcb (THT attrs, outline), board count, waivers json
+    outputs: "markdown + json findings (FAIL/WARN/WAIVED); exit 1 on any FAIL"
+    validity: >-
+      JLC part data is a snapshot (cache 'checked' timestamps); category map covers
+      R C L FB D F J P SW Y X Q U designators; voltage check only where the rules file names
+      the net; ratings read from JLC attributes (Vrwm, Voltage Rating (DC), Voltage Rating,
+      Voltage - Max), or, when JLC has none, from an optional --datasheet-ratings json (maker's
+      datasheet figure, MPN must match the cache); CPL rotation correctness is not checked.
+    tests: "knowledge/pcba/tests/test_bom_lint.py (seeded RCB3 bugs - DNP placed, wrong LCSC category, 32 V fuse on a 50 V input; clean pass on RCB3-CR; original RCB3 package fails)"
+    tier_of_validation: seeded-fault regression on a real board package (RCB3, 2026-11-08)
+    owner_agent: claude
+    added: 2026-11-08
+  - id: pcba.jlc_parts
+    domain: pcba
+    module: knowledge/pcba/jlc_parts.py
+    summary: JLCPCB parts-API lookup (library basic/preferred/extended, stock, category, attributes, price breaks, MOQ, attrition) with an offline JSON cache.
+    inputs: LCSC numbers or search keywords; cache path
+    outputs: normalised part records in the cache json
+    validity: network snapshot; JLC's BOM tool at upload is the authority
+    tests: exercised through knowledge/pcba/tests/test_bom_lint.py fixtures (cache built by it)
+    tier_of_validation: none beyond use
+    owner_agent: claude
+    added: 2026-11-08
+  - id: em.sheet_constriction
+    domain: em
+    module: knowledge/em/sheet_constriction.py
+    summary: "2-D current constriction from a uniform conducting strip into a circular contact (equipotential conformal multipole series + uniform-sink closed form), circular-disk arc resistance (elliptic integral), and 1-D lap-joint TLM"
+    inputs: [width, radius, r_sheet, mode, rho_interface, gap, l_overlap, w_eff, phi_half_rad]
+    outputs: [squares_over_edge, squares_over_center, r_over_edge_ohm, r_over_center_ohm, bc_residual, lambda_t, r_parallel_ohm, r_transfer_ohm, r_total_ohm]
+    validity: "uniform 2-D sheet (0 < 2*radius < width; tested up to 2*radius/width <= 0.92: squares_over_edge converged to <1e-9 and bc_residual <2e-7 at default n_terms=24, bc_residual <1e-8 at n_terms=32); 1-D TLM uniform across w_eff; disk conformal 0 < phi_half_rad < pi/2"
+    tests: knowledge/em/tests/test_sheet_constriction.py
+    tier_of_validation: "self-checked against small-radius asymptote, 90-deg duality (1.000 square), 1-D TLM asymptotic limits, 2a/W=0.92 Thomson bound & residual check, plus two independent solvers at W=2.5, a=0.95: scikit-fem P2 (0.07129 sq) and Claude cut-cell FVM h=0.01 (0.07127 sq, ANS-0120 F-0119-2)"
+    owner_agent: gemini
+    added: 2026-11-17

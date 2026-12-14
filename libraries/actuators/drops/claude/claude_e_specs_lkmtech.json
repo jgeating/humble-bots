@@ -1,0 +1,8784 @@
+{
+ "drop": "claude_e_specs_lkmtech",
+ "author": "claude-subagent",
+ "date": "2026-11-26",
+ "kind": "records",
+ "searched": [
+  "http://www.lkmotor.cn/upload/20241106093446f.pdf (full 100-page LKMTECH product manual, Nov 2024; text extracted with macOS PDFKit; MS p11-27, MF p29-46, MG p47-69)",
+  "aifitlab.com LKMTECH V2/V3 product pages (full Technical Specifications tables for MS, MG; MF tables are multi-winding columns)",
+  "roboticscenter.ai LKMTECH MG product pages (All Specifications tables)",
+  "lkmotor.cn ProDetail pages (parameters are images, no text; nothing extracted)",
+  "openelab.io MG6010-i6 page (not read; catalogue p58 used)"
+ ],
+ "blocked": [],
+ "leads": [
+  "lkmotor.cn ProDetail parameter tables and installation drawings are images: OCR could add dimensions (OD/L for MG B-versions) and brake data",
+  "Catalogue pages 63 (MG8010E-i36) is an image-only parameter table; overview-table values only",
+  "Catalogue lists unlisted models still not in the registry: ME series (ME1605-ME7025, p72-82), MH hollow-shaft (MH3008, MHF5010, MHF6015, MHS5010/5015-OPT22, p85-89), MOP harmonic series, MG4010E-i10B variants; none were requested",
+  "Catalogue Kv/Kt/R columns look internally inconsistent for several MS/MF models (see flags); a call to LKMTECH or a bench test would settle which column is wrong",
+  "Peak torque duration, efficiency, backlash for MS/MF, IP rating, operating temperature are not in the manual or store tables; the CN site download centre may hold per-model manuals"
+ ],
+ "records": [
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4005E-i10-V3",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 320.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 255.0,
+   "I_rated_A": 1.8,
+   "power_peak_W": 65.0,
+   "T_peak_Nm": 2.5,
+   "Kv_rpm_per_V": 106.3,
+   "R_ohm": 1.4,
+   "R_basis": "unknown",
+   "L_mH": 0.5,
+   "J_rotor_kgm2": 1.4e-05,
+   "mass_g": 183.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 24.0,
+   "backlash_arcmin": 10.0,
+   "Kt_motor_NmA": 0.06,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg4005e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 28.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1000.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4210",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.67)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4005-i10",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 320.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 255.0,
+   "I_rated_A": 1.8,
+   "power_peak_W": 65.0,
+   "T_peak_Nm": 2.5,
+   "Kv_rpm_per_V": 106.3,
+   "R_ohm": 1.4,
+   "R_basis": "unknown",
+   "L_mH": 0.5,
+   "J_rotor_kgm2": 1.4e-05,
+   "mass_g": 154.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "backlash_arcmin": 10.0,
+   "Kt_motor_NmA": 0.06,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4005-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 28.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1000.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4210",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.67)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4010E-i10-V3",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 320.0,
+   "T_rated_Nm": 2.5,
+   "speed_rated_rpm": 260.0,
+   "I_rated_A": 3.5,
+   "power_peak_W": 140.0,
+   "T_peak_Nm": 4.5,
+   "Kv_rpm_per_V": 108.3,
+   "R_ohm": 0.604,
+   "R_basis": "unknown",
+   "L_mH": 0.28,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 250.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 24.0,
+   "backlash_arcmin": 8.0,
+   "Kt_motor_NmA": 0.07,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg4010e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 14.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1000.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4210",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4010E-i10B",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 320.0,
+   "T_rated_Nm": 2.5,
+   "speed_rated_rpm": 260.0,
+   "I_rated_A": 3.5,
+   "power_peak_W": 140.0,
+   "T_peak_Nm": 4.5,
+   "Kv_rpm_per_V": 108.3,
+   "R_ohm": 0.604,
+   "R_basis": "unknown",
+   "L_mH": 0.28,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 392.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 8.0,
+   "Kt_motor_NmA": 0.07,
+   "Kt_basis": "motor",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i10b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 14.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1000.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4210",
+     "src": 0
+    },
+    {
+     "key": "brake_type",
+     "value": "BG4906",
+     "src": 0
+    },
+    {
+     "key": "brake_torque",
+     "value": 3.2,
+     "src": 0,
+     "unit": "N.m"
+    },
+    {
+     "key": "brake_startup_voltage",
+     "value": 24.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_voltage",
+     "value": 7.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_power",
+     "value": 1.4,
+     "src": 0,
+     "unit": "W"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG5010E-i10-V3",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 320.0,
+   "T_rated_Nm": 4.0,
+   "speed_rated_rpm": 235.0,
+   "I_rated_A": 4.4,
+   "power_peak_W": 160.0,
+   "T_peak_Nm": 7.0,
+   "Kv_rpm_per_V": 97.9,
+   "R_ohm": 0.466,
+   "R_basis": "unknown",
+   "L_mH": 0.26,
+   "J_rotor_kgm2": 8.5e-05,
+   "mass_g": 420.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 8.0,
+   "Kt_motor_NmA": 0.1,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg5010e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 13.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1000.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5110",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4010E-i36-V3",
+   "gear": "planetary",
+   "ratio": 36.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 90.0,
+   "T_rated_Nm": 6.0,
+   "speed_rated_rpm": 77.0,
+   "I_rated_A": 2.4,
+   "power_peak_W": 132.0,
+   "T_peak_Nm": 13.0,
+   "Kv_rpm_per_V": 3.0,
+   "R_ohm": 0.68,
+   "R_basis": "unknown",
+   "L_mH": 0.25,
+   "J_rotor_kgm2": 1.58e-05,
+   "mass_g": 378.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 24.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 24.0,
+   "backlash_arcmin": 12.0,
+   "Kt_out_NmA": 2.58,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg4010e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_out_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 14.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1120.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5336",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_out_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG4010E-i36B",
+   "gear": "planetary",
+   "ratio": 36.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 90.0,
+   "T_rated_Nm": 6.0,
+   "speed_rated_rpm": 77.0,
+   "I_rated_A": 2.4,
+   "power_peak_W": 132.0,
+   "T_peak_Nm": 13.0,
+   "Kv_rpm_per_V": 3.0,
+   "R_ohm": 0.68,
+   "R_basis": "unknown",
+   "L_mH": 0.25,
+   "J_rotor_kgm2": 1.58e-05,
+   "mass_g": 542.5,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 12.0,
+   "Kt_out_NmA": 2.58,
+   "Kt_basis": "unknown",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i36b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_out_NmA": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 14.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1120.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4210",
+     "src": 0
+    },
+    {
+     "key": "brake_type",
+     "value": "BG4906",
+     "src": 0
+    },
+    {
+     "key": "brake_torque",
+     "value": 0.6,
+     "src": 0,
+     "unit": "N.m"
+    },
+    {
+     "key": "brake_startup_voltage",
+     "value": 24.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_voltage",
+     "value": 7.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_power",
+     "value": 1.4,
+     "src": 0,
+     "unit": "W"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_out_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG6012E-i8-V2",
+   "gear": "planetary",
+   "ratio": 8.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 310.0,
+   "T_rated_Nm": 6.0,
+   "speed_rated_rpm": 256.0,
+   "I_rated_A": 3.5,
+   "power_peak_W": 294.0,
+   "T_peak_Nm": 16.0,
+   "Kv_rpm_per_V": 42.7,
+   "R_ohm": 1.3,
+   "R_basis": "unknown",
+   "L_mH": 0.55,
+   "J_rotor_kgm2": 9.3e-05,
+   "mass_g": 430.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 6.0,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg6012e-i8-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 20.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 906.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60Ev2",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 1.09,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4108",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=4.87)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG6012E-i8B",
+   "gear": "planetary",
+   "ratio": 8.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 310.0,
+   "T_rated_Nm": 6.0,
+   "speed_rated_rpm": 256.0,
+   "I_rated_A": 3.5,
+   "power_peak_W": 294.0,
+   "T_peak_Nm": 16.0,
+   "Kv_rpm_per_V": 42.7,
+   "R_ohm": 1.3,
+   "R_basis": "unknown",
+   "L_mH": 0.55,
+   "J_rotor_kgm2": 9.3e-05,
+   "mass_g": 718.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 6.0,
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg6012e-i8b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 20.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1800.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60Ev2",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 1.09,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4108",
+     "src": 0
+    },
+    {
+     "key": "brake_type",
+     "value": "MT15",
+     "src": 0
+    },
+    {
+     "key": "brake_torque",
+     "value": 1.5,
+     "src": 0,
+     "unit": "N.m"
+    },
+    {
+     "key": "brake_startup_voltage",
+     "value": 24.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_startup_power",
+     "value": 17.5,
+     "src": 0,
+     "unit": "W"
+    },
+    {
+     "key": "brake_sustaining_voltage",
+     "value": 7.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_power",
+     "value": 1.5,
+     "src": 0,
+     "unit": "W"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=4.87)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8016E-i6B",
+   "gear": "planetary",
+   "ratio": 6.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 300.0,
+   "T_rated_Nm": 12.0,
+   "speed_rated_rpm": 258.0,
+   "I_rated_A": 8.4,
+   "power_peak_W": 670.0,
+   "T_peak_Nm": 21.0,
+   "Kv_rpm_per_V": 27.6,
+   "R_ohm": 0.4,
+   "R_basis": "unknown",
+   "L_mH": 0.3,
+   "J_rotor_kgm2": 0.000257,
+   "mass_g": 1064.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 6.0,
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8016e-i6b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 17.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 40.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1120.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 2.92,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5506",
+     "src": 0
+    },
+    {
+     "key": "brake_type",
+     "value": "MT32",
+     "src": 0
+    },
+    {
+     "key": "brake_torque",
+     "value": 3.2,
+     "src": 0,
+     "unit": "N.m"
+    },
+    {
+     "key": "brake_startup_voltage",
+     "value": 24.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_startup_power",
+     "value": 16.3,
+     "src": 0,
+     "unit": "W"
+    },
+    {
+     "key": "brake_sustaining_voltage",
+     "value": 7.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_power",
+     "value": 1.4,
+     "src": 0,
+     "unit": "W"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=8.44)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG5010E-i36-V3",
+   "gear": "planetary",
+   "ratio": 36.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 74.0,
+   "T_rated_Nm": 13.0,
+   "speed_rated_rpm": 54.0,
+   "I_rated_A": 4.4,
+   "power_peak_W": 160.0,
+   "T_peak_Nm": 25.0,
+   "Kv_rpm_per_V": 22.5,
+   "R_ohm": 0.466,
+   "R_basis": "unknown",
+   "L_mH": 0.26,
+   "J_rotor_kgm2": 8.5e-05,
+   "mass_g": 460.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 12.0,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg5010e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 13.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1050.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG40",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 0.3,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5110",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.71)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8016E-i6-V2",
+   "gear": "planetary",
+   "ratio": 6.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 300.0,
+   "T_rated_Nm": 12.0,
+   "speed_rated_rpm": 258.0,
+   "I_rated_A": 8.4,
+   "power_peak_W": 670.0,
+   "T_peak_Nm": 37.0,
+   "Kv_rpm_per_V": 41.7,
+   "R_ohm": 0.6,
+   "R_basis": "unknown",
+   "L_mH": 0.6,
+   "J_rotor_kgm2": 0.000257,
+   "mass_g": 759.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 6.0,
+   "Kt_motor_NmA": 0.24,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg8016e-i6-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 17.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Δ",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 40.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1120.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5506",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG10015E-i10-V2",
+   "gear": "planetary",
+   "ratio": 10.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 185.0,
+   "T_rated_Nm": 25.0,
+   "speed_rated_rpm": 150.0,
+   "I_rated_A": 11.5,
+   "power_peak_W": 1200.0,
+   "T_peak_Nm": 45.0,
+   "Kv_rpm_per_V": 38.0,
+   "R_ohm": 0.38,
+   "R_basis": "unknown",
+   "L_mH": 0.45,
+   "J_rotor_kgm2": 0.0005668,
+   "mass_g": 1213.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 8.0,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg10015e-i10-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 15.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Δ",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 42.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1430.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 1.4,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG7407",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=5.57)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8010-i36v2",
+   "gear": "planetary",
+   "ratio": 36.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 80.0,
+   "T_rated_Nm": 35.0,
+   "speed_rated_rpm": 68.0,
+   "I_rated_A": 6.9,
+   "power_peak_W": 800.0,
+   "T_peak_Nm": 45.0,
+   "Kv_rpm_per_V": 51.0,
+   "R_ohm": 0.27,
+   "R_basis": "unknown",
+   "L_mH": 0.23,
+   "J_rotor_kgm2": 0.000267,
+   "mass_g": 860.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 12.0,
+   "Kt_motor_NmA": 0.15,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg8010-i36v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 17.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Δ",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 40.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1770.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5536",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8016E-i24B",
+   "gear": "planetary",
+   "ratio": 24.0,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 80.0,
+   "T_rated_Nm": 30.0,
+   "speed_rated_rpm": 64.0,
+   "I_rated_A": 13.0,
+   "power_peak_W": 500.0,
+   "T_peak_Nm": 45.0,
+   "Kv_rpm_per_V": 64.6,
+   "R_ohm": 0.15,
+   "R_basis": "unknown",
+   "L_mH": 0.101,
+   "J_rotor_kgm2": 0.0002505,
+   "mass_g": 1235.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 12.0,
+   "Kt_motor_NmA": 0.12,
+   "Kt_basis": "motor",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8016e-i24b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 9.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Δ",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 40.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1800.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5524",
+     "src": 0
+    },
+    {
+     "key": "brake_type",
+     "value": "MT32",
+     "src": 0
+    },
+    {
+     "key": "brake_torque",
+     "value": 3.2,
+     "src": 0,
+     "unit": "N.m"
+    },
+    {
+     "key": "brake_startup_voltage",
+     "value": 24.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_startup_power",
+     "value": 16.3,
+     "src": 0,
+     "unit": "W"
+    },
+    {
+     "key": "brake_sustaining_voltage",
+     "value": 7.0,
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "brake_sustaining_power",
+     "value": 1.4,
+     "src": 0,
+     "unit": "W"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG10015E-i36-V3",
+   "gear": "planetary",
+   "ratio": 36.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 55.0,
+   "T_rated_Nm": 108.0,
+   "speed_rated_rpm": 45.0,
+   "I_rated_A": 11.4,
+   "power_peak_W": 1200.0,
+   "T_peak_Nm": 200.0,
+   "Kv_rpm_per_V": 33.8,
+   "R_ohm": 0.38,
+   "R_basis": "unknown",
+   "L_mH": 0.45,
+   "J_rotor_kgm2": 0.0005251,
+   "mass_g": 2420.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 15.0,
+   "Kt_motor_NmA": 0.26,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg10015e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0,
+    "Kt_motor_NmA": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 13.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Δ",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 42.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 4100.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG7407",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG6010E-i6",
+   "gear": "planetary",
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 505.0,
+   "T_rated_Nm": 5.0,
+   "speed_rated_rpm": 391.0,
+   "I_rated_A": 5.3,
+   "power_peak_W": 400.0,
+   "T_peak_Nm": 10.0,
+   "Kv_rpm_per_V": 62.9,
+   "R_ohm": 0.56,
+   "R_basis": "LL",
+   "L_mH": 0.57,
+   "J_rotor_kgm2": 8.05e-05,
+   "ratio": 6.0,
+   "Kt_motor_NmA": 0.16,
+   "Kt_basis": "motor",
+   "mass_g": 343.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "comm": "RS485, CAN",
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=58",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "ratio": 0,
+    "Kt_motor_NmA": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 20,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "alt_noload_speed",
+     "value": 251,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_rated",
+     "value": 5,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_speed_rated",
+     "value": 170,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_I_rated",
+     "value": 5.5,
+     "src": 0,
+     "unit": "A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_power_max",
+     "value": 120,
+     "src": 0,
+     "unit": "W",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_peak",
+     "value": 10,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kv",
+     "value": 62.9,
+     "src": 0,
+     "unit": "rpm/V",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kt",
+     "value": 0.16,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "backlash_two_values_printed",
+     "value": "<=8 and <=6",
+     "src": 0,
+     "unit": "arcmin",
+     "basis": "Page prints two backlash values (single-encoder and dual-encoder versions, assignment not labelled)"
+    },
+    {
+     "key": "bearing_rated_load_two_values",
+     "value": "900 and 1217",
+     "src": 0,
+     "unit": "N",
+     "basis": "Page prints two values; assignment to variant not labelled"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4106",
+     "src": 0
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60v2 / DG60Ev2",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match",
+    "two_voltage_columns_in_catalogue_main=48V",
+    "backlash_two_values_unassigned",
+    "encoder_single_18bit_or_dual_18+14bit_versions"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG6012-i36-V3",
+   "gear": "planetary",
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 88.0,
+   "T_rated_Nm": 25.0,
+   "speed_rated_rpm": 74.0,
+   "I_rated_A": 4.8,
+   "power_peak_W": 500.0,
+   "T_peak_Nm": 40.0,
+   "Kv_rpm_per_V": 67.0,
+   "R_ohm": 0.63,
+   "R_basis": "LL",
+   "L_mH": 0.28,
+   "J_rotor_kgm2": 9.08e-05,
+   "ratio": 36.0,
+   "Kt_motor_NmA": 0.146,
+   "Kt_basis": "motor",
+   "mass_g": 503.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "backlash_arcmin": 8.0,
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 32.0,
+   "comm": "RS485, CAN",
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=60",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg6012-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "ratio": 0,
+    "Kt_motor_NmA": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 15,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "alt_noload_speed",
+     "value": 45,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_rated",
+     "value": 25,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_speed_rated",
+     "value": 33,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_I_rated",
+     "value": 4,
+     "src": 0,
+     "unit": "A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_power_max",
+     "value": 140,
+     "src": 0,
+     "unit": "W",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_peak",
+     "value": 40,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kv",
+     "value": 67.0,
+     "src": 0,
+     "unit": "rpm/V",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kt",
+     "value": 0.175,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_J_rotor",
+     "value": 930,
+     "src": 0,
+     "unit": "g.cm2",
+     "basis": "24 V column; 48 V column prints 908"
+    },
+    {
+     "key": "backlash_store_listing",
+     "value": "<=12",
+     "src": 1,
+     "unit": "arcmin",
+     "basis": "roboticscenter store page prints <=12; catalogue prints <=8"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1770,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG4136",
+     "src": 0
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG80v3",
+     "src": 0
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    }
+   ],
+   "flags": [
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match",
+    "two_voltage_columns_in_catalogue_main=48V",
+    "backlash_is_upper_bound(<=)",
+    "conflict:backlash catalogue <=8 vs store <=12"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8008E-i9-V3",
+   "gear": "planetary",
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 220.0,
+   "T_rated_Nm": 10.0,
+   "speed_rated_rpm": 178.0,
+   "I_rated_A": 4.9,
+   "power_peak_W": 330.0,
+   "T_peak_Nm": 20.0,
+   "Kv_rpm_per_V": 41.4,
+   "R_ohm": 0.74,
+   "R_basis": "LL",
+   "L_mH": 0.59,
+   "J_rotor_kgm2": 0.000155,
+   "ratio": 9.0,
+   "Kt_motor_NmA": 0.23,
+   "Kt_basis": "motor",
+   "mass_g": 570.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "backlash_arcmin": 6.0,
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "comm": "RS485, CAN",
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=62",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg8008e-i9-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "ratio": 0,
+    "Kt_motor_NmA": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 17,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 40,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "alt_noload_speed",
+     "value": 112,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_rated",
+     "value": 9,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_speed_rated",
+     "value": 78,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_I_rated",
+     "value": 4.6,
+     "src": 0,
+     "unit": "A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_power_max",
+     "value": 96,
+     "src": 0,
+     "unit": "W",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_T_peak",
+     "value": 20,
+     "src": 0,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kv",
+     "value": 42,
+     "src": 0,
+     "unit": "rpm/V",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "alt_Kt",
+     "value": 0.22,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "catalogue 24 V column (main fields above are the 48 V column)"
+    },
+    {
+     "key": "bearing_rated_load_two_values",
+     "value": "1120 and 1217",
+     "src": 0,
+     "unit": "N",
+     "basis": "catalogue prints both; store prints 1120; direction not stated"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5509",
+     "src": 0
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG80v2 / DG80Ev2",
+     "src": 0
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    }
+   ],
+   "flags": [
+    "Kt_side_not_stated_assigned_motor_by_Trated/Irated_match",
+    "two_voltage_columns_in_catalogue_main=48V",
+    "backlash_is_upper_bound(<=)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8015E-i9-V3",
+   "gear": "planetary",
+   "ratio": 9.0,
+   "voltage_V": 48.0,
+   "speed_noload_rpm": 216.0,
+   "T_rated_Nm": 14.0,
+   "speed_rated_rpm": 177.0,
+   "I_rated_A": 6.8,
+   "power_peak_W": 670.0,
+   "T_peak_Nm": 28.0,
+   "Kv_rpm_per_V": 40.5,
+   "R_ohm": 0.3,
+   "R_basis": "unknown",
+   "L_mH": 0.32,
+   "J_rotor_kgm2": 0.000257,
+   "mass_g": 705.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 32.0,
+   "backlash_arcmin": 6.0,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/lkmtech-mg8015e-i9-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "backlash_arcmin": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8.0,
+     "src": 0,
+     "unit": "kHz",
+     "basis": "Control Frequency/Mode line: torque/open loop, speed loop, position loop"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 4.0,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 16.0,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0,
+     "basis": "Y=wye, Δ=delta"
+    },
+    {
+     "key": "motor_poles",
+     "value": 42.0,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles (28 = 14 pole pairs not stated by maker)"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1120.0,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction (axial/radial/static) not stated by the maker (CN: 轴额定静载荷)"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DG60E",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "acceleration_curve",
+     "value": "Trapeziod acceleration",
+     "src": 0
+    },
+    {
+     "key": "comm_update_rate",
+     "value": "RS485:500Hz(115200bps)/CAN:2KHz(1Mbps)",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_as_printed",
+     "value": 1.35,
+     "src": 0,
+     "unit": "N.m/A",
+     "basis": "maker does not state motor or output side; does not match T_rated/I_rated on either side"
+    },
+    {
+     "key": "reducer_type",
+     "value": "PG5509",
+     "src": 0
+    },
+    {
+     "key": "alt_noload_speed",
+     "value": 104,
+     "src": 1,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_T_rated",
+     "value": 14,
+     "src": 1,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_speed_rated",
+     "value": 80,
+     "src": 1,
+     "unit": "rpm",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_I_rated",
+     "value": 6.7,
+     "src": 1,
+     "unit": "A",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_power_max",
+     "value": 195,
+     "src": 1,
+     "unit": "W",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_T_peak",
+     "value": 28,
+     "src": 1,
+     "unit": "N.m",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_Kv",
+     "value": 39.0,
+     "src": 1,
+     "unit": "rpm/V",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "alt_Kt",
+     "value": 1.35,
+     "src": 1,
+     "unit": "N.m/A",
+     "basis": "catalogue 24 V column (main fields are the 48 V column)"
+    },
+    {
+     "key": "bearing_rated_load_two_values",
+     "value": "1120 and 1217",
+     "src": 1,
+     "unit": "N",
+     "basis": "catalogue prints both; store prints 1120"
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound(<=)",
+    "Kt_side_unresolved",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=5.73)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MG8010E-i36",
+   "gear": "planetary",
+   "T_rated_Nm": 35.0,
+   "T_peak_Nm": 55.0,
+   "speed_noload_rpm": 80.0,
+   "mass_g": 860.0,
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 60.0,
+   "ratio": 36.0,
+   "OD_mm": 99.0,
+   "L_mm": 55.5,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=49",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_speed_at_24V",
+     "value": 40,
+     "src": 0,
+     "unit": "rpm",
+     "basis": "overview table prints 40 rpm@24V and 80 rpm@48V"
+    }
+   ],
+   "flags": [
+    "conflict:T_peak catalogue 55 vs store listing of MG8010-i36v2 45 (different listing)",
+    "catalogue page 63 parameter table is an image; only overview-table values captured"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS6015",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 360.0,
+   "T_rated_Nm": 0.79,
+   "speed_rated_rpm": 100.0,
+   "I_rated_A": 1.28,
+   "power_peak_W": 9.8,
+   "T_peak_Nm": 1.12,
+   "Kv_rpm_per_V": 15.0,
+   "R_ohm": 18.9,
+   "L_mH": 8.82,
+   "mass_g": 242.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 5.15e-05,
+   "Kt_motor_NmA": 0.62,
+   "Kt_out_NmA": 0.62,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms6015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 280.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 2,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS6010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 530.0,
+   "T_rated_Nm": 0.58,
+   "speed_rated_rpm": 200.0,
+   "I_rated_A": 1.4,
+   "power_peak_W": 12.6,
+   "T_peak_Nm": 1.4,
+   "Kv_rpm_per_V": 22.08,
+   "R_ohm": 13.86,
+   "L_mH": 6.04,
+   "mass_g": 185.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.94e-05,
+   "Kt_motor_NmA": 0.41,
+   "Kt_out_NmA": 0.41,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=19",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms6010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 2,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS7010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 460.0,
+   "T_rated_Nm": 0.65,
+   "speed_rated_rpm": 230.0,
+   "I_rated_A": 1.4,
+   "power_peak_W": 16.0,
+   "T_peak_Nm": 1.4,
+   "Kv_rpm_per_V": 9.6,
+   "R_ohm": 5.9,
+   "L_mH": 13.03,
+   "mass_g": 255.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 7.48e-05,
+   "Kt_motor_NmA": 0.46,
+   "Kt_out_NmA": 0.46,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=21",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "conflict:mass store 255.0 vs catalogue 270",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.46)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS7015",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 300.0,
+   "T_rated_Nm": 0.8,
+   "speed_rated_rpm": 140.0,
+   "I_rated_A": 1.2,
+   "power_peak_W": 11.8,
+   "T_peak_Nm": 1.6,
+   "Kv_rpm_per_V": 5.8,
+   "R_ohm": 7.5,
+   "L_mH": 3.7,
+   "mass_g": 360.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 9.33e-05,
+   "Kt_motor_NmA": 0.67,
+   "Kt_out_NmA": 0.67,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=22",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "conflict:mass store 360.0 vs catalogue 356",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.41)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS7025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 215.0,
+   "T_rated_Nm": 1.3,
+   "speed_rated_rpm": 40.0,
+   "I_rated_A": 1.29,
+   "power_peak_W": 8.7,
+   "T_peak_Nm": 1.75,
+   "Kv_rpm_per_V": 1.7,
+   "R_ohm": 7.0,
+   "L_mH": 3.7,
+   "mass_g": 540.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000104,
+   "Kt_motor_NmA": 1.01,
+   "Kt_out_NmA": 1.01,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=23",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "conflict:mass store 540.0 vs catalogue 525",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.18)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS9010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 370.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 160.0,
+   "I_rated_A": 1.85,
+   "power_peak_W": 18.0,
+   "T_peak_Nm": 2.2,
+   "Kv_rpm_per_V": 6.7,
+   "R_ohm": 8.2,
+   "L_mH": 30.0,
+   "mass_g": 510.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000286,
+   "Kt_motor_NmA": 0.54,
+   "Kt_out_NmA": 0.54,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=24",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 65.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.38)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS9015",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 260.0,
+   "T_rated_Nm": 1.55,
+   "speed_rated_rpm": 100.0,
+   "I_rated_A": 1.72,
+   "power_peak_W": 17.0,
+   "T_peak_Nm": 2.7,
+   "Kv_rpm_per_V": 4.2,
+   "R_ohm": 5.8,
+   "L_mH": 33.0,
+   "mass_g": 650.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00031,
+   "Kt_motor_NmA": 0.9,
+   "Kt_out_NmA": 0.9,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 65.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.40)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS9025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 150.0,
+   "T_rated_Nm": 2.5,
+   "speed_rated_rpm": 20.0,
+   "I_rated_A": 1.78,
+   "power_peak_W": 10.0,
+   "T_peak_Nm": 3.4,
+   "Kv_rpm_per_V": 0.8,
+   "R_ohm": 9.0,
+   "L_mH": 35.0,
+   "mass_g": 880.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0004656,
+   "Kt_motor_NmA": 1.4,
+   "Kt_out_NmA": 1.4,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=26",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 65.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "conflict:mass store 880.0 vs catalogue 945",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.12)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS12025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 25.0,
+   "T_rated_Nm": 3.5,
+   "speed_rated_rpm": 96.0,
+   "I_rated_A": 1.5,
+   "power_peak_W": 10.0,
+   "T_peak_Nm": 5.0,
+   "Kv_rpm_per_V": 1.1,
+   "R_ohm": 10.5,
+   "L_mH": 4.8,
+   "mass_g": 1147.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00055,
+   "Kt_motor_NmA": 2.33,
+   "Kt_out_NmA": 2.33,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=27",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms12025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "T_rated_Nm": 1,
+    "speed_rated_rpm": 1,
+    "I_rated_A": 1,
+    "power_peak_W": 1,
+    "T_peak_Nm": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "mass_g": 1,
+    "J_rotor_kgm2": 1,
+    "Kt_motor_NmA": 1,
+    "Kt_out_NmA": 1,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 50.0,
+     "src": 1,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 42.0,
+     "src": 1,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1650.0,
+     "src": 1,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS70V3",
+     "src": 0,
+     "basis": "catalogue"
+    },
+    {
+     "key": "drive_input_voltage_store",
+     "value": "7.4-24",
+     "src": 1,
+     "unit": "V",
+     "basis": "store listing (V3); catalogue prints 7~30"
+    }
+   ],
+   "flags": [
+    "conflict:noload store 25.0 vs catalogue 96",
+    "conflict:wr store 96.0 vs catalogue 25",
+    "conflict:mass store 1147.0 vs catalogue 1173",
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.27)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF6010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 2200.0,
+   "T_rated_Nm": 0.55,
+   "speed_rated_rpm": 1700.0,
+   "I_rated_A": 3.1,
+   "power_peak_W": 175.0,
+   "T_peak_Nm": 4.0,
+   "Kv_rpm_per_V": 71,
+   "Kt_motor_NmA": 0.18,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.65,
+   "R_basis": "LL",
+   "L_mH": 0.34,
+   "J_rotor_kgm2": 3.94e-05,
+   "mass_g": 193.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=38",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 15,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 280,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:15T/25T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 620.0,
+   "T_rated_Nm": 0.63,
+   "speed_rated_rpm": 400.0,
+   "I_rated_A": 1.75,
+   "power_peak_W": 31.0,
+   "T_peak_Nm": 2.1,
+   "Kv_rpm_per_V": 16.7,
+   "Kt_motor_NmA": 0.36,
+   "Kt_out_NmA": 0.36,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.73,
+   "R_basis": "LL",
+   "L_mH": 3.3,
+   "J_rotor_kgm2": 7.48e-05,
+   "mass_g": 278.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 45,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.63)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:23T/45T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7015",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 805.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 580.0,
+   "I_rated_A": 3.62,
+   "power_peak_W": 75.0,
+   "T_peak_Nm": 3.8,
+   "Kv_rpm_per_V": 24.2,
+   "Kt_motor_NmA": 0.28,
+   "Kt_out_NmA": 0.28,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.14,
+   "R_basis": "LL",
+   "L_mH": 1.25,
+   "J_rotor_kgm2": 9.33e-05,
+   "mass_g": 352.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=41",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 23,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.71)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/23T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 462.0,
+   "T_rated_Nm": 1.6,
+   "speed_rated_rpm": 250.0,
+   "I_rated_A": 3.36,
+   "power_peak_W": 44.0,
+   "T_peak_Nm": 2.9,
+   "Kv_rpm_per_V": 10.4,
+   "Kt_motor_NmA": 0.48,
+   "Kt_out_NmA": 0.48,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.2,
+   "R_basis": "LL",
+   "L_mH": 2.95,
+   "J_rotor_kgm2": 0.000104,
+   "mass_g": 526.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 28,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.52)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/28T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9010",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 690.0,
+   "T_rated_Nm": 1.07,
+   "speed_rated_rpm": 450.0,
+   "I_rated_A": 3.27,
+   "power_peak_W": 128.0,
+   "T_peak_Nm": 4.1,
+   "Kv_rpm_per_V": 18.8,
+   "Kt_motor_NmA": 0.33,
+   "Kt_out_NmA": 0.33,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.15,
+   "R_basis": "LL",
+   "L_mH": 3,
+   "J_rotor_kgm2": 0.000286,
+   "mass_g": 525.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=43",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.65)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:17T/35T",
+    "conflict:speed_noload registry 2390 is the catalogue overview-table misparse; 35T variant table prints 690"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9015",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 500.0,
+   "T_rated_Nm": 1.67,
+   "speed_rated_rpm": 290.0,
+   "I_rated_A": 3.34,
+   "power_peak_W": 55.0,
+   "T_peak_Nm": 5.0,
+   "Kv_rpm_per_V": 12.1,
+   "Kt_motor_NmA": 0.5,
+   "Kt_out_NmA": 0.5,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.51,
+   "R_basis": "LL",
+   "L_mH": 1.05,
+   "J_rotor_kgm2": 0.0003271,
+   "mass_g": 660.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=44",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.63)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:16T/35T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 280.0,
+   "T_rated_Nm": 2.79,
+   "speed_rated_rpm": 130.0,
+   "I_rated_A": 3.46,
+   "power_peak_W": 38.0,
+   "T_peak_Nm": 5.8,
+   "Kv_rpm_per_V": 5.4,
+   "Kt_motor_NmA": 0.81,
+   "Kt_out_NmA": 0.81,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.9,
+   "R_basis": "LL",
+   "L_mH": 4.71,
+   "J_rotor_kgm2": 0.0004656,
+   "mass_g": 963.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=45",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.46)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:16T/35T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF12025",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 250.0,
+   "T_rated_Nm": 5.0,
+   "speed_rated_rpm": 115.0,
+   "I_rated_A": 4,
+   "power_peak_W": 60.0,
+   "T_peak_Nm": 10.0,
+   "Kv_rpm_per_V": 4.8,
+   "Kt_motor_NmA": 1.25,
+   "Kt_out_NmA": 1.25,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.4,
+   "R_basis": "LL",
+   "L_mH": 5,
+   "J_rotor_kgm2": 0.00055,
+   "mass_g": 1147.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=46",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 20,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 42,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 1560,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.63)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "turns: table prints 20, product listing name says 40T"
+   ]
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS3008",
+   "gear": "direct",
+   "voltage_V": 12,
+   "speed_noload_rpm": 2000,
+   "T_rated_Nm": 0.04,
+   "speed_rated_rpm": 1160,
+   "I_rated_A": 0.64,
+   "power_peak_W": 4.6,
+   "T_peak_Nm": 0.09,
+   "Kv_rpm_per_V": 96,
+   "R_ohm": 6,
+   "L_mH": 1.68,
+   "mass_g": 49,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.5e-06,
+   "Kt_motor_NmA": 0.06,
+   "Kt_out_NmA": 0.06,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 8.0,
+   "voltage_max_V": 17.0,
+   "comm": "RS485",
+   "encoder_motor_bits": 15,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 30,
+   "L_mm": 25,
+   "id": "lkmtech_ms3008",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 54,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 14,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 67,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "8-17",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 2,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS30v2",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.60)",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS3506",
+   "gear": "direct",
+   "voltage_V": 12,
+   "speed_noload_rpm": 2100,
+   "T_rated_Nm": 0.05,
+   "speed_rated_rpm": 1250,
+   "I_rated_A": 0.79,
+   "power_peak_W": 6.4,
+   "T_peak_Nm": 0.13,
+   "Kv_rpm_per_V": 104,
+   "R_ohm": 4.5,
+   "L_mH": 1.47,
+   "mass_g": 50,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 5.8e-06,
+   "Kt_motor_NmA": 0.06,
+   "Kt_out_NmA": 0.06,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 8.0,
+   "voltage_max_V": 17.0,
+   "comm": "RS485",
+   "encoder_motor_bits": 15,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 35,
+   "L_mm": 26,
+   "id": "lkmtech_ms3506",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=12",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 14,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 91,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "8-17",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 4,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 2,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS30v2",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.65)",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS4005",
+   "gear": "direct",
+   "voltage_V": 12,
+   "speed_noload_rpm": 1090,
+   "T_rated_Nm": 0.07,
+   "speed_rated_rpm": 450,
+   "I_rated_A": 0.65,
+   "power_peak_W": 3.4,
+   "T_peak_Nm": 0.1,
+   "Kv_rpm_per_V": 37.5,
+   "R_ohm": 8,
+   "L_mH": 2.35,
+   "mass_g": 65,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 5.2e-06,
+   "Kt_motor_NmA": 0.1,
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 23,
+   "id": "lkmtech_ms4005",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 55,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.39)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS4010",
+   "gear": "direct",
+   "voltage_V": 12,
+   "speed_noload_rpm": 550,
+   "T_rated_Nm": 0.13,
+   "speed_rated_rpm": 100,
+   "I_rated_A": 0.61,
+   "power_peak_W": 2.2,
+   "T_peak_Nm": 0.16,
+   "Kv_rpm_per_V": 8.3,
+   "R_ohm": 11.6,
+   "L_mH": 3.95,
+   "mass_g": 91,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.1e-06,
+   "Kt_motor_NmA": 0.2,
+   "Kt_out_NmA": 0.2,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 28,
+   "id": "lkmtech_ms4010",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 55,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.17)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS4015",
+   "gear": "direct",
+   "voltage_V": 16,
+   "speed_noload_rpm": 675,
+   "T_rated_Nm": 0.25,
+   "speed_rated_rpm": 160,
+   "I_rated_A": 1.1,
+   "power_peak_W": 5.5,
+   "T_peak_Nm": 0.35,
+   "Kv_rpm_per_V": 8.3,
+   "R_ohm": 9.8,
+   "L_mH": 3.08,
+   "mass_g": 112,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.05e-05,
+   "Kt_motor_NmA": 0.2,
+   "Kt_out_NmA": 0.2,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 33,
+   "id": "lkmtech_ms4015",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=15",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 40,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.17)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS5005",
+   "gear": "direct",
+   "voltage_V": 16,
+   "speed_noload_rpm": 985,
+   "T_rated_Nm": 0.18,
+   "speed_rated_rpm": 500,
+   "I_rated_A": 0.8,
+   "power_peak_W": 6.7,
+   "T_peak_Nm": 0.28,
+   "Kv_rpm_per_V": 31.3,
+   "R_ohm": 6.6,
+   "L_mH": 2.83,
+   "mass_g": 99,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.36e-05,
+   "Kt_motor_NmA": 0.2,
+   "Kt_out_NmA": 0.2,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 23.9,
+   "id": "lkmtech_ms5005",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=16",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.66)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS5010",
+   "gear": "direct",
+   "voltage_V": 16,
+   "speed_noload_rpm": 505,
+   "T_rated_Nm": 0.25,
+   "speed_rated_rpm": 150,
+   "I_rated_A": 0.82,
+   "power_peak_W": 4.7,
+   "T_peak_Nm": 0.37,
+   "Kv_rpm_per_V": 9.3,
+   "R_ohm": 10.8,
+   "L_mH": 4.74,
+   "mass_g": 135,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.92e-05,
+   "Kt_motor_NmA": 0.3,
+   "Kt_out_NmA": 0.3,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 28.9,
+   "id": "lkmtech_ms5010",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=17",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.29)",
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MS5015",
+   "gear": "direct",
+   "voltage_V": 16,
+   "speed_noload_rpm": 340,
+   "T_rated_Nm": 0.32,
+   "speed_rated_rpm": 80,
+   "I_rated_A": 0.69,
+   "power_peak_W": 3.5,
+   "T_peak_Nm": 0.41,
+   "Kv_rpm_per_V": 21.3,
+   "R_ohm": 13.5,
+   "L_mH": 6.56,
+   "mass_g": 177,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.68e-05,
+   "Kt_motor_NmA": 0.46,
+   "Kt_out_NmA": 0.46,
+   "Kt_basis": "unknown",
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "comm": "RS485, CAN",
+   "encoder_motor_bits": 18,
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 33.9,
+   "id": "lkmtech_ms5015",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=18",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "comm": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "turns_per_coil",
+     "value": 60,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "Bearing Rated Load; direction not stated (CN 轴额定静载荷)"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V",
+     "basis": "Catalogue overview 区间电压"
+    },
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DS40V3",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "encoder_15bit_or_18bit_option",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF4005 25T",
+   "gear": "direct",
+   "voltage_V": 12.0,
+   "speed_noload_rpm": 2390.0,
+   "T_rated_Nm": 0.07,
+   "speed_rated_rpm": 1600.0,
+   "I_rated_A": 1.44,
+   "power_peak_W": 14.0,
+   "T_peak_Nm": 0.25,
+   "Kv_rpm_per_V": 133,
+   "Kt_motor_NmA": 0.05,
+   "Kt_out_NmA": 0.05,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.9,
+   "R_basis": "LL",
+   "L_mH": 0.5,
+   "J_rotor_kgm2": 5.6e-06,
+   "mass_g": 65.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 23,
+   "id": "lkmtech_mf4005_25t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 25,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.70)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:25T/40T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF4005 40T",
+   "gear": "direct",
+   "voltage_V": 12.0,
+   "speed_noload_rpm": 1300.0,
+   "T_rated_Nm": 0.06,
+   "speed_rated_rpm": 700.0,
+   "I_rated_A": 0.81,
+   "power_peak_W": 4.6,
+   "T_peak_Nm": 0.12,
+   "Kv_rpm_per_V": 58,
+   "Kt_motor_NmA": 0.07,
+   "Kt_out_NmA": 0.07,
+   "Kt_basis": "unknown",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "L_mH": 1.2,
+   "J_rotor_kgm2": 5.6e-06,
+   "mass_g": 65.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 23,
+   "id": "lkmtech_mf4005_40t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 40,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.43)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:25T/40T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF4010 27T",
+   "gear": "direct",
+   "voltage_V": 12.0,
+   "speed_noload_rpm": 1120.0,
+   "T_rated_Nm": 0.15,
+   "speed_rated_rpm": 560.0,
+   "I_rated_A": 1.43,
+   "power_peak_W": 8.9,
+   "T_peak_Nm": 0.33,
+   "Kv_rpm_per_V": 46.7,
+   "Kt_motor_NmA": 0.1,
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 3,
+   "R_basis": "LL",
+   "L_mH": 1,
+   "J_rotor_kgm2": 8.1e-06,
+   "mass_g": 90.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 28,
+   "id": "lkmtech_mf4010_27t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 27,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.49)",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF4015 20T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 1350.0,
+   "T_rated_Nm": 0.25,
+   "speed_rated_rpm": 750.0,
+   "I_rated_A": 2.2,
+   "power_peak_W": 22.0,
+   "T_peak_Nm": 0.65,
+   "Kv_rpm_per_V": 46.9,
+   "Kt_motor_NmA": 0.11,
+   "Kt_out_NmA": 0.11,
+   "Kt_basis": "unknown",
+   "R_ohm": 3,
+   "R_basis": "LL",
+   "L_mH": 1,
+   "J_rotor_kgm2": 8.1e-06,
+   "mass_g": 116.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 39.6,
+   "L_mm": 33,
+   "id": "lkmtech_mf4015_20t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=34",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 20,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 26,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 140,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.54)",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF5005 35T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 1700.0,
+   "T_rated_Nm": 0.12,
+   "speed_rated_rpm": 1100.0,
+   "I_rated_A": 1.3,
+   "power_peak_W": 15.0,
+   "T_peak_Nm": 0.4,
+   "Kv_rpm_per_V": 85,
+   "Kt_motor_NmA": 0.08,
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "R_ohm": 2,
+   "R_basis": "LL",
+   "L_mH": 0.65,
+   "J_rotor_kgm2": 1.36e-05,
+   "mass_g": 104.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 23.9,
+   "id": "lkmtech_mf5005_35t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=35",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.71)",
+    "I_rated_basis_unstated(rms/peak/dc)"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF5010 10T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 3050.0,
+   "T_rated_Nm": 0.26,
+   "speed_rated_rpm": 2400.0,
+   "I_rated_A": 5.06,
+   "power_peak_W": 128.0,
+   "T_peak_Nm": 0.4,
+   "Kv_rpm_per_V": 150,
+   "Kt_motor_NmA": 0.05,
+   "Kt_out_NmA": 0.05,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.33,
+   "R_basis": "LL",
+   "L_mH": 0.13,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 137.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 28.9,
+   "id": "lkmtech_mf5010_10t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=36",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 10,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF5010 35T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 870.0,
+   "T_rated_Nm": 0.24,
+   "speed_rated_rpm": 440.0,
+   "I_rated_A": 1.35,
+   "power_peak_W": 12.0,
+   "T_peak_Nm": 0.53,
+   "Kv_rpm_per_V": 27.5,
+   "Kt_motor_NmA": 0.18,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 3.2,
+   "R_basis": "LL",
+   "L_mH": 1.2,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 137.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 28.9,
+   "id": "lkmtech_mf5010_35t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=36",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.52)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF5015 10T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 2040.0,
+   "T_rated_Nm": 0.38,
+   "speed_rated_rpm": 1550.0,
+   "I_rated_A": 4.9,
+   "power_peak_W": 104.0,
+   "T_peak_Nm": 0.7,
+   "Kv_rpm_per_V": 97,
+   "Kt_motor_NmA": 0.08,
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.48,
+   "R_basis": "LL",
+   "L_mH": 0.19,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 175.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 33.9,
+   "id": "lkmtech_mf5015_10t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=37",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 10,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF5015 35T",
+   "gear": "direct",
+   "voltage_V": 16.0,
+   "speed_noload_rpm": 580.0,
+   "T_rated_Nm": 0.32,
+   "speed_rated_rpm": 250.0,
+   "I_rated_A": 1.22,
+   "power_peak_W": 8.8,
+   "T_peak_Nm": 0.82,
+   "Kv_rpm_per_V": 15.6,
+   "Kt_motor_NmA": 0.26,
+   "Kt_out_NmA": 0.26,
+   "Kt_basis": "unknown",
+   "R_ohm": 4,
+   "R_basis": "LL",
+   "L_mH": 1.76,
+   "J_rotor_kgm2": 2.02e-05,
+   "mass_g": 175.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "OD_mm": 49,
+   "L_mm": 33.9,
+   "id": "lkmtech_mf5015_35t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=37",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 35,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 153,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.42)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF6010 25T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1280.0,
+   "T_rated_Nm": 0.55,
+   "speed_rated_rpm": 900.0,
+   "I_rated_A": 5.3,
+   "power_peak_W": 70.0,
+   "T_peak_Nm": 2.7,
+   "Kv_rpm_per_V": 37.5,
+   "Kt_motor_NmA": 0.1,
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.59,
+   "R_basis": "LL",
+   "L_mH": 0.99,
+   "J_rotor_kgm2": 3.94e-05,
+   "mass_g": 193.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf6010_25t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=38",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 25,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 280,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.39)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:15T/25T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF6015 15T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1650.0,
+   "T_rated_Nm": 0.81,
+   "speed_rated_rpm": 1260.0,
+   "I_rated_A": 5.87,
+   "power_peak_W": 185.0,
+   "T_peak_Nm": 5.5,
+   "Kv_rpm_per_V": 53,
+   "Kt_motor_NmA": 0.14,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.89,
+   "R_basis": "LL",
+   "L_mH": 0.49,
+   "J_rotor_kgm2": 5.15e-05,
+   "mass_g": 251.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf6015_15t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=39",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 15,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 280,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:15T/25T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF6015 25T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 872.0,
+   "T_rated_Nm": 0.82,
+   "speed_rated_rpm": 560.0,
+   "I_rated_A": 3.1,
+   "power_peak_W": 57.0,
+   "T_peak_Nm": 3.0,
+   "Kv_rpm_per_V": 23.3,
+   "Kt_motor_NmA": 0.26,
+   "Kt_out_NmA": 0.26,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.17,
+   "R_basis": "LL",
+   "L_mH": 1.44,
+   "J_rotor_kgm2": 5.15e-05,
+   "mass_g": 251.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf6015_25t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=39",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 25,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 280,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF40V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.63)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:15T/25T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7010 23T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1230.0,
+   "T_rated_Nm": 0.61,
+   "speed_rated_rpm": 940.0,
+   "I_rated_A": 3.3,
+   "power_peak_W": 104.0,
+   "T_peak_Nm": 2.0,
+   "Kv_rpm_per_V": 39,
+   "Kt_motor_NmA": 0.18,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.71,
+   "R_basis": "LL",
+   "L_mH": 0.86,
+   "J_rotor_kgm2": 7.48e-05,
+   "mass_g": 278.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf7010_23t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 23,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.74)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:23T/45T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7015 10T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1890.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 1500.0,
+   "I_rated_A": 8.3,
+   "power_peak_W": 330.0,
+   "T_peak_Nm": 2.0,
+   "Kv_rpm_per_V": 63,
+   "Kt_motor_NmA": 0.12,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.28,
+   "R_basis": "LL",
+   "L_mH": 0.24,
+   "J_rotor_kgm2": 9.33e-05,
+   "mass_g": 352.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf7015_10t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=41",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 10,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/23T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7015 45T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 410.0,
+   "T_rated_Nm": 0.99,
+   "speed_rated_rpm": 220.0,
+   "I_rated_A": 1.93,
+   "power_peak_W": 24.5,
+   "T_peak_Nm": 2.42,
+   "Kv_rpm_per_V": 9.2,
+   "Kt_motor_NmA": 0.51,
+   "Kt_out_NmA": 0.51,
+   "Kt_basis": "unknown",
+   "R_ohm": 3.9,
+   "R_basis": "LL",
+   "L_mH": 4.83,
+   "J_rotor_kgm2": 9.33e-05,
+   "mass_g": 352.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf7015_45t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=41",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 45,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.49)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/23T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7025 10T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1350.0,
+   "T_rated_Nm": 1.6,
+   "speed_rated_rpm": 970.0,
+   "I_rated_A": 8.9,
+   "power_peak_W": 278.0,
+   "T_peak_Nm": 2.1,
+   "Kv_rpm_per_V": 40,
+   "Kt_motor_NmA": 0.18,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.28,
+   "R_basis": "LL",
+   "L_mH": 0.24,
+   "J_rotor_kgm2": 0.000104,
+   "mass_g": 526.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf7025_10t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 10,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/28T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF7025 45T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 285.0,
+   "T_rated_Nm": 1.5,
+   "speed_rated_rpm": 100.0,
+   "I_rated_A": 2,
+   "power_peak_W": 17.5,
+   "T_peak_Nm": 2.7,
+   "Kv_rpm_per_V": 4.2,
+   "Kt_motor_NmA": 0.75,
+   "Kt_out_NmA": 0.75,
+   "Kt_basis": "unknown",
+   "R_ohm": 5.5,
+   "R_basis": "LL",
+   "L_mH": 7.6,
+   "J_rotor_kgm2": 0.000104,
+   "mass_g": 526.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf7025_45t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 45,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 330,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.33)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:10T/45T/28T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9010 17T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1465.0,
+   "T_rated_Nm": 1.09,
+   "speed_rated_rpm": 1080.0,
+   "I_rated_A": 6.66,
+   "power_peak_W": 215.0,
+   "T_peak_Nm": 2.2,
+   "Kv_rpm_per_V": 45,
+   "Kt_motor_NmA": 0.16,
+   "Kt_out_NmA": 0.16,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.29,
+   "R_basis": "LL",
+   "L_mH": 0.53,
+   "J_rotor_kgm2": 0.000286,
+   "mass_g": 525.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf9010_17t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=43",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 17,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:17T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9015 16T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 1085.0,
+   "T_rated_Nm": 1.63,
+   "speed_rated_rpm": 780.0,
+   "I_rated_A": 7.03,
+   "power_peak_W": 120.0,
+   "T_peak_Nm": 3.4,
+   "Kv_rpm_per_V": 33,
+   "Kt_motor_NmA": 0.23,
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.35,
+   "R_basis": "LL",
+   "L_mH": 0.65,
+   "J_rotor_kgm2": 0.0003271,
+   "mass_g": 660.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf9015_16t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=44",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 16,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:16T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  },
+  {
+   "vendor": "LKMTECH",
+   "name": "MF9025 16T",
+   "gear": "direct",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 710.0,
+   "T_rated_Nm": 2.42,
+   "speed_rated_rpm": 490.0,
+   "I_rated_A": 7.45,
+   "power_peak_W": 170.0,
+   "T_peak_Nm": 4.5,
+   "Kv_rpm_per_V": 20,
+   "Kt_motor_NmA": 0.32,
+   "Kt_out_NmA": 0.32,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.5,
+   "R_basis": "LL",
+   "L_mH": 0.96,
+   "J_rotor_kgm2": 0.0004656,
+   "mass_g": 963.0,
+   "ratio": 1.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "encoder_motor_bits": 18,
+   "comm": "RS485, CAN",
+   "control_rate_kHz": 24.0,
+   "id": "lkmtech_mf9025_16t",
+   "vendor_local": "瓴控 (Shanghai Lingkong)",
+   "country": "CN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf#page=45",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "T_peak_Nm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "comm": 0,
+    "control_rate_kHz": 0
+   },
+   "specs_extra": [
+    {
+     "key": "speed_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "position_loop_rate",
+     "value": 8,
+     "src": 0,
+     "unit": "kHz"
+    },
+    {
+     "key": "turns_per_coil",
+     "value": 16,
+     "src": 0,
+     "unit": "T",
+     "basis": "Turns"
+    },
+    {
+     "key": "motor_poles",
+     "value": 28,
+     "src": 0,
+     "unit": "poles",
+     "basis": "Motor Poles"
+    },
+    {
+     "key": "bearing_rated_load",
+     "value": 650,
+     "src": 0,
+     "unit": "N",
+     "basis": "direction not stated"
+    },
+    {
+     "key": "winding_type",
+     "value": "Y",
+     "src": 0
+    },
+    {
+     "key": "motor_temperature_sensor",
+     "value": "YES",
+     "src": 0
+    },
+    {
+     "key": "interval_voltage_catalogue",
+     "value": "7.4-32",
+     "src": 0,
+     "unit": "V"
+    },
+    {
+     "key": "recommended_drive",
+     "value": "DF70V2",
+     "src": 0,
+     "basis": "catalogue"
+    }
+   ],
+   "flags": [
+    "source_Kv_Kt_inconsistent(Kv*Kt*2pi/60=0.67)",
+    "I_rated_basis_unstated(rms/peak/dc)",
+    "multiple_winding_variants_in_catalogue:16T/35T"
+   ],
+   "notes": "New variant from the 2024-11 LKMTECH product manual; not previously in the registry."
+  }
+ ]
+}

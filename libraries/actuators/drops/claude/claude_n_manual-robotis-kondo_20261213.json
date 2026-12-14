@@ -1,0 +1,5393 @@
+{
+ "drop": "claude_n_manual-robotis-kondo_20261213",
+ "author": "claude-subagent",
+ "date": "2026-12-13",
+ "searched": [
+  "git clone ROBOTIS-GIT/emanual @0807b1b (_data/dxl_y_info.yml, dxl_mx_info.yml, dxl_p_info.yml, dxl_pro_info.yml, dxl_x_info.yml; _includes/en/dxl/y/*; docs/en/dxl/{y,mx,p,x}/*)",
+  "git clone ROBOTIS-GIT/docs @dee516e (docusaurus/docs/dxl/model_reference/{y_series,mx_series,p_series,dyd,x_series})",
+  "grep for inertia / torque constant / resistance / Nm/A / kg·m² / g·cm² across both ROBOTIS doc sources",
+  "git clone Rhoban/bam @a3d02da (bam/params/mx64, mx106; bam/dynamixel/actuator.py)",
+  "WebSearch: DYNAMIXEL-Y YM080-230 torque constant rotor inertia resistance datasheet",
+  "WebSearch: YM070-210-R051-RH DYD-14 cycloidal reducer DYNAMIXEL-Y",
+  "WebSearch: KRS-3304R2 ICS 最大トルク 最大電流 重量 仕様",
+  "WebSearch: 近藤科学 KRS-4034HV ICS 最大消費電流 A 仕様 11.1V",
+  "WebSearch: Kondo KRS series manual maximum current KRS-6003R2HV KRS-3304R2 KRS-2542HV",
+  "gh search code: KRS-3304R2, KRS-6003R2HV, KRS-2542HV, KRS-3204R2, KRS-4034HV, B3M-SB-1040, KRS-4031HV",
+  "gh search repos: kondo krs"
+ ],
+ "blocked": [
+  "https://emanual.robotis.com/: proxy 403 connect_rejected (read via GitHub source instead)",
+  "https://docs.robotis.com/: proxy 403 connect_rejected (read via GitHub ROBOTIS-GIT/docs)",
+  "https://www.robotis.com/service/download.php?no=717 (XM430/XH430 Moment of Inertia.pdf), no=718 (XM540/XH540), no=2005 (DYNAMIXEL-PH Moment of Inertia.pdf), no=2006 (DYNAMIXEL-PM): www.robotis.com proxy 403 connect_rejected",
+  "https://en.robotis.com/, https://www.robotis.us/, https://robotis.co.jp/: proxy 403 connect_rejected",
+  "https://www.worldrobotconference.com/profile/robot/download/2026/07/28/20260728142803000496_20260728142803A633.pdf (ROBOTIS catalog): proxy 403 connect_rejected",
+  "https://kondo-robot.com/ and https://shop.kondo-robot.com/ (product pages, KRS-ServoCatalog20191214.pdf, KRS-series manual): proxy 403 connect_rejected",
+  "https://www.switch-science.com/, https://www.marutsu.co.jp/, https://www.vstone.co.jp/, https://www.tsukumo.co.jp/, https://www.besttechnology.co.jp/: proxy 403 connect_rejected",
+  "https://servodatabase.com/: proxy 403 connect_rejected",
+  "https://www.robotshop.com/: proxy 403 connect_rejected"
+ ],
+ "leads": [
+  {
+   "name": "ROBOTIS X/P 'Moment of Inertia' PDFs (XM430/XH430 no=717, XM540/XH540 no=718, DYNAMIXEL-PH no=2005, DYNAMIXEL-PM no=2006)",
+   "url": "https://www.robotis.com/service/download.php?no=2005",
+   "why_not_ingested": "robotis.com refused; the PDFs probably hold body mass properties (housing inertia about the case), not rotor or output-reflected inertia; a session that can reach robotis.com should open one and say which"
+  },
+  {
+   "name": "ROBOTIS DYNAMIXEL catalog PDF at WRC 2026 (A633)",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/28/20260728142803000496_20260728142803A633.pdf",
+   "why_not_ingested": "host refused; check whether the catalog prints Y-series Kt / inertia (the e-manual prints 'TBD')"
+  },
+  {
+   "name": "Rhoban BAM identified kt / R / armature for XL330-M288-T and XL-320",
+   "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+   "why_not_ingested": "outside this item's families (DYNAMIXEL XL); same treatment as the MX-64/MX-106 values here (specs_extra, third-party sysid) would fit rows robotis_dynamixel_xl330_m288_t and robotis_dynamixel_xl_320"
+  },
+  {
+   "name": "Kondo KRS-ServoCatalog20191214.pdf (per-model max current)",
+   "url": "https://kondo-robot.com/w/wp-content/uploads/KRS-ServoCatalog20191214.pdf",
+   "why_not_ingested": "kondo-robot.com refused; search snippets did not carry the max-current column for KRS-3304R2 / 4034HV / 6003R2HV / 2542HV / 3302 / 3301 / 3204R2 / 4031HV, which still lack I_peak"
+  },
+  {
+   "name": "servodatabase.com KRS-3304R2 ICS (stall current 'under 2.2 A', 193.04 oz-in, 1.19 oz)",
+   "url": "https://servodatabase.com/servo/kondo/krs-3304r2-ics",
+   "why_not_ingested": "third-party database 'based on known specs', seen only as a search snippet; not a maker figure"
+  },
+  {
+   "name": "DYD-14H / DYD-17H (hollow variants built into DYNAMIXEL-Y) spec sheet",
+   "url": "https://www.robotis.us/dyd-14-051/",
+   "why_not_ingested": "ROBOTIS docs list only DYD-14/17 with C/SD inputs; the H variant's inertia and torque ratings were not found (catalog DYD-14-051 peak 14.8 N·m is below YM070-R051 maximum 16.3 N·m, so the H variant is likely rated differently)"
+  },
+  {
+   "name": "DYNAMIXEL MXAT (2.0)8AT (2.0) garbled row",
+   "url": "https://github.com/ROBOTIS-GIT/emanual/blob/master/_data/dxl_mx_info.yml",
+   "why_not_ingested": "registry name still garbled; not merged to avoid a wrong match"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "families": [
+    "ROBOTIS DYNAMIXEL MX",
+    "ROBOTIS DYNAMIXEL-Y (YM070/YM080)",
+    "ROBOTIS DYNAMIXEL XH (checked)",
+    "ROBOTIS DYNAMIXEL XM/XW/PH/PM (checked for inertia/R)",
+    "Kondo Kagaku KRS / PMX / B3M"
+   ],
+   "queries": [
+    "ROBOTIS-GIT/emanual _data + includes",
+    "ROBOTIS-GIT/docs model_reference",
+    "Rhoban/bam params",
+    "DYNAMIXEL-Y torque constant inertia",
+    "DYD-14 Y reducer",
+    "Kondo KRS 最大電流 (2 queries, JP + EN)",
+    "gh code search 7 Kondo model numbers"
+   ],
+   "pages_read": 34,
+   "new_records": 0,
+   "new_fields": 524,
+   "saturated": false,
+   "notes": "ROBOTIS publishes no Kt, winding R or rotor/output inertia for MX, X(H/M/W), P or Y in either doc source (Y: 'Moment of Inertia TBD'; X/P: inertia only in robotis.com PDFs, refused). Filed: 20 Y-row updates (I_basis 'phase' per footnote 1, encoder bits, bearing C/Pc_max, DYD input-side inertia in specs_extra only), 14 MX-row updates (12 V stall torque/current, ROBOTIS-printed Nm/A, per-voltage points, dims, loads, mass by variant), Rhoban BAM identified kt/R/armature for MX-64 and MX-106 in specs_extra only. Kondo: every maker and JP distributor host refused; no new Kondo field. Not saturated: robotis.com inertia PDFs, the WRC ROBOTIS catalog and kondo-robot.com catalog remain unread. Field count: 172 top-level fields new to their rows, 25 differing from the row (precision or basis; builder flags), 352 new specs_extra entries."
+  },
+  {
+   "space": "servo-class",
+   "queries": [
+    "Kondo KRS max current",
+    "DYNAMIXEL-Y Kt/inertia"
+   ],
+   "pages_read": 6,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "No new products found; Kondo sources blocked."
+  }
+ ],
+ "records": [
+  {
+   "id": "robotis_dynamixel_y_ym070_210_m001_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-M001-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-m001-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    }
+   ],
+   "ratio": 1,
+   "OD_mm": 70,
+   "L_mm": 50.9,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 340,
+   "T_rated_Nm": 0.32,
+   "T_max_Nm": 0.64,
+   "speed_noload_rpm": 5675,
+   "speed_rated_rpm": 4664,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 42,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "bare_motor_no_reducer"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym070_210_b001_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-B001-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-b001-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    }
+   ],
+   "ratio": 1,
+   "OD_mm": 70,
+   "L_mm": 71.0,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 530,
+   "T_rated_Nm": 0.32,
+   "T_max_Nm": 0.64,
+   "speed_noload_rpm": 5675,
+   "speed_rated_rpm": 4664,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 42,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "bare_motor_no_reducer"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_ym070_210_r051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-R051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-r051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 70,
+   "L_mm": 71.1,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 790,
+   "T_rated_Nm": 8.2,
+   "T_max_Nm": 16.3,
+   "speed_noload_rpm": 111.3,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1240,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 44.5,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 1677.1,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_051_moment_of_inertia_input_side",
+     "value": 1.19e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.119' = 0.119 × 1e-4 = 1.19e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym070_210_r051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM070-210-R051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-r051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 70,
+   "L_mm": 71.1,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 790,
+   "T_rated_Nm": 8.2,
+   "T_max_Nm": 16.3,
+   "speed_noload_rpm": 111.3,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1240,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 44.5,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 1677.1,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_051_moment_of_inertia_input_side",
+     "value": 1.19e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.119' = 0.119 × 1e-4 = 1.19e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_ym070_210_r099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-R099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-r099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 70,
+   "L_mm": 71.1,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 790,
+   "T_rated_Nm": 14.6,
+   "T_max_Nm": 31.7,
+   "speed_noload_rpm": 57.3,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 11.0,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1520,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 54.4,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.0,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2046.4,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_099_moment_of_inertia_input_side",
+     "value": 1.35e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.135' = 0.135 × 1e-4 = 1.35e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym070_210_r099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM070-210-R099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-r099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 70,
+   "L_mm": 71.1,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 790,
+   "T_rated_Nm": 14.6,
+   "T_max_Nm": 31.7,
+   "speed_noload_rpm": 57.3,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 11.0,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1520,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 54.4,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.0,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2046.4,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_099_moment_of_inertia_input_side",
+     "value": 1.35e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.135' = 0.135 × 1e-4 = 1.35e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym070_210_a051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-A051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-a051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 70,
+   "L_mm": 91.2,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 980,
+   "T_rated_Nm": 8.2,
+   "T_max_Nm": 16.3,
+   "speed_noload_rpm": 111.3,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1240,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 44.5,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 1677.1,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_051_moment_of_inertia_input_side",
+     "value": 1.19e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.119' = 0.119 × 1e-4 = 1.19e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym070_210_a051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM070-210-A051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-a051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 70,
+   "L_mm": 91.2,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 980,
+   "T_rated_Nm": 8.2,
+   "T_max_Nm": 16.3,
+   "speed_noload_rpm": 111.3,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 11.9,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1240,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 44.5,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.9,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 1677.1,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_051_moment_of_inertia_input_side",
+     "value": 1.19e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.119' = 0.119 × 1e-4 = 1.19e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym070_210_a099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM070-210-A099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-a099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 70,
+   "L_mm": 91.2,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 980,
+   "T_rated_Nm": 14.6,
+   "T_max_Nm": 31.7,
+   "speed_noload_rpm": 57.3,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 11.0,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1520,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 54.4,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.0,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2046.4,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_099_moment_of_inertia_input_side",
+     "value": 1.35e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.135' = 0.135 × 1e-4 = 1.35e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym070_210_a099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM070-210-A099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym070-210-a099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_14.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-14 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404234-dynamixel-ym070-210-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 70,
+   "L_mm": 91.2,
+   "bore_mm": 14,
+   "hollow": true,
+   "mass_g": 980,
+   "T_rated_Nm": 14.6,
+   "T_max_Nm": 31.7,
+   "speed_noload_rpm": 57.3,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 11.0,
+   "I_peak_A": 20.8,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 210,
+   "load_radial_N": 1520,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 54.4,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 20.8,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 11.0,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 5182,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2046.4,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_14_099_moment_of_inertia_input_side",
+     "value": 1.35e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-14-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.135' = 0.135 × 1e-4 = 1.35e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-14 (C/SD input options) vs the snippet-named DYD-14H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym080_230_m001_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-M001-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-m001-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    }
+   ],
+   "ratio": 1,
+   "OD_mm": 80,
+   "L_mm": 54.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 530,
+   "T_rated_Nm": 0.62,
+   "T_max_Nm": 1.24,
+   "speed_noload_rpm": 3190,
+   "speed_rated_rpm": 2597,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 52,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "bare_motor_no_reducer"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym080_230_b001_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-B001-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-b001-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    }
+   ],
+   "ratio": 1,
+   "OD_mm": 80,
+   "L_mm": 76.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 890,
+   "T_rated_Nm": 0.62,
+   "T_max_Nm": 1.24,
+   "speed_noload_rpm": 3190,
+   "speed_rated_rpm": 2597,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 52,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "bare_motor_no_reducer"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_ym080_230_r051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-R051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-r051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 80,
+   "L_mm": 78.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1200,
+   "T_rated_Nm": 15.8,
+   "T_max_Nm": 31.6,
+   "speed_noload_rpm": 62.5,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1570,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 63.0,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2091.3,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_051_moment_of_inertia_input_side",
+     "value": 2.84e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.284' = 0.284 × 1e-4 = 2.84e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym080_230_r051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM080-230-R051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-r051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 80,
+   "L_mm": 78.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1200,
+   "T_rated_Nm": 15.8,
+   "T_max_Nm": 31.6,
+   "speed_noload_rpm": 62.5,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1570,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 63.0,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2091.3,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_051_moment_of_inertia_input_side",
+     "value": 2.84e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.284' = 0.284 × 1e-4 = 2.84e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_ym080_230_r099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-R099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-r099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 80,
+   "L_mm": 78.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1200,
+   "T_rated_Nm": 26.0,
+   "T_max_Nm": 61.4,
+   "speed_noload_rpm": 32.2,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 10.7,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1920,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 76.9,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 10.7,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2551.7,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_099_moment_of_inertia_input_side",
+     "value": 3.22e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.322' = 0.322 × 1e-4 = 3.22e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym080_230_r099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM080-230-R099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-r099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 80,
+   "L_mm": 78.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1200,
+   "T_rated_Nm": 26.0,
+   "T_max_Nm": 61.4,
+   "speed_noload_rpm": 32.2,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 10.7,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1920,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": false,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 76.9,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 10.7,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2551.7,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_099_moment_of_inertia_input_side",
+     "value": 3.22e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.322' = 0.322 × 1e-4 = 3.22e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym080_230_a051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-A051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-a051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 80,
+   "L_mm": 100.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1550,
+   "T_rated_Nm": 15.8,
+   "T_max_Nm": 31.6,
+   "speed_noload_rpm": 62.5,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1570,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 63.0,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2091.3,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_051_moment_of_inertia_input_side",
+     "value": 2.84e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.284' = 0.284 × 1e-4 = 2.84e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym080_230_a051_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM080-230-A051-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-a051-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 51,
+   "OD_mm": 80,
+   "L_mm": 100.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1550,
+   "T_rated_Nm": 15.8,
+   "T_max_Nm": 31.6,
+   "speed_noload_rpm": 62.5,
+   "speed_rated_rpm": 39.2,
+   "I_rated_A": 12.6,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1570,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 63.0,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 12.6,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2091.3,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_051_moment_of_inertia_input_side",
+     "value": 2.84e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-051 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.284' = 0.284 × 1e-4 = 2.84e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_y_ym080_230_a099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL-Y YM080-230-A099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-a099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 80,
+   "L_mm": 100.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1550,
+   "T_rated_Nm": 26.0,
+   "T_max_Nm": 61.4,
+   "speed_noload_rpm": 32.2,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 10.7,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1920,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 76.9,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 10.7,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2551.7,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_099_moment_of_inertia_input_side",
+     "value": 3.22e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.322' = 0.322 × 1e-4 = 3.22e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_ym080_230_a099_rh",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL YM080-230-A099-RH",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_y_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source (emanual.robotis.com is refused by this session). Footnotes from _includes/en/dxl/y/specifications_y.md: '1. Current values are based on the phase current of the internal motor. 2. The Maximum Torque and Current values represent the servo's maximum instantaneous output.'"
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/y_series/ym080-230-a099-rh.mdx",
+     "kind": "manual",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS new docs site source (docs.robotis.com refused). Same spec table; section 'Moment of Inertia' reads 'TBD'."
+    },
+    {
+     "url": "https://github.com/ROBOTIS-GIT/docs/blob/dee516ee89910b09d9f64d478e1d7a3270ce17ba/docusaurus/docs/dxl/model_reference/dyd/dyd_17.mdx",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS DYD-17 cycloid reducer spec table; 'The moment of inertia represents the moment of mass inertia based on the input axis of rotation' (dyd.mdx)."
+    },
+    {
+     "url": "https://generationrobots.com/en/404237-dynamixel-ym080-230-r051-rh-servo.html",
+     "kind": "store",
+     "accessed": "2026-12-13",
+     "note": "search snippet only (retailer page not opened): names the built-in reducer as DYNAMIXEL DRIVE DYD-14H-0xx (YM070) / DYD-17H-0xx (YM080)."
+    }
+   ],
+   "ratio": 99,
+   "OD_mm": 80,
+   "L_mm": 100.1,
+   "bore_mm": 19,
+   "hollow": true,
+   "mass_g": 1550,
+   "T_rated_Nm": 26.0,
+   "T_max_Nm": 61.4,
+   "speed_noload_rpm": 32.2,
+   "speed_rated_rpm": 20.2,
+   "I_rated_A": 10.7,
+   "I_peak_A": 22.4,
+   "I_basis": "phase",
+   "voltage_V": 24,
+   "power_rated_W": 230,
+   "load_radial_N": 1920,
+   "temp_ambient_max_C": 55,
+   "encoder_motor_bits": 19,
+   "brake": true,
+   "backlash_arcmin": 3.0,
+   "load_moment_Nm": 76.9,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "Kt_out_NmA": null,
+   "R_ohm": null,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "maximum_current_label",
+     "value": 22.4,
+     "unit": "A",
+     "basis": "Maker 'Maximum Current 1) 2)': phase current of the internal motor at the maximum instantaneous output; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "continuous_current_label",
+     "value": 10.7,
+     "unit": "A",
+     "basis": "Maker 'Continuous Current 1)': phase current of the internal motor; A rms vs A peak not stated.",
+     "src": 0
+    },
+    {
+     "key": "multi_turn_counter_bits",
+     "value": 18,
+     "unit": "bit",
+     "basis": "Maker 'Multi-Turn: 18Bit (262,144 [Rev])' (battery-backed turn counter, motor side).",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 40,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +55 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_basic_dynamic_load_rating_C",
+     "value": 6842,
+     "unit": "N",
+     "basis": "Maker Table.B1 output bearing.",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_allowable_dynamic_equivalent_load_Pc_max",
+     "value": 2551.7,
+     "unit": "N",
+     "basis": "Maker Table.B1; L10 7,000 h, input 2,000 rpm ÷ ratio, Tf = Lf = 1.0.",
+     "src": 0
+    },
+    {
+     "key": "reducer_DYD_17_099_moment_of_inertia_input_side",
+     "value": 3.22e-05,
+     "unit": "kg·m²",
+     "basis": "ROBOTIS DYD-17-099 catalog: 'Moment of inertia x10⁻⁴ kgm² 0.322' = 0.322 × 1e-4 = 3.22e-05 kg·m², about the INPUT axis (reducer only, no motor rotor). Catalog DYD-17 (C/SD input options) vs the snippet-named DYD-17H built into this actuator: the H variant may differ. Not a rotor or output inertia of the actuator; not filed in J_rotor_kgm2 / J_out_kgm2.",
+     "src": 2
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "brake": 0,
+    "backlash_arcmin": 0,
+    "load_moment_Nm": 0
+   },
+   "flags": [
+    "I_basis_phase_rms_or_peak_unstated",
+    "T_max_is_maker_maximum_instantaneous (footnote 2)",
+    "maker_publishes_no_Kt_R_or_inertia: e-manual and docs 'Moment of Inertia: TBD'",
+    "reducer_model_from_search_snippet",
+    "snippet_only:reducer_identity"
+   ],
+   "notes": "Maker spec table re-read from ROBOTIS e-manual and docs.robotis.com GitHub sources. Kt, winding R, pole pairs, L and rotor/output inertia are NOT published (the 'Moment of Inertia' section is literally 'TBD'). I_basis 'phase' copies footnote 1 ('Current values are based on the phase current of the internal motor'); rows that say 'dc' or 'unknown' should take 'phase'. No Kt derived from torque/current."
+  },
+  {
+   "id": "robotis_dynamixel_mx_28",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-28",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 193,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 2.5,
+   "T_max_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.786,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 55,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 2.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A], 1.769 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 1.3,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.769,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.769 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 2.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.5 [N.m] (at 12 [V], 1.4 [A], 1.786 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.4,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.786,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.786 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 3.1,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 3.1 [N.m] (at 14.8 [V], 1.7 [A], 1.824 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 1.7,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.824,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.824 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 67,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures",
+    "mass_not_filed: maker gives MX-28AR/AT 77 g, MX-28R/T 72 g; row mass 28 g looks wrong (model number, not grams)",
+    "row_T_stall_was_11.1V_point_with_voltage_V_12: filed the 12 V point"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_28r",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-28R",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 193,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 2.5,
+   "T_max_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.786,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 55,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 72,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 2.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A], 1.769 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 1.3,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.769,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.769 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 2.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.5 [N.m] (at 12 [V], 1.4 [A], 1.786 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.4,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.786,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.786 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 3.1,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 3.1 [N.m] (at 14.8 [V], 1.7 [A], 1.824 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 1.7,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.824,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.824 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 67,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_28t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-28T",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 193,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 2.5,
+   "T_max_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.786,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 55,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 72,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 2.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A], 1.769 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 1.3,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.769,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.769 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 2.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.5 [N.m] (at 12 [V], 1.4 [A], 1.786 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.4,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.786,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.786 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 3.1,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 3.1 [N.m] (at 14.8 [V], 1.7 [A], 1.824 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 1.7,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.824,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.824 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 67,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_28ar",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-28AR",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 193,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 2.5,
+   "T_max_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.786,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 55,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 77,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 2.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A], 1.769 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 1.3,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.769,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.769 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 2.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.5 [N.m] (at 12 [V], 1.4 [A], 1.786 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.4,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.786,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.786 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 3.1,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 3.1 [N.m] (at 14.8 [V], 1.7 [A], 1.824 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 1.7,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.824,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.824 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 67,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_28at_2_0",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-28AT (2.0)",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 193,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 2.5,
+   "T_max_Nm": 2.5,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.786,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 55,
+   "width_mm": 35.6,
+   "height_mm": 50.6,
+   "L_mm": 35.5,
+   "load_radial_N": 30,
+   "load_axial_N": 15,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 77,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 2.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.3 [N.m] (at 11.1 [V], 1.3 [A], 1.769 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 1.3,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.769,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.769 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 2.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 2.5 [N.m] (at 12 [V], 1.4 [A], 1.786 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.4,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.786,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.786 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 3.1,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 3.1 [N.m] (at 14.8 [V], 1.7 [A], 1.824 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 1.7,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.824,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.824 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 67,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_64",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    },
+    {
+     "url": "https://github.com/Rhoban/bam/tree/a3d02daa3d97c0af5736bc9f47b3209537db7141/bam/params/mx64",
+     "kind": "paper",
+     "accessed": "2026-12-13",
+     "note": "Rhoban BAM identified parameters (Duclusaud et al., ICRA 2025, 'Extended Friction Models for the Physics Simulation of Servo Actuators'). Third-party system identification, not a maker figure; model in bam/dynamixel/actuator.py (MXActuator, vin=15.0 V): kt '[Nm/A] or [V/(rad/s)]' output side, R 'Motor resistance [Ohm]', armature 'Motor armature / apparent inertia [kg m^2]' at the output joint."
+    }
+   ],
+   "ratio": 200,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 6.0,
+   "T_max_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.463,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 63,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 5.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A], 1.41 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 3.9,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.41,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.41 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 6.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 6.0 [N.m] (at 12 [V], 4.1 [A], 1.463 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.1,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.463,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.463 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 7.3 [N.m] (at 14.8 [V], 5.2 [A], 1.404 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.404,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.404 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 63,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 78,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "bam_m1_identified_kt_output",
+     "value": 1.6225,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m1, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m1_identified_R",
+     "value": 3.9494,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m1; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m1_identified_armature_output",
+     "value": 0.011951,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m1; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_kt_output",
+     "value": 1.6204,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m2, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_R",
+     "value": 3.8944,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m2; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_armature_output",
+     "value": 0.011924,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m2; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_kt_output",
+     "value": 1.6315,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m3, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_R",
+     "value": 3.5709,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m3; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_armature_output",
+     "value": 0.011238,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m3; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_kt_output",
+     "value": 1.6632,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m4, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_R",
+     "value": 3.156,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m4; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_armature_output",
+     "value": 0.010961,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m4; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_kt_output",
+     "value": 1.5874,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m5, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_R",
+     "value": 2.4143,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m5; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_armature_output",
+     "value": 0.011729,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m5; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_kt_output",
+     "value": 1.6017,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m6, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_R",
+     "value": 2.3164,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m6; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_armature_output",
+     "value": 0.012266,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m6; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures",
+    "mass_not_filed: maker gives MX-64AR/AT 135 g, MX-64R/T 126 g; row mass 64 g looks wrong (model number, not grams)",
+    "row_T_stall_was_11.1V_point_with_voltage_V_12: filed the 12 V point",
+    "third_party_sysid_in_specs_extra_only",
+    "bam_sku_variant_unstated (R/T/AR/AT, firmware)"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published. Rhoban BAM (ICRA 2025) publishes identified output kt, effective R and output armature for this servo; filed only in specs_extra so Km is not computed from a fit."
+  },
+  {
+   "id": "robotis_dynamixel_mx_64r",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64R",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 200,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 6.0,
+   "T_max_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.463,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 63,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 126,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 5.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A], 1.41 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 3.9,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.41,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.41 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 6.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 6.0 [N.m] (at 12 [V], 4.1 [A], 1.463 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.1,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.463,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.463 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 7.3 [N.m] (at 14.8 [V], 5.2 [A], 1.404 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.404,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.404 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 63,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 78,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_64t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64T",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 200,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 6.0,
+   "T_max_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.463,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 63,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 126,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 5.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A], 1.41 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 3.9,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.41,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.41 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 6.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 6.0 [N.m] (at 12 [V], 4.1 [A], 1.463 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.1,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.463,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.463 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 7.3 [N.m] (at 14.8 [V], 5.2 [A], 1.404 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.404,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.404 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 63,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 78,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_64ar",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64AR",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 200,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 6.0,
+   "T_max_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.463,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 63,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 135,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 5.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A], 1.41 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 3.9,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.41,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.41 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 6.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 6.0 [N.m] (at 12 [V], 4.1 [A], 1.463 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.1,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.463,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.463 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 7.3 [N.m] (at 14.8 [V], 5.2 [A], 1.404 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.404,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.404 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 63,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 78,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_64at_2_0",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64AT (2.0)",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 200,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 6.0,
+   "T_max_Nm": 6.0,
+   "I_peak_A": 4.1,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.463,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 63,
+   "width_mm": 40.2,
+   "height_mm": 61.1,
+   "L_mm": 41,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 135,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 5.5,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 5.5 [N.m] (at 11.1 [V], 3.9 [A], 1.41 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 3.9,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.41,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.41 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 6.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 6.0 [N.m] (at 12 [V], 4.1 [A], 1.463 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.1,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.463,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.463 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 7.3 [N.m] (at 14.8 [V], 5.2 [A], 1.404 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.404,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.404 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 63,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 78,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_106",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-106",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    },
+    {
+     "url": "https://github.com/Rhoban/bam/tree/a3d02daa3d97c0af5736bc9f47b3209537db7141/bam/params/mx106",
+     "kind": "paper",
+     "accessed": "2026-12-13",
+     "note": "Rhoban BAM identified parameters (Duclusaud et al., ICRA 2025, 'Extended Friction Models for the Physics Simulation of Servo Actuators'). Third-party system identification, not a maker figure; model in bam/dynamixel/actuator.py (MXActuator, vin=15.0 V): kt '[Nm/A] or [V/(rad/s)]' output side, R 'Motor resistance [Ohm]', armature 'Motor armature / apparent inertia [kg m^2]' at the output joint."
+    }
+   ],
+   "ratio": 225,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 8.4,
+   "T_max_Nm": 8.4,
+   "I_peak_A": 5.2,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.615,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 45,
+   "width_mm": 40.2,
+   "height_mm": 65.1,
+   "L_mm": 46,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 153,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 8.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.0 [N.m] (at 11.1 [V], 4.8 [A], 1.667 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 4.8,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.667,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.667 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 8.4,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.4 [N.m] (at 12 [V], 5.2 [A], 1.615 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.615,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.615 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 10.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 10.0 [N.m] (at 14.8 [V], 6.3 [A], 1.587 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 6.3,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.587,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.587 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 41,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 45,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    },
+    {
+     "key": "bam_m1_identified_kt_output",
+     "value": 2.1914,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m1, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m1_identified_R",
+     "value": 2.965,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m1; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m1_identified_armature_output",
+     "value": 0.026609,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m1; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_kt_output",
+     "value": 2.191,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m2, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_R",
+     "value": 2.9609,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m2; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m2_identified_armature_output",
+     "value": 0.026839,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m2; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_kt_output",
+     "value": 2.2042,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m3, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_R",
+     "value": 2.6533,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m3; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m3_identified_armature_output",
+     "value": 0.024847,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m3; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_kt_output",
+     "value": 2.2314,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m4, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_R",
+     "value": 2.3717,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m4; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m4_identified_armature_output",
+     "value": 0.024574,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m4; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_kt_output",
+     "value": 2.2088,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m5, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_R",
+     "value": 2.0142,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m5; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m5_identified_armature_output",
+     "value": 0.026018,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m5; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_kt_output",
+     "value": 2.2098,
+     "unit": "N·m/A",
+     "basis": "Rhoban BAM fit, friction model m6, vin 15 V; output-side; current basis = model winding current (not stated rms/peak); third-party identification.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_R",
+     "value": 2.0337,
+     "unit": "Ω",
+     "basis": "Rhoban BAM fit, model m6; effective 'Motor resistance' of the DC-motor model incl. driver/wiring; not a maker winding R.",
+     "src": 1
+    },
+    {
+     "key": "bam_m6_identified_armature_output",
+     "value": 0.026016,
+     "unit": "kg·m²",
+     "basis": "Rhoban BAM fit, model m6; 'armature / apparent inertia' at the OUTPUT joint (reflected rotor + gear train); not a maker figure.",
+     "src": 1
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures",
+    "row_T_stall_was_11.1V_point_with_voltage_V_12: filed the 12 V point",
+    "third_party_sysid_in_specs_extra_only",
+    "bam_sku_variant_unstated (R/T/AR/AT, firmware)"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published. Rhoban BAM (ICRA 2025) publishes identified output kt, effective R and output armature for this servo; filed only in specs_extra so Km is not computed from a fit."
+  },
+  {
+   "id": "robotis_dynamixel_mx_106r",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-106R",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 225,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 8.4,
+   "T_max_Nm": 8.4,
+   "I_peak_A": 5.2,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.615,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 45,
+   "width_mm": 40.2,
+   "height_mm": 65.1,
+   "L_mm": 46,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 153,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 8.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.0 [N.m] (at 11.1 [V], 4.8 [A], 1.667 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 4.8,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.667,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.667 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 8.4,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.4 [N.m] (at 12 [V], 5.2 [A], 1.615 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.615,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.615 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 10.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 10.0 [N.m] (at 14.8 [V], 6.3 [A], 1.587 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 6.3,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.587,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.587 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 41,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 45,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_106t_2_0",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-106T (2.0)",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/_data/dxl_mx_info.yml",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual source data for MX pages (keys mx-28, mx-28-2, mx-64, mx-64-2, mx-106, mx-106-2); stall definition from _includes/en/dxl/note_performance_graph.md: 'Stall torque is the maximum momentary torque output the servo is capable of'."
+    }
+   ],
+   "ratio": 225,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 8.4,
+   "T_max_Nm": 8.4,
+   "I_peak_A": 5.2,
+   "I_basis": "dc",
+   "Kt_out_NmA": 1.615,
+   "Kt_basis": "unknown",
+   "speed_noload_rpm": 45,
+   "width_mm": 40.2,
+   "height_mm": 65.1,
+   "L_mm": 46,
+   "load_radial_N": 40,
+   "load_axial_N": 20,
+   "backlash_arcmin": 20.0,
+   "encoder_out_bits": 12,
+   "temp_max_C": 80,
+   "mass_g": 153,
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "stall_point_11.1V",
+     "value": 8.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.0 [N.m] (at 11.1 [V], 4.8 [A], 1.667 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 4.8,
+     "unit": "A",
+     "basis": "Maker stall current at 11.1 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_11.1V",
+     "value": 1.667,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.667 [Nm/A]' = stall torque / stall current at 11.1 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_12V",
+     "value": 8.4,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 8.4 [N.m] (at 12 [V], 5.2 [A], 1.615 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 5.2,
+     "unit": "A",
+     "basis": "Maker stall current at 12 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_12V",
+     "value": 1.615,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.615 [Nm/A]' = stall torque / stall current at 12 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "stall_point_14.8V",
+     "value": 10.0,
+     "unit": "N·m",
+     "basis": "Maker 'Stall Torque 10.0 [N.m] (at 14.8 [V], 6.3 [A], 1.587 [Nm/A])'; supply current at stall.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 6.3,
+     "unit": "A",
+     "basis": "Maker stall current at 14.8 V (supply/DC, coreless brushed motor).",
+     "src": 0
+    },
+    {
+     "key": "published_Nm_per_A_14.8V",
+     "value": 1.587,
+     "unit": "N·m/A",
+     "basis": "Printed by ROBOTIS as '1.587 [Nm/A]' = stall torque / stall current at 14.8 V, output side; not a measured torque constant.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_11.1V",
+     "value": 41,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_12V",
+     "value": 45,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_14.8V",
+     "value": 55,
+     "unit": "rpm",
+     "basis": "Maker 'No Load Speed' at 14.8 V.",
+     "src": 0
+    },
+    {
+     "key": "standby_current",
+     "value": 100,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker 'Operating Temperature -5 ~ +80 [°C]'.",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "speed_noload_rpm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "backlash_arcmin": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "Kt_out_is_published_stall_torque_per_stall_current_at_12V",
+    "Kt_current_basis_dc_supply_at_stall",
+    "T_stall_is_maker_maximum_momentary (note_performance_graph)",
+    "temp_max_C_is_operating_temperature_upper_limit",
+    "motor_Coreless(Maxon)_part_number_unpublished",
+    "gear_material_Full_Metal_Gear_gear_type_unstated",
+    "firmware_1.0_and_2.0_pages_print_identical_stall_figures"
+   ],
+   "notes": "MX stall figures copied from the ROBOTIS e-manual data file; identical on the Protocol 1.0 and 2.0 pages. ROBOTIS prints the Nm/A ratio itself; it is a stall ratio, not a torque constant, so Kt_basis stays 'unknown'. No winding R or inertia is published."
+  },
+  {
+   "id": "robotis_dynamixel_mx_12w",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-12W",
+   "sources": [
+    {
+     "url": "https://github.com/ROBOTIS-GIT/emanual/blob/0807b1b5f7472bbbbb2c9751f1d3406678e86d37/docs/en/dxl/mx/mx-12w.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "ROBOTIS e-manual MX-12W spec table (inline in page source)."
+    }
+   ],
+   "ratio": 32,
+   "voltage_V": 12.0,
+   "voltage_min_V": 10.0,
+   "voltage_max_V": 14.8,
+   "T_stall_Nm": 0.2,
+   "T_max_Nm": 0.2,
+   "I_peak_A": 1.4,
+   "I_basis": "dc",
+   "speed_noload_rpm": 470,
+   "mass_g": 55.0,
+   "width_mm": 32,
+   "height_mm": 50,
+   "L_mm": 40,
+   "encoder_out_bits": 12,
+   "temp_max_C": 70,
+   "Kt_out_NmA": null,
+   "Kt_basis": "unknown",
+   "R_ohm": null,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "standby_current",
+     "value": 60,
+     "unit": "mA",
+     "basis": "Maker 'Standby Current'.",
+     "src": 0
+    },
+    {
+     "key": "operating_temperature_min",
+     "value": -5,
+     "unit": "°C",
+     "basis": "Maker '-5 ~ +70 [°C]'.",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_stall_is_maker_maximum_momentary",
+    "motor_'Cored'_per_maker",
+    "gear_material_Engineering_Plastic",
+    "no_Nm_per_A_printed_for_MX-12W"
+   ],
+   "notes": "Maker 'Stall Torque 0.2 [N.m] (at 12.0 [V], 1.4 [A])'. No Kt, R or inertia published.",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "T_max_Nm": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "encoder_out_bits": 0,
+    "temp_max_C": 0
+   }
+  }
+ ]
+}

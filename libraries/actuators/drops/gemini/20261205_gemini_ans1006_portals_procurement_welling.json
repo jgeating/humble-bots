@@ -1,0 +1,1903 @@
+{
+  "drop": "20261205_gemini_ans1006_portals_procurement_welling",
+  "author": "gemini",
+  "date": "2026-12-05",
+  "note": "ANS-1006 (Night 2026-12-06 focus: cn-b2b-portals Harmonic Drive FHA-C/SHA, public-procurement pass 2, MOFCOM 2026-63 2B905 audit) plus ANS-0266 #6 Welling follow-up (19 models) and HEBI R8-3/9/16 MYBOTSHOP pricing.",
+  "coverage": [
+    {
+      "space": "cn-b2b-portals",
+      "queries": [
+        "direct fetch: https://szjmdz.jdzj.com/ & productlist_d1680888/x551800/d1680914/d1681426",
+        "direct fetch: https://bangtian.jdzj.com/ & https://sh.jdzj.com/cp_list_27_18034.html & 18776.html",
+        "direct fetch: https://b2b.baidu.com/land?id=1458b78e96c1e19afa99f8f6c06164b510",
+        "direct fetch attempt: https://m.gys.cn/jiansuji/3970358736.html (connection reset) & www.jdzj.com item URLs (tcp reset)"
+      ],
+      "pages_read": 9,
+      "new_records": 5,
+      "new_fields": 22,
+      "saturated": false,
+      "notes": "Resolved all ANS-1006 #1 Harmonic Drive B2B leads: 5 non-placeholder FHA-Cmini CNY listings on szjmdz.jdzj.com + FHA-17C/25C 5+ qty tier CNY 17,888 verified in b2b.baidu.com window.data; rejected ¥9,999/¥1,100/¥6,890/bangtian/sh.jdzj placeholders."
+    },
+    {
+      "space": "public-procurement",
+      "queries": [
+        "site:edu.cn \"关节模组\" \"成交公告\" OR \"中标公告\" OR \"成交单价\" 品牌 型号",
+        "site:edu.cn \"一体化关节\" OR \"模块化关节\" \"成交公告\" 单价 数量 供应商",
+        "site:gov.cn \"关节电机\" OR \"关节模组\" \"成交结果公告\" OR \"合同公告\" 型号 单价",
+        "\"敬科\" \"J14\" OR \"模块化电机关节套件\" 成交公告 bidding.shu.edu.cn",
+        "site:bidding.shu.edu.cn OR site:cg.qdu.edu.cn OR site:cgzx.ahu.edu.cn 关节 电机"
+      ],
+      "pages_read": 4,
+      "new_records": 1,
+      "new_fields": 3,
+      "saturated": false,
+      "notes": "NOT exhausted: second independent pass with site:edu.cn/gov.cn queries found & parsed primary PDF bidding.shu.edu.cn/sy/kccjgg_export.jsp?xmwid=202302270024342933 -> new J.K. Robotics (敬科) J14 at CNY 19,108 (12 pcs); verified AHU/Fudan/QDU as dead ends for model-bound unit price."
+    },
+    {
+      "space": "distributors",
+      "queries": [
+        "direct fetch: https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4892 / 4893 / 4894"
+      ],
+      "pages_read": 3,
+      "new_records": 0,
+      "new_fields": 15,
+      "saturated": false,
+      "notes": "Resolved carried HEBI R8-3 / R8-9 / R8-16 pricing via direct fetch of MYBOTSHOP variant pages (EUR 5,944.95 incl. 19% VAT = EUR 4,995.76 net = USD 5,423.40)."
+    },
+    {
+      "space": "cn-makers",
+      "queries": [
+        "direct fetch: https://www.dofwire.com/v/midea-industrial/ & https://www.ne-time.cn/web/article/37727",
+        "direct fetch: https://wanzhida.cn/ & robotparts.wellingmotor.com/cn"
+      ],
+      "pages_read": 5,
+      "new_records": 19,
+      "new_fields": 155,
+      "saturated": false,
+      "notes": "Added 19 Welling (HLN40..120, HBN52..170, PHN50..88, PDN105..126) models from dofwire brochure transcriptions and ne-time launch report."
+    }
+  ],
+  "blocked": [
+    {
+      "host": "www.jdzj.com",
+      "kind": "connection_reset",
+      "note": "Shopfront szjmdz.jdzj.com (200 OK) serves prices & links, but individual https://www.jdzj.com/* item URLs drop TCP connection on curl"
+    },
+    {
+      "host": "m.gys.cn/jiansuji/3970358736.html",
+      "kind": "connection_reset",
+      "note": "Errno 54 Connection reset by peer during TLS/HTTP fetch"
+    },
+    {
+      "host": "www.wokangtr.com",
+      "kind": "tls_cert_mismatch",
+      "note": "HTTPS cert only covers wokangtr.com without www (http:// fallback worked on 08:11 run)"
+    },
+    {
+      "host": "www.huxiu.com",
+      "kind": "skipped_secondary",
+      "note": "Superseded by primary MOFCOM Notice No. 63 of 2026 on news.bjd.com.cn"
+    }
+  ],
+  "leads": [
+    {
+      "name": "CLOSED: Harmonic Drive FHA-11C-100/50 & FHA-8C-50/30 CNY 9,999 trio/quintet on szjmdz.jdzj.com",
+      "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+      "status": "closed_dead_end",
+      "why_not_ingested": "Direct fetch of szjmdz.jdzj.com shows CNY 9,999.00 repeated identically across 5 frames/ratios (11C-100, 11C-50, 8C-100, 8C-50, 8C-30) and conflicting with CNY 12,000 on 11C-100; CNY 1,100 on FHA-8C-30-E200A-C and CNY 6,890 on generic FHA-Cmini series are also placeholders. Non-placeholder prices ingested separately."
+    },
+    {
+      "name": "CLOSED: Harmonic Drive FHA-14C-30-E200A-C CNY 11,700 (fl54282.html)",
+      "url": "https://www.jdzj.com/rbharmonicdrivexbjsj/fl54282.html",
+      "status": "closed_ingested",
+      "why_not_ingested": "Resolved via szjmdz.jdzj.com (links 1-19486635.html & 1-19488526.html) and ingested onto harmonic_drive_systems_fha_14c_30_e200a_c and _fha_14c_50_e200a_c."
+    },
+    {
+      "name": "CLOSED: Harmonic Drive FHA-Cmini CNY 6,890 & SHA CNY 2,450/5,980",
+      "url": "https://m.gys.cn/jiansuji/3970358736.html",
+      "status": "closed_dead_end",
+      "why_not_ingested": "m.gys.cn/jiansuji/3970358736.html resets TCP connection; bangtian.jdzj.com uses placeholder keyboard-mash prices (23456/34532/35678/28888/36000-vs-46000); sh.jdzj.com uses category-wide CNY 100/666 placeholders; series names without frame/ratio cannot bind."
+    },
+    {
+      "name": "CLOSED: Harmonic Drive FHA-17C/25C-E250 CNY 18,000 / 17,888 on 百度爱采购",
+      "url": "https://b2b.baidu.com/land?id=1458b78e96c1e19afa99f8f6c06164b510",
+      "status": "closed_ingested",
+      "why_not_ingested": "Direct fetch 200 OK verified seller 深圳市聪熙科技有限公司, 1-4 pcs CNY 18,000, 5+ pcs CNY 17,888 covering 6 SKUs (FHA-17C/25C x 50/100/160-E250); 5+ tier merged onto harmonic_drive_systems_fha_17c_50_e250."
+    },
+    {
+      "name": "CLOSED: HEBI Robotics R8-3 / R8-9 / R8-16 on MYBOTSHOP.DE",
+      "url": "https://www.mybotshop.de/HEBI-Robotics-R-Series_3",
+      "status": "closed_ingested",
+      "why_not_ingested": "Direct fetch of ?a=4892/4893/4894 resolved EUR 5,944.95 incl. 19% VAT (= EUR 4,995.76 net = USD 5,423.40) across R8-3, R8-9, and R8-16."
+    },
+    {
+      "name": "CLOSED (dead end): Anhui Univ. 90系列/120系列 motor procurement",
+      "url": "https://cgzx.ahu.edu.cn/sfw_cms/e?id=4533669b491f325f6dabb0a5179fb27b&page=cms.psms.scatter.print",
+      "status": "closed_dead_end",
+      "why_not_ingested": "Direct fetch 200 OK confirmed only series names ('90系列' CNY 6500, '120系列电机' CNY 7500), no SKU suffix."
+    },
+    {
+      "name": "CLOSED (dead end): Fudan KYJX2024102201 & Qingdao Univ. QDU20260155",
+      "url": "https://xxgk.fudan.edu.cn/a4/ac/c17523a697516/page.htm",
+      "status": "closed_dead_end",
+      "why_not_ingested": "Fudan notice is a 53-unit lump sum CNY 459,600 (SEmotor SETZ/TBM mix); QDU20260155 is a 200 Nm motor test bench (CNY 18,200), not an actuator."
+    },
+    {
+      "name": "CLOSED: Welling (威灵) HLN/HBN/PHN/PDN joint series specs",
+      "url": "https://robotparts.wellingmotor.com/cn",
+      "status": "closed_ingested",
+      "why_not_ingested": "19 SKUs recovered from dofwire.com/v/midea-industrial/ (quoting iscrm-oss-hk.midea.com brochure tables) and ne-time.cn/web/article/37727; ratios still unprinted."
+    },
+    {
+      "name": "REGULATORY (ANS-1006 #3): MOFCOM & GAC Announcement No. 63 of 2026 (2B905.a/b, effective 2026-12-29)",
+      "url": "https://news.bjd.com.cn/2026/11/30/12049404.shtml",
+      "status": "open",
+      "why_not_ingested": "Primary notice fetched verbatim (issued 2026-11-30, effective 2026-12-29): 2B905.b covers integrated joints specifically designed for 2B905.a legged robots with T_max > 200 Nm AND > 100 Nm/kg (GO-M8010-6 & J60 excluded; M107 & J100-116P exceed both thresholds + para-4 declaration rules). Record-only per ANS-1006; no catalog buy flags modified."
+    }
+  ],
+  "records": [
+    {
+      "id": "harmonic_drive_systems_fha_14c_30_e200a_c",
+      "vendor": "Harmonic Drive Systems",
+      "vendor_local": "哈默纳科 (日本HD)",
+      "country": "JP",
+      "name": "FHA-14C-30-E200A-C",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [],
+      "hollow": true,
+      "price_orig": 11700.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 1625.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cn_only",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://szjmdz.jdzj.com/",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK of 苏州瀞沐电子科技有限公司 shopfront on 机电之家; direct www.jdzj.com item pages reset TCP connection on curl"
+        },
+        {
+          "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "AC伺服执行元件 category page (200 OK) listing FHA-Cmini / FHA-8C / 11C / 14C items under 苏州瀞沐电子科技有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "hollow": 0,
+        "price_orig": 0,
+        "price_usd": 0
+      },
+      "flags": [
+        "route:b2b_portal_listing",
+        "item_page_tcp_reset:https://www.jdzj.com/rbharmonicdrivexbjsj/1-19486635.html",
+        "ratio_from_model_code",
+        "moq_unknown",
+        "tax_basis_unstated",
+        "no_driver_included",
+        "same_price_shared_with_FHA-14C-50-E200A-C",
+        "variant_of:harmonic_drive_llc_fha_14c_30_idt"
+      ],
+      "notes": "Resolves ANS-1006 #1 jdzj FHA-14C-30-E200A-C CNY 11,700 lead: shopfront https://szjmdz.jdzj.com/ (苏州瀞沐电子科技有限公司) pairs link 1-19486635.html with CNY 11,700.00 (shared with FHA-14C-50-E200A-C)."
+    },
+    {
+      "id": "harmonic_drive_systems_fha_14c_50_e200a_c",
+      "vendor": "Harmonic Drive Systems",
+      "vendor_local": "哈默纳科 (日本HD)",
+      "country": "JP",
+      "name": "FHA-14C-50-E200A-C",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [],
+      "hollow": true,
+      "price_orig": 11700.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 1625.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cn_only",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://szjmdz.jdzj.com/",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK of 苏州瀞沐电子科技有限公司 shopfront on 机电之家; direct www.jdzj.com item pages reset TCP connection on curl"
+        },
+        {
+          "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "AC伺服执行元件 category page (200 OK) listing FHA-Cmini / FHA-8C / 11C / 14C items under 苏州瀞沐电子科技有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "hollow": 0,
+        "price_orig": 0,
+        "price_usd": 0
+      },
+      "flags": [
+        "route:b2b_portal_listing",
+        "item_page_tcp_reset:https://www.jdzj.com/90dzjzjsfjsj/1-19488526.html",
+        "ratio_from_model_code",
+        "moq_unknown",
+        "tax_basis_unstated",
+        "no_driver_included",
+        "same_price_shared_with_FHA-14C-30-E200A-C",
+        "variant_of:harmonicdrive_fha_14c_50_24v"
+      ],
+      "notes": "Shopfront https://szjmdz.jdzj.com/ (苏州瀞沐电子科技有限公司) pairs link 1-19488526.html with CNY 11,700.00."
+    },
+    {
+      "id": "harmonic_drive_systems_fha_11c_30_e200a_c",
+      "vendor": "Harmonic Drive Systems",
+      "vendor_local": "哈默纳科 (日本HD)",
+      "country": "JP",
+      "name": "FHA-11C-30-E200A-C",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [],
+      "hollow": true,
+      "price_orig": 10200.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 1416.67,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cn_only",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://szjmdz.jdzj.com/",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK of 苏州瀞沐电子科技有限公司 shopfront on 机电之家; direct www.jdzj.com item pages reset TCP connection on curl"
+        },
+        {
+          "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "AC伺服执行元件 category page (200 OK) listing FHA-Cmini / FHA-8C / 11C / 14C items under 苏州瀞沐电子科技有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "hollow": 0,
+        "price_orig": 0,
+        "price_usd": 0
+      },
+      "flags": [
+        "route:b2b_portal_listing",
+        "item_page_tcp_reset:https://www.jdzj.com/rbharmonicdrivexbjsj/1-19238694.html",
+        "ratio_from_model_code",
+        "moq_unknown",
+        "tax_basis_unstated",
+        "no_driver_included",
+        "variant_of:harmonic_drive_llc_fha_11c_30_idt"
+      ],
+      "notes": "Non-placeholder price CNY 10,200.00 on shopfront https://szjmdz.jdzj.com/ (link 1-19238694.html)."
+    },
+    {
+      "id": "harmonic_drive_systems_fha_11c_100_e200a_c",
+      "vendor": "Harmonic Drive Systems",
+      "vendor_local": "哈默纳科 (日本HD)",
+      "country": "JP",
+      "name": "FHA-11C-100-E200A-C",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [],
+      "hollow": true,
+      "price_orig": 12000.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 1666.67,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cn_only",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://szjmdz.jdzj.com/",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK of 苏州瀞沐电子科技有限公司 shopfront on 机电之家; direct www.jdzj.com item pages reset TCP connection on curl"
+        },
+        {
+          "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "AC伺服执行元件 category page (200 OK) listing FHA-Cmini / FHA-8C / 11C / 14C items under 苏州瀞沐电子科技有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "hollow": 0,
+        "price_orig": 0,
+        "price_usd": 0
+      },
+      "flags": [
+        "route:b2b_portal_listing",
+        "item_page_tcp_reset:https://www.jdzj.com/rbharmonicdrivexbjsj/1-19243192.html",
+        "conflict:same_seller_duplicate_listing_at_9999_CNY:1-19302305",
+        "ratio_from_model_code",
+        "moq_unknown",
+        "tax_basis_unstated",
+        "no_driver_included",
+        "variant_of:harmonic_drive_llc_fha_11c_100_idt"
+      ],
+      "notes": "Shopfront https://szjmdz.jdzj.com/ lists 1-19243192.html at CNY 12,000.00 alongside a duplicate placeholder listing 1-19302305.html at CNY 9,999.00."
+    },
+    {
+      "id": "harmonic_drive_systems_fha_8c_50_us200_c",
+      "vendor": "Harmonic Drive Systems",
+      "vendor_local": "哈默纳科 (日本HD)",
+      "country": "JP",
+      "name": "FHA-8C-50-US200-C",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [],
+      "hollow": true,
+      "price_orig": 10145.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 1409.03,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cn_only",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://szjmdz.jdzj.com/",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK of 苏州瀞沐电子科技有限公司 shopfront on 机电之家; direct www.jdzj.com item pages reset TCP connection on curl"
+        },
+        {
+          "url": "https://szjmdz.jdzj.com/productlist_d1680888.html",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "AC伺服执行元件 category page (200 OK) listing FHA-Cmini / FHA-8C / 11C / 14C items under 苏州瀞沐电子科技有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "hollow": 0,
+        "price_orig": 0,
+        "price_usd": 0
+      },
+      "flags": [
+        "route:b2b_portal_listing",
+        "item_page_tcp_reset:https://www.jdzj.com/rbharmonicdrivexbjsj/1-19477156.html",
+        "ratio_from_model_code",
+        "moq_unknown",
+        "tax_basis_unstated",
+        "no_driver_included",
+        "variant_of:harmonic_drive_llc_fha_8c_50_e200_c"
+      ],
+      "notes": "US200 ('美版') variant on shopfront https://szjmdz.jdzj.com/ (link 1-19477156.html) at CNY 10,145.00; cf. US FHA-8C-50-E200-C at USD 500.04."
+    },
+    {
+      "id": "harmonic_drive_systems_fha_17c_50_e250",
+      "vendor": "Harmonic Drive Systems",
+      "name": "FHA-17C-50-E250",
+      "gear": "strain_wave",
+      "price_breaks": [
+        {
+          "qty": 5,
+          "usd": 2484.44
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "price_qty_5_plus_orig",
+          "value": 17888,
+          "unit": "CNY",
+          "basis": "百度爱采购 深圳市聪熙科技有限公司 window.data.item.priceList (minValue=5, salePrice=1788800 fen)",
+          "src": 0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://b2b.baidu.com/land?id=1458b78e96c1e19afa99f8f6c06164b510",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: seller 深圳市聪熙科技有限公司 (USCI 914403000679667908); 1-4 pcs CNY 18,000, 5+ pcs CNY 17,888 across FHA-17C-50/100/160-E250 and FHA-25C-50/100/160-E250"
+        }
+      ],
+      "flags": [
+        "direct_page_verified_b2b_baidu_json",
+        "price_listing_covers_6_models:FHA-17C-50/100/160-E250_and_FHA-25C-50/100/160-E250"
+      ]
+    },
+    {
+      "id": "jk_robotics_j14",
+      "vendor": "J.K. Robotics",
+      "vendor_local": "敬科（深圳）机器人科技有限公司",
+      "country": "CN",
+      "name": "J14",
+      "gear": "other",
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder"
+      ],
+      "price_orig": 19108.0,
+      "price_currency_orig": "CNY",
+      "price_usd": 2653.89,
+      "price_route": "rfq",
+      "price_date": "2023-03-20",
+      "qty": 12,
+      "buy": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://bidding.shu.edu.cn/sy/kccjgg_export.jsp?xmwid=202302270024342933",
+          "kind": "procurement",
+          "accessed": "2026-12-05",
+          "note": "Shanghai University XC23000016 official transaction announcement PDF (2023-03-20): 模块化电机关节套件 品牌=敬科 规格型号=J14 成交单价=19108.00 元人民币 数量=12 成交总价=229296.00 元人民币 质保期=1 年"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "flags": [
+        "procurement_award_price",
+        "gear_type_not_stated",
+        "tax_and_accessories_bundle_unstated"
+      ],
+      "notes": "Shanghai University procurement award XC23000016 (2023-03-20, total CNY 229,296 for 12 modular joint kits from 敬科（深圳）机器人科技有限公司, 1-yr warranty). PDF names model J14 without internal gear type."
+    },
+    {
+      "id": "hebi_robotics_r8_3",
+      "vendor": "HEBI Robotics",
+      "country": "US",
+      "name": "R8-3",
+      "gear": "other",
+      "price_orig": 4995.76,
+      "price_currency_orig": "EUR",
+      "price_usd": 5423.4,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4892",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: R8-3 SKU MBS-HEB-02-01, EUR 5,944.95 incl. 19% VAT (= EUR 4,995.76 net ex-VAT), converted at ECB 2026-12-02 1.0856 USD/EUR -> USD 5,423.40; Add to basket, ships in 21 days"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "specs_extra": [
+        {
+          "key": "price_gross_incl_19pct_vat",
+          "value": 5944.95,
+          "unit": "EUR",
+          "basis": "MYBOTSHOP.DE German retail display price incl. 19% VAT, plus shipping",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "price_vat_19pct_stripped",
+        "price_converted_eur_at_1.0856_ecb_2026_12_02",
+        "reseller_sku:MBS-HEB-02-01",
+        "lead_time_21_days_to_ship"
+      ]
+    },
+    {
+      "id": "hebi_robotics_r8_9",
+      "vendor": "HEBI Robotics",
+      "country": "US",
+      "name": "R8-9",
+      "gear": "other",
+      "price_orig": 4995.76,
+      "price_currency_orig": "EUR",
+      "price_usd": 5423.4,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4893",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: R8-9 SKU MBS-HEB-02-02, EUR 5,944.95 incl. 19% VAT (= EUR 4,995.76 net ex-VAT), converted at ECB 2026-12-02 1.0856 USD/EUR -> USD 5,423.40; Add to basket, ships in 21 days"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "specs_extra": [
+        {
+          "key": "price_gross_incl_19pct_vat",
+          "value": 5944.95,
+          "unit": "EUR",
+          "basis": "MYBOTSHOP.DE German retail display price incl. 19% VAT, plus shipping",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "price_vat_19pct_stripped",
+        "price_converted_eur_at_1.0856_ecb_2026_12_02",
+        "reseller_sku:MBS-HEB-02-02",
+        "lead_time_21_days_to_ship"
+      ]
+    },
+    {
+      "id": "hebi_robotics_r8_16",
+      "vendor": "HEBI Robotics",
+      "country": "US",
+      "name": "R8-16",
+      "gear": "other",
+      "price_orig": 4995.76,
+      "price_currency_orig": "EUR",
+      "price_usd": 5423.4,
+      "price_route": "distributor",
+      "price_date": "2026-12-05",
+      "qty": 1,
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4894",
+          "kind": "store",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: R8-16 SKU MBS-HEB-02-03, EUR 5,944.95 incl. 19% VAT (= EUR 4,995.76 net ex-VAT), converted at ECB 2026-12-02 1.0856 USD/EUR -> USD 5,423.40; Add to basket, ships in 21 days"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "specs_extra": [
+        {
+          "key": "price_gross_incl_19pct_vat",
+          "value": 5944.95,
+          "unit": "EUR",
+          "basis": "MYBOTSHOP.DE German retail display price incl. 19% VAT, plus shipping",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "price_vat_19pct_stripped",
+        "price_converted_eur_at_1.0856_ecb_2026_12_02",
+        "reseller_sku:MBS-HEB-02-03",
+        "lead_time_21_days_to_ship"
+      ]
+    },
+    {
+      "id": "welling_hln40",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN40",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 40.0,
+      "L_mm": 70.0,
+      "mass_g": 270.0,
+      "T_rated_Nm": 3.5,
+      "T_peak_Nm": 7.2,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN40 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hln60",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN60",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 60.0,
+      "L_mm": 67.0,
+      "mass_g": 500.0,
+      "T_rated_Nm": 10.0,
+      "T_peak_Nm": 43.2,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN60 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hln70",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN70",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 70.0,
+      "L_mm": 71.5,
+      "mass_g": 726.0,
+      "T_rated_Nm": 31.0,
+      "T_peak_Nm": 84.0,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN70 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hln80",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN80",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 80.0,
+      "L_mm": 73.0,
+      "mass_g": 1080.0,
+      "T_rated_Nm": 52.0,
+      "T_peak_Nm": 128.4,
+      "speed_rated_rpm": 20.0,
+      "speed_max_rpm": 30.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN80 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hln97",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN97",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 97.0,
+      "L_mm": 85.5,
+      "mass_g": 1790.0,
+      "T_rated_Nm": 87.0,
+      "T_peak_Nm": 244.8,
+      "speed_rated_rpm": 20.0,
+      "speed_max_rpm": 30.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN97 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hln120",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HLN120",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 120.0,
+      "L_mm": 126.5,
+      "mass_g": 4620.0,
+      "T_rated_Nm": 178.0,
+      "T_peak_Nm": 519.6,
+      "speed_rated_rpm": 15.0,
+      "speed_max_rpm": 20.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling lightweight hollow harmonic joint HLN120 (外径较标准降低11%, 减重35%). Brochure cites SW-CG-class rated torques; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn52",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN52",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 52.0,
+      "L_mm": 61.3,
+      "mass_g": 330.0,
+      "T_rated_Nm": 5.0,
+      "T_peak_Nm": 13.2,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN52; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn70",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN70",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 70.0,
+      "L_mm": 67.5,
+      "mass_g": 790.0,
+      "T_rated_Nm": 10.0,
+      "T_peak_Nm": 43.2,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN70; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn80",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN80",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 80.0,
+      "L_mm": 71.6,
+      "mass_g": 1030.0,
+      "T_rated_Nm": 31.0,
+      "T_peak_Nm": 84.0,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 45.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN80; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn90",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN90",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 90.0,
+      "L_mm": 87.0,
+      "mass_g": 1600.0,
+      "T_rated_Nm": 52.0,
+      "T_peak_Nm": 128.4,
+      "speed_rated_rpm": 20.0,
+      "speed_max_rpm": 30.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN90; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn110",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN110",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 110.0,
+      "L_mm": 92.4,
+      "mass_g": 2280.0,
+      "T_rated_Nm": 87.0,
+      "T_peak_Nm": 244.8,
+      "speed_rated_rpm": 20.0,
+      "speed_max_rpm": 30.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN110; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn142",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN142",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 142.0,
+      "L_mm": 129.0,
+      "mass_g": 5200.0,
+      "T_rated_Nm": 178.0,
+      "T_peak_Nm": 520.0,
+      "speed_rated_rpm": 15.0,
+      "speed_max_rpm": 20.0,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated"
+      ],
+      "notes": "Welling standard harmonic joint HBN142; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_hbn170",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "HBN170",
+      "gear": "strain_wave",
+      "voltage_V": 48.0,
+      "OD_mm": 170.0,
+      "L_mm": 145.2,
+      "mass_g": 8200.0,
+      "T_rated_Nm": 382.0,
+      "T_peak_Nm": 925.0,
+      "speed_rated_rpm": 12.5,
+      "speed_max_rpm": 16.5,
+      "hollow": true,
+      "brake": true,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.dofwire.com/v/midea-industrial/",
+          "kind": "registry",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: publishes transcribed parameter tables citing official iscrm-oss-hk.midea.com brochure images and ibs-hk.midea.com"
+        },
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "hollow": 1,
+        "brake": 1,
+        "encoder_motor_bits": 1,
+        "encoder_out_bits": 1
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "secondary_table_quoting_official_brochure_ocr",
+        "ratio_not_stated",
+        "pre_production_status_reported_by_media"
+      ],
+      "notes": "Welling standard harmonic joint HBN170; 峰值转矩 basis (start-stop vs instant) unstated."
+    },
+    {
+      "id": "welling_phn50_006",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PHN50-006",
+      "gear": "planetary",
+      "OD_mm": 50.0,
+      "T_rated_Nm": 6.0,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only"
+      ],
+      "notes": "Welling planetary joint PHN50-006 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    },
+    {
+      "id": "welling_phn60_015",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PHN60-015",
+      "gear": "planetary",
+      "OD_mm": 60.0,
+      "T_rated_Nm": 15.0,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only",
+        "od_and_rated_torque_from_model_code_and_series_bounds"
+      ],
+      "notes": "Welling planetary joint PHN60-015 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    },
+    {
+      "id": "welling_phn88_050",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PHN88-050",
+      "gear": "planetary",
+      "OD_mm": 88.0,
+      "T_rated_Nm": 50.0,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only"
+      ],
+      "notes": "Welling planetary joint PHN88-050 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    },
+    {
+      "id": "welling_pdn105_028",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PDN105-028",
+      "gear": "planetary",
+      "OD_mm": 105.0,
+      "T_rated_Nm": 28.0,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only"
+      ],
+      "notes": "Welling planetary joint PDN105-028 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    },
+    {
+      "id": "welling_pdn126_065",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PDN126-065",
+      "gear": "planetary",
+      "OD_mm": 126.0,
+      "T_rated_Nm": 65.0,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only",
+        "od_and_rated_torque_from_model_code_and_series_bounds"
+      ],
+      "notes": "Welling planetary joint PDN126-065 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    },
+    {
+      "id": "welling_pdn126_115",
+      "vendor": "Welling",
+      "vendor_local": "威灵机器人部件 (美的工业技术 / 广东极亚精机)",
+      "country": "CN",
+      "name": "PDN126-115",
+      "gear": "planetary",
+      "OD_mm": 126.0,
+      "T_rated_Nm": 115.5,
+      "encoder_motor_bits": 24,
+      "encoder_out_bits": 24,
+      "integration": [
+        "motor",
+        "gear",
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ne-time.cn/web/article/37727",
+          "kind": "news",
+          "accessed": "2026-12-05",
+          "note": "Direct HTTP fetch 200 OK: NE时代 launch report naming HBN62..170, HLN40..130, PHN50-006/60-015/88-050, and PDN105-028/126-065/126-115"
+        },
+        {
+          "url": "https://robotparts.wellingmotor.com/cn",
+          "kind": "official",
+          "accessed": "2026-12-05",
+          "note": "Official Welling Robot Parts portal (SPA shell; family confirmation)"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "flags": [
+        "series_summary_only"
+      ],
+      "notes": "Welling planetary joint PDN126-115 from NE时代 launch announcement (ne-time.cn/web/article/37727): PHN 50-88 mm / 6-50 Nm, PDN 105-126 mm / 28-115.5 Nm, dual 24-bit encoders."
+    }
+  ]
+}

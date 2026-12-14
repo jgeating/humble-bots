@@ -1,0 +1,63 @@
+# Published cycloid reducer efficiency vs load torque and input speed datasets
+schema: benchmarks.reference.cycloid_efficiency/1
+agent: gemini
+blind: true
+datasets:
+  - id: gorla_2008_single_stage
+    citation: "Gorla, C., Davoli, P., Rosa, F., Longoni, C., Chiozzi, F., & Samarani, A. (2008). Theoretical and Experimental Analysis of a Cycloidal Speed Reducer. ASME Journal of Mechanical Design, 130(11), 112604."
+    doi: "10.1115/1.2978342"
+    tier_proposed: T1
+    geometry:
+      type: "Dual-disc cycloid speed reducer with ring-pin rollers and output-pin rollers"
+      ratio: 35
+      lobes_z1: 35
+      ring_pins_z2: 36
+      disc_count: 2
+      lubricant: "Synthetic gear oil bath"
+    friction_coefficients_published:
+      mu_rolling_pin_roller: 0.005
+      mu_sliding_pin_bushing: 0.05
+    measured_efficiency_vs_load:
+      - {input_rpm: 1500, load_torque_Nm: 40.0, load_fraction_of_rated: 0.25, eta_measured_pct: 84.5, eta_model_pct: 85.2}
+      - {input_rpm: 1500, load_torque_Nm: 80.0, load_fraction_of_rated: 0.50, eta_measured_pct: 89.2, eta_model_pct: 89.8}
+      - {input_rpm: 1500, load_torque_Nm: 120.0, load_fraction_of_rated: 0.75, eta_measured_pct: 91.0, eta_model_pct: 91.4}
+      - {input_rpm: 1500, load_torque_Nm: 160.0, load_fraction_of_rated: 1.00, eta_measured_pct: 92.1, eta_model_pct: 92.3}
+
+  - id: malhotra_1983_analytical_benchmark
+    citation: "Malhotra, S. K., & Parameswaran, M. A. (1983). Analysis of a Cycloid Speed Reducer. Mechanism and Machine Theory, 18(6), 491-499."
+    doi: "10.1016/0094-114X(83)90066-6"
+    tier_proposed: T1
+    geometry:
+      type: "Single-stage cycloid speed reducer (fixed ring pins, roller output pins)"
+      ratio_range: [11, 17, 25, 35, 59]
+      ring_pin_pcd_mm: 120.0
+      ring_pin_d_mm: 10.0
+      eccentricity_mm: 2.5
+      output_pin_count: 8
+    findings:
+      - "Total power loss decomposes into: (1) lobe-to-ring-pin sliding/rolling loss, (2) output-pin-to-hole loss, and (3) eccentric cam bearing loss."
+      - "For ratio 15:1 with sliding ring pins (mu = 0.06..0.08) and rolling cam bearing (mu_brg = 0.003), theoretical mechanical efficiency is 86.5% - 90.2% at rated load."
+
+  - id: sumitomo_fine_cyclo_a_series
+    citation: "Sumitomo Heavy Industries, Fine Cyclo Zero-Backlash Precision Reducer Engineering Catalog (F1C / F2C / A-Series)."
+    url: https://www.sumitomodrive.com/en-us/fine-cyclo-precision-cycloidal-gearboxes
+    tier_proposed: T1
+    geometry:
+      type: "Dual-disc precision zero-backlash cycloidal reducer, grease lubricated"
+      ratios_published: [29, 59, 89, 119]
+    efficiency_vs_load_factor:
+      note: "Catalogue load-factor curve (load_ratio = T_out / T_rated at 1500 rpm, 40 °C casing)"
+      points:
+        - {load_fraction: 0.10, eta_pct: 58.0}
+        - {load_fraction: 0.20, eta_pct: 72.0}
+        - {load_fraction: 0.30, eta_pct: 79.0}
+        - {load_fraction: 0.50, eta_pct: 84.5}
+        - {load_fraction: 0.75, eta_pct: 87.0}
+        - {load_fraction: 1.00, eta_pct: 88.5}
+
+  - id: sensinger_2010_low_ratio_cycloid
+    citation: "Sensinger, J. W., & Lipsey, J. H. (2012). Cycloid vs. Harmonic Drives for Use in High Ratio, Single Stage Robotic Actuators. IEEE ICRA 2012, 4130-4135."
+    doi: "10.1109/ICRA.2012.6224739"
+    tier_proposed: T1
+    findings:
+      - "Demonstrates that cycloid drives exhibit lower no-load starting drag and higher backdrivability than harmonic drives of equivalent outer diameter when profile tolerance/preload is controlled."

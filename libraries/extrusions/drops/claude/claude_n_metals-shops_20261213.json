@@ -1,0 +1,124 @@
+{
+ "drop": "claude_n_metals-shops_20261213",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-13",
+ "searched": [
+  "aluminium profile ISO 15552 cylinder tube extrusion bore 40 corner holes buy per metre",
+  "Misumi aluminum square pipe with corner holes extrusion hollow profile",
+  "cylinder barrel profile aluminium extruded ISO 15552 tube cut to length shop price",
+  "ISO 15552 cylinder barrel profile aluminium extrusion per metre 32 40 50 63 weight Ix Iy datasheet (2026-12-13; no barrel-profile datasheet in results)",
+  "curl of McMaster rectangular tubes page: HTTP 200 but JS shell with no product data",
+  "curl home/search pages 2026-12-13: speedymetals.com, alu-verkauf.de, item24.com (search 'cylinder tube profile', 'hollow profile'), boschrexroth.com, minitec.de (search 'hollow'), alumil.com, bonnellaluminum.com, gutmann.de",
+  "Zylinderrohr Profil Aluminium Meterware ISO 15552 Eckbohrungen (web search)",
+  "aluminum extruded square tube with four corner screw holes 6063-T5 cylinder body profile price per meter (web search)",
+  "cylinder barrel aluminium profile ISO 15552 tie rod catalogue PDF (web search; only complete cylinders found, e.g. mecafluid.eu, Metal Work)"
+ ],
+ "blocked": [
+  "first attempt, session network (since allowed): api.uk.misumi-ec.com: host does not resolve in the session network allowlist (getaddrinfo ENOTFOUND); not a site refusal, not retried",
+  "first attempt, session network (since allowed): pdf.directindustry.com: host does not resolve in the session network allowlist (getaddrinfo ENOTFOUND); not a site refusal, not retried",
+  "first attempt, session network (since allowed): mx.misumi-ec.com: host does not resolve in the session network allowlist (getaddrinfo ENOTFOUND); not a site refusal, not retried",
+  "first attempt, session network (since allowed): www.metalsdepot.com: host does not resolve in the session network allowlist (getaddrinfo ENOTFOUND); not a site refusal, not retried",
+  "first attempt, session network (since allowed): www.bimba.com: host does not resolve in the session network allowlist (getaddrinfo ENOTFOUND); not a site refusal, not retried",
+  "us.misumi-ec.com: second attempt 2026-12-13, WebFetch getaddrinfo ENOTFOUND (host outside session allowed network domains, not a site refusal); not retried another way",
+  "drp.hydro.com: second attempt 2026-12-13, WebFetch getaddrinfo ENOTFOUND (host outside session allowed network domains, not a site refusal); not retried another way",
+  "https://www.metalsdepot.com/aluminum-products/aluminum-square-tube: HTTP 403 Cloudflare 'Just a moment' challenge via curl 2026-12-13; site refusal, not retried",
+  "https://www.onlinemetals.com/en/buy/aluminum/aluminum-square-tube: HTTP 403 Cloudflare challenge via curl 2026-12-13; site refusal, not retried",
+  "https://www.directindustry.com/prod/minitec/product-25878-1979452.html: HTTP 403 Cloudflare challenge via curl 2026-12-13; site refusal, not retried",
+  "https://us.misumi-ec.com/: HTTP 403 Akamai Access Denied via curl 2026-12-13; site refusal, not retried",
+  "session network (since allowed): www.mcmaster.com, www.metalsdepot.com, www.directindustry.com, us.misumi-ec.com, www.onlinemetals.com, drp.hydro.com: WebFetch ENOTFOUND (tool limit, not a site refusal)",
+  "https://drp.hydro.com/.../big-extrusions-standard-profiles.pdf: curl connect failure (HTTP 000, no response) 2026-12-13; not a site refusal, not retried",
+  "https://www.metals4u.co.uk/: HTTP 403 via curl 2026-12-13; site refusal, not retried",
+  "https://uk.rs-online.com/web/c/search/?searchTerm=...: HTTP 403 via curl 2026-12-13; site refusal, not retried",
+  "https://www.aluminium-warehouse.co.uk/: curl connect failure (HTTP 000) 2026-12-13; not a refusal, not retried",
+  "https://old.hydro.com/.../big-extrusions-standard-profiles.pdf: curl connect failure (HTTP 000) 2026-12-13; not retried",
+  "https://pdf.directindustry.com/pdf/inometa/cylinder-tubes/194881-998598.html: HTTP 403 via curl 2026-12-13; site refusal, not retried"
+ ],
+ "leads": [
+  {
+   "name": "Misumi rectangular tubes (EN AW-6063 equiv T5, free cut) with 'End Tapping 4 Corner Holes' alteration",
+   "url": "https://api.uk.misumi-ec.com/vona2/detail/110300467270",
+   "why_not_ingested": "host unreachable; search summary says plain square tube, corner tapping only as alteration, so likely out of scope"
+  },
+  {
+   "name": "INOMETA cylinder tubes catalogue",
+   "url": "https://pdf.directindustry.com/pdf/inometa/cylinder-tubes/194881-998598.html",
+   "why_not_ingested": "host unreachable; round OD/wall/weight list, unconfirmed whether profile barrels"
+  },
+  {
+   "name": "Bimba extruded ISO 15552",
+   "url": "https://www.bimba.com/en/detail/extruded_iso_15552",
+   "why_not_ingested": "host unreachable; complete cylinders (pneumatic-oem space)"
+  },
+  {
+   "name": "Misumi 5-series frames 40x40 etc.",
+   "url": "https://vn.misumi-ec.com/vona2/detail/110302684530/",
+   "why_not_ingested": "open T-slot, out of scope"
+  },
+  {
+   "name": "Hydro big-extrusions standard profiles catalogue (Benelux)",
+   "url": "https://drp.hydro.com/globalassets/01-products--services/extruded-profiles/benelux/big-extrusions-standard-profiles.pdf",
+   "why_not_ingested": "host not resolvable in session network"
+  },
+  {
+   "name": "Minitec directindustry product page (Ix=Iy~105.4 cm4, ~4.87 kg/m seen in search snippet, section unconfirmed)",
+   "url": "https://www.directindustry.com/prod/minitec/product-25878-1979452.html",
+   "why_not_ingested": "host not resolvable; likely open T-slot"
+  },
+  {
+   "name": "FIPA MLine profile catalogue",
+   "url": "https://cdn.shopify.com/s/files/1/2025/9807/files/FIPA_MLine_Profile.pdf",
+   "why_not_ingested": "not fetched; likely open T-slot (out of scope)"
+  },
+  {
+   "name": "McMaster-Carr aluminum rectangular tubes",
+   "url": "https://www.mcmaster.com/products/aluminum-rectangular-tubes/",
+   "why_not_ingested": "host not resolvable"
+  },
+  {
+   "name": "Metals Depot / OnlineMetals square tube",
+   "url": "https://www.metalsdepot.com/aluminum-products/aluminum-square-tube",
+   "why_not_ingested": "host not resolvable; plain tube likely out of scope"
+  },
+  {
+   "name": "alu-verkauf.de square/rectangular tube (4-Kantrohr), price per metre from EUR 2.04",
+   "url": "https://alu-verkauf.de/en/products/aluminium-profile-4-kantrohr",
+   "why_not_ingested": "plain square tube, no corner bores: out of scope"
+  },
+  {
+   "name": "item24 Profile Tube D30 (round, screw-channel-like) family",
+   "url": "https://www.item24.com/en-us/search?q=cylinder+tube+profile",
+   "why_not_ingested": "round tube profiles, not closed rectangular/square with corner bores: out of scope"
+  },
+  {
+   "name": "mecafluid.eu / Metal Work ISO 15552 complete cylinders",
+   "url": "https://www.mecafluid.eu/en/catalog/",
+   "why_not_ingested": "complete cylinders, pneumatic-oem space; no barrel sold as metre stock"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "metals-shops",
+   "queries": [
+    "aluminium profile ISO 15552 cylinder tube extrusion bore 40 corner holes buy per metre",
+    "Misumi aluminum square pipe with corner holes extrusion hollow profile"
+   ],
+   "pages_read": 9,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Web search worked, but WebFetch cannot resolve any shop host (Misumi, Metals Depot, directindustry, Bimba). No shop page read. Search found no per-metre shop listing of ISO 15552 barrel profile; Misumi corner holes appear only as an end-tapping alteration on plain tube. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: Speedy Metals, alu-verkauf, McMaster (JS shell) read: only plain tube, no corner-bore closed profile; Metals Depot, OnlineMetals, Misumi US, Metals4U, RS 403; Aluminium Warehouse no connect. Honest zero yield; no shop sells ISO 15552 barrel profile by the metre in what was reachable."
+  },
+  {
+   "space": "extrusion-catalogs",
+   "queries": [
+    "cylinder barrel profile aluminium extruded ISO 15552 tube cut to length shop price"
+   ],
+   "pages_read": 8,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Not searched beyond one query; fetching blocked by network allowlist. Hydro/Alumil/Bonnell/Gutmann/item24 not attempted. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: item24, Bosch Rexroth, Minitec, Alumil, Bonnell, Gutmann home/search pages fetched (200), no closed corner-hole section found (item24 only round D30 tubes and open T-slot); Hydro PDFs unreachable; directindustry 403. Zero yield."
+  }
+ ],
+ "records": []
+}

@@ -1,0 +1,312 @@
+{
+ "drop": "claude_n_manual-mab-hightorque-topsun_20261214",
+ "author": "claude-subagent",
+ "date": "2026-12-14",
+ "searched": [
+  "github.com/mabrobotics/motor_configs/tree/main/MAB (17 cfg files; no MA-H14/20/25/32 or MA-h-IP66 configs)",
+  "github.com/mabrobotics/mdtool template_package mdtool_motors (only MA-hs.cfg for MAB actuators)",
+  "mabrobotics.github.io MD80-x-CANdle-Documentation MD/config_calibration.html (torque constant, R, L definitions)",
+  "mabrobotics.github.io MD80-x-CANdle-Documentation MD/MD20.html (Iq definition)",
+  "MAB MA-H Technical Documentation PDF (mabrobotics.pl _files/ugd/1cae09_4529...pdf, all 12 pages read)",
+  "MAB MA-D Technical Documentation PDF (mabrobotics.pl _files/ugd/1cae09_0b23...pdf, pages 4-8 read)",
+  "WebSearch: MAB MD80 torque constant current amplitude rms; mabrobotics MA-H datasheet torque constant rotor inertia; mabrobotics _files/ugd MA-H; github mabrobotics MA-H20/25/14/32 cfg; MAB MA-D gl40/gl60/gl80 torque constant",
+  "files.seeedstudio.com HighTorque HTDW-5047-36-NE.pdf and Hightorque_Motor_Debugging_Manual_EN.pdf",
+  "Seeed-Studio wiki-documents HighTorque.md (raw)",
+  "www.hightorque.cn/product (catalog list), product?id=309 (HTDW-5036-02-DNE), product?id=2938 (HTCP-5031), product-documentation",
+  "cdn2.hightorque.cn 2026 joint-module manual pages 20261112新模组产品手册-双A5-横板_04/_05/_06/_07/_08/_09/_10/_14.png (read by eye)",
+  "book.hightorque.cn/Module (online manual)",
+  "WebSearch: 高擎机电 HTDW 关节模组 扭矩常数 相电阻 转动惯量 规格书 pdf; HighTorque-Robotics github motor parameters 5047 rotor inertia",
+  "bot.topsunpower.cc/products, /products/1, /2, /3, /6, /7, /8, /downloads",
+  "TopSun Bot product manual EN (bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com 智氪产品手册英文版-261010.pdf, pages 1-12 read)"
+ ],
+ "blocked": [
+  "book.hightorque.cn/Module: HighTorque online joint-module product manual is password-protected (PDF viewer asks for a password); not attempted further",
+  "www.mabrobotics.pl/product-page/ma-h: Wix page renders by JavaScript only (118 characters of text); datasheet PDFs fetched instead",
+  "mabrobotics.pl/motion-control/ma-h-harmonic: HTTP 404"
+ ],
+ "leads": [
+  {
+   "name": "MAB MD-series current convention (Iq = phase-current amplitude?)",
+   "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/MD20.html",
+   "why_not_ingested": "MD20 page says 'the measured IQ is equal to the Ic current because the motor shaft was blocked', which suggests an amplitude-invariant transform (Kt per A peak), but no MAB page states the Kt current basis; not derived. Ask MAB (no seller contact made) or find a firmware statement."
+  },
+  {
+   "name": "HighTorque Debugging Assistant manual shows 极对数 28 for motor 5047_2",
+   "url": "https://files.seeedstudio.com/wiki/robotics/Actuator/hightorque/Hightorque_Motor_Debugging_Manual_EN.pdf",
+   "why_not_ingested": "Screenshot of the tool shows '极对数: 28' for a 5047 36:1 motor while the HTDW-5047-36-NE datasheet prints 极对数 Polar logarithm 14; a GUI screenshot, not a spec row, so not filed. Possible pole-count vs pole-pair mix-up."
+  },
+  {
+   "name": "HighTorque 2026 manual pages for HTDW-4530-02-DNE / -CNE and HTDW-102020-03-CYC",
+   "url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_02.png",
+   "why_not_ingested": "Other page numbers (_02, _03, _11-_13) not fetched within budget; the pages read carry only Kt and pole pairs, no R, L or inertia, so these are unlikely to add Km or inertia facts."
+  },
+  {
+   "name": "TopSun Bot manual vs website mismatches",
+   "url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf",
+   "why_not_ingested": "Manual (261010) names the 102 mm model 'PO10260-S-KV7.9-9' with Speed Constant 7.9 rpm/V and Max Speed 380 rpm, website products/8 says KV10.4 / 480 rpm; PO8660 weight 750 g (manual) vs 670 g (web); PO6375 500 g / 60 mm / 80 rpm (manual) vs 480 g / 58 mm / 100 rpm (web). Kt agrees on both. Only Kt/Kv filed; owner may want a mass/speed reconciliation pass."
+  },
+  {
+   "name": "HighTorque Isaac armature values (from claude_n_manual-qdd_20261210)",
+   "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic/blob/main/source/whole_body_tracking/whole_body_tracking/robots/hi.py",
+   "why_not_ingested": "Still the only HighTorque inertia-like numbers found; ratio variant unstated, so not entered as J_out."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "MAB motor_configs / mdtool cfg listings",
+    "MAB MD docs config + MD20",
+    "MAB MA-H and MA-D Technical Documentation PDFs",
+    "HighTorque Seeed PDFs + debugging manual",
+    "HighTorque hightorque.cn catalog + 2026 joint-module manual page images",
+    "TopSun Bot product pages + EN product manual 261010",
+    "6 WebSearch queries (MAB x4, HighTorque x2)"
+   ],
+   "pages_read": 33,
+   "new_records": 0,
+   "new_fields": 34,
+   "saturated": false,
+   "notes": "Manual hunt, families MAB MA-D / MA-H, HighTorque HTDW, Topsun Zhike PO. MAB: both official technical-documentation PDFs (MA-D, MA-H) carry no torque constant, resistance or inertia; candletool configs exist only for MA-D sizes, MA-H17 and MA-hs (already filed 2026-12-10); MD docs define R and L as per-phase but never state the Kt current basis, so the 6 MA-D rows stay without a stated A rms/peak; MA-H 14/20/25/32 and MA-h-IP66 still have no Kt anywhere public. HighTorque: hightorque.cn 2026 joint-module manual pages print only 扭矩常数 Torque constant(Nm/A) and 极对数 under the heading 电机特性参数 Motor parameters (no R, L or inertia); filed as Kt_motor for 6 rows (0.54 printed for both 22:1 and 36:1 bodies, 0.602 for both 7:1 and 35:1, consistent with a motor-side value), current basis unstated; online manual password-protected; Seeed-hosted 5047-36 sheet adds nothing new. Seeed/WRC-only HTDW models (3536, 3532, 4538, 5046, 5047-9/-20, 6056-36, 7256-*) have no maker sheet with Kt or inertia reachable. Topsun Zhike: all 10 PO rows gain the maker's printed 转矩常数 / Torque Constant (Nm/A) and 转速常数 (rpm/V); side and current basis unstated; no R, L, pole pairs or inertia published anywhere (website or 2026-10 manual). Not saturated: HighTorque manual pages _02/_03/_11-_13 unread; MAB basis needs a maker statement."
+  }
+ ],
+ "records": [
+  {
+   "id": "hightorque_robotics_gq_htdw_50_36_24_c",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5036-02-CNE",
+   "Kt_motor_NmA": 0.54,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_06.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-5036-02-CNE (交叉滚子轴承版本) 行星关节模组'; rows '扭矩常数 Torque constant(Nm/A) 0.54' and '极对数 Polar logarithm 14' under heading '电机特性参数 Motor parameters'"},
+    {"url": "https://www.hightorque.cn/product?id=1850", "kind": "datasheet", "accessed": "2026-12-14", "note": "official product page for HTDW-5036-02-CNE (listed on hightorque.cn/product)"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only", "same_Kt_printed_for_22_and_36_ratio_bodies"],
+   "notes": "Side taken only from the section heading '电机特性参数 Motor parameters'; A rms vs A peak not stated. Same page prints 峰值电流 Peak current(A) 13.3, 电压范围 12-60 V, 堵转扭矩 28 Nm, 高度 52.4 mm (row has 10 A, 12-50.4 V, 21 Nm, 47.4 mm from the 20241203 sheet); not filed here. No R, L or inertia on the sheet."
+  },
+  {
+   "id": "hightorque_htdw_5036_02_dne",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5036-02-DNE",
+   "Kt_motor_NmA": 0.54,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_05.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-5036-02-DNE 行星关节模组' (the '下载原图' parameter image on product?id=309); '扭矩常数 Torque constant(Nm/A) 0.54', '极对数 Polar logarithm 14' under '电机特性参数 Motor parameters'"},
+    {"url": "https://www.hightorque.cn/product?id=309", "kind": "datasheet", "accessed": "2026-12-14", "note": "official product page; text lists no torque constant, R, L or inertia"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only", "same_Kt_printed_for_22_and_36_ratio_bodies"],
+   "notes": "Row currently carries Kt_out_NmA 0.54 basis unknown; the maker sheet prints the value under 'Motor parameters', so filed as motor side (expect conflict:Kt_basis). A rms vs A peak not stated. No R, L or inertia."
+  },
+  {
+   "id": "hightorque_htdw_5022_02_dne",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5022-02-DNE",
+   "Kt_motor_NmA": 0.54,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_04.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-5022-02-DNE 行星关节模组' (减速比 22); '扭矩常数 Torque constant(Nm/A) 0.54', '极对数 Polar logarithm 14' under '电机特性参数 Motor parameters'"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only", "same_Kt_printed_for_22_and_36_ratio_bodies"],
+   "notes": "Same 0.54 printed for the 22:1 body as for the 36:1 HTDW-5036 pages, consistent with a motor-side value; row's existing Kt_out_NmA 0.54 (basis unknown) is likely the same number. A rms vs A peak not stated. No R, L or inertia."
+  },
+  {
+   "id": "hightorque_htdw_6036_02_dne",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-6036-02-DNE",
+   "Kt_motor_NmA": 0.531,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_07.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-6036-02-DNE 行星关节模组'; '扭矩常数 Torque constant(Nm/A) 0.531', '极对数 Polar logarithm 14' under '电机特性参数 Motor parameters'"},
+    {"url": "https://www.hightorque.cn/product?id=941", "kind": "datasheet", "accessed": "2026-12-14", "note": "official product page (listed on hightorque.cn/product)"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only"],
+   "notes": "Side from section heading only; A rms vs A peak not stated. Sheet also prints 额定电流 3.5 A, 峰值电流 23 A, 堵转扭矩 48 Nm, 电压范围 12-60 V. No R, L or inertia."
+  },
+  {
+   "id": "hightorque_htdw_6036_02_cne",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-6036-02-CNE (cross-roller)",
+   "Kt_motor_NmA": 0.531,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_08.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-6036-02-CNE (交叉滚子轴承版本) 行星关节模组'; '扭矩常数 Torque constant(Nm/A) 0.531', '极对数 Polar logarithm 14' under '电机特性参数 Motor parameters'"},
+    {"url": "https://www.hightorque.cn/product?id=1854", "kind": "datasheet", "accessed": "2026-12-14", "note": "official product page (listed on hightorque.cn/product)"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only"],
+   "notes": "Side from section heading only; A rms vs A peak not stated. No R, L or inertia."
+  },
+  {
+   "id": "hightorque_htdw_7535_02_cne",
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-7535-02-CNE (cross-roller)",
+   "Kt_motor_NmA": 0.602,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_10.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "HighTorque 2026 joint-module manual page 'HTDW-7535-02-CNE (交叉滚子轴承版本) 行星关节模组' (减速比 35); '扭矩常数 Torque constant(Nm/A) 0.602', '极对数 Polar logarithm 14' under '电机特性参数 Motor parameters'"},
+    {"url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112新模组产品手册-双A5-横板_09.png", "kind": "datasheet", "accessed": "2026-12-14", "note": "same manual, HTPW-7507-02-DNE page (减速比 7) prints the same 'Torque constant(Nm/A) 0.602', supporting a motor-side value"}
+   ],
+   "field_src": {"Kt_motor_NmA": 0, "Kt_basis": 0, "pole_pairs": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_from_section_heading_only", "same_Kt_printed_for_7_and_35_ratio_bodies"],
+   "notes": "Row has Kt_out_NmA 0.602 basis unknown; sheet prints it under 'Motor parameters' and the 7:1 HTPW-7507 page carries the same 0.602. A rms vs A peak not stated. Sheet: 额定电流 5.5 A, 峰值电流 28 A, 堵转扭矩 76 Nm. No R, L or inertia."
+  },
+  {
+   "id": "topsun_zhike_po8324_s_kv7_5_9",
+   "vendor": "Topsun Zhike",
+   "name": "PO8324-S-KV7.5-9",
+   "Kt_out_NmA": 1.1,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 7.5,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/6", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page table columns '转矩常数 Nm/A' = 1.1 and '转速常数 rpm/V' = 7.5"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "TopSun Bot product manual EN (261010) p.9 'Torque Constant, Nm/A 1.1', 'Speed Constant, rpm/V 7.5'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Maker prints one 'Torque Constant, Nm/A' for the module without saying output or motor side or A rms/peak; filed as Kt_out because the printed speed constant matches the output speed (rpm/V x 48 V ~ max speed), basis unknown. No R, L, pole pairs or inertia published."
+  },
+  {
+   "id": "topsun_zhike_po9530_s_kv7_3_9",
+   "vendor": "Topsun Zhike",
+   "name": "PO9530-S-KV7.3-9",
+   "Kt_out_NmA": 1.0,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 7.3,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/7", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page '转矩常数 Nm/A' = 1, '转速常数 rpm/V' = 7.3"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.9 'Torque Constant, Nm/A 1', 'Speed Constant, rpm/V 7.3'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Side and A rms/peak unstated. No R, L, pole pairs or inertia published."
+  },
+  {
+   "id": "topsun_zhike_po10260_s_kv10_4_9",
+   "vendor": "Topsun Zhike",
+   "name": "PO10260-S-KV10.4-9",
+   "Kt_out_NmA": 0.5,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 10.4,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/8", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page '转矩常数 Nm/A' = 0.5, '转速常数 rpm/V' = 10.4"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.9 lists this body as 'PO10260-S-KV7.9-9': 'Torque Constant, Nm/A 0.5', 'Speed Constant, rpm/V 7.9', 'Max Speed, rpm 380'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out", "conflict:Kv_web_10.4_vs_manual_7.9"],
+   "notes": "Website and the 2026-10 manual agree on 0.5 Nm/A but disagree on speed constant (10.4 vs 7.9 rpm/V) and model suffix; the web value is filed to match the catalog name. Side and A rms/peak unstated."
+  },
+  {
+   "id": "topsun_zhike_po125400_b_kv2_7_27",
+   "vendor": "Topsun Zhike",
+   "name": "PO125400-B-KV2.7-27",
+   "Kt_out_NmA": 2.4,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.7,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/1", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page '转矩常数 Nm/A' = 2.4, '转速常数 rpm/V' = 2.7"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.7 'Torque Constant, Nm/A 2.4', 'Speed Constant, rpm/V 2.7'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Side and A rms/peak unstated. No R, L, pole pairs or inertia published."
+  },
+  {
+   "id": "topsun_zhike_po6350_b_kv3_7_29",
+   "vendor": "Topsun Zhike",
+   "name": "PO6350-B-KV3.7-29",
+   "Kt_out_NmA": 1.9,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 3.7,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/2", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page '转矩常数 Nm/A' = 1.9, '转速常数 rpm/V' = 3.7"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.8 'Torque Constant, Nm/A 1.9', 'Speed Constant, rpm/V 3.7'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Side and A rms/peak unstated. No R, L, pole pairs or inertia published."
+  },
+  {
+   "id": "topsun_zhike_po6360_b_kv2_7_35",
+   "vendor": "Topsun Zhike",
+   "name": "PO6360-B-KV2.7-35",
+   "Kt_out_NmA": 2.5,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.7,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/2", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page row 'PO6360-B-KV2.7-35(迭代)': '转矩常数 Nm/A' = 2.5, '转速常数 rpm/V' = 2.7"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Model absent from the 2026-10 manual; website only. Side and A rms/peak unstated."
+  },
+  {
+   "id": "topsun_zhike_po6375_b_kv2_1_35",
+   "vendor": "Topsun Zhike",
+   "name": "PO6375-B-KV2.1-35",
+   "Kt_out_NmA": 3.0,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.1,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/2", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page row 'PO6375-B-KV2.1-35(迭代)': '转矩常数 Nm/A' = 3, '转速常数 rpm/V' = 2.1"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.8 'PO6375-B-KV2.1-35 (Recursive)': 'Torque Constant, Nm/A 3', 'Speed Constant, rpm/V 2.1'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Side and A rms/peak unstated. Manual and website differ on mass/height/rated speed (see leads); Kt agrees."
+  },
+  {
+   "id": "topsun_zhike_po8660_b_kv2_5_25",
+   "vendor": "Topsun Zhike",
+   "name": "PO8660-B-KV2.5-25",
+   "Kt_out_NmA": 2.5,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.5,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/3", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page '转矩常数 Nm/A' = 2.5, '转速常数 rpm/V' = 2.5"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.8 'Torque Constant, Nm/A 2.5', 'Speed Constant, rpm/V 2.5'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out"],
+   "notes": "Side and A rms/peak unstated. No R, L, pole pairs or inertia published."
+  },
+  {
+   "id": "topsun_zhike_po8690_b_kv2_7_36",
+   "vendor": "Topsun Zhike",
+   "name": "PO8690-B-KV2.7-36",
+   "Kt_out_NmA": 1.2,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.7,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/3", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page row PO8690-B-KV2.7-36: '转矩常数 Nm/A' = 1.2, '转速常数 rpm/V' = 2.7"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out", "Kt_low_vs_siblings_check"],
+   "notes": "Website only (absent from the 2026-10 manual). 1.2 Nm/A is half of the 2.5 printed for the 25:1 sibling at similar KV; copied as printed, not corrected."
+  },
+  {
+   "id": "topsun_zhike_po86120_b_kv2_5_36",
+   "vendor": "Topsun Zhike",
+   "name": "PO86120-B-KV2.5-36",
+   "Kt_out_NmA": 1.6,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 2.5,
+   "sources": [
+    {"url": "https://bot.topsunpower.cc/products/3", "kind": "datasheet", "accessed": "2026-12-14", "note": "maker product page row PO86120-B-KV2.5-36: '转矩常数 Nm/A' = 1.6, '转速常数 rpm/V' = 2.5"},
+    {"url": "https://bot-topsunpower-cc.oss-cn-shanghai.aliyuncs.com/%E6%99%BA%E6%B0%AA%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E8%8B%B1%E6%96%87%E7%89%88-261010.pdf", "kind": "datasheet", "accessed": "2026-12-14", "note": "manual EN p.8 'Torque Constant, Nm/A 1.6', 'Speed Constant, rpm/V 2.5'"}
+   ],
+   "field_src": {"Kt_out_NmA": 0, "Kv_rpm_per_V": 0},
+   "flags": ["Kt_current_basis_unstated", "Kt_side_unstated_filed_as_out", "Kt_low_vs_siblings_check"],
+   "notes": "Side and A rms/peak unstated; 1.6 Nm/A for 36:1 vs 2.5 for the 25:1 sibling at the same KV, copied as printed."
+  }
+ ]
+}

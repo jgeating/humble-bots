@@ -1,0 +1,2576 @@
+{
+ "drop": "claude_n_manual-myactuator-l-fl-rh_20261214",
+ "author": "claude-subagent",
+ "date": "2026-12-14",
+ "searched": [
+  "WebSearch: MyActuator RMD-L-7015 datasheet torque constant phase resistance rotor inertia pdf",
+  "WebSearch: site:myactuator.us RMD-L",
+  "WebSearch: MyActuator \"L-7015\" OR \"L-9025\" catalog \"A(rms)\" \"Module Torque Constant\" pdf",
+  "WebSearch: MyActuator general catalog 2026 pdf L series direct drive",
+  "https://www.myactuator.us/ (navigation)",
+  "https://www.myactuator.us/products/fl-series, /flo-series, /l-series, /rh-series (category lists)",
+  "https://www.myactuator.us/products/l-series/l-4005, l-4010, l-4015, l-5010, l-5015, l-7015, l-9015 (store spec tables)",
+  "https://www.myactuator.us/products/rh-series/rh-14-100-e-n-d, rh-14-100-e-b-d, rh-17-100-e-n-d, rh-17-100-e-b-d, rh-20-100-e-n-d, rh-20-100-e-b-d, rh-25-100-e-n-d, rh-25-100-e-b-d, rh-32-100-e-n-d",
+  "https://www.myactuator.us/products/fl-series/fl-70-10, fl-85-23; https://www.myactuator.us/products/flo-series/flo-90-15",
+  "cdn.sanity.io datasheet PDFs rendered and read by eye: FL-70-10 (motor drawing 2023-09-17), L-7015 (RMD-7015 drawing 2024-01-23, no electrical table), RH-14-100-E-N-D, RH-25-100-E-N-D, RH-32-100-E-N-D",
+  "MyActuator 2025 General Catalog (July 2025) PDF on static1.squarespace.com, pages read: 1-3 (cover, contents), 18-25 (RH series), 44-57 (FL and FLO series)",
+  "https://github.com/zj-motor/dynamic-robot-joint-actuators/tree/main/datasheets (file list only; L and RH PDFs already used by claude_n_manual-qdd_20261210)",
+  "https://dings-motion.squarespace.com/rmd-l-4005 (navigation only, no spec table)"
+ ],
+ "blocked": [
+  "https://community.robotshop.com/forum/uploads/short-url/jVYxuyoWqb5UyZ0qpUXGQLyW1GP.pdf: HTTP 403 (RMD-L series product manual mirror); not retried",
+  "https://manuals.plus/myactuator/rmd-l-series-servo-motor-manual: HTTP 403; not retried",
+  "https://teika-machine.co.jp/wp-content/uploads/2025/04/My-actuator%E7%B7%8F%E5%90%88%E3%82%AB%E3%82%BF%E3%83%AD%E3%82%B0.pdf: HTTP 503; not retried",
+  "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf: our fetch tool's 10 MB limit (tool limit, not the site); not retried",
+  "myactuator.com and myactuator.cn: not fetched, already on the SEARCHED.md blocked list"
+ ],
+ "leads": [
+  {
+   "name": "MyActuator RMD-L series product manual (RMD-L-5010-35T, 7015-23T, 7025-28T, 9015-16T)",
+   "url": "https://community.robotshop.com/forum/uploads/short-url/jVYxuyoWqb5UyZ0qpUXGQLyW1GP.pdf",
+   "why_not_ingested": "HTTP 403 here, and the manuals.plus copy is also 403. This is the most likely place for an L-series current basis (A rms / A peak). The L/RMD-L Kt basis remains unknown."
+  },
+  {
+   "name": "MyActuator general catalog 2025-04 (Japanese distributor copy, L series near page 43)",
+   "url": "https://teika-machine.co.jp/wp-content/uploads/2025/04/My-actuator%E7%B7%8F%E5%90%88%E3%82%AB%E3%82%BF%E3%83%AD%E3%82%B0.pdf",
+   "why_not_ingested": "HTTP 503 tonight. The July 2025 General Catalog read tonight has no L series. If this one prints L tables in the same format as RH (Rated Current A(rms)), it would settle the L basis."
+  },
+  {
+   "name": "myactuator.us store spec tables for L and FL repeat RH-11 values",
+   "url": "https://www.myactuator.us/products/l-series/l-7015",
+   "why_not_ingested": "Every L page (4005 to 9015) and the FL-70-10 / FL-85-23 pages print 'Gear Ratio: 80', 'Motor Back-EMF Constant: 12 Vdc/Krpm', 'Motor Phase Resistance: 2.7 Ω', 'Motor Phase Inductance: 0.47 mH', 'Backlash: <40 Arcsec'. The FL pages also print 'Peak Current: 5 A(rms)' and 'Inertia: 0.29 kg.m²'. These match the RH-11 column of the 2025 catalog exactly, so they look copied from RH-11. Existing catalog rows L-4010, L-5010, L-7015 (and possibly others) carry R_ohm 2.7 'phase' from these pages. Tonight's records file the store R only in specs_extra, never as R_ohm. Owner/builder should treat the store R/L/BEMF on L and FL pages as unreliable."
+  },
+  {
+   "name": "RMD-FLO-40-15-50 (FLO-40-15 outer-rotor frameless, 24 V, 0.15/0.3 N·m)",
+   "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=54",
+   "why_not_ingested": "This is a manual hunt for existing rows only, and the catalog has no FLO-40-15 row. Full table on catalog P105-106: Kt 0.03 N.m/A, phase R 3.37 Ω, L 0.176 mH, 13 pole pairs, weight blank."
+  },
+  {
+   "name": "RH bearing loads and stall-torque tables",
+   "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=19",
+   "why_not_ingested": "Radial/axial static and dynamic loads (kN) were not filed. The stall tables (torque, temperature rise, time, Phase Current Arms) are quoted in each RH record's notes only."
+  },
+  {
+   "name": "L-5005, L-7025, L-9025 (and RMD-L-xxxx-C/R rows)",
+   "url": "https://www.myactuator.us/products/l-series",
+   "why_not_ingested": "The store lists only L-4005/4010/4015/5010/5015/7015/9015. No maker sheet found tonight for 5005/7025/9025. No new maker facts for the RMD-L rows beyond those already filed from the zj-motor mirror (claude_n_manual-qdd_20261210), so no RMD-L records are filed."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "MyActuator RMD-L / L / RMD-FL / RMD-FLO / RH: Kt current basis, R basis, inductance, pole pairs, inertia from maker sheets",
+    "myactuator.us store pages (L x7, RH x9, FL x2, FLO x1)",
+    "cdn.sanity.io datasheet PDFs (FL-70-10, L-7015, RH-14, RH-25, RH-32)",
+    "MyActuator 2025 General Catalog PDF (RH P33-48, FL/FLO P85-112)",
+    "WebSearch for an L-series manual or catalog stating A(rms)"
+   ],
+   "pages_read": 33,
+   "new_records": 0,
+   "new_fields": 270,
+   "saturated": false,
+   "notes": "RH and FL/FLO are done from the maker's 2025 catalog plus store pages and drawings. RH tables print currents as A(rms), so the RH Kt basis is filed as out_Arms with a flag. FL/FLO gained Kt, phase R, L and pole pairs, but the catalog prints no inertia and no current basis. L/RMD-L are NOT saturated: no maker sheet states the current basis, and the two RMD-L manual mirrors were 403 and the Teika catalog was 503. Next: retry the RMD-L manual from an open network and find a 2026 catalog with the L series."
+  }
+ ],
+ "records": [
+  {
+   "id": "myactuator_rmd_fl_38_08",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-38-08",
+   "voltage_V": 48,
+   "speed_rated_rpm": 9000,
+   "T_rated_Nm": 0.1,
+   "power_rated_W": 94,
+   "I_rated_A": 2.75,
+   "T_peak_Nm": 0.32,
+   "I_peak_A": 8.25,
+   "Kt_out_NmA": 0.04,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.07,
+   "R_basis": "phase",
+   "L_mH": 0.89,
+   "pole_pairs": 7,
+   "mass_g": 50,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.28,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 2.54,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 80,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >80%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=45",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog (July 2025), FL-38-08 Product Parameters, catalog P87-88; Actuator Full Name RMD-FL-38-08-100, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "Rows as printed: 'Module Torque Constant N.m/A 0.04', 'Motor Phase Resistance Ω 1.07', 'Motor Phase Inductance mH 0.89', 'Pole Pair 7', '3 Phase Connection Y', 'Rated Current A 2.75', 'Peak Current A 8.25'. No rms/peak wording on any current, and no inertia row. Frameless motor, so 'output' = rotor."
+  },
+  {
+   "id": "myactuator_rmd_fl_38_12",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-38-12",
+   "voltage_V": 48,
+   "speed_rated_rpm": 9970,
+   "T_rated_Nm": 0.23,
+   "power_rated_W": 240,
+   "I_rated_A": 6.1,
+   "T_peak_Nm": 0.47,
+   "I_peak_A": 10.87,
+   "Kt_out_NmA": 0.04,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.5,
+   "R_basis": "phase",
+   "L_mH": 0.27,
+   "pole_pairs": 7,
+   "mass_g": 100,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.3,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 2.4,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 80,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >80%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=46",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-38-12 Product Parameters, catalog P89-90; Actuator Full Name RMD-FL-38-12-240; encoder cell blank"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "catalog_values_marked_REF"
+   ],
+   "notes": "Printed 'Rated Current A 6.1 (REF)' and 'Peak Torque N.m 0.47 (REF)'. Other rows: 'Module Torque Constant N.m/A 0.04', 'Motor Phase Resistance Ω 0.5', 'Motor Phase Inductance mH 0.27', 'Pole Pair 7'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_fl_50_08_180",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-08-180",
+   "voltage_V": 48,
+   "speed_rated_rpm": 5200,
+   "T_rated_Nm": 0.3,
+   "power_rated_W": 163,
+   "I_rated_A": 3.9,
+   "T_peak_Nm": 0.96,
+   "I_peak_A": 12.48,
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.62,
+   "R_basis": "phase",
+   "L_mH": 0.43,
+   "pole_pairs": 10,
+   "mass_g": 120,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.35,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 5.37,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 83,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >83%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=47",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-50-08 Product Parameters, catalog P91-92; Actuator Full Name RMD-FL-50-08-180, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "'Module Torque Constant N.m/A 0.08', 'Motor Phase Resistance Ω 0.62', 'Motor Phase Inductance mH 0.43', 'Pole Pair 10', 'Rated Current A 3.9', 'Peak Current A 12.48'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_fl_50_08_180_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-08-180-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 5200,
+   "T_rated_Nm": 0.3,
+   "power_rated_W": 163,
+   "I_rated_A": 3.9,
+   "T_peak_Nm": 0.96,
+   "I_peak_A": 12.48,
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.62,
+   "R_basis": "phase",
+   "L_mH": 0.43,
+   "pole_pairs": 10,
+   "mass_g": 120,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=47",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-50-08 Product Parameters, catalog P91-92 (lists only RMD-FL-50-08-180, Hall+INC)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-50-08_table"
+   ],
+   "notes": "The catalog has no '-E' variant. These are the FL-50-08 motor-table values; the '-E' suffix (encoder option?) is not defined in the 2025 catalog naming convention."
+  },
+  {
+   "id": "myactuator_rmd_fl_50_15_200",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-15-200",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3800,
+   "T_rated_Nm": 0.51,
+   "power_rated_W": 203,
+   "I_rated_A": 4.3,
+   "T_peak_Nm": 1.5,
+   "I_peak_A": 12.9,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.7,
+   "R_basis": "phase",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "mass_g": 160,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.38,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 8.12,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 81,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >81%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-50-15 Product Parameters, catalog P93-94; Actuator Full Name RMD-FL-50-15-200, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "'Module Torque Constant N.m/A 0.12', 'Motor Phase Resistance Ω 0.7', 'Motor Phase Inductance mH 0.47', 'Pole Pair 10'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_fl_50_15_200_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-15-200-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3800,
+   "T_rated_Nm": 0.51,
+   "power_rated_W": 203,
+   "I_rated_A": 4.3,
+   "T_peak_Nm": 1.5,
+   "I_peak_A": 12.9,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.7,
+   "R_basis": "phase",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "mass_g": 160,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-50-15 table, catalog P93-94 (lists only RMD-FL-50-15-200)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-50-15_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FL-50-15 motor-table values."
+  },
+  {
+   "id": "myactuator_rmd_fl_70_10_250",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-70-10-250",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3500,
+   "T_rated_Nm": 0.55,
+   "power_rated_W": 201,
+   "I_rated_A": 4.4,
+   "T_peak_Nm": 1.65,
+   "I_peak_A": 13.8,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.36,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "mass_g": 250,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.42,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 8.34,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 82,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >82%'",
+     "src": 0
+    },
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (identical to the RH-11 catalog value; looks copied from RH-11)",
+     "src": 1
+    },
+    {
+     "key": "store_motor_phase_inductance",
+     "value": 0.47,
+     "unit": "mH",
+     "basis": "myactuator.us 'Motor Phase Inductance: 0.47 mH'",
+     "src": 1
+    },
+    {
+     "key": "store_pole_pair",
+     "value": 13,
+     "unit": "",
+     "basis": "myactuator.us 'Pole Pair: 13' (catalog and maker drawing both say 10)",
+     "src": 1
+    },
+    {
+     "key": "store_back_emf_constant",
+     "value": 12,
+     "unit": "Vdc/Krpm",
+     "basis": "myactuator.us 'Motor Back-EMF Constant: 12 Vdc/Krpm'",
+     "src": 1
+    },
+    {
+     "key": "store_peak_current",
+     "value": 5,
+     "unit": "A(rms)",
+     "basis": "myactuator.us 'Peak Current: 5 A(rms)' (catalog: 13.8 A)",
+     "src": 1
+    },
+    {
+     "key": "store_inertia_as_printed",
+     "value": 0.29,
+     "unit": "kg.m²",
+     "basis": "myactuator.us 'Inertia: 0.29 kg.m²', rotor/output not stated; same number as the RH-11/RH-14 catalog inertia",
+     "src": 1
+    },
+    {
+     "key": "drawing_pole_pairs",
+     "value": 10,
+     "unit": "",
+     "basis": "maker drawing FL-70-10 (2023-09-17) '极对数 10'; its '线电阻(Ω)' and '线电感(mH)' cells are '/' (blank)",
+     "src": 2
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=49",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-70-10 Product Parameters, catalog P95-96; Actuator Full Name RMD-FL-70-10-250, Hall+INC"
+    },
+    {
+     "url": "https://www.myactuator.us/products/fl-series/fl-70-10",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/24c13aaadde7a15a254d8f312e1d9df0703cfe03.pdf?dl=",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator drawing FL-70-10 电机组合图, dated 2023-09-17, rendered and read by eye"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "conflict:R_basis_pdf_vs_store",
+    "conflict:pole_pairs_pdf_vs_store",
+    "conflict:J_pdf_vs_store",
+    "conflict:I_peak_pdf_vs_store",
+    "store_template_suspect:values_identical_to_RH-11"
+   ],
+   "notes": "Catalog rows: 'Module Torque Constant N.m/A 0.12', 'Motor Phase Resistance Ω 0.36', 'Motor Phase Inductance mH 0.51', 'Pole Pair 10', 'Peak Current A 13.8', no inertia row. The store page differs on R, L, BEMF, pole pairs and peak current, and adds 'Gear Ratio: 80', 'Backlash <40 Arcsec' and 'Inertia 0.29 kg.m²'. All of these match the RH-11 catalog column, so the store page looks copied from RH-11. The store values are filed only in specs_extra; the catalog values fill the fields. The drawing's Chinese table gives rated 4.4 A, 0.55 N·m, 3500 rpm, 201 W, peak 1.65 N·m, 极对数 10, matching the catalog."
+  },
+  {
+   "id": "myactuator_rmd_fl_70_10_250_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-70-10-250-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3500,
+   "T_rated_Nm": 0.55,
+   "power_rated_W": 201,
+   "I_rated_A": 4.4,
+   "T_peak_Nm": 1.65,
+   "I_peak_A": 13.8,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.36,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "mass_g": 250,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=49",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-70-10 table, catalog P95-96 (lists only RMD-FL-70-10-250)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-70-10_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FL-70-10 motor-table values. The store-page conflicts are recorded on the base row RMD-FL-70-10-250."
+  },
+  {
+   "id": "myactuator_rmd_fl_70_16_360",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-70-16-360",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3000,
+   "T_rated_Nm": 1.3,
+   "power_rated_W": 408,
+   "I_rated_A": 9.2,
+   "T_peak_Nm": 2.6,
+   "I_peak_A": 27.6,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.25,
+   "R_basis": "phase",
+   "L_mH": 0.38,
+   "pole_pairs": 10,
+   "mass_g": 320,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.41,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 9.86,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 83,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >83%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=50",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-70-16 Product Parameters, catalog P97-98; Actuator Full Name RMD-FL-70-16-360, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "'Module Torque Constant N.m/A 0.14', 'Motor Phase Resistance Ω 0.25', 'Motor Phase Inductance mH 0.38', 'Pole Pair 10'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_fl_70_16_360_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-70-16-360-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3000,
+   "T_rated_Nm": 1.3,
+   "power_rated_W": 408,
+   "I_rated_A": 9.2,
+   "T_peak_Nm": 2.6,
+   "I_peak_A": 27.6,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.25,
+   "R_basis": "phase",
+   "L_mH": 0.38,
+   "pole_pairs": 10,
+   "mass_g": 320,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=50",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-70-16 table, catalog P97-98 (lists only RMD-FL-70-16-360)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-70-16_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FL-70-16 motor-table values."
+  },
+  {
+   "id": "myactuator_rmd_fl_85_13_500",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-13-500",
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "T_rated_Nm": 1.3,
+   "power_rated_W": 408,
+   "I_rated_A": 9.4,
+   "T_peak_Nm": 3.9,
+   "I_peak_A": 28.2,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "mass_g": 460,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.37,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 9.65,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 82,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >82%'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=51",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-85-13 Product Parameters, catalog P99-100; Actuator Full Name RMD-FL-85-13-500, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "'Module Torque Constant N.m/A 0.14', 'Motor Phase Resistance Ω 0.16', 'Motor Phase Inductance mH 0.33', 'Pole Pair 10'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_fl_85_13_500_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-13-500-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "T_rated_Nm": 1.3,
+   "power_rated_W": 408,
+   "I_rated_A": 9.4,
+   "T_peak_Nm": 3.9,
+   "I_peak_A": 28.2,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "mass_g": 460,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=51",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-85-13 table, catalog P99-100 (lists only RMD-FL-85-13-500)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-85-13_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FL-85-13 motor-table values."
+  },
+  {
+   "id": "myactuator_rmd_fl_85_23_750",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-23-750",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3500,
+   "T_rated_Nm": 2,
+   "power_rated_W": 733,
+   "I_rated_A": 14.5,
+   "T_peak_Nm": 6,
+   "I_peak_A": 43.5,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.18,
+   "pole_pairs": 10,
+   "mass_g": 610,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.38,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 9.63,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 81,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >81%'",
+     "src": 0
+    },
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 value)",
+     "src": 1
+    },
+    {
+     "key": "store_motor_phase_inductance",
+     "value": 0.47,
+     "unit": "mH",
+     "basis": "myactuator.us 'Motor Phase Inductance: 0.47 mH'",
+     "src": 1
+    },
+    {
+     "key": "store_pole_pair",
+     "value": 13,
+     "unit": "",
+     "basis": "myactuator.us 'Pole Pair: 13'",
+     "src": 1
+    },
+    {
+     "key": "store_back_emf_constant",
+     "value": 12,
+     "unit": "Vdc/Krpm",
+     "basis": "myactuator.us 'Motor Back-EMF Constant: 12 Vdc/Krpm'",
+     "src": 1
+    },
+    {
+     "key": "store_peak_current",
+     "value": 5,
+     "unit": "A(rms)",
+     "basis": "myactuator.us 'Peak Current: 5 A(rms)' (catalog: 43.5 A)",
+     "src": 1
+    },
+    {
+     "key": "store_inertia_as_printed",
+     "value": 0.29,
+     "unit": "kg.m²",
+     "basis": "myactuator.us 'Inertia: 0.29 kg.m²', rotor/output not stated",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=52",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-85-23 Product Parameters, catalog P101-102; Actuator Full Name RMD-FL-85-23-750, Hall+INC"
+    },
+    {
+     "url": "https://www.myactuator.us/products/fl-series/fl-85-23",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "conflict:R_basis_pdf_vs_store",
+    "conflict:pole_pairs_pdf_vs_store",
+    "conflict:J_pdf_vs_store",
+    "conflict:I_peak_pdf_vs_store",
+    "store_template_suspect:values_identical_to_RH-11"
+   ],
+   "notes": "Catalog rows: 'Module Torque Constant N.m/A 0.14', 'Motor Phase Resistance Ω 0.08', 'Motor Phase Inductance mH 0.18', 'Pole Pair 10', 'Peak Current A 43.5', no inertia. The store Kt (0.14), rated current (14.5 A) and weight (0.61 kg) agree with the catalog. The store R/L/BEMF/pole/peak-current/inertia rows match RH-11, so they look copied; they are filed only in specs_extra."
+  },
+  {
+   "id": "myactuator_rmd_fl_85_23_750_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-23-750-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 3500,
+   "T_rated_Nm": 2,
+   "power_rated_W": 733,
+   "I_rated_A": 14.5,
+   "T_peak_Nm": 6,
+   "I_peak_A": 43.5,
+   "Kt_out_NmA": 0.14,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.18,
+   "pole_pairs": 10,
+   "mass_g": 610,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=52",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FL-85-23 table, catalog P101-102 (lists only RMD-FL-85-23-750)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FL-85-23_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FL-85-23 motor-table values."
+  },
+  {
+   "id": "myactuator_rmd_flo_50_15_100",
+   "vendor": "MyActuator",
+   "name": "RMD-FLO-50-15-100",
+   "voltage_V": 24,
+   "speed_rated_rpm": 2500,
+   "T_rated_Nm": 0.35,
+   "power_rated_W": 91.6,
+   "I_rated_A": 4.9,
+   "T_peak_Nm": 0.87,
+   "I_peak_A": 14.7,
+   "Kt_out_NmA": 0.07,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.4,
+   "R_basis": "phase",
+   "L_mH": 0.19,
+   "pole_pairs": 13,
+   "mass_g": 190,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.32,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 7.93,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 83,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >83%'",
+     "src": 0
+    },
+    {
+     "key": "cogging_torque_as_printed",
+     "value": 12,
+     "unit": "N.m (as printed; magnitude suggests mN·m)",
+     "basis": "catalog 'Cogging torque N.m 12'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=55",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FLO-50-15 Product Parameters, catalog P107-108; Actuator Full Name RMD-FLO-50-15-100, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "cogging_unit_suspect"
+   ],
+   "notes": "Outer-rotor frameless. 'Module Torque Constant N.m/A 0.07', 'Motor Phase Resistance Ω 0.4', 'Motor Phase Inductance mH 0.19', 'Pole Pair 13'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_flo_70_15_200",
+   "vendor": "MyActuator",
+   "name": "RMD-FLO-70-15-200",
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "T_rated_Nm": 0.8,
+   "power_rated_W": 200,
+   "I_rated_A": 4.4,
+   "T_peak_Nm": 2,
+   "I_peak_A": 13.2,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.5,
+   "R_basis": "phase",
+   "L_mH": 0.55,
+   "pole_pairs": 13,
+   "mass_g": 330,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.21,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 17,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 84,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >84%'",
+     "src": 0
+    },
+    {
+     "key": "cogging_torque_as_printed",
+     "value": 30.83,
+     "unit": "N.m (as printed; magnitude suggests mN·m)",
+     "basis": "catalog 'Cogging torque N.m 30.83'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=56",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FLO-70-15 Product Parameters, catalog P109-110; Actuator Full Name RMD-FLO-70-15-200, Hall+INC"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "cogging_unit_suspect"
+   ],
+   "notes": "'Module Torque Constant N.m/A 0.18', 'Motor Phase Resistance Ω 0.5', 'Motor Phase Inductance mH 0.55', 'Pole Pair 13'. No rms/peak wording, no inertia row."
+  },
+  {
+   "id": "myactuator_rmd_flo_70_15_200_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FLO-70-15-200-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "T_rated_Nm": 0.8,
+   "power_rated_W": 200,
+   "I_rated_A": 4.4,
+   "T_peak_Nm": 2,
+   "I_peak_A": 13.2,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.5,
+   "R_basis": "phase",
+   "L_mH": 0.55,
+   "pole_pairs": 13,
+   "mass_g": 330,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=56",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FLO-70-15 table, catalog P109-110 (lists only RMD-FLO-70-15-200)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FLO-70-15_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FLO-70-15 motor-table values."
+  },
+  {
+   "id": "myactuator_rmd_flo_90_15_400",
+   "vendor": "MyActuator",
+   "name": "RMD-FLO-90-15-400",
+   "voltage_V": 48,
+   "speed_rated_rpm": 1600,
+   "T_rated_Nm": 1.5,
+   "power_rated_W": 252,
+   "I_rated_A": 6.6,
+   "T_peak_Nm": 3.75,
+   "I_peak_A": 19.8,
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.35,
+   "R_basis": "phase",
+   "L_mH": 0.28,
+   "pole_pairs": 17,
+   "mass_g": 460,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 0.35,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 21.1,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "efficiency_min",
+     "value": 83,
+     "unit": "%",
+     "basis": "catalog 'Efficiency >83%'",
+     "src": 0
+    },
+    {
+     "key": "cogging_torque_as_printed",
+     "value": 64,
+     "unit": "N.m (as printed; magnitude suggests mN·m)",
+     "basis": "catalog 'Cogging torque N.m 64'",
+     "src": 0
+    },
+    {
+     "key": "store_pole_pair",
+     "value": 16,
+     "unit": "",
+     "basis": "myactuator.us 'Pole Pair: 16' (catalog: 17)",
+     "src": 1
+    },
+    {
+     "key": "store_peak_current",
+     "value": 5,
+     "unit": "A(rms)",
+     "basis": "myactuator.us 'Peak Current: 5 A(rms)' (catalog: 19.8 A)",
+     "src": 1
+    },
+    {
+     "key": "store_inertia_as_printed",
+     "value": 0.29,
+     "unit": "kg.m²",
+     "basis": "myactuator.us 'Inertia: 0.29 kg.m²', rotor/output not stated; same number as RH-11",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=57",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FLO-90-15 Product Parameters, catalog P111-112; Actuator Full Name RMD-FLO-90-15-400, Hall+INC"
+    },
+    {
+     "url": "https://www.myactuator.us/products/flo-series/flo-90-15",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "cogging_unit_suspect",
+    "conflict:pole_pairs_pdf_vs_store",
+    "conflict:J_pdf_vs_store",
+    "conflict:I_peak_pdf_vs_store"
+   ],
+   "notes": "Catalog rows: 'Module Torque Constant N.m/A 0.23', 'Motor Phase Resistance Ω 0.35', 'Motor Phase Inductance mH 0.28', 'Pole Pair 17'. The store agrees on Kt 0.23, R 0.35 Ω, L 0.28 mH and BEMF 21.1. The store differs on pole pair (16), adds 'Peak Current 5 A(rms)' and 'Inertia 0.29 kg.m²', and prints 'Gear Ratio: 80' and 'No Load Speed: 40 RPM' (RH-11 values)."
+  },
+  {
+   "id": "myactuator_rmd_flo_90_15_400_e",
+   "vendor": "MyActuator",
+   "name": "RMD-FLO-90-15-400-E",
+   "voltage_V": 48,
+   "speed_rated_rpm": 1600,
+   "T_rated_Nm": 1.5,
+   "power_rated_W": 252,
+   "I_rated_A": 6.6,
+   "T_peak_Nm": 3.75,
+   "I_peak_A": 19.8,
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.35,
+   "R_basis": "phase",
+   "L_mH": 0.28,
+   "pole_pairs": 17,
+   "mass_g": 460,
+   "J_rotor_kgm2": null,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=57",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, FLO-90-15 table, catalog P111-112 (lists only RMD-FLO-90-15-400)"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "Kt_current_basis_unstated",
+    "variant_suffix_E_not_in_catalog:values_from_base_FLO-90-15_table"
+   ],
+   "notes": "The catalog has no '-E' variant; these are the FLO-90-15 motor-table values. The store conflicts are recorded on RMD-FLO-90-15-400."
+  },
+  {
+   "id": "myactuator_rh_11_80_c_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-11-80-C-N-D",
+   "ratio": 80,
+   "voltage_V": 24,
+   "speed_noload_rpm": 40,
+   "speed_rated_rpm": 25,
+   "T_rated_Nm": 5,
+   "power_rated_W": 13,
+   "T_peak_Nm": 21,
+   "I_rated_A": 1.4,
+   "I_peak_A": 5,
+   "I_basis": "rms",
+   "Kt_out_NmA": 3.65,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 2.7,
+   "R_basis": "phase",
+   "L_mH": 0.47,
+   "pole_pairs": 13,
+   "mass_g": 380,
+   "J_rotor_kgm2": null,
+   "J_out_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N",
+     "value": 0.29,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.29' (rotor/output not stated; B cell '/')",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 12,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant'",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.25,
+     "unit": "A",
+     "basis": "catalog 'No Load Current'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=19",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-11 Product Parameters, catalog P35-36; Actuator Full Name EPS-RH-11-80-C-N-D"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "power_rated_W": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "peak_basis_unknown",
+    "unit_converted:mass_kg_to_g",
+    "J_unit_kg.m2_as_printed_not_filed",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog rows: 'Rated Current A(rms) 1.4', 'Peak Current A(rms) 5', 'Module Torque Constant N.m/A 3.65', 'Motor Phase Resistance Ω 2.7', 'Motor Phase Inductance mH 0.47', 'Pole Pair 13', '3 Phase Connection Y', 'Inertia N kg.m² 0.29'. The Kt row itself says only N.m/A; Kt_basis out_Arms is set because every current in the same table is printed in A(rms). Remove it if the builder requires the wording on the Kt row itself. Inertia is not filed in J fields: unit 'kg.m²' and rotor vs output unstated. Stall Torque Data ('Phase Current (Arms)'): 7.5 N·m/11 °C/15 s/2.1 A; 10/37/10/2.8; 15/44/8/4.1; 21/38/5/5.9. Weight N 0.38 kg."
+  },
+  {
+   "id": "myactuator_rh_14_100_e_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-14-100-E-N-D",
+   "I_rated_A": 2.8,
+   "I_peak_A": 5.7,
+   "I_basis": "rms",
+   "Kt_out_NmA": 4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.62,
+   "R_basis": "phase",
+   "L_mH": 0.43,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 2.9e-05,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N_100",
+     "value": 0.29,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.11 0.29' (50:1, 100:1 columns)",
+     "src": 0
+    },
+    {
+     "key": "drawing_rotor_inertia",
+     "value": 0.29,
+     "unit": "Kg.cm²",
+     "basis": "maker drawing 'Rotor Inertia (Kg.cm²) 0.29'",
+     "src": 2
+    },
+    {
+     "key": "store_inertia",
+     "value": 0.29,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.29 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-14 Product Parameters, catalog P37-38; 100:1 column"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-14-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/6be08cc39b8ea0761dfd7f7497b81a34b7b94325.pdf?dl=",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator drawing RH-14-100-E-N-D 'Motor assembly diagram', rendered and read by eye"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 2
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 2.8', 'Peak Current A(rms) 5.7', 'Module Torque Constant N.m/A 2 4' (50:1, 100:1), 'Motor Phase Resistance Ω 0.62', 'Motor Phase Inductance mH 0.43', 'Pole Pair 10'. The drawing says 'Phase Resistance(Ω) 0.62', 'Torque constant(N.m/A) 4', 'Rated Current(A) 2.8' (no rms on the drawing) and 'Rotor Inertia (Kg.cm²) 0.29'. J_rotor = 0.29 kg·cm² × 1e-4 = 2.9e-5 kg·m² per the drawing's rotor label. The catalog prints the same 0.29 with unit 'kg.m²' and gives 0.11 for 50:1, so its basis may be output-reflected; recorded only in specs_extra. Kt_basis out_Arms rests on the catalog's A(rms) current rows, not on the Kt row. Stall (Arms): 16.5 N·m/3 °C/15 s/3.7 A; 22/4/10/4.8; 27.5/6/8/6.6."
+  },
+  {
+   "id": "myactuator_rh_14_100_e_b_d",
+   "vendor": "MyActuator",
+   "name": "RH-14-100-E-B-D",
+   "I_rated_A": 2.8,
+   "I_peak_A": 5.7,
+   "I_basis": "rms",
+   "Kt_out_NmA": 4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.62,
+   "R_basis": "phase",
+   "L_mH": 0.43,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 2.9e-05,
+   "specs_extra": [
+    {
+     "key": "store_inertia",
+     "value": 0.29,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.29 Kg.cm²' (B variant page)",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-14 Product Parameters, catalog P37-38; the catalog lists only E-N-D and its 'Inertia B' cell is blank"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-14-100-e-b-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "The store B page prints 'Inertia: 0.29 Kg.cm²' (no rotor/output label) and 'Weight: —'. The catalog has no brake RH-14 entry; its electrical rows are shared by the series column. Kt basis as on RH-14-100-E-N-D."
+  },
+  {
+   "id": "myactuator_rh_17_100_e_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-17-100-E-N-D",
+   "I_rated_A": 4.7,
+   "I_peak_A": 7.4,
+   "I_basis": "rms",
+   "Kt_out_NmA": 7.4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.7,
+   "R_basis": "phase",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 5.2e-05,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N_100",
+     "value": 0.52,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.16 0.52' (50:1, 100:1)",
+     "src": 0
+    },
+    {
+     "key": "store_inertia",
+     "value": 0.52,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.52 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=22",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-17 Product Parameters, catalog P41-42; 100:1 column"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-17-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 4.7', 'Peak Current A(rms) 7.4', 'Module Torque Constant N.m/A 3.7 7.4', 'Motor Phase Resistance Ω 0.7', 'Motor Phase Inductance mH 0.47', 'Pole Pair 10', 'Inertia N kg.m² 0.16 0.52 / B 0.18 0.56'. The store's 0.52 Kg.cm² = 5.2e-5 kg·m² is filed as J_rotor, following the RH-14/25/32 drawings that label the same number 'Rotor Inertia (Kg.cm²)'. The catalog's kg.m² value is kept in specs_extra. Stall (Arms): 52.5 N·m/15 °C/15 s/6.9 A; 70/7/10/9.8; 87.5/35/8/11.9."
+  },
+  {
+   "id": "myactuator_rh_17_100_e_b_d",
+   "vendor": "MyActuator",
+   "name": "RH-17-100-E-B-D",
+   "I_rated_A": 4.7,
+   "I_peak_A": 7.4,
+   "I_basis": "rms",
+   "Kt_out_NmA": 7.4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.7,
+   "R_basis": "phase",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 5.6e-05,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_B_100",
+     "value": 0.56,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia B kg.m² 0.18 0.56'",
+     "src": 0
+    },
+    {
+     "key": "store_inertia",
+     "value": 0.56,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.56 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=22",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-17 Product Parameters, catalog P41-42; EPS-RH-17-100-E-B-D listed"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-17-100-e-b-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Same electrical table as RH-17 E-N-D. Inertia: store 0.56 Kg.cm² (filed as J_rotor 5.6e-5 kg·m²) vs catalog 'B kg.m² 0.56'. Kt basis as on RH-17-100-E-N-D."
+  },
+  {
+   "id": "myactuator_rh_17_lite_100_c_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-17-Lite-100-C-N-D",
+   "ratio": 100,
+   "voltage_V": 24,
+   "I_rated_A": 5.0,
+   "I_peak_A": 12.6,
+   "I_basis": "rms",
+   "Kt_out_NmA": 5.17,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.94,
+   "R_basis": "phase",
+   "L_mH": 0.41,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed",
+     "value": 0.32,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia kg.m² 0.32' (rotor/output not stated)",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 12.0,
+     "unit": "Vdc/Krpm",
+     "basis": "catalog 'Motor Back-EMF Constant 12.00'",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=21",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-17 Lite Product Parameters, catalog P39-40; EPS-RH-17-Lite-100-C-N-D"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "J_unit_kg.m2_as_printed_not_filed",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 5.0', 'Peak Current A(rms) 12.6', 'Module Torque Constant N.m/A 5.17', 'Motor Phase Resistance Ω 0.94', 'Motor Phase Inductance mH 0.41', 'Pole Pair 10', 'Inertia kg.m² 0.32'. No store page or drawing for the Lite, so no Kg.cm² rotor figure; inertia is not filed in J fields. Stall (Arms): 39 N·m/26 °C/15 s/7.5 A; 47/44/10/9.2; 52/47/8/10; 65/36/5/12.3."
+  },
+  {
+   "id": "myactuator_rh_20_100_e_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-20-100-E-N-D",
+   "I_rated_A": 6.8,
+   "I_peak_A": 10.6,
+   "I_basis": "rms",
+   "Kt_out_NmA": 7.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.36,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 8.7e-05,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N_100",
+     "value": 0.87,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.21 0.87'",
+     "src": 0
+    },
+    {
+     "key": "store_inertia",
+     "value": 0.87,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.87 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=23",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-20 Product Parameters, catalog P43-44; 100:1 column"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-20-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 6.8', 'Peak Current A(rms) 10.6', 'Module Torque Constant N.m/A 3.65 7.3', 'Motor Phase Resistance Ω 0.36', 'Motor Phase Inductance mH 0.51', 'Pole Pair 10'. Store inertia 0.87 Kg.cm² = 8.7e-5 kg·m²; catalog prints 0.87 'kg.m²'. Stall (Arms): 75 N·m/12 °C/15 s/10.5 A; 100/8/10/13.5; 125/15/8/18."
+  },
+  {
+   "id": "myactuator_rh_20_100_e_b_d",
+   "vendor": "MyActuator",
+   "name": "RH-20-100-E-B-D",
+   "I_rated_A": 6.8,
+   "I_peak_A": 10.6,
+   "I_basis": "rms",
+   "Kt_out_NmA": 7.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.36,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 9.5e-05,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_B_100",
+     "value": 0.95,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia B kg.m² 0.24 0.95'",
+     "src": 0
+    },
+    {
+     "key": "store_inertia",
+     "value": 0.95,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 0.95 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=23",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-20 Product Parameters, catalog P43-44; EPS-RH-20-100-E-B-D listed"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-20-100-e-b-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Same electrical table as RH-20 E-N-D. Store inertia 0.95 Kg.cm² (J_rotor 9.5e-5 kg·m²); catalog prints 0.95 'kg.m²'."
+  },
+  {
+   "id": "myactuator_rh_25_100_e_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-25-100-E-N-D",
+   "I_rated_A": 10.6,
+   "I_peak_A": 14.1,
+   "I_basis": "rms",
+   "Kt_out_NmA": 10.1,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.000194,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N_100",
+     "value": 1.94,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.51 1.94' (50:1, 100:1)",
+     "src": 0
+    },
+    {
+     "key": "drawing_rotor_inertia",
+     "value": 1.94,
+     "unit": "Kg.cm²",
+     "basis": "maker drawing 'Rotor Inertia (Kg.cm²) 1.94'",
+     "src": 2
+    },
+    {
+     "key": "store_inertia",
+     "value": 1.94,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 1.94 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=24",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-25 Product Parameters, catalog P45-46; 100:1 column"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-25-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/88d31f8865d51575938ef8a77993badec8ae9980.pdf?dl=",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator drawing 'RH-25-100-E-N-D 2D -A0' (2026-07-29), rendered and read by eye"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 2
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 10.6', 'Peak Current A(rms) 14.1', 'Module Torque Constant N.m/A 5.05 10.1', 'Motor Phase Resistance Ω 0.16', 'Motor Phase Inductance mH 0.33', 'Pole Pair 10'. The drawing says 'Phase Resistance(Ω) 0.16', 'Torque Constant(N.m/A) 10.1', 'Rated Current(A) 10.6' (no rms) and 'Rotor Inertia (Kg.cm²) 1.94', so J_rotor = 1.94 × 1e-4 = 1.94e-4 kg·m². The catalog prints 1.94 'kg.m²' and 0.51 for 50:1 (output-reflected?); kept in specs_extra. The existing row J_out 0.35 has another origin and is not confirmed here. Stall (Arms): 162 N·m/3 °C/15 s/18 A; 216/9/10/22.1; 256/39/5/24.6."
+  },
+  {
+   "id": "myactuator_rh_25_100_e_b_d",
+   "vendor": "MyActuator",
+   "name": "RH-25-100-E-B-D",
+   "I_rated_A": 10.6,
+   "I_peak_A": 14.1,
+   "I_basis": "rms",
+   "Kt_out_NmA": 10.1,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.000232,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_B_100",
+     "value": 2.32,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia B kg.m² 0.59 2.32'",
+     "src": 0
+    },
+    {
+     "key": "store_inertia",
+     "value": 2.32,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 2.32 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=24",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-25 Product Parameters, catalog P45-46; EPS-RH-25-100-E-B-D listed"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-25-100-e-b-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_label_inertia_not_rotor_on_store",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Same electrical table as RH-25 E-N-D. Store inertia 2.32 Kg.cm² (J_rotor 2.32e-4 kg·m²); catalog prints 2.32 'kg.m²'."
+  },
+  {
+   "id": "myactuator_rh_32_100_e_n_d",
+   "vendor": "MyActuator",
+   "name": "RH-32-100-E-N-D",
+   "I_rated_A": 21.8,
+   "I_peak_A": 32.1,
+   "I_basis": "rms",
+   "Kt_out_NmA": 6.9,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.18,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.000686,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_N_100",
+     "value": 6.86,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia N kg.m² 0.82 6.86'",
+     "src": 0
+    },
+    {
+     "key": "drawing_rotor_inertia",
+     "value": 6.86,
+     "unit": "Kg.cm²",
+     "basis": "maker drawing 'Rotor Inertia (Kg.cm²) 6.86'",
+     "src": 2
+    },
+    {
+     "key": "store_inertia",
+     "value": 6.86,
+     "unit": "Kg.cm²",
+     "basis": "myactuator.us 'Inertia: 6.86 Kg.cm²'",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-32 Product Parameters, catalog P47-48; 100:1 column"
+    },
+    {
+     "url": "https://www.myactuator.us/products/rh-series/rh-32-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/ac9783ec051d095b83cf947d5603b7d8917c5db8.pdf?dl=",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator drawing 'RH-32-100-E-N-D-2D-A0', rendered and read by eye"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 2
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "conflict:J_pdf_vs_store",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Catalog: 'Rated Current A(rms) 21.8', 'Peak Current A(rms) 32.1', 'Module Torque Constant N.m/A 3.45 6.9', 'Motor Phase Resistance Ω 0.08', 'Motor Phase Inductance mH 0.18', 'Pole Pair 10'. The drawing says 'Phase Resistance(Ω) 0.08', 'Torque constant(N.m/A) 6.9' and 'Rotor Inertia (Kg.cm²) 6.86', so J_rotor = 6.86e-4 kg·m². Stall (Arms): 195 N·m/24 °C/10 s/24 A; 225/40/8/28; 270/49/5/33.5."
+  },
+  {
+   "id": "myactuator_rh_32_100_e_b_d",
+   "vendor": "MyActuator",
+   "name": "RH-32-100-E-B-D",
+   "I_rated_A": 21.8,
+   "I_peak_A": 32.1,
+   "I_basis": "rms",
+   "Kt_out_NmA": 6.9,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.18,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": null,
+   "specs_extra": [
+    {
+     "key": "catalog_inertia_as_printed_B_100",
+     "value": 8.32,
+     "unit": "kg.m²",
+     "basis": "catalog 'Inertia B kg.m² 2.05 8.32' (rotor/output not stated)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator 2025 General Catalog, RH-32 Product Parameters, catalog P47-48; EPS-RH-32-100-E-B-D listed"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:static1.squarespace.com (distributor-hosted copy of the maker's 2025 General Catalog)",
+    "Kt_basis_from_table_current_unit:A(rms)",
+    "J_unit_kg.m2_as_printed_not_filed",
+    "reviewer:claude_04h_reverted_out_Arms_kt_row_prints_N.m/A_only"
+   ],
+   "notes": "Same electrical table as RH-32 E-N-D. No store page for the B variant; the catalog prints only 8.32 'kg.m²', so J is not filed. The existing row J_rotor 8.32e-4 came from an earlier drop."
+  },
+  {
+   "id": "myactuator_l_4005",
+   "vendor": "MyActuator",
+   "name": "L-4005",
+   "I_rated_A": 1.44,
+   "I_peak_A": 5.8,
+   "Kt_out_NmA": 0.05,
+   "Kt_basis": "unknown",
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 5.6e-06,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω', the same on every L page and equal to RH-11; not filed as R_ohm",
+     "src": 0
+    },
+    {
+     "key": "store_motor_phase_inductance",
+     "value": 0.47,
+     "unit": "mH",
+     "basis": "myactuator.us 'Motor Phase Inductance: 0.47 mH' (same on every L page)",
+     "src": 0
+    },
+    {
+     "key": "store_back_emf_constant",
+     "value": 12,
+     "unit": "Vdc/Krpm",
+     "basis": "myactuator.us 'Motor Back-EMF Constant: 12 Vdc/Krpm' (same on every L page)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-4005",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'; Datasheet link is a dimension drawing only"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "Rows as printed: 'Module Torque Constant: 0.05 N.m/A', 'Rated Current: 1.44 A', 'Peak Current: 5.8 A' (no rms/peak wording), 'Pole Pair: 13', 'Inertia: 0.056 Kg.cm²' (direct drive, so rotor = output; 0.056 × 1e-4 = 5.6e-6 kg·m²). The same page prints 'Gear Ratio: 80' and 'Backlash: <40 Arcsec' for a gearless motor, and R/L/BEMF equal to RH-11's, so those rows are not trusted."
+  },
+  {
+   "id": "myactuator_l_4010",
+   "vendor": "MyActuator",
+   "name": "L-4010",
+   "I_rated_A": 1.43,
+   "I_peak_A": 3.2,
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 8.1e-06,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value; the existing row's R_ohm 2.7 phase comes from this)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-4010",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "'Module Torque Constant: 0.1 N.m/A', 'Rated Current: 1.43 A', 'Peak Current: 3.2 A', 'Pole Pair: 13', 'Inertia: 0.081 Kg.cm²' → 8.1e-6 kg·m² (matches the zj-motor sheet value already on file). The R/L/BEMF rows are the RH-11 template (see lead)."
+  },
+  {
+   "id": "myactuator_l_4015",
+   "vendor": "MyActuator",
+   "name": "L-4015",
+   "I_rated_A": 1.88,
+   "I_peak_A": 4.3,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 1.05e-05,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-4015",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "'Module Torque Constant: 0.12 N.m/A', 'Rated Current: 1.88 A', 'Peak Current: 4.3 A', 'Pole Pair: 13', 'Inertia: 0.105 Kg.cm²' → 1.05e-5 kg·m²."
+  },
+  {
+   "id": "myactuator_l_5010",
+   "vendor": "MyActuator",
+   "name": "L-5010",
+   "I_rated_A": 1.65,
+   "I_peak_A": 4.8,
+   "Kt_out_NmA": 0.16,
+   "Kt_basis": "unknown",
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 2.02e-05,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value; the existing row's R_ohm 2.7 phase comes from this)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-5010",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "'Module Torque Constant: 0.16 N.m/A', 'Rated Current: 1.65 A', 'Peak Current: 4.8 A', 'Pole Pair: 14', 'Inertia: 0.202 Kg.cm²' → 2.02e-5 kg·m²."
+  },
+  {
+   "id": "myactuator_l_5015",
+   "vendor": "MyActuator",
+   "name": "L-5015",
+   "I_rated_A": 1.57,
+   "I_peak_A": 3.62,
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 2.68e-05,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-5015",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "'Module Torque Constant: 0.23 N.m/A', 'Rated Current: 1.57 A', 'Peak Current: 3.62 A', 'Pole Pair: 14', 'Inertia: 0.268 Kg.cm²' → 2.68e-5 kg·m²."
+  },
+  {
+   "id": "myactuator_l_7015",
+   "vendor": "MyActuator",
+   "name": "L-7015",
+   "I_rated_A": 3.62,
+   "I_peak_A": 15,
+   "Kt_out_NmA": 0.28,
+   "Kt_basis": "unknown",
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 9.33e-05,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value; the existing row's R_ohm 2.7 phase comes from this; OpenELAB/catalog rows elsewhere give 1.14 Ω LL)",
+     "src": 0
+    },
+    {
+     "key": "drawing_title_block_weight",
+     "value": 0.26,
+     "unit": "kg",
+     "basis": "maker drawing RMD-7015 (2024-01-23) title block '重量 WT 0.26' (store: 0.36 kg)",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-7015",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/b32000bb46540b3fb95654a67468c0f86b6622ed.pdf?dl=",
+     "kind": "datasheet",
+     "accessed": "2026-12-14",
+     "note": "MyActuator drawing RMD-7015, dimension sheet only (Ø69 × 33.90, 4×M4 PCD 25, Ø12.70 centre), no electrical table"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11",
+    "conflict:R_basis_pdf_vs_store",
+    "conflict:mass_drawing_vs_store"
+   ],
+   "notes": "'Module Torque Constant: 0.28 N.m/A', 'Rated Current: 3.62 A', 'Peak Current: 15 A', 'Pole Pair: 14', 'Inertia: 0.933 Kg.cm²' → 9.33e-5 kg·m² (agrees with the 933 g·cm² already on file). Store R 2.7 Ω 'phase' vs 1.14 Ω LL on the RMD-L-7015 rows (OpenELAB / Teika catalog p43): never averaged."
+  },
+  {
+   "id": "myactuator_l_9015",
+   "vendor": "MyActuator",
+   "name": "L-9015",
+   "I_rated_A": 3.34,
+   "I_peak_A": 11,
+   "Kt_out_NmA": 0.45,
+   "Kt_basis": "unknown",
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 0.0003271,
+   "specs_extra": [
+    {
+     "key": "store_motor_phase_resistance",
+     "value": 2.7,
+     "unit": "Ω",
+     "basis": "myactuator.us 'Motor Phase Resistance: 2.7 Ω' (RH-11 template value)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/l-series/l-9015",
+     "kind": "store",
+     "accessed": "2026-12-14",
+     "note": "MyActuator US store 'Technical Parameters'"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "store_template_suspect:R_L_BEMF_gear_backlash_identical_to_RH-11"
+   ],
+   "notes": "'Module Torque Constant: 0.45 N.m/A', 'Rated Current: 3.34 A', 'Peak Current: 11 A', 'Pole Pair: 14', 'Inertia: 3.271 Kg.cm²' → 3.271e-4 kg·m²."
+  }
+ ]
+}

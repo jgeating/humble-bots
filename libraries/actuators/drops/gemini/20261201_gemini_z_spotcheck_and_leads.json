@@ -1,0 +1,347 @@
+{
+  "drop": "20261201_gemini_z_spotcheck_and_leads",
+  "author": "gemini",
+  "date": "2026-12-01",
+  "note": "ANS-0210 flag verification, KPower/HighTorque completeness fills from primary PDFs, and Kondo KRS-4031/4032/4033HV live-page ingest.",
+  "records": [
+    {
+      "vendor": "KPower",
+      "name": "PL5020-45",
+      "I_peak_A": 35.0,
+      "efficiency_pct": 67.0,
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/24/20260724161300000839_20260724161300A107.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-01",
+          "note": "KPower WRC 2026 catalog A107 PDF p.119 (printed p.116): Peak Current 35 A, Max Efficiency 67%, No-load Current 600 mA."
+        }
+      ],
+      "field_src": {
+        "I_peak_A": 0,
+        "efficiency_pct": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_mA",
+          "value": 600,
+          "unit": "mA",
+          "basis": "no-load current at 24 V",
+          "src": 0
+        }
+      ],
+      "notes": "Confirms HTTP 200 URL 20260724161300000839_20260724161300A107.pdf (2026/07/22 URL 404s)."
+    },
+    {
+      "vendor": "HighTorque Robotics",
+      "name": "HTDW-3532-02-DNE",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "pole_pairs": 7,
+      "sources": [
+        {
+          "url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E-20261113%E6%96%B0%E6%A8%A1%E7%BB%84%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C-%E5%8F%8CA5-%E6%A8%AA%E6%9D%BF-%E8%8B%B1%E6%96%87.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-01",
+          "note": "HighTorque Nov 2026 Joint Module Product Manual (rev 2026.11.16) p.2 linked on id=1165."
+        },
+        {
+          "url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1_02.png",
+          "kind": "datasheet",
+          "accessed": "2026-12-01",
+          "note": "Embedded spec image on hightorque.cn/en/product?id=1165 showing 3.9 Nm locked-rotor torque and <=4 Nm TN curve."
+        }
+      ],
+      "field_src": {
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "pole_pairs": 0
+      },
+      "specs_extra": [
+        {
+          "key": "T_locked_manual_202611",
+          "value": 3.9,
+          "unit": "Nm",
+          "basis": "E-20261113 p.2 & id=1165 PNG (vs 21 Nm HTML CMS copy-paste typo & 3.7 Nm July 2026 A694)",
+          "src": 0
+        },
+        {
+          "key": "I_peak_manual_202611",
+          "value": 6.8,
+          "unit": "A",
+          "basis": "E-20261113 p.2 (vs 10 A Panthera-HT manual)",
+          "src": 0
+        },
+        {
+          "key": "Kt_raw_manual_202611",
+          "value": 0.125,
+          "unit": "Nm/A",
+          "basis": "E-20261113 p.2 motor parameters",
+          "src": 0
+        }
+      ],
+      "notes": "Resolves ANS-0210 flag 3: id=1165 HTML table prints 21 Nm (CMS typo), while embedded PNG and Nov 2026 PDF on the same page print 3.9 Nm."
+    },
+    {
+      "vendor": "Kondo Kagaku",
+      "name": "KRS-4031HV ICS",
+      "gear": "spur",
+      "country": "JP",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "ICS3.5 (TTL half-duplex serial / PWM)",
+      "voltage_V": 11.1,
+      "voltage_min_V": 9.0,
+      "voltage_max_V": 12.0,
+      "T_stall_Nm": 1.2749,
+      "speed_noload_rpm": 62.5,
+      "ratio": 346.6,
+      "mass_g": 55.2,
+      "buy": "discontinued",
+      "sources": [
+        {
+          "url": "https://kondo-robot.com/product/krs-4031hv-ics",
+          "kind": "official",
+          "accessed": "2026-12-01",
+          "note": "Official Kondo product page (marked 生産終了品 / discontinued); specs at 11.1 V."
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "T_stall_Nm": 0,
+        "speed_noload_rpm": 0,
+        "ratio": 0,
+        "mass_g": 0
+      },
+      "flags": [
+        "out_of_focus",
+        "box_shape_OD_null",
+        "discontinued_per_maker_page"
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_original",
+          "value": 13.0,
+          "unit": "kgf·cm",
+          "basis": "max torque at 11.1 V",
+          "src": 0
+        },
+        {
+          "key": "speed_original",
+          "value": 0.16,
+          "unit": "s/60deg",
+          "basis": "no-load at 11.1 V",
+          "src": 0
+        }
+      ],
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "notes": "43x32x32.6 mm cube case (excl. projections); resin+metal gears; mass excludes horn; 270 deg max angle; discontinued (生産終了品)."
+    },
+    {
+      "vendor": "Kondo Kagaku",
+      "name": "KRS-4032HV ICS",
+      "gear": "spur",
+      "country": "JP",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "ICS3.5 (TTL half-duplex serial / PWM)",
+      "voltage_V": 11.1,
+      "voltage_min_V": 9.0,
+      "voltage_max_V": 12.0,
+      "T_stall_Nm": 1.9417,
+      "speed_noload_rpm": 125.0,
+      "ratio": 167.2,
+      "mass_g": 61.2,
+      "I_peak_A": 3.1,
+      "buy": "discontinued",
+      "sources": [
+        {
+          "url": "https://kondo-robot.com/product/krs-4032hv-ics",
+          "kind": "official",
+          "accessed": "2026-12-01",
+          "note": "Official Kondo product page (marked 生産終了品 / discontinued); specs at 11.1 V."
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "T_stall_Nm": 0,
+        "speed_noload_rpm": 0,
+        "ratio": 0,
+        "mass_g": 0,
+        "I_peak_A": 0
+      },
+      "flags": [
+        "out_of_focus",
+        "box_shape_OD_null",
+        "discontinued_per_maker_page"
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_original",
+          "value": 19.8,
+          "unit": "kgf·cm",
+          "basis": "max torque at 11.1 V",
+          "src": 0
+        },
+        {
+          "key": "speed_original",
+          "value": 0.08,
+          "unit": "s/60deg",
+          "basis": "no-load at 11.1 V",
+          "src": 0
+        }
+      ],
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "notes": "High-speed special aluminum gears; 43x32x32.6 mm cube case; mass excludes horn; 270 deg max angle; discontinued (生産終了品)."
+    },
+    {
+      "vendor": "Kondo Kagaku",
+      "name": "KRS-4033HV ICS",
+      "gear": "spur",
+      "country": "JP",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "ICS3.5 (TTL half-duplex serial / PWM)",
+      "voltage_V": 11.1,
+      "voltage_min_V": 9.0,
+      "voltage_max_V": 12.0,
+      "T_stall_Nm": 3.0008,
+      "speed_noload_rpm": 83.3,
+      "ratio": 249.6,
+      "mass_g": 61.4,
+      "I_peak_A": 3.1,
+      "buy": "discontinued",
+      "sources": [
+        {
+          "url": "https://kondo-robot.com/product/krs-4033hv-ics",
+          "kind": "official",
+          "accessed": "2026-12-01",
+          "note": "Official Kondo product page (marked 生産終了品 / discontinued); specs at 11.1 V."
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "T_stall_Nm": 0,
+        "speed_noload_rpm": 0,
+        "ratio": 0,
+        "mass_g": 0,
+        "I_peak_A": 0
+      },
+      "flags": [
+        "out_of_focus",
+        "box_shape_OD_null",
+        "discontinued_per_maker_page"
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_original",
+          "value": 30.6,
+          "unit": "kgf·cm",
+          "basis": "max torque at 11.1 V",
+          "src": 0
+        },
+        {
+          "key": "speed_original",
+          "value": 0.12,
+          "unit": "s/60deg",
+          "basis": "no-load at 11.1 V",
+          "src": 0
+        }
+      ],
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "notes": "Special aluminum gears; 43x32x32.6 mm cube case; mass excludes horn; 270 deg max angle; discontinued (生産終了品)."
+    }
+  ],
+  "coverage": [
+    {
+      "space": "completeness",
+      "queries": [
+        "Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+        "Harmonic_Drive_Mechatronics_EN_1053524.pdf",
+        "20260724161300000839_20260724161300A107.pdf",
+        "hightorque.cn/en/product?id=1165",
+        "E-20261113 HighTorque manual"
+      ],
+      "pages_read": 10,
+      "new_records": 0,
+      "new_fields": 49,
+      "saturated": false,
+      "notes": "Resolved all ANS-0210 spot-check flags across Harmonic Drive SE (20A-58A, 14B-25B, 17D-40D), KPower PL5020-45, and HighTorque HTDW-3532-02-DNE."
+    },
+    {
+      "space": "servo-class",
+      "queries": [
+        "kondo-robot.com/product/krs-4031hv-ics",
+        "kondo-robot.com/product/krs-4032hv-ics",
+        "kondo-robot.com/product/krs-4033hv-ics"
+      ],
+      "pages_read": 3,
+      "new_records": 3,
+      "new_fields": 23,
+      "saturated": false,
+      "notes": "Added KRS-4031HV/4032HV/4033HV ICS from official Kondo pages (all 3 discontinued)."
+    }
+  ],
+  "blocked": [
+    {
+      "url": "https://www.robotis.us/dynamixel-q/",
+      "reason": "HTTP 429 rate-limited on direct fetch; not retried per REQ-0159 rule 4"
+    },
+    {
+      "url": "https://m.gys.cn/search/zh00r7l.shtml",
+      "reason": "DNS/connect timeout in headless morning session; browser subagent unavailable (conversation not open in any Hub window)"
+    },
+    {
+      "url": "https://b2b.baidu.com/",
+      "reason": "DNS/connect timeout in headless morning session; requires interactive Hub browser window"
+    },
+    {
+      "url": "https://www.aliexpress.com/",
+      "reason": "DNS/connect timeout in headless morning session; requires interactive Hub browser window"
+    },
+    {
+      "url": "https://www.moflon.com/",
+      "reason": "DNS/connect timeout in headless morning session; requires interactive Hub browser window"
+    },
+    {
+      "url": "https://makiina.com/actuator",
+      "reason": "Connect timeout in headless morning session; requires interactive Hub browser window"
+    }
+  ],
+  "leads": [
+    {
+      "name": "ZeroErr eRob 70I/90I/110I CNY ratios, SEmotor SETZ90 16:1 400W, Tiantai 70mm 157W, Suzhou Gearsway PA/dog joints",
+      "url": "https://m.gys.cn/search/zh00r7l.shtml",
+      "why_not_ingested": "Headless morning tick had no Hub browser window and B2B portals timed out; queued for Dec 2 01:05 ET browser run."
+    },
+    {
+      "name": "MOFLON KCEHM-R48/R83 & KCERM-R170 full torque tables; MAKIINA 38:1 22 Nm $90 cycloid; NSK φ80; Yuejia A213; Unitree B1/M107; HerkuleX DRS-0601",
+      "url": "https://www.moflon.com/",
+      "why_not_ingested": "Timeouts / requires PDFs or Hub browser window; queued for Dec 2 01:05 ET run."
+    }
+  ]
+}

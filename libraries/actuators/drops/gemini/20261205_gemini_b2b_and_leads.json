@@ -1,0 +1,2496 @@
+{
+  "drop": "20261205_gemini_b2b_and_leads",
+  "author": "gemini",
+  "date": "2026-12-05",
+  "searched": [
+    "[m.gys.cn] https://m.gys.cn/search/zh00r7l.shtml (p.1-p.3; p.2/p.3 empty)",
+    "[m.gys.cn] item pages 5437803079, 5437803653, 5437802547, 5486991831, 5320387266, 5457850313, 5490898281, 5490915281, 5490917489, 5490919139, 5574756149, 4125357533",
+    "[gkong.com] https://www.gkong.com/products/pro_content.asp?products_id=1694142 (TechSoft CSBA/CHBA cross-check)",
+    "[b2b.baidu.com] https://b2b.baidu.com/s?q=关节模组 & /slist/... & shop/高控立德 + web search site:b2b.baidu.com",
+    "[cn.made-in-china.com, hc360.com] directory/search + web search",
+    "[cn-1688 lead YF-25] https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh & http://www.wokangtr.com/products_detail/{1,2,5,3}.html",
+    "[cn-1688 lead 6922] open web + guangtao.taobao.com/topic-196740746",
+    "[lead 1: Welling 威灵] https://robotparts.wellingmotor.com/cn/product/product-detail?categoryId=100373 & /download-list & https://www.ne-time.cn/web/article/37727",
+    "[lead 2: 蓝黛 Landai] https://www.cqld.com/proDetail/119.html & /118.html & /newsdetail/16.html",
+    "[lead 3: 吉尔福 Jiefu] open web search",
+    "[lead 4: 优理奇 UniX AI] https://www.unix-group.ai/product/1832/detail/14 & /cn/product/183/detail/5",
+    "[lead 5: 万至达 Wanzhida CN122026664A] goveda.com (429) + open web search (EM5746)",
+    "[lead 6: 智莱特 Zhilaite CN122008170A] https://caifuhao2.eastmoney.com/news/20261202082124790720860"
+  ],
+  "coverage": [
+    {
+      "space": "cn-b2b-portals",
+      "queries": [
+        "m.gys.cn/search/zh00r7l.shtml (p.1-3)",
+        "m.gys.cn/xiezuojiqiren/4125357533.html (TechSoft CSBA/CHBA)",
+        "m.gys.cn/sifudianji/5490898281..5490919139 (eRob 70I..110I)",
+        "site:b2b.baidu.com 关节模组 OR 一体化关节 OR 行星关节 OR 谐波关节 价格",
+        "site:cn.made-in-china.com & site:hc360.com 关节模组 价格",
+        "site:gys.cn 摆线关节 OR 行星关节 OR 准直驱 OR 一体化关节 价格 型号"
+      ],
+      "pages_read": 18,
+      "new_records": 4,
+      "new_fields": 60,
+      "saturated": false,
+      "notes": "Direct HTTP access to m.gys.cn succeeded (unlike Claude's DNS block). Page 1 of zh00r7l yielded reseller listings (ZeroErr eRob 70I V5/80I/90I/110I quoted at CNY 6500-8000 for 1-9 pcs without ratio SKU; Ti5 CRA placeholder CNY 2999/2998 across sizes; HP-DDM frameless motor; SSJ worm gear) and p.2-3 were empty. m.gys.cn/xiezuojiqiren/4125357533.html (cross-checked on gkong.com) yielded 4 new TechSoft models (CHBA-14, CSBA-14, CSBA-17, CSBA-25) not in the 5,382-row catalog. b2b.baidu.com returned JS SPA shell; cn.made-in-china.com returned 404 directory; hc360.com DNS failed (rc=6). Not saturated/not 0/0 because m.gys.cn fetch added 4 new records."
+    },
+    {
+      "space": "cn-1688",
+      "queries": [
+        "YF-25 谐波 关节模组 沃康 -> eriksen.co.th + wokangtr.com/products_detail/{1,2,5,3}.html",
+        "6922 1299 关节电机 机器狗 + guangtao.taobao.com/topic-196740746"
+      ],
+      "pages_read": 8,
+      "new_records": 16,
+      "new_fields": 332,
+      "saturated": false,
+      "notes": "cn-1688 remains marked unsearchable for the stop rule (HFB-0267 login wall). Following the ANS-0266 item 6 priced-title leads on the open web resolved YF-25 (CNY 2412 on 1688) to Ningbo WoKang Transmission Technology Co., Ltd. (wokangtr.com + Eriksen listing), yielding 16 full-table variants (YF14/17/20/25 x 30/50/80/100:1) matching ZHR-H14..25 digit-for-digit. '6922' CNY 1299 dog joint remains unresolvable at public-title depth (6922 hits are bearings/PCs; unrelated to ZBDynamiX URL 54396922)."
+    }
+  ],
+  "blocked": [
+    "hc360.com: curl DNS error (rc=6)",
+    "goveda.com/patent/CN-122026664-A & CN-122008170-A: HTTP 429 Vercel Security Checkpoint",
+    "cqld.com spec images (omo-oss-image1.thefastimg.com): HTTP 403 hotlink check",
+    "robotparts.wellingmotor.com & b2b.baidu.com: client-rendered JS shells without static HTML tables"
+  ],
+  "leads": [
+    {
+      "name": "Welling (威灵 / 美的工业技术)",
+      "url": "https://robotparts.wellingmotor.com/cn/product/product-detail?categoryId=100373",
+      "why_not_ingested": "SPA without downloadable PDFs; ne-time.cn/web/article/37727 gives 4 series ranges only: PHN50-006/60-015/88-050 (OD 50-88 mm, 6-50 Nm rated), PDN105-028/126-065/126-115 (OD 105-126 mm, 28-115.5 Nm rated), HLN40..130 (OD 40-130 mm, 3.5-178 Nm, 100 Nm/kg peak), HBN62..170 (OD 62-170 mm, 5-382 Nm). No per-SKU ratios/peak torque/mass/price."
+    },
+    {
+      "name": "蓝黛科技 (Landai Technology)",
+      "url": "https://www.cqld.com/proDetail/119.html",
+      "why_not_ingested": "Product pages exist for PA43-10-25 (/119.html) and PA100-20-10 (/118.html), plus news (/newsdetail/16.html) naming PA/HA/CA 2-400 Nm, but HTML has no numerical table and embedded spec images return HTTP 403. Same naming pattern as Motorevo PA43-10-25 / PA100-20-10."
+    },
+    {
+      "name": "吉尔福 (Jiefu / Tieliu 603926 subsidiary)",
+      "url": "https://cj.sina.com.cn/articles/view/2650591473/9dfcd0f100102pp00",
+      "why_not_ingested": "Press only: ±10 arcsec repeatability, ≤10 arcsec backlash, 3x overload, >12,000 h life, dual encoder; no model names, OD, mass, torque, or price."
+    },
+    {
+      "name": "优理奇 (UniX AI) R50 / R60 & 500g/60Nm blurb",
+      "url": "https://www.unix-group.ai/product/1832/detail/14",
+      "why_not_ingested": "Official table fetched directly; R50 (300 g, 7/21 Nm, 35:1, IP45, 60 dB, 21-bit dual) and R60 (600 g, 20/50 Nm, 49:1) are already completely ingested in origin/chatgpt/night-20261204 (claude/merge-20261205). The 500 g / 60 Nm press blurb has no official SKU."
+    },
+    {
+      "name": "万至达 (Wanzhida Motor) CN122026664A / EM5746",
+      "url": "https://www.goveda.com/patent/CN-122026664-A",
+      "why_not_ingested": "goveda.com returns 429; EM5746 (24 V) appears only behind login-walled Taobao listings; no open datasheet or torque/mass specs."
+    },
+    {
+      "name": "智莱特 (Shaanxi Zhilaite) CN122008170A",
+      "url": "https://caifuhao2.eastmoney.com/news/20261202082124790720860",
+      "why_not_ingested": "Production-line launch report only (30+ models, ≤1.5 arcmin accuracy, ≤2 arcmin backlash, 3-5x shock, ≥95% eff, ≥20,000 h, IP67, -40..80 C); zero SKU names, OD, mass, or torque values."
+    },
+    {
+      "name": "1688 '6922' dog joint CNY 1299",
+      "url": "https://tw.1688.com/item/-BBFAC6F7C8CBB9D8BDDAB5E7BBFA.html?beginPage=3",
+      "why_not_ingested": "Dead end at public-title depth (cn-1688 unsearchable per HFB-0267); unrelated to ZBDynamiX URL id 54396922."
+    },
+    {
+      "name": "m.gys.cn ZeroErr eRob 70I V5 / 80I / 90I / 110I reseller CNY quotes & Ti5 CRA-RI100-170-PRO-121-B2E",
+      "url": "https://m.gys.cn/search/zh00r7l.shtml",
+      "why_not_ingested": "精自达 lists eRob 70I V5 (CNY 6500 / 6200), 80I (7000 / 6800), 90I (7500 / 7200), 110I (8000 / 7800) without specifying reduction ratio SKU; 北京高控立德 puts CNY 2999/2998 placeholder across all Ti5 CRA sizes including CRA-RI100-170-PRO-121-B2E with no spec table."
+    }
+  ],
+  "records": [
+    {
+      "id": "techsoft_chba_14",
+      "name": "CHBA-14",
+      "vendor": "TechSoft",
+      "vendor_local": "泰科智能 (深圳市泰科智能伺服技术有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can",
+        "ethercat"
+      ],
+      "voltage_V": 48,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": true,
+      "mass_g": null,
+      "T_rated_Nm": 11,
+      "T_peak_Nm": 47,
+      "T_max_Nm": null,
+      "speed_rated_rpm": 37.5,
+      "speed_max_rpm": 62.5,
+      "power_rated_W": 100,
+      "I_rated_A": 4.5,
+      "I_basis": "unknown",
+      "backlash_arcmin": 1.5,
+      "comm": "CAN / CANopen / EtherCAT (optional)",
+      "brake": false,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": "HT series frameless servo motor + ADM drive"
+      },
+      "sources": [
+        {
+          "url": "https://m.gys.cn/xiezuojiqiren/4125357533.html",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.gkong.com/products/pro_content.asp?products_id=1694142",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "hollow": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "backlash_arcmin": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_rated_speed",
+          "value": 3000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (HT motor)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 5000,
+          "unit": "rpm",
+          "basis": "电机最高转速",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_torque",
+          "value": 0.32,
+          "unit": "N·m",
+          "basis": "电机额定转矩",
+          "src": 0
+        },
+        {
+          "key": "gear_tooth_clearance",
+          "value": 23,
+          "unit": "arcsec",
+          "basis": "齿隙 (distinct from 背隙 1.5 arcmin)",
+          "src": 0
+        },
+        {
+          "key": "transmission_accuracy",
+          "value": 2,
+          "unit": "arcmin",
+          "basis": "转动精度",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "route:cn_b2b_portal_fetch",
+        "peak_basis_unknown:table prints 容许转矩 without start-stop vs instantaneous split",
+        "peak_duration_unknown",
+        "basis:T_rated_Nm holds 容许平均转矩 (allowable average load torque)",
+        "speed_derived_from_motor_rpm_over_ratio",
+        "brake_optional",
+        "price_rfq_negotiable"
+      ],
+      "notes": "TechSoft CHBA-14 hollow harmonic joint module fetched directly from m.gys.cn (corroborated by gkong.com). Not in prior catalog (distinct from MJA/MJB/RJSII/RJU). Price listed as 面议 (RFQ)."
+    },
+    {
+      "id": "techsoft_csba_14",
+      "name": "CSBA-14",
+      "vendor": "TechSoft",
+      "vendor_local": "泰科智能 (深圳市泰科智能伺服技术有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can",
+        "ethercat"
+      ],
+      "voltage_V": 48,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": true,
+      "mass_g": null,
+      "T_rated_Nm": 11,
+      "T_peak_Nm": 47,
+      "T_max_Nm": null,
+      "speed_rated_rpm": 37.5,
+      "speed_max_rpm": 62.5,
+      "power_rated_W": 100,
+      "I_rated_A": 4.5,
+      "I_basis": "unknown",
+      "backlash_arcmin": 1.5,
+      "comm": "CAN / CANopen / EtherCAT (optional)",
+      "brake": false,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": "HT series frameless servo motor + ADM drive"
+      },
+      "sources": [
+        {
+          "url": "https://m.gys.cn/xiezuojiqiren/4125357533.html",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.gkong.com/products/pro_content.asp?products_id=1694142",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "hollow": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "backlash_arcmin": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_rated_speed",
+          "value": 3000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (HT motor)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 5000,
+          "unit": "rpm",
+          "basis": "电机最高转速",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_torque",
+          "value": 0.32,
+          "unit": "N·m",
+          "basis": "电机额定转矩",
+          "src": 0
+        },
+        {
+          "key": "gear_tooth_clearance",
+          "value": 23,
+          "unit": "arcsec",
+          "basis": "齿隙 (distinct from 背隙 1.5 arcmin)",
+          "src": 0
+        },
+        {
+          "key": "transmission_accuracy",
+          "value": 2,
+          "unit": "arcmin",
+          "basis": "转动精度",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "route:cn_b2b_portal_fetch",
+        "peak_basis_unknown:table prints 容许转矩 without start-stop vs instantaneous split",
+        "peak_duration_unknown",
+        "basis:T_rated_Nm holds 容许平均转矩 (allowable average load torque)",
+        "speed_derived_from_motor_rpm_over_ratio",
+        "brake_optional",
+        "price_rfq_negotiable"
+      ],
+      "notes": "TechSoft CSBA-14 hollow harmonic joint module fetched directly from m.gys.cn (corroborated by gkong.com). Not in prior catalog (distinct from MJA/MJB/RJSII/RJU). Price listed as 面议 (RFQ)."
+    },
+    {
+      "id": "techsoft_csba_17",
+      "name": "CSBA-17",
+      "vendor": "TechSoft",
+      "vendor_local": "泰科智能 (深圳市泰科智能伺服技术有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can",
+        "ethercat"
+      ],
+      "voltage_V": 48,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": true,
+      "mass_g": null,
+      "T_rated_Nm": 39,
+      "T_peak_Nm": 108,
+      "T_max_Nm": null,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 50.0,
+      "power_rated_W": 150,
+      "I_rated_A": 4.5,
+      "I_basis": "unknown",
+      "backlash_arcmin": 1.5,
+      "comm": "CAN / CANopen / EtherCAT (optional)",
+      "brake": false,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": "HT series frameless servo motor + ADM drive"
+      },
+      "sources": [
+        {
+          "url": "https://m.gys.cn/xiezuojiqiren/4125357533.html",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.gkong.com/products/pro_content.asp?products_id=1694142",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "hollow": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "backlash_arcmin": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_rated_speed",
+          "value": 3000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (HT motor)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 5000,
+          "unit": "rpm",
+          "basis": "电机最高转速",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_torque",
+          "value": 0.48,
+          "unit": "N·m",
+          "basis": "电机额定转矩",
+          "src": 0
+        },
+        {
+          "key": "gear_tooth_clearance",
+          "value": 10,
+          "unit": "arcsec",
+          "basis": "齿隙 (distinct from 背隙 1.5 arcmin)",
+          "src": 0
+        },
+        {
+          "key": "transmission_accuracy",
+          "value": 2,
+          "unit": "arcmin",
+          "basis": "转动精度",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "route:cn_b2b_portal_fetch",
+        "peak_basis_unknown:table prints 容许转矩 without start-stop vs instantaneous split",
+        "peak_duration_unknown",
+        "basis:T_rated_Nm holds 容许平均转矩 (allowable average load torque)",
+        "speed_derived_from_motor_rpm_over_ratio",
+        "brake_optional",
+        "price_rfq_negotiable"
+      ],
+      "notes": "TechSoft CSBA-17 hollow harmonic joint module fetched directly from m.gys.cn (corroborated by gkong.com). Not in prior catalog (distinct from MJA/MJB/RJSII/RJU). Price listed as 面议 (RFQ)."
+    },
+    {
+      "id": "techsoft_csba_25",
+      "name": "CSBA-25",
+      "vendor": "TechSoft",
+      "vendor_local": "泰科智能 (深圳市泰科智能伺服技术有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 120,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can",
+        "ethercat"
+      ],
+      "voltage_V": 48,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": true,
+      "mass_g": null,
+      "T_rated_Nm": 108,
+      "T_peak_Nm": 304,
+      "T_max_Nm": null,
+      "speed_rated_rpm": 25.0,
+      "speed_max_rpm": 41.67,
+      "power_rated_W": 400,
+      "I_rated_A": 4.5,
+      "I_basis": "unknown",
+      "backlash_arcmin": 1.5,
+      "comm": "CAN / CANopen / EtherCAT (optional)",
+      "brake": false,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": "HT series frameless servo motor + ADM drive"
+      },
+      "sources": [
+        {
+          "url": "https://m.gys.cn/xiezuojiqiren/4125357533.html",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.gkong.com/products/pro_content.asp?products_id=1694142",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "hollow": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "backlash_arcmin": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_rated_speed",
+          "value": 3000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (HT motor)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 5000,
+          "unit": "rpm",
+          "basis": "电机最高转速",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_torque",
+          "value": 1.27,
+          "unit": "N·m",
+          "basis": "电机额定转矩",
+          "src": 0
+        },
+        {
+          "key": "gear_tooth_clearance",
+          "value": 8,
+          "unit": "arcsec",
+          "basis": "齿隙 (distinct from 背隙 1.5 arcmin)",
+          "src": 0
+        },
+        {
+          "key": "transmission_accuracy",
+          "value": 2,
+          "unit": "arcmin",
+          "basis": "转动精度",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "route:cn_b2b_portal_fetch",
+        "peak_basis_unknown:table prints 容许转矩 without start-stop vs instantaneous split",
+        "peak_duration_unknown",
+        "basis:T_rated_Nm holds 容许平均转矩 (allowable average load torque)",
+        "speed_derived_from_motor_rpm_over_ratio",
+        "brake_optional",
+        "price_rfq_negotiable"
+      ],
+      "notes": "TechSoft CSBA-25 hollow harmonic joint module fetched directly from m.gys.cn (corroborated by gkong.com). Not in prior catalog (distinct from MJA/MJB/RJSII/RJU). Price listed as 面议 (RFQ)."
+    },
+    {
+      "id": "wokang_yf14_30",
+      "name": "YF14-30",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 24,
+      "OD_mm": 70,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 700,
+      "T_rated_Nm": 5,
+      "T_peak_Nm": null,
+      "T_max_Nm": 15,
+      "speed_rated_rpm": 55,
+      "speed_max_rpm": 75,
+      "power_rated_W": 35,
+      "I_rated_A": 2.0,
+      "I_peak_A": 5.1,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/1.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 1600,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2200,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "voltage_note:overall supply 18-24V while reducer/motor rows note @48V"
+      ],
+      "notes": "WoKang YF14 (30:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H14 30:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf14_50",
+      "name": "YF14-50",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 24,
+      "OD_mm": 70,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 700,
+      "T_rated_Nm": 7,
+      "T_peak_Nm": null,
+      "T_max_Nm": 25,
+      "speed_rated_rpm": 32,
+      "speed_max_rpm": 44,
+      "power_rated_W": 35,
+      "I_rated_A": 2.0,
+      "I_peak_A": 5.1,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/1.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 1600,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2200,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "voltage_note:overall supply 18-24V while reducer/motor rows note @48V"
+      ],
+      "notes": "WoKang YF14 (50:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H14 50:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf14_80",
+      "name": "YF14-80",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 24,
+      "OD_mm": 70,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 700,
+      "T_rated_Nm": 10,
+      "T_peak_Nm": null,
+      "T_max_Nm": 30,
+      "speed_rated_rpm": 20,
+      "speed_max_rpm": 28,
+      "power_rated_W": 35,
+      "I_rated_A": 2.0,
+      "I_peak_A": 5.1,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/1.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 1600,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2200,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "voltage_note:overall supply 18-24V while reducer/motor rows note @48V"
+      ],
+      "notes": "WoKang YF14 (80:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H14 80:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf14_100",
+      "name": "YF14-100",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 24,
+      "OD_mm": 70,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 700,
+      "T_rated_Nm": 14,
+      "T_peak_Nm": null,
+      "T_max_Nm": 46,
+      "speed_rated_rpm": 16,
+      "speed_max_rpm": 22,
+      "power_rated_W": 35,
+      "I_rated_A": 2.0,
+      "I_peak_A": 5.1,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/1.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 1600,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2200,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "voltage_note:overall supply 18-24V while reducer/motor rows note @48V"
+      ],
+      "notes": "WoKang YF14 (100:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H14 100:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf17_30",
+      "name": "YF17-30",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 80,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1300,
+      "T_rated_Nm": 13,
+      "T_peak_Nm": null,
+      "T_max_Nm": 40,
+      "speed_rated_rpm": 66.6,
+      "speed_max_rpm": 83,
+      "power_rated_W": 150,
+      "I_rated_A": 4.0,
+      "I_peak_A": 9.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/2.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.6,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF17 (30:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H17 30:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf17_50",
+      "name": "YF17-50",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 80,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1300,
+      "T_rated_Nm": 21,
+      "T_peak_Nm": null,
+      "T_max_Nm": 63,
+      "speed_rated_rpm": 40,
+      "speed_max_rpm": 50,
+      "power_rated_W": 150,
+      "I_rated_A": 4.0,
+      "I_peak_A": 9.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/2.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.6,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF17 (50:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H17 50:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf17_80",
+      "name": "YF17-80",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 80,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1300,
+      "T_rated_Nm": 34,
+      "T_peak_Nm": null,
+      "T_max_Nm": 101,
+      "speed_rated_rpm": 25,
+      "speed_max_rpm": 32,
+      "power_rated_W": 150,
+      "I_rated_A": 4.0,
+      "I_peak_A": 9.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/2.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.6,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF17 (80:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H17 80:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf17_100",
+      "name": "YF17-100",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 80,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1300,
+      "T_rated_Nm": 43,
+      "T_peak_Nm": null,
+      "T_max_Nm": 122,
+      "speed_rated_rpm": 20,
+      "speed_max_rpm": 25,
+      "power_rated_W": 150,
+      "I_rated_A": 4.0,
+      "I_peak_A": 9.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/2.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.6,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF17 (100:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H17 100:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf20_30",
+      "name": "YF20-30",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 90,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1700,
+      "T_rated_Nm": 20,
+      "T_peak_Nm": null,
+      "T_max_Nm": 50,
+      "speed_rated_rpm": 66.6,
+      "speed_max_rpm": 83,
+      "power_rated_W": 200,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/5.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.9,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF20 (30:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H20 30:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf20_50",
+      "name": "YF20-50",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 90,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1700,
+      "T_rated_Nm": 44,
+      "T_peak_Nm": null,
+      "T_max_Nm": 127,
+      "speed_rated_rpm": 40,
+      "speed_max_rpm": 50,
+      "power_rated_W": 200,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/5.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.9,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF20 (50:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H20 50:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf20_80",
+      "name": "YF20-80",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 90,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1700,
+      "T_rated_Nm": 61,
+      "T_peak_Nm": null,
+      "T_max_Nm": 165,
+      "speed_rated_rpm": 25,
+      "speed_max_rpm": 32,
+      "power_rated_W": 200,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/5.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.9,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF20 (80:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H20 80:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf20_100",
+      "name": "YF20-100",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 90,
+      "L_mm": null,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 1700,
+      "T_rated_Nm": 64,
+      "T_peak_Nm": null,
+      "T_max_Nm": 170,
+      "speed_rated_rpm": 20,
+      "speed_max_rpm": 25,
+      "power_rated_W": 200,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/5.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 0.9,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series"
+      ],
+      "notes": "WoKang YF20 (100:1) solid-shaft harmonic joint module from wokangtr.com; OD from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H20 100:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf25_30",
+      "name": "YF25-30",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 30,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 110,
+      "L_mm": 108.5,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 2300,
+      "T_rated_Nm": 27,
+      "T_peak_Nm": null,
+      "T_max_Nm": 63,
+      "speed_rated_rpm": 66.6,
+      "speed_max_rpm": 83,
+      "power_rated_W": 250,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/3.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 1.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        },
+        {
+          "key": "eriksen_banner_price_usd",
+          "value": 265,
+          "unit": "USD",
+          "basis": "Eriksen product header price across ratios/comm; SKU table lists 350.00 USD with stock=0",
+          "src": 1
+        },
+        {
+          "key": "eriksen_sku_table_price_usd",
+          "value": 350,
+          "unit": "USD",
+          "basis": "Eriksen embedded SKU JSON for CAN/MODBUS 30/50/80/100 (stock=0)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "conflict:eriksen_banner_265_vs_sku_350_zero_stock",
+        "resolves_cn1688_lead:YF-25_2412_CNY"
+      ],
+      "notes": "WoKang YF25 (30:1) solid-shaft harmonic joint module from wokangtr.com; OD and L from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H25 30:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf25_50",
+      "name": "YF25-50",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 110,
+      "L_mm": 108.5,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 2300,
+      "T_rated_Nm": 52,
+      "T_peak_Nm": null,
+      "T_max_Nm": 115,
+      "speed_rated_rpm": 40,
+      "speed_max_rpm": 50,
+      "power_rated_W": 250,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/3.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 1.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        },
+        {
+          "key": "eriksen_banner_price_usd",
+          "value": 265,
+          "unit": "USD",
+          "basis": "Eriksen product header price across ratios/comm; SKU table lists 350.00 USD with stock=0",
+          "src": 1
+        },
+        {
+          "key": "eriksen_sku_table_price_usd",
+          "value": 350,
+          "unit": "USD",
+          "basis": "Eriksen embedded SKU JSON for CAN/MODBUS 30/50/80/100 (stock=0)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "conflict:eriksen_banner_265_vs_sku_350_zero_stock",
+        "resolves_cn1688_lead:YF-25_2412_CNY"
+      ],
+      "notes": "WoKang YF25 (50:1) solid-shaft harmonic joint module from wokangtr.com; OD and L from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H25 50:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf25_80",
+      "name": "YF25-80",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 110,
+      "L_mm": 108.5,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 2300,
+      "T_rated_Nm": 73,
+      "T_peak_Nm": null,
+      "T_max_Nm": 160,
+      "speed_rated_rpm": 25,
+      "speed_max_rpm": 32,
+      "power_rated_W": 250,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/3.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 1.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        },
+        {
+          "key": "eriksen_banner_price_usd",
+          "value": 265,
+          "unit": "USD",
+          "basis": "Eriksen product header price across ratios/comm; SKU table lists 350.00 USD with stock=0",
+          "src": 1
+        },
+        {
+          "key": "eriksen_sku_table_price_usd",
+          "value": 350,
+          "unit": "USD",
+          "basis": "Eriksen embedded SKU JSON for CAN/MODBUS 30/50/80/100 (stock=0)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "conflict:eriksen_banner_265_vs_sku_350_zero_stock",
+        "resolves_cn1688_lead:YF-25_2412_CNY"
+      ],
+      "notes": "WoKang YF25 (80:1) solid-shaft harmonic joint module from wokangtr.com; OD and L from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H25 80:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    },
+    {
+      "id": "wokang_yf25_100",
+      "name": "YF25-100",
+      "vendor": "WoKang",
+      "vendor_local": "宁波沃康传动科技有限公司 (原台州沃康科技有限公司)",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake",
+        "can",
+        "rs485"
+      ],
+      "voltage_V": 48,
+      "voltage_min_V": 36,
+      "voltage_max_V": 48,
+      "OD_mm": 110,
+      "L_mm": 108.5,
+      "bore_mm": null,
+      "hollow": false,
+      "mass_g": 2300,
+      "T_rated_Nm": 91,
+      "T_peak_Nm": null,
+      "T_max_Nm": 210,
+      "speed_rated_rpm": 20,
+      "speed_max_rpm": 25,
+      "power_rated_W": 250,
+      "I_rated_A": 5.0,
+      "I_peak_A": 11.0,
+      "I_basis": "unknown",
+      "backlash_arcmin": 0.3333,
+      "encoder_out_bits": 18,
+      "comm": "CAN / RS485",
+      "brake": true,
+      "Kt_out_NmA": null,
+      "Kt_basis": "unknown",
+      "R_ohm": null,
+      "R_basis": "unknown",
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "qty": 1,
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "http://www.wokangtr.com/products_detail/3.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-05"
+        },
+        {
+          "url": "https://www.eriksen.co.th/index/product/detail/id/70.html?lang=zh",
+          "kind": "store",
+          "accessed": "2026-12-05"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "encoder_out_bits": 0,
+        "brake": 0,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "specs_extra": [
+        {
+          "key": "motor_torque",
+          "value": 1.2,
+          "unit": "N·m",
+          "basis": "电机扭矩 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_rated_speed",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "电机额定转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "motor_max_speed",
+          "value": 2500,
+          "unit": "rpm",
+          "basis": "电机最大转速 (@48V)",
+          "src": 0
+        },
+        {
+          "key": "encoder_delay",
+          "value": 2,
+          "unit": "us",
+          "basis": "角度输出延时",
+          "src": 0
+        },
+        {
+          "key": "eriksen_banner_price_usd",
+          "value": 265,
+          "unit": "USD",
+          "basis": "Eriksen product header price across ratios/comm; SKU table lists 350.00 USD with stock=0",
+          "src": 1
+        },
+        {
+          "key": "eriksen_sku_table_price_usd",
+          "value": 350,
+          "unit": "USD",
+          "basis": "Eriksen embedded SKU JSON for CAN/MODBUS 30/50/80/100 (stock=0)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "start_stop_peak_unpublished:wokang table labels peak column as 瞬间允许最大扭矩 (T_max_Nm per HFB-0267)",
+        "backlash_upper_bound:<20 arcsec (0.333 arcmin)",
+        "lineage:digit_for_digit_match_with_zhr_motor_zhr_h_series",
+        "conflict:eriksen_banner_265_vs_sku_350_zero_stock",
+        "resolves_cn1688_lead:YF-25_2412_CNY"
+      ],
+      "notes": "WoKang YF25 (100:1) solid-shaft harmonic joint module from wokangtr.com; OD and L from Eriksen listing/datasheet. Identical specs to ZHR Motor ZHR-H25 100:1, establishing WoKang's column as instantaneous maximum allowable torque (T_max_Nm)."
+    }
+  ]
+}

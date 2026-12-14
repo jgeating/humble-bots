@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Bots Closed Aluminium Profiles</title>
+<meta name="claude:search" content="An interactive explorer of closed aluminium cylinder-barrel tubes with corner bores. Scatter charts plot mass per metre against bending stiffness and size, coloured by alloy and marked by how each profile can be bought; hovering a point shows that profile's cross-section drawn to scale. A table and a search-coverage tab list every value with its source, like an engineering parts catalogue.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="mobile.css">
+<div class="app">
+<header><h1>Humble Bots <span>closed profiles with corner bores</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
+<p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
+<details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's own CAD file or fully dimensioned drawing, transcribed by one agent and re-derived by another. Nothing is idealised or estimated. Until a profile has one, only its published dimensions are plotted, and the mass and stiffness views stay empty. Gemini and ChatGPT are finding and checking the maker drawings.</p></details>
+<details><summary>Today's takeaway</summary><p>Every profile found so far is quote-only from Chinese extruders (500 kg minimum); no shop sells ISO 15552 barrel profile by the metre with a card. Outer sizes from unlabelled table columns (SI/SU, CHF, CP95) are flagged doubtful and not drawn.</p></details></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const C = (k) => (r) => r.calc && r.calc[k];
+const AL = { "6061": "#3b7be0", "6063": "#14a596", "6061/6063 (either)": "#8b5cf6", other: "#ea7f1c", unstated: "#9aa4a0" };
+const ROUTE = { credit_card: "circle", both: "diamond", distributor: "triangle", rfq: "square" };
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
+const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
+const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${r.svg_markup}</div>` :
+  ph(r) ? `<img src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
+  `<p class="warn">Not drawn: ${E((r.calc && r.calc.geometry) || "no exact section on file")}${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
+window.CFG = {
+  data: "extrusions.json", rows: "profiles",
+  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} exact sections drawn · built ${m.built}`,
+  fields: {
+    mass: ["Mass per metre (exact section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
+    area: ["Area (exact section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (exact section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (exact section)", "mm³", C("Wx_mm3_calc")],
+    EI: ["Bending stiffness EI (exact section)", "N·m²", C("EI_x_Nm2")], EI_kg: ["EI per kg/m (exact section)", "N·m² per kg/m", C("EI_per_kg_m")],
+    outer: ["Outer width", "mm", (r) => r.outer_w_mm], bore: ["Bore", "mm", (r) => r.bore_mm], hole: ["Corner hole Ø", "mm", (r) => r.corner_hole_d_mm],
+    pitch: ["Corner hole pitch", "mm", (r) => r.corner_hole_pitch_mm], wall: ["Wall (published)", "mm", (r) => r.wall_mm],
+    price: ["Price", "USD/m", (r) => r.price_usd_m], moq: ["Minimum order", "", (r) => r.moq],
+  },
+  presets: [["Bore vs size", "outer", "bore", false, false], ["Corner hole vs size", "outer", "hole", false, false],
+            ["Price vs size", "outer", "price", false, false], ["Mass vs stiffness (exact only)", "EI", "mass", true, true],
+            ["Mass vs size (exact only)", "outer", "mass", false, false]],
+  group: { label: "Alloy", get: (r) => r.alloy_group, colors: AL },
+  colorBy: [{ label: "Supplier", get: (r) => r.supplier.split(" ")[0] }, { label: "Standard", get: (r) => (r.standard || "none stated").replace(/ \(.*\)/, "") }],
+  noun: "profiles",
+  buy: (r) => ({ price: r.price_usd_m, unit: "/m", url: ((r.sources || [])[0] || {}).url,
+    route: ({ credit_card: "card", both: "card", distributor: "distributor", rfq: "quote" })[r.purchase_route] || "none",
+    note: [r.moq ? `MOQ ${n(r.moq)} ${r.moq_unit || ""}` : "", r.ship_region ? "ships " + [].concat(r.ship_region).join(", ") : ""].filter(Boolean).join(" · ") }),
+  card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
+  family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
+  shape: (r) => ROUTE[r.purchase_route] || "circle",
+  hollow: (r) => !(r.calc && r.calc.svg),
+  legend: "Hollow = no exact maker drawing on file yet (a supplier image may stand in, labelled).",
+  tip: (r) => `${sec(r)}<b>${E(r.supplier)} ${E(r.part_number || r.name)}</b><br>${E(r.kind)} · ${E(r.standard || "")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · holes Ø${n(r.corner_hole_d_mm)} ${E(r.corner_hole_type || "")}<br>${E(r.alloy || "alloy unstated")} ${E(r.temper || "")} · ${E(r.purchase_route)}${r.moq ? " · MOQ " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
+  detail: (r) => {
+    const s = r.sources || [], fs = r.field_src || {};
+    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(k)}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const c = r.calc || {};
+    return `${sec(r)}<h2>${E(r.supplier)} ${E(r.part_number || r.name)}</h2><p>${E(r.country || "")} · ${E(r.kind)} · drops ${r.drops.length}</p>
+      <table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${E(c.geometry || "")}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
+      <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr>
+      <tr><td>Lengths</td><td>${E((r.lengths_mm || []).join(", "))} mm</td></tr><tr><td>Ships to</td><td>${E((r.ship_region || []).join(", "))}</td></tr></table>
+      <details open><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
+  },
+  table: ["outer", "bore", "hole", "pitch", "wall", "area", "mass", "EI", "price", "moq"],
+  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
+    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
+    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.map((l) => E(l.name || l.url)).join("<br>")}</td></tr>`).join("")}</table>`,
+};
+</script>
+<script src="scatter.js"></script>
+<script src="mobile.js"></script>

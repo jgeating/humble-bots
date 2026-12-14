@@ -1,0 +1,149 @@
+{
+ "drop": "claude_n_public-procurement_20261129",
+ "author": "claude-subagent",
+ "date": "2026-11-29",
+ "searched": [
+  "关节模组 中标公告 单价 机器人",
+  "ccgp.gov.cn 机器人关节电机 中标结果 品牌 型号 单价",
+  "大学 一体化关节 采购 中标 型号 单价 关节电机",
+  "中标公告 \"GO-M8010-6\" 单价",
+  "采购 中标 DM-J4310 达妙 电机 单价",
+  "中标结果公告 RMD-X8 脉塔 关节电机 单价",
+  "site:zbcg.buaa.edu.cn RMD-X8 关节 电机",
+  "高校 采购结果公示 关节模组 宇树/达妙/灵足/云深处",
+  "成交公告 谐波关节 / 一体化关节模组 规格型号 单价",
+  "关节电机 竞价结果公示 招标采购中心 成交价",
+  "\"关节模组\" 比价结果公示 大学",
+  "\"机器人关节\" 电机 采购 成交结果 型号 台 单价 2025",
+  "单一来源 公示 关节电机 机器人 大学",
+  "政采云 关节电机 一体化关节 商品 价格",
+  "电子卖场 网上超市 成交公告 关节电机 单价",
+  "四足机器人 电机 采购 成交 A1/GO1/M8010 单价",
+  "\"主要标的信息\" 关节模组 品牌 规格型号 单价",
+  "\"主要标的信息\" 机器人关节 电机 宇树/达妙/智元",
+  "询价结果公告 关节电机 规格型号 单价 大学 实验室",
+  "中标 力矩电机/关节电机 宇树 台 单价 高校 2026",
+  "\"关节模组\" 中标金额 套 零差云控/意优/本末/因时",
+  "零差云控 eRob 关节 中标 单价",
+  "灵足时代 RobStride 电机 采购 中标 单价",
+  "脉塔智能 MyActuator 中标 采购 大学",
+  "酷玛 CubeMars AK70-10/AK80-64 采购 成交 大学",
+  "SAM.gov award robot actuator CubeMars/MyActuator/T-Motor unit price",
+  "govly award AK80-9/AK70-10/AK60-6 CubeMars",
+  "sole source justification HEBI X-series university",
+  "HEBI R8-9/R8-16/R8-3 price quote purchase",
+  "university purchase order Dynamixel/HEBI/Kinova actuator bid award",
+  "bid tabulation university Dynamixel XM540/XH540/PH54 unit price",
+  "TED tender award robot joint actuator modules harmonic",
+  "ted.europa.eu award harmonic drive / strain wave actuator university",
+  "나라장터 로봇 관절 액추에이터 구매 낙찰 단가 다이나믹셀",
+  "入札 落札 アクチュエータ ロボット 関節 Dynamixel/ハーモニックドライブ 単価 大学",
+  "kmitl.ac.th ตารางราคากลาง Dynamixel",
+  "ราคากลาง จัดซื้อ actuator หุ่นยนต์ ข้อต่อ มหาวิทยาลัย"
+ ],
+ "blocked": [
+  "WebFetch/curl (all non-GitHub hosts incl. ccgp.gov.cn, zfcg.*.gov.cn, zbcg.buaa.edu.cn, www7.zzu.edu.cn, sam.gov, ted.europa.eu): DNS fails in this cloud session; only search-engine snippets were readable, so tender PDF/DOC line-item tables (品牌/型号/单价) could not be opened. Not retried."
+ ],
+ "leads": [
+  {
+   "name": "HEBI Robotics R8 (legacy R-Series) reseller price",
+   "url": "https://www.mybotshop.de/HEBI-Robotics-R-Series_3",
+   "why_not_ingested": "snippet gives EUR 5,944.95 incl. 19% VAT for an 'R-Series R8' entry but does not name the model (R8-3/R8-9/R8-16 rows all have price null) and is undated; needs a page fetch to bind price to a model. Distributor route, not tender."
+  },
+  {
+   "name": "RobStride 05 / 06 price statement (Beijing E-Town official media)",
+   "url": "https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202507/t20250701_209102.html",
+   "why_not_ingested": "snippet says both sell for under 1000 CNY ('售价都在千元以内'); a bound, not a number; registry already has 180 and 312 USD store prices."
+  },
+  {
+   "name": "Beihang (BUAA) procurement centre motor price-comparison notices",
+   "url": "https://zbcg.buaa.edu.cn/info/1048/54366.htm",
+   "why_not_ingested": "index of 比价/竞价结果公示 for 力矩电机, 定制电机, 电机 (e.g. /info/1048/46618.htm, /1049/53646.htm); snippets show only lot totals and supplier, no actuator model; body and .vsb attachments (zbcg.buaa.edu.cn/_mediafile/zbcg_new/2024/11/11/1mrgm9hs3o.vsb, 2026/07/27/1modevqyuk.vsb surfaced on RMD-X8 / 关节电机 queries) need a fetch."
+  },
+  {
+   "name": "Zhengzhou Univ. contract 豫财招标采购-2021-1444 (机械臂关节力矩电机综合性能开发平台)",
+   "url": "https://www7.zzu.edu.cn/__local/7/42/1A/4E68FFEEB62D5C5413A449D89E8_C4F363EB_113A6C.pdf?e=.pdf",
+   "why_not_ingested": "bundled contract, total 1,663,300 CNY, supplier 河南久晤仪器设备有限公司; snippet has no per-item model or price; the PDF's 品牌型号/单价 table may name the joint motor."
+  },
+  {
+   "name": "Fudan Univ. humanoid robot tenders (leg joint peak >= 230 N·m spec)",
+   "url": "https://xxgk.fudan.edu.cn/_upload/article/files/f5/78/e987c1d2495bb8ad99613be90333/29830100-c73f-494f-a467-e4c009e9623b.pdf",
+   "why_not_ingested": "whole-robot tender (budget 950k / 750k CNY, qty 1); joint spec only, no actuator SKU or price. Award notice (中标公告) for it not found."
+  },
+  {
+   "name": "XJTLU equipment registry: Unitree G1 EDU (23 joint motors), bought 2025-09-12",
+   "url": "https://lims.xjtlu.edu.cn/genee/equipment/697",
+   "why_not_ingested": "whole robot, no price in snippet."
+  },
+  {
+   "name": "KMITL (Thailand) reference price table 2026-03 surfaced on a Dynamixel XM540/XH540 query",
+   "url": "https://kmitl.ac.th/sites/default/files/2026-03/2-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%81.06-%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87.pdf",
+   "why_not_ingested": "Thai 'ราคากลาง' (government reference price) form; snippet did not show whether Dynamixel items or prices are inside; follow-up query returned nothing. Thai e-GP reference-price tables are a possible new sub-space."
+  },
+  {
+   "name": "Pingdingshan (Henan) 教学机器人备件包 tender",
+   "url": "https://pingdingshan.zfcg.henan.gov.cn/cmsweb81e27e/zhongyuan/rootfiles/2024/10/31/3c06e3e8d9c5497e8eba9330504a39e1.pdf",
+   "why_not_ingested": "teaching-robot spare-parts kit; surfaced twice on joint-motor queries, contents unknown from snippet."
+  },
+  {
+   "name": "Tsinghua SIGS 四足移动开发平台 purchase requirement",
+   "url": "https://www.sigs.tsinghua.edu.cn/cms/u/cms/www/publish/sz/123/20180611/95301528678707264.doc",
+   "why_not_ingested": "2018 quadruped platform requirement; snippet has spec and payment terms, no award price."
+  },
+  {
+   "name": "Danish 7-DoF series-elastic actuator dual-arm system award (TED / op.europa.eu)",
+   "url": "https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/9351f126-b7d9-4c49-972c-912269980ef6",
+   "why_not_ingested": "system purchase, final value 1,545,082 DKK; not a per-actuator price."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "public-procurement",
+   "queries": [
+    "关节模组 中标公告 单价 机器人",
+    "ccgp.gov.cn 机器人关节电机 中标结果 品牌 型号 单价",
+    "大学 一体化关节 采购 中标 型号 单价 关节电机",
+    "中标公告 \"GO-M8010-6\" 单价",
+    "采购 中标 DM-J4310 达妙 电机 单价",
+    "中标结果公告 RMD-X8 脉塔 关节电机 单价",
+    "site:zbcg.buaa.edu.cn RMD-X8 关节 电机",
+    "高校 采购结果公示 关节模组 宇树/达妙/灵足/云深处",
+    "成交公告 谐波关节 / 一体化关节模组 规格型号 单价",
+    "关节电机 竞价结果公示 招标采购中心 成交价",
+    "\"关节模组\" 比价结果公示 大学",
+    "\"机器人关节\" 电机 采购 成交结果 型号 台 单价 2025",
+    "单一来源 公示 关节电机 机器人 大学",
+    "政采云 关节电机 一体化关节 商品 价格",
+    "电子卖场 网上超市 成交公告 关节电机 单价",
+    "四足机器人 电机 采购 成交 A1/GO1/M8010 单价",
+    "\"主要标的信息\" 关节模组 品牌 规格型号 单价",
+    "\"主要标的信息\" 机器人关节 电机 宇树/达妙/智元",
+    "询价结果公告 关节电机 规格型号 单价 大学 实验室",
+    "中标 力矩电机/关节电机 宇树 台 单价 高校 2026",
+    "\"关节模组\" 中标金额 套 零差云控/意优/本末/因时",
+    "零差云控 eRob 关节 中标 单价",
+    "灵足时代 RobStride 电机 采购 中标 单价",
+    "脉塔智能 MyActuator 中标 采购 大学",
+    "酷玛 CubeMars AK70-10/AK80-64 采购 成交 大学",
+    "SAM.gov award robot actuator CubeMars/MyActuator/T-Motor unit price",
+    "govly award AK80-9/AK70-10/AK60-6 CubeMars",
+    "sole source justification HEBI X-series university",
+    "HEBI R8-9/R8-16/R8-3 price quote purchase",
+    "university purchase order Dynamixel/HEBI/Kinova actuator bid award",
+    "bid tabulation university Dynamixel XM540/XH540/PH54 unit price",
+    "TED tender award robot joint actuator modules harmonic",
+    "ted.europa.eu award harmonic drive / strain wave actuator university",
+    "나라장터 로봇 관절 액추에이터 구매 낙찰 단가 다이나믹셀",
+    "入札 落札 アクチュエータ ロボット 関節 Dynamixel/ハーモニックドライブ 単価 大学",
+    "kmitl.ac.th ตารางราคากลาง Dynamixel",
+    "ราคากลาง จัดซื้อ actuator หุ่นยนต์ ข้อต่อ มหาวิทยาลัย"
+   ],
+   "pages_read": 34,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "34 WebSearch calls (CN gov/university portals, ccgp, 政采云/电子卖场, single-source notices; SAM.gov, govly, US university POs/bid tabs; EU TED; KR 나라장터; JP 入札; TH ราคากลาง). The search tool returns synthesized summaries, and line-item price tables sit inside PDF/DOC attachments that cannot be fetched here, so no award naming an actuator model with a unit price surfaced. Hits were whole-robot awards (UBTech 90.5M CNY, Unitree 46.05M CNY China Mobile lot), bundled lab contracts, or retail pages already in the registry. Not marked saturated: the space is tool-limited rather than exhausted; a session with page fetch should open the BUAA/ZZU/Fudan attachments in leads and query ccgp.gov.cn / ggzy.gov.cn search directly."
+  }
+ ],
+ "records": []
+}

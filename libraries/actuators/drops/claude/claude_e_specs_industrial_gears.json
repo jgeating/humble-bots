@@ -1,0 +1,5955 @@
+{
+ "drop": "claude_e_specs_industrial_gears",
+ "author": "claude-subagent",
+ "date": "2026-11-26",
+ "kind": "records",
+ "searched": [
+  "harmonicdrive.net FHA-C mini / FHA-C / SHA-SG pages and catalogues, SHA20/SHA25 LV engineering specs",
+  "maxon HEJ 70-48-60 and 90-48-140 datasheets",
+  "Spinea Catalogue 2021 (DriveSpin DS tables, via diequa.com)",
+  "Leadshine HJ2 catalogue PDF (leisai.com)",
+  "ZeroErr eRob user manual V3.47, product brochure, zeroerr.com rotary_actuators and download page",
+  "Kunshan Jingyue DM-X70-101 page",
+  "Direct Drive Tech P1010A spec page and AIFITLAB P1010B_111 page",
+  "igus ReBeL info page, product page 20710, RBTX reseller page"
+ ],
+ "blocked": [
+  "aifitlab.com page returned HTTP 429 via fetch tool once; read through the Shopify .js product endpoint instead",
+  "igus.com product page Technical data / Downloads sections load dynamically: no values retrievable"
+ ],
+ "leads": [
+  "igus ReBeL datasheet ZIPs (igus.widen.net LCA_DS_Technical_data_for_ReBeL_installation_size_80_EN_1.zip, LCA_DB_REBEL_105.zip): backlash, efficiency, stiffness likely there; not downloaded (ZIP)",
+  "SHA20A/SHA25A SG outline drawings (OD, length, bore) are images in the SHA manual and DXF/PDF drawing downloads",
+  "Spinea DriveSpin DS outline dimension drawings (OD) are images in the catalogue",
+  "ZeroErr efficiency curves (Fig 26-13 of manual) and operable-range plots are images",
+  "eRob torque-speed and I2t plots, eRob Table 26-1 motor columns for 80I/110I not matched unambiguously",
+  "Harmonic Drive FHA-C mini 24VDC catalogue (HA-680) speed-torque curves not captured"
+ ],
+ "records": [
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-8C-50 (24 VDC winding)",
+   "voltage_V": 24,
+   "T_rated_Nm": 1.5,
+   "speed_rated_rpm": 70,
+   "speed_max_rpm": 120,
+   "I_peak_A": 3.3,
+   "I_rated_A": 1.7,
+   "I_basis": "rms",
+   "R_ohm": 0.54,
+   "R_basis": "phase",
+   "L_mH": 0.22,
+   "pole_pairs": 5,
+   "J_out_kgm2": 0.0074,
+   "load_axial_N": 200,
+   "load_moment_Nm": 15,
+   "stiffness_Nm_per_arcmin": 0.244,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 14,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/fha_mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 20000.0,
+     "unit": "Nm/rad",
+     "basis": "tilting stiffness of output flange",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.16,
+     "unit": "V/rpm",
+     "basis": "24VDC winding table, output side",
+     "src": 0
+    },
+    {
+     "key": "J_out_absolute_encoder",
+     "value": 0.0073,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "J_out_dual_abs_encoder",
+     "value": 0.01,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 440.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate 0-T1, catalogue average",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 670.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate T1-T2",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 840.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate above T2; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "torsional_T1",
+     "value": 0.29,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "torsional_T2",
+     "value": 0.75,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 35,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 12.9,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 5800,
+     "unit": "N",
+     "basis": "basic dynamic load rating",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 8000,
+     "unit": "N",
+     "basis": "basic static load rating",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 120,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_incremental",
+     "value": 400000,
+     "unit": "counts/rev",
+     "basis": "2000 p/rev x4 x ratio",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_single_abs",
+     "value": 6553600,
+     "unit": "counts/rev",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_dual_abs_output_encoder",
+     "value": 16384,
+     "unit": "counts/rev",
+     "basis": "= 14 bit, dual-ABS option only",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_absolute_multiturn",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_absolute_encoder",
+     "value": 500,
+     "unit": "g",
+     "basis": "absolute-encoder version",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "service 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "vibration_resistance",
+     "value": 24.5,
+     "unit": "m/s2",
+     "basis": "10-400 Hz",
+     "src": 0
+    },
+    {
+     "key": "impact_resistance",
+     "value": 294,
+     "unit": "m/s2",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_continuous_duty_table",
+     "value": 70,
+     "unit": "rpm",
+     "basis": "duty-cycle section",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_rated_is_allowable_continuous_torque",
+    "speed_rated_is_continuous_speed_of_duty_table",
+    "stiffness_is_K3_converted",
+    "J_out_is_GD2_over_4_incremental_encoder_version",
+    "backlash_not_numeric_in_catalogue",
+    "I_peak_is_max_current_HA680_drive",
+    "encoder_out_bits_dual_abs_option_only"
+   ],
+   "notes": "FHA-C mini catalogue section 1-4-2 (24VDC) table read from the page image; T_rated and speed_rated come from the continuous-torque duty table (24VDC values shown in parentheses only where they differ; only 14C-30 differs). Maker web page calls the gear zero backlash (not numeric)."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-11C-50 (24 VDC winding)",
+   "voltage_V": 24,
+   "T_rated_Nm": 2.9,
+   "speed_rated_rpm": 70,
+   "speed_max_rpm": 120,
+   "I_peak_A": 8.2,
+   "I_rated_A": 3.5,
+   "I_basis": "rms",
+   "R_ohm": 0.19,
+   "R_basis": "phase",
+   "L_mH": 0.11,
+   "pole_pairs": 5,
+   "J_out_kgm2": 0.017,
+   "load_axial_N": 300,
+   "load_moment_Nm": 40,
+   "stiffness_Nm_per_arcmin": 0.931,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 14,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/fha_mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 40000.0,
+     "unit": "Nm/rad",
+     "basis": "tilting stiffness of output flange",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.15,
+     "unit": "V/rpm",
+     "basis": "24VDC winding table, output side",
+     "src": 0
+    },
+    {
+     "key": "J_out_absolute_encoder",
+     "value": 0.017,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "J_out_dual_abs_encoder",
+     "value": 0.019,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 2200.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate 0-T1, catalogue average",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 3000.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate T1-T2",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 3200.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate above T2; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "torsional_T1",
+     "value": 0.8,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "torsional_T2",
+     "value": 2.0,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 42.5,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 14,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 6500,
+     "unit": "N",
+     "basis": "basic dynamic load rating",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 9900,
+     "unit": "N",
+     "basis": "basic static load rating",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 90,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_incremental",
+     "value": 400000,
+     "unit": "counts/rev",
+     "basis": "2000 p/rev x4 x ratio",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_single_abs",
+     "value": 6553600,
+     "unit": "counts/rev",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_dual_abs_output_encoder",
+     "value": 16384,
+     "unit": "counts/rev",
+     "basis": "= 14 bit, dual-ABS option only",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_absolute_multiturn",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_absolute_encoder",
+     "value": 750,
+     "unit": "g",
+     "basis": "absolute-encoder version",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "service 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "vibration_resistance",
+     "value": 24.5,
+     "unit": "m/s2",
+     "basis": "10-400 Hz",
+     "src": 0
+    },
+    {
+     "key": "impact_resistance",
+     "value": 294,
+     "unit": "m/s2",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_continuous_duty_table",
+     "value": 70,
+     "unit": "rpm",
+     "basis": "duty-cycle section",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_rated_is_allowable_continuous_torque",
+    "speed_rated_is_continuous_speed_of_duty_table",
+    "stiffness_is_K3_converted",
+    "J_out_is_GD2_over_4_incremental_encoder_version",
+    "backlash_not_numeric_in_catalogue",
+    "I_peak_is_max_current_HA680_drive",
+    "encoder_out_bits_dual_abs_option_only"
+   ],
+   "notes": "FHA-C mini catalogue section 1-4-2 (24VDC) table read from the page image; T_rated and speed_rated come from the continuous-torque duty table (24VDC values shown in parentheses only where they differ; only 14C-30 differs). Maker web page calls the gear zero backlash (not numeric)."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-14C-50 (24 VDC winding)",
+   "voltage_V": 24,
+   "T_rated_Nm": 4.7,
+   "speed_rated_rpm": 60,
+   "speed_max_rpm": 120,
+   "I_peak_A": 16.4,
+   "I_rated_A": 5.4,
+   "I_basis": "rms",
+   "R_ohm": 0.07,
+   "R_basis": "phase",
+   "L_mH": 0.06,
+   "pole_pairs": 5,
+   "J_out_kgm2": 0.05,
+   "load_axial_N": 500,
+   "load_moment_Nm": 75,
+   "stiffness_Nm_per_arcmin": 1.658,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 14,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/fha_mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 80000.0,
+     "unit": "Nm/rad",
+     "basis": "tilting stiffness of output flange",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.17,
+     "unit": "V/rpm",
+     "basis": "24VDC winding table, output side",
+     "src": 0
+    },
+    {
+     "key": "J_out_absolute_encoder",
+     "value": 0.054,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "J_out_dual_abs_encoder",
+     "value": 0.052,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 3400.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate 0-T1, catalogue average",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 4700.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate T1-T2",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 5700.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate above T2; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "torsional_T1",
+     "value": 2.0,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "torsional_T2",
+     "value": 6.9,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 54,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 14,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 7400,
+     "unit": "N",
+     "basis": "basic dynamic load rating",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 12800,
+     "unit": "N",
+     "basis": "basic static load rating",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 90,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_incremental",
+     "value": 400000,
+     "unit": "counts/rev",
+     "basis": "2000 p/rev x4 x ratio",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_single_abs",
+     "value": 6553600,
+     "unit": "counts/rev",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_dual_abs_output_encoder",
+     "value": 16384,
+     "unit": "counts/rev",
+     "basis": "= 14 bit, dual-ABS option only",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_absolute_multiturn",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_absolute_encoder",
+     "value": 1300,
+     "unit": "g",
+     "basis": "absolute-encoder version",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "service 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "vibration_resistance",
+     "value": 24.5,
+     "unit": "m/s2",
+     "basis": "10-400 Hz",
+     "src": 0
+    },
+    {
+     "key": "impact_resistance",
+     "value": 294,
+     "unit": "m/s2",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_continuous_duty_table",
+     "value": 60,
+     "unit": "rpm",
+     "basis": "duty-cycle section",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_rated_is_allowable_continuous_torque",
+    "speed_rated_is_continuous_speed_of_duty_table",
+    "stiffness_is_K3_converted",
+    "J_out_is_GD2_over_4_incremental_encoder_version",
+    "backlash_not_numeric_in_catalogue",
+    "I_peak_is_max_current_HA680_drive",
+    "encoder_out_bits_dual_abs_option_only"
+   ],
+   "notes": "FHA-C mini catalogue section 1-4-2 (24VDC) table read from the page image; T_rated and speed_rated come from the continuous-torque duty table (24VDC values shown in parentheses only where they differ; only 14C-30 differs). Maker web page calls the gear zero backlash (not numeric)."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-14C-100 (24 VDC winding)",
+   "voltage_V": 24,
+   "T_rated_Nm": 6.8,
+   "speed_rated_rpm": 30,
+   "speed_max_rpm": 60,
+   "I_peak_A": 12.3,
+   "I_rated_A": 4.4,
+   "I_basis": "rms",
+   "R_ohm": 0.07,
+   "R_basis": "phase",
+   "L_mH": 0.06,
+   "pole_pairs": 5,
+   "J_out_kgm2": 0.2,
+   "load_axial_N": 500,
+   "load_moment_Nm": 75,
+   "stiffness_Nm_per_arcmin": 2.065,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 14,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/fha_mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 80000.0,
+     "unit": "Nm/rad",
+     "basis": "tilting stiffness of output flange",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.34,
+     "unit": "V/rpm",
+     "basis": "24VDC winding table, output side",
+     "src": 0
+    },
+    {
+     "key": "J_out_absolute_encoder",
+     "value": 0.215,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "J_out_dual_abs_encoder",
+     "value": 0.206,
+     "unit": "kg.m2",
+     "basis": "GD2/4",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 4700.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate 0-T1, catalogue average",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 6100.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate T1-T2",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 7100.0,
+     "unit": "Nm/rad",
+     "basis": "spring rate above T2; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "torsional_T1",
+     "value": 2.0,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "torsional_T2",
+     "value": 6.9,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 54,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 14,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 7400,
+     "unit": "N",
+     "basis": "basic dynamic load rating",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 12800,
+     "unit": "N",
+     "basis": "basic static load rating",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 90,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_incremental",
+     "value": 800000,
+     "unit": "counts/rev",
+     "basis": "2000 p/rev x4 x ratio",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_single_abs",
+     "value": 13107200,
+     "unit": "counts/rev",
+     "src": 0
+    },
+    {
+     "key": "output_resolution_dual_abs_output_encoder",
+     "value": 16384,
+     "unit": "counts/rev",
+     "basis": "= 14 bit, dual-ABS option only",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_absolute_multiturn",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_absolute_encoder",
+     "value": 1300,
+     "unit": "g",
+     "basis": "absolute-encoder version",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "service 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "vibration_resistance",
+     "value": 24.5,
+     "unit": "m/s2",
+     "basis": "10-400 Hz",
+     "src": 0
+    },
+    {
+     "key": "impact_resistance",
+     "value": 294,
+     "unit": "m/s2",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_continuous_duty_table",
+     "value": 30,
+     "unit": "rpm",
+     "basis": "duty-cycle section",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_rated_is_allowable_continuous_torque",
+    "speed_rated_is_continuous_speed_of_duty_table",
+    "stiffness_is_K3_converted",
+    "J_out_is_GD2_over_4_incremental_encoder_version",
+    "backlash_not_numeric_in_catalogue",
+    "I_peak_is_max_current_HA680_drive",
+    "encoder_out_bits_dual_abs_option_only"
+   ],
+   "notes": "FHA-C mini catalogue section 1-4-2 (24VDC) table read from the page image; T_rated and speed_rated come from the continuous-torque duty table (24VDC values shown in parentheses only where they differ; only 14C-30 differs). Maker web page calls the gear zero backlash (not numeric)."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-17C-50",
+   "voltage_V": 200,
+   "T_rated_Nm": 15,
+   "I_peak_A": 2.1,
+   "I_rated_A": 0.93,
+   "I_basis": "rms",
+   "R_ohm": 7.9,
+   "R_basis": "phase",
+   "L_mH": 6,
+   "pole_pairs": 6,
+   "load_radial_N": 2940,
+   "load_axial_N": 9800,
+   "load_moment_Nm": 188,
+   "stiffness_Nm_per_arcmin": 5.818,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 1,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 220000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 2.3,
+     "unit": "V/rpm",
+     "basis": "200VAC winding, phase constant x3",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "US250/E250",
+     "src": 1
+    },
+    {
+     "key": "output_resolution_x4",
+     "value": 500000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 60,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 11000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 13000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 20000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 77.0,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 17.0,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 10800,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 18700,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "nameplate_speed_at_point_A",
+     "value": 58,
+     "unit": "rpm",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "nameplate_output_at_point_A",
+     "value": 91,
+     "unit": "W",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "alt_winding_100VAC_Kt_half_of_200VAC",
+     "value": 1,
+     "unit": "",
+     "basis": "100VAC winding also offered",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "axial_runout_output_flange",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    },
+    {
+     "key": "radial_runout_output_flange",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "voltage_is_AC_rms_200V_winding",
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_HA800_drive",
+    "T_rated_is_allowable_continuous_torque",
+    "pole_count_from_maker_web_page_not_catalogue"
+   ],
+   "notes": "FHA-C catalogue section 1-4 (AC200 winding), HA-800 driver, aluminium radiation plate, 25 C ambient. Poles (12) from the maker web page."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-17C-100",
+   "voltage_V": 200,
+   "T_rated_Nm": 24,
+   "I_peak_A": 1.6,
+   "I_rated_A": 0.74,
+   "I_basis": "rms",
+   "R_ohm": 7.9,
+   "R_basis": "phase",
+   "L_mH": 6,
+   "pole_pairs": 6,
+   "load_radial_N": 2940,
+   "load_axial_N": 9800,
+   "load_moment_Nm": 188,
+   "stiffness_Nm_per_arcmin": 7.272,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 1,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 220000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 4.7,
+     "unit": "V/rpm",
+     "basis": "200VAC winding, phase constant x3",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "US250/E250",
+     "src": 1
+    },
+    {
+     "key": "output_resolution_x4",
+     "value": 1000000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 13000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 17000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 25000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 77.0,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 17.0,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 10800,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 18700,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "nameplate_speed_at_point_A",
+     "value": 30,
+     "unit": "rpm",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "nameplate_output_at_point_A",
+     "value": 75,
+     "unit": "W",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "alt_winding_100VAC_Kt_half_of_200VAC",
+     "value": 1,
+     "unit": "",
+     "basis": "100VAC winding also offered",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "axial_runout_output_flange",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    },
+    {
+     "key": "radial_runout_output_flange",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "voltage_is_AC_rms_200V_winding",
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_HA800_drive",
+    "T_rated_is_allowable_continuous_torque",
+    "pole_count_from_maker_web_page_not_catalogue"
+   ],
+   "notes": "FHA-C catalogue section 1-4 (AC200 winding), HA-800 driver, aluminium radiation plate, 25 C ambient. Poles (12) from the maker web page."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-25C-50",
+   "voltage_V": 200,
+   "T_rated_Nm": 35,
+   "I_peak_A": 7.3,
+   "I_rated_A": 2.1,
+   "I_basis": "rms",
+   "R_ohm": 2.6,
+   "R_basis": "phase",
+   "L_mH": 2.6,
+   "pole_pairs": 6,
+   "load_radial_N": 4900,
+   "load_axial_N": 14700,
+   "load_moment_Nm": 370,
+   "stiffness_Nm_per_arcmin": 24.435,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 1,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 490000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 2.5,
+     "unit": "V/rpm",
+     "basis": "200VAC winding, phase constant x3",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder_incremental",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "US250/E250",
+     "src": 1
+    },
+    {
+     "key": "output_resolution_x4",
+     "value": 500000,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "torsional_K1",
+     "value": 47000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K2",
+     "value": 61000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 84000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 96.2,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 18.0,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 18000,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 33300,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "nameplate_speed_at_point_A",
+     "value": 31,
+     "unit": "rpm",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "nameplate_output_at_point_A",
+     "value": 114,
+     "unit": "W",
+     "basis": "200V input",
+     "src": 0
+    },
+    {
+     "key": "alt_winding_100VAC_Kt_half_of_200VAC",
+     "value": 1,
+     "unit": "",
+     "basis": "100VAC winding also offered",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating 0-40 C, storage -20 to 60 C",
+     "src": 0
+    },
+    {
+     "key": "axial_runout_output_flange",
+     "value": 0.012,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    },
+    {
+     "key": "radial_runout_output_flange",
+     "value": 0.012,
+     "unit": "mm",
+     "basis": "TIR",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "voltage_is_AC_rms_200V_winding",
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_HA800_drive",
+    "T_rated_is_allowable_continuous_torque",
+    "pole_count_from_maker_web_page_not_catalogue"
+   ],
+   "notes": "FHA-C catalogue section 1-4 (AC200 winding), HA-800 driver, aluminium radiation plate, 25 C ambient. Poles (12) from the maker web page."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-17C-50 (24 VDC winding)",
+   "id": "harmonicdrive_fha_17c_50_24v",
+   "gear": "strain_wave",
+   "country": "US",
+   "ratio": 50,
+   "T_peak_Nm": 39,
+   "T_rated_Nm": 11,
+   "speed_max_rpm": 96,
+   "I_peak_A": 30,
+   "I_rated_A": 11,
+   "Kt_out_NmA": 1.5,
+   "J_out_kgm2": 0.17,
+   "load_radial_N": 2900,
+   "load_axial_N": 9800,
+   "load_moment_Nm": 188,
+   "mass_g": 2500,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "J_out_kgm2": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "mass_g": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 220000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "voltage_constant",
+     "value": 0.17,
+     "unit": "V/(r/min)",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 60,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution",
+     "value": 500000,
+     "unit": "p/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "14-wire US250 incremental",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "FHA-C catalogue",
+     "src": 1
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "new_variant",
+    "supply_voltage_not_stated_on_sheet",
+    "Kt_considers_gear_efficiency",
+    "I_basis_unstated"
+   ],
+   "notes": "Engineering specification B2N1631-A for FHA-17C-US250-E-SP (file name ...24V). The sheet does not state the supply voltage; 24 VDC from the file name and the FHA-C web page (24VDC offered for size 17 only). Table read from a scanned image."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-17C-100 (24 VDC winding)",
+   "id": "harmonicdrive_fha_17c_100_24v",
+   "gear": "strain_wave",
+   "country": "US",
+   "ratio": 100,
+   "T_peak_Nm": 57,
+   "T_rated_Nm": 24,
+   "speed_max_rpm": 48,
+   "I_peak_A": 22,
+   "I_rated_A": 11,
+   "Kt_out_NmA": 3.0,
+   "J_out_kgm2": 0.67,
+   "load_radial_N": 2900,
+   "load_axial_N": 9800,
+   "load_moment_Nm": 188,
+   "mass_g": 2500,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "J_out_kgm2": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "mass_g": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 220000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "voltage_constant",
+     "value": 0.34,
+     "unit": "V/(r/min)",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution",
+     "value": 1000000,
+     "unit": "p/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "14-wire US250 incremental",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "FHA-C catalogue",
+     "src": 1
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "new_variant",
+    "supply_voltage_not_stated_on_sheet",
+    "Kt_considers_gear_efficiency",
+    "I_basis_unstated"
+   ],
+   "notes": "Engineering specification B2N1631-A for FHA-17C-US250-E-SP (file name ...24V). The sheet does not state the supply voltage; 24 VDC from the file name and the FHA-C web page (24VDC offered for size 17 only). Table read from a scanned image."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-17C-160 (24 VDC winding)",
+   "id": "harmonicdrive_fha_17c_160_24v",
+   "gear": "strain_wave",
+   "country": "US",
+   "ratio": 160,
+   "T_peak_Nm": 64,
+   "T_rated_Nm": 24,
+   "speed_max_rpm": 30,
+   "I_peak_A": 16,
+   "I_rated_A": 7.7,
+   "Kt_out_NmA": 4.8,
+   "J_out_kgm2": 1.7,
+   "load_radial_N": 2900,
+   "load_axial_N": 9800,
+   "load_moment_Nm": 188,
+   "mass_g": 2500,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP44 equivalent",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C%20Series.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "J_out_kgm2": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "mass_g": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 220000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "voltage_constant",
+     "value": 0.54,
+     "unit": "V/(r/min)",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution",
+     "value": 1600000,
+     "unit": "p/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 2500,
+     "unit": "pulse/rev",
+     "basis": "14-wire US250 incremental",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "FHA-C catalogue",
+     "src": 1
+    },
+    {
+     "key": "storage_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "new_variant",
+    "supply_voltage_not_stated_on_sheet",
+    "Kt_considers_gear_efficiency",
+    "I_basis_unstated"
+   ],
+   "notes": "Engineering specification B2N1631-A for FHA-17C-US250-E-SP (file name ...24V). The sheet does not state the supply voltage; 24 VDC from the file name and the FHA-C web page (24VDC offered for size 17 only). Table read from a scanned image."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "SHA-20A-51 (48 VDC)",
+   "voltage_V": 48,
+   "voltage_min_V": 20,
+   "voltage_max_V": 90,
+   "T_rated_Nm": 16.0,
+   "speed_max_rpm": 63,
+   "I_peak_A": 14.9,
+   "I_rated_A": 4.7,
+   "I_basis": "rms",
+   "Kt_out_NmA": 6.3,
+   "R_ohm": 0.222,
+   "R_basis": "phase",
+   "L_mH": 0.36,
+   "J_out_kgm2": 0.23,
+   "load_moment_Nm": 187,
+   "stiffness_Nm_per_arcmin": 6.69,
+   "encoder_motor_bits": 17,
+   "ip_rating": "IP54",
+   "temp_ambient_max_C": 40,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/SHA_manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "load_moment_Nm": 1,
+    "stiffness_Nm_per_arcmin": 1,
+    "encoder_motor_bits": 0,
+    "ip_rating": 1,
+    "temp_ambient_max_C": 1
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 252000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.72,
+     "unit": "V/(r/min)",
+     "src": 0
+    },
+    {
+     "key": "J_out_with_brake",
+     "value": 0.26,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 60,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution",
+     "value": 6684672,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_multiturn_counter",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 2100,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "A",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 23000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747; SHA manual rigidity table",
+     "src": 1
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 70,
+     "unit": "mm",
+     "basis": "SHA-SG main roller bearing",
+     "src": 1
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 23.5,
+     "unit": "mm",
+     "src": 1
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 14600,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 22000,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "brake_holding_torque",
+     "value": 31,
+     "unit": "Nm",
+     "basis": "at output, optional brake",
+     "src": 1
+    },
+    {
+     "key": "brake_voltage",
+     "value": 24,
+     "unit": "VDC",
+     "basis": "+/-10%",
+     "src": 1
+    },
+    {
+     "key": "max_speed_condition",
+     "value": "48 VDC at driver, DEP-090-36",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_DEP-090-36_driver",
+    "Kt_is_output_side",
+    "OD_L_bore_not_in_text_dimensions_in_drawing",
+    "IP54_and_ambient_from_SHA_manual_AC_series"
+   ],
+   "notes": "Low-voltage engineering specification (SHA20 doc 9791268; SHA25 B2T0258-A, scanned, read from the image) plus SHA manual bearing and rigidity tables."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "SHA-20A-101 (48 VDC)",
+   "voltage_V": 48,
+   "voltage_min_V": 20,
+   "voltage_max_V": 90,
+   "T_rated_Nm": 33.4,
+   "speed_max_rpm": 32,
+   "I_peak_A": 12.0,
+   "I_rated_A": 4.7,
+   "I_basis": "rms",
+   "Kt_out_NmA": 12.7,
+   "R_ohm": 0.222,
+   "R_basis": "phase",
+   "L_mH": 0.36,
+   "J_out_kgm2": 0.91,
+   "load_moment_Nm": 187,
+   "stiffness_Nm_per_arcmin": 8.436,
+   "encoder_motor_bits": 17,
+   "ip_rating": "IP54",
+   "temp_ambient_max_C": 40,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/SHA_manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "load_moment_Nm": 1,
+    "stiffness_Nm_per_arcmin": 1,
+    "encoder_motor_bits": 0,
+    "ip_rating": 1,
+    "temp_ambient_max_C": 1
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 252000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "emf_constant",
+     "value": 1.42,
+     "unit": "V/(r/min)",
+     "src": 0
+    },
+    {
+     "key": "J_out_with_brake",
+     "value": 1.0,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 50,
+     "unit": "arcsec",
+     "src": 0
+    },
+    {
+     "key": "output_resolution",
+     "value": 13238272,
+     "unit": "pulse/rev",
+     "src": 0
+    },
+    {
+     "key": "motor_multiturn_counter",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 2100,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "A",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 29000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747; SHA manual rigidity table",
+     "src": 1
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 70,
+     "unit": "mm",
+     "basis": "SHA-SG main roller bearing",
+     "src": 1
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 23.5,
+     "unit": "mm",
+     "src": 1
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 14600,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 22000,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "brake_holding_torque",
+     "value": 61,
+     "unit": "Nm",
+     "basis": "at output, optional brake",
+     "src": 1
+    },
+    {
+     "key": "brake_voltage",
+     "value": 24,
+     "unit": "VDC",
+     "basis": "+/-10%",
+     "src": 1
+    },
+    {
+     "key": "max_speed_condition",
+     "value": "48 VDC at driver, DEP-090-36",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_DEP-090-36_driver",
+    "Kt_is_output_side",
+    "OD_L_bore_not_in_text_dimensions_in_drawing",
+    "IP54_and_ambient_from_SHA_manual_AC_series"
+   ],
+   "notes": "Low-voltage engineering specification (SHA20 doc 9791268; SHA25 B2T0258-A, scanned, read from the image) plus SHA manual bearing and rigidity tables."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "SHA-25A-51 (48 VDC)",
+   "voltage_V": 48,
+   "voltage_min_V": 20,
+   "voltage_max_V": 90,
+   "T_rated_Nm": 28,
+   "speed_max_rpm": 75,
+   "I_peak_A": 25.5,
+   "I_rated_A": 8.5,
+   "I_basis": "rms",
+   "Kt_out_NmA": 5.3,
+   "R_ohm": 0.095,
+   "R_basis": "phase",
+   "L_mH": 0.23,
+   "J_out_kgm2": 0.56,
+   "load_moment_Nm": 258,
+   "stiffness_Nm_per_arcmin": 12.799,
+   "encoder_motor_bits": 17,
+   "ip_rating": "IP54",
+   "temp_ambient_max_C": 40,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/SHA_manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 2,
+    "voltage_min_V": 2,
+    "voltage_max_V": 2,
+    "T_rated_Nm": 2,
+    "speed_max_rpm": 2,
+    "I_peak_A": 2,
+    "I_rated_A": 2,
+    "I_basis": 2,
+    "Kt_out_NmA": 2,
+    "R_ohm": 2,
+    "R_basis": 2,
+    "L_mH": 2,
+    "J_out_kgm2": 2,
+    "load_moment_Nm": 1,
+    "stiffness_Nm_per_arcmin": 1,
+    "encoder_motor_bits": 2,
+    "ip_rating": 1,
+    "temp_ambient_max_C": 1
+   },
+   "specs_extra": [
+    {
+     "key": "moment_stiffness",
+     "value": 392000.0,
+     "unit": "Nm/rad",
+     "src": 2
+    },
+    {
+     "key": "emf_constant",
+     "value": 0.6,
+     "unit": "V/(r/min)",
+     "src": 2
+    },
+    {
+     "key": "J_out_with_brake",
+     "value": 0.69,
+     "unit": "kg.m2",
+     "src": 2
+    },
+    {
+     "key": "one_way_positioning_accuracy",
+     "value": 50,
+     "unit": "arcsec",
+     "src": 2
+    },
+    {
+     "key": "output_resolution",
+     "value": 6684672,
+     "unit": "pulse/rev",
+     "src": 2
+    },
+    {
+     "key": "motor_multiturn_counter",
+     "value": 16,
+     "unit": "bit",
+     "basis": "65536 rev",
+     "src": 2
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 3300,
+     "unit": "g",
+     "src": 2
+    },
+    {
+     "key": "insulation_class",
+     "value": "E",
+     "unit": "",
+     "src": 2
+    },
+    {
+     "key": "torsional_K3",
+     "value": 44000.0,
+     "unit": "Nm/rad",
+     "basis": "stiffness_Nm_per_arcmin = K3/3437.747; SHA manual rigidity table",
+     "src": 1
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 85,
+     "unit": "mm",
+     "basis": "SHA-SG main roller bearing",
+     "src": 1
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 27.6,
+     "unit": "mm",
+     "src": 1
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 21800,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 35800,
+     "unit": "N",
+     "src": 1
+    },
+    {
+     "key": "brake_holding_torque",
+     "value": 51,
+     "unit": "Nm",
+     "basis": "at output, optional brake",
+     "src": 1
+    },
+    {
+     "key": "brake_voltage",
+     "value": 24,
+     "unit": "VDC",
+     "basis": "+/-10%",
+     "src": 1
+    },
+    {
+     "key": "max_speed_condition",
+     "value": "48 VDC at driver, DEP-090-36",
+     "unit": "",
+     "src": 2
+    }
+   ],
+   "flags": [
+    "stiffness_is_K3_converted",
+    "I_peak_is_max_current_DEP-090-36_driver",
+    "Kt_is_output_side",
+    "OD_L_bore_not_in_text_dimensions_in_drawing",
+    "IP54_and_ambient_from_SHA_manual_AC_series"
+   ],
+   "notes": "Low-voltage engineering specification (SHA20 doc 9791268; SHA25 B2T0258-A, scanned, read from the image) plus SHA manual bearing and rigidity tables."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DS 050-63 (24 VDC)",
+   "voltage_V": 24,
+   "stiffness_Nm_per_arcmin": 2.5,
+   "load_radial_N": 1440,
+   "load_axial_N": 1900,
+   "load_moment_Nm": 44,
+   "I_rated_A": 7.1,
+   "I_peak_A": 30.8,
+   "I_basis": "rms (rated, stall); peak current basis not stated",
+   "Kt_motor_NmA": 0.032,
+   "R_ohm": 0.2,
+   "R_basis": "LL",
+   "L_mH": 0.2,
+   "pole_pairs": 3,
+   "temp_max_C": 60,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP64",
+   "sources": [
+    {
+     "url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "temp_max_C": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "tilting_stiffness",
+     "value": 4,
+     "unit": "Nm/arcmin",
+     "basis": "mean statistical value",
+     "src": 0
+    },
+    {
+     "key": "hysteresis",
+     "value": 1.5,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "lost_motion",
+     "value": 1.5,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "rated_input_speed",
+     "value": 2000,
+     "unit": "rpm",
+     "basis": "gear rated input",
+     "src": 0
+    },
+    {
+     "key": "max_allowable_input_speed",
+     "value": 5000,
+     "unit": "rpm",
+     "basis": "instantaneous peak, gear case not above ~60 C",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed_24V",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque_24V",
+     "value": 0.23,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_torque_24V",
+     "value": 0.24,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_current_24V",
+     "value": 7.4,
+     "unit": "Arms",
+     "src": 0
+    },
+    {
+     "key": "motor_peak_torque_24V",
+     "value": 1,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant_24V",
+     "value": 2.7,
+     "unit": "Vpeak/krpm",
+     "basis": "+/-10%",
+     "src": 0
+    },
+    {
+     "key": "brake_torque_at_input",
+     "value": 0.4,
+     "unit": "Nm",
+     "basis": "optional 24 VDC brake; value read from table column order",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_no_brake",
+     "value": [
+      6e-06,
+      8.000000000000001e-06
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types 0A..0Q, motor-side (input shaft)",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_with_brake",
+     "value": [
+      1e-05,
+      1.2100000000000001e-05
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types",
+     "src": 0
+    },
+    {
+     "key": "mass_range_no_brake_by_feedback",
+     "value": [
+      0.9,
+      1.4
+     ],
+     "unit": "kg",
+     "basis": "min-max over feedback types, no brake",
+     "src": 0
+    },
+    {
+     "key": "radial_force_basis",
+     "value": "Fr max (a2=0, Fa=0, 32 rpm output)",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "L10_life_basis",
+     "value": 6000,
+     "unit": "h",
+     "basis": "loads valid for L10 = 6000 h",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "155 C winding class",
+     "src": 0
+    },
+    {
+     "key": "ambient_range",
+     "value": "-10 to +40",
+     "unit": "C",
+     "basis": "reduction gear ambient range",
+     "src": 0
+    },
+    {
+     "key": "dc_bus_tolerance",
+     "value": 10,
+     "unit": "%",
+     "basis": "+/-10% on 24 V",
+     "src": 0
+    },
+    {
+     "key": "motor_phases",
+     "value": 3,
+     "unit": "",
+     "basis": "star connection",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "motor_values_are_motor_side",
+    "I_peak_basis_unstated",
+    "speed_values_are_input_side",
+    "efficiency_not_published",
+    "OD_not_in_text",
+    "L_mm_and_mass_depend_on_feedback_type"
+   ],
+   "notes": "Catalogue 2021 tab. 8.1b (technical data), 8.1c/d (input inertia), glossary. 24 VDC motor columns."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DS 070-75 (24 VDC)",
+   "voltage_V": 24,
+   "stiffness_Nm_per_arcmin": 7,
+   "load_radial_N": 2800,
+   "load_axial_N": 4100,
+   "load_moment_Nm": 142,
+   "I_rated_A": 13,
+   "I_peak_A": 44.3,
+   "I_basis": "rms (rated, stall); peak current basis not stated",
+   "Kt_motor_NmA": 0.0677,
+   "R_ohm": 0.13,
+   "R_basis": "LL",
+   "L_mH": 0.25,
+   "pole_pairs": 5,
+   "temp_max_C": 60,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP64",
+   "sources": [
+    {
+     "url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "temp_max_C": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "tilting_stiffness",
+     "value": 35,
+     "unit": "Nm/arcmin",
+     "basis": "mean statistical value",
+     "src": 0
+    },
+    {
+     "key": "hysteresis",
+     "value": 1.5,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "lost_motion",
+     "value": 1.5,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "rated_input_speed",
+     "value": 2000,
+     "unit": "rpm",
+     "basis": "gear rated input",
+     "src": 0
+    },
+    {
+     "key": "max_allowable_input_speed",
+     "value": 5000,
+     "unit": "rpm",
+     "basis": "instantaneous peak, gear case not above ~60 C",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed_24V",
+     "value": 2500,
+     "unit": "rpm",
+     "basis": "motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque_24V",
+     "value": 0.88,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_torque_24V",
+     "value": 0.9,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_current_24V",
+     "value": 13.3,
+     "unit": "Arms",
+     "src": 0
+    },
+    {
+     "key": "motor_peak_torque_24V",
+     "value": 3,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant_24V",
+     "value": 5.7,
+     "unit": "Vpeak/krpm",
+     "basis": "+/-10%",
+     "src": 0
+    },
+    {
+     "key": "brake_torque_at_input",
+     "value": 4.5,
+     "unit": "Nm",
+     "basis": "optional 24 VDC brake; value read from table column order",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_no_brake",
+     "value": [
+      4.8400000000000004e-05,
+      5.0900000000000004e-05
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types 0A..0Q, motor-side (input shaft)",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_with_brake",
+     "value": [
+      8.560000000000001e-05,
+      8.78e-05
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types",
+     "src": 0
+    },
+    {
+     "key": "mass_range_no_brake_by_feedback",
+     "value": [
+      2.3,
+      3.4
+     ],
+     "unit": "kg",
+     "basis": "min-max over feedback types, no brake",
+     "src": 0
+    },
+    {
+     "key": "radial_force_basis",
+     "value": "rated radial force at 15 rpm output",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "L10_life_basis",
+     "value": 6000,
+     "unit": "h",
+     "basis": "loads valid for L10 = 6000 h",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "155 C winding class",
+     "src": 0
+    },
+    {
+     "key": "ambient_range",
+     "value": "-10 to +40",
+     "unit": "C",
+     "basis": "reduction gear ambient range",
+     "src": 0
+    },
+    {
+     "key": "dc_bus_tolerance",
+     "value": 10,
+     "unit": "%",
+     "basis": "+/-10% on 24 V",
+     "src": 0
+    },
+    {
+     "key": "motor_phases",
+     "value": 3,
+     "unit": "",
+     "basis": "star connection",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "motor_values_are_motor_side",
+    "I_peak_basis_unstated",
+    "speed_values_are_input_side",
+    "efficiency_not_published",
+    "OD_not_in_text",
+    "L_mm_and_mass_depend_on_feedback_type"
+   ],
+   "notes": "Catalogue 2021 tab. 8.1b (technical data), 8.1c/d (input inertia), glossary. 24 VDC motor columns."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DS 095-73 (24 VDC)",
+   "voltage_V": 24,
+   "stiffness_Nm_per_arcmin": 15,
+   "load_radial_N": 3500,
+   "load_axial_N": 11100,
+   "load_moment_Nm": 410,
+   "I_rated_A": 27,
+   "I_peak_A": 106.1,
+   "I_basis": "rms (rated, stall); peak current basis not stated",
+   "Kt_motor_NmA": 0.052,
+   "R_ohm": 0.052,
+   "R_basis": "LL",
+   "L_mH": 0.11,
+   "pole_pairs": 5,
+   "temp_max_C": 60,
+   "temp_ambient_max_C": 40,
+   "ip_rating": "IP64",
+   "sources": [
+    {
+     "url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "load_moment_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "temp_max_C": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "tilting_stiffness",
+     "value": 120,
+     "unit": "Nm/arcmin",
+     "basis": "mean statistical value",
+     "src": 0
+    },
+    {
+     "key": "hysteresis",
+     "value": 1,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "lost_motion",
+     "value": 1,
+     "unit": "arcmin",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "rated_input_speed",
+     "value": 2000,
+     "unit": "rpm",
+     "basis": "gear rated input",
+     "src": 0
+    },
+    {
+     "key": "max_allowable_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "instantaneous peak, gear case not above ~60 C",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed_24V",
+     "value": 4000,
+     "unit": "rpm",
+     "basis": "motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque_24V",
+     "value": 1.4,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_torque_24V",
+     "value": 1.6,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_current_24V",
+     "value": 31,
+     "unit": "Arms",
+     "src": 0
+    },
+    {
+     "key": "motor_peak_torque_24V",
+     "value": 5.5,
+     "unit": "Nm",
+     "basis": "+/-10%, motor side",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant_24V",
+     "value": 4.4,
+     "unit": "Vpeak/krpm",
+     "basis": "+/-10%",
+     "src": 0
+    },
+    {
+     "key": "brake_torque_at_input",
+     "value": 2,
+     "unit": "Nm",
+     "basis": "optional 24 VDC brake; value read from table column order",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_no_brake",
+     "value": [
+      0.000164,
+      0.0001661
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types 0A..0Q, motor-side (input shaft)",
+     "src": 0
+    },
+    {
+     "key": "input_inertia_range_with_brake",
+     "value": [
+      0.0001689,
+      0.0001711
+     ],
+     "unit": "kg.m2",
+     "basis": "min-max over feedback types",
+     "src": 0
+    },
+    {
+     "key": "mass_range_no_brake_by_feedback",
+     "value": [
+      4.9,
+      5.8
+     ],
+     "unit": "kg",
+     "basis": "min-max over feedback types, no brake",
+     "src": 0
+    },
+    {
+     "key": "radial_force_basis",
+     "value": "rated radial force at 15 rpm output",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "L10_life_basis",
+     "value": 6000,
+     "unit": "h",
+     "basis": "loads valid for L10 = 6000 h",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "basis": "155 C winding class",
+     "src": 0
+    },
+    {
+     "key": "ambient_range",
+     "value": "-10 to +40",
+     "unit": "C",
+     "basis": "reduction gear ambient range",
+     "src": 0
+    },
+    {
+     "key": "dc_bus_tolerance",
+     "value": 10,
+     "unit": "%",
+     "basis": "+/-10% on 24 V",
+     "src": 0
+    },
+    {
+     "key": "motor_phases",
+     "value": 3,
+     "unit": "",
+     "basis": "star connection",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "motor_values_are_motor_side",
+    "I_peak_basis_unstated",
+    "speed_values_are_input_side",
+    "efficiency_not_published",
+    "OD_not_in_text",
+    "L_mm_and_mass_depend_on_feedback_type"
+   ],
+   "notes": "Catalogue 2021 tab. 8.1b (technical data), 8.1c/d (input inertia), glossary. 24 VDC motor columns."
+  },
+  {
+   "vendor": "maxon",
+   "name": "HEJ 70-48-60",
+   "voltage_V": 48,
+   "voltage_min_V": 30,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 27,
+   "T_peak_Nm": 63,
+   "speed_max_rpm": 210,
+   "efficiency_pct": 81.4,
+   "backlash_arcmin": 30,
+   "J_out_kgm2": 0.0112,
+   "T_backdrive_Nm": 1.0,
+   "I_rated_A": 8.0,
+   "I_peak_A": 40,
+   "I_basis": "rms continuous DC-link input current limit; peak = transient supply-current limit",
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 25,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP67",
+   "comm": "EtherCAT",
+   "mass_g": 1040,
+   "sources": [
+    {
+     "url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_70_48_60_rev1.2.pdf?hsLang=en",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "efficiency_pct": 0,
+    "backlash_arcmin": 0,
+    "J_out_kgm2": 0,
+    "T_backdrive_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "mass_g": 0
+   },
+   "specs_extra": [
+    {
+     "key": "T_peak_duration",
+     "value": "1-2",
+     "unit": "s",
+     "basis": "before temperature protection (maker: ca.)",
+     "src": 0
+    },
+    {
+     "key": "max_joint_velocity_48V",
+     "value": 17.8,
+     "unit": "rad/s",
+     "src": 0
+    },
+    {
+     "key": "max_joint_velocity_60V",
+     "value": 22,
+     "unit": "rad/s",
+     "src": 0
+    },
+    {
+     "key": "highest_efficiency_motor_quadrant",
+     "value": 81.4,
+     "unit": "%",
+     "basis": "ca.",
+     "src": 0
+    },
+    {
+     "key": "max_supply_voltage_transient",
+     "value": 67.0,
+     "unit": "V",
+     "src": 0
+    },
+    {
+     "key": "dc_link_capacitance",
+     "value": 240,
+     "unit": "uF",
+     "src": 0
+    },
+    {
+     "key": "current_controller_rate",
+     "value": 25,
+     "unit": "kHz",
+     "basis": "FOC; other loops 2.5 kHz",
+     "src": 0
+    },
+    {
+     "key": "pwm_frequency",
+     "value": 50,
+     "unit": "kHz",
+     "src": 0
+    },
+    {
+     "key": "ethercat_rate_max",
+     "value": 1,
+     "unit": "kHz",
+     "src": 0
+    },
+    {
+     "key": "joint_encoder_absolute_error",
+     "value": 0.01,
+     "unit": "rad",
+     "src": 0
+    },
+    {
+     "key": "torque_error_steady_state",
+     "value": 0.8,
+     "unit": "Nm",
+     "basis": "motor-current based, compensated",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "thermal_resistance_winding_housing",
+     "value": 0.38,
+     "unit": "K/W",
+     "src": 0
+    },
+    {
+     "key": "thermal_time_constant_winding",
+     "value": 12,
+     "unit": "s",
+     "src": 0
+    },
+    {
+     "key": "continuous_dissipation",
+     "value": 50,
+     "unit": "W",
+     "basis": "passive convective cooling, ca.",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 66,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 5100,
+     "unit": "N",
+     "basis": "THK RA5008 or similar",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 7190,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "impact_load_12e6_cycles",
+     "value": 38,
+     "unit": "Nm",
+     "basis": "joint impact/overtorque events",
+     "src": 0
+    },
+    {
+     "key": "impact_load_100e3_cycles",
+     "value": 50,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "impact_load_1e3_cycles",
+     "value": 67,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "fan_supply",
+     "value": 12,
+     "unit": "V",
+     "basis": "max 700 mA, PWM 25 kHz",
+     "src": 0
+    },
+    {
+     "key": "dc_link_input_current_transient_max",
+     "value": 40,
+     "unit": "A",
+     "basis": "unloaded joint, inrush excluded",
+     "src": 0
+    },
+    {
+     "key": "system_loss_standstill_zero_torque",
+     "value": 2.0,
+     "unit": "W",
+     "basis": "48 V, 0 rad/s, 0 Nm",
+     "src": 0
+    },
+    {
+     "key": "mechanical_backlash",
+     "value": 0.5,
+     "unit": "deg",
+     "basis": "average, fixed motor position; firmware compensator available",
+     "src": 0
+    },
+    {
+     "key": "speed_max_48V",
+     "value": 170.0,
+     "unit": "rpm",
+     "basis": "rad/s converted",
+     "src": 0
+    },
+    {
+     "key": "speed_max_60V",
+     "value": 210.1,
+     "unit": "rpm",
+     "basis": "rad/s converted",
+     "src": 0
+    },
+    {
+     "key": "lifetime_30Nm_5rad_s",
+     "value": 56000,
+     "unit": "h",
+     "basis": ">",
+     "src": 0
+    },
+    {
+     "key": "lifetime_10Nm_22rad_s",
+     "value": 56000,
+     "unit": "h",
+     "basis": ">",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_average_0.5deg",
+    "T_backdrive_is_upper_bound",
+    "speed_max_is_60V_value",
+    "I_peak_is_transient_supply_limit",
+    "ratio_unpublished",
+    "dimensions_ca_excl_connectors"
+   ],
+   "notes": "Datasheet rev 1.2 (Jun 2026). P/N 933846 radial / 933847 axial connectors, identical performance. Operating-point table lists losses (48 V, 10 rad/s, 50 Nm: 297 W loss, 63 %; 15 rad/s, 30 Nm: 106 W, 80 %). rpm = rad/s x 60/2pi."
+  },
+  {
+   "vendor": "maxon",
+   "name": "HEJ 90-48-140",
+   "voltage_V": 48,
+   "voltage_min_V": 30,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 75,
+   "T_peak_Nm": 140,
+   "speed_max_rpm": 124,
+   "efficiency_pct": 86.1,
+   "backlash_arcmin": 30,
+   "J_out_kgm2": 0.045,
+   "T_backdrive_Nm": 1.5,
+   "I_rated_A": 8.0,
+   "I_peak_A": 40,
+   "I_basis": "rms continuous DC-link input current limit; peak = transient supply-current limit",
+   "encoder_out_bits": 12,
+   "control_rate_kHz": 25,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP67",
+   "comm": "EtherCAT",
+   "mass_g": 2006,
+   "sources": [
+    {
+     "url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_90_48_140_rev2.3.pdf?hsLang=en",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "efficiency_pct": 0,
+    "backlash_arcmin": 0,
+    "J_out_kgm2": 0,
+    "T_backdrive_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "mass_g": 0
+   },
+   "specs_extra": [
+    {
+     "key": "T_peak_duration",
+     "value": "4-5",
+     "unit": "s",
+     "basis": "before temperature protection (maker: ca.)",
+     "src": 0
+    },
+    {
+     "key": "max_joint_velocity_48V",
+     "value": 10.4,
+     "unit": "rad/s",
+     "src": 0
+    },
+    {
+     "key": "max_joint_velocity_60V",
+     "value": 13.0,
+     "unit": "rad/s",
+     "src": 0
+    },
+    {
+     "key": "highest_efficiency_motor_quadrant",
+     "value": 86.1,
+     "unit": "%",
+     "basis": "ca.",
+     "src": 0
+    },
+    {
+     "key": "max_supply_voltage_transient",
+     "value": 67.0,
+     "unit": "V",
+     "src": 0
+    },
+    {
+     "key": "dc_link_capacitance",
+     "value": 165,
+     "unit": "uF",
+     "src": 0
+    },
+    {
+     "key": "current_controller_rate",
+     "value": 25,
+     "unit": "kHz",
+     "basis": "FOC; other loops 2.5 kHz",
+     "src": 0
+    },
+    {
+     "key": "pwm_frequency",
+     "value": 50,
+     "unit": "kHz",
+     "src": 0
+    },
+    {
+     "key": "ethercat_rate_max",
+     "value": 1,
+     "unit": "kHz",
+     "src": 0
+    },
+    {
+     "key": "joint_encoder_absolute_error",
+     "value": 0.008,
+     "unit": "rad",
+     "src": 0
+    },
+    {
+     "key": "torque_error_steady_state",
+     "value": 1.5,
+     "unit": "Nm",
+     "basis": "motor-current based, compensated",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "thermal_resistance_winding_housing",
+     "value": 0.3,
+     "unit": "K/W",
+     "src": 0
+    },
+    {
+     "key": "thermal_time_constant_winding",
+     "value": 21,
+     "unit": "s",
+     "src": 0
+    },
+    {
+     "key": "continuous_dissipation",
+     "value": 250,
+     "unit": "W",
+     "basis": "active cooling, ca.",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 76,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 5680,
+     "unit": "N",
+     "basis": "THK RA6008 or similar",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 8680,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "impact_load_12e6_cycles",
+     "value": 180,
+     "unit": "Nm",
+     "basis": "joint impact/overtorque events",
+     "src": 0
+    },
+    {
+     "key": "impact_load_100e3_cycles",
+     "value": 240,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "impact_load_1e3_cycles",
+     "value": 320,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "fan_supply",
+     "value": 12,
+     "unit": "V",
+     "basis": "max 700 mA, PWM 25 kHz",
+     "src": 0
+    },
+    {
+     "key": "dc_link_input_current_transient_max",
+     "value": 40,
+     "unit": "A",
+     "basis": "unloaded joint, inrush excluded",
+     "src": 0
+    },
+    {
+     "key": "system_loss_standstill_zero_torque",
+     "value": 2.2,
+     "unit": "W",
+     "basis": "48 V, 0 rad/s, 0 Nm",
+     "src": 0
+    },
+    {
+     "key": "mechanical_backlash",
+     "value": 0.5,
+     "unit": "deg",
+     "basis": "average, fixed motor position; firmware compensator available",
+     "src": 0
+    },
+    {
+     "key": "speed_max_48V",
+     "value": 99.3,
+     "unit": "rpm",
+     "basis": "rad/s converted",
+     "src": 0
+    },
+    {
+     "key": "speed_max_60V",
+     "value": 124.1,
+     "unit": "rpm",
+     "basis": "rad/s converted",
+     "src": 0
+    },
+    {
+     "key": "acceleration_time_to_max_velocity",
+     "value": 8,
+     "unit": "ms",
+     "basis": "upper bound (<)",
+     "src": 0
+    },
+    {
+     "key": "T_peak_variant_180Nm",
+     "value": 180,
+     "unit": "Nm",
+     "basis": "variant on request",
+     "src": 0
+    },
+    {
+     "key": "lifetime_60Nm_5rad_s",
+     "value": 14000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "lifetime_30Nm_10rad_s",
+     "value": 56000,
+     "unit": "h",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_average_0.5deg",
+    "T_backdrive_is_upper_bound",
+    "speed_max_is_60V_value",
+    "I_peak_is_transient_supply_limit",
+    "ratio_unpublished",
+    "mass_is_radial_version_axial_1987g"
+   ],
+   "notes": "Datasheet rev 2.3 (Jun 2026), P/N 831220 radial / 895330 axial. Operating-point table: e.g. 48 V, 5 rad/s, 140 Nm: 744 W loss, 48 %."
+  },
+  {
+   "vendor": "Leadshine",
+   "name": "HJ2-70F101D24-NK-EC",
+   "voltage_V": 48,
+   "speed_max_rpm": 64,
+   "speed_rated_rpm": 52,
+   "backlash_arcmin": 0.167,
+   "I_peak_A": 8.0,
+   "I_rated_A": 2.3,
+   "R_ohm": 0.37,
+   "R_basis": "LL",
+   "L_mH": 0.19,
+   "pole_pairs": 10,
+   "Kt_motor_NmA": 0.056,
+   "encoder_out_bits": 24,
+   "comm": "EtherCAT / CAN / CAN FD",
+   "sources": [
+    {
+     "url": "https://test.leisai.com/upload/file/2026/04/02/D20260115%20-%20HJ%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%BD%A9%E9%A1%B5%20-%20%E5%8A%A0%E4%BC%A0%E6%84%9F%E5%99%A8.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_max_rpm": 0,
+    "speed_rated_rpm": 0,
+    "backlash_arcmin": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "Kt_motor_NmA": 0,
+    "encoder_out_bits": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_allowable_torque_at_average_load",
+     "value": 13.5,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_at_2000rpm_motor",
+     "value": 9.6,
+     "unit": "Nm",
+     "basis": "= T_rated; defined at 2000 rpm motor speed",
+     "src": 0
+    },
+    {
+     "key": "rated_speed_condition",
+     "value": "with 1/2 rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "inertia",
+     "value": 100,
+     "unit": "g.cm2",
+     "basis": "basis (output or motor side) not stated",
+     "src": 0
+    },
+    {
+     "key": "backlash",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "<= 10 arcsec",
+     "src": 0
+    },
+    {
+     "key": "inner_diameter",
+     "value": 12,
+     "unit": "mm",
+     "basis": "hollow",
+     "src": 0
+    },
+    {
+     "key": "six_axis_force_sensor_option",
+     "value": 1,
+     "unit": "",
+     "basis": "optional",
+     "src": 0
+    },
+    {
+     "key": "brake_option_available",
+     "value": 1,
+     "unit": "",
+     "basis": "all variants optional brake/comm",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound",
+    "Kt_basis_unstated",
+    "R_is_line_resistance_assumed_LL",
+    "speed_max_is_output_peak_speed_not_noload",
+    "power_not_published",
+    "text_read_from_page_image"
+   ],
+   "notes": "Leadshine HJ2 catalogue (2026-01 edition) page 10/11/12 product parameter tables, read from page images. BK/NK electrical values differ per the printed tables."
+  },
+  {
+   "vendor": "Leadshine",
+   "name": "HJ2-70F101D24-BK-EC",
+   "voltage_V": 48,
+   "speed_max_rpm": 49,
+   "speed_rated_rpm": 37,
+   "backlash_arcmin": 0.167,
+   "I_peak_A": 5,
+   "I_rated_A": 3.6,
+   "R_ohm": 0.47,
+   "R_basis": "LL",
+   "L_mH": 0.215,
+   "pole_pairs": 10,
+   "Kt_motor_NmA": 0.089,
+   "encoder_out_bits": 24,
+   "comm": "EtherCAT / CAN / CAN FD",
+   "sources": [
+    {
+     "url": "https://test.leisai.com/upload/file/2026/04/02/D20260115%20-%20HJ%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%BD%A9%E9%A1%B5%20-%20%E5%8A%A0%E4%BC%A0%E6%84%9F%E5%99%A8.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_max_rpm": 0,
+    "speed_rated_rpm": 0,
+    "backlash_arcmin": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "Kt_motor_NmA": 0,
+    "encoder_out_bits": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_allowable_torque_at_average_load",
+     "value": 13.5,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_at_2000rpm_motor",
+     "value": 9.6,
+     "unit": "Nm",
+     "basis": "= T_rated; defined at 2000 rpm motor speed",
+     "src": 0
+    },
+    {
+     "key": "rated_speed_condition",
+     "value": "with 1/2 rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "inertia",
+     "value": 125,
+     "unit": "g.cm2",
+     "basis": "basis (output or motor side) not stated",
+     "src": 0
+    },
+    {
+     "key": "backlash",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "<= 10 arcsec",
+     "src": 0
+    },
+    {
+     "key": "inner_diameter",
+     "value": 12,
+     "unit": "mm",
+     "basis": "hollow",
+     "src": 0
+    },
+    {
+     "key": "six_axis_force_sensor_option",
+     "value": 1,
+     "unit": "",
+     "basis": "optional",
+     "src": 0
+    },
+    {
+     "key": "brake_option_available",
+     "value": 1,
+     "unit": "",
+     "basis": "all variants optional brake/comm",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound",
+    "Kt_basis_unstated",
+    "R_is_line_resistance_assumed_LL",
+    "speed_max_is_output_peak_speed_not_noload",
+    "power_not_published",
+    "text_read_from_page_image"
+   ],
+   "notes": "Leadshine HJ2 catalogue (2026-01 edition) page 10/11/12 product parameter tables, read from page images. BK/NK electrical values differ per the printed tables."
+  },
+  {
+   "vendor": "Leadshine",
+   "name": "HJ2-80F101D24-NK-EC",
+   "voltage_V": 48,
+   "speed_max_rpm": 48,
+   "speed_rated_rpm": 36,
+   "backlash_arcmin": 0.167,
+   "I_peak_A": 8.0,
+   "I_rated_A": 3.7,
+   "R_ohm": 0.26,
+   "R_basis": "LL",
+   "L_mH": 0.19,
+   "pole_pairs": 10,
+   "Kt_motor_NmA": 0.108,
+   "encoder_out_bits": 24,
+   "comm": "EtherCAT / CAN / CAN FD",
+   "sources": [
+    {
+     "url": "https://test.leisai.com/upload/file/2026/04/02/D20260115%20-%20HJ%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%BD%A9%E9%A1%B5%20-%20%E5%8A%A0%E4%BC%A0%E6%84%9F%E5%99%A8.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_max_rpm": 0,
+    "speed_rated_rpm": 0,
+    "backlash_arcmin": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "Kt_motor_NmA": 0,
+    "encoder_out_bits": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_allowable_torque_at_average_load",
+     "value": 49,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_at_2000rpm_motor",
+     "value": 30,
+     "unit": "Nm",
+     "basis": "= T_rated; defined at 2000 rpm motor speed",
+     "src": 0
+    },
+    {
+     "key": "rated_speed_condition",
+     "value": "with 1/2 rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "inertia",
+     "value": 240,
+     "unit": "g.cm2",
+     "basis": "basis (output or motor side) not stated",
+     "src": 0
+    },
+    {
+     "key": "backlash",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "<= 10 arcsec",
+     "src": 0
+    },
+    {
+     "key": "inner_diameter",
+     "value": 17,
+     "unit": "mm",
+     "basis": "hollow",
+     "src": 0
+    },
+    {
+     "key": "six_axis_force_sensor_option",
+     "value": 1,
+     "unit": "",
+     "basis": "optional",
+     "src": 0
+    },
+    {
+     "key": "brake_option_available",
+     "value": 1,
+     "unit": "",
+     "basis": "all variants optional brake/comm",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_is_upper_bound",
+    "Kt_basis_unstated",
+    "R_is_line_resistance_assumed_LL",
+    "speed_max_is_output_peak_speed_not_noload",
+    "power_not_published",
+    "text_read_from_page_image"
+   ],
+   "notes": "Leadshine HJ2 catalogue (2026-01 edition) page 10/11/12 product parameter tables, read from page images. BK/NK electrical values differ per the printed tables."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 70I-100",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "T_rated_Nm": 10,
+   "T_peak_Nm": 36,
+   "speed_max_rpm": 30,
+   "L_mm": 75.3,
+   "mass_g": 870,
+   "J_out_kgm2": 6.9717e-05,
+   "J_rotor_kgm2": 4.7767e-05,
+   "load_moment_Nm": 74,
+   "stiffness_Nm_per_arcmin": 2.065,
+   "I_rated_A": 2.55,
+   "power_rated_W": 100,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "Kt_motor_NmA": 0.132,
+   "R_ohm": 2.0,
+   "R_basis": "LL",
+   "L_mH": 2.46,
+   "pole_pairs": 8,
+   "I_peak_A": 7.8,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_average_load_torque",
+     "value": 14,
+     "unit": "Nm",
+     "basis": "permissible maximum average load torque",
+     "src": 0
+    },
+    {
+     "key": "max_momentary_torque",
+     "value": 70,
+     "unit": "Nm",
+     "basis": "permissible maximum momentary torque (impact)",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_condition",
+     "value": "at 2000 rpm input (motor) speed",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_condition",
+     "value": "48 V and rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "J_out_basis",
+     "value": "SWG output-side inertia",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_basis",
+     "value": "SWG input-side inertia (no brake) = rotor + wave generator",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_with_brake",
+     "value": 5.0996e-05,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 930,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "repeatability_S_M",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "+/-10; HS/HM high-precision +/-7",
+     "src": 0
+    },
+    {
+     "key": "absolute_accuracy_S_M",
+     "value": 25,
+     "unit": "arcsec",
+     "basis": "+/-25; HS/HM +/-15",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 50,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 21.7,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 5800,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 8600,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 7100.0,
+     "unit": "Nm/rad",
+     "basis": "ratio >= 80 rated-region spring rate; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss",
+     "value": 1.0,
+     "unit": "arcmin",
+     "basis": "ratio >= 80",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": 50,
+     "unit": "Nm",
+     "basis": "integrated armature-actuated friction brake",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 10000,
+     "unit": "h",
+     "basis": "H-type reducer at rated speed and torque",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 50000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement, depends on load (Fig 26-13)",
+     "src": 0
+    },
+    {
+     "key": "ambient_extreme",
+     "value": [
+      -40,
+      70
+     ],
+     "unit": "C",
+     "basis": "extreme operating range",
+     "src": 0
+    },
+    {
+     "key": "ambient_storage",
+     "value": [
+      -30,
+      60
+     ],
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "bus_voltage_absolute_max",
+     "value": 60,
+     "unit": "V",
+     "basis": "drive failure above",
+     "src": 0
+    },
+    {
+     "key": "hollow_bore",
+     "value": 18,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "output_encoder",
+     "value": 19,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 17,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_power",
+     "value": 100,
+     "unit": "W",
+     "basis": "Table 26-1 column matched by module rated current 2.55 A",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.32,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.96,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_back_emf_constant",
+     "value": 8.3,
+     "unit": "V/krpm",
+     "basis": "+/-5%",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "mapping_eRobXXI_equals_manual_eRob70H_matched_by_torques_and_dimensions",
+    "stiffness_is_K3_converted",
+    "J_out_is_SWG_output_side_inertia_not_reflected",
+    "T_peak_is_start_stop_peak",
+    "I_rated_from_Table_3-1_module_rated_current",
+    "motor_table_column_matched_by_rated_current",
+    "conflict:L_mm and mass differ from earlier maker-list/reseller values; datasheet value given"
+   ],
+   "notes": "User manual V3.47 Tables 2-3/2-4, 3-1, 18-3, 26-1, 28-1/28-2, 7-1. Module eRob70H [14-100]. Mass/length are no-brake values; I-type = straight cylindrical housing."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 80I-100",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "T_rated_Nm": 31,
+   "T_peak_Nm": 70,
+   "speed_max_rpm": 30,
+   "L_mm": 84.2,
+   "mass_g": 1190,
+   "J_out_kgm2": 0.000150085,
+   "J_rotor_kgm2": 6.7408e-05,
+   "load_moment_Nm": 124,
+   "stiffness_Nm_per_arcmin": 4.654,
+   "I_rated_A": 4.1,
+   "power_rated_W": 146,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_average_load_torque",
+     "value": 51,
+     "unit": "Nm",
+     "basis": "permissible maximum average load torque",
+     "src": 0
+    },
+    {
+     "key": "max_momentary_torque",
+     "value": 143,
+     "unit": "Nm",
+     "basis": "permissible maximum momentary torque (impact)",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_condition",
+     "value": "at 2000 rpm input (motor) speed",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_condition",
+     "value": "48 V and rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "J_out_basis",
+     "value": "SWG output-side inertia",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_basis",
+     "value": "SWG input-side inertia (no brake) = rotor + wave generator",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_with_brake",
+     "value": 7.0637e-05,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 1250,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "repeatability_S_M",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "+/-10; HS/HM high-precision +/-7",
+     "src": 0
+    },
+    {
+     "key": "absolute_accuracy_S_M",
+     "value": 25,
+     "unit": "arcsec",
+     "basis": "+/-25; HS/HM +/-15",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 60,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 23.9,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 10400,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 16300,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 16000.0,
+     "unit": "Nm/rad",
+     "basis": "ratio >= 80 rated-region spring rate; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss",
+     "value": 1.0,
+     "unit": "arcmin",
+     "basis": "ratio >= 80",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": 89,
+     "unit": "Nm",
+     "basis": "integrated armature-actuated friction brake",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 10000,
+     "unit": "h",
+     "basis": "H-type reducer at rated speed and torque",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 50000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement, depends on load (Fig 26-13)",
+     "src": 0
+    },
+    {
+     "key": "ambient_extreme",
+     "value": [
+      -40,
+      70
+     ],
+     "unit": "C",
+     "basis": "extreme operating range",
+     "src": 0
+    },
+    {
+     "key": "ambient_storage",
+     "value": [
+      -30,
+      60
+     ],
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "bus_voltage_absolute_max",
+     "value": 60,
+     "unit": "V",
+     "basis": "drive failure above",
+     "src": 0
+    },
+    {
+     "key": "hollow_bore",
+     "value": 18,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "output_encoder",
+     "value": 19,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 17,
+     "unit": "bit",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "mapping_eRobXXI_equals_manual_eRob80H_matched_by_torques_and_dimensions",
+    "stiffness_is_K3_converted",
+    "J_out_is_SWG_output_side_inertia_not_reflected",
+    "T_peak_is_start_stop_peak",
+    "I_rated_from_Table_3-1_module_rated_current",
+    "conflict:L_mm and mass differ from earlier maker-list/reseller values; datasheet value given"
+   ],
+   "notes": "User manual V3.47 Tables 2-3/2-4, 3-1, 18-3, 26-1, 28-1/28-2, 7-1. Module eRob80H [17-100]. Mass/length are no-brake values; I-type = straight cylindrical housing."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 90I-100",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "T_rated_Nm": 52,
+   "T_peak_Nm": 107,
+   "speed_max_rpm": 30,
+   "L_mm": 98.9,
+   "mass_g": 1750,
+   "J_out_kgm2": 0.000297466,
+   "J_rotor_kgm2": 0.000139057,
+   "load_moment_Nm": 187,
+   "stiffness_Nm_per_arcmin": 8.436,
+   "I_rated_A": 6.7,
+   "power_rated_W": 300,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "Kt_motor_NmA": 0.14,
+   "R_ohm": 0.31,
+   "R_basis": "LL",
+   "L_mH": 0.86,
+   "pole_pairs": 8,
+   "I_peak_A": 21.44,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_average_load_torque",
+     "value": 64,
+     "unit": "Nm",
+     "basis": "permissible maximum average load torque",
+     "src": 0
+    },
+    {
+     "key": "max_momentary_torque",
+     "value": 191,
+     "unit": "Nm",
+     "basis": "permissible maximum momentary torque (impact)",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_condition",
+     "value": "at 2000 rpm input (motor) speed",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_condition",
+     "value": "48 V and rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "J_out_basis",
+     "value": "SWG output-side inertia",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_basis",
+     "value": "SWG input-side inertia (no brake) = rotor + wave generator",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_with_brake",
+     "value": 0.000147025,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 1870,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "repeatability_S_M",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "+/-10; HS/HM high-precision +/-7",
+     "src": 0
+    },
+    {
+     "key": "absolute_accuracy_S_M",
+     "value": 25,
+     "unit": "arcsec",
+     "basis": "+/-25; HS/HM +/-15",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 70,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 25.5,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 14600,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 22000,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 29000.0,
+     "unit": "Nm/rad",
+     "basis": "ratio >= 80 rated-region spring rate; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss",
+     "value": 1.0,
+     "unit": "arcmin",
+     "basis": "ratio >= 80",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": 132,
+     "unit": "Nm",
+     "basis": "integrated armature-actuated friction brake",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 10000,
+     "unit": "h",
+     "basis": "H-type reducer at rated speed and torque",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 50000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement, depends on load (Fig 26-13)",
+     "src": 0
+    },
+    {
+     "key": "ambient_extreme",
+     "value": [
+      -40,
+      70
+     ],
+     "unit": "C",
+     "basis": "extreme operating range",
+     "src": 0
+    },
+    {
+     "key": "ambient_storage",
+     "value": [
+      -30,
+      60
+     ],
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "bus_voltage_absolute_max",
+     "value": 60,
+     "unit": "V",
+     "basis": "drive failure above",
+     "src": 0
+    },
+    {
+     "key": "hollow_bore",
+     "value": 18,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "output_encoder",
+     "value": 19,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 17,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_power",
+     "value": 293,
+     "unit": "W",
+     "basis": "Table 26-1 column matched by module rated current 6.7 A",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.85,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed",
+     "value": 3300,
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 2.55,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_back_emf_constant",
+     "value": 8.3,
+     "unit": "V/krpm",
+     "basis": "+/-5%",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "mapping_eRobXXI_equals_manual_eRob90H_matched_by_torques_and_dimensions",
+    "stiffness_is_K3_converted",
+    "J_out_is_SWG_output_side_inertia_not_reflected",
+    "T_peak_is_start_stop_peak",
+    "I_rated_from_Table_3-1_module_rated_current",
+    "motor_table_column_matched_by_rated_current",
+    "conflict:L_mm and mass differ from earlier maker-list/reseller values; datasheet value given"
+   ],
+   "notes": "User manual V3.47 Tables 2-3/2-4, 3-1, 18-3, 26-1, 28-1/28-2, 7-1. Module eRob90H [20-100]. Mass/length are no-brake values; I-type = straight cylindrical housing."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 110I-100",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "T_rated_Nm": 87,
+   "T_peak_Nm": 204,
+   "speed_max_rpm": 30,
+   "L_mm": 80.2,
+   "mass_g": 2570,
+   "J_out_kgm2": 0.000717286,
+   "J_rotor_kgm2": 0.000308632,
+   "load_moment_Nm": 258,
+   "stiffness_Nm_per_arcmin": 16.581,
+   "I_rated_A": 18.6,
+   "power_rated_W": 723,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "load_moment_Nm": 0,
+    "stiffness_Nm_per_arcmin": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_average_load_torque",
+     "value": 140,
+     "unit": "Nm",
+     "basis": "permissible maximum average load torque",
+     "src": 0
+    },
+    {
+     "key": "max_momentary_torque",
+     "value": 369,
+     "unit": "Nm",
+     "basis": "permissible maximum momentary torque (impact)",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_condition",
+     "value": "at 2000 rpm input (motor) speed",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "max_output_speed_condition",
+     "value": "48 V and rated torque",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "J_out_basis",
+     "value": "SWG output-side inertia",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_basis",
+     "value": "SWG input-side inertia (no brake) = rotor + wave generator",
+     "unit": "",
+     "basis": "g.mm2 x 1e-9",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_with_brake",
+     "value": 0.0003166,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 2680,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "repeatability_S_M",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "+/-10; HS/HM high-precision +/-7",
+     "src": 0
+    },
+    {
+     "key": "absolute_accuracy_S_M",
+     "value": 25,
+     "unit": "arcsec",
+     "basis": "+/-25; HS/HM +/-15",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 85,
+     "unit": "mm",
+     "basis": "cross roller bearing",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 29.6,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 21800,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 35800,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3",
+     "value": 57000.0,
+     "unit": "Nm/rad",
+     "basis": "ratio >= 80 rated-region spring rate; stiffness_Nm_per_arcmin = K3/3437.747",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss",
+     "value": 1.0,
+     "unit": "arcmin",
+     "basis": "ratio >= 80",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": 206,
+     "unit": "Nm",
+     "basis": "integrated armature-actuated friction brake",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 10000,
+     "unit": "h",
+     "basis": "H-type reducer at rated speed and torque",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 50000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement, depends on load (Fig 26-13)",
+     "src": 0
+    },
+    {
+     "key": "ambient_extreme",
+     "value": [
+      -40,
+      70
+     ],
+     "unit": "C",
+     "basis": "extreme operating range",
+     "src": 0
+    },
+    {
+     "key": "ambient_storage",
+     "value": [
+      -30,
+      60
+     ],
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "bus_voltage_absolute_max",
+     "value": 60,
+     "unit": "V",
+     "basis": "drive failure above",
+     "src": 0
+    },
+    {
+     "key": "hollow_bore",
+     "value": 18,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "output_encoder",
+     "value": 19,
+     "unit": "bit",
+     "src": 0
+    },
+    {
+     "key": "motor_encoder",
+     "value": 17,
+     "unit": "bit",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "mapping_eRobXXI_equals_manual_eRob110H_matched_by_torques_and_dimensions",
+    "stiffness_is_K3_converted",
+    "J_out_is_SWG_output_side_inertia_not_reflected",
+    "T_peak_is_start_stop_peak",
+    "I_rated_from_Table_3-1_module_rated_current",
+    "conflict:L_mm and mass differ from earlier maker-list/reseller values; datasheet value given"
+   ],
+   "notes": "User manual V3.47 Tables 2-3/2-4, 3-1, 18-3, 26-1, 28-1/28-2, 7-1. Module eRob110H HD[V6] [25-100]. Mass/length are no-brake values; I-type = straight cylindrical housing."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 70F (flat)",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "mass_g": 630,
+   "L_mm": 51,
+   "I_rated_A": 1.9,
+   "I_peak_A": 5.9,
+   "power_rated_W": 75,
+   "Kt_motor_NmA": 0.12,
+   "R_ohm": 2.59,
+   "R_basis": "LL",
+   "L_mH": 2.07,
+   "pole_pairs": 8,
+   "J_rotor_kgm2": 2.3508e-05,
+   "J_out_kgm2": 5.3145e-05,
+   "load_moment_Nm": 37,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "J_out_kgm2": 0,
+    "load_moment_Nm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "per_ratio_peak_start_stop_torque",
+     "value": {
+      "50": 12,
+      "80": 16,
+      "100": 19
+     },
+     "unit": "Nm",
+     "basis": "V3 and V4",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_average_load_torque",
+     "value": {
+      "50": 4.8,
+      "80": 7.7,
+      "100": 7.7
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_rated_torque",
+     "value": {
+      "50": 3.7,
+      "80": 5.4,
+      "100": 5.4
+     },
+     "unit": "Nm",
+     "basis": "at 2000 rpm input",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_momentary_torque",
+     "value": {
+      "50": 23,
+      "80": 35,
+      "100": 35
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_output_speed",
+     "value": {
+      "50": 60,
+      "80": 37.5,
+      "100": 30
+     },
+     "unit": "rpm",
+     "basis": "V3 table; V4: 50 -> 60, 100 -> 30",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake_V4",
+     "value": 740,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "length_with_brake_V4",
+     "value": 60,
+     "unit": "mm",
+     "basis": "body length 70 x 60",
+     "src": 0
+    },
+    {
+     "key": "length_incl_connector_V4",
+     "value": 54.4,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "mass_V3_no_brake",
+     "value": 770,
+     "unit": "g",
+     "basis": "V3: 70 x 60.4",
+     "src": 0
+    },
+    {
+     "key": "J_out_basis",
+     "value": "SWG output-side inertia",
+     "unit": "",
+     "basis": "V4 53145 g.mm2",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_basis",
+     "value": "SWG input-side/rotor inertia V4",
+     "unit": "",
+     "basis": "23508 g.mm2 (26896 with brake)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.24,
+     "unit": "Nm",
+     "basis": "V4 motor",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.72,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_torque_continuous",
+     "value": 0.27,
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "motor_stall_current_continuous",
+     "value": 2.15,
+     "unit": "A",
+     "src": 0
+    },
+    {
+     "key": "motor_back_emf_constant",
+     "value": 7.24,
+     "unit": "V/krpm",
+     "basis": "+/-5%",
+     "src": 0
+    },
+    {
+     "key": "repeatability_HS_HM",
+     "value": 7,
+     "unit": "arcsec",
+     "basis": "+/-7; absolute accuracy +/-15 (V4 HS/HM); V3 S/M +/-10 / +/-25",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3_ratio50",
+     "value": 4700.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3_ratio_ge80",
+     "value": 6100.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss_ratio50",
+     "value": 2.5,
+     "unit": "arcmin",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss_ratio_ge80",
+     "value": 2.0,
+     "unit": "arcmin",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 50.3,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 11.1,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 2900,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 4300,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": {
+      "50": 30,
+      "80": 40,
+      "100": 50
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 7000,
+     "unit": "h",
+     "basis": "F-type reducer",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 35000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement",
+     "src": 0
+    },
+    {
+     "key": "ambient_extreme",
+     "value": [
+      -40,
+      70
+     ],
+     "unit": "C",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "ratio_unstated_in_row_see_per_ratio_extras",
+    "conflict:V3 60.4 mm / 0.77 kg vs V4 51 mm / 0.63 kg",
+    "stiffness_not_set_ratio_unknown",
+    "motor_params_V4_MC2B_table_26-1A",
+    "I_rated_from_Table_3-1"
+   ],
+   "notes": "User manual V3.47 Tables 2-3, 3-1, 18-3, 26-1A, 28-1. Values given for the current V4 structural version (51 mm, 0.63 kg). Torque/speed depend on ratio (50/80/100), so listed per ratio in specs_extra."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 80F (flat)",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "mass_g": 890,
+   "L_mm": 57.5,
+   "I_rated_A": 3.5,
+   "power_rated_W": 126,
+   "J_rotor_kgm2": 2.9818e-05,
+   "J_out_kgm2": 0.000107809,
+   "load_moment_Nm": 62,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "J_rotor_kgm2": 0,
+    "J_out_kgm2": 0,
+    "load_moment_Nm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "per_ratio_peak_start_stop_torque",
+     "value": {
+      "50": 23,
+      "100": 37
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_average_load_torque",
+     "value": {
+      "50": 18,
+      "100": 27
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_rated_torque",
+     "value": {
+      "50": 11,
+      "100": 16
+     },
+     "unit": "Nm",
+     "basis": "at 2000 rpm input",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_momentary_torque",
+     "value": {
+      "50": 48,
+      "100": 71
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_output_speed",
+     "value": {
+      "50": 60,
+      "100": 30
+     },
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 950,
+     "unit": "g",
+     "src": 0
+    },
+    {
+     "key": "J_rotor_with_brake",
+     "value": 3.1399e-05,
+     "unit": "kg.m2",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3_ratio50",
+     "value": 12000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "torsional_K3_ratio_ge80",
+     "value": 13000.0,
+     "unit": "Nm/rad",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss_ratio50",
+     "value": 2.0,
+     "unit": "arcmin",
+     "src": 0
+    },
+    {
+     "key": "hysteresis_loss_ratio_ge80",
+     "value": 1.0,
+     "unit": "arcmin",
+     "src": 0
+    },
+    {
+     "key": "bearing_pitch_dia",
+     "value": 61,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_offset_R",
+     "value": 11.5,
+     "unit": "mm",
+     "src": 0
+    },
+    {
+     "key": "bearing_C_dynamic",
+     "value": 5200,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "bearing_C0_static",
+     "value": 8100,
+     "unit": "N",
+     "src": 0
+    },
+    {
+     "key": "brake_static_friction_torque_output",
+     "value": {
+      "50": 44,
+      "100": 61
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L10",
+     "value": 7000,
+     "unit": "h",
+     "basis": "F-type reducer",
+     "src": 0
+    },
+    {
+     "key": "gear_life_L50",
+     "value": 35000,
+     "unit": "h",
+     "src": 0
+    },
+    {
+     "key": "repeatability_S_M",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "+/-10; absolute accuracy +/-25",
+     "src": 0
+    },
+    {
+     "key": "transmission_efficiency_typical",
+     "value": "50-70",
+     "unit": "%",
+     "basis": "maker statement",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "ratio_unstated_in_row_see_per_ratio_extras",
+    "stiffness_not_set_ratio_unknown",
+    "I_rated_from_Table_3-1"
+   ],
+   "notes": "User manual V3.47 Tables 2-3, 2-4, 3-1, 18-3, 28-1. Motor power 126 W."
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob 70 T (torque sensor)",
+   "voltage_V": 48,
+   "voltage_min_V": 44,
+   "voltage_max_V": 55,
+   "bore_mm": 18,
+   "I_rated_A": 2.55,
+   "power_rated_W": 100,
+   "J_rotor_kgm2": 4.7767e-05,
+   "J_out_kgm2": 6.9717e-05,
+   "load_moment_Nm": 74,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "temp_ambient_max_C": 60,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT or CANopen (Modbus-RTU via RS485)",
+   "brake": true,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.47.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/ZeroErr%20Product%20Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "bore_mm": 0,
+    "I_rated_A": 0,
+    "power_rated_W": 0,
+    "J_rotor_kgm2": 0,
+    "J_out_kgm2": 0,
+    "load_moment_Nm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "temp_ambient_max_C": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "brake": 0
+   },
+   "specs_extra": [
+    {
+     "key": "per_ratio_peak_start_stop_torque",
+     "value": {
+      "50": 23,
+      "80": 30,
+      "100": 36,
+      "120": 36
+     },
+     "unit": "Nm",
+     "basis": "eRob70H gear rows",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_average_load_torque",
+     "value": {
+      "50": 9,
+      "80": 14,
+      "100": 14,
+      "120": 14
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_rated_torque",
+     "value": {
+      "50": 7,
+      "80": 10,
+      "100": 10,
+      "120": 10
+     },
+     "unit": "Nm",
+     "basis": "at 2000 rpm input",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_momentary_torque",
+     "value": {
+      "50": 46,
+      "80": 61,
+      "100": 70,
+      "120": 70
+     },
+     "unit": "Nm",
+     "src": 0
+    },
+    {
+     "key": "per_ratio_max_output_speed",
+     "value": {
+      "50": 60,
+      "80": 37.5,
+      "100": 30,
+      "120": 25
+     },
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "T_housing_dims",
+     "value": "OD 73 x length 99, 1.24 kg",
+     "unit": "",
+     "basis": "brochure; manual says T-type other parameters same as I-type",
+     "src": 1
+    },
+    {
+     "key": "torque_sensor",
+     "value": "dual-encoder-difference virtual torque sensor (HS/HM-T configuration)",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_HS_HM",
+     "value": 7,
+     "unit": "arcsec",
+     "basis": "with torque sensor; accuracy +/-15",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "ratio_unstated_in_row_see_per_ratio_extras",
+    "electrical_and_inertia_values_are_eRob70H_assumed_same_per_manual_statement",
+    "I_rated_from_Table_3-1"
+   ],
+   "notes": "Manual: T-type housing, other parameters same as I-type (eRob70H gear). Values copied from the eRob70H rows of Tables 2-3, 3-1, 18-3."
+  },
+  {
+   "vendor": "Kunshan Jingyue",
+   "name": "DM-X70-101-CN",
+   "voltage_V": 48,
+   "I_rated_A": 4.85,
+   "I_peak_A": 17.3,
+   "power_rated_W": 240,
+   "efficiency_pct": 79,
+   "ip_rating": "IP54",
+   "comm": "CANopen (CiA 402)",
+   "sources": [
+    {
+     "url": "https://www.ksjingyue.com/product-dm-x70-101.html",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "efficiency_pct": 0,
+    "ip_rating": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "output_speed_range",
+     "value": "1.0 to 32.7",
+     "unit": "rpm",
+     "src": 0
+    },
+    {
+     "key": "tn_curve",
+     "value": "25.1 Nm at 100 rpm falling to 18.3 Nm at 3300 rpm, 4.85 A",
+     "unit": "",
+     "basis": "speed side (motor vs output) not stated",
+     "src": 0
+    },
+    {
+     "key": "duty",
+     "value": "S1 continuous, natural convection",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_condition",
+     "value": "48 V / 4.85 A",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "mounting_holes",
+     "value": "8 x M3-6H on dia 44 mm",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "backlash_statement",
+     "value": "backlash-free (no value)",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "efficiency_is_approximate_79pct",
+    "power_is_approximate_240W",
+    "peak_torque_and_noload_speed_marked_approximate_by_maker",
+    "Kt_R_L_pole_pairs_mass_inertia_not_published"
+   ],
+   "notes": "Maker product page; rated torque stated at 48 V / 4.85 A. Absolute feedback built in (resolution not stated)."
+  },
+  {
+   "vendor": "Direct Drive Tech",
+   "name": "P1010A",
+   "voltage_V": 48,
+   "voltage_min_V": 36,
+   "voltage_max_V": 60,
+   "T_stall_Nm": 85,
+   "I_rated_A": 2,
+   "I_peak_A": 35,
+   "Kt_out_NmA": 2.5,
+   "Kv_rpm_per_V": 3.5,
+   "load_radial_N": 1500,
+   "load_axial_N": 300,
+   "noise_dB": 70,
+   "ip_rating": "IP2X",
+   "temp_ambient_max_C": 50,
+   "temp_max_C": 120,
+   "encoder_out_bits": 15,
+   "comm": "CAN",
+   "sources": [
+    {
+     "url": "https://shop.directdrive.com/pages/p1010a-specs",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "load_radial_N": 0,
+    "load_axial_N": 0,
+    "noise_dB": 0,
+    "ip_rating": 0,
+    "temp_ambient_max_C": 0,
+    "temp_max_C": 0,
+    "encoder_out_bits": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 1.0,
+     "unit": "A",
+     "basis": "<=",
+     "src": 0
+    },
+    {
+     "key": "torque_density",
+     "value": 64,
+     "unit": "Nm/kg",
+     "basis": "maker",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "power_connector",
+     "value": "XT30PW-M",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "signal_connector",
+     "value": "GH1.25 x2 PWBPZ",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "stall_current",
+     "value": 35,
+     "unit": "A",
+     "basis": "maker label 'overload torque' row; stall torque 85 Nm",
+     "src": 0
+    },
+    {
+     "key": "rotor_inertia",
+     "value": "not given",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "noise_is_upper_bound",
+    "stall_values_listed_under_overload_row",
+    "Kt_basis_unstated",
+    "I_basis_unstated",
+    "ratio_not_published"
+   ],
+   "notes": "Maker spec page (shop.directdrive.com)."
+  },
+  {
+   "vendor": "Direct Drive Tech",
+   "name": "P1010B_111",
+   "voltage_V": 24,
+   "voltage_min_V": 18,
+   "voltage_max_V": 36,
+   "I_rated_A": 16,
+   "I_peak_A": 40,
+   "Kt_out_NmA": 1.2,
+   "speed_rated_rpm": 150,
+   "efficiency_pct": 75,
+   "load_axial_N": 300,
+   "load_radial_N": 1500,
+   "J_rotor_kgm2": 0.000535,
+   "backlash_arcmin": 8,
+   "noise_dB": 65,
+   "ip_rating": "IP2X",
+   "temp_ambient_max_C": 50,
+   "encoder_motor_bits": 15,
+   "encoder_out_bits": 15,
+   "T_peak_Nm": 50,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/direct-drive-tech-p1010b_111-motor.js",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "speed_rated_rpm": 0,
+    "efficiency_pct": 0,
+    "load_axial_N": 0,
+    "load_radial_N": 0,
+    "J_rotor_kgm2": 0,
+    "backlash_arcmin": 0,
+    "noise_dB": 0,
+    "ip_rating": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "T_peak_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "bearing_C0_static",
+     "value": 8080,
+     "unit": "N",
+     "basis": "basic static load rating",
+     "src": 0
+    },
+    {
+     "key": "no_load_speed_current_loop",
+     "value": 190,
+     "unit": "rpm",
+     "basis": "+/-5%",
+     "src": 0
+    },
+    {
+     "key": "no_load_current_current_loop",
+     "value": 1.6,
+     "unit": "A",
+     "basis": "<=",
+     "src": 0
+    },
+    {
+     "key": "rated_speed_tolerance",
+     "value": 3,
+     "unit": "rpm",
+     "basis": "150 +/-3",
+     "src": 0
+    },
+    {
+     "key": "rated_current_tolerance",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "16 +/-0.5 (bus)",
+     "src": 0
+    },
+    {
+     "key": "noise_test",
+     "value": "GB/T 4214.1-2017 at 150 rpm",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "F",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "control_method",
+     "value": "FOC",
+     "unit": "",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "src": 0
+    },
+    {
+     "key": "overload_torque_min",
+     "value": 50,
+     "unit": "Nm",
+     "basis": ">=",
+     "src": 0
+    },
+    {
+     "key": "overload_current_bus_min",
+     "value": 40,
+     "unit": "A",
+     "basis": ">=",
+     "src": 0
+    },
+    {
+     "key": "efficiency_max_min",
+     "value": 75,
+     "unit": "%",
+     "basis": ">=",
+     "src": 0
+    },
+    {
+     "key": "encoder_motor_note",
+     "value": "15-bit rotor position detection + 15-bit absolute position detection",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "specs_reseller",
+    "backlash_is_upper_bound",
+    "efficiency_is_lower_bound",
+    "T_peak_is_lower_bound_overload",
+    "noise_is_upper_bound",
+    "I_basis_unstated",
+    "Kt_basis_unstated"
+   ],
+   "notes": "AIFITLAB product description (Shopify JSON). Rotor inertia 5350 g/cm^2 as listed (unit as printed). Overload current is bus current."
+  },
+  {
+   "vendor": "igus",
+   "name": "ReBeL gearbox size 80",
+   "speed_rated_rpm": 10,
+   "price_currency_orig": "EUR",
+   "price_orig": 456.79,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "https://www.igus.com/info/rebel-gearbox-system",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/accessories/rebel-fully-integrated-shaft-gearbox-size-80",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "price_currency_orig": 1,
+    "price_orig": 1,
+    "price_route": 1,
+    "price_date": 1,
+    "qty": 1
+   },
+   "specs_extra": [
+    {
+     "key": "mechanical_life",
+     "value": 1000000,
+     "unit": "cycles",
+     "basis": "at least",
+     "src": 0
+    },
+    {
+     "key": "max_output_torque_rbtx",
+     "value": 2.5,
+     "unit": "Nm",
+     "basis": "reseller page; igus page says 3 Nm",
+     "src": 1
+    },
+    {
+     "key": "note_igus_datasheet_zip",
+     "value": "technical data are in a ZIP on igus.widen.net, not downloaded",
+     "unit": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "conflict:max output torque 3 Nm (igus) vs 2.5 Nm (rbtx reseller)",
+    "price_reseller_EUR_excl_VAT",
+    "backlash_efficiency_stiffness_in_unread_datasheet_zip"
+   ],
+   "notes": "igus info page and RBTX reseller page. Datasheet ZIPs exist (igus.widen.net) but were not downloaded."
+  },
+  {
+   "vendor": "igus",
+   "name": "ReBeL gearbox size 105",
+   "speed_rated_rpm": 10,
+   "sources": [
+    {
+     "url": "https://www.igus.com/info/rebel-gearbox-system",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "mechanical_life",
+     "value": 1000000,
+     "unit": "cycles",
+     "basis": "at least",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "backlash_efficiency_stiffness_in_unread_datasheet_zip"
+   ],
+   "notes": "igus info page only."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "_source": "gemini/projects/penny/pcba/outputs/RCB3/RCB3-design-notes.md (12S pack 36.0-50.4 V; regen/ripple spikes to 56 V) and reviews/2026-10-27-adversarial/RCB3.md R2 (a CAN wire can be shorted to the battery harness). max = continuous working voltage, fault = worst case the part must survive or be rated for.",
+ "ground": ["GND"],
+ "nets": {
+  "VBAT_IN|VBAT_F|VBUS_RAW|VBUS|SW5": {"max": 50.4, "fault": 56.0},
+  "CAN[1-3]_[HL]|CAN[1-3]_TH": {"max": 5.0, "fault": 56.0},
+  "\\+5V|\\+5V_EXT|USB_VBUS": {"max": 5.5},
+  "\\+3V3|\\+3V3A|\\+3V3_EXT|VDDA_MCU": {"max": 3.6},
+  "\\+2V5": {"max": 2.7}
+ },
+ "pairs": {"BST5|SW5": 5.5}
+}

@@ -1,0 +1,182 @@
+{
+  "drop": "20261203_gemini_lineage_browser",
+  "kind": "lineage",
+  "author": "gemini",
+  "date": "2026-12-03",
+  "vendors": [
+    {
+      "vendor": "CmdRob",
+      "role": "reseller",
+      "hq": "CN",
+      "confidence": "confirmed",
+      "notes": "Reseller/white-label listing on AIFitLab selling Laifual L70I-L170I and M90-M170 harmonic modules with identical specs."
+    },
+    {
+      "vendor": "I2RT",
+      "role": "designer_maker",
+      "hq": "US/CN",
+      "confidence": "confirmed",
+      "notes": "Dual storefront i2rt.com and rovomotor.com share identical product JSON and GF43X10-10/GF43X40-10/GF43X40-16/GF62X48-10 SKUs."
+    },
+    {
+      "vendor": "TTBOT",
+      "role": "brand_alias",
+      "hq": "CN",
+      "confidence": "confirmed",
+      "notes": "AIFitLab export storefront name for Tiantai (TianTai Robot) HJ-series strain-wave joint modules."
+    },
+    {
+      "vendor": "Hobber",
+      "role": "brand_alias",
+      "hq": "CN",
+      "confidence": "confirmed",
+      "notes": "Export storefront brand on AIFitLab selling Honpine HAT/HATF/HAS/HASF/HAM/HAG/HPG/HBM actuator series."
+    },
+    {
+      "vendor": "Laifual Drive",
+      "role": "brand_alias",
+      "hq": "CN",
+      "confidence": "confirmed",
+      "notes": "Vendor-name variant used in Codex drops for Laifual (Zhejiang Laifual Drive Co., Ltd.)."
+    }
+  ],
+  "links": [
+    {
+      "members": [
+        "vendor:CmdRob",
+        "vendor:Laifual",
+        "vendor:Laifual Drive"
+      ],
+      "relation": "white_label",
+      "company_relation": "white-label reseller / identical spec sheets",
+      "evidence": [
+        {
+          "kind": "spec_table",
+          "detail": "AIFitLab CmdRob L70I..L170I and Laifual L70I..L170I match digit-for-digit across ratios (51/81/101/121), rated/average load (9/14/14..484 Nm), start-stop peak (23/30/36..738 Nm), max instantaneous (46/61/70..1400 Nm), speeds, Kt=0.08 Nm/Arms, R=0.39 ohm, back-EMF=6.15 V/krpm, and currents.",
+          "url": "https://aifitlab.com/products/cmdrob-l70i-motor"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Verified across full AIFitLab HTML tables; reconciles start-stop peak (23/738 Nm) vs max instantaneous reducer torque (46/1400 Nm) and bridges Laifual / Laifual Drive vendor labels."
+    },
+    {
+      "members": [
+        "vendor:TTBOT",
+        "vendor:Tiantai"
+      ],
+      "relation": "brand_alias",
+      "company_relation": "export storefront alias of Tiantai Robot",
+      "evidence": [
+        {
+          "kind": "spec_table",
+          "detail": "AIFitLab TTBOT HJ17/HJ20/HJ25/HJ32 match actuators.json Tiantai HJ17/HJ20/HJ25/HJ32 across OD x L (80x104.1, 90x122.2, 110x127.2, 142x159.2 mm), mass (1490/2300/3600/5780 g), and rated/peak torques (34/100, 61/182, 91/228, 110/275, 128/290, 155/350 Nm).",
+          "url": "https://aifitlab.com/products/ttbot-hj25-motor"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Explains pricing tiering: Tiantai domestic CNY 2,389-2,889 ($332-$401) vs AIFitLab TTBOT export USD $905-$1,545."
+    },
+    {
+      "members": [
+        "vendor:Atarrobot",
+        "vendor:HighTorque Robotics"
+      ],
+      "relation": "oem_rebadge",
+      "company_relation": "shared PU ultra-thin actuator design",
+      "evidence": [
+        {
+          "kind": "catalog",
+          "detail": "Atarrobot PU-6035-04-CNE / PU-7033-04-CNE share exact part codes, 35:1/33:1 ratios, and 10/36 Nm & 20/50 Nm ratings with HighTorque HTPU-6035-04-CNE (558g, $279) & HTPU-7033-04-CNE (808g, $339; atarrobot page carries 237g typo).",
+          "url": "https://store.hightorque.cn/products/htpu-7033-04-cne"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Confirmed across atarrobot.com product specs and store.hightorque.cn Shopify catalog."
+    },
+    {
+      "members": [
+        "vendor:Atarrobot",
+        "vendor:VEICHI"
+      ],
+      "relation": "oem_rebadge",
+      "company_relation": "shared MP / RB200 planetary series",
+      "evidence": [
+        {
+          "kind": "catalog",
+          "detail": "Atarrobot MP-A4310-P2-36 / A6408-P2-25 / A8112-P1-18 / A10020-P2-24 match VEICHI RB200-G1236-C1 / G2025-C1 / G3018-C1 / G10024-C1 specification tables.",
+          "url": "https://atarrobot.com/planetary-robot/mp-series/mp-planteary-robot-joint-actuator.html"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Confirmed comparing atarrobot MP-series HTML tables against veichi.com RB200 planetary tables."
+    },
+    {
+      "members": [
+        "vendor:Atarrobot",
+        "vendor:PHYBOT"
+      ],
+      "relation": "oem_rebadge",
+      "company_relation": "shared Arc cycloid joint family",
+      "evidence": [
+        {
+          "kind": "catalog",
+          "detail": "Atarrobot Arc47/Arc55/Arc68/Arc78/Arc102 cycloidal actuators match PHYBOT PhyArc 47/55/68/78/102.",
+          "url": "https://atarrobot.com/cycloidal-robot/arc-serie/Arc-cycloidal-joint-actuators.html"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "Confirmed matching Arc model sizing and cycloid geometry between atarrobot.com and PHYBOT catalog."
+    },
+    {
+      "members": [
+        "vendor:Hobber",
+        "vendor:Honpine"
+      ],
+      "relation": "oem_rebadge",
+      "company_relation": "storefront brand selling Honpine harmonic modules",
+      "evidence": [
+        {
+          "kind": "spec_table",
+          "detail": "AIFitLab Hobber HAG-11..40, HAT-11..58, HAS-11..25 share exact model codes, rated/peak torques (e.g. HAT-11 8.3/11 Nm, HAG-11 4.6/11.4, 6.2/15, 7.3/18 Nm), and masses (510g HAG-11) with Honpine actuators.json entries.",
+          "url": "https://aifitlab.com/products/hobber-hag-11-actuator"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Confirmed across AIFitLab Hobber product tables and DB Honpine records."
+    },
+    {
+      "members": [
+        "vendor:I2RT",
+        "vendor:Rovomotor"
+      ],
+      "relation": "brand_alias",
+      "company_relation": "identical dual-domain storefront (i2rt.com / rovomotor.com)",
+      "evidence": [
+        {
+          "kind": "storefront",
+          "detail": "Both Shopify stores serve identical product catalog SKUs including GF43X10-10, GF43X40-10, GF43X40-16, and GF62X48-10 at identical USD pricing.",
+          "url": "https://i2rt.com/"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Observed via direct /products.json inspection on both domains."
+    },
+    {
+      "members": [
+        "vendor:Laifual",
+        "vendor:Laifual Drive"
+      ],
+      "relation": "brand_alias",
+      "company_relation": "same maker string variants across drops",
+      "evidence": [
+        {
+          "kind": "catalog",
+          "detail": "Codex drops (20261127/20261202) use vendor \"Laifual Drive\" while Gemini/Claude drops use \"Laifual\" for identical L40I..M170 harmonic modules.",
+          "url": "https://aifitlab.com/products/laifual-l70i-motor"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "Explicitly links both vendor strings in actuators.json."
+    }
+  ]
+}

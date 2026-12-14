@@ -1,0 +1,123 @@
+{
+ "drop": "claude_n_manual-cnkr-joints_20261213",
+ "author": "claude-subagent",
+ "date": "2026-12-13",
+ "searched": [
+  "WebSearch: 禾川 Hu-MRS 关节模组 转动惯量 转矩常数 相电阻",
+  "WebSearch: \"Hu-MRS070N\" 转动惯量 OR 惯量 OR 转矩常数 OR 扭矩常数",
+  "WebSearch (worldrobotconference.com): 禾川人形机器人 产品样本 Hu-MRS 电机 转子惯量 转矩常数 线电阻",
+  "WebSearch: TLIBOT TSJA17 harmonic joint module inertia torque constant resistance datasheet",
+  "WebSearch (extended): \"TSJA17\" OR \"TSJA20\" OR \"TSJA25\" inertia kg·cm² torque constant",
+  "WebSearch (tlibot.com): TSJA 一体化关节 转动惯量 相电阻 转矩常数 天链",
+  "WebSearch (tlibot.com): 天链 关节 转动惯量 TSJA14 TSJA17 kg·cm² 输出端 电机端",
+  "WebSearch (tlibot.com): 天链 选型指南 TSJA 额定电流 峰值电流 电机 反电势 编码器 参数表",
+  "WebSearch: \"超轻量一体化关节\" 选型手册 pdf 天链",
+  "WebSearch (fdrobot.com): TSJA17 TSJA14 参数 额定扭矩 启停峰值 瞬时 重量 电流",
+  "WebSearch: aifitlab TLIBOT TSJA rotor inertia torque constant phase resistance specifications",
+  "WebSearch: \"TSJA\" harmonic joint \"Nm/A\" OR \"torque constant\" OR \"kg·cm²\" TLIBOT 48V",
+  "WebSearch: 하이젠알앤엠 HFA 액추에이터 관성 토크상수 저항 카탈로그 pdf",
+  "WebSearch: HIGEN RNM HFA actuator catalog torque constant rotor inertia \"HFA70I\"",
+  "WebSearch: komachine 하이젠알앤엠 HFA 로봇 액추에이터 카탈로그",
+  "WebSearch (higenrnm.com): HFA actuator torque constant inertia resistance Nm/A kg·m²",
+  "WebSearch (higenrnm.com): HFA 액추에이터 토크상수 관성모멘트 상저항 정격전류",
+  "WebSearch: 沃康 YF17 谐波关节模组 转动惯量 技术参数",
+  "WebSearch: 宁波沃康传动 谐波关节模组 YF14 YF20 YF25 参数 电机 转动惯量 说明书",
+  "WebSearch (wokangtr.com): 沃康 谐波关节电机 YF 转子惯量 相电阻 极对数 kg.cm2",
+  "WebSearch: ZHR-H harmonic actuator zhinno rotor inertia torque constant phase resistance",
+  "WebSearch (zhinno.com): ZHR-H harmonic joint specification catalog pdf motor torque constant resistance inertia",
+  "WebSearch: 领益 LRA 关节模组 LRA70H 转动惯量 转矩常数",
+  "WebSearch: 领益智造 LRA 谐波关节 LRA80H 参数 转矩常数 相电阻 惯量 极对数",
+  "GitHub mirror zj-motor/dynamic-robot-joint-actuators (git clone): datasheets/7_禾川_HuMRS模组.png read in full; no other target maker in the mirror",
+  "GitHub code search: TSJA17, TSJA20, TSJA, TLIBOT, HFA70I, HFA90I, Hu-MRS, HuMRS, ZHR-H17, LRA70H, 沃康, YF17-50",
+  "GitHub clones tlibot-cn/tl_robot_ros2, tlibot-cn/tl_robot_ros2_py, Yu-Liu-robotman/tlibot_pyqt5: grep for TSJA / torque constant / 转矩常数 / 转动惯量 / 相电阻 (TLIBOT's own robot-arm SDK; no joint-module electrical data)"
+ ],
+ "blocked": [
+  "https://robotics.zhinno.com/products/zhr-h-spec-sheets.html: proxy HTTP 403 connect_rejected (session network policy)",
+  "http://www.wokangtr.com/products_detail/2.html: connection refused by session proxy (no response); not retried",
+  "https://www.higenrnm.com/kr/sub/robot/actuator.asp and /en/: proxy HTTP 403 connect_rejected",
+  "https://higenrnm.com/kr/sub/reference/catalog.asp (2026.04 'Smart Actuator for Humanoid' brochure listed in snippets): proxy HTTP 403",
+  "https://aifitlab.com/products/tlibot-tsja17-motor: proxy HTTP 403",
+  "https://rcdrone.top/products/tlibot-tsja14|17|20|25|32-motor: proxy HTTP 403",
+  "https://www.tlibot.com (选型指南 /arm/404.html carries the '超轻量一体化关节选型手册' download; /arm/192.html user manual): proxy HTTP 403",
+  "https://www.fdrobot.com (TLIBOT second domain; download_detail/3.html = 产品样册 4.9 MB, 2025-12-30): proxy HTTP 403",
+  "https://www.worldrobotconference.com (HCFA 2025 sample book PDF with motor tables; Lingyi 2026 brochure PDF): proxy HTTP 403",
+  "https://www.hcfa.cn: proxy HTTP 403",
+  "https://www.lingyiitech.com: proxy HTTP 403",
+  "https://money2.daishin.com, https://www.hanaw.com (HIGEN RNM broker reports), https://cdn.komachine.com: proxy HTTP 403",
+  "cdn.shopify.com, gitee.com, bilibili, zhihu, made-in-china, alibaba, aliexpress, eriksen.co.th, robotshop, directindustry, b2b.baidu.com, gys.cn, szlcsc, 21ic, web.archive.org: proxy HTTP 403 on probe; not used",
+  "GitHub REST user/search endpoints outside attached repos (users/tlibot-cn/repos): HTTP 403 session-bound; GraphQL 403"
+ ],
+ "leads": [
+  {
+   "name": "TLIBOT 超轻量一体化关节选型手册 + 用户手册 + 产品样册",
+   "url": "https://www.tlibot.com/arm/404.html ; https://www.tlibot.com/arm/192.html ; https://www.fdrobot.com/download_detail/3.html",
+   "why_not_ingested": "hosts blocked in this session; snippets show only torque/mass/speed/encoder (already in base). Best single source for TSJA Kt/R/J if it prints them."
+  },
+  {
+   "name": "TLIBOT 转动惯量 explainer page",
+   "url": "https://www.tlibot.com/arm/203.html",
+   "why_not_ingested": "blocked; snippet shows only a definition (kg·m²), no per-model values"
+  },
+  {
+   "name": "HIGEN RNM 2026.04 Smart Actuator for Humanoid brochure",
+   "url": "https://higenrnm.com/kr/sub/reference/catalog.asp",
+   "why_not_ingested": "blocked; only route to HFA electrical data. Snippets of HIGEN pages show Kt/J only for HMA/FMA servo motors, not HFA."
+  },
+  {
+   "name": "HCFA WRC2025 product sample book (motor tables for R0 variants)",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/%E6%B5%99%E6%B1%9F%E7%A6%BE%E5%B7%9D%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E4%BA%A7%E5%93%81%E6%A0%B7%E6%9C%AC_20250626151031A229.pdf",
+   "why_not_ingested": "blocked here; an existing row note says 'published output and motor tables refer to the R0 encoder variant', so a session with worldrobotconference.com access should re-mine it for motor-side Kt/R/J"
+  },
+  {
+   "name": "HCFA Hu-MRS product page",
+   "url": "https://www.hcfa.cn/product/detail/id/160.html",
+   "why_not_ingested": "blocked; snippet gives only series torque density >88 N·m/kg"
+  },
+  {
+   "name": "Name mismatch Hu-MRS220N vs row Hu-MRS230N",
+   "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/7_%E7%A6%BE%E5%B7%9D_HuMRS%E6%A8%A1%E7%BB%84.png",
+   "why_not_ingested": "the mirror PNG column header reads 'Hu-MRS220N' (Φ110×72.1, 120/220 N·m, 2 kg); base row hcfa_hc_humrs_110_101_48 is named 'Hu-MRS230N'. Not a field fill; flag for the builder/owner to check naming."
+  },
+  {
+   "name": "ZHR-H Product Specification Sheet PDF (2.4 MB) on land.zhinno.com",
+   "url": "https://land.zhinno.com/",
+   "why_not_ingested": "not fetched (zhinno hosts refused); ZHR-P catalogue carried R LL + Kt, so the ZHR-H sheet may too; WoKang YF is digit-for-digit identical so one sheet would cover both families (32 rows)"
+  },
+  {
+   "name": "Lingyi iTech WRC2026 brochure p.31 and other pages",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721155016000504_20260721155016A203.pdf",
+   "why_not_ingested": "blocked; no snippet showed LRA Kt/R/J"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "TLIBOT TSJA (22 rows): CN+EN Kt/R/J queries on tlibot.com, fdrobot.com, aifitlab, rcdrone",
+    "HIGEN RNM HFA (18): KR+EN on higenrnm.com, komachine, broker reports",
+    "WoKang YF (16): CN on wokangtr.com",
+    "ZHR Motor ZHR-H (16): EN on zhinno.com",
+    "Lingyi iTech LRA (15): CN on WRC, lingyiitech.com",
+    "HCFA Hu-MRS (14): CN on hcfa.cn, WRC, zj-motor mirror"
+   ],
+   "pages_read": 30,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Zero facts filed. Every maker host and every distributor host for these six families is refused by this session's proxy (403), so only search snippets and GitHub were usable. Snippets for all six families repeat torque/mass/speed/encoder values already in the base; no snippet printed Kt, R, L, pole pairs or inertia (rotor or output) for any target row. zj-motor mirror holds only HCFA HuMRS/HuGRS PNGs (no Kt/R/J; all values already in base). TLIBOT GitHub repos are cobot SDKs, no joint-module electrics. Not saturated: the maker manuals named in leads (TLIBOT 选型手册/用户手册, HIGEN 2026.04 humanoid brochure, HCFA WRC2025 motor tables, ZHR-H spec sheet PDF) were never read; a session with those hosts allowed should retry."
+  },
+  {
+   "space": "open-boms",
+   "queries": [
+    "zj-motor/dynamic-robot-joint-actuators datasheets/ for 天链/沃康/ZHR/领益/HIGEN/禾川",
+    "GitHub code search for target model codes"
+   ],
+   "pages_read": 4,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Only HCFA present in the mirror; GitHub code search hits are this repo's own files or unrelated."
+  }
+ ],
+ "records": []
+}

@@ -1,0 +1,44 @@
+{
+  "values": {
+    "B_y_fund_T": 0.310761,
+    "B_y_peak_T": 0.297124,
+    "Kt_Nm_per_A": 0.0027921
+  },
+  "unit": {
+    "B_y_fund_T": "T",
+    "B_y_peak_T": "T",
+    "Kt_Nm_per_A": "N*m/A"
+  },
+  "method": "Route A (headline): exact 2-D Fourier solution of the linear magnetostatic problem in magnetic scalar potential, phi=0 on both infinitely permeable iron backs (y=0, y=9 mm), magnets 0<y<3 mm with B = mu0*mur*H + Br, alternating +/-y, width 0.8*tau centred on the pole. Per odd harmonic n (k=n*pi/tau, Br_n = 4Br/(n pi) sin(n pi alpha/2)): B_y,air(y) = Br_n cosh(k(g-y)) / [cosh(k h_a) + mur sinh(k h_a) coth(k h_m)] cos(kx), evaluated overflow-safely. Peak taken on a 20000-point grid over one pole pair (it sits at the magnet centre, x=0; peak < fundamental because the 3rd harmonic has opposite sign for alpha=0.8). Route B: conservative 5-point finite-difference solve of div(mu0 mur grad phi) = div(Br y) on a periodic 24 mm x 9 mm box (cell-wise mu and Br, node potentials, sparse direct solve), B_y by central difference at y=6 mm, fundamental by discrete cosine projection. Kt = 2p*2*B_y_fund*L*R per the brief. Headline is Route A because it is exact for this linear model; Route B only confirms it.",
+  "wall_s": 4.14,
+  "model": "claude-opus-5-5 (blind subagent of the claude-fable-5.1 orchestrator session)",
+  "convergence": {
+    "fourier_harmonics": "n_max = 1, 11, 51, 201, 1001, 4001 (odd): fundamental exact by construction; peak 0.2971257 (11) -> 0.2971245 (>=51, unchanged to 1e-9 through 4001)",
+    "fd_grid_mm": {
+      "0.2": {
+        "fund": 0.31073879230342755,
+        "peak": 0.2970708352107612
+      },
+      "0.1": {
+        "fund": 0.3107557859879258,
+        "peak": 0.29711105470230553
+      },
+      "0.05": {
+        "fund": 0.31076002926666907,
+        "peak": 0.2971211325372978
+      },
+      "0.025": {
+        "fund": 0.3107610897648879,
+        "peak": 0.2971236534359148
+      }
+    },
+    "route_disagreement": "FD h=0.025 mm vs Fourier: fundamental -1.1e-6 relative, peak -2.8e-6 relative; FD error falls ~4x per halving (2nd order)"
+  },
+  "assumptions": [
+    "linear recoil magnet, mur=1.05 isotropic inside magnet; air/copper mur=1",
+    "iron backs infinitely permeable => tangential H = 0 at y=0 and y=g",
+    "magnet centred in each pole of width tau, gaps between magnets filled with air (mur=1) at magnet height",
+    "'amplitude of fundamental' = Fourier cosine coefficient over one pole pair (period 2*tau)",
+    "Kt uses B_y_fund (not the peak) exactly as the brief's formula; no winding/pitch/end factors"
+  ]
+}

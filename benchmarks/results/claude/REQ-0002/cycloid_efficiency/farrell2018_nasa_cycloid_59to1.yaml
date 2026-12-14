@@ -1,0 +1,70 @@
+# In-use efficiency of a custom pinless/free-pin 59:1 three-disc cycloid actuator (NASA rover steering)
+source_class: paper   # ASME IDETC 2018 conference paper with measured data
+title: "Cycloidal Geartrain In-Use Efficiency Study"
+authors: "L. C. Farrell, J. Holley, W. Bluethmann, M. K. O'Malley (NASA JSC / Rice University)"
+venue: "ASME IDETC/CIE 2018, paper DETC2018-85275"
+url: https://mahilab.rice.edu/sites/default/files/publications/Farrell2018IDETC.pdf
+accessed: 2026-11-08
+retrieved_by: claude
+geometry:
+  ratio: {number: 59, unit: "-", condition: "cycloid stage; followed by a separate 5:1 output gear in the vehicle"}
+  number_of_discs: {number: 3, unit: "-", condition: "phased 120 deg"}
+  disc_plate_thickness_total: {number: 23.8, unit: mm, condition: "'necessary plate thickness of 2.38 cm (0.9375 in)', split across three plates"}
+  ring_pins: {value: "free pins inserted in the housing (no needle rollers); output pins run through all three plates; no rolling elements at pin contacts"}
+  pin_diameter: {value: "not stated"}
+  eccentricity: {value: "not stated"}
+  actuator_mass: {number: 2.5, unit: kg, condition: "cycloid actuator incl. all housing components; comparable harmonic drive quoted as 5.1 kg"}
+  motor: {value: "Parker frameless kit motor K089200-7Y; continuous 4.3 A rms, peak 15 A rms; tested to ~6 A rms (supply limit)"}
+lubricant: {value: "Lucas Oil Red 'N' Tacky grease, viscosity index 86 min"}
+test_method: |
+  Actuator on Futek TF600 load cell, Magtrol HB-1750 hysteresis brake through a 36:1 chain speed-up. Input power from HV
+  supply V and I; cycloid efficiency obtained by removing motor losses using the Parker motor efficiency map (lookup on speed
+  and rms current) and IGBT losses (12 kHz) -> the cycloid efficiency is INFERRED, not measured with an input torque sensor.
+  Efficiency cycle: 8 velocity steps of 0.25 rad/s, 5 torque levels each; after >100 h break-in and again after 300 h.
+values:
+  efficiency_table:   # digitised by claude from Fig. 8 (bars: average of three efficiency profiles); reading uncertainty about +/-0.01
+    columns: [output_torque_Nm, output_velocity_rad_s, eta]
+    rows:
+      - [2, 0.2, 0.22]
+      - [2, 1.0, 0.22]
+      - [2, 2.0, 0.24]
+      - [14, 0.2, 0.50]
+      - [14, 0.5, 0.35]
+      - [14, 1.0, 0.45]
+      - [14, 2.0, 0.51]
+      - [49, 0.2, 0.56]
+      - [49, 0.5, 0.635]
+      - [49, 1.0, 0.675]
+      - [49, 2.0, 0.695]
+      - [87, 0.2, 0.675]
+      - [87, 0.5, 0.725]
+      - [87, 1.0, 0.74]
+      - [87, 2.0, 0.76]
+      - [175, 0.2, 0.775]
+      - [175, 0.5, 0.795]
+      - [175, 1.0, 0.80]
+      - [175, 1.5, 0.80]
+      - [175, 1.7, 0.78]
+  efficiency_vs_fraction_of_max_torque:   # Fig. 9 cycloid curve, digitised
+    columns: [fraction_of_max_torque, eta_cycloid]
+    rows: [[0.01, 0.22], [0.08, 0.465], [0.29, 0.66], [0.50, 0.737], [1.0, 0.79]]
+  harmonic_drive_comparison:   # Fig. 9, CSF-45-50-2UH-LW catalog curve as plotted by the authors (manufacturer data, not measured here)
+    columns: [fraction_of_max_torque, eta_harmonic]
+    rows: [[0.1, 0.34], [0.2, 0.495], [0.3, 0.585], [0.4, 0.645], [0.5, 0.675], [0.7, 0.727], [1.0, 0.75]]
+  efficiency_max_stated: {number: 81, unit: "%", condition: "conclusion, steady state after break-in"}
+  break_in: {value: "efficiency rose roughly linearly over the first ~7 h of duty-cycle testing (high-torque reverse case); further rise over first 30 min of each day (grease warm-up)"}
+  design_requirement_stall: {number: 2440, unit: N*m, condition: "required actuator stall output (1800 ft-lb); speed 1.57 rad/s at 1626 N*m. Ambiguous whether at the cycloid output or after the 5:1 stage - design target, not a test result"}
+notes: |
+  Second independent cycloid dataset, very different regime from Vasic 2025: custom pinless/free-pin design, high ratio
+  (59:1), low output speed (0.2-2 rad/s), grease, and a strong load dependence (22% at ~1% load to ~80% at the top tested
+  torque). Useful as a lower bound for sliding-contact cycloids and for the light-load efficiency collapse. Limits: no pin
+  diameter, eccentricity, lobe count or pitch radius given; cycloid efficiency inferred via a motor map (authors claim the map
+  matched a sister motor within 5%); bar values digitised from a raster figure (+/-0.01); the top-torque test point (175 N*m)
+  is well below the 2440 N*m design stall, so 'fraction of maximum torque' in Fig. 9 is relative to the tested maximum,
+  not the rating (unverified). Tables 1 and 2 (duty cycles) were not legible in the extracted text. Confidence: medium.
+raw_quotes:
+  - "achieves a maximum efficiency of 81%"
+  - "Efficiency depends heavily on torque, and slightly on speed."
+  - "the cycloid presented in this work is 2.5 kg including all housing components"
+  - "greased with Lucas Oil Red'N'Tacky"
+  - "necessary plate thickness of 2.38 cm (0.9375 in)"

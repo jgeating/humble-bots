@@ -1,0 +1,81 @@
+# The owner's "origami paper": 19 mm PCB-stator axial-flux PM motor
+source_class: paper   # arXiv preprint of an ECCE 2025 paper; prototype data in Table II are presented as the authors' motor
+title: "High Torque Density PCB Axial Flux Permanent Magnet Motor for Micro Robots"
+authors: "Jianren Wang, Quanting Xie, Jie Han, Yang Zhang, Christopher G. Atkeson, Abhinav Gupta, Deepak Pathak, Yonatan Bisk (CMU Robotics Institute; Microbot Motor Inc., Suzhou)"
+venue: "arXiv:2509.23561v2 (ECCE 2025 per the request; venue not re-checked)"
+url: https://arxiv.org/html/2509.23561v2
+accessed: 2026-11-08
+retrieved_by: claude
+measurement_status_legend: "M = stated as measured; S = simulated (Ansys Maxwell/Fluent); D = design/spec (Table I); U = Table II value, not explicitly labelled measured or simulated (prototype spec sheet)"
+values:
+  # --- geometry / construction (Table I unless noted)
+  outer_diameter: {number: 19, unit: mm, status: D}
+  inner_diameter: {number: 7.0, unit: mm, status: D}
+  stator_axial_length: {number: 6.0, unit: mm, status: D, condition: "Table I 'Axial length of PCB stator'; abstract/conclusion say package 'only 5mm thick' -> DISAGREEMENT recorded"}
+  package_thickness: {number: 5, unit: mm, status: D, condition: "abstract"}
+  air_gap_axial: {number: 0.25, unit: mm, status: D}
+  pole_pairs: {number: 5, unit: "-", status: D}
+  virtual_slots: {number: 9, unit: "-", status: D}
+  pcb_layers_total: {number: 48, unit: "-", status: D, condition: "four 12-layer HDI modules stacked"}
+  thickness_per_layer: {number: 0.06, unit: mm, status: D, condition: "per PCB layer (copper + dielectric split not given)"}
+  trace_width: {number: 0.36, unit: mm, status: D}
+  turns_per_coil_series_pcbs: {number: 3, unit: "-", status: D, condition: "'Turns of coil / Number of PCBs connected in series'"}
+  parallel_branches: {number: 2, unit: "-", status: D}
+  copper_fill_factor: {number: 45, unit: "%", status: D, condition: "Table I '>= 45%'; abstract 'record 45%'; measurement method / definition (area basis) not given"}
+  copper_thickness: {value: "not stated"}
+  magnet_grade_size: {value: "not stated; magnets 'thermally stable up to 180 C'"}
+  stator_core: {value: "AMBIGUOUS: 'steel core' (Sec. II) vs 'soft magnetic composite' (Fig. 9 caption); simulation used a 2.4 T high-saturation material"}
+  nominal_voltage: {number: "24-48", unit: V, status: D}
+  # --- electrical / torque (Table II 'Ours' column)
+  mass_with_gear: {number: 25, unit: g, status: U, condition: "row 'Mass w. gear (gram)' - motor WITH a gearbox; gear ratio not given; motor-only mass not given"}
+  no_load_speed: {number: 5000, unit: rpm, status: U}
+  nominal_speed: {number: 2000, unit: rpm, status: U}
+  nominal_torque_cold: {number: 30.7, unit: mN*m, status: U, condition: "Table II '30.7 (Cold)'; the same 30.7 mN*m also appears as the SIMULATED output at 2000 rpm (Fig. 6)"}
+  nominal_torque_hot: {number: 21.5, unit: mN*m, status: U}
+  nominal_current: {number: 0.96, unit: A, status: U}
+  stall_torque: {number: 158, unit: mN*m, status: U}
+  continuous_stall_torque: {number: 23.4, unit: mN*m, status: U}
+  stall_current: {number: 5.95, unit: A, status: U}
+  continuous_stall_current: {number: 0.86, unit: A, status: U}
+  terminal_resistance: {number: 4.70, unit: Ohm, status: U, condition: "terminal (line-line); temperature NOT stated; phase R = 2.35 Ohm if star"}
+  resistance_unbalance: {number: 2, unit: "%", status: U, condition: "<= 2%"}
+  terminal_inductance: {number: 3, unit: mH, status: U}
+  torque_constant: {number: 32.0, unit: mN*m/A, status: U, condition: "current convention not stated (Maxon-style table -> likely DC/terminal current)"}
+  speed_constant: {number: 298, unit: rpm/V, status: U}
+  rotor_inertia: {number: 1.3, unit: g*cm^2, status: U}
+  cogging_torque: {number: 2, unit: mN*m, status: U, condition: "<= 2; text calls the cogging result 'simulated'"}
+  max_efficiency: {number: 60, unit: "%", status: U, condition: "Table II; Fig. 11 measured curves at 25% duty (12 V effective) - curve values not digitised"}
+  stall_torque_density_hot: {number: 5.32, unit: N*m/cm^3, status: U, condition: "volume basis not stated (paper does not define it)"}
+  torque_ripple: {number: 6, unit: "%", status: S, condition: "< 6% at 2000 rpm"}
+  # --- back-EMF and thermal
+  back_emf_peak_3000rpm_simulated: {number: 9.97, unit: V, status: S}
+  back_emf_peak_3000rpm_measured: {number: 9.48, unit: V, status: M, condition: "'within 5% of the simulated value'; line vs phase not stated"}
+  peak_temperature_stall_8W_simulated: {number: 143, unit: C, status: S, condition: "Ansys Fluent steady state"}
+  peak_temperature_stall_8W_measured: {number: 148, unit: C, status: M, condition: "IR thermal camera, stall, 8 W dissipation; ambient and mounting not stated"}
+  insulation_rating: {number: 200, unit: C, status: D}
+  test_conditions: {value: "hysteresis dynamometer + prime mover + controller + V/I instruments (models not given); 48 V supply at 25% duty = 12 V effective"}
+derived_by_claude:   # NOT in the paper - computed for comparison, convention-dependent
+  Km_terminal_convention: {number: 0.0148, unit: N*m/sqrt(W), formula: "Kt/sqrt(R_terminal) = 0.032/sqrt(4.70); valid only if Kt is per terminal DC current with two phases conducting (Maxon convention); temperature unknown"}
+  thermal_resistance_stall: {number: 15.5, unit: K/W, formula: "(148 C - ~24 C assumed ambient)/8 W; ambient assumed, so UNVERIFIED"}
+internal_inconsistencies:
+  - "Stack thickness 5 mm (abstract) vs 6.0 mm (Table I)."
+  - "Stall torque / Kt = 158/32.0 = 4.94 A, but stall current listed 5.95 A (implies 26.6 mN*m/A)."
+  - "Stall current 5.95 A vs V/R: 24 V/4.70 Ohm = 5.1 A, 48 V/4.70 Ohm = 10.2 A, 12 V/4.70 = 2.55 A -> stall voltage basis unclear."
+  - "Continuous stall torque gain over Maxon: 23.4/20.0 = +17.0%, text states 16.4%."
+  - "Nominal torque cold 30.7 equals the simulated 2000 rpm output, so the 'cold' value may be simulated."
+  - "Core material: steel vs SMC."
+notes: |
+  Extracted from the arXiv HTML full text (two passes: structured extraction, then verbatim quotes of Tables I and II).
+  Only TWO numbers are explicitly called measured in the text: back-EMF 9.48 V at 3000 rpm and the 148 C IR peak at 8 W
+  stall. Table II is a datasheet-style comparison against a Maxon motor (Maxon values presumably catalogue) and does not say
+  which entries were measured; Fig. 11 shows measured output characteristics at 25% duty but the curve values were not
+  digitised. Mass is 'with gear', so it cannot be used directly as motor mass. The paper is a 19 mm micro-motor, roughly
+  much smaller in diameter, so only fill factor, layer pitch and thermal behaviour transfer. Confidence: medium
+  (preprint; several internal inconsistencies listed above).
+raw_quotes:
+  - "achieves a record 45% copper fill"
+  - "in a package only 5mm thick and 19mm in diameter"
+  - "exhibiting a peak amplitude of approximately 9.48V"
+  - "the measured peak temperature reached 148°C"
+  - "under a 25% duty cycle, corresponding to an effective input voltage of 12V"
+  - "Mass w. gear (gram) 32 25"

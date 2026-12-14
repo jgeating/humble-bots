@@ -1,0 +1,1713 @@
+{
+ "drop": "claude_n_pneumatic-oem_20261213",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-13",
+ "searched": [
+  "ISO 15552 aluminium profile tube barrel price per metre",
+  "Festo DNC profile barrel dimensions corner hole datasheet",
+  "pneumatic cylinder profile tube ISO 15552 buy by the metre",
+  "ISO 15552 aluminium cylinder profile tube bore 32-63 per metre price buy",
+  "pneumatic cylinder barrel extrusion profile ISO 15552 section drawing weight kg/m",
+  "Festo DNC-40 barrel profile mass per metre drawing pdf",
+  "aluminum cylinder tube ISO 15552 DSBC supplier price per meter 6063 T5"
+ ],
+ "blocked": [
+  "first attempt, session network (since allowed): https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/EN_GB/532762.pdf: proxy 403, host not in session network allowlist",
+  "first attempt, session network (since allowed): www.festo.com: DNS failure, not in session allowlist",
+  "first attempt, session network (since allowed): www.chalcoaluminum.com: DNS failure, not in session allowlist",
+  "first attempt, session network (since allowed): pdf.directindustry.com: DNS failure, not in session allowlist",
+  "https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/EN_US/163338.pdf and Documentation/2014/EN/DNC_EN.PDF: curl exit 000 (TLS handshake fails, unknown CA via proxy, even with proxy CA bundle); not an HTTP refusal, recorded as unreachable, not retried",
+  "https://pdf.directindustry.com/pdf/inometa/cylinder-tubes/194881-998598.html: HTTP 403 to curl",
+  "https://mecafluid.eu/en/catalog/profile-barrel-cylinder-alum-iso15552: HTTP 403 to curl",
+  "https://www.camozzi.com/: HTTP 403 to curl",
+  "https://www.parker.com/: HTTP 403 to curl",
+  "https://www.stuermer-machines.com/...21573322157363/: 404 (search hit, page gone)"
+ ],
+ "leads": [
+  {
+   "name": "Festo DNC/DNCB datasheets (163398, 532762, 163406 ...)",
+   "url": "https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/EN_GB/532762.pdf",
+   "why_not_ingested": "host not allowed in this session"
+  },
+  {
+   "name": "Chalco pneumatic cylinder tube table (32-200 bore, 6063-T5/6061-T6)",
+   "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+   "why_not_ingested": "host not allowed"
+  },
+  {
+   "name": "Festo DNC datasheets / DNC_EN.PDF catalogue (ftp.festo.com)",
+   "url": "https://ftp.festo.com/public/PNEUMATIC/SOFTWARE_SERVICE/DataSheet/EN_US/163338.pdf",
+   "why_not_ingested": "curl TLS failure through proxy; finished cylinders anyway, no barrel section/mass"
+  },
+  {
+   "name": "SMC, Airtac, Metal Work, Univer, Mindman, Bimba, Norgren homepages (HTTP 200)",
+   "url": "https://www.smcusa.com/",
+   "why_not_ingested": "budget; OEMs publish finished cylinders, not bare barrel section or price"
+  },
+  {
+   "name": "Alibaba cylinder tube listings (hxalu, per tonne USD 2090-2990, MOQ 1 t)",
+   "url": "https://hxalu.en.alibaba.com/product/60763994545-803276569/6063t5_Anodized_Pipe_Rod_Aluminum_Tube.html",
+   "why_not_ingested": "round tube, no corner bores; belongs to pneumatic-tube-cn / marketplaces"
+  },
+  {
+   "name": "Chalco blog size tables (round, other types)",
+   "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder/",
+   "why_not_ingested": "round tubes and guided/slide types; no corner-bore sizes read"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "pneumatic-oem",
+   "queries": [
+    "ISO 15552 aluminium profile tube barrel price per metre",
+    "Festo DNC profile barrel dimensions corner hole datasheet",
+    "pneumatic cylinder profile tube ISO 15552 buy by the metre",
+    "ISO 15552 aluminium cylinder profile tube bore 32-63 per metre price buy",
+    "pneumatic cylinder barrel extrusion profile ISO 15552 section drawing weight kg/m",
+    "Festo DNC-40 barrel profile mass per metre drawing pdf",
+    "aluminum cylinder tube ISO 15552 DSBC supplier price per meter 6063 T5"
+   ],
+   "pages_read": 3,
+   "new_records": 23,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Only Chalco published section tables (outer, bore, corner hole d). No OEM (Festo, SMC, Airtac, Metal Work etc.) sells bare barrel or shows tube mass/price; Camozzi/Parker/Mecafluid/DirectIndustry 403, ftp.festo.com unreachable. No prices or mass found; Chalco is RFQ, MOQ 500 kg."
+  }
+ ],
+ "records": [
+  {
+   "id": "chalco_dnc_32",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 44,
+   "outer_h_mm": 44,
+   "bore_mm": 32,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.1,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=32, E=44x44, A=32.5x32.5, T=8.2, 4-d1=5.1. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=8.2) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_40",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 51,
+   "outer_h_mm": 51,
+   "bore_mm": 40,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.1,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=40, E=51x51, A=38x38, T=11, 4-d1=5.1. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=11) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_50",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 64,
+   "outer_h_mm": 64,
+   "bore_mm": 50,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 6.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=50, E=64x64, A=46.5x46.5, T=17, 4-d1=6.7. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=17) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_63",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 75,
+   "outer_h_mm": 75,
+   "bore_mm": 63,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 6.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=63, E=75x75, A=56.5x56.5, T=26, 4-d1=6.7. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=26) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_80",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 93,
+   "outer_h_mm": 93,
+   "bore_mm": 80,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=80, E=93x93, A=72x72, T=28, 4-d1=8.7. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=28) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_100",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 111,
+   "outer_h_mm": 111,
+   "bore_mm": 100,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=100, E=111x111, A=89x89, T=35, 4-d1=8.7. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=35) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_dnc_125",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco DNC square cylinder tube, bore 125",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 15552 (page: DNC type, ISO-compatible)",
+   "outer_w_mm": 134,
+   "outer_h_mm": 134,
+   "bore_mm": 125,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 10.3,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "not_in_published_ISO15552_check"
+   ],
+   "notes": "Table 'DNC square cylinder tube' columns d,E,A,T,4-Phi d1: d=125, E=134x134, A=110x110, T=55, 4-d1=10.3. Column legends not defined on page; E read as outer square, A as bore-bounding square, T (=55) unexplained. Sold as profile tube, corner holes are the 4 tie-rod bores; thread/tap-ready not stated."
+  },
+  {
+   "id": "chalco_si_32",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 55.3,
+   "outer_h_mm": 55.3,
+   "bore_mm": 32,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S",
+    "check:D=32 equals bore, likely typo vs SU row 36.5"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=32, D=Phi32, T=32.5x32.5, S=55.3x55.3, E=10, 4-d=5.2. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_si_40",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 65.0,
+   "outer_h_mm": 65.0,
+   "bore_mm": 40,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=40, D=Phi44.5, T=38x38, S=65x65, E=10, 4-d=5.2. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_si_50",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 81.8,
+   "outer_h_mm": 81.8,
+   "bore_mm": 50,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 7.4,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=50, D=Phi55.3, T=46.5x46.5, S=81.8x81.8, E=12, 4-d=7.4. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_si_63",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 93.5,
+   "outer_h_mm": 93.5,
+   "bore_mm": 63,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 6.8,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=63, D=Phi68, T=56.5x56.5, S=93.5x93.5, E=12, 4-d=6.8. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_si_80",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0,
+   "bore_mm": 80,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=80, D=Phi85.8, T=72x72, S=117x117, E=14, 4-d=8.7. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_si_100",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 145.0,
+   "outer_h_mm": 145.0,
+   "bore_mm": 100,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=100, D=Phi106, T=89x89, S=145x145, E=15, 4-d=8.7. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_32",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 55.3,
+   "outer_h_mm": 55.3,
+   "bore_mm": 32,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=32, D=Phi36.5, T=33x33, S=55.3x55.3, E=10, 4-d=5.2. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_40",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 65.0,
+   "outer_h_mm": 65.0,
+   "bore_mm": 40,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=40, D=Phi44.5, T=37x37, S=65x65, E=10, 4-d=5.2. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_50",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 81.8,
+   "outer_h_mm": 81.8,
+   "bore_mm": 50,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=50, D=Phi55.3, T=47x47, S=81.8x81.8, E=12, 4-d=5.2. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_63",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 93.5,
+   "outer_h_mm": 93.5,
+   "bore_mm": 63,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 6.8,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=63, D=Phi68, T=56x56, S=93.5x93.5, E=12, 4-d=6.8. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_80",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0,
+   "bore_mm": 80,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=80, D=Phi85.8, T=70x70, S=117x117, E=14, 4-d=8.7. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_su_100",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 145.0,
+   "outer_h_mm": 145.0,
+   "bore_mm": 100,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "from_table:outer_w_mm=S"
+   ],
+   "notes": "Table 'Mickey mouse' columns Series,d,D,T,S,E,4-d: d=100, D=Phi106, T=84x84, S=145x145, E=15, 4-d=8.7. S read as outer square, T as inner square, D and E unexplained. Page says SI and SU series are supplied. Corner hole thread not stated."
+  },
+  {
+   "id": "chalco_compact_12",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco compact cylinder tube, bore 12",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 25,
+   "outer_h_mm": 25,
+   "bore_mm": 12,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 3.6,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "standard_not_stated"
+   ],
+   "notes": "Table 'Compact cylinder' columns d,4-d1,E,T,F: d=12, 4-d1=3.6, E=25, T=15.5, F=None. E read as outer square; T, F unexplained. Standard not stated by page."
+  },
+  {
+   "id": "chalco_compact_16",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco compact cylinder tube, bore 16",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 29,
+   "outer_h_mm": 29,
+   "bore_mm": 16,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 3.6,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "standard_not_stated"
+   ],
+   "notes": "Table 'Compact cylinder' columns d,4-d1,E,T,F: d=16, 4-d1=3.6, E=29, T=20, F=7. E read as outer square; T, F unexplained. Standard not stated by page."
+  },
+  {
+   "id": "chalco_compact_20",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco compact cylinder tube, bore 20",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 36,
+   "outer_h_mm": 36,
+   "bore_mm": 20,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.5,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "standard_not_stated"
+   ],
+   "notes": "Table 'Compact cylinder' columns d,4-d1,E,T,F: d=20, 4-d1=5.5, E=36, T=25.5, F=11. E read as outer square; T, F unexplained. Standard not stated by page."
+  },
+  {
+   "id": "chalco_compact_25",
+   "supplier": "Chalco Aluminum",
+   "maker": "Chalco Aluminum",
+   "part_number": null,
+   "name": "Chalco compact cylinder tube, bore 25",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 40,
+   "outer_h_mm": 40,
+   "bore_mm": 25,
+   "bore_shape": "round",
+   "inner_w_mm": null,
+   "inner_h_mm": null,
+   "wall_mm": null,
+   "corner_hole_d_mm": 5.6,
+   "corner_holes": 4,
+   "corner_thread": null,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": null,
+   "alloy": "6063 or 6061",
+   "temper": "T5/T6/T6511/T832 (page-wide, not per size)",
+   "area_mm2": null,
+   "mass_kg_m": null,
+   "Ix_mm4": null,
+   "Iy_mm4": null,
+   "Wx_mm3": null,
+   "Wy_mm3": null,
+   "bore_finish": "anodized (natural/hard), bore tol H9-H11",
+   "lengths_mm": [
+    1000,
+    3000
+   ],
+   "cut_to_length": true,
+   "price_usd_m": null,
+   "price_orig": null,
+   "price_currency_orig": null,
+   "price_unit": "per_m",
+   "price_date": "2026-12-13",
+   "purchase_route": "rfq",
+   "moq": 500,
+   "moq_unit": "kg",
+   "ship_region": [
+    "CN",
+    "worldwide"
+   ],
+   "drawing": null,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_d_mm": 0,
+    "moq": 0,
+    "lengths_mm": 0
+   },
+   "flags": [
+    "no_price",
+    "rfq_only",
+    "column_meaning_inferred",
+    "standard_not_stated"
+   ],
+   "notes": "Table 'Compact cylinder' columns d,4-d1,E,T,F: d=25, 4-d1=5.6, E=40, T=28, F=11. E read as outer square; T, F unexplained. Standard not stated by page."
+  }
+ ]
+}

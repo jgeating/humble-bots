@@ -1,0 +1,1377 @@
+{
+ "drop": "claude_lineage_vendors",
+ "kind": "lineage",
+ "author": "claude (subagent, lineage vendors sweep)",
+ "date": "2026-11-26",
+ "method": "One entry per brand in data/actuators.json (HighTorque and HighTorque Robotics merged; vendor keys match lineage._vkey). Sources: Chinese IPO prospectuses and annual reports (registry), official sites, WRC/ITES exhibitor records and brochures, government pages, funding news (36Kr, CLS, Jiemian, Yicai). Search in Chinese for CN brands. made_in is null unless a source names where the product is built; HQ or office addresses are never used as factory cities. 'confidence' grades made_in when made_in is set, otherwise the role. English legal names marked '(translation)' are ours, not registered. Product-level evidence reused from drop claude_lineage_products is cited by its URLs and named in the detail.",
+ "schema_extensions": {
+  "designs_own": "vendor field: true if the brand designs its own product (independent of who builds it), null if unknown",
+  "company_relation": "link field: same_company_two_brands | spin_out_team | oem_supply_suspected | oem_supply_direction_unknown | founder_alumni | team_alumni | same_incubator_backer | incubated_by | investor_maker | parent_subsidiary | partner | unclear",
+  "relation=corporate_only": "proposed relation value for company links with no product overlap (investors, alumni, incubators, parents); lineage.py does not group on it",
+  "vendor:<name> not in base": "T-MOTOR, Dreame, XPeng, AgiBot, Linkerbot, LG Electronics, Harmonic Drive Systems, Stabilus appear as link members only"
+ },
+ "vendors": [
+  {
+   "vendor": "CubeMars",
+   "legal_entity": "Nanchang Kude Intelligent Technology Co., Ltd. (sales entity); maker: Nanchang Sanrui Intelligence Technology Co., Ltd. (T-MOTOR)",
+   "legal_entity_local": "南昌酷德智能科技有限公司（销售主体）；制造：南昌三瑞智能科技股份有限公司",
+   "hq": "Nanchang, Jiangxi, CN",
+   "made_in": "Nanchang, Jiangxi, CN (Sanrui plant, 天祥北大道888号, Nanchang High-tech Zone)",
+   "made_in_basis": "Sanrui IPO prospectus: Nanchang Kude is a wholly owned subsidiary 'mainly responsible for robot power-system sales'; Sanrui self-produces its motors and robot modules (自产量 reported) at its 天祥北大道888号 plant (moved there May 2022); ODM buying is only for ESCs and propellers. CubeMars WRC 2026 brochure shows the Sanrui 智造工厂 (120 mu) in its org chart.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202505301681862972_1.PDF",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721160403000302_20260721160403A212.pdf",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.ethercat.org/en/members/members_08C827BF564D4330B816F557AFC770F1.htm",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "CubeMars is Sanrui's own robot brand (since 2018), the same company as T-MOTOR, not a white label. CubeMars calls itself T-MOTOR's 'sister brand'; the prospectus shows both are Sanrui brands. R&D partly in wholly owned 杭州酷铂智能科技有限公司 (Hangzhou); EtherCAT lists 'Hangzhou CubeMars Intelligent Technology' as a Sanrui subsidiary, possibly the same entity."
+  },
+  {
+   "vendor": "DAMIAO",
+   "legal_entity": "Shenzhen DAMIAO Technology Co., Ltd.",
+   "legal_entity_local": "深圳市达妙科技有限公司",
+   "hq": "Shenzhen, Guangdong, CN (Nanshan, 大学城创业园 409, an incubator office)",
+   "made_in": null,
+   "made_in_basis": "No plant named anywhere found; the only address is an incubator office room.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/list_339/550.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Founded 2019 'by DJI Innovation's former engineer' (WRC 2026 exhibitor profile). Sells under its own brand and the mdmbot.com store. HexFellow's 4342P sits on a DAMIAO DM-J4340 body (see links)."
+  },
+  {
+   "vendor": "DEEP Robotics",
+   "legal_entity": "DEEP Robotics (云深处科技), Hangzhou; full registered name not captured",
+   "legal_entity_local": "云深处科技",
+   "hq": "Hangzhou, Zhejiang, CN",
+   "made_in": null,
+   "made_in_basis": "J60 is described by DEEP Robotics as its own integrated joint, in volume use on Lite3. One secondary page reports a Deqing (Huzhou) 'production HQ base' for 20,000 quadrupeds a year; nothing names where joints are built.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://deeprobotics.cn/en/wap/j60.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://caifuhao.eastmoney.com/news/20251010143652575473080",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://finance.ifeng.com/c/8xM9NjTd0L9",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "IPO filed on the STAR market (2026). Reported suppliers: 国茂股份 (reducers), 绿的谐波, 江苏雷利 (motors and actuators); which parts of the J60 they supply is not stated."
+  },
+  {
+   "vendor": "DJI",
+   "legal_entity": "SZ DJI Technology Co., Ltd.",
+   "legal_entity_local": "深圳市大疆创新科技有限公司",
+   "hq": "Shenzhen, Guangdong, CN",
+   "made_in": "Shenzhen (Bao'an), Guangdong, CN (company level)",
+   "made_in_basis": "A DJI vice-president (Fortune 2017): no OEM factories, all products built in DJI's own Bao'an plants; a 2025 guide repeats own-factory production. Nothing specific to the GM6020 motor.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://zju-helloworld.github.io/Wiki/%E7%BB%84%E4%BB%B6%E8%AF%B4%E6%98%8E/%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%80%9A%E7%94%A8%E7%BB%84%E4%BB%B6/%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8/%E7%94%B5%E6%9C%BA%E8%AE%BE%E5%A4%87%E7%BB%84%E4%BB%B6.assets/RM%20GM6020%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://fortune.com/2017/05/27/the-worlds-best-consumer-drones-arent-just-made-in-china-theyre-designed-and-developed-there-too/",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.slashgear.com/2242642/who-owns-dji-where-drones-made/",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "GM6020 manual: DJI and RoboMaster are trademarks of 深圳市大疆创新科技有限公司 and affiliates. DJI alumni founded DAMIAO; DJI's founding backer Li Zexiang incubated Direct Drive Tech (see links)."
+  },
+  {
+   "vendor": "Daran",
+   "legal_entity": "Zhuhai Daran Robotics Science and Technology Co., Ltd.",
+   "legal_entity_local": null,
+   "hq": "Zhuhai, Guangdong, CN",
+   "made_in": null,
+   "made_in_basis": "Exhibitor profile says Daran does 'research, development, production, and sales'; no plant named.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://global.iteschina.com/en/exhibitor-list/details/11082",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Brand DrEmpower (HSA harmonic, PDA planetary, HCA hollow). PDA-09/17 bodies match SteadyWin GIM8108-9/8115-9 drawings (see links), so Daran may buy SteadyWin bodies. Chinese registered name not found."
+  },
+  {
+   "vendor": "Direct Drive Tech",
+   "legal_entity": "Benmo Power (Beijing) Technology Co., Ltd. (translation; brand Direct Drive Tech / 本末科技)",
+   "legal_entity_local": "本末动力（北京）科技股份有限公司",
+   "hq": "Beijing, CN (registered seat moved from Dongguan in 2025)",
+   "made_in": "Dongguan (Songshan Lake), Guangdong, CN",
+   "made_in_basis": "Yicai: production scaled up at the Songshan Lake (Dongguan) industrial base; founded 2020 at the XbotPark incubator, Songshan Lake. Plant ownership and any contract assembly not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.yicai.com/news/103263831.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://finance.ifeng.com/c/8wfDxHsWJG5",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://wap.stockstar.com/detail/RB2026092100001016",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://finance.ifeng.com/c/8wVGANByADR",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "HKEX-listed Sep 2026. Name conflict: stockstar/ifeng quote 本末动力（北京）科技股份有限公司, another ifeng piece writes 本末科技（北京）科技股份有限公司. 2025 shipments about 8.5 M modules (mostly consumer robots)."
+  },
+  {
+   "vendor": "ENCOS",
+   "legal_entity": "Nanjing ENCOS Intelligent Technology Co., Ltd.",
+   "legal_entity_local": "南京因克斯智能科技有限公司",
+   "hq": "Nanjing, Jiangsu, CN",
+   "made_in": null,
+   "made_in_basis": "Funding coverage credits 'self-developed products and self-built production lines' (自建产线) with no plant location.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.encos.cn/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.stcn.com/article/detail/3553711.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://news.pedaily.cn/202609/569015.shtml",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Founded 2022, core team from Nanjing University of Aeronautics and Astronautics. >100k joints shipped in 2026. EC-A8112 matches a Motorevo PA81 (see links)."
+  },
+  {
+   "vendor": "EYOU",
+   "legal_entity": "Shanghai Yiyou Intelligent Control Technology Co., Ltd. (translation; brand EYOU / 意优科技)",
+   "legal_entity_local": "上海意优智控科技有限公司",
+   "hq": "Shanghai (Zhangjiang Robot Valley, Pudong) and Wuxi, CN",
+   "made_in": "Shanghai (Zhangjiang, Pudong) and Wuxi, Jiangsu, CN",
+   "made_in_basis": "Pudong government: EYOU's automated joint line started in Zhangjiang in Jan 2026 (100k/yr). CLS: Wuxi handles scaled joint manufacturing; Shanghai + Wuxi capacity 300k/yr. A Hefei plant (Nov 2026) builds arms, not joints.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://english.pudong.gov.cn/2026-01/29/c_1157935.htm",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.cls.cn/detail/2268923",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://m.tech.china.com/articles/20261113/202611131978205.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Founded 2018; own FOC driver chip; 95k joints sold in 2025. WRC brochure addresses: 无锡市锡山区先锋中路6号 and 上海市浦东新区秀浦路2388号张江机器人谷. LinkDynamics store pages link EYOU manuals (noted under LinkDynamics, no link drawn)."
+  },
+  {
+   "vendor": "Feetech",
+   "legal_entity": "Shenzhen Feetech RC Model Co., Ltd.",
+   "legal_entity_local": "深圳飞特模型有限公司",
+   "hq": "Shenzhen (Longgang, Henggang), Guangdong, CN",
+   "made_in": "Shenzhen (Longgang, Henggang), Guangdong, CN",
+   "made_in_basis": "Own website: founded 2011, located in Henggang, Longgang; 'nearly 8,000 m2 of standardized production floor'; datasheets carry the same address (六约埔厦路60号).",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.feetech.cn/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://pages.switch-science.com/comparison/files/feetech/serial-sts/STS3020_datasheet.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": ""
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "legal_entity": "HEBI Robotics (registered entity name not captured)",
+   "legal_entity_local": null,
+   "hq": "Pittsburgh, PA, US",
+   "made_in": "Pittsburgh, PA, US (final assembly)",
+   "made_in_basis": "Pittsburgh Technology Council: 'Final assembly happens in Pittsburgh'; Kollmorgen case study credits HEBI's US-based manufacturing. Component origin not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.pghtech.org/news-and-publications/HEBI",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.kollmorgen.com/en-us/case-studies/achieving-precision-and-higher-payloads-compact-robotic-actuators",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "The Kollmorgen case study implies Kollmorgen supplies HEBI parts (motors); not an actuator white label."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "legal_entity": "Harmonic Drive LLC (Harmonic Drive group, parent Harmonic Drive Systems Inc., Tokyo)",
+   "legal_entity_local": null,
+   "hq": "Beverly, MA, US",
+   "made_in": null,
+   "made_in_basis": "HD LLC states it designs and manufactures all key actuator components and opened a Beverly MA manufacturing site in 2020; the FHA-C Mini integrated-drive variant was developed in Peabody MA; the parent makes gears in Azumino, Nagano. Which plant builds a given FHA unit is not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/en/company/harmonic-drive-group",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.therobotreport.com/harmonic-drive-opens-new-us-headquarters/",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-hollow-shaft/fha-c",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": ""
+  },
+  {
+   "vendor": "HexFellow",
+   "legal_entity": null,
+   "legal_entity_local": null,
+   "hq": null,
+   "made_in": null,
+   "made_in_basis": "No company name, address or plant found; the manual says the HEX43xx series was 'developed by HexFellow specifically for the embodied robotics industry'.",
+   "role": "unknown",
+   "designs_own": null,
+   "sources": [
+    {
+     "url": "https://rcdrone.top/cdn/shop/files/hexfellow-hexmotor-4310-motor-user-manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "4342P shares the DAMIAO DM-J4340 body with its own CAN-FD driver and encoders (see links), so HexFellow may be a driver/firmware house on a DAMIAO platform."
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "legal_entity": "Guangzhou Gaoqing Electromechanical Technology Co., Ltd. (translation; trades as High Torque Robotics)",
+   "legal_entity_local": "广州高擎机电科技有限公司",
+   "hq": "Guangzhou (Tianhe), Guangdong, CN",
+   "made_in": null,
+   "made_in_basis": "Website footer gives a Tianhe office (Sino-Ocean Creative Park, 3 Tongdong East Rd); WRC profile claims in-house reducers, motors, FOC drives; no plant named.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.hightorque.cn/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/list_339/417.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Covers both base spellings 'HighTorque' and 'HighTorque Robotics'. Founded 2022; also builds Mini Pi / Hi humanoids."
+  },
+  {
+   "vendor": "JUXIE Intelligent",
+   "legal_entity": "Wuxi Juxie Intelligent Drive Technology Co., Ltd. (translation)",
+   "legal_entity_local": "无锡巨蟹智能驱动科技有限公司",
+   "hq": "Wuxi, Jiangsu, CN",
+   "made_in": null,
+   "made_in_basis": "Own brochure: 10,000 m2 R&D and manufacturing base with CNC machining and Zeiss inspection; in-house production of harmonic reducers, low-voltage drives, encoders and force sensors. Base address not printed.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/11/巨蟹智能驱动科技有限公司人形机器人组件产品手册_20250711105728A058.pdf",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://stock.stockstar.com/IG2026101200010421.shtml",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "A+ round >100 M CNY (Oct 2026)."
+  },
+  {
+   "vendor": "Jiangsu Fulling Motor",
+   "legal_entity": "Jiangsu Fulling Motor Technology Co., Ltd.",
+   "legal_entity_local": "江苏富兴电机技术股份有限公司",
+   "hq": "Changzhou, Jiangsu, CN (217 Huanghe West Rd, Xinbei)",
+   "made_in": null,
+   "made_in_basis": "Fulling makes its own stepper/BLDC motors, but who builds its iSVD joint modules (RobStride designs) is not stated.",
+   "role": "unknown",
+   "designs_own": false,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/74_301",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Every iSVD joint page reproduces a RobStride manual (see links, and drop claude_lineage_products). Fulling is either RobStride's contract maker or a reseller under its own part numbers; no statement either way. RobStride's Changzhou subsidiary sits in the same national high-tech district; coincidence until a source says otherwise."
+  },
+  {
+   "vendor": "Kinova",
+   "legal_entity": "Kinova Inc.",
+   "legal_entity_local": null,
+   "hq": "Boisbriand, Quebec, CA",
+   "made_in": "Boisbriand, Quebec, CA",
+   "made_in_basis": "The Robot Report: 'designs, develops, and assembles its products in Canada'; federal grant records fund a new Boisbriand robot factory.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.therobotreport.com/kinova-launches-kima-medical-robotic-arm/",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://search.open.canada.ca/grants/record/ic,033-2020-2021-Q3-813014,current",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.tradecommissioner.gc.ca/en/about-us/success-stories/montreal-robotics-empowers-people.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "KIMA arm and actuators launched June 2026."
+  },
+  {
+   "vendor": "Kunshan Jingyue",
+   "legal_entity": "Kunshan Jingyue Technology Co., Ltd. (translation)",
+   "legal_entity_local": "昆山精越科技有限公司",
+   "hq": "Kunshan, Jiangsu, CN",
+   "made_in": "Kunshan, Jiangsu, CN (复容绿谷具身智能产业园, 晨淞路128-1号3栋4层)",
+   "made_in_basis": "Own website: in-house SEA servo drives and joint modules, 'a production line you can see', moved into this park on 2026-11-16; ISO 9001.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.ksjingyue.com/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "Founded 2019. Same town as LKMTECH's contact address; no link found."
+  },
+  {
+   "vendor": "LKMTECH",
+   "legal_entity": "Shanghai LingKong Technology Co., Ltd. (LK-TECH / LKMTECH)",
+   "legal_entity_local": "上海瓴控科技有限公司",
+   "hq": "Kunshan (Huaqiao), Jiangsu, CN (contact address; company registered in Shanghai)",
+   "made_in": null,
+   "made_in_basis": "Website gives only an office address (昆山市花桥镇金洋路15号创新港B区B8栋2号门4层); says products are self-developed and offers OEM/ODM; no plant named.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/About.aspx?ClassID=22",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Name 'LKMTECH' = Ling Kong Technology + motor (own About page)."
+  },
+  {
+   "vendor": "Leadshine",
+   "legal_entity": "Shenzhen Leadshine Intelligent Control Co., Ltd. (translation; annual report English name China Leadshine Technology Co., Ltd.)",
+   "legal_entity_local": "深圳市雷赛智能控制股份有限公司",
+   "hq": "Shenzhen (Nanshan), Guangdong, CN",
+   "made_in": "Shenzhen (Nanshan, Xili), Guangdong, CN (company level)",
+   "made_in_basis": "2025 annual report lists leased 厂房 only in Xili, Nanshan; joint-module solutions sit in 70 %-owned 上海雷赛机器人科技 (Shanghai); a Dongguan robot subsidiary was set up 2025-05. The HJ harmonic line's own site is not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821462820_1.pdf",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.leadshine.com/robots/joint-modules/hj2-series.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Listed 002979.SZ; building 2 M/yr joint-module capacity (2026 IR record)."
+  },
+  {
+   "vendor": "Lingshu Zhike",
+   "legal_entity": "Lingshu Zhike (Shenzhen) Technology Co., Ltd. (translation)",
+   "legal_entity_local": "灵枢智科（深圳）技术有限公司",
+   "hq": "Shenzhen (Bao'an, office), Guangdong, CN",
+   "made_in": "Jieyang (Jiedong), Guangdong, CN",
+   "made_in_basis": "Own website: 'R&D and production base in Jieyang'; new plant Jiedong Economic Development Zone, old plant Jiedong Pandong hardware park; first smart line in production March 2026, about 10k sets/month.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://lingshuzhike.com/Aboutus.aspx?ClassID=2",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "Founded 2025-03. One product matches RobStride RS00 ratings (spec agreement only; product-level link in drop claude_lineage_products; no vendor link drawn because it states its own plant)."
+  },
+  {
+   "vendor": "LinkDynamics",
+   "legal_entity": null,
+   "legal_entity_local": null,
+   "hq": null,
+   "made_in": null,
+   "made_in_basis": "No company name, address or plant found on reseller pages.",
+   "role": "unknown",
+   "designs_own": null,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/linkdynamics-motor",
+     "kind": "forum",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Logo reads 灵妙动力 per drop claude_lineage_products. Its store pages link EYOU CANable/UART debug manuals, possibly a store template artefact, so no vendor link is drawn; its PA43 drawing matches Motorevo PA43 (see links)."
+  },
+  {
+   "vendor": "MagicLab",
+   "legal_entity": "MagicLab Robot Technology (Wuxi) Co., Ltd. (translation)",
+   "legal_entity_local": "魔法原子机器人科技（无锡）有限公司",
+   "hq": "Wuxi, Jiangsu, CN (registered 江海西路98号, Liangxi)",
+   "made_in": null,
+   "made_in_basis": "Joints are self-developed (90 % in-house hardware). One secondary article says MagicLab shares Dreame's mass-production factory and supply chain; Jiemian reports its robots working in a Dreame factory. No joint plant named.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://pitchhub.36kr.com/project/3612194274161544",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.jiemian.com/article/14082526.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://caifuhao.eastmoney.com/news/20260216214054630768960",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "100 % owned by 魔法工场（无锡）科技有限公司 (36Kr registry card). Incubated by Dreame (追觅); core team from Xiaomi's first CyberDog (铁蛋) project (see links)."
+  },
+  {
+   "vendor": "Motorevo",
+   "legal_entity": "Wuxi Quanzhibo Technology Co., Ltd. (translation; brand Motorevo)",
+   "legal_entity_local": "无锡泉智博科技有限公司",
+   "hq": "Wuxi, Jiangsu, CN",
+   "made_in": "Chongqing, CN",
+   "made_in_basis": "Own WRC exhibitor profile: HQ Wuxi, R&D/marketing Beijing and Shenzhen, 'intelligent manufacturing base in Chongqing' with a full line, one unit every 90 s, up to 1 M/yr.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://wrc.cie.org.cn/list_339/887.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.bjnews.com.cn/detail/1783042730129752.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "Seven rounds in 18 months; strategic makers among shareholders: AgiBot (智元), Linkerbot (灵心巧手), Geely, CRRC (see links)."
+  },
+  {
+   "vendor": "MyActuator",
+   "legal_entity": "Suzhou Micro Actuator Technology Co., Ltd.",
+   "legal_entity_local": "苏州脉塔智能科技有限公司",
+   "hq": "Suzhou, Jiangsu, CN",
+   "made_in": "Suzhou (R&D, small batch) and Dongguan (volume), CN",
+   "made_in_basis": "China.com (2026-06): Suzhou plant for R&D and small batches, Dongguan base for medium/large volume (100k modules/yr planned). An anonymous source also mentions a Changzhou plant.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://m.tech.china.com/articles/20260608/202606081888489.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://myactuator.en.alibaba.com/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Founded 2020."
+  },
+  {
+   "vendor": "PHYBOT",
+   "legal_entity": "PHYBOT (动易科技); registered name not verified",
+   "legal_entity_local": null,
+   "hq": "Guangzhou (Haizhu), Guangdong, CN since 2026-07; R&D in Beijing",
+   "made_in": "Guangzhou (Haizhu), Guangdong, CN",
+   "made_in_basis": "Yangcheng Evening News: Guangzhou 智造中心 opened 2026-02-06 in Haizhu for industrialised delivery; Beijing does R&D.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://news.ycwb.com/ikimvkltjk/content_54222338.htm",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.qbitai.com/2026/01/370277.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Founded 2024-09. A wiki gives 北京动易人工智能科技有限公司 as the legal name (single source, not used). PhyArc = own cycloid joint with own torque motor."
+  },
+  {
+   "vendor": "ROBOTIS",
+   "legal_entity": "ROBOTIS Co., Ltd. (KOSDAQ 108490)",
+   "legal_entity_local": null,
+   "hq": "Seoul (Magok), KR",
+   "made_in": "Seoul (Magok), KR",
+   "made_in_basis": "Herald: domestic Magok factory, about 300k actuators/yr; Asia Economy (2022): gear reducers produced domestically. An Uzbekistan plant is being built (target about 5 M actuators).",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://mbiz.heraldcorp.com/article/10839280",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.asiae.co.kr/en/article/2022080107360583453",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/contact_us/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "LG Electronics is the second-largest shareholder (6.6 %) and backs the Uzbekistan plant (see links)."
+  },
+  {
+   "vendor": "RealMan",
+   "legal_entity": "RealMan Intelligent Technology (Beijing) Co., Ltd.",
+   "legal_entity_local": "睿尔曼智能科技（北京）有限公司",
+   "hq": "Beijing (Shijingshan), CN",
+   "made_in": "Changzhou, Jiangsu, CN (Science & Education City, Intelligent Digital Industrial Park, Plant 7)",
+   "made_in_basis": "DirectIndustry company profile: HQ Beijing Shougang Park, production base in Changzhou Science and Education City; Craft lists Plant No. 7 there. Claims in-house controllers, drives, servo motors and harmonic reducers.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://directindustry.com/soc/realman-intelligent-technology-4567268.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://craft.co/realman-robotics",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.automate.org/companies/realman-intelligent-technology-beijing-co-ltd",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Wholly owned Shenzhen subsidiary."
+  },
+  {
+   "vendor": "RobStride",
+   "legal_entity": "Beijing Lingzu Shidai Technology Co., Ltd. (translation; brand RobStride Dynamics)",
+   "legal_entity_local": "北京灵足时代科技有限公司",
+   "hq": "Beijing (E-Town / Yizhuang), CN",
+   "made_in": "Changzhou, Jiangsu, CN (small-batch assembly since 2025-05)",
+   "made_in_basis": "Changzhou government: RobStride Dynamics (Changzhou) Intelligent Robotics Technology Co., Ltd., founded 2025-05, does R&D, small-batch assembly and after-sales; 7,000 m2 plant project. Where the 50k+ volume units were built is not published.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.ncsti.gov.cn/kjdt/scyq/bjjjjskfq/jkdt/202507/t20250701_209102.html",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.changzhou.gov.cn/ns_news/511178788456418",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.36kr.com/p/3459194287216261",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.ithome.com/0/795/915.htm",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Founded 2023-11 by Xiaomi's former robot-joint lead and CyberGear chief designer Wang Bo (CEO) and CyberDog/CyberGear project lead Shao Yuanxin (COO). Investors are funds only (Sequoia Seed, 弘晖, 英诺, 一维). Its designs reappear as Jiangsu Fulling iSVD modules and inside Synapticon ACTILINK-JD (see links)."
+  },
+  {
+   "vendor": "Rozum Robotics",
+   "legal_entity": "Rozum Robotics (Minsk High Tech Park resident; US office)",
+   "legal_entity_local": null,
+   "hq": "Minsk, BY",
+   "made_in": "Minsk, BY",
+   "made_in_basis": "Automation Expo listing: 'production is localized in Minsk'; High Tech Park resident profile mentions its own production line.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://automationexpo.com/listing/rozum-robotics.html",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://park.by/en/residents/rozum-robotiks/",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://rozum.com/about",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Directories also list a California (Orinda) address."
+  },
+  {
+   "vendor": "Spinea",
+   "legal_entity": "SPINEA, s.r.o.",
+   "legal_entity_local": null,
+   "hq": "Haniska (Prešov district), SK",
+   "made_in": "Prešov / Haniska, SK",
+   "made_in_basis": "Annual report filed in the Slovak register (registeruz.sk) lists production sites at Haniska and Volgogradská 13, Prešov; DriveSpin development sits with subsidiary SPINEA Technologies s.r.o. Which plant builds DriveSpin is not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.registeruz.sk/cruz-public/domain/financialreport/attachment/12002697",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://trademarks.justia.com/owners/spinea-s-r-o-3813566",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "TwinSpin gear and DriveSpin actuator are own designs."
+  },
+  {
+   "vendor": "SteadyWin",
+   "legal_entity": "Jiangxi Sitaiwei Automation Equipment Co., Ltd. (translation; brand SteadyWin); export site names Skyline Innovation Co., Limited",
+   "legal_entity_local": "江西伺泰威自动化设备有限公司",
+   "hq": "Nanchang (Honggutan, 嘉言路668号 用友产业园), Jiangxi, CN",
+   "made_in": null,
+   "made_in_basis": "Calls itself a 'self-developing and producing' joint-motor company (自主研发及生产企业); only an office-park address is published.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.steadywin.cn/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.steadywin-motor.com/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://discourse.odriverobotics.com/t/bldc-motor-production/13488",
+     "kind": "forum",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Same city as CubeMars/Sanrui; no company link found. Its GIM8108/8115 bodies appear under Daran (see links)."
+  },
+  {
+   "vendor": "Synapticon",
+   "legal_entity": "Synapticon GmbH",
+   "legal_entity_local": null,
+   "hq": "Schönaich, DE",
+   "made_in": "Germany (drive electronics); body origin not stated",
+   "made_in_basis": "Official: electronics plants in Germany, Switzerland, Hungary and China, mechanical plants in Germany and China; the Circulo drive is printed 'Designed and assembled in Germany'. Who builds the ACTILINK-JD motor/gear body is not stated.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.synapticon.com/en/products/custom-actuators",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.synapticon.com/en/products/actilink-jd",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "ACTILINK-JD bodies track RobStride sizes and photos (see links), so Synapticon reads as a drive/integration house on a RobStride platform."
+  },
+  {
+   "vendor": "TLIBOT",
+   "legal_entity": null,
+   "legal_entity_local": null,
+   "hq": null,
+   "made_in": null,
+   "made_in_basis": "No company name, address or plant found; only reseller listings.",
+   "role": "unknown",
+   "designs_own": null,
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/tlibot-tsja17-motor",
+     "kind": "forum",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": ""
+  },
+  {
+   "vendor": "Ti5 Robot",
+   "legal_entity": "Titanium Tiger Robot Technology (Shanghai) Co., Ltd. (EtherCAT member name; brand Ti5)",
+   "legal_entity_local": "钛虎机器人科技(上海)有限公司",
+   "hq": "Shanghai (Minhang), CN",
+   "made_in": "Shanghai (Minhang, Maqiao), CN",
+   "made_in_basis": "The Paper (2026-04): own precision machining plant in the Maqiao AI Innovation Zone (130 staff, 122 machines), aiming at full self-production; a 1 B CNY 'super factory' was signed in Yuhang, Hangzhou (2026-03).",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.thepaper.cn/newsDetail_forward_32957595",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://pitchhub.36kr.com/project/2036217425107591",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://news.10jqka.com.cn/20260314/c675294931.shtml",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Founded 2020-08; registered 闵行区剑川路940号."
+  },
+  {
+   "vendor": "Unitree",
+   "legal_entity": "Unitree Robotics Co., Ltd.",
+   "legal_entity_local": "宇树科技股份有限公司",
+   "hq": "Hangzhou (Binjiang), Zhejiang, CN",
+   "made_in": "Hangzhou (Binjiang), Zhejiang, CN",
+   "made_in_basis": "STAR IPO prospectus: robots and core components (incl. joint modules) produced and assembled in-house; leased 东流路 and 长江路 (Binjiang) sites used for production and R&D. Outsourced steps: PCBA SMT, injection moulding, surface treatment, cables, coil winding (绕线), machining.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-05-25/3d7fc0538abe281340a95c9c77a90525.pdf",
+     "kind": "registry",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "A new manufacturing-base project (624 M CNY) is in the IPO use of proceeds."
+  },
+  {
+   "vendor": "Xiaomi",
+   "legal_entity": "Xiaomi (CyberGear brand); selling entity not captured",
+   "legal_entity_local": null,
+   "hq": "Beijing, CN",
+   "made_in": null,
+   "made_in_basis": "No maker or factory imprint in the CyberGear manual found.",
+   "role": "unknown",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://github.com/belovictor/cybergear-docs/blob/main/instructionmanual/instructionmanual.md",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://news.metal.com/newscontent/102352716",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": "Launched 2023 at 499 CNY. Its chief designer now runs RobStride (see links)."
+  },
+  {
+   "vendor": "ZeroErr",
+   "legal_entity": "ZeroErr Control (Shenzhen) Technology Co., Ltd. (translation)",
+   "legal_entity_local": "零差云控（深圳）科技股份有限公司",
+   "hq": "Shenzhen (Bao'an, 福海街道福园一路40号), Guangdong, CN",
+   "made_in": "Shenzhen (Bao'an), Guangdong, CN",
+   "made_in_basis": "Own website lists the Fuhai address beside a '源头工厂' (own source factory) claim; 36Kr: self-built five-axis machining, inspection and assembly workshops with 100 % joint testing.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.zeroerr.cn/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://www.36kr.com/p/3590663070384392",
+     "kind": "news",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Earlier registered address was a factory floor in Shajing, Bao'an."
+  },
+  {
+   "vendor": "igus",
+   "legal_entity": "igus GmbH",
+   "legal_entity_local": null,
+   "hq": "Cologne, DE",
+   "made_in": "Cologne, DE",
+   "made_in_basis": "igus: 'develop AND manufacture a complete robot in Germany'; mechanical parts 'manufactured directly in Cologne'; 'from the circuit board to final assembly' on site. Press release: igus makes all ReBeL mechanical components.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.igus.eu/automation/robot-types/cobot",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://press.igus.eu/the-rebel-of-automation-smart-igus-cobot-for-e4970/",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": ""
+  },
+  {
+   "vendor": "maxon",
+   "legal_entity": "maxon motor ag (maxon group)",
+   "legal_entity_local": null,
+   "hq": "Sachseln, CH",
+   "made_in": null,
+   "made_in_basis": "HEJ launch releases name no production site.",
+   "role": "designer_maker",
+   "designs_own": true,
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/en-gb/news-and-events/news/maxon-launches-high-efficiency-joints-for-mobile-robots-255734",
+     "kind": "official",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "confidence": "unknown",
+   "notes": ""
+  }
+ ],
+ "links": [
+  {
+   "members": [
+    "vendor:CubeMars",
+    "vendor:T-MOTOR"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "same_company_two_brands",
+   "made_by": "Nanchang Sanrui Intelligence Technology Co., Ltd.",
+   "made_in": "Nanchang, Jiangxi, CN",
+   "evidence": [
+    {
+     "kind": "registry",
+     "detail": "IPO prospectus: CubeMars is Sanrui's own robot brand since 2018; 南昌酷德 is its 100 % sales subsidiary; Sanrui self-produces motors and robot modules at 天祥北大道888号.",
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202505301681862972_1.PDF"
+    },
+    {
+     "kind": "statement",
+     "detail": "CubeMars WRC 2026 brochure: 南昌酷德智能科技有限公司系南昌三瑞智能科技旗下全资子公司; org chart shows the Sanrui factory.",
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721160403000302_20260721160403A212.pdf"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "T-MOTOR is not in the base. Not a spin-out: one company, drone brand T-MOTOR and robot brand CubeMars."
+  },
+  {
+   "members": [
+    "vendor:Xiaomi",
+    "vendor:RobStride"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "spin_out_team",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "36Kr: RobStride CEO Wang Bo was head of Xiaomi's robot-joint team; COO Shao Yuanxin led Xiaomi's quadruped and joint projects.",
+     "url": "https://www.36kr.com/p/3459194287216261"
+    },
+    {
+     "kind": "statement",
+     "detail": "IT Home: Wang Bo was the CyberGear chief designer.",
+     "url": "https://www.ithome.com/0/795/915.htm"
+    },
+    {
+     "kind": "identical_specs",
+     "detail": "RS01 keeps CyberGear's 7.75:1 ratio, 28 poles and CAN protocol but is re-rated (product-level link in drop claude_lineage_products).",
+     "url": "https://github.com/RobStride/Product_Information/blob/main/%E4%BA%A7%E5%93%81%E8%B5%84%E6%96%99/CAN2.0/RS01/RS01%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6261023.pdf"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Team spin-out, founded 2023-11. No source says Xiaomi licensed the design or holds equity; Xiaomi is not among the named investors."
+  },
+  {
+   "members": [
+    "vendor:RobStride",
+    "vendor:Jiangsu Fulling Motor"
+   ],
+   "relation": "white_label",
+   "company_relation": "oem_supply_direction_unknown",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "same_manual",
+     "detail": "Fulling iSVD57C page reproduces the RobStride 00 manual; iSVD46C/88C likewise for RS05/RS06 (drop claude_lineage_products).",
+     "url": "https://www.fullingmotor.com/product/74_301"
+    },
+    {
+     "kind": "same_manual",
+     "detail": "RobStride 00 manual.",
+     "url": "https://robstride.com/assets/product_manual_robStride00-05044b8c.pdf"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "Same product under two brands is confirmed; who builds it is not. Fulling could be RobStride's contract maker (it owns motor plants in Changzhou) or a reseller."
+  },
+  {
+   "members": [
+    "vendor:RobStride",
+    "vendor:Synapticon"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "oem_supply_suspected",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "same_photo",
+     "detail": "ACTILINK-JD 9 render matches the RobStride 06 / Fulling iSVD88C housing photo (drop claude_lineage_products).",
+     "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6acccff95502ede05be58914_actilink-jd09-transparent.png"
+    },
+    {
+     "kind": "identical_specs",
+     "detail": "Whole JD family tracks RobStride sizes and ratios.",
+     "url": "https://www.synapticon.com/en/products/actilink-jd"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Synapticon adds its own EtherCAT drive. No public statement names RobStride as supplier."
+  },
+  {
+   "members": [
+    "vendor:SteadyWin",
+    "vendor:Daran"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "oem_supply_suspected",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "identical_drawing",
+     "detail": "Daran PDA-09/17 bodies match SteadyWin GIM8108-9/8115-9 drawings; electrical tables differ (drop claude_lineage_products).",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Daran-PDA-09-Drawing.pdf"
+    },
+    {
+     "kind": "identical_drawing",
+     "detail": "SteadyWin GIM8108-9 installation drawing.",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/GIM8108-9_installation_drawing.pdf"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Reads as Daran fitting its own winding or driver to SteadyWin bodies; no statement."
+  },
+  {
+   "members": [
+    "vendor:ENCOS",
+    "vendor:Motorevo"
+   ],
+   "relation": "white_label",
+   "company_relation": "unclear",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "identical_drawing",
+     "detail": "ENCOS EC-A8112-P1-18 and Motorevo PA81-12-18.33 drawings agree (drop claude_lineage_products).",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo-PA81-12-18.33-Drawing-1.pdf.pdf"
+    },
+    {
+     "kind": "identical_drawing",
+     "detail": "ENCOS EC-A8112-P1-18 drawing.",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/EC-A8112-P1-18-Product_instalation_drawing-PDF.pdf"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Kt and bearing ratings differ, so either one body with two windings or two write-ups of one product. Direction unknown; both are well-funded makers with own lines."
+  },
+  {
+   "members": [
+    "vendor:DAMIAO",
+    "vendor:HexFellow"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "oem_supply_suspected",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "identical_drawing",
+     "detail": "HexFellow 4342P matches the DAMIAO DM-J4340 body; HexFellow adds its own CAN-FD driver and encoders (drop claude_lineage_products).",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DM4340_Geared_Motor.pdf"
+    },
+    {
+     "kind": "identical_drawing",
+     "detail": "HexFellow 4342P manual drawing.",
+     "url": "https://rcdrone.top/cdn/shop/files/hexfellow-hexmotor-4342-p-motor-user-manual.pdf"
+    }
+   ],
+   "confidence": "likely",
+   "notes": ""
+  },
+  {
+   "members": [
+    "vendor:LinkDynamics",
+    "vendor:Motorevo"
+   ],
+   "relation": "shared_platform",
+   "company_relation": "unclear",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "identical_drawing",
+     "detail": "LinkDynamics PA43 and Motorevo PA43-10-25 drawings agree (drop claude_lineage_products).",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/LinkDynamics-PA43-Drawing.pdf"
+    },
+    {
+     "kind": "identical_drawing",
+     "detail": "Motorevo PA43-10-25 drawing.",
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo-PA43-10-25-Drawing-1.pdf.pdf"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Product photos differ (silver hollow vs black). Kept suspected as in the product drop."
+  },
+  {
+   "members": [
+    "vendor:DAMIAO",
+    "vendor:DJI"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "founder_alumni",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "WRC 2026 exhibitor profile: DAMIAO was 'founded by DJI Innovation's former engineer in 2019'.",
+     "url": "https://www.worldrobotconference.com/list_339/550.html"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "People link only; no DJI equity or product link found."
+  },
+  {
+   "members": [
+    "vendor:Direct Drive Tech",
+    "vendor:DJI"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "same_incubator_backer",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Founded 2020 at XbotPark Songshan Lake (Li Zexiang's incubator).",
+     "url": "https://finance.ifeng.com/c/8wfDxHsWJG5"
+    },
+    {
+     "kind": "statement",
+     "detail": "Listing coverage calls it a '李泽湘系' company incubated early by the 'godfather of DJI' Li Zexiang.",
+     "url": "https://finance.eastmoney.com/a/202610033888470430.html"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Common backer, not a DJI subsidiary."
+  },
+  {
+   "members": [
+    "vendor:Direct Drive Tech",
+    "vendor:XPeng"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "investor_maker",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Gelonghui: industry investors include XPeng Motors and SenseTime.",
+     "url": "https://m.gelonghui.com/p/5487934"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "XPeng builds the IRON humanoid; not in the base."
+  },
+  {
+   "members": [
+    "vendor:MagicLab",
+    "vendor:Dreame"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "incubated_by",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Jiemian: founded 2024-01, 'deeply incubated' by Dreame; robots work in a Dreame factory.",
+     "url": "https://www.jiemian.com/article/14082526.html"
+    },
+    {
+     "kind": "statement",
+     "detail": "Eastmoney supply-chain piece: Dreame's 追创创投 led the angel round; Dreame shares mass-production plant and supply chain with MagicLab.",
+     "url": "https://caifuhao.eastmoney.com/news/20260216214054630768960"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "Incubation is likely; the shared factory rests on the one secondary source."
+  },
+  {
+   "members": [
+    "vendor:MagicLab",
+    "vendor:Xiaomi"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "team_alumni",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Jiemian: MagicLab's core team came largely from Xiaomi's first robot dog (铁蛋 / CyberDog) project.",
+     "url": "https://www.jiemian.com/article/14082526.html"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "So RobStride and MagicLab both descend from Xiaomi's CyberDog robotics group."
+  },
+  {
+   "members": [
+    "vendor:Motorevo",
+    "vendor:AgiBot",
+    "vendor:Linkerbot"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "investor_maker",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "NBD (via ifeng): A+++ round led by Hillhouse, with AgiBot and Linkerbot as strategic industry investors; joint 'joint + dexterous hand' package planned.",
+     "url": "https://news.ifeng.com/c/8uT8kmvVayp"
+    },
+    {
+     "kind": "statement",
+     "detail": "Beijing News: shareholders include AgiBot, Linkerbot, Geely and CRRC.",
+     "url": "https://www.bjnews.com.cn/detail/1783042730129752.html"
+    }
+   ],
+   "confidence": "likely",
+   "notes": "A customer (AgiBot humanoids) owns part of its joint supplier. AgiBot and Linkerbot are not in the base."
+  },
+  {
+   "members": [
+    "vendor:ROBOTIS",
+    "vendor:LG Electronics"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "investor_maker",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Herald: LG Electronics is ROBOTIS' second-largest shareholder (6.6 %) and signed an MOU to invest in the Uzbekistan actuator plant.",
+     "url": "https://mbiz.heraldcorp.com/article/10839280"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": ""
+  },
+  {
+   "members": [
+    "vendor:Harmonic Drive LLC",
+    "vendor:Harmonic Drive Systems"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "parent_subsidiary",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Harmonic Drive group page lists Harmonic Drive Systems Inc. (Tokyo) as the Japanese parent and Harmonic Drive LLC (Beverly MA) as the US group company.",
+     "url": "https://harmonicdrive.de/en/company/harmonic-drive-group"
+    }
+   ],
+   "confidence": "confirmed",
+   "notes": "Harmonic Drive Systems is not in the base."
+  },
+  {
+   "members": [
+    "vendor:Synapticon",
+    "vendor:Stabilus"
+   ],
+   "relation": "corporate_only",
+   "company_relation": "partner",
+   "made_by": null,
+   "made_in": null,
+   "evidence": [
+    {
+     "kind": "statement",
+     "detail": "Strategic partnership on integrated actuators for humanoid robots.",
+     "url": "https://www.automate.org/motion-control/news/synapticon-and-stabilus-partner-on-integrated-actuators-for-humanoid-robots"
+    }
+   ],
+   "confidence": "suspected",
+   "notes": "Partnership only; no equity stated in the source."
+  }
+ ]
+}

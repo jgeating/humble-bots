@@ -1,0 +1,58 @@
+# TQ RoboDrive web-shop technical specifications (dimensions), retrieved by claude for REQ-0002
+source_class: datasheet
+title: "TQ RoboDriveShop product pages (technical specification sections) for ILM 70x10 VSS, ILM 70x18 VSS, ILM85x13 VSS, ILM 50x14 VSP"
+url: https://robodriveshop.tq-group.com/en/ILM
+accessed: 2026-11-08
+retrieved_by: claude
+values:
+  ILM70x10:
+    url: https://robodriveshop.tq-group.com/en/ILM-70x10-VSS/311571-286837
+    outer_diameter: {number: 69, unit: mm, condition: "stator OD"}
+    inside_diameter: {number: 42, unit: mm, condition: "rotor bore"}
+    total_height: {number: 22.7, unit: mm, condition: "axial height of kit (stator incl. end windings)"}
+    stator_iron_length: {number: 10, unit: mm}
+    rated_torque: {number: 0.66, unit: N*m, condition: "star serial, 48 V"}
+    peak_torque: {number: 2.13, unit: N*m}
+    max_speed: {number: 3650, unit: rpm}
+  ILM70x18:
+    url: https://robodriveshop.tq-group.com/en/ILM-70x18-VSS/312684-286838
+    outer_diameter: {number: 69, unit: mm}
+    inside_diameter: {number: 42, unit: mm}
+    total_height: {number: 30.5, unit: mm}
+    stator_iron_length: {number: 18, unit: mm}
+    rated_torque: {number: 1.24, unit: N*m, condition: "shop page; extended datasheet says 1.25 (disagreement recorded, 0.8%)"}
+    peak_torque: {number: 4.05, unit: N*m}
+    max_speed: {number: 2120, unit: rpm, condition: "shop page; extended datasheet says 2110 (disagreement recorded)"}
+  ILM85x13:
+    url: https://robodriveshop.tq-group.com/en/ILM85x13-VSS/307581-286839
+    outer_diameter: {number: 85, unit: mm}
+    inside_diameter: {number: 52, unit: mm}
+    total_height: {number: 26.9, unit: mm}
+    stator_iron_length: {number: 13, unit: mm}
+    rated_torque: {number: 1.44, unit: N*m}
+    peak_torque: {number: 4.66, unit: N*m}
+    max_speed: {number: 2950, unit: rpm, condition: "shop page; extended datasheet says 2938 (disagreement recorded)"}
+  ILM50x14:
+    url: https://robodriveshop.tq-group.com/en/ILM-50x14-VSP/312105-286834
+    outer_diameter: {number: 50, unit: mm}
+    inside_diameter: {number: 30, unit: mm}
+    total_height: {number: 22.6, unit: mm}
+    stator_iron_length: {number: 14, unit: mm}
+    rated_torque: {number: 0.54, unit: N*m}
+    peak_torque: {number: 1.75, unit: N*m}
+    note: "Page is the star-PARALLEL (VSP) variant: shop lists rated current 10.6 A (matches datasheet star-parallel 10.6 A) but rated voltage 48 V and max speed 7740 rpm (datasheet star-parallel: U_r 24 V; 7698 rpm at 48 V). Geometry is winding-independent."
+  ILM50x08: {status: "not retrieved - dimensions unverified"}
+  ILM85x23: {status: "not retrieved - dimensions unverified"}
+notes: |
+  Shop pages are TQ's own (robodriveshop.tq-group.com), so same organisation as the datasheets: NOT an independent second
+  source for torque/speed, but the only TQ source found for OD/ID/height (the extended datasheets carry no dimensions).
+  The tq-group.com product pages returned HTTP 403 to the fetcher, so I could not cross-check against the main product
+  pages or the mounting drawings (drawing_ilm70x10_rev.0102.pdf etc. exist but were not read). Small (<1%) disagreements
+  with the extended datasheet on max speed and 70x18 rated torque are recorded, not reconciled. 'Total height' is taken
+  as the axial envelope of the kit; whether it includes the rotor overhang was not stated. Confidence: medium-high.
+raw_quotes:
+  - "Outer diameter: 69mm"            # ILM 70x10 VSS page
+  - "Total height: 22,7mm"            # ILM 70x10 VSS page
+  - "Total height: 30,5mm"            # ILM 70x18 VSS page
+  - "Total height: 26,9mm"            # ILM85x13 VSS page
+  - "Stator iron length: 14mm"        # ILM 50x14 VSP page

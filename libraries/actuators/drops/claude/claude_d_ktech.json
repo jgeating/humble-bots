@@ -1,0 +1,3192 @@
+{
+ "drop": "claude_d_ktech",
+ "author": "claude-subagent",
+ "date": "2026-11-26",
+ "identification": {
+  "answer": "K-TECH is the logo/wordmark of Shanghai Lingkong Technology Co., Ltd. (上海瓴控科技有限公司, brand LKMTECH / LK-TECH), maker of the MG planetary joint actuators and MS/MF/MH direct-drive servo motors.",
+  "confidence": "confirmed",
+  "evidence": [
+   {
+    "detail": "The maker's own product catalog shows the wordmark 'K-TECH' next to '瓴控科技 LINGKONG TECHNOLOGY' on series pages, and every product photo shows 'K-TECH' on the motor end cap.",
+    "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf"
+   },
+   {
+    "detail": "manuals.plus indexes AliExpress items 1005005771068709, 1005006136735214 and 1005006136715542 as 'K-TECH MG4005v2', 'K-TECH MG4010E-i10v3' and 'K-TECH MG5010E-i10v3', the same model codes as the Lingkong catalog.",
+    "url": "https://manuals.plus/ae/1005006136735214"
+   },
+   {
+    "detail": "Company profile: 'LKMTECH取自Ling Kong Technology和motor的简称' (LKMTECH is short for Ling Kong Technology + motor).",
+    "url": "http://www.lkmotor.cn/About.aspx?ClassID=22"
+   }
+  ],
+  "other_candidates": [
+   {
+    "name": "Kpower (伟创动力, Dongguan)",
+    "url": "https://www.kpower.com/Robot_Joint_Actuator",
+    "why_rejected": "Sells robot joint actuators, but the brand is Kpower, not K-Tech; no K-TECH marking found."
+   },
+   {
+    "name": "控越 (Kongyue)",
+    "url": "http://www.lkmotor.cn/Download.aspx?ClassID=21",
+    "why_rejected": "A '控越 产品手册' (0 kB placeholder) appears on Lingkong's download page, which suggests a sister brand or new line. Not a separate K-Tech candidate; listed as a lead."
+   }
+  ]
+ },
+ "maker_notes": "Legal entity: 上海瓴控科技有限公司 (Shanghai Lingkong Technology Co., Ltd.). The website says it was founded in 2019, has registered capital of CNY 2 M and about 600 m² of floor space (http://www.lkmotor.cn/). Address on every site page: 中国江苏省昆山市花桥镇金洋路15号创新港B区B8栋2号门4层 (4F, Door 2, Bldg B8, Zone B, Innovation Port, 15 Jinyang Rd, Huaqiao Town, Kunshan, Jiangsu). Tel +86-512-57376886 is a Suzhou/Kunshan area code. ICP licence 沪ICP备2022030532号-1 (Shanghai). So the registered name is Shanghai, but the operating address is Kunshan, Jiangsu, just across the Shanghai border; no separate factory address was found. made_in is likely Kunshan (basis: the only address given; not confirmed as a factory). Brands: LKMTECH / LK-TECH; the logo reads K-TECH. The company profile also names an 'MOP harmonic (谐波) series', which has no product page yet. Sales routes: the official Taobao store (links on each product page; login wall), AliExpress brand 'K-TECH' (login redirect), and resellers AIFITLAB (HK, USD), RCDrone (Shenzhen, USD, 25-45 % higher), OpenELAB (DE, EUR) and roboticscenter.ai.",
+ "lineage_hints": [
+  {
+   "members": [
+    "K-TECH",
+    "LK-TECH",
+    "LKMTECH",
+    "瓴控科技"
+   ],
+   "relation": "same company, brand aliases",
+   "confidence": "confirmed",
+   "evidence": "catalog wordmark + AliExpress brand listings with identical model codes",
+   "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf"
+  },
+  {
+   "members": [
+    "lkmtech_* (all)",
+    "AIFITLAB / RCDrone / OpenELAB / roboticscenter 'LKMTECH' listings"
+   ],
+   "relation": "reseller",
+   "confidence": "confirmed",
+   "evidence": "reseller spec tables are copies of the maker table (same values, same typos such as 'Trapeziod', '406800' baud)",
+   "url": "https://aifitlab.com/collections/lkmtech-motor"
+  },
+  {
+   "members": [
+    "LKMTECH MS/MF/MG drives",
+    "MyActuator / GYEMS RMD"
+   ],
+   "relation": "suspected shared firmware/protocol heritage (not product identity)",
+   "confidence": "suspected",
+   "evidence": "The Lingkong CAN protocol V2.36 uses identifier 0x140+ID and command bytes 0x9A/0x9B/0x9C/0x9D status, 0x80/0x81/0x88 off/stop/run and 0xA1-0xA8 torque/speed/position. MyActuator documents the same 0x140+ID scheme (Seeed wiki) and the same named commands 0x9A 'read motor status 1 and error flag', 0x9C 'read motor status 2' and 0xA1 'torque closed-loop' (RMD protocol V2.0). A matching command map is not proof of shared hardware; frame names (9025, 12025, 7015) also resemble GYEMS RMD-L naming, which was not checked here.",
+   "url": "http://www.lkmotor.cn/upload/20260326142653f.pdf"
+  },
+  {
+   "members": [
+    "lkmtech_mg6012e_i8b",
+    "lkmtech_mg8016e_i24b"
+   ],
+   "relation": "internal catalog copy error, not lineage",
+   "confidence": "confirmed",
+   "evidence": "both detail tables list 1235 g; overview p49 gives 695 g for MG6012E-i8B",
+   "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf"
+  }
+ ],
+ "searched": [
+  "K-Tech robot joint motor actuator",
+  "KTECH QDD actuator motor harmonic planetary robot",
+  "\"KTECH\" motor brushless servo robot CAN",
+  "\"K-Tech\" motor MF9025 OR MG8010 OR MS5010",
+  "\"K-TECH\" MG4005 OR MG4010 OR MG5010 OR MG6012 motor manual",
+  "LK-TECH 瓴控 关节电机 MG 系列",
+  "K-TECH 瓴控 改名 OR 品牌 电机 kmotor 官网",
+  "控越 电机 KTECH OR K-TECH 瓴控 关节",
+  "aliexpress \"K-TECH\" store MG4010E-i10v3",
+  "\"K-TECH\" official store aliexpress brushless motor",
+  "lkmotor.cn LK-TECH 上海瓴控科技有限公司 MG8016E",
+  "LK-TECH motor protocol same as MyActuator RMD GYEMS",
+  "瓴控科技 脉塔 OR GYEMS OR 宇树 电机 协议 一样 MF9025",
+  "myactuator rmd CAN command 0x9A 0x9C 0xA1 0x140",
+  "http://www.lkmotor.cn/ (home, product categories, ProDetail pages, download centre, about)",
+  "http://www.lkmotor.cn/upload/20241106093446f.pdf (catalog, MG pages 48-69, MS/MF overviews 8-9, 29-30)",
+  "http://www.lkmotor.cn/upload/20260326142653f.pdf (CAN protocol V2.36)",
+  "aifitlab.com/collections/lkmtech-motor/products.json",
+  "rcdrone.top product .js",
+  "openelab.io search"
+ ],
+ "blocked": [
+  "https://www.aliexpress.us/item/1005006136735214.html: redirects to login (sync_cookie), K-TECH AliExpress store and prices not read",
+  "https://manuals.plus/ae/1005005771068709: HTTP 403 (only the search-result title was seen)",
+  "https://item.taobao.com/item.htm?id=642716878228 (official Taobao links from lkmotor.cn): login wall, CNY prices not read",
+  "https://cdn.robotshop.com/...rmd-x-servo-motor-control-protocol-v3.8.pdf: 403 / HTML, RMD protocol text not read directly",
+  "https://www.lkmotor.cn/ (https): no TLS; http works"
+ ],
+ "leads": [
+  {
+   "name": "LKMTECH MG5010E-i36B",
+   "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=254",
+   "why_not_ingested": "official page shows its spec table as an image only; not in the catalog PDF or at AIFITLAB"
+  },
+  {
+   "name": "LKMTECH MG8016E-i24BB (double brake)",
+   "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+   "why_not_ingested": "overview p49 only (rated 30, peak 45 N·m, 1325 g, Φ99×74.5); store sells it as 'MG8016E-i24B+B' USD 660; no detail table"
+  },
+  {
+   "name": "LKMTECH MH / MHF hollow-shaft direct-drive series (MH3008, MHF5005-MHF9025)",
+   "url": "http://www.lkmotor.cn/Product.aspx?TypeID=27",
+   "why_not_ingested": "hollow gimbal/LiDAR motors under about 3 N·m; AIFITLAB prices MHF5005 USD 155, MHF5015 170, MHF6015 200, MHF7015 230, MHF9025 260; specs not read"
+  },
+  {
+   "name": "LKMTECH MS3008-MS5015 and MF4005-MF5015 small direct drives",
+   "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+   "why_not_ingested": "peak torque below 1 N·m (outside focus); prices USD 65-120 at AIFITLAB"
+  },
+  {
+   "name": "LKMTECH ME series (ME1605-ME7025) DC gimbal motors",
+   "url": "http://www.lkmotor.cn/Product.aspx?Typeid=28",
+   "why_not_ingested": "gimbal motors without integrated joint function"
+  },
+  {
+   "name": "LKMTECH MOP harmonic (strain-wave) series",
+   "url": "http://www.lkmotor.cn/About.aspx?ClassID=22",
+   "why_not_ingested": "named in the company profile only; no product page or datasheet found"
+  },
+  {
+   "name": "控越 product manual",
+   "url": "http://www.lkmotor.cn/Download.aspx?ClassID=21",
+   "why_not_ingested": "0 kB placeholder on 2026-11-26; possible sister brand, re-check later"
+  },
+  {
+   "name": "Kpower robot joint actuators (伟创动力, Dongguan)",
+   "url": "https://www.kpower.com/Robot_Joint_Actuator",
+   "why_not_ingested": "different company (not K-Tech); may deserve its own sweep"
+  }
+ ],
+ "records": [
+  {
+   "id": "lkmtech_mg4005_i10",
+   "name": "MG4005-i10",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 53,
+   "L_mm": 33.2,
+   "bore_mm": null,
+   "mass_g": 154,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 2.5,
+   "speed_rated_rpm": 255,
+   "speed_noload_rpm": 320,
+   "Kt_out_NmA": 0.06,
+   "Kt_basis": "motor",
+   "R_ohm": 1.4,
+   "R_basis": "LL",
+   "backlash_arcmin": 10,
+   "J_out_kgm2": null,
+   "price_usd": 155,
+   "price_currency_orig": "USD",
+   "price_orig": 155,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C1 (pdf p51)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4005-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "OD_L_from_overview_p48",
+    "price_listing_name_MG4005-V2_assumed_same",
+    "conflict:mass_g:154 detail vs 153 overview p48"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). Single motor encoder, DF40V2 drive 7.4-32 V, PG4210 reducer, 28 poles, rotor J 140 g·cm². Overview p48 gives Φ53×33.2 mm, 153 g."
+  },
+  {
+   "id": "lkmtech_mg4005e_i10",
+   "name": "MG4005E-i10",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 53,
+   "L_mm": 36,
+   "bore_mm": null,
+   "mass_g": 183,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 2.5,
+   "speed_rated_rpm": 255,
+   "speed_noload_rpm": 320,
+   "Kt_out_NmA": 0.06,
+   "Kt_basis": "motor",
+   "R_ohm": 1.4,
+   "R_basis": "LL",
+   "backlash_arcmin": 10,
+   "J_out_kgm2": null,
+   "price_usd": 145,
+   "price_currency_orig": "USD",
+   "price_orig": 145,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C2 (pdf p52)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=247",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4005e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). 18-bit motor + 14-bit reducer encoder, DG40 drive 7.4-32 V, PG4210. Reseller lists it as V3."
+  },
+  {
+   "id": "lkmtech_mg4010e_i10",
+   "name": "MG4010E-i10",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 53,
+   "L_mm": 41,
+   "bore_mm": null,
+   "mass_g": 250,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 4.5,
+   "speed_rated_rpm": 260,
+   "speed_noload_rpm": 320,
+   "Kt_out_NmA": 0.07,
+   "Kt_basis": "motor",
+   "R_ohm": 0.604,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 165,
+   "price_currency_orig": "USD",
+   "price_orig": 165,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C3 (pdf p53)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=248",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). DG40 drive 7.4-32 V, PG4210, 14 turns, rotor J 202 g·cm²."
+  },
+  {
+   "id": "lkmtech_mg4010e_i10b",
+   "name": "MG4010E-i10B",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output",
+    "brake"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 53,
+   "L_mm": 59,
+   "bore_mm": null,
+   "mass_g": 392,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 4.5,
+   "speed_rated_rpm": 260,
+   "speed_noload_rpm": 320,
+   "Kt_out_NmA": 0.07,
+   "Kt_basis": "motor",
+   "R_ohm": 0.604,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 255,
+   "price_currency_orig": "USD",
+   "price_orig": 255,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C4 (pdf p54)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=252",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i10b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "L_from_overview_p49",
+    "conflict:encoder:table says 18-bit single, name E = dual"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). Brake BG4906 3.2 N·m (24 V start, 7 V hold, 1.4 W)."
+  },
+  {
+   "id": "lkmtech_mg4010e_i36",
+   "name": "MG4010E-i36",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 53,
+   "L_mm": 54.5,
+   "bore_mm": null,
+   "mass_g": 350,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 18,
+   "speed_rated_rpm": 72,
+   "speed_noload_rpm": 90,
+   "Kt_out_NmA": 2.58,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.65,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 290,
+   "price_currency_orig": "USD",
+   "price_orig": 290,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C5 (pdf p55)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "Kt_output_side_current_basis_unstated",
+    "conflict:L_mm:54.5 drawing vs 41 overview p49",
+    "conflict:speed_noload_rpm:90 table vs 30 overview p49",
+    "price_other_reseller:rcdrone.top 411 USD"
+   ],
+   "notes": "Kt 2.58 N·m/A matches rated torque / rated current at the OUTPUT (9/3.5 = 2.57); the A basis (rms or peak) is not stated. R is the catalog 'Line Resistance' (line-to-line). Two-stage PG5336 reducer, DG40V3 drive 12-24 V."
+  },
+  {
+   "id": "lkmtech_mg4010e_i36b",
+   "name": "MG4010E-i36B",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output",
+    "brake"
+   ],
+   "voltage_V": 24,
+   "OD_mm": null,
+   "L_mm": null,
+   "bore_mm": null,
+   "mass_g": 542.5,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 13,
+   "speed_rated_rpm": 77,
+   "speed_noload_rpm": 90,
+   "Kt_out_NmA": 2.58,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.68,
+   "R_basis": "unknown",
+   "backlash_arcmin": 12,
+   "J_out_kgm2": null,
+   "price_usd": 360,
+   "price_currency_orig": "USD",
+   "price_orig": 360,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page n/a (not in catalog)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=253",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg4010e-i36b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 2,
+    "voltage_V": 2,
+    "mass_g": 2,
+    "T_rated_Nm": 2,
+    "T_peak_Nm": 2,
+    "speed_rated_rpm": 2,
+    "speed_noload_rpm": 2,
+    "Kt_out_NmA": 2,
+    "R_ohm": 2,
+    "backlash_arcmin": 2,
+    "price_usd": 2
+   },
+   "flags": [
+    "specs_via_reseller_copy",
+    "peak_duration_unknown",
+    "Kt_output_side_current_basis_unstated",
+    "R_labelled_phase_by_reseller_catalog_uses_line"
+   ],
+   "notes": "Specs from the AIFITLAB listing's copy of the maker table (not in the catalog PDF); the official product page shows the table as an image. Brake BG4906 0.6 N·m. Reseller labels R as 'Phase Resistance' whereas the maker catalog labels the same row 'Line Resistance' elsewhere, so R_basis unknown."
+  },
+  {
+   "id": "lkmtech_mg5010e_i10",
+   "name": "MG5010E-i10",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 63,
+   "L_mm": 44,
+   "bore_mm": null,
+   "mass_g": 420,
+   "T_rated_Nm": 4,
+   "T_peak_Nm": 7,
+   "speed_rated_rpm": 235,
+   "speed_noload_rpm": 320,
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "motor",
+   "R_ohm": 0.466,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 165,
+   "price_currency_orig": "USD",
+   "price_orig": 165,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C6 (pdf p56)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=249",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg5010e-i10-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "OD_L_from_overview_p48"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). DG50 drive 7.4-32 V, PG5110, 13 turns, rotor J 850 g·cm²."
+  },
+  {
+   "id": "lkmtech_mg5010e_i36",
+   "name": "MG5010E-i36",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 63,
+   "L_mm": 54.5,
+   "bore_mm": null,
+   "mass_g": 460,
+   "T_rated_Nm": 13,
+   "T_peak_Nm": 25,
+   "speed_rated_rpm": 54,
+   "speed_noload_rpm": 74,
+   "Kt_out_NmA": 0.3,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.466,
+   "R_basis": "LL",
+   "backlash_arcmin": 12,
+   "J_out_kgm2": null,
+   "price_usd": 240,
+   "price_currency_orig": "USD",
+   "price_orig": 240,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C7 (pdf p57)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg5010e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:25 table vs ~9 on same page torque-speed chart",
+    "conflict:encoder:table says 18-bit single, name E = dual",
+    "conflict:Kt:0.3 matches neither side (out 2.95, motor 0.082)"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). DG50v1 drive 7.4-32 V (overview p49 says 12-40 V)."
+  },
+  {
+   "id": "lkmtech_mg6010e_i6",
+   "name": "MG6010E-i6",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 6,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 76,
+   "L_mm": 39,
+   "bore_mm": null,
+   "mass_g": 343,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 10,
+   "speed_rated_rpm": 391,
+   "speed_noload_rpm": 505,
+   "Kt_out_NmA": 0.16,
+   "Kt_basis": "motor",
+   "R_ohm": 0.56,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 303.54,
+   "price_currency_orig": "EUR",
+   "price_orig": 277.15,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C8 (pdf p58)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=224",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://openelab.io/products/mg6010-i6-v3-dual-encoder-robot-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "OpenELAB Technology Ltd. (DE) reseller"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "price_currency_converted_by_store:EUR 277.15",
+    "price_listing_title_single_encoder_handle_dual"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). 48 V column used; 24 V column: no-load 251 rpm, rated speed 170 rpm, 5.5 A, same torques. DG60v2/DG60Ev2 drive 12-60 V, PG4106. Price: OpenELAB (Garching, DE) listing, Shopify returned USD 303.54 with a USD cart; EUR 277.15 in store currency."
+  },
+  {
+   "id": "lkmtech_mg6012e_i8",
+   "name": "MG6012E-i8",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 8,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 80,
+   "L_mm": 47,
+   "bore_mm": null,
+   "mass_g": 430,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 16,
+   "speed_rated_rpm": 256,
+   "speed_noload_rpm": 310,
+   "Kt_out_NmA": 1.09,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.3,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 210,
+   "price_currency_orig": "USD",
+   "price_orig": 210,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C9 (pdf p59)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=200",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg6012e-i8-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:16 table vs 12 overview p48 and 12 on same-page torque-speed chart",
+    "conflict:Kt:1.09 matches neither side (out 1.71, motor 0.21)",
+    "OD_L_from_overview_p48"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). Price is the dual-encoder V2 (single-encoder MG6012-i8 USD 190). PG4108, DG60v2/DG60Ev2 12-60 V."
+  },
+  {
+   "id": "lkmtech_mg6012_i36",
+   "name": "MG6012-i36",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 80,
+   "L_mm": 53.5,
+   "bore_mm": null,
+   "mass_g": 503,
+   "T_rated_Nm": 25,
+   "T_peak_Nm": 40,
+   "speed_rated_rpm": 74,
+   "speed_noload_rpm": 88,
+   "Kt_out_NmA": 0.146,
+   "Kt_basis": "motor",
+   "R_ohm": 0.63,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 410,
+   "price_currency_orig": "USD",
+   "price_orig": 410,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C10 (pdf p60)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=246",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg6012-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "OD_L_from_overview_p49",
+    "price_other_reseller:rcdrone.top 523 USD"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). 48 V column used; 24 V column: no-load 45 rpm, 4 A, Kt 0.175, rotor J 930. Single encoder USD 410; dual-encoder MG6012E-i36 USD 430 (same listing). Two-stage PG4136, DG80v3 12-60 V. Overview p49: rated 25, peak 40 N·m, 503 g, Φ80×53.5."
+  },
+  {
+   "id": "lkmtech_mg6012e_i8b",
+   "name": "MG6012E-i8B",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 8,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output",
+    "brake"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 80,
+   "L_mm": 61,
+   "bore_mm": null,
+   "mass_g": 695,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 16,
+   "speed_rated_rpm": 256,
+   "speed_noload_rpm": 310,
+   "Kt_out_NmA": 1.09,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.3,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 580,
+   "price_currency_orig": "USD",
+   "price_orig": 580,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C11 (pdf p61)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=255",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg6012e-i8b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:mass_g:695 overview p49 vs 1235 detail table (1235 equals MG8016-i24B, likely copy error)",
+    "conflict:T_peak_Nm:16 table vs 12 overview p49"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). Brake MT15 1.5 N·m. mass_g taken from overview p49 (695 g) because the detail-table 1235 g repeats the MG8016-i24B value."
+  },
+  {
+   "id": "lkmtech_mg8008e_i9",
+   "name": "MG8008E-i9",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 9,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 98,
+   "L_mm": 44.5,
+   "bore_mm": null,
+   "mass_g": 570,
+   "T_rated_Nm": 10,
+   "T_peak_Nm": 20,
+   "speed_rated_rpm": 178,
+   "speed_noload_rpm": 220,
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "motor",
+   "R_ohm": 0.74,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 280,
+   "price_currency_orig": "USD",
+   "price_orig": 280,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C12 (pdf p62)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=225",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8008e-i9-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "OD_L_from_overview_p48"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). 48 V column; 24 V column: rated 9 N·m, 4.6 A, no-load 112 rpm, Kt 0.22. 40 poles, 17 turns, rotor J 1550 g·cm², PG5509. Dual encoder USD 280, single MG8008-i9 USD 260."
+  },
+  {
+   "id": "lkmtech_mg8010e_i36",
+   "name": "MG8010E-i36",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 99,
+   "L_mm": 55.5,
+   "bore_mm": null,
+   "mass_g": 860,
+   "T_rated_Nm": 35,
+   "T_peak_Nm": 45,
+   "speed_rated_rpm": 68,
+   "speed_noload_rpm": 80,
+   "Kt_out_NmA": 0.15,
+   "Kt_basis": "motor",
+   "R_ohm": 0.27,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 490,
+   "price_currency_orig": "USD",
+   "price_orig": 490,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C13 (pdf p63)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=203",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8010-i36v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:45 table and chart vs 55 overview p49",
+    "price_listing_is_MG8010-i36-V2",
+    "price_other_reseller:rcdrone.top 677 USD"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). Delta winding, 40 poles, rotor J 2670 g·cm², two-stage PG5536, DG80v2 12-60 V. Official site lists 'MG8010-i36v2'. Dual encoder USD 490, single USD 460."
+  },
+  {
+   "id": "lkmtech_mg8015e_i9",
+   "name": "MG8015E-i9",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 9,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 98,
+   "L_mm": 49.5,
+   "bore_mm": null,
+   "mass_g": 705,
+   "T_rated_Nm": 14,
+   "T_peak_Nm": 28,
+   "speed_rated_rpm": 177,
+   "speed_noload_rpm": 216,
+   "Kt_out_NmA": 1.35,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.3,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 370,
+   "price_currency_orig": "USD",
+   "price_orig": 370,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C14 (pdf p64)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8015e-i9-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:28 table vs 30 overview p48",
+    "conflict:Kt:1.35 matches neither side (out 2.06, motor 0.23)"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). 42 poles, rotor J 2570 g·cm², PG5509, DG60v2/DG60Ev2. Dual encoder USD 370, single USD 340."
+  },
+  {
+   "id": "lkmtech_mg8016e_i6",
+   "name": "MG8016E-i6",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 6,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 99,
+   "L_mm": 52.5,
+   "bore_mm": null,
+   "mass_g": 759,
+   "T_rated_Nm": 12,
+   "T_peak_Nm": 37,
+   "speed_rated_rpm": 258,
+   "speed_noload_rpm": 300,
+   "Kt_out_NmA": 0.24,
+   "Kt_basis": "motor",
+   "R_ohm": 0.6,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 350,
+   "price_currency_orig": "USD",
+   "price_orig": 350,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C15 (pdf p65)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=198",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8016e-i6-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:37 table vs 25 overview p48 vs ~26 same-page torque-speed chart",
+    "price_listing_is_V2_official_page_V3",
+    "price_other_reseller:rcdrone.top 495 USD"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). Delta winding, 40 poles, PG5506, DG80v2/DG80Ev2. Dual encoder USD 350, single USD 330."
+  },
+  {
+   "id": "lkmtech_mg8016e_i6b",
+   "name": "MG8016E-i6B",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 6,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output",
+    "brake"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 99,
+   "L_mm": 63.5,
+   "bore_mm": null,
+   "mass_g": 1064,
+   "T_rated_Nm": 12,
+   "T_peak_Nm": 21,
+   "speed_rated_rpm": 258,
+   "speed_noload_rpm": 300,
+   "Kt_out_NmA": 2.9,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.4,
+   "R_basis": "LL",
+   "backlash_arcmin": 6,
+   "J_out_kgm2": null,
+   "price_usd": 580,
+   "price_currency_orig": "USD",
+   "price_orig": 580,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C16 (pdf p66)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=256",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8016e-i6b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:21 table vs 35 overview p49",
+    "conflict:Kt:2.9 matches neither side (out 1.43, motor 0.24)"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). Star winding here (speed constant 27.6 rpm/V) vs delta on MG8016-i6. Brake MT32 3.2 N·m. DG80v3."
+  },
+  {
+   "id": "lkmtech_mg8016e_i24b",
+   "name": "MG8016E-i24B",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 24,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output",
+    "brake"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 99,
+   "L_mm": 69.5,
+   "bore_mm": null,
+   "mass_g": 1235,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 45,
+   "speed_rated_rpm": 64,
+   "speed_noload_rpm": 80,
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "motor",
+   "R_ohm": 0.15,
+   "R_basis": "LL",
+   "backlash_arcmin": 10,
+   "J_out_kgm2": null,
+   "price_usd": 580,
+   "price_currency_orig": "USD",
+   "price_orig": 580,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C17 (pdf p67)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=244",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg8016e-i24b-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "OD_L_from_drawing:overview p49 gives Φ53×33.2 (copy error)",
+    "Kt_motor_side_approx:30/13/24=0.096 vs 0.12 published",
+    "conflict:encoder:detail page title MG8016-i24B single 18-bit, overview and store E"
+   ],
+   "notes": "Kt 0.12 is closer to motor-side than output-side. R is the catalog 'Line Resistance' (line-to-line). Delta, 9 turns, 40 poles, PG5524, brake MT32 3.2 N·m, DG80v2. Store also sells 'MG8016E-i24B+B' (second brake) USD 660; overview lists MG8016E-i24BB 1325 g."
+  },
+  {
+   "id": "lkmtech_mg10015e_i10",
+   "name": "MG10015E-i10",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 120,
+   "L_mm": 50.6,
+   "bore_mm": null,
+   "mass_g": 1213,
+   "T_rated_Nm": 25,
+   "T_peak_Nm": 45,
+   "speed_rated_rpm": 150,
+   "speed_noload_rpm": 185,
+   "Kt_out_NmA": 1.4,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.38,
+   "R_basis": "LL",
+   "backlash_arcmin": 8,
+   "J_out_kgm2": null,
+   "price_usd": 400,
+   "price_currency_orig": "USD",
+   "price_orig": 400,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C18 (pdf p68)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=199",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg10015e-i10-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:45 table vs 40 overview p48 vs ~53 same-page torque-speed chart",
+    "conflict:Kt:1.4 matches neither side (out 2.17, motor 0.22)",
+    "OD_L_from_overview_p48"
+   ],
+   "notes": "Kt as published does not match rated torque / rated current at either the output or the motor side, so the basis is unknown. R is the catalog 'Line Resistance' (line-to-line). Delta, 42 poles, rotor J 5668 g·cm², PG7407, DG60v2/DG60Ev2. Dual encoder USD 400, single USD 370 (V2)."
+  },
+  {
+   "id": "lkmtech_mg10015e_i36",
+   "name": "MG10015E-i36",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 120,
+   "L_mm": 90.6,
+   "bore_mm": null,
+   "mass_g": 2420,
+   "T_rated_Nm": 108,
+   "T_peak_Nm": 200,
+   "speed_rated_rpm": 45,
+   "speed_noload_rpm": 53,
+   "Kt_out_NmA": 0.26,
+   "Kt_basis": "motor",
+   "R_ohm": 0.38,
+   "R_basis": "LL",
+   "backlash_arcmin": 15,
+   "J_out_kgm2": null,
+   "price_usd": 620,
+   "price_currency_orig": "USD",
+   "price_orig": 620,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page C19 (pdf p69)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mg10015e-i36-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "conflict:T_peak_Nm:200 table vs 150 overview p49",
+    "conflict:T_rated_Nm:108 table vs 100 overview p49",
+    "conflict:encoder:table 18-bit single, name E",
+    "price_other_reseller:rcdrone.top 873 USD"
+   ],
+   "notes": "Kt is the catalog 'Torque Constant'; it equals rated torque / rated current / ratio, so it is motor-side. R is the catalog 'Line Resistance' (line-to-line). Bearing rated load 4100 N, two-stage (overview: 99 rpm@26 V, 198 rpm@52 V), DG60 drive. Encoder per table: single 18-bit."
+  },
+  {
+   "id": "lkmtech_ms6010",
+   "name": "MS6010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 58,
+   "L_mm": 29,
+   "bore_mm": null,
+   "mass_g": 185,
+   "T_rated_Nm": 0.58,
+   "T_peak_Nm": 1.4,
+   "speed_rated_rpm": 200,
+   "speed_noload_rpm": 530,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 145,
+   "price_currency_orig": "USD",
+   "price_orig": 145,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=227",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms6010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms6015",
+   "name": "MS6015",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 58,
+   "L_mm": 34,
+   "bore_mm": null,
+   "mass_g": 242,
+   "T_rated_Nm": 0.79,
+   "T_peak_Nm": 1.12,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 360,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 150,
+   "price_currency_orig": "USD",
+   "price_orig": 150,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=228",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms6015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms7010",
+   "name": "MS7010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 28.9,
+   "bore_mm": null,
+   "mass_g": 270,
+   "T_rated_Nm": 0.65,
+   "T_peak_Nm": 1.4,
+   "speed_rated_rpm": 230,
+   "speed_noload_rpm": 460,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 150,
+   "price_currency_orig": "USD",
+   "price_orig": 150,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=189",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms7015",
+   "name": "MS7015",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 33.9,
+   "bore_mm": null,
+   "mass_g": 356,
+   "T_rated_Nm": 0.8,
+   "T_peak_Nm": 1.6,
+   "speed_rated_rpm": 140,
+   "speed_noload_rpm": 300,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 155,
+   "price_currency_orig": "USD",
+   "price_orig": 155,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=190",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms7025",
+   "name": "MS7025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 46,
+   "bore_mm": null,
+   "mass_g": 356,
+   "T_rated_Nm": 1.3,
+   "T_peak_Nm": 1.75,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 215,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 175,
+   "price_currency_orig": "USD",
+   "price_orig": 175,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=191",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms7025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor",
+    "conflict:mass_g:356 same as MS7015 (possible copy error)"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms9010",
+   "name": "MS9010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 37,
+   "bore_mm": null,
+   "mass_g": 510,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 2.2,
+   "speed_rated_rpm": 160,
+   "speed_noload_rpm": 370,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 150,
+   "price_currency_orig": "USD",
+   "price_orig": 150,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=192",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9010-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms9015",
+   "name": "MS9015",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 42,
+   "bore_mm": null,
+   "mass_g": 650,
+   "T_rated_Nm": 1.55,
+   "T_peak_Nm": 2.7,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 260,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 155,
+   "price_currency_orig": "USD",
+   "price_orig": 155,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=193",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9015-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms9025",
+   "name": "MS9025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 53,
+   "bore_mm": null,
+   "mass_g": 945,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 3.4,
+   "speed_rated_rpm": 20,
+   "speed_noload_rpm": 150,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 180,
+   "price_currency_orig": "USD",
+   "price_orig": 180,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=194",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms9025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. "
+  },
+  {
+   "id": "lkmtech_ms12025",
+   "name": "MS12025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 120,
+   "L_mm": 63.2,
+   "bore_mm": null,
+   "mass_g": 1173,
+   "T_rated_Nm": 3.5,
+   "T_peak_Nm": 5,
+   "speed_rated_rpm": 25,
+   "speed_noload_rpm": 96,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 280,
+   "price_currency_orig": "USD",
+   "price_orig": 280,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p9, MS series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=195",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-ms12025-v3-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MS = low-speed series; the MS drive has no phase-current sensing (CAN protocol V2.36), so no torque loop. Store: USD 195 without driver, 280 with CAN or RS485 driver."
+  },
+  {
+   "id": "lkmtech_mf6010",
+   "name": "MF6010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 58,
+   "L_mm": 29,
+   "bore_mm": null,
+   "mass_g": 193,
+   "T_rated_Nm": 0.55,
+   "T_peak_Nm": 4,
+   "speed_rated_rpm": 1700,
+   "speed_noload_rpm": 2200,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 140,
+   "price_currency_orig": "USD",
+   "price_orig": 140,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=229",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf6010-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor",
+    "conflict:T_peak_Nm:4 with rated 0.55 (ratio 7.3, unusual)"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 15T winding; 25T: peak 2.7, rated 0.55, no-load 1280 rpm."
+  },
+  {
+   "id": "lkmtech_mf7010",
+   "name": "MF7010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 28.9,
+   "bore_mm": null,
+   "mass_g": 278,
+   "T_rated_Nm": 0.63,
+   "T_peak_Nm": 2.1,
+   "speed_rated_rpm": 400,
+   "speed_noload_rpm": 620,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 150,
+   "price_currency_orig": "USD",
+   "price_orig": 150,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=215",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf7010-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 45T winding; 23T: peak 2.0, rated 0.61, no-load 1230 rpm."
+  },
+  {
+   "id": "lkmtech_mf7015",
+   "name": "MF7015",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 33.9,
+   "bore_mm": null,
+   "mass_g": 352,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 3.8,
+   "speed_rated_rpm": 580,
+   "speed_noload_rpm": 805,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 180,
+   "price_currency_orig": "USD",
+   "price_orig": 180,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=216",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf7015-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 23T winding; 10T: peak 2, 1890 rpm; 45T: peak 2.42, 410 rpm."
+  },
+  {
+   "id": "lkmtech_mf7025",
+   "name": "MF7025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 69,
+   "L_mm": 46,
+   "bore_mm": null,
+   "mass_g": 526,
+   "T_rated_Nm": 1.6,
+   "T_peak_Nm": 2.9,
+   "speed_rated_rpm": 250,
+   "speed_noload_rpm": 462,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 200,
+   "price_currency_orig": "USD",
+   "price_orig": 200,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=217",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf7025-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 28T winding; 10T: peak 2.1, 1350 rpm; 45T: peak 2.7, 285 rpm."
+  },
+  {
+   "id": "lkmtech_mf9010",
+   "name": "MF9010",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 37,
+   "bore_mm": null,
+   "mass_g": 525,
+   "T_rated_Nm": 1.07,
+   "T_peak_Nm": 4.1,
+   "speed_rated_rpm": 450,
+   "speed_noload_rpm": 2390,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 180,
+   "price_currency_orig": "USD",
+   "price_orig": 180,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=218",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf9010-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor",
+    "conflict:speed_noload_rpm:35T 2390 > 17T 1465 (columns likely swapped)"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 35T winding; 17T: peak 2.2, rated 1.09, no-load 1465 rpm."
+  },
+  {
+   "id": "lkmtech_mf9015",
+   "name": "MF9015",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 42,
+   "bore_mm": null,
+   "mass_g": 660,
+   "T_rated_Nm": 1.67,
+   "T_peak_Nm": 5,
+   "speed_rated_rpm": 290,
+   "speed_noload_rpm": 500,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 160,
+   "price_currency_orig": "USD",
+   "price_orig": 160,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=219",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf9015-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 35T winding; 16T: peak 3.4, rated 1.63, 1085 rpm."
+  },
+  {
+   "id": "lkmtech_mf9025",
+   "name": "MF9025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 89,
+   "L_mm": 53,
+   "bore_mm": null,
+   "mass_g": 963,
+   "T_rated_Nm": 2.79,
+   "T_peak_Nm": 5.8,
+   "speed_rated_rpm": 130,
+   "speed_noload_rpm": 280,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 180,
+   "price_currency_orig": "USD",
+   "price_orig": 180,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=220",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf9025-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 35T winding; 16T: peak 4.5, rated 2.42, 710 rpm."
+  },
+  {
+   "id": "lkmtech_mf12025",
+   "name": "MF12025",
+   "vendor": "LKMTECH",
+   "vendor_local": "瓴控科技 (K-TECH logo; LK-TECH)",
+   "country": "CN",
+   "gear": "direct",
+   "ratio": 1,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can",
+    "rs485"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 120,
+   "L_mm": 63.2,
+   "bore_mm": null,
+   "mass_g": 1147,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 10,
+   "speed_rated_rpm": 115,
+   "speed_noload_rpm": 250,
+   "Kt_out_NmA": null,
+   "Kt_basis": null,
+   "R_ohm": null,
+   "R_basis": null,
+   "backlash_arcmin": null,
+   "J_out_kgm2": null,
+   "price_usd": 315,
+   "price_currency_orig": "USD",
+   "price_orig": 315,
+   "price_route": "distributor",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "lead_time_wk": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "http://www.lkmotor.cn/upload/20241106093446f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "产品手册（瓴控） product catalog, 101 pp, file stamp 2024-11-06, listed on download page dated 2026-11-09; page D overview (pdf p29-30, MF series)"
+    },
+    {
+     "url": "http://www.lkmotor.cn/ProDetail.aspx?ProId=221",
+     "kind": "datasheet",
+     "accessed": "2026-11-26",
+     "rev": "official product page (spec table is an image)"
+    },
+    {
+     "url": "https://aifitlab.com/products/lkmtech-mf12025-v2-motor",
+     "kind": "store",
+     "accessed": "2026-11-26",
+     "rev": "AIFITLAB (Hong Kong Shopify reseller, USD, ships to US)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "peak_duration_unknown",
+    "direct_drive_joint_motor"
+   ],
+   "notes": "Direct-drive integrated joint motor (motor + driver + encoder, no gearbox), 7.4-32 V range. MF = mid/high-speed torque-controlled series. Row uses the winding with the highest listed peak torque. 20T. Store: USD 205 without driver, 315 with driver."
+  }
+ ]
+}

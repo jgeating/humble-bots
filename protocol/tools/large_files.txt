@@ -1,0 +1,20 @@
+# Paths check_merge.py allows over MAX_BYTES (5 MiB). One glob per line; # starts a comment.
+# Generated files are built at publish time instead (libraries/common/publish.py), never listed here.
+# Changing this file is a protocol change: the checker reads its own checkout's copy, so a branch cannot widen it.
+
+# Source documents: maker CAD and datasheets, kept as received.
+*.step
+*.stp
+*.STEP
+*.pdf
+
+# Library data, committed until it too is built at publish time (owner, HFB-7031: "and later the data copies").
+libraries/actuators/data/actuators.json
+libraries/actuators/data/registry.json
+
+# KiCad board files are design sources.
+*.kicad_pcb
+
+# Frozen cross-check evidence (bundles as sent to reviewers), moved here from reviews/; never regenerated.
+updates/reviews/*
+

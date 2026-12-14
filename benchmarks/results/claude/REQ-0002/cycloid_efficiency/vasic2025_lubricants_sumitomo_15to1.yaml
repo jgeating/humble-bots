@@ -1,0 +1,81 @@
+# Measured efficiency of a commercial single-stage 15:1 cycloidal reducer vs speed and load
+source_class: paper   # peer-reviewed, open access (CC BY 4.0), with measured data
+title: "Theoretical and Experimental Investigation of the Thermal Stability of a Cycloid Speed Reducer"
+authors: "M. Vasic, M. Blagojevic, M. Banic, L. Maccioni, F. Concli"
+venue: "Lubricants 2025, 13(2), 70 (published 2025-02-06)"
+doi: 10.3390/lubricants13020070
+url: https://doi.org/10.3390/lubricants13020070
+url_pdf_used: https://mdpi-res.com/d_attachment/lubricants/lubricants-13-00070/article_deploy/lubricants-13-00070.pdf
+url_figure_digitised: https://mdpi-res.com/lubricants/lubricants-13-00070/article_deploy/html/images/lubricants-13-00070-g007.png
+accessed: 2026-11-08
+retrieved_by: claude
+geometry:   # Table 1 of the paper unless marked
+  reducer: {value: "Sumitomo (Duesseldorf) classical single-stage cycloidal reducer, model not named", unit: "-"}
+  nominal_power: {number: 370, unit: W}
+  permissible_output_torque: {number: 32.5, unit: N*m, condition: "at n_in = 1450 min^-1"}
+  transmission_ratio: {number: 15, unit: "-"}
+  eccentricity: {number: 1.6, unit: mm}
+  ring_gear_roller_diameter_D0: {number: 8, unit: mm, condition: "rollers (sleeves) on housing pins"}
+  housing_roller_pin_diameter_d0: {number: 6, unit: mm}
+  output_roller_diameter_DVK: {number: 8, unit: mm}
+  output_roller_pin_diameter_dVK: {number: 6, unit: mm}
+  number_of_output_rollers: {number: 8, unit: "-"}
+  output_roller_pitch_circle: {number: 26.2, unit: mm, condition: "symbol R0iz, labelled 'pitch circle diameter' in Table 1 (radius vs diameter ambiguous in the symbol)"}
+  housing_equivalent_wall_thickness: {number: 5, unit: mm}
+  lobes_and_ring_rollers: {value: "UNVERIFIED/INFERRED: 15 lobes, 16 ring rollers (follows from ratio 15 with fixed ring); not stated as a number in the text"}
+  number_of_discs: {value: "UNVERIFIED: not stated in extracted text"}
+  ring_pitch_diameter: {value: "not given"}
+  bearings: {value: "Table 2: input shaft 6301 / 6301Z, output shaft 6204Z / 6909, eccentric bearing listed in garbled extract; seals 17x30x6 and 30x47x8 mm"}
+lubricant:
+  name: "ExxonMobil Unirex N2 grease, lithium complex, NLGI 2"
+  base_oil_viscosity_40C: {number: 115, unit: mm^2/s}
+  base_oil_viscosity_100C: {number: 12.2, unit: mm^2/s}
+  viscosity_index: {number: 95, unit: "-"}
+  dropping_point: {number: 210, unit: C, condition: "UNVERIFIED parse: Table 3 row extracted as '2 210 115 12.2 95'"}
+  volume: {number: 0.025, unit: L}
+test_method: |
+  Drive motor and magnetic brake coupled through intermediate shaft and claw couplings; lubricant temperature by K-type
+  thermocouple through housing cover; housing by IR camera; ambient 25 +/- 1 C; each test 240 min to reach thermal
+  stability; reported efficiency = mean over the LAST 60 min (std dev <= 0.5% of mean). Grid: n_in = 580, 780, 980, 1200,
+  1450 min^-1 x T_out = 20, 26, 32 N*m (i.e. ~62%, 80%, 98% of the 32.5 N*m permissible load).
+values:
+  efficiency_table:   # EXPERIMENTAL eta_CR, digitised by claude from Fig. 7 (black solid line); reading uncertainty about +/-0.002
+    columns: [n_in_rpm, T_out_Nm, eta_measured, P_loss_measured_W]
+    rows:
+      - [580, 20, 0.916, 8.0]
+      - [780, 20, 0.910, 11.0]
+      - [980, 20, 0.903, 15.8]
+      - [1200, 20, 0.897, 19.5]
+      - [1450, 20, 0.890, 27.0]
+      - [580, 26, 0.928, 8.4]
+      - [780, 26, 0.924, 11.7]
+      - [980, 26, 0.920, 16.0]
+      - [1200, 26, 0.916, 20.3]
+      - [1450, 26, 0.911, 26.7]
+      - [580, 32, 0.936, 9.0]
+      - [780, 32, 0.933, 12.6]
+      - [980, 32, 0.929, 16.8]
+      - [1200, 32, 0.926, 21.6]
+      - [1450, 32, 0.922, 27.5]
+  efficiency_min_stated_in_text: {number: 0.88, unit: "-", condition: "text: lowest at minimum torque and maximum input speed (20 N*m, 1450 min^-1)"}
+  model_vs_experiment_eta_deviation: {number: 1.46, unit: "%", condition: "average; max 2.11%"}
+  model_vs_experiment_loss_deviation: {number: 9.88, unit: "%", condition: "average; max 23.52%"}
+  housing_surface_temperature: {number: 48.1, unit: C, condition: "max on housing in last minute of 240 min test, 1450 min^-1, 32 N*m, ambient ~25 C"}
+consistency_checks:
+  - "P_loss = P_out*(1/eta - 1) with P_out = T_out * (n_in/15) * 2*pi/60: at 32 N*m/580 rpm gives 8.9 W vs 9.0 W read; at 32 N*m/1450 rpm gives 27.4 W vs 27.5 W read -> digitised eta and P_L agree."
+  - "DISAGREEMENT inside the paper: text says lowest efficiency 0.88, but the experimental curve at 20 N*m/1450 rpm reads ~0.890; the THEORETICAL curve reads ~0.883. Recorded both; the 0.88 may refer to the model or be rounded."
+notes: |
+  Best-documented dataset found: real commercial cycloid (Sumitomo), ratio 15, with eccentricity, roller and
+  pin diameters, output roller count and pitch circle, grease grade and viscosity, steady-state thermal condition and a
+  5 x 3 speed/load grid. Limits: only 62-98% of rated load (no light-load points, so no view of the load-independent loss
+  floor); input speeds 580-1450 rpm (target motor speeds may differ); disc count, ring roller count and ring pitch diameter
+  not stated; all efficiency numbers are read from Fig. 7 (no table), so +/-0.002 reading uncertainty. Rolling-sleeve design
+  (rollers on pins, both ring and output) - not a fused/pinless design. Efficiency definition is output/input power of the
+  reducer (motor and brake outside). Confidence: high for geometry and trends, medium-high for the digitised numbers.
+raw_quotes:
+  - "classical single-stage cycloidal reducer with a nominal power of 370 W"
+  - "transmission ratio of 15"
+  - "The permissible load of the reducer at 1450 min-1 is 32.5 N·m"
+  - "Eccentricity, e mm 1.6"
+  - "The efficiency has the lowest value of 0.88"
+  - "average deviation for the efficiency values is 1.46% (max. 2.11%)"

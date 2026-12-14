@@ -1,0 +1,64 @@
+{
+ "review": "reviews/20261213_spotcheck.md",
+ "date": "2026-12-13",
+ "note": "Spot-check findings as flags (flag, never fix). 'missed' = page states a value the record left null; 'unsupported' = the cited page does not state the value; 'differs' = page and record disagree; 'doubtful' = an unlabelled table column was read and the reading is doubtful. Doubtful outer sizes are not drawn or used for section properties.",
+ "flags": {
+  "chalco_compact25": [
+   "spotcheck:differs:alloy (page-wide 6063 or 6061, not per size)"
+  ],
+  "chalco_dnc63": [
+   "spotcheck:differs:alloy (page-wide 6063 or 6061, not per size)"
+  ],
+  "chalco_compact12": [
+   "spotcheck:differs:alloy (page-wide 6063 or 6061, not per size)"
+  ],
+  "chalco_dnc32": [
+   "spotcheck:differs:alloy (page-wide 6063 or 6061, not per size)"
+  ],
+  "gabrian_custom_terms": [
+   "spotcheck:unsupported:moq",
+   "spotcheck:differs:ship_region (US company, production mainly India)"
+  ],
+  "chalco_dnc_125": [
+   "spotcheck:missed:corner_hole_pitch_mm (page: 110)"
+  ],
+  "chalco_su_32": [
+   "spotcheck:doubtful:outer_w_mm (S column; profile not square)",
+   "spotcheck:missed:corner_hole_pitch_mm (page: 33)"
+  ],
+  "chalco_su_80": [
+   "spotcheck:doubtful:outer_w_mm (S column; P1 117 vs P3 115)"
+  ],
+  "chalco_dnc_63": [
+   "spotcheck:missed:corner_hole_pitch_mm (page: 56.5)"
+  ],
+  "chalco_compact_20": [
+   "spotcheck:missed:corner_hole_pitch_mm (page: 25.5)"
+  ],
+  "chalco_ace_63": [
+   "spotcheck:unsupported:lengths_mm (cited page says up to 6 m)"
+  ],
+  "chalco_si_32": [
+   "spotcheck:doubtful:outer_w_mm (S column; profile not square)"
+  ],
+  "chalco_chf_40": [
+   "spotcheck:doubtful:outer_w_mm (A column looks like end-cap width; B = 52 fits the barrel)",
+   "spotcheck:unsupported:lengths_mm (cited page says up to 6 m)"
+  ],
+  "hts_e_s_t_100": [
+   "spotcheck:unsupported:moq",
+   "spotcheck:unsupported:lengths_mm"
+  ]
+ },
+ "patterns": {
+  "^chalco_(si|su)_": [
+   "spotcheck:doubtful:outer_w_mm (systematic: SI/SU outer read from the unlabelled S column; profile not square)"
+  ],
+  "^chalco_(chf|cp95)_": [
+   "spotcheck:doubtful:outer_w_mm (systematic: outer read from column A, which matches end-cap widths)"
+  ],
+  "^chalco_(dnc|compact)\\d+$": [
+   "spotcheck:differs:alloy (systematic: page states 6063 or 6061 for the whole range, not per size)"
+  ]
+ }
+}

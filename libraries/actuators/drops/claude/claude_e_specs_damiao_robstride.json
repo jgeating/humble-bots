@@ -1,0 +1,4730 @@
+{
+ "drop": "claude_e_specs_damiao_robstride",
+ "author": "claude-subagent",
+ "date": "2026-11-26",
+ "kind": "records",
+ "searched": [
+  "worldrobotconference.com DAMIAO 2025 product selection manual PDF (30 pp, electrical tables DM-J3507..J10010L)",
+  "damiaokeji.com product pages id 142,143,144,148,149 (parameter tables are images, read)",
+  "github.com/RobStride/Product_Information: RS-series spec sheet 2026.10.09 PDF and EL-series sheet 2026.09.22 PDF",
+  "Seeed-hosted RS01/RS03 datasheets and RS02 user manual 251112",
+  "rcdrone.top product pages (DM-JH11/JH14/JH17/J4310P/J10422P, HexFellow 4342P, CyberGear)",
+  "fullingmotor.com iSVD pages 74_319/301/320",
+  "lingshuzhike.com ProDetail 32 (param image) and 35",
+  "aifitlab.com MagicLab D90",
+  "github belovictor/cybergear-docs Xiaomi instruction manual"
+ ],
+ "blocked": [
+  "github.com RobStride Product Literature/RSxx User Manual 260713 PDFs: raw/raw-LFS URLs returned 404 or HTML, full per-model manuals (dimensions drawings, LFS) not fetched",
+  "lingshuzhike.com ProId=35 (60 planetary joint): spec tab empty in HTML",
+  "Dimension drawings in RS/EL sheets are images; only OD/height from the RS comparison table (p38) used"
+ ],
+ "leads": [
+  {
+   "name": "RobStride User Manuals 260713 (RS00-RS06, RS02-IP67)",
+   "url": "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature",
+   "why_not_ingested": "fetch failed; likely contain bearing/axial loads, backlash, etc."
+  },
+  {
+   "name": "DAMIAO 48V catalogue variants (J3507/J4310/J4340/J4340P 48V)",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+   "why_not_ingested": "only noload-speed/current deltas; stored in specs_extra"
+  },
+  {
+   "name": "DAMIAO DM-S3519 / H3510 / H6215 / G6220",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+   "why_not_ingested": "discrete or hub motors, not in my rows"
+  }
+ ],
+ "records": [
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J3507-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 3,
+   "I_peak_A": 8.3,
+   "T_rated_Nm": 0.8,
+   "T_peak_Nm": 3,
+   "speed_rated_rpm": 150,
+   "speed_noload_rpm": 460,
+   "power_rated_W": 12,
+   "ratio": 7,
+   "pole_pairs": 14,
+   "L_mH": 0.235,
+   "R_ohm": 0.8,
+   "R_basis": "LL",
+   "OD_mm": 46,
+   "L_mm": 37.9,
+   "mass_g": 150,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V_variant",
+     "value": 900,
+     "unit": "rpm",
+     "basis": "DM-J3507-2EC(48V) variant, supply 24-48 V",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约150)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4310-2EC V1.1",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 3.7,
+   "I_peak_A": 7.2,
+   "T_rated_Nm": 3,
+   "T_peak_Nm": 7,
+   "speed_rated_rpm": 120,
+   "speed_noload_rpm": 200,
+   "power_rated_W": 37,
+   "ratio": 10,
+   "pole_pairs": 14,
+   "L_mH": 0.345,
+   "R_ohm": 0.85,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 46,
+   "mass_g": 300,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V_variant",
+     "value": 400,
+     "unit": "rpm",
+     "basis": "DM-J4310-2EC V1.1 (48V) variant, supply 24-48 V",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约300)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4340-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 3,
+   "I_peak_A": 8,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 27,
+   "speed_rated_rpm": 36,
+   "speed_noload_rpm": 52.5,
+   "power_rated_W": 33,
+   "ratio": 40,
+   "pole_pairs": 14,
+   "L_mH": 0.36,
+   "R_ohm": 0.88,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 53.3,
+   "mass_g": 362,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V_variant",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "DM-J4340-2EC (48V) variant",
+     "src": 0
+    },
+    {
+     "key": "I_rated_48V_variant",
+     "value": 2.5,
+     "unit": "A",
+     "basis": "phase, 48V variant",
+     "src": 0
+    },
+    {
+     "key": "I_peak_48V_variant",
+     "value": 9,
+     "unit": "A",
+     "basis": "phase, 48V variant",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4340P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 3,
+   "I_peak_A": 8,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 27,
+   "speed_rated_rpm": 36,
+   "speed_noload_rpm": 52.5,
+   "power_rated_W": 33,
+   "ratio": 40,
+   "pole_pairs": 14,
+   "L_mH": 0.36,
+   "R_ohm": 0.88,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 56.5,
+   "mass_g": 375,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V_variant",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "DM-J4340P-2EC (48V) variant",
+     "src": 0
+    },
+    {
+     "key": "I_rated_48V_variant",
+     "value": 2.5,
+     "unit": "A",
+     "basis": "phase, 48V variant",
+     "src": 0
+    },
+    {
+     "key": "I_peak_48V_variant",
+     "value": 9,
+     "unit": "A",
+     "basis": "phase, 48V variant",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J6006-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 5.96,
+   "I_peak_A": 17.6,
+   "T_rated_Nm": 4,
+   "T_peak_Nm": 11,
+   "speed_rated_rpm": 150,
+   "speed_noload_rpm": 226,
+   "power_rated_W": 62,
+   "ratio": 6,
+   "pole_pairs": 21,
+   "L_mH": 0.27,
+   "R_ohm": 0.435,
+   "R_basis": "LL",
+   "OD_mm": 76,
+   "L_mm": 36.5,
+   "mass_g": 335,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 408,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J6248P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 11.3,
+   "I_peak_A": 38.7,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 97,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 60,
+   "power_rated_W": 125,
+   "ratio": 48,
+   "pole_pairs": 14,
+   "L_mH": 0.085,
+   "R_ohm": 0.17,
+   "R_basis": "LL",
+   "OD_mm": 76,
+   "L_mm": 62.5,
+   "mass_g": 628,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated_24V",
+     "value": 7,
+     "unit": "A",
+     "basis": "catalogue '11.3A/7A@24V' phase/supply",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 3.7,
+     "unit": "A",
+     "basis": "'11.3A/3.7A@48V'",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 16,
+     "unit": "A",
+     "basis": "'38.7A/16A@24V'",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 8,
+     "unit": "A",
+     "basis": "'38.7A/8A@48V'",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8006-2EC V1.1",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 9,
+   "I_peak_A": 21,
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 20,
+   "speed_rated_rpm": 120,
+   "speed_noload_rpm": 194.2,
+   "power_rated_W": 100,
+   "ratio": 6,
+   "pole_pairs": 21,
+   "L_mH": 0.215,
+   "R_ohm": 0.4,
+   "R_basis": "LL",
+   "OD_mm": 96,
+   "L_mm": 40,
+   "mass_g": 559,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 392.8,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8009-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 18.6,
+   "I_peak_A": 40,
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 40,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 168,
+   "power_rated_W": 209,
+   "ratio": 9,
+   "pole_pairs": 21,
+   "L_mH": 0.08,
+   "R_ohm": 0.145,
+   "R_basis": "LL",
+   "OD_mm": 98,
+   "L_mm": 61.7,
+   "mass_g": 896,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 335,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    },
+    {
+     "key": "speed_rated_48V",
+     "value": 200,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "speed_rated_is_24V_value_100rpm"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8009P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 18.6,
+   "I_peak_A": 40,
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 40,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 168,
+   "power_rated_W": 209,
+   "ratio": 9,
+   "pole_pairs": 21,
+   "L_mH": 0.08,
+   "R_ohm": 0.145,
+   "R_basis": "LL",
+   "OD_mm": 98,
+   "L_mm": 61.7,
+   "mass_g": 921,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 335,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    },
+    {
+     "key": "speed_rated_48V",
+     "value": 200,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "speed_rated_is_24V_value_100rpm"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J10010-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 18.4,
+   "I_peak_A": 80.2,
+   "T_rated_Nm": 40,
+   "T_peak_Nm": 150,
+   "speed_rated_rpm": 50,
+   "speed_noload_rpm": 75,
+   "power_rated_W": 418,
+   "ratio": 10,
+   "pole_pairs": 21,
+   "L_mH": 0.1,
+   "R_ohm": 0.125,
+   "R_basis": "LL",
+   "OD_mm": 112,
+   "L_mm": 62,
+   "mass_g": 1485,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 150,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    },
+    {
+     "key": "speed_rated_48V",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    },
+    {
+     "key": "max_outline_diameter",
+     "value": 120,
+     "unit": "mm",
+     "basis": "catalogue: 最大外廓120",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J10010L-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 23.5,
+   "I_peak_A": 95,
+   "T_rated_Nm": 40,
+   "T_peak_Nm": 120,
+   "speed_rated_rpm": 70,
+   "speed_noload_rpm": 100,
+   "power_rated_W": 418,
+   "ratio": 10,
+   "pole_pairs": 21,
+   "L_mH": 0.085,
+   "R_ohm": 0.11,
+   "R_basis": "LL",
+   "OD_mm": 120,
+   "L_mm": 53,
+   "mass_g": 1375,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 200,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    },
+    {
+     "key": "speed_rated_48V",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "at 48 V supply",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "height_excludes_locating_pin"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4310M-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=148",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 8.49,
+   "I_peak_A": 32,
+   "T_rated_Nm": 5.2,
+   "T_peak_Nm": 18,
+   "speed_rated_rpm": 120,
+   "speed_noload_rpm": 232,
+   "ratio": 10,
+   "pole_pairs": 14,
+   "L_mH": 0.2106415,
+   "R_ohm": 0.327465,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 53.3,
+   "mass_g": 370,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 90,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 32,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 15,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated",
+     "value": 4.49,
+     "unit": "A",
+     "basis": "'8.49A/4.49A@24V' phase/supply",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak",
+     "value": 26.29,
+     "unit": "A",
+     "basis": "'32A/26.29A@24V'",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 16,
+     "unit": "bit",
+     "basis": "2 encoders, dual single-turn",
+     "src": 0
+    },
+    {
+     "key": "L_R_at_temperature",
+     "value": 25,
+     "unit": "C",
+     "basis": "L and R quoted at 25 C",
+     "src": 0
+    },
+    {
+     "key": "overcurrent_setting_recommended",
+     "value": 0.8,
+     "unit": "",
+     "basis": "unitless, vendor wording",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约370g)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J6216P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=144",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 20.8,
+   "I_peak_A": 36,
+   "T_rated_Nm": 10,
+   "T_peak_Nm": 45,
+   "speed_rated_rpm": 200,
+   "speed_noload_rpm": 260,
+   "ratio": 16,
+   "pole_pairs": 10,
+   "L_mH": 0.184,
+   "R_ohm": 0.16,
+   "R_basis": "LL",
+   "OD_mm": 67,
+   "L_mm": 62.5,
+   "mass_g": 740,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 100,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 65,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_24V",
+     "value": 4.4,
+     "unit": "A",
+     "basis": "'20.8A/4.4A@24V' phase/supply",
+     "src": 0
+    },
+    {
+     "key": "phase_current_rated_48V",
+     "value": 22,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 5.5,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "phase_current_peak_48V",
+     "value": 70,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 26,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 40,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "slots",
+     "value": 24,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 15,
+     "unit": "bit",
+     "basis": "2 encoders",
+     "src": 0
+    },
+    {
+     "key": "encoder_accuracy",
+     "value": 0.09,
+     "unit": "deg",
+     "basis": "+/-",
+     "src": 0
+    },
+    {
+     "key": "output_flange_bolt_circle",
+     "value": 33.6,
+     "unit": "mm",
+     "basis": "dia, output face threaded/pin holes",
+     "src": 0
+    },
+    {
+     "key": "mount_bolt_circle",
+     "value": 58,
+     "unit": "mm",
+     "basis": "dia",
+     "src": 0
+    },
+    {
+     "key": "center_bore_dia",
+     "value": 6,
+     "unit": "mm",
+     "basis": "hollow shaft Ø6 as drawn",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约740g)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J6216L-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=143",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 7.48,
+   "I_peak_A": 39.5,
+   "T_rated_Nm": 10,
+   "T_peak_Nm": 45,
+   "speed_rated_rpm": 200,
+   "speed_noload_rpm": 260,
+   "ratio": 16,
+   "pole_pairs": 10,
+   "L_mH": 0.184,
+   "R_ohm": 0.16,
+   "R_basis": "LL",
+   "OD_mm": 67,
+   "L_mm": 62.5,
+   "mass_g": 740,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 100,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 65,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_24V",
+     "value": 5.73,
+     "unit": "A",
+     "basis": "'7.48A/5.73A@24V' phase/supply",
+     "src": 0
+    },
+    {
+     "key": "phase_current_rated_48V",
+     "value": 7.74,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 5.03,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "phase_current_peak_48V",
+     "value": 27,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 52.83,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 58.75,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "slots",
+     "value": 24,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 15,
+     "unit": "bit",
+     "basis": "2 encoders",
+     "src": 0
+    },
+    {
+     "key": "encoder_accuracy",
+     "value": 0.09,
+     "unit": "deg",
+     "basis": "+/-",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约740g)",
+    "datasheet_phase_current_lower_than_J6216P_for_same_torque_ratings"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH20-51-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=149",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "I_rated_A": 6.3,
+   "I_peak_A": 13.7,
+   "T_rated_Nm": 32,
+   "T_peak_Nm": 69,
+   "speed_rated_rpm": 40,
+   "speed_max_rpm": 60,
+   "ratio": 51,
+   "pole_pairs": 10,
+   "L_mH": 0.1633,
+   "R_ohm": 0.2,
+   "R_basis": "LL",
+   "OD_mm": 90,
+   "L_mm": 73,
+   "bore_mm": 18,
+   "mass_g": 1428,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 100,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 90,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 54,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "phase_current_rated_24V",
+     "value": 6.42,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_24V",
+     "value": 7.22,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 4.22,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "phase_current_peak_24V",
+     "value": 13.2,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 14.73,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 10.35,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 encoders, dual single-turn",
+     "src": 0
+    },
+    {
+     "key": "overcurrent_setting_recommended",
+     "value": 0.5,
+     "unit": "",
+     "basis": "unitless, vendor wording",
+     "src": 0
+    },
+    {
+     "key": "L_R_at_temperature",
+     "value": 25,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "I_rated_and_peak_taken_at_48V_row",
+    "speed_max_is_'容许最大转速'_(max_allowable)",
+    "mass_stated_approx"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH20-101-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=149",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "I_rated_A": 5.2,
+   "I_peak_A": 10.05,
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 102,
+   "speed_rated_rpm": 20,
+   "speed_max_rpm": 30,
+   "ratio": 101,
+   "pole_pairs": 10,
+   "L_mH": 0.1633,
+   "R_ohm": 0.2,
+   "R_basis": "LL",
+   "OD_mm": 90,
+   "L_mm": 73,
+   "bore_mm": 18,
+   "mass_g": 1434,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 100,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 90,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 54,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "phase_current_rated_24V",
+     "value": 5.15,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_24V",
+     "value": 6.15,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 3.48,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "phase_current_peak_24V",
+     "value": 10.3,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 11.29,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 7.23,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 encoders, dual single-turn",
+     "src": 0
+    },
+    {
+     "key": "overcurrent_setting_recommended",
+     "value": 0.35,
+     "unit": "",
+     "basis": "unitless, vendor wording",
+     "src": 0
+    },
+    {
+     "key": "L_R_at_temperature",
+     "value": 25,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "I_rated_and_peak_taken_at_48V_row",
+    "speed_max_is_'容许最大转速'_(max_allowable)",
+    "mass_stated_approx"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8520P-2EC (hollow)",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.damiaokeji.com/index.php?c=show&id=142",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "I_rated_A": 13.86,
+   "I_peak_A": 41.6,
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 176,
+   "speed_rated_rpm": 120,
+   "speed_noload_rpm": 124,
+   "ratio": 20,
+   "pole_pairs": 16,
+   "L_mH": 0.075,
+   "R_ohm": 0.1,
+   "R_basis": "LL",
+   "OD_mm": 90,
+   "L_mm": 70,
+   "bore_mm": 8,
+   "mass_g": 1392,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "protection threshold",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 100,
+     "unit": "C",
+     "basis": "user-set, vendor recommendation",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 65,
+     "unit": "V",
+     "basis": "vendor recommendation/max",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "supply must not be lower",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated",
+     "value": 15.01,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak",
+     "value": 23.28,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "slots",
+     "value": 32,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 inductive encoders",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "mass_stated_approx(约1392g)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4310P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-j4310p-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "I_rated_A": 4.9,
+   "I_peak_A": 20,
+   "T_rated_Nm": 3.5,
+   "T_peak_Nm": 12.5,
+   "speed_rated_rpm": 120,
+   "speed_noload_rpm": 200,
+   "ratio": 10,
+   "pole_pairs": 14,
+   "L_mH": 0.32,
+   "R_ohm": 0.58,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 49,
+   "mass_g": 325,
+   "comm": "CAN 1 Mbps",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_speed_48V",
+     "value": 450,
+     "unit": "rpm",
+     "basis": "48 V variant",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_24V",
+     "value": 3.1,
+     "unit": "A",
+     "basis": "'4.9 A / 3.1 A @ 24 V' phase/source",
+     "src": 0
+    },
+    {
+     "key": "phase_current_rated_48V",
+     "value": 4.8,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 1.6,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 15.6,
+     "unit": "A",
+     "basis": "'20 A / 15.6 A'",
+     "src": 0
+    },
+    {
+     "key": "phase_current_peak_48V",
+     "value": 20,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 12.8,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 16,
+     "unit": "bit",
+     "basis": "2 single-turn magnetic encoders",
+     "src": 0
+    },
+    {
+     "key": "config_interface_UART",
+     "value": 921600,
+     "unit": "bps",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH11-101-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh11-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 2.3,
+   "I_peak_A": 3.6,
+   "T_rated_Nm": 4.8,
+   "T_peak_Nm": 10.5,
+   "speed_rated_rpm": 20,
+   "speed_noload_rpm": 30,
+   "power_rated_W": 10,
+   "ratio": 101,
+   "pole_pairs": 7,
+   "L_mH": 0.538,
+   "R_ohm": 1.1,
+   "R_basis": "LL",
+   "OD_mm": 52,
+   "L_mm": 60,
+   "backlash_arcmin": 0.67,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "backlash_arcmin": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "basis": "'less than 40 arc seconds' (upper bound)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "peak_current_3.6A_looks_inconsistent_with_10.5Nm_vs_51:1_variant(vendor_table_copy)",
+    "backlash_arcmin_is_40_arcsec_converted,_upper_bound",
+    "store_page_lists_model_as_'DM-JH11-101-ZEC'_(typo)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH11-51-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh11-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 2.23,
+   "I_peak_A": 4.26,
+   "T_rated_Nm": 3.2,
+   "T_peak_Nm": 7.8,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 60,
+   "power_rated_W": 13,
+   "ratio": 51,
+   "pole_pairs": 7,
+   "L_mH": 0.538,
+   "R_ohm": 1.1,
+   "R_basis": "LL",
+   "OD_mm": 52,
+   "L_mm": 60,
+   "backlash_arcmin": 0.67,
+   "comm": "CAN, CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "backlash_arcmin": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "basis": "'less than 40 arc seconds' (upper bound)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "new_variant_not_in_registry_list",
+    "backlash_arcmin_converted_upper_bound"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH14-51-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh14-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 4.89,
+   "I_peak_A": 13.7,
+   "T_rated_Nm": 5.4,
+   "T_peak_Nm": 18,
+   "speed_rated_rpm": 40,
+   "speed_max_rpm": 60,
+   "ratio": 51,
+   "pole_pairs": 10,
+   "L_mH": 0.17,
+   "R_ohm": 0.243,
+   "R_basis": "LL",
+   "OD_mm": 70,
+   "L_mm": 70,
+   "bore_mm": 13,
+   "mass_g": 775,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated_24V",
+     "value": 1.36,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 0.69,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 5.84,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 2.97,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 single-turn encoders",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table",
+    "speed_max_is_'maximum_allowable_speed'",
+    "R_printed_'0.243Q'_read_as_ohm"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH14-101-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh14-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 4.12,
+   "I_peak_A": 10.97,
+   "T_rated_Nm": 7.8,
+   "T_peak_Nm": 28,
+   "speed_rated_rpm": 20,
+   "speed_max_rpm": 30,
+   "ratio": 101,
+   "pole_pairs": 10,
+   "L_mH": 0.17,
+   "R_ohm": 0.243,
+   "R_basis": "LL",
+   "OD_mm": 70,
+   "L_mm": 70,
+   "bore_mm": 13,
+   "mass_g": 775,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated_24V",
+     "value": 1.56,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 0.8,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 4.04,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 2.04,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 single-turn encoders",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table",
+    "speed_max_is_'maximum_allowable_speed'",
+    "R_printed_'0.243Q'_read_as_ohm",
+    "peak_supply_24V_printed_'4.04V'_read_as_A"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH17-51-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh17-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 4.62,
+   "I_peak_A": 12.94,
+   "T_rated_Nm": 16,
+   "T_peak_Nm": 24,
+   "speed_rated_rpm": 40,
+   "speed_max_rpm": 60,
+   "ratio": 51,
+   "pole_pairs": 10,
+   "L_mH": 0.107,
+   "R_ohm": 0.161,
+   "R_basis": "LL",
+   "OD_mm": 80,
+   "L_mm": 70,
+   "bore_mm": 15,
+   "mass_g": 985,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated_24V",
+     "value": 4.04,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 3.98,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 7.88,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 7.68,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 single-turn encoders",
+     "src": 0
+    },
+    {
+     "key": "encoder_accuracy",
+     "value": 0.03,
+     "unit": "deg",
+     "basis": "+/-",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table",
+    "speed_max_is_'maximum_allowable_speed'",
+    "new_variant_not_in_registry_list",
+    "peak_torque_only_1.5x_rated_(vendor_table)"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-JH17-101-2EC",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-jh17-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "I_rated_A": 6.31,
+   "I_peak_A": 16.85,
+   "T_rated_Nm": 24,
+   "T_peak_Nm": 54,
+   "speed_rated_rpm": 20,
+   "speed_max_rpm": 30,
+   "ratio": 101,
+   "pole_pairs": 10,
+   "L_mH": 0.107,
+   "R_ohm": 0.161,
+   "R_basis": "LL",
+   "OD_mm": 80,
+   "L_mm": 70,
+   "bore_mm": 15,
+   "mass_g": 985,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated_24V",
+     "value": 3.23,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_rated_48V",
+     "value": 1.72,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_24V",
+     "value": 6.56,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak_48V",
+     "value": 3.72,
+     "unit": "A",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 single-turn encoders",
+     "src": 0
+    },
+    {
+     "key": "encoder_accuracy",
+     "value": 0.03,
+     "unit": "deg",
+     "basis": "+/-",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table",
+    "speed_max_is_'maximum_allowable_speed'"
+   ]
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J10422P-2EC",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/damiao-dm-j10422p-2ec-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "I_rated_A": 44.5,
+   "I_peak_A": 165,
+   "T_rated_Nm": 100,
+   "T_peak_Nm": 400,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 120,
+   "ratio": 22,
+   "pole_pairs": 16,
+   "L_mH": 0.038,
+   "R_ohm": 0.081,
+   "R_basis": "LL",
+   "OD_mm": 110,
+   "L_mm": 89.9,
+   "bore_mm": 12,
+   "mass_g": 2700,
+   "comm": "CAN 5 Mbps (max)",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "supply_current_rated",
+     "value": 27.5,
+     "unit": "A",
+     "basis": "'44.5A / 27.5A' phase/source",
+     "src": 0
+    },
+    {
+     "key": "supply_current_peak",
+     "value": 48.9,
+     "unit": "A",
+     "basis": "'165.0A / 48.9A'",
+     "src": 0
+    },
+    {
+     "key": "slots",
+     "value": 36,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_bits_each",
+     "value": 17,
+     "unit": "bit",
+     "basis": "2 encoders",
+     "src": 0
+    },
+    {
+     "key": "encoder_accuracy",
+     "value": 0.03,
+     "unit": "deg",
+     "basis": "+/-",
+     "src": 0
+    },
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_recommended_max",
+     "value": 100,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_setting",
+     "value": 65,
+     "unit": "V",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_min_supply",
+     "value": 20,
+     "unit": "V",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table"
+   ]
+  },
+  {
+   "vendor": "HexFellow",
+   "name": "HEXMOTOR 4342P",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/products/hexfellow-hexmotor-4342p-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "I_rated_A": 3,
+   "I_peak_A": 9.6,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 30,
+   "speed_rated_rpm": 105,
+   "speed_noload_rpm": 117,
+   "ratio": 42,
+   "pole_pairs": 28,
+   "L_mH": 0.55,
+   "R_ohm": 1.05,
+   "R_basis": "LL",
+   "OD_mm": 57,
+   "L_mm": 53.3,
+   "mass_g": 398,
+   "temp_ambient_max_C": 40,
+   "comm": "CAN-FD 5 Mbps",
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "ratio": 0,
+    "pole_pairs": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "encoder_bits_each",
+     "value": 16,
+     "unit": "bit",
+     "basis": "2 single-turn magnetic",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating",
+     "src": 0
+    },
+    {
+     "key": "driver_overtemp_protect",
+     "value": 120,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motor_overtemp_protect",
+     "value": 110,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overvoltage_protect",
+     "value": 65,
+     "unit": "V",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "undervoltage_protect",
+     "value": 14,
+     "unit": "V",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "phase_overcurrent_protect",
+     "value": 14,
+     "unit": "A",
+     "basis": "peak",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_basis_unstated",
+    "store_page_copy_of_vendor_table",
+    "pole_pairs_28_looks_high_for_57mm_motor(vendor_value)"
+   ]
+  },
+  {
+   "vendor": "Jiangsu Fulling Motor",
+   "name": "iSVD46C-48V-17-A14-001",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/74_319",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 1.6,
+   "T_peak_Nm": 5.5,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 480,
+   "I_peak_A": 11,
+   "I_rated_A": 2.4,
+   "I_basis": "peak",
+   "Kt_out_NmA": 0.94,
+   "Kt_basis": "unknown",
+   "power_rated_W": 16.7,
+   "mass_g": 191,
+   "ratio": 7.75,
+   "temp_ambient_max_C": 50,
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.14,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/rpm",
+     "basis": "as printed (RS05 sheet prints Vrms/krpm)",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 20,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak",
+     "value": 4,
+     "unit": "s",
+     "basis": "5.5 N·m, rotating/stall unspecified",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_3Nm",
+     "value": 41,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_2Nm",
+     "value": 300,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "back_emf_unit_printed_Vrms/rpm_(likely_Vrms/krpm_typo)",
+    "specs_identical_to_RobStride_05_apart_from_mass_(191g_vs_243g)_and_rated_torque_(1.6_vs_1.8)"
+   ]
+  },
+  {
+   "vendor": "Jiangsu Fulling Motor",
+   "name": "iSVD57C-48V-40-A14-001",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/74_301",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 24,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 14,
+   "speed_rated_rpm": 260,
+   "speed_noload_rpm": 315,
+   "I_peak_A": 15.5,
+   "I_rated_A": 4.7,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.48,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.5,
+   "R_basis": "LL",
+   "L_mH": 0.75,
+   "power_rated_W": 140,
+   "mass_g": 310,
+   "ratio": 10,
+   "temp_ambient_max_C": 50,
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 0.095,
+     "unit": "Vrms/rpm",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_14Nm",
+     "value": 5,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_10Nm",
+     "value": 18,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_7Nm",
+     "value": 120,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "specs_identical_to_RobStride_00_(old_310g_version)",
+    "rated_speed_260rpm_vs_RobStride_curve_(rated_at_100rpm)"
+   ]
+  },
+  {
+   "vendor": "Jiangsu Fulling Motor",
+   "name": "iSVD88C-48V-480-A14-001",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/74_320",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 11,
+   "T_peak_Nm": 36,
+   "speed_rated_rpm": 100,
+   "speed_noload_rpm": 480,
+   "I_peak_A": 57,
+   "I_rated_A": 14.3,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.09,
+   "Kt_basis": "unknown",
+   "power_rated_W": 115,
+   "mass_g": 621,
+   "ratio": 9,
+   "temp_ambient_max_C": 50,
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "Kt_out_NmA": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.98,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/rpm",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_36Nm",
+     "value": 4,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_30Nm",
+     "value": 8,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_25Nm",
+     "value": 18,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_20Nm",
+     "value": 36,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_17Nm",
+     "value": 200,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "specs_identical_to_RobStride_06_(mass_621_vs_615g,_Kt_1.09_vs_1.10)"
+   ]
+  },
+  {
+   "vendor": "Lingshu Zhike",
+   "name": "LS125I-XX09-48V-AC-CN",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://lingshuzhike.com/upload/image/20261116/6393044846009705263773109.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://lingshuzhike.com/ProDetail.aspx?ProID=32",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "T_rated_Nm": 40,
+   "T_peak_Nm": 120,
+   "speed_rated_rpm": 150,
+   "speed_noload_rpm": 170,
+   "I_rated_A": 17.2,
+   "I_peak_A": 49,
+   "power_rated_W": 760,
+   "ratio": 9,
+   "L_mH": 0.2,
+   "R_ohm": 0.2,
+   "Kt_out_NmA": 3.105,
+   "Kt_motor_NmA": 0.261,
+   "Kt_basis": "unknown",
+   "J_out_kgm2": 0.01534,
+   "efficiency_pct": 80,
+   "OD_mm": 125,
+   "L_mm": 61.9,
+   "mass_g": 2073,
+   "encoder_motor_bits": 18,
+   "encoder_out_bits": 16,
+   "ip_rating": "IP68",
+   "comm": "CANopen, RS485 (host), CAN-FD",
+   "temp_ambient_max_C": 80,
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "ratio": 0,
+    "L_mH": 0,
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "J_out_kgm2": 0,
+    "efficiency_pct": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "poles_motor",
+     "value": 42,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "back_emf_motor",
+     "value": 18.31,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability",
+     "value": 54.0,
+     "unit": "arcsec",
+     "basis": "+/-, at 100% speed; 89.4 at 50%; 48.2 at 10%",
+     "src": 0
+    },
+    {
+     "key": "absolute_accuracy",
+     "value": 1038.2,
+     "unit": "arcsec",
+     "basis": "at 100% speed; 1034.7 at 50%; 1018.0 at 10%",
+     "src": 0
+    },
+    {
+     "key": "speed_ripple",
+     "value": 1.08,
+     "unit": "%",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_class_temp",
+     "value": 155,
+     "unit": "C",
+     "basis": "class F",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 50,
+     "unit": "MOhm",
+     "basis": "min, 600 V",
+     "src": 0
+    },
+    {
+     "key": "withstand_leakage",
+     "value": 5,
+     "unit": "mA",
+     "basis": "max at 600 V",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -40,
+     "unit": "C",
+     "basis": "operating (storage -20..60 C)",
+     "src": 0
+    },
+    {
+     "key": "humidity_range",
+     "value": "20-80",
+     "unit": "%RH",
+     "basis": "non-condensing",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "datasheet_model_is_LS125I-XX09-48V-NC-CN_(registry_name_has_AC)",
+    "Kt_3.105_labelled_module_vs_0.261_motor;_ratio_11.9_not_equal_to_gear_ratio_9",
+    "R_and_L_labelled_motor_(avg)_basis_unstated",
+    "operating_temp_-40..80C_vendor_claim",
+    "price_listed_as_'元'_with_no_number_(online_inquiry)"
+   ]
+  },
+  {
+   "vendor": "Lingshu Zhike",
+   "name": "60行星一体化关节",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.lingshuzhike.com/ProDetail.aspx?ProId=35",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [],
+   "flags": [
+    "page_shows_no_numeric_specs_in_html;_parameter_tab_empty;_images_not_read"
+   ]
+  },
+  {
+   "vendor": "MagicLab",
+   "name": "MagicLab D90",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/magiclab-d90-motor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "speed_max_rpm": 80,
+   "mass_g": 590,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 25,
+   "OD_mm": 98,
+   "L_mm": 48.5,
+   "I_peak_A": 20.8,
+   "voltage_min_V": 24,
+   "voltage_max_V": 36,
+   "encoder_motor_bits": 12,
+   "control_rate_kHz": 25,
+   "comm": "CAN",
+   "temp_ambient_max_C": 40,
+   "field_src": {
+    "speed_max_rpm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "I_peak_A": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "encoder_motor_bits": 0,
+    "control_rate_kHz": 0,
+    "comm": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "ambient_temp_min",
+     "value": -5,
+     "unit": "C",
+     "basis": "recommended operating",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "max_speed_80rpm_stated_at_24V",
+    "I_basis_unstated",
+    "store_page_only_(reseller)",
+    "no_ratio_stated"
+   ]
+  },
+  {
+   "vendor": "Xiaomi",
+   "name": "CyberGear micromotor",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://github.com/belovictor/cybergear-docs/blob/main/instructionmanual/instructionmanual.md",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://rcdrone.top/products/xiaomi-cybergear-micromotor",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 24,
+   "voltage_min_V": 16,
+   "voltage_max_V": 28,
+   "T_rated_Nm": 4,
+   "T_peak_Nm": 12,
+   "speed_rated_rpm": 240,
+   "speed_noload_rpm": 296,
+   "I_rated_A": 6.5,
+   "I_peak_A": 23,
+   "I_basis": "peak",
+   "Kt_out_NmA": 0.87,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.45,
+   "R_basis": "LL",
+   "mass_g": 317,
+   "ratio": 7.75,
+   "OD_mm": 80.5,
+   "L_mm": 36.5,
+   "encoder_out_bits": 14,
+   "temp_max_C": 120,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 1 Mbps",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "encoder_out_bits": 1,
+    "temp_max_C": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "L_range_low",
+     "value": 0.187,
+     "unit": "mH",
+     "basis": "printed 187-339 uH",
+     "src": 0
+    },
+    {
+     "key": "L_range_high",
+     "value": 0.339,
+     "unit": "mH",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "torque_density",
+     "value": 37.85,
+     "unit": "N·m/kg",
+     "basis": "vendor claim",
+     "src": 1
+    },
+    {
+     "key": "power_density",
+     "value": 511.04,
+     "unit": "W/kg",
+     "basis": "vendor claim",
+     "src": 1
+    },
+    {
+     "key": "overload_time_at_12Nm",
+     "value": 28,
+     "unit": "s",
+     "basis": "25 C ambient, 120 C winding limit, 24 rpm",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_9Nm",
+     "value": 90,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_6Nm",
+     "value": 700,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_5Nm",
+     "value": 1800,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "control_board_temp_max",
+     "value": 80,
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "storage_temp_range_low",
+     "value": -30,
+     "unit": "C",
+     "basis": "storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "back_emf_low",
+     "value": 0.054,
+     "unit": "Vrms/rpm",
+     "basis": "printed range low",
+     "src": 0
+    },
+    {
+     "key": "back_emf_high",
+     "value": 0.057,
+     "unit": "Vrms/rpm",
+     "basis": "printed range high",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "encoder_resolution_14bit_single_turn_absolute_(store_page_and_manual_agree)",
+    "L_given_as_range_187-339uH"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 00",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 14,
+   "speed_noload_rpm": 315,
+   "I_rated_A": 4.7,
+   "I_peak_A": 15.5,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.48,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.5,
+   "R_basis": "LL",
+   "L_mH": 0.75,
+   "J_out_kgm2": 0.001,
+   "mass_g": 310,
+   "ratio": 10,
+   "OD_mm": 57,
+   "L_mm": 51,
+   "T_peak_duration_s": 5,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 9.5,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1.5,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 5,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 598,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "T_rated_measured_at_100rpm_on_150x150mm_Al_heatsink_plate",
+    "mass_330g_(new)/310g_(old)_in_series_table_p38_vs_310g_in_spec_page",
+    "OD/height_from_series_comparison_table"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 01",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100029452.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 36,
+   "voltage_min_V": 15,
+   "voltage_max_V": 48,
+   "T_rated_Nm": 7,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 315,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.22,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.55,
+   "R_basis": "LL",
+   "L_mH": 0.486,
+   "J_out_kgm2": 0.0042,
+   "mass_g": 395,
+   "ratio": 7.75,
+   "OD_mm": 78.5,
+   "L_mm": 41.5,
+   "T_peak_duration_s": 9,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 1,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 6,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 9,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 599,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "T_rated_measured_at_100rpm_on_150x150mm_Al_plate",
+    "conflict:mass_395g_(sheet_p7)_vs_380g_(sheet_p38_table_and_Seeed_datasheet)",
+    "rated_voltage_36V,_range_15-48V_(unlike_RS02)",
+    "L_tolerance_+-20%"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 02",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS02/RS02User%20Manual251112.pdf",
+     "kind": "manual",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 7,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 410,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.22,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.55,
+   "R_basis": "LL",
+   "L_mH": 0.486,
+   "J_out_kgm2": 0.0042,
+   "mass_g": 418,
+   "ratio": 7.75,
+   "OD_mm": 78.5,
+   "L_mm": 41.5,
+   "T_peak_duration_s": 9,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 6,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 9,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_manual_2025",
+     "value": 6,
+     "unit": "N·m",
+     "basis": "Seeed-hosted RS02 manual 251112 says rated load 6 N·m",
+     "src": 1
+    },
+    {
+     "key": "mass_manual_2025",
+     "value": 380,
+     "unit": "g",
+     "basis": "same manual",
+     "src": 1
+    },
+    {
+     "key": "Kt_in_manual",
+     "value": 1.22,
+     "unit": "Nm/Arms",
+     "basis": "effective value",
+     "src": 1
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 699,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "conflict:T_rated_7_(sheet)_vs_6_(manual_251112)",
+    "conflict:mass_418g_(sheet)_vs_380g_(manual_251112)",
+    "OD/height_from_series_comparison_table_(RS01_and_RS02_same_78.5x41.5)"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RS02-IP67",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 7,
+   "T_peak_Nm": 17,
+   "speed_noload_rpm": 410,
+   "I_rated_A": 7,
+   "I_peak_A": 23,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.22,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.55,
+   "R_basis": "LL",
+   "L_mH": 0.486,
+   "J_out_kgm2": 0.0042,
+   "mass_g": 520,
+   "ratio": 7.75,
+   "OD_mm": 81,
+   "L_mm": 44,
+   "T_peak_duration_s": 9,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "ip_rating": "IP67",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "ip_rating": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 6,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 9,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 999,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "OD/height_from_series_comparison_table"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 03",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100081690.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 21,
+   "T_peak_Nm": 60,
+   "speed_noload_rpm": 195,
+   "I_rated_A": 13,
+   "I_peak_A": 43,
+   "I_basis": "peak",
+   "Kt_out_NmA": 2.36,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.39,
+   "R_basis": "LL",
+   "L_mH": 0.275,
+   "J_out_kgm2": 0.02,
+   "mass_g": 928,
+   "ratio": 9,
+   "OD_mm": 98,
+   "L_mm": 54.1,
+   "T_peak_duration_s": 13,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.6,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 17,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 42,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 200x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 13,
+     "unit": "s",
+     "basis": "rotating, 200x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "200x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_50Nm_rotating",
+     "value": 34,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_40Nm_rotating",
+     "value": 67,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_30Nm_rotating",
+     "value": 393,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 999,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "conflict:mass_928g_(sheet)_vs_880g_(Seeed_datasheet)_vs_900g_(sheet_p38_table)"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 04",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 40,
+   "T_peak_Nm": 120,
+   "speed_noload_rpm": 200,
+   "I_rated_A": 27,
+   "I_peak_A": 90,
+   "I_basis": "peak",
+   "Kt_out_NmA": 2.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.16,
+   "R_basis": "LL",
+   "L_mH": 0.211,
+   "J_out_kgm2": 0.04,
+   "mass_g": 1510,
+   "ratio": 9,
+   "OD_mm": 120,
+   "L_mm": 42.2,
+   "T_peak_duration_s": 5,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.7,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 16.9,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 42,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 220x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 5,
+     "unit": "s",
+     "basis": "rotating, 220x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "T_rated_alt",
+     "value": 35,
+     "unit": "N·m",
+     "basis": "on 220x200 mm plate (40 N·m on 345x345 mm plate)",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_90Nm_rotating",
+     "value": 24,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_70Nm_rotating",
+     "value": 55,
+     "unit": "s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 1199,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "T_rated_40_on_345x345mm_plate;_35_on_220x200mm_plate",
+    "mass_1510g_(sheet)_vs_1420g_(p38_table)"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 05",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 1.8,
+   "T_peak_Nm": 5.5,
+   "speed_noload_rpm": 480,
+   "I_rated_A": 2.4,
+   "I_peak_A": 11,
+   "I_basis": "peak",
+   "Kt_out_NmA": 0.94,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.72,
+   "R_basis": "LL",
+   "L_mH": 0.813,
+   "J_out_kgm2": 0.0007,
+   "mass_g": 243,
+   "ratio": 7.75,
+   "OD_mm": 46,
+   "L_mm": 44,
+   "T_peak_duration_s": 3.7,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.14,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 20,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 3.7,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 499,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "conflict:mass_243g_(sheet_p27)_vs_191g_(p38_table)"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 06",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 11,
+   "T_peak_Nm": 36,
+   "speed_noload_rpm": 480,
+   "I_rated_A": 14.3,
+   "I_peak_A": 57,
+   "I_basis": "peak",
+   "Kt_out_NmA": 1.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.23,
+   "R_basis": "LL",
+   "L_mH": 0.165,
+   "J_out_kgm2": 0.012,
+   "mass_g": 615,
+   "ratio": 9,
+   "OD_mm": 82,
+   "L_mm": 49,
+   "T_peak_duration_s": 4,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.98,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 7.6,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 200x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 4,
+     "unit": "s",
+     "basis": "rotating, 200x200 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 849,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "conflict:mass_615g_(sheet)_vs_621g_(p38_table)"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 10P",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3RS%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.010.09).pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 14,
+   "T_peak_Nm": 42,
+   "speed_noload_rpm": 125,
+   "I_rated_A": 5.3,
+   "I_peak_A": 19,
+   "I_basis": "peak",
+   "Kt_out_NmA": 3.73,
+   "Kt_basis": "unknown",
+   "R_ohm": 1.41,
+   "R_basis": "LL",
+   "L_mH": 0.75,
+   "J_out_kgm2": 0.00625,
+   "mass_g": 460,
+   "ratio": 25,
+   "OD_mm": 57,
+   "L_mm": 59.1,
+   "T_peak_duration_s": 4,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "T_stall_Nm": 9.5,
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "T_stall_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.4,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 9.5,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 28,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 210x210 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 4,
+     "unit": "s",
+     "basis": "rotating, 210x210 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 50,
+     "unit": "rpm",
+     "basis": "210x210 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 859,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "T_rated_14_is_rotating_rated;_stall_rated_9.5_(T_stall_Nm)",
+    "L_printed_'750+-20uH_+-10%'"
+   ]
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride EduLite 05",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/RobStride/Product_Information/main/%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3EL%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%BB%8B%E7%BB%8D(2026.09.22%EF%BC%89.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 15,
+   "voltage_max_V": 60,
+   "T_rated_Nm": 1.8,
+   "T_peak_Nm": 6,
+   "speed_noload_rpm": 430,
+   "I_peak_A": 11,
+   "I_basis": "peak",
+   "Kt_out_NmA": 0.94,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.72,
+   "R_basis": "LL",
+   "L_mH": 0.813,
+   "J_out_kgm2": 0.00094,
+   "mass_g": 242,
+   "ratio": 9,
+   "T_peak_duration_s": 5,
+   "temp_ambient_max_C": 50,
+   "comm": "CAN 2.0 / CAN FD",
+   "power_rated_W": 19,
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_peak_A": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "J_out_kgm2": 0,
+    "mass_g": 0,
+    "ratio": 0,
+    "T_peak_duration_s": 0,
+    "temp_ambient_max_C": 0,
+    "comm": 0,
+    "power_rated_W": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current",
+     "value": 0.14,
+     "unit": "A",
+     "basis": "Arms",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/krpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "poles",
+     "value": 20,
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "encoder_count",
+     "value": 2,
+     "unit": "",
+     "basis": "magnetic",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_stall",
+     "value": 1,
+     "unit": "s",
+     "basis": "stall, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "overload_time_at_peak_rotating",
+     "value": 5,
+     "unit": "s",
+     "basis": "rotating, 150x150 mm Al plate",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "operating -20..50; storage -30..70",
+     "src": 0
+    },
+    {
+     "key": "insulation_class",
+     "value": "B",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "insulation_resistance",
+     "value": 100,
+     "unit": "MOhm",
+     "basis": "DC 500 V",
+     "src": 0
+    },
+    {
+     "key": "hipot_stator_to_case",
+     "value": "600 VAC 1 s 2 mA",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_test_speed",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "gear_material",
+     "value": "powder metallurgy",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "vendor_list_price",
+     "value": 299,
+     "unit": "CNY",
+     "basis": "vendor RS-series sheet 2026.10.09, official list price",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_side_unstated",
+    "rated_phase_current_not_published_for_EL05",
+    "OD/height_not_published_in_EL_sheet_(drawing_only)"
+   ],
+   "vendor_list_price_note": "CNY 299 official list price"
+  }
+ ]
+}

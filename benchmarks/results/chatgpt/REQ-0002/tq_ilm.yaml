@@ -1,0 +1,63 @@
+source_class: datasheet
+url: https://www.tq-group.com/filedownloads/files/products/robodrive/data-sheets/de/DRVA_DB_Servo-Kits_ILM_DE_Rev0414_Web.pdf
+accessed: '2026-11-08'
+retrieved_by: chatgpt
+provisional_tier: T5
+values:
+  columns:
+  - model
+  - Kt_Nm_A
+  - Km_Nm_sqrtW
+  - terminal_R_ohm
+  - mass_g
+  - nominal_Nm
+  - peak_Nm
+  - nominal_stall_loss_W
+  rows:
+  - - ILM50x08
+    - 0.058
+    - 0.091
+    - 0.54
+    - 87
+    - 0.3
+    - 0.96
+    - 10.5
+  - - ILM50x14
+    - 0.103
+    - 0.136
+    - 0.77
+    - 135
+    - 0.54
+    - 1.75
+    - 16.0
+  - - ILM70x10
+    - 0.109
+    - 0.184
+    - 0.47
+    - 220
+    - 0.66
+    - 2.13
+    - 13.1
+  - - ILM70x18
+    - 0.187
+    - 0.266
+    - 0.66
+    - 330
+    - 1.25
+    - 4.05
+    - 22.2
+notes: Manufacturer primary source, Rev0414, pages 2–3. Star-series; electrical values
+  at 20 C. Thermal rating depends on mounting. Peak torque allows 20% nonlinearity.
+  Terminal resistance is not phase resistance. ILM70x10 product page confirms torque,
+  Kt, resistance and mass; same publisher, not independent corroboration. Text columns
+  cross-checked against webpage; PDF image download returned 403.
+consistency_check:
+  formula: nominal_Nm/sqrt(nominal_stall_loss_W)
+  derived_Km:
+  - 0.09258200997725514
+  - 0.135
+  - 0.18235105811852745
+  - 0.2652977249862556
+  interpretation: within about 1%; supports internal consistency, does not validate
+    installation thermal rating
+secondary_url: https://www.tq-group.com/de/produkte/tq-robodrive/motoren-antriebsloesungen/motor-kits/ilm70x10/

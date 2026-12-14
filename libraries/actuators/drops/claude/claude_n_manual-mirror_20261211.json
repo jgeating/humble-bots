@@ -1,0 +1,3438 @@
+{
+ "drop": "claude_n_manual-mirror_20261211",
+ "author": "claude-subagent",
+ "date": "2026-12-11",
+ "searched": [
+  "zj-motor/dynamic-robot-joint-actuators@b56870301ca8 datasheets/: 27_零差云控 eRob xlsx (openpyxl + docProps), 10_灵足时代 RS manual 260713 + 准直驱 20250626 (pdftotext, p.3 and p.23 rendered 200 dpi), 11_珞石 HSA (both pages rendered), 3_埃斯顿酷卓 PA + SA (rendered), 23_Maxon HEJ 50/70/90 (text), 26_宇树 (7 pages rendered, spec pages cropped), 29_云深处 (rendered), 30_智身 (rendered), 7_禾川 HuGRS/HuMRS PNG, 18_璇玑 Astrall PNG, 5_动易 PhyArc PNG, 17_曦诺 planetary PNG (3 crops), 21_智动力 docx (python-docx), 14_泰科 MJA-H/MJBX xlsx, 25_Cubemars (text per page; p.3, p.13 rendered)",
+  "WebSearch: 'SteadyWin GIM8108 datasheet torque constant phase resistance rotor inertia'"
+ ],
+ "blocked": [
+  "manuals.plus (SteadyWin GIM8108-6 user-manual copy): host not resolvable in this cloud session (network policy); not retried another way"
+ ],
+ "leads": [
+  {
+   "name": "SteadyWin GIM8108-6 user manual (copy on manuals.plus)",
+   "url": "https://manuals.plus/ae/1005010414867630",
+   "why_not_ingested": "host blocked here; search snippet says it prints phase-to-phase resistance, Kt and rotor inertia (800 / 42.60 g·cm²) in two columns; needs a direct read to map columns. Reseller pages (rcdrone.top, aifitlab, openelab) give R 'phase' and Kt without current basis."
+  },
+  {
+   "name": "CubeMars catalogue AK80-9 V3.0 page",
+   "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+   "why_not_ingested": "p.13 is titled 'AK80-9 V3.0 KV100' but its text-layer spec table is a copy of the AK70-9 KV60 page (Kt 0.159, 475 mΩ, 450 g·cm²); maker copy error suspected, not filed. Image-only pages (p.5-7, 10-12, 14-19, 23, 26) not mined; catalog rows already hold Kt/R/J for those models."
+  },
+  {
+   "name": "Xynova harmonic series PNG + 中大力德 PNG (1108×18575) + 智动力 docx",
+   "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/tree/main/datasheets",
+   "why_not_ingested": "time budget; 智动力 docx tables carry no Kt/R/J and no model names inside the tables (needs paragraph-to-table mapping); 中大力德 long PNG unread"
+  },
+  {
+   "name": "CoDroid 'SA14/SA17/...' bare rows vs 'CoDrive SAxx' rows",
+   "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/3_%E5%9F%83%E6%96%AF%E9%A1%BF%E9%85%B7%E5%8D%93_%E5%88%9A%E6%80%A7%E5%85%B3%E8%8A%82SA%E7%B3%BB%E5%88%97_20241029.pdf",
+   "why_not_ingested": "bare SAxx rows lack OD/L/mass but the brochure prints I/L/T variants separately; which variant the bare row is cannot be told, so nothing filed (likely duplicates of CoDrive SAxx)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "zj mirror maker documents not mined on earlier nights (16 documents)",
+    "SteadyWin GIM official manual"
+   ],
+   "pages_read": 60,
+   "new_records": 0,
+   "new_fields": 302,
+   "saturated": false,
+   "notes": "27 ZeroErr eRob xlsx: maker's own sheet (docProps lastModifiedBy=ZeroErr). No Kt/R/L/pole pairs. Gives motor-side rotor inertia (g·mm²) per frame, brake and non-brake: filed J_rotor on 34 HVx rows + 70F/80F cross-check; 3 new ratio variants (eRob70F-50, -80, eRob80FV4-50). Source oddity: 110HV6 brake inertia < non-brake. | 10 RobStride RS manual 260713 + QDD 20250626: prints 'Line Resistance' and Kt in 'N.m/Arms' (output side by magnitude): Kt_basis out_Arms + R_basis LL for RS00/01/02/02-IP67/03/04/05/06 (rows had 'unknown'; builder keeps 'unknown' over a later stated basis, needs patch). Back-EMF Vrms/krpm and Apk phase currents in specs_extra. RS04 rated 40 N·m (345 mm plate) / 35 (220×200 plate) agrees with row. | 11 ROKAE HSA: no Kt/R/J; torque-sensor ratings to specs_extra. | 3 Estun CoDroid PA + SA: PA: T_max (瞬间容许最大) filled, no through-hole. SA: no Kt/R/J; already mined; bare 'SAxx' rows ambiguous (lead). | 23 maxon HEJ 50/70/90: already deeply mined (operating-point losses, thermal); no Kt/R in these sheets; nothing filed. | 26 Unitree: image PDF read; A1 Kt 0.9287 N·m/A, GO-M8010-6 0.63895 N·m/A (basis unstated) already on rows; IM6014 table has no Kt/R; nothing new filed. | 29 DEEP Robotics J60: Kt 0.8982 / 1.3473 N·m/A, basis unstated, already on rows; nothing new. | 30 Genisom AI (智身): brochure values differ from rows for P55, P65MAX-S, P85MAX-S (mass, rated/peak torque, power, length): filed to surface conflicts. No Kt/R/J. | 7 HCFA HuGRS/HuMRS PNG: all table values already on rows; no Kt/R/J; nothing filed (doc calls the biggest 'Hu-MRS220N', row is 'Hu-MRS230N'). | 22 ZD Leader PNG: not read (18575-px tall image; time). | 21 智动力 docx: tables read: no Kt/R/J; model mapping to 'Zhidongli Robot' rows not done; nothing filed. | 17 Xynova PNG: planetary sheet read: PR-64-110-500 fills (currents, power, backlash, bearing loads) + 2 new rows PR-18-102-130, PR-52-102-350; harmonic sheet not read. No Kt/R/J. | 18 Astrall PNG: no-load speed filled; mixed current bases (rated A rms, max Apk); no Kt/R/J. | 14 TechSoft MJA-H / MJBX xlsx: currents stated A(rms) (I_basis rms) + T_max, bearing moment, speeds, power, length, bore on 12 rows; no Kt/R/J. | 5 PHYBOT PhyArc PNG: Kt 6.00 N·m/A filled for PhyArc 150 (current basis unstated); others already on rows. | 25 CubeMars catalogue: maker prints Km (电机常数 N·m/√W) = Kt/√R_LL: filed to specs_extra on 9 rows; rotor inertia filed to surface large disagreements (e.g. AKE60-8 32 g·cm² vs row 647, AKE80-8 143 vs 1472, AK70-9 450 vs 866, AK45-10 89 vs 157); R_basis LL for AK45-36 KV80; AKA10-9 pole pairs 14 vs row 21. Kt current basis unstated. | SteadyWin GIM (web): WebSearch found only reseller tables (rcdrone/aifitlab/openelab) and a manuals.plus manual copy (host blocked). Nothing filed."
+  },
+  {
+   "space": "open-boms",
+   "queries": [
+    "zj-motor GitHub mirror datasheets/ (eRob xlsx, Xynova PNG)"
+   ],
+   "pages_read": 2,
+   "new_records": 5,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "New rows from maker documents mirrored on GitHub (zj-motor): eRob70F-50 (14-50 Ultra-Flat), eRob70F-80 (14-80 Ultra-Flat), eRob80FV4-50 (17-50), PR-18-102-130, PR-52-102-350."
+  }
+ ],
+ "records": [
+  {
+   "id": "zeroerr_erob70hv4_50",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV4-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.7767000000000005e-05,
+   "L_mm": 75.3,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 9,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV4 14-50. Average-load torque allowance 9 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv4_80",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV4-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.7767000000000005e-05,
+   "L_mm": 75.3,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV4 14-80. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv4_100",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV4-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.7767000000000005e-05,
+   "L_mm": 75.3,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV4 14-100. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv4_120",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV4-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.7767000000000005e-05,
+   "L_mm": 75.3,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV4 14-120. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv5_50",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV5-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 2.2674e-05,
+   "L_mm": 71,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 9,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV5 14-50. Average-load torque allowance 9 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv5_80",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV5-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 2.2674e-05,
+   "L_mm": 71,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV5 14-80. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv5_100",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV5-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 2.2674e-05,
+   "L_mm": 71,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV5 14-100. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70hv5_120",
+   "vendor": "ZeroErr",
+   "name": "eRob70HV5-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 2.2674e-05,
+   "L_mm": 71,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 14,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70HV5 14-120. Average-load torque allowance 14 N·m in specs_extra. 电机功率 100 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv5_50",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV5-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 6.7408e-05,
+   "L_mm": 84.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 34,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV5 17-50. Average-load torque allowance 34 N·m in specs_extra. 电机功率 146 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv5_80",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV5-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 6.7408e-05,
+   "L_mm": 84.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 35,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV5 17-80. Average-load torque allowance 35 N·m in specs_extra. 电机功率 146 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv5_100",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV5-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 6.7408e-05,
+   "L_mm": 84.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 51,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV5 17-100. Average-load torque allowance 51 N·m in specs_extra. 电机功率 146 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv5_120",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV5-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 6.7408e-05,
+   "L_mm": 84.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 51,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV5 17-120. Average-load torque allowance 51 N·m in specs_extra. 电机功率 146 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv6_50",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV6-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.1815000000000005e-05,
+   "L_mm": 64.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 34,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV6 17-50. Average-load torque allowance 34 N·m in specs_extra. 电机功率 126 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv6_80",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV6-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.1815000000000005e-05,
+   "L_mm": 64.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 35,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV6 17-80. Average-load torque allowance 35 N·m in specs_extra. 电机功率 126 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv6_100",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV6-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.1815000000000005e-05,
+   "L_mm": 64.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 51,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV6 17-100. Average-load torque allowance 51 N·m in specs_extra. 电机功率 126 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob80hv6_120",
+   "vendor": "ZeroErr",
+   "name": "eRob80HV6-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 4.1815000000000005e-05,
+   "L_mm": 64.2,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 51,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80HV6 17-120. Average-load torque allowance 51 N·m in specs_extra. 电机功率 126 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv3_50",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV3-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.00013905700000000002,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 44,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV3 20-50. Average-load torque allowance 44 N·m in specs_extra. 电机功率 300 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv3_80",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV3-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.00013905700000000002,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV3 20-80. Average-load torque allowance 61 N·m in specs_extra. 电机功率 300 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv3_100",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV3-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.00013905700000000002,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 64,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV3 20-100. Average-load torque allowance 64 N·m in specs_extra. 电机功率 300 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv3_120",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV3-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.00013905700000000002,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 64,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV3 20-120. Average-load torque allowance 64 N·m in specs_extra. 电机功率 300 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv6_50",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV6-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 9.5791e-05,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 44,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV6 20-50. Average-load torque allowance 44 N·m in specs_extra. 电机功率 314 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv6_80",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV6-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 9.5791e-05,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV6 20-80. Average-load torque allowance 61 N·m in specs_extra. 电机功率 314 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv6_100",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV6-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 9.5791e-05,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 64,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV6 20-100. Average-load torque allowance 64 N·m in specs_extra. 电机功率 314 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob90hv6_120",
+   "vendor": "ZeroErr",
+   "name": "eRob90HV6-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 9.5791e-05,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 64,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob90HV6 20-120. Average-load torque allowance 64 N·m in specs_extra. 电机功率 314 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv4_50",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV4-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000277434,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 72,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV4 25-50. Average-load torque allowance 72 N·m in specs_extra. 电机功率 750 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv4_80",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV4-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000277434,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 113,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV4 25-80. Average-load torque allowance 113 N·m in specs_extra. 电机功率 750 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv4_100",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV4-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000277434,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV4 25-100. Average-load torque allowance 140 N·m in specs_extra. 电机功率 750 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv4_120",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV4-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000277434,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV4 25-120. Average-load torque allowance 140 N·m in specs_extra. 电机功率 750 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv4_160",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV4-160",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000277434,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV4 25-160. Average-load torque allowance 140 N·m in specs_extra. 电机功率 750 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv6_50",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV6-50",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000717286,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 72,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "conflict_in_source:eRob110HV6 brake-version rotor inertia 316600 g·mm² is below the non-brake 717286 g·mm² (other models: brake > non-brake); copied non-brake as published",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV6 25-50. Average-load torque allowance 72 N·m in specs_extra. 电机功率 723 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv6_80",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV6-80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000717286,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 113,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "conflict_in_source:eRob110HV6 brake-version rotor inertia 316600 g·mm² is below the non-brake 717286 g·mm² (other models: brake > non-brake); copied non-brake as published",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV6 25-80. Average-load torque allowance 113 N·m in specs_extra. 电机功率 723 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv6_100",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV6-100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000717286,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "conflict_in_source:eRob110HV6 brake-version rotor inertia 316600 g·mm² is below the non-brake 717286 g·mm² (other models: brake > non-brake); copied non-brake as published",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV6 25-100. Average-load torque allowance 140 N·m in specs_extra. 电机功率 723 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv6_120",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV6-120",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000717286,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "conflict_in_source:eRob110HV6 brake-version rotor inertia 316600 g·mm² is below the non-brake 717286 g·mm² (other models: brake > non-brake); copied non-brake as published",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV6 25-120. Average-load torque allowance 140 N·m in specs_extra. 电机功率 723 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob110hv6_160",
+   "vendor": "ZeroErr",
+   "name": "eRob110HV6-160",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "J_rotor_kgm2": 0.000717286,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 140,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "conflict_in_source:eRob110HV6 brake-version rotor inertia 316600 g·mm² is below the non-brake 717286 g·mm² (other models: brake > non-brake); copied non-brake as published",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob110HV6 25-160. Average-load torque allowance 140 N·m in specs_extra. 电机功率 723 W filed as power_rated_W (sheet says only 'motor power'). Not filed (row already holds a stated value): comm=EtherCAT / CANopen / Modbus (row has CANopen, EtherCAT)."
+  },
+  {
+   "id": "zeroerr_erob70f",
+   "vendor": "ZeroErr",
+   "name": "eRob 70F (flat)",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "T_max_Nm": 0
+   },
+   "J_rotor_kgm2": 4.3656e-05,
+   "T_max_Nm": 35,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob70F 14-100 Ultra-Flat: T_peak 19, T_rated 5.4, T_max 35, 30 rpm, 75 W, Ø70×60.4, 0.77 kg. Rotor inertia 43656 g·mm² filed to surface the difference from the row's 2.3508e-5 kg·m²."
+  },
+  {
+   "id": "zeroerr_erob80f",
+   "vendor": "ZeroErr",
+   "name": "eRob 80F (flat)",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "T_max_Nm": 0
+   },
+   "T_max_Nm": 71,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). Column eRob80FV4 17-100."
+  },
+  {
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "OD_mm": 70,
+   "L_mm": 60.4,
+   "bore_mm": 18,
+   "hollow": true,
+   "mass_g": 770,
+   "power_rated_W": 75,
+   "J_rotor_kgm2": 4.3656e-05,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT / CANopen / Modbus",
+   "encoder_out_bits": 19,
+   "price_usd": null,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "qty": 1,
+   "country": "CN",
+   "vendor_local": "零差云控",
+   "id": "zeroerr_erob70f_50",
+   "name": "eRob70F-50 (14-50 Ultra-Flat)",
+   "ratio": 50,
+   "T_peak_Nm": 12,
+   "T_rated_Nm": 3.7,
+   "T_max_Nm": 23,
+   "speed_max_rpm": 60,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "J_rotor_kgm2": 0,
+    "encoder_out_bits": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_max_rpm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 4.8,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). New ratio variant of the eRob70F ultra-flat column (harmonic 14-50); T_peak is 启停峰值扭矩; avg-load torque allowance 4.8 N·m. Brake version: Ø70×67.7, 0.83 kg, rotor inertia 46885 g·mm².",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "OD_mm": 70,
+   "L_mm": 60.4,
+   "bore_mm": 18,
+   "hollow": true,
+   "mass_g": 770,
+   "power_rated_W": 75,
+   "J_rotor_kgm2": 4.3656e-05,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT / CANopen / Modbus",
+   "encoder_out_bits": 19,
+   "price_usd": null,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "qty": 1,
+   "country": "CN",
+   "vendor_local": "零差云控",
+   "id": "zeroerr_erob70f_80",
+   "name": "eRob70F-80 (14-80 Ultra-Flat)",
+   "ratio": 80,
+   "T_peak_Nm": 16,
+   "T_rated_Nm": 5.4,
+   "T_max_Nm": 35,
+   "speed_max_rpm": 37.5,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "J_rotor_kgm2": 0,
+    "encoder_out_bits": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_max_rpm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 7.7,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). New ratio variant of the eRob70F ultra-flat column (harmonic 14-80); T_peak is 启停峰值扭矩; avg-load torque allowance 7.7 N·m. Brake version: Ø70×67.7, 0.83 kg, rotor inertia 46885 g·mm².",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "voltage_min_V": 43.2,
+   "voltage_max_V": 52.8,
+   "OD_mm": 80,
+   "L_mm": 57.5,
+   "bore_mm": 18,
+   "hollow": true,
+   "mass_g": 890,
+   "power_rated_W": 126,
+   "J_rotor_kgm2": 2.9818e-05,
+   "ip_rating": "IP54",
+   "comm": "EtherCAT / CANopen / Modbus",
+   "encoder_out_bits": 19,
+   "price_usd": null,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "qty": 1,
+   "country": "CN",
+   "vendor_local": "零差云控",
+   "id": "zeroerr_erob80fv4_50",
+   "name": "eRob80FV4-50 (17-50)",
+   "ratio": 50,
+   "T_peak_Nm": 23,
+   "T_rated_Nm": 11,
+   "T_max_Nm": 48,
+   "speed_max_rpm": 60,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/27_%E9%9B%B6%E5%B7%AE%E4%BA%91%E6%8E%A7_eRob%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "J_rotor_kgm2": 0,
+    "encoder_out_bits": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "T_max_Nm": 0,
+    "speed_max_rpm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "avg_load_torque_allowable_max",
+     "value": 18,
+     "unit": "N·m",
+     "basis": "平均负载转矩容许最大值",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 27_零差云控_eRob系列关节模组.xlsx",
+    "unit_converted:g·mm²→kg·m² (×1e-9)",
+    "J_rotor_is_non_brake_version",
+    "voltage_range_from_48V_±10%"
+   ],
+   "notes": "Maker's own sheet: xlsx docProps lastModifiedBy='ZeroErr' (created 2019 by '蔡老师', modified 2026-02-28 in Excel Online). Rotor inertia printed as 转子惯量 (g·mm²), motor-side rotor inertia, non-brake (不含制动器版) and brake (含制动器版) columns; converted ×1e-9 to kg·m². No Kt, R, L, pole pairs in this sheet. Common: 48 V ±10 %, through-bore 18 mm, IP54, brake = friction damping brake (option); comm EtherCAT/CANopen/Modbus; output encoder 19 bit (20 bit option). New ratio variant of the eRob80FV4 column (harmonic 17-50); avg-load torque allowance 18 N·m. Brake version 0.95 kg, rotor inertia 31399 g·mm².",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "id": "robstride_00",
+   "vendor": "RobStride",
+   "name": "RobStride 00",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.5,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 4.7,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 15.5,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.3 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 4.7 Apk, peak 15.5 Apk); no-load current 0.5 Arms; back-EMF 9.5 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_01",
+   "vendor": "RobStride",
+   "name": "RobStride 01",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 7,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 23,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.7 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 7 Apk, peak 23 Apk); no-load current 0.5 Arms; back-EMF 9.6 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_02",
+   "vendor": "RobStride",
+   "name": "RobStride 02",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 7,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 23,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.11 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 7 Apk, peak 23 Apk); no-load current 0.5 Arms; back-EMF 9.6 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_rs02_ip67",
+   "vendor": "RobStride",
+   "name": "RS02-IP67",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 9.6,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 7,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 23,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.15 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 7 Apk, peak 23 Apk); no-load current 0.5 Arms; back-EMF 9.6 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_03",
+   "vendor": "RobStride",
+   "name": "RobStride 03",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 17,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 13,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 43,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.19 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 13 Apk, peak 43 Apk); no-load current 0.6 Arms; back-EMF 17 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_04",
+   "vendor": "RobStride",
+   "name": "RobStride 04",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 16.9,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 27,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 90,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.23 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 27 Apk, peak 90 Apk); no-load current 0.7 Arms; back-EMF 16.9 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_05",
+   "vendor": "RobStride",
+   "name": "RobStride 05",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 7.4,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 2.4,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 11,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.27 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 2.4 Apk, peak 11 Apk); no-load current 0.14 Arms; back-EMF 7.4 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "robstride_06",
+   "vendor": "RobStride",
+   "name": "RobStride 06",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/10_%E7%81%B5%E8%B6%B3%E6%97%B6%E4%BB%A3_RS%E7%B3%BB%E5%88%97%E6%A8%A1%E7%BB%84_260713.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "Kt_basis": "out_Arms",
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 7.6,
+     "unit": "Vrms/krpm",
+     "basis": "电机反电势 Back-EMF, motor side; line-line vs phase unstated",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current",
+     "value": 14.3,
+     "unit": "A peak",
+     "basis": "额定负载相电流 Rated Load Phase Current (Apk)",
+     "src": 0
+    },
+    {
+     "key": "peak_phase_current",
+     "value": 57,
+     "unit": "A peak",
+     "basis": "峰值相电流 Peak Phase Current (Apk)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 10_灵足时代_RS系列模组_260713.pdf",
+    "Kt_output_side_inferred_from_magnitude_and_peak_torque (manual prints 'N.m/Arms', not 'output')",
+    "basis_upgrade:row Kt_basis/R_basis 'unknown' -> out_Arms/LL (builder keeps 'unknown'; needs a manual patch)"
+   ],
+   "notes": "RobStride RS-series manual rev 260713, p.31 (rendered at 200 dpi and read): '线电阻 Line Resistance' and '转矩常数 Torque Constant ... N.m/Arms'; values identical to the row's existing Kt/R/L/output inertia ('低速端等效惯量', output side). Phase currents printed as Apk (rated 14.3 Apk, peak 57 Apk); no-load current 0.98 Arms; back-EMF 7.6 Vrms/krpm (motor side, line basis not stated)."
+  },
+  {
+   "id": "codroid_codrive_pa40",
+   "vendor": "CoDroid",
+   "name": "CoDrive PA40",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/3_%E5%9F%83%E6%96%AF%E9%A1%BF%E9%85%B7%E5%8D%93_%E5%87%86%E7%9B%B4%E9%A9%B1%E5%85%B3%E8%8A%82PA%E7%B3%BB%E5%88%97_20241029.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "T_max_Nm": 0
+   },
+   "T_max_Nm": 6,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 3_埃斯顿酷卓_准直驱关节PA系列_20241029.pdf",
+    "hollow_from_'中通孔直径 n.a.'"
+   ],
+   "notes": "CoDrive PA brochure 2024-10-29 p.2 (rendered, read): 瞬间容许最大扭矩 filed as T_max_Nm (启停扭矩 is the row's T_peak). No Kt, R, inertia published."
+  },
+  {
+   "id": "codroid_codrive_pa60",
+   "vendor": "CoDroid",
+   "name": "CoDrive PA60",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/3_%E5%9F%83%E6%96%AF%E9%A1%BF%E9%85%B7%E5%8D%93_%E5%87%86%E7%9B%B4%E9%A9%B1%E5%85%B3%E8%8A%82PA%E7%B3%BB%E5%88%97_20241029.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "T_max_Nm": 0
+   },
+   "T_max_Nm": 9,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 3_埃斯顿酷卓_准直驱关节PA系列_20241029.pdf",
+    "hollow_from_'中通孔直径 n.a.'"
+   ],
+   "notes": "CoDrive PA brochure 2024-10-29 p.2 (rendered, read): 瞬间容许最大扭矩 filed as T_max_Nm (启停扭矩 is the row's T_peak). No Kt, R, inertia published."
+  },
+  {
+   "id": "codroid_codrive_pa80",
+   "vendor": "CoDroid",
+   "name": "CoDrive PA80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/3_%E5%9F%83%E6%96%AF%E9%A1%BF%E9%85%B7%E5%8D%93_%E5%87%86%E7%9B%B4%E9%A9%B1%E5%85%B3%E8%8A%82PA%E7%B3%BB%E5%88%97_20241029.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "T_max_Nm": 0
+   },
+   "T_max_Nm": 33,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 3_埃斯顿酷卓_准直驱关节PA系列_20241029.pdf",
+    "hollow_from_'中通孔直径 n.a.'"
+   ],
+   "notes": "CoDrive PA brochure 2024-10-29 p.2 (rendered, read): 瞬间容许最大扭矩 filed as T_max_Nm (启停扭矩 is the row's T_peak). No Kt, R, inertia published."
+  },
+  {
+   "id": "codroid_codrive_pa100",
+   "vendor": "CoDroid",
+   "name": "CoDrive PA100",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/3_%E5%9F%83%E6%96%AF%E9%A1%BF%E9%85%B7%E5%8D%93_%E5%87%86%E7%9B%B4%E9%A9%B1%E5%85%B3%E8%8A%82PA%E7%B3%BB%E5%88%97_20241029.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "T_max_Nm": 0
+   },
+   "T_max_Nm": 120,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 3_埃斯顿酷卓_准直驱关节PA系列_20241029.pdf",
+    "hollow_from_'中通孔直径 n.a.'"
+   ],
+   "notes": "CoDrive PA brochure 2024-10-29 p.2 (rendered, read): 瞬间容许最大扭矩 filed as T_max_Nm (启停扭矩 is the row's T_peak). No Kt, R, inertia published."
+  },
+  {
+   "id": "rokae_hsa_11",
+   "vendor": "ROKAE",
+   "name": "HSA-11",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 12,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 36,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "rokae_hsa_14",
+   "vendor": "ROKAE",
+   "name": "HSA-14",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 25,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 75,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "rokae_hsa_17",
+   "vendor": "ROKAE",
+   "name": "HSA-17",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 70,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 210,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "rokae_hsa_20",
+   "vendor": "ROKAE",
+   "name": "HSA-20",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 110,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 330,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "rokae_hsa_25",
+   "vendor": "ROKAE",
+   "name": "HSA-25",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 210,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 630,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "rokae_hsa_32",
+   "vendor": "ROKAE",
+   "name": "HSA-32",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/11_%E7%8F%9E%E7%9F%B3_HSA%E5%8A%9B%E6%8E%A7%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "torque_sensor_rated",
+     "value": 480,
+     "unit": "N·m",
+     "basis": "扭矩传感器额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_limit",
+     "value": 1440,
+     "unit": "N·m",
+     "basis": "扭矩传感器极限扭矩",
+     "src": 0
+    },
+    {
+     "key": "torque_sensor_resolution",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "≤0.05 N·m",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 11_珞石_HSA力控关节.pdf"
+   ],
+   "notes": "ROKAE HSA brochure p.2 (rendered, read): torque-sensor ratings only; no Kt, R, inertia. Motor max speed 6000 rpm (p.1, series-level)."
+  },
+  {
+   "id": "genisom_ai_champ_p55",
+   "vendor": "Genisom AI",
+   "name": "CHAMP P55",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/30_%E6%99%BA%E8%BA%AB_%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "power_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0
+   },
+   "L_mm": 53,
+   "power_rated_W": 78.5,
+   "T_rated_Nm": 6.5,
+   "T_peak_Nm": 21,
+   "mass_g": 332,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 30_智身_行星模组.pdf",
+    "peak_basis_unknown"
+   ],
+   "notes": "智身科技 (Genisom AI) brochure p.2 table (rendered, read). Filed against existing values to surface brochure-vs-row differences (row came from another source); maker footnote: lab values, may change with configuration/updates."
+  },
+  {
+   "id": "genisom_ai_champ_p65max_s",
+   "vendor": "Genisom AI",
+   "name": "CHAMP P65MAX-S",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/30_%E6%99%BA%E8%BA%AB_%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "power_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0
+   },
+   "L_mm": 64.3,
+   "power_rated_W": 330,
+   "T_rated_Nm": 21.3,
+   "T_peak_Nm": 75,
+   "mass_g": 612,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 30_智身_行星模组.pdf",
+    "peak_basis_unknown"
+   ],
+   "notes": "智身科技 (Genisom AI) brochure p.2 table (rendered, read). Filed against existing values to surface brochure-vs-row differences (row came from another source); maker footnote: lab values, may change with configuration/updates."
+  },
+  {
+   "id": "genisom_ai_champ_p85max_s",
+   "vendor": "Genisom AI",
+   "name": "CHAMP P85MAX-S",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/30_%E6%99%BA%E8%BA%AB_%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "power_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0
+   },
+   "L_mm": 66.9,
+   "power_rated_W": 706,
+   "T_rated_Nm": 43,
+   "T_peak_Nm": 180,
+   "mass_g": 1010,
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 30_智身_行星模组.pdf",
+    "peak_basis_unknown"
+   ],
+   "notes": "智身科技 (Genisom AI) brochure p.2 table (rendered, read). Filed against existing values to surface brochure-vs-row differences (row came from another source); maker footnote: lab values, may change with configuration/updates."
+  },
+  {
+   "id": "cubemars_ak45_10_kv75",
+   "vendor": "CubeMars",
+   "name": "AK45-10 KV75",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 8.9e-06,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.0858,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 13.33,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 0.6,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.3 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.0858; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ak45_36_kv80",
+   "vendor": "CubeMars",
+   "name": "AK45-36 KV80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 3.2e-06,
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.83,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 12.5,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 340,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.4 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.83; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ak60_39_v3_0_kv80",
+   "vendor": "CubeMars",
+   "name": "AK60-39 V3.0 KV80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 3.05e-05,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.15,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 12.5,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 2.39,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.8 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.15; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ak70_9_v3_0_kv60",
+   "vendor": "CubeMars",
+   "name": "AK70-9 V3.0 KV60",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 4.5e-05,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.23,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 16.7,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 1.7,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.9 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.23; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ake60_8_kv80",
+   "vendor": "CubeMars",
+   "name": "AKE60-8 KV80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 3.2e-06,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.15,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 12.5,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 1.2,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.20 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.15; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ake90_8_kv35",
+   "vendor": "CubeMars",
+   "name": "AKE90-8 KV35",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 0.000337708,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.67372,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 0.0285,
+     "unit": "as printed 'V/krpm'",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 2.18,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated",
+    "unit_suspect:back-EMF printed as V/krpm but value looks like V/rpm"
+   ],
+   "notes": "CubeMars Chinese catalogue p.21 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.67372; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_ake80_8_kv30",
+   "vendor": "CubeMars",
+   "name": "AKE80-8 KV30",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 1.43e-05,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.34,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 33,
+     "unit": "V/krpm",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 2.3,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "CubeMars Chinese catalogue p.22 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.34; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_aka60_6_kv80",
+   "vendor": "CubeMars",
+   "name": "AKA60-6 KV80",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 3.3191e-05,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.1541,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 0.0125,
+     "unit": "as printed 'V/krpm'",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 2.5,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated",
+    "unit_suspect:back-EMF printed as V/krpm but value looks like V/rpm"
+   ],
+   "notes": "CubeMars Chinese catalogue p.24 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.1541; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "cubemars_aka10_9_kv60",
+   "vendor": "CubeMars",
+   "name": "AKA10-9 KV60",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/25_%E9%85%B7%E5%BE%B7Cubemars.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "J_rotor_kgm2": 0.0001002,
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.32,
+     "unit": "N·m/√W",
+     "basis": "maker-stated 电机常数, motor side; equals Kt/√R_LL on the AK45-10 page",
+     "src": 0
+    },
+    {
+     "key": "back_emf",
+     "value": 0.0167,
+     "unit": "as printed 'V/krpm'",
+     "basis": "反电势常数 as printed",
+     "src": 0
+    },
+    {
+     "key": "electromechanical_time_constant",
+     "value": 1.9,
+     "unit": "ms",
+     "basis": "机电时间常数",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 25_酷德Cubemars.pdf",
+    "unit_converted:g·cm²→kg·m² (×1e-7)",
+    "Kt_current_basis_unstated",
+    "unit_suspect:back-EMF printed as V/krpm but value looks like V/rpm"
+   ],
+   "notes": "CubeMars Chinese catalogue p.25 (text layer read; p.3 rendered to verify layout). Maker prints 电机常数 (Nm/√W) = 0.32; for AK45-10 it equals 扭矩常数/√线电阻 (0.127/√2.2 = 0.0856), i.e. maker Km uses line-line R with the unstated-basis Kt. Currents printed as ADC (DC bus). Rotor inertia 转动惯量 filed to surface differences from the row's value; the page is the maker's, the row's value may come from the English site."
+  },
+  {
+   "id": "phybot_phyarc_150",
+   "vendor": "PHYBOT",
+   "name": "PhyArc 150",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/5_%E5%8A%A8%E6%98%93_PhyArc%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0
+   },
+   "Kt_out_NmA": 6.0,
+   "Kt_basis": "out_unknown_current_basis",
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 5_动易_PhyArc模组.png",
+    "Kt_current_basis_unstated"
+   ],
+   "notes": "PhyArc series table PNG (read at native resolution): 扭矩常数 6.00 N·m/A for PhyArc 150 (ratio 25, output side by magnitude); current basis not stated; phase currents rated 30 A / peak 200 A, basis unstated."
+  },
+  {
+   "id": "xuanji_xj_astrall_75_25_48",
+   "vendor": "Xuanji",
+   "name": "AT 7510",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/18_%E7%92%87%E7%8E%91%E5%8A%A8%E5%8A%9B_Astrall%E8%BD%B4%E5%90%91%E7%A3%81%E9%80%9A%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0
+   },
+   "speed_noload_rpm": 100,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 1.5,
+     "unit": "A rms",
+     "basis": "空载电流 ±10 %",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 18_璇玑动力_Astrall轴向磁通模组.png"
+   ],
+   "notes": "Astrall table PNG (read): 空载转速 ±10 %; no-load current 1.5 A rms; rated phase current printed A rms, max phase current printed Apk (mixed bases). No Kt, R, inertia."
+  },
+  {
+   "id": "xuanji_xj_astrall_100_28_60",
+   "vendor": "Xuanji",
+   "name": "AT 1010",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/18_%E7%92%87%E7%8E%91%E5%8A%A8%E5%8A%9B_Astrall%E8%BD%B4%E5%90%91%E7%A3%81%E9%80%9A%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0
+   },
+   "speed_noload_rpm": 70.7,
+   "specs_extra": [
+    {
+     "key": "no_load_current",
+     "value": 1.5,
+     "unit": "A rms",
+     "basis": "空载电流 ±10 %",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 18_璇玑动力_Astrall轴向磁通模组.png"
+   ],
+   "notes": "Astrall table PNG (read): 空载转速 ±10 %; no-load current 1.5 A rms; rated phase current printed A rms, max phase current printed Apk (mixed bases). No Kt, R, inertia."
+  },
+  {
+   "id": "xynova_pr64_110_500",
+   "vendor": "Xynova",
+   "name": "PR64-110-500",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/17_%E6%9B%A6%E8%AF%BA%E6%9C%AA%E6%9D%A5_%E8%A1%8C%E6%98%9F%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "temp_ambient_max_C": 0,
+    "noise_dB": 0
+   },
+   "mass_g": 1550,
+   "temp_ambient_max_C": 70,
+   "noise_dB": 70,
+   "ip_rating": "IP54",
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 17_曦诺未来_行星关节模组.png",
+    "I_basis_unstated"
+   ],
+   "notes": "Xynova planetary detail-spec PNG (1025×5367, read in three 1800-px crops at native resolution). Rated/peak current printed 'A' with no basis. No Kt, R, inertia. Column PR-64-110-500; mass 1.55 kg filed against the row's 1.6 kg. Not filed (row already holds a stated value): comm=CAN / EtherCAT (row has CAN, EC)."
+  },
+  {
+   "vendor": "Xynova",
+   "vendor_local": "曦诺未来",
+   "country": "CN",
+   "gear": "planetary",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 102,
+   "speed_noload_rpm": 45,
+   "encoder_motor_bits": 14,
+   "load_axial_N": 10000,
+   "load_radial_N": 4500,
+   "temp_ambient_max_C": 70,
+   "ip_rating": "IP54",
+   "comm": "CAN / EtherCAT",
+   "price_usd": null,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "qty": 1,
+   "id": "xynova_pr_18_102_130",
+   "name": "PR-18-102-130",
+   "ratio": 18,
+   "L_mm": 52,
+   "mass_g": 910,
+   "T_peak_Nm": 130,
+   "T_rated_Nm": 40,
+   "I_rated_A": 8,
+   "I_peak_A": 24,
+   "power_rated_W": 126,
+   "backlash_arcmin": 10,
+   "noise_dB": 60,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/17_%E6%9B%A6%E8%AF%BA%E6%9C%AA%E6%9D%A5_%E8%A1%8C%E6%98%9F%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "load_axial_N": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "ratio": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "backlash_arcmin": 0,
+    "noise_dB": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 17_曦诺未来_行星关节模组.png",
+    "peak_basis_unknown",
+    "I_basis_unstated",
+    "possible_relation:catalog PR20-102-130-HS (same OD and peak, different ratio/length)"
+   ],
+   "notes": "Xynova planetary detail-spec PNG (1025×5367, read in three 1800-px crops at native resolution). Rated/peak current printed 'A' with no basis. No Kt, R, inertia. Repeatability ≤0.1°.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Xynova",
+   "vendor_local": "曦诺未来",
+   "country": "CN",
+   "gear": "planetary",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 102,
+   "speed_noload_rpm": 45,
+   "encoder_motor_bits": 14,
+   "load_axial_N": 10000,
+   "load_radial_N": 4500,
+   "temp_ambient_max_C": 70,
+   "ip_rating": "IP54",
+   "comm": "CAN / EtherCAT",
+   "price_usd": null,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "qty": 1,
+   "id": "xynova_pr_52_102_350",
+   "name": "PR-52-102-350",
+   "ratio": 52,
+   "L_mm": 64.3,
+   "mass_g": 1300,
+   "T_peak_Nm": 350,
+   "T_rated_Nm": 110,
+   "I_rated_A": 15,
+   "I_peak_A": 45,
+   "power_rated_W": 345,
+   "backlash_arcmin": 12,
+   "noise_dB": 70,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/17_%E6%9B%A6%E8%AF%BA%E6%9C%AA%E6%9D%A5_%E8%A1%8C%E6%98%9F%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "load_axial_N": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "ratio": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "backlash_arcmin": 0,
+    "noise_dB": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 17_曦诺未来_行星关节模组.png",
+    "peak_basis_unknown",
+    "I_basis_unstated",
+    "out_of_focus"
+   ],
+   "notes": "Xynova planetary detail-spec PNG (1025×5367, read in three 1800-px crops at native resolution). Rated/peak current printed 'A' with no basis. No Kt, R, inertia. Repeatability ≤0.1°.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "id": "techsoft_mja_h11",
+   "vendor": "TechSoft",
+   "name": "MJA-H11",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJA-H%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20250417.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "temp_ambient_max_C": 0
+   },
+   "temp_ambient_max_C": 40,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 6.2,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJA-H系列关节模组参数表_20250417.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated)."
+  },
+  {
+   "id": "techsoft_mja_h17s",
+   "vendor": "TechSoft",
+   "name": "MJA-H17S",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJA-H%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20250417.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "temp_ambient_max_C": 0
+   },
+   "temp_ambient_max_C": 40,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 25,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJA-H系列关节模组参数表_20250417.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated)."
+  },
+  {
+   "id": "techsoft_mja_h17t",
+   "vendor": "TechSoft",
+   "name": "MJA-H17T",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJA-H%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20250417.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "temp_ambient_max_C": 0
+   },
+   "temp_ambient_max_C": 40,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 48,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJA-H系列关节模组参数表_20250417.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated)."
+  },
+  {
+   "id": "techsoft_mja_h17z",
+   "vendor": "TechSoft",
+   "name": "MJA-H17Z",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJA-H%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20250417.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "temp_ambient_max_C": 0
+   },
+   "temp_ambient_max_C": 40,
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 48,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJA-H系列关节模组参数表_20250417.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated)."
+  },
+  {
+   "id": "techsoft_robots_mjb14t",
+   "vendor": "Techsoft Robots",
+   "name": "MJB14T",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 13.5,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 40,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb14b",
+   "vendor": "Techsoft Robots",
+   "name": "MJB14B",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 13.5,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 40,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb17t",
+   "vendor": "Techsoft Robots",
+   "name": "MJB17T",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 49,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 60,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb17b",
+   "vendor": "Techsoft Robots",
+   "name": "MJB17B",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 49,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 60,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb20t",
+   "vendor": "Techsoft Robots",
+   "name": "MJB20T",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 80,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 80,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb20b",
+   "vendor": "Techsoft Robots",
+   "name": "MJB20B",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 80,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 80,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb25t",
+   "vendor": "Techsoft Robots",
+   "name": "MJB25T",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 160,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  },
+  {
+   "id": "techsoft_robots_mjb25b",
+   "vendor": "Techsoft Robots",
+   "name": "MJB25B",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/b56870301ca8f95b69f81c1cfb826bc35b6ce68a/datasheets/14_%E6%B3%B0%E7%A7%91_MJBX%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E5%8F%82%E6%95%B0%E8%A1%A8_20251024.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "avg_load_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "平均负载转矩",
+     "src": 0
+    },
+    {
+     "key": "max_instant_moment",
+     "value": 160,
+     "unit": "N·m",
+     "basis": "最大瞬时弯矩",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker 14_泰科_MJBX系列关节模组参数表_20251024.xlsx",
+    "unit_converted:backlash ≤20 arcsec→0.333 arcmin (÷60)",
+    "current_basis_stated:A(rms)"
+   ],
+   "notes": "TechSoft (泰科) parameter xlsx (cells read with openpyxl): currents printed 'A(rms)', which states the current basis; no Kt, R or inertia. 电机功率 filed as power_rated_W. Absolute encoder 17 bit not filed (motor vs output side not stated). Not filed (row already holds a stated value): comm=EtherCAT / CANopen (row has EtherCAT or CANopen)."
+  }
+ ]
+}

@@ -1,0 +1,4906 @@
+{
+  "drop": "20261207_gemini_completeness_tradeshows_b2b_procurement",
+  "author": "gemini",
+  "date": "2026-12-07",
+  "note": "2026-12-07 high-yield deep extract across completeness, region-eu-us-other, open-boms, distributors, and trade-shows: maxon Exoskeleton Joint Actuator (+5 fields), AutomationWare AW-J17..J40 (+5 updates), DAMIAO OpenArm 2.0 BOM JPY pricing (4 updates @ 0.006222 USD/JPY), Synapticon (11 JD/JD-DUO/JP updates + 5 new ACTILINK-SC direct-drive servos), ZBDynamiX (14 ZPA/ZPA-Lite + 18 ZHA updates + 5 ZPAX + 4 ZHA FNT/FBT SKUs), Sito (7 existing TA updates + 1 TA-52 100:1 + 14 sitodrive.com store SKUs @ $345-$598), and Automatica 2027 preliminary exhibitor list (9 pages, 470 exhibitors, 14 actuator/component exhibitors).",
+  "coverage": [
+    {
+      "space": "completeness",
+      "queries": [
+        "direct fetch: Neobotix AutomationWare AW-J EN datasheet PDF + Control Design / Automate maxon Exoskeleton Joint Actuator",
+        "direct pdf fetch: Synapticon ACTILINK-JD / JD-DUO / JP 2026 datasheets + ZBDynamiX ZPA V261110 / ZHA V260930 / Catalog V261112",
+        "direct fetch: sitodrive.com TA_Actuator_Catelog.pdf"
+      ],
+      "pages_read": 11,
+      "new_records": 0,
+      "new_fields": 420,
+      "saturated": false,
+      "notes": "NOT saturated: filled 54 existing rows across maxon, AutomationWare, Synapticon, ZBDynamiX, and Sito from maker PDFs and distributor listings."
+    },
+    {
+      "space": "region-eu-us-other",
+      "queries": [
+        "direct pdf fetch: Synapticon ACTILINK-SC-6-1..8-2 direct-drive integrated servo datasheets",
+        "direct pdf/page fetch: AutomationWare Italy AW-J PDF + maxon CH/US Exoskeleton Joint Actuator"
+      ],
+      "pages_read": 7,
+      "new_records": 5,
+      "new_fields": 180,
+      "saturated": false,
+      "notes": "NOT saturated: added 5 square-flange direct-drive Synapticon ACTILINK-SC SKUs and enriched maxon/AutomationWare."
+    },
+    {
+      "space": "distributors",
+      "queries": [
+        "direct json/html fetch: aifitlab.com Sito TA-40/52/70/80 product JSON + sitodrive.com TA-40-EC, EA-40/52/70-C, TA-40/52/70-C store SKUs"
+      ],
+      "pages_read": 11,
+      "new_records": 15,
+      "new_fields": 345,
+      "saturated": false,
+      "notes": "NOT saturated: captured live USD prices and inventory (89-100 units) for 14 sitodrive.com 51:1/101:1 SKUs plus Sito TA-52 100:1 and aifitlab stock updates."
+    },
+    {
+      "space": "open-boms",
+      "queries": [
+        "direct fetch: enactic/openarm ActuatorsTable.tsx + openarm-2.0/motor.mdx + open.er-api.com/v6/latest/JPY"
+      ],
+      "pages_read": 3,
+      "new_records": 0,
+      "new_fields": 20,
+      "saturated": false,
+      "notes": "NOT saturated: updated 4 DAMIAO OpenArm 2.0 BOM JPY->USD procurement unit costs (rate 0.006222)."
+    },
+    {
+      "space": "trade-shows",
+      "queries": [
+        "direct pdf fetch: automatica 2027 Preliminary list of exhibitors (2026-12-04, 9 pages, 470 exhibitors)",
+        "roscon.ros.org check (blocked by Anubis proof-of-work JS anti-bot challenge)"
+      ],
+      "pages_read": 1,
+      "new_records": 9,
+      "new_fields": 99,
+      "saturated": false,
+      "notes": "NOT saturated: indexed 14 actuator/component exhibitors from Automatica 2027 preliminary PDF (#18 Alva, #110 Faulhaber, #111 Heidenhain, #175 Harmonic Drive SE, #185 iC-Haus, #235 Leader Harmonious, #259 maxon, #283 Nabtesco, #291 Neugart, #364 Picea Motion, #394 Suzhou Joy-Motion, #397 Synapticon, #416 Ti5robot, #463 ZBDynamiX Co., Ltd.); added 5 ZPAX + 4 ZHA SKUs from ZBDynamiX Catalog V261112."
+    }
+  ],
+  "blocked": [
+    {
+      "host": "roscon.ros.org",
+      "kind": "anti_bot_pow",
+      "note": "Protected by Anubis proof-of-work challenge; left unbypassed per policy."
+    }
+  ],
+  "leads": [
+    {
+      "vendor": "SHENZHEN PICEA MOTION TECHNOLOGY CO., LTD.",
+      "space": "trade-shows",
+      "note": "Automatica 2027 exhibitor #364 (CN); look for public multi-spec PDF/store SKUs.",
+      "url": "https://messe-muenchen.canto.global/direct/document/co7u682q0d31hage5ofdeg7k61/dcblYd-L7crKoGpEAhMACQ4GLEs/original?content-type=application%2Fpdf&name=automatica+2027_Preliminary+list+of+exhibitors_15.10.2027.pdf"
+    },
+    {
+      "vendor": "Alva Industries",
+      "space": "trade-shows",
+      "note": "Automatica 2027 exhibitor #18 (NO); FiberPrinting frameless motors/actuators.",
+      "url": "https://messe-muenchen.canto.global/direct/document/co7u682q0d31hage5ofdeg7k61/dcblYd-L7crKoGpEAhMACQ4GLEs/original?content-type=application%2Fpdf&name=automatica+2027_Preliminary+list+of+exhibitors_15.10.2027.pdf"
+    }
+  ],
+  "records": [
+    {
+      "id": "maxon_exoskeleton_joint_actuator",
+      "vendor": "maxon",
+      "name": "Exoskeleton Joint Actuator",
+      "gear": "other",
+      "integration": [
+        "driver"
+      ],
+      "voltage_min_V": 10.0,
+      "voltage_max_V": 50.0,
+      "speed_max_rpm": 22.0,
+      "encoder_out_bits": 17,
+      "comm": "CAN / RS-232",
+      "sources": [
+        {
+          "url": "https://www.controldesign.com/motion/motors/product/11309001/maxon-motor-motion-components-maxon-motor-exoskeleton-joint-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "Operating voltage 10-50 VDC; 22 rpm max speed; EC 90 flat + EPOS4 + 4096 MILE + 17-bit SSI"
+        },
+        {
+          "url": "https://www.automate.org/products/maxon-precision-motors-inc/exoskeleton-joint-actuator",
+          "kind": "official",
+          "accessed": "2026-12-07",
+          "quote": "maxon Precision Motors Exoskeleton Joint Actuator listing (20% peak duty cycle, CAN / RS-232)"
+        }
+      ],
+      "field_src": {
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "speed_max_rpm": 0,
+        "encoder_out_bits": 0,
+        "comm": 0
+      },
+      "specs_extra": [
+        {
+          "key": "core_motor",
+          "value": "EC 90 flat",
+          "src": 0
+        },
+        {
+          "key": "motor_encoder",
+          "value": "4096 MILE",
+          "src": 0
+        },
+        {
+          "key": "integrated_controller",
+          "value": "EPOS4",
+          "src": 0
+        },
+        {
+          "key": "output_encoder_protocol",
+          "value": "17-bit SSI absolute",
+          "src": 0
+        },
+        {
+          "key": "gear_stage",
+          "value": "planetary",
+          "src": 0
+        },
+        {
+          "key": "peak_duty_cycle_pct",
+          "value": 20,
+          "src": 1,
+          "unit": "%"
+        }
+      ],
+      "notes": "Enriched missing voltage window (10-50 VDC), 22 rpm max output speed, 17-bit SSI output encoder, and CAN/RS-232 via Control Design & Automate listings."
+    },
+    {
+      "id": "automationware_aw_j17",
+      "vendor": "AutomationWare",
+      "name": "AW-J17",
+      "country": "IT",
+      "gear": "strain_wave",
+      "ratio": null,
+      "OD_mm": 94.0,
+      "L_mm": 170.0,
+      "bore_mm": 14.0,
+      "hollow": true,
+      "mass_g": 1700.0,
+      "T_rated_Nm": 51.0,
+      "T_peak_Nm": 70.0,
+      "power_rated_W": 154.0,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "encoder_motor_bits": 20,
+      "encoder_out_bits": 20,
+      "comm": "EtherCAT Safe",
+      "temp_ambient_max_C": 35.0,
+      "sources": [
+        {
+          "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "AW-J17 p.3 table: 94.0x170.0 mm, bore 14.0 mm, 1700.0 g, 51.0/70.0 Nm, 154.0 W, 24-48 VDC, 20-bit dual + 20-bit torque"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "power_rated_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "country": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_max_speed_rpm",
+          "value": 4000,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "torque_sensor_bits",
+          "value": 20,
+          "src": 0,
+          "unit": "bits"
+        },
+        {
+          "key": "ratio_options",
+          "value": "80, 100, 120",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "single_rating_across_multiple_ratios"
+      ],
+      "notes": "Primary Neobotix-hosted AutomationWare J-Series EN datasheet p.3; covers ratio options 80, 100, 120."
+    },
+    {
+      "id": "automationware_aw_j20",
+      "vendor": "AutomationWare",
+      "name": "AW-J20",
+      "country": "IT",
+      "gear": "strain_wave",
+      "ratio": null,
+      "OD_mm": 104.0,
+      "L_mm": 170.0,
+      "bore_mm": 16.0,
+      "hollow": true,
+      "mass_g": 2400.0,
+      "T_rated_Nm": 64.0,
+      "T_peak_Nm": 107.0,
+      "power_rated_W": 270.0,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "encoder_motor_bits": 20,
+      "encoder_out_bits": 20,
+      "comm": "EtherCAT Safe",
+      "temp_ambient_max_C": 35.0,
+      "sources": [
+        {
+          "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "AW-J20 p.3 table: 104.0x170.0 mm, bore 16.0 mm, 2400.0 g, 64.0/107.0 Nm, 270.0 W, 24-48 VDC, 20-bit dual + 20-bit torque"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "power_rated_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "country": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_max_speed_rpm",
+          "value": 3500,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "torque_sensor_bits",
+          "value": 20,
+          "src": 0,
+          "unit": "bits"
+        },
+        {
+          "key": "ratio_options",
+          "value": "80, 100, 120",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "single_rating_across_multiple_ratios"
+      ],
+      "notes": "Primary Neobotix-hosted AutomationWare J-Series EN datasheet p.3; covers ratio options 80, 100, 120."
+    },
+    {
+      "id": "automationware_aw_j25",
+      "vendor": "AutomationWare",
+      "name": "AW-J25",
+      "country": "IT",
+      "gear": "strain_wave",
+      "ratio": null,
+      "OD_mm": 128.0,
+      "L_mm": 186.0,
+      "bore_mm": 20.0,
+      "hollow": true,
+      "mass_g": 3000.0,
+      "T_rated_Nm": 140.0,
+      "T_peak_Nm": 204.0,
+      "power_rated_W": 470.0,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "encoder_motor_bits": 20,
+      "encoder_out_bits": 20,
+      "comm": "EtherCAT Safe",
+      "temp_ambient_max_C": 35.0,
+      "sources": [
+        {
+          "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "AW-J25 p.3 table: 128.0x186.0 mm, bore 20.0 mm, 3000.0 g, 140.0/204.0 Nm, 470.0 W, 24-48 VDC, 20-bit dual + 20-bit torque"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "power_rated_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "country": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_max_speed_rpm",
+          "value": 2500,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "torque_sensor_bits",
+          "value": 20,
+          "src": 0,
+          "unit": "bits"
+        },
+        {
+          "key": "ratio_options",
+          "value": "80, 100, 120",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "single_rating_across_multiple_ratios"
+      ],
+      "notes": "Primary Neobotix-hosted AutomationWare J-Series EN datasheet p.3; covers ratio options 80, 100, 120."
+    },
+    {
+      "id": "automationware_aw_j32",
+      "vendor": "AutomationWare",
+      "name": "AW-J32",
+      "country": "IT",
+      "gear": "strain_wave",
+      "ratio": null,
+      "OD_mm": 154.0,
+      "L_mm": 210.0,
+      "bore_mm": 24.0,
+      "hollow": true,
+      "mass_g": 5000.0,
+      "T_rated_Nm": 281.0,
+      "T_peak_Nm": 459.0,
+      "power_rated_W": 470.0,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "encoder_motor_bits": 20,
+      "encoder_out_bits": 20,
+      "comm": "EtherCAT Safe",
+      "temp_ambient_max_C": 35.0,
+      "sources": [
+        {
+          "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "AW-J32 p.3 table: 154.0x210.0 mm, bore 24.0 mm, 5000.0 g, 281.0/459.0 Nm, 470.0 W, 24-48 VDC, 20-bit dual + 20-bit torque"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "power_rated_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "country": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_max_speed_rpm",
+          "value": 2500,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "torque_sensor_bits",
+          "value": 20,
+          "src": 0,
+          "unit": "bits"
+        },
+        {
+          "key": "ratio_options",
+          "value": "80, 100, 120",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "single_rating_across_multiple_ratios"
+      ],
+      "notes": "Primary Neobotix-hosted AutomationWare J-Series EN datasheet p.3; covers ratio options 80, 100, 120."
+    },
+    {
+      "id": "automationware_aw_j40",
+      "vendor": "AutomationWare",
+      "name": "AW-J40",
+      "country": "IT",
+      "gear": "strain_wave",
+      "ratio": null,
+      "OD_mm": 154.0,
+      "L_mm": 210.0,
+      "bore_mm": 24.0,
+      "hollow": true,
+      "mass_g": 8000.0,
+      "T_rated_Nm": 586.0,
+      "T_peak_Nm": 802.0,
+      "power_rated_W": 570.0,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "encoder_motor_bits": 20,
+      "encoder_out_bits": 20,
+      "comm": "EtherCAT Safe",
+      "temp_ambient_max_C": 35.0,
+      "sources": [
+        {
+          "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "AW-J40 p.3 table: 154.0x210.0 mm, bore 24.0 mm, 8000.0 g, 586.0/802.0 Nm, 570.0 W, 24-48 VDC, 20-bit dual + 20-bit torque"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "power_rated_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "country": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_max_speed_rpm",
+          "value": 2000,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "torque_sensor_bits",
+          "value": 20,
+          "src": 0,
+          "unit": "bits"
+        },
+        {
+          "key": "ratio_options",
+          "value": "100, 120, 160",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "single_rating_across_multiple_ratios"
+      ],
+      "notes": "Primary Neobotix-hosted AutomationWare J-Series EN datasheet p.3; covers ratio options 100, 120, 160."
+    },
+    {
+      "id": "damiao_j8009p_2ec",
+      "vendor": "DAMIAO",
+      "name": "DM-J8009P-2EC",
+      "price_usd": 320.11,
+      "price_orig": 51447.5,
+      "price_currency_orig": "JPY",
+      "price_route": "taobao",
+      "price_date": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/src/components/ActuatorsTable.tsx",
+          "kind": "bom",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm BOM ActuatorsTable.tsx live JPY line-item costs (2026-12-07)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/docs/hardware/openarm-2.0/motor.mdx",
+          "kind": "docs",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm 2.0 motor.mdx DAMIAO specifications"
+        },
+        {
+          "url": "https://open.er-api.com/v6/latest/JPY",
+          "kind": "other",
+          "accessed": "2026-12-07",
+          "quote": "open.er-api.com JPY->USD rate = 0.006222 (2026-12-07)"
+        }
+      ],
+      "field_src": {
+        "price_usd": 0,
+        "price_orig": 0,
+        "price_currency_orig": 0,
+        "price_route": 0,
+        "price_date": 0
+      },
+      "specs_extra": [
+        {
+          "key": "openarm_bom_qty",
+          "value": 4,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "openarm_bom_line_total_jpy",
+          "value": 205790,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "openarm_bom_unit_jpy",
+          "value": 51447.5,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "jpy_usd_fx",
+          "value": 0.006222,
+          "src": 2,
+          "unit": "USD/JPY"
+        },
+        {
+          "key": "openarm_motor_mdx_summary",
+          "value": "24V (Supports 24-48V), 20/50 A, 20/40 Nm, 100/160 rpm @24V, 21 pp, 61 uH, 90 mOhm, 98x61.7 mm, 896 g",
+          "src": 1
+        }
+      ],
+      "notes": "OpenArm 2.0 BOM: 4 units = JPY 205790 (51447.500 JPY/unit = $320.11 @ 0.006222 USD/JPY, 2026-12-07). Spec differences vs base row left in openarm_motor_mdx_summary."
+    },
+    {
+      "id": "damiao_j4340p_2ec",
+      "vendor": "DAMIAO",
+      "name": "DM-J4340P-2EC",
+      "price_usd": 130.87,
+      "price_orig": 21033.0,
+      "price_currency_orig": "JPY",
+      "price_route": "taobao",
+      "price_date": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/src/components/ActuatorsTable.tsx",
+          "kind": "bom",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm BOM ActuatorsTable.tsx live JPY line-item costs (2026-12-07)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/docs/hardware/openarm-2.0/motor.mdx",
+          "kind": "docs",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm 2.0 motor.mdx DAMIAO specifications"
+        },
+        {
+          "url": "https://open.er-api.com/v6/latest/JPY",
+          "kind": "other",
+          "accessed": "2026-12-07",
+          "quote": "open.er-api.com JPY->USD rate = 0.006222 (2026-12-07)"
+        }
+      ],
+      "field_src": {
+        "price_usd": 0,
+        "price_orig": 0,
+        "price_currency_orig": 0,
+        "price_route": 0,
+        "price_date": 0
+      },
+      "specs_extra": [
+        {
+          "key": "openarm_bom_qty",
+          "value": 2,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "openarm_bom_line_total_jpy",
+          "value": 42066,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "openarm_bom_unit_jpy",
+          "value": 21033.0,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "jpy_usd_fx",
+          "value": 0.006222,
+          "src": 2,
+          "unit": "USD/JPY"
+        },
+        {
+          "key": "openarm_motor_mdx_summary",
+          "value": "24V, 2.5/8 A, 9/27 Nm, 36/52 rpm, 40:1, 14 pp, 317 uH, 760 mOhm, 57x53.3 mm, 362 g",
+          "src": 1
+        }
+      ],
+      "notes": "OpenArm 2.0 BOM: 2 units = JPY 42066 (21033.000 JPY/unit = $130.87 @ 0.006222 USD/JPY, 2026-12-07). Spec differences vs base row left in openarm_motor_mdx_summary."
+    },
+    {
+      "id": "damiao_j4340_2ec",
+      "vendor": "DAMIAO",
+      "name": "DM-J4340-2EC",
+      "price_usd": 116.31,
+      "price_orig": 18693.5,
+      "price_currency_orig": "JPY",
+      "price_route": "taobao",
+      "price_date": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/src/components/ActuatorsTable.tsx",
+          "kind": "bom",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm BOM ActuatorsTable.tsx live JPY line-item costs (2026-12-07)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/docs/hardware/openarm-2.0/motor.mdx",
+          "kind": "docs",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm 2.0 motor.mdx DAMIAO specifications"
+        },
+        {
+          "url": "https://open.er-api.com/v6/latest/JPY",
+          "kind": "other",
+          "accessed": "2026-12-07",
+          "quote": "open.er-api.com JPY->USD rate = 0.006222 (2026-12-07)"
+        }
+      ],
+      "field_src": {
+        "price_usd": 0,
+        "price_orig": 0,
+        "price_currency_orig": 0,
+        "price_route": 0,
+        "price_date": 0
+      },
+      "specs_extra": [
+        {
+          "key": "openarm_bom_qty",
+          "value": 2,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "openarm_bom_line_total_jpy",
+          "value": 37387,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "openarm_bom_unit_jpy",
+          "value": 18693.5,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "jpy_usd_fx",
+          "value": 0.006222,
+          "src": 2,
+          "unit": "USD/JPY"
+        },
+        {
+          "key": "openarm_motor_mdx_summary",
+          "value": "24V, 2.5/8 A, 9/27 Nm, 36/52 rpm, 40:1, 14 pp, 317 uH, 760 mOhm, 57x53.3 mm, 362 g",
+          "src": 1
+        }
+      ],
+      "notes": "OpenArm 2.0 BOM: 2 units = JPY 37387 (18693.500 JPY/unit = $116.31 @ 0.006222 USD/JPY, 2026-12-07). Spec differences vs base row left in openarm_motor_mdx_summary."
+    },
+    {
+      "id": "damiao_j4310_2ec_v11",
+      "vendor": "DAMIAO",
+      "name": "DM-J4310-2EC V1.1",
+      "price_usd": 87.2,
+      "price_orig": 14014.12,
+      "price_currency_orig": "JPY",
+      "price_route": "taobao",
+      "price_date": "2026-12-07",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/src/components/ActuatorsTable.tsx",
+          "kind": "bom",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm BOM ActuatorsTable.tsx live JPY line-item costs (2026-12-07)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/enactic/openarm/main/website/docs/hardware/openarm-2.0/motor.mdx",
+          "kind": "docs",
+          "accessed": "2026-12-07",
+          "quote": "OpenArm 2.0 motor.mdx DAMIAO specifications"
+        },
+        {
+          "url": "https://open.er-api.com/v6/latest/JPY",
+          "kind": "other",
+          "accessed": "2026-12-07",
+          "quote": "open.er-api.com JPY->USD rate = 0.006222 (2026-12-07)"
+        }
+      ],
+      "field_src": {
+        "price_usd": 0,
+        "price_orig": 0,
+        "price_currency_orig": 0,
+        "price_route": 0,
+        "price_date": 0
+      },
+      "specs_extra": [
+        {
+          "key": "openarm_bom_qty",
+          "value": 8,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "openarm_bom_line_total_jpy",
+          "value": 112113,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "openarm_bom_unit_jpy",
+          "value": 14014.125,
+          "src": 0,
+          "unit": "JPY"
+        },
+        {
+          "key": "jpy_usd_fx",
+          "value": 0.006222,
+          "src": 2,
+          "unit": "USD/JPY"
+        },
+        {
+          "key": "openarm_motor_mdx_summary",
+          "value": "24V, 2.5/7.5 A, 3/7 Nm, 120/200 rpm, 10:1, 14 pp, 340 uH, 650 mOhm, 56x46 mm, 300 g",
+          "src": 1
+        }
+      ],
+      "notes": "OpenArm 2.0 BOM: 8 units = JPY 112113 (14014.125 JPY/unit = $87.20 @ 0.006222 USD/JPY, 2026-12-07). Spec differences vs base row left in openarm_motor_mdx_summary."
+    },
+    {
+      "id": "synapticon_actilink_jd_8",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 8",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accb7c90c670fece08d2038_actilink-jd-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD datasheet: 74.7% peak efficiency, motor/winding basis."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "peak_efficiency_pct",
+          "value": 74.7,
+          "src": 0,
+          "unit": "%"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD datasheet: 74.7% peak efficiency, motor/winding basis."
+    },
+    {
+      "id": "synapticon_actilink_jd_9",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 9",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accb7c90c670fece08d2038_actilink-jd-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD datasheet: 81.7% peak efficiency, motor/winding basis."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "peak_efficiency_pct",
+          "value": 81.7,
+          "src": 0,
+          "unit": "%"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD datasheet: 81.7% peak efficiency, motor/winding basis."
+    },
+    {
+      "id": "synapticon_actilink_jd_10",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 10",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accb7c90c670fece08d2038_actilink-jd-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD datasheet: 80.7% peak efficiency, motor/winding basis."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "peak_efficiency_pct",
+          "value": 80.7,
+          "src": 0,
+          "unit": "%"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD datasheet: 80.7% peak efficiency, motor/winding basis."
+    },
+    {
+      "id": "synapticon_actilink_jd_12",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 12",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accb7c90c670fece08d2038_actilink-jd-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD datasheet: 83.3% peak efficiency, motor/winding basis."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "peak_efficiency_pct",
+          "value": 83.3,
+          "src": 0,
+          "unit": "%"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD datasheet: 83.3% peak efficiency, motor/winding basis."
+    },
+    {
+      "id": "synapticon_actilink_jd_10_duo",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 10 DUO",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accf15a30d295cfed81c8b3_actilink-jd-duo-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD DUO datasheet lists 43 Nm rated continuous torque (vs 38 Nm in earlier base row)."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "T_rated_20261012_pdf_Nm",
+          "value": 43.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD DUO datasheet lists 43 Nm rated continuous torque (vs 38 Nm in earlier base row)."
+    },
+    {
+      "id": "synapticon_actilink_jd_12_duo",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JD 12 DUO",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6accf15a30d295cfed81c8b3_actilink-jd-duo-datasheet_20261012_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-10-12 JD DUO datasheet lists 95 Nm rated continuous torque (vs 60 Nm in earlier base row)."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "T_rated_20261012_pdf_Nm",
+          "value": 95.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-10-12 JD DUO datasheet lists 95 Nm rated continuous torque (vs 60 Nm in earlier base row)."
+    },
+    {
+      "id": "synapticon_actilink_jp_14_101",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JP 14 (101:1)",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6a2bc519d8b08896cab71a6f_actilink-jp-datasheet_20260610_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-06-10 JP datasheet: 0.5 Nm motor-side spring-applied brake."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "brake_torque_motor_Nm",
+          "value": 0.5,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-06-10 JP datasheet: 0.5 Nm motor-side spring-applied brake."
+    },
+    {
+      "id": "synapticon_actilink_jp_17_101",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JP 17 (101:1)",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6a2bc519d8b08896cab71a6f_actilink-jp-datasheet_20260610_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-06-10 JP datasheet: 1.3 Nm motor-side brake and 22 Nm continuous rating (vs 30 Nm in earlier base row)."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "T_rated_20260610_pdf_Nm",
+          "value": 22.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "brake_torque_motor_Nm",
+          "value": 1.3,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-06-10 JP datasheet: 1.3 Nm motor-side brake and 22 Nm continuous rating (vs 30 Nm in earlier base row)."
+    },
+    {
+      "id": "synapticon_actilink_jp_20_101",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JP 20 (101:1)",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6a2bc519d8b08896cab71a6f_actilink-jp-datasheet_20260610_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-06-10 JP datasheet: 1.3 Nm motor-side brake and 34 Nm continuous rating (vs 50 Nm in earlier base row)."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "T_rated_20260610_pdf_Nm",
+          "value": 34.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "brake_torque_motor_Nm",
+          "value": 1.3,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Kt_motor_basis",
+          "value": "phase_rms",
+          "src": 0
+        },
+        {
+          "key": "R_basis",
+          "value": "phase_20C",
+          "src": 0
+        }
+      ],
+      "notes": "2026-06-10 JP datasheet: 1.3 Nm motor-side brake and 34 Nm continuous rating (vs 50 Nm in earlier base row)."
+    },
+    {
+      "id": "synapticon_actilink_jp_25_101_1",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JP 25 (101:1)",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6a2bc519d8b08896cab71a6f_actilink-jp-datasheet_20260610_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-06-10 JP datasheet: 2.4 Nm motor-side spring-applied brake."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "brake_torque_motor_Nm",
+          "value": 2.4,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "2026-06-10 JP datasheet: 2.4 Nm motor-side spring-applied brake."
+    },
+    {
+      "id": "synapticon_actilink_jp_32_101_1",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-JP 32 (101:1)",
+      "sources": [
+        {
+          "url": "https://cdn.prod.website-files.com/651ab5ec2db08ef390555f5a/6a2bc519d8b08896cab71a6f_actilink-jp-datasheet_20260610_web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "2026-06-10 JP datasheet: 4.0 Nm motor-side spring-applied brake."
+        }
+      ],
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "brake_torque_motor_Nm",
+          "value": 4.0,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "2026-06-10 JP datasheet: 4.0 Nm motor-side spring-applied brake."
+    },
+    {
+      "id": "synapticon_actilink_sc_6_1",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-SC 6-1",
+      "country": "DE",
+      "gear": "direct",
+      "ratio": 1.0,
+      "hollow": false,
+      "OD_mm": null,
+      "width_mm": 60.0,
+      "height_mm": 60.0,
+      "L_mm": 104.0,
+      "mass_g": 1100.0,
+      "T_rated_Nm": 0.65,
+      "T_peak_Nm": 2.5,
+      "speed_rated_rpm": 3000.0,
+      "speed_max_rpm": 4500.0,
+      "power_rated_W": 200.0,
+      "power_peak_W": 520.0,
+      "I_rated_A": 5.2,
+      "I_peak_A": 24.0,
+      "efficiency_pct": 80.0,
+      "Kt_motor_NmA": 0.11,
+      "Kt_basis": "motor",
+      "I_basis": "dc",
+      "J_rotor_kgm2": 2.9e-05,
+      "load_radial_N": 245.0,
+      "load_axial_N": 74.0,
+      "pole_pairs": 5,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 60.0,
+      "encoder_motor_bits": 18,
+      "encoder_out_bits": 18,
+      "comm": "EtherCAT / EtherNet/IP / PROFINET",
+      "ip_rating": "IP65",
+      "temp_ambient_max_C": 40.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-1.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ACTILINK-SC 6-1 Datasheet (60.0x60.0x104.0 mm, 0.65/2.5 Nm, 48 V 24-60 VDC, IP65)"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "hollow": 0,
+        "OD_mm": 0,
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "efficiency_pct": 0,
+        "Kt_motor_NmA": 0,
+        "Kt_basis": 0,
+        "I_basis": 0,
+        "J_rotor_kgm2": 0,
+        "load_radial_N": 0,
+        "load_axial_N": 0,
+        "pole_pairs": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "specs_extra": [
+        {
+          "key": "brake_option_L_mm",
+          "value": 133.0,
+          "src": 0,
+          "unit": "mm"
+        },
+        {
+          "key": "brake_option_mass_g",
+          "value": 1500.0,
+          "src": 0,
+          "unit": "g"
+        },
+        {
+          "key": "brake_option_torque_Nm",
+          "value": 2.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Ke_V_per_krpm",
+          "value": 7.0,
+          "src": 0,
+          "unit": "V/krpm"
+        }
+      ],
+      "flags": [
+        "square_flange_no_OD",
+        "direct_drive_integrated_servo",
+        "no_list_price",
+        "peak_basis_unknown"
+      ],
+      "notes": "Square-flange (60x60 mm) solid-shaft integrated direct-drive servo (no-brake variant); with-brake option 133.0 mm / 1500.0 g / 2.0 Nm brake."
+    },
+    {
+      "id": "synapticon_actilink_sc_6_2",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-SC 6-2",
+      "country": "DE",
+      "gear": "direct",
+      "ratio": 1.0,
+      "hollow": false,
+      "OD_mm": null,
+      "width_mm": 60.0,
+      "height_mm": 60.0,
+      "L_mm": 121.0,
+      "mass_g": 1400.0,
+      "T_rated_Nm": 1.3,
+      "T_peak_Nm": 5.0,
+      "speed_rated_rpm": 3000.0,
+      "speed_max_rpm": 4500.0,
+      "power_rated_W": 400.0,
+      "power_peak_W": 1040.0,
+      "I_rated_A": 10.0,
+      "I_peak_A": 40.0,
+      "efficiency_pct": 82.0,
+      "Kt_motor_NmA": 0.13,
+      "Kt_basis": "motor",
+      "I_basis": "dc",
+      "J_rotor_kgm2": 5.8e-05,
+      "load_radial_N": 245.0,
+      "load_axial_N": 74.0,
+      "pole_pairs": 5,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 60.0,
+      "encoder_motor_bits": 18,
+      "encoder_out_bits": 18,
+      "comm": "EtherCAT / EtherNet/IP / PROFINET",
+      "ip_rating": "IP65",
+      "temp_ambient_max_C": 40.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-2.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ACTILINK-SC 6-2 Datasheet (60.0x60.0x121.0 mm, 1.3/5.0 Nm, 48 V 24-60 VDC, IP65)"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "hollow": 0,
+        "OD_mm": 0,
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "efficiency_pct": 0,
+        "Kt_motor_NmA": 0,
+        "Kt_basis": 0,
+        "I_basis": 0,
+        "J_rotor_kgm2": 0,
+        "load_radial_N": 0,
+        "load_axial_N": 0,
+        "pole_pairs": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "specs_extra": [
+        {
+          "key": "brake_option_L_mm",
+          "value": 150.0,
+          "src": 0,
+          "unit": "mm"
+        },
+        {
+          "key": "brake_option_mass_g",
+          "value": 1800.0,
+          "src": 0,
+          "unit": "g"
+        },
+        {
+          "key": "brake_option_torque_Nm",
+          "value": 2.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Ke_V_per_krpm",
+          "value": 8.4,
+          "src": 0,
+          "unit": "V/krpm"
+        }
+      ],
+      "flags": [
+        "square_flange_no_OD",
+        "direct_drive_integrated_servo",
+        "no_list_price",
+        "peak_basis_unknown"
+      ],
+      "notes": "Square-flange (60x60 mm) solid-shaft integrated direct-drive servo (no-brake variant); with-brake option 150.0 mm / 1800.0 g / 2.0 Nm brake."
+    },
+    {
+      "id": "synapticon_actilink_sc_6_3",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-SC 6-3",
+      "country": "DE",
+      "gear": "direct",
+      "ratio": 1.0,
+      "hollow": false,
+      "OD_mm": null,
+      "width_mm": 60.0,
+      "height_mm": 60.0,
+      "L_mm": 141.0,
+      "mass_g": 1800.0,
+      "T_rated_Nm": 1.9,
+      "T_peak_Nm": 8.0,
+      "speed_rated_rpm": 3000.0,
+      "speed_max_rpm": 4500.0,
+      "power_rated_W": 600.0,
+      "power_peak_W": 1670.0,
+      "I_rated_A": 15.0,
+      "I_peak_A": 60.0,
+      "efficiency_pct": 83.0,
+      "Kt_motor_NmA": 0.14,
+      "Kt_basis": "motor",
+      "I_basis": "dc",
+      "J_rotor_kgm2": 8.3e-05,
+      "load_radial_N": 245.0,
+      "load_axial_N": 74.0,
+      "pole_pairs": 5,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 60.0,
+      "encoder_motor_bits": 18,
+      "encoder_out_bits": 18,
+      "comm": "EtherCAT / EtherNet/IP / PROFINET",
+      "ip_rating": "IP65",
+      "temp_ambient_max_C": 40.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-3.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ACTILINK-SC 6-3 Datasheet (60.0x60.0x141.0 mm, 1.9/8.0 Nm, 48 V 24-60 VDC, IP65)"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "hollow": 0,
+        "OD_mm": 0,
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "efficiency_pct": 0,
+        "Kt_motor_NmA": 0,
+        "Kt_basis": 0,
+        "I_basis": 0,
+        "J_rotor_kgm2": 0,
+        "load_radial_N": 0,
+        "load_axial_N": 0,
+        "pole_pairs": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "specs_extra": [
+        {
+          "key": "brake_option_L_mm",
+          "value": 170.0,
+          "src": 0,
+          "unit": "mm"
+        },
+        {
+          "key": "brake_option_mass_g",
+          "value": 2200.0,
+          "src": 0,
+          "unit": "g"
+        },
+        {
+          "key": "brake_option_torque_Nm",
+          "value": 2.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Ke_V_per_krpm",
+          "value": 8.4,
+          "src": 0,
+          "unit": "V/krpm"
+        }
+      ],
+      "flags": [
+        "square_flange_no_OD",
+        "direct_drive_integrated_servo",
+        "no_list_price",
+        "peak_basis_unknown"
+      ],
+      "notes": "Square-flange (60x60 mm) solid-shaft integrated direct-drive servo (no-brake variant); with-brake option 170.0 mm / 2200.0 g / 2.0 Nm brake."
+    },
+    {
+      "id": "synapticon_actilink_sc_8_1",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-SC 8-1",
+      "country": "DE",
+      "gear": "direct",
+      "ratio": 1.0,
+      "hollow": false,
+      "OD_mm": null,
+      "width_mm": 80.0,
+      "height_mm": 80.0,
+      "L_mm": 124.0,
+      "mass_g": 2400.0,
+      "T_rated_Nm": 2.4,
+      "T_peak_Nm": 9.5,
+      "speed_rated_rpm": 3000.0,
+      "speed_max_rpm": 4500.0,
+      "power_rated_W": 750.0,
+      "power_peak_W": 2480.0,
+      "I_rated_A": 18.0,
+      "I_peak_A": 76.0,
+      "efficiency_pct": 87.0,
+      "Kt_motor_NmA": 0.13,
+      "Kt_basis": "motor",
+      "I_basis": "dc",
+      "J_rotor_kgm2": 0.00015,
+      "load_radial_N": 392.0,
+      "load_axial_N": 147.0,
+      "pole_pairs": 5,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 60.0,
+      "encoder_motor_bits": 18,
+      "encoder_out_bits": 18,
+      "comm": "EtherCAT / EtherNet/IP / PROFINET",
+      "ip_rating": "IP65",
+      "temp_ambient_max_C": 40.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-8-1.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ACTILINK-SC 8-1 Datasheet (80.0x80.0x124.0 mm, 2.4/9.5 Nm, 48 V 24-60 VDC, IP65)"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "hollow": 0,
+        "OD_mm": 0,
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "efficiency_pct": 0,
+        "Kt_motor_NmA": 0,
+        "Kt_basis": 0,
+        "I_basis": 0,
+        "J_rotor_kgm2": 0,
+        "load_radial_N": 0,
+        "load_axial_N": 0,
+        "pole_pairs": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "specs_extra": [
+        {
+          "key": "brake_option_L_mm",
+          "value": 157.0,
+          "src": 0,
+          "unit": "mm"
+        },
+        {
+          "key": "brake_option_mass_g",
+          "value": 3000.0,
+          "src": 0,
+          "unit": "g"
+        },
+        {
+          "key": "brake_option_torque_Nm",
+          "value": 3.2,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Ke_V_per_krpm",
+          "value": 8.5,
+          "src": 0,
+          "unit": "V/krpm"
+        }
+      ],
+      "flags": [
+        "square_flange_no_OD",
+        "direct_drive_integrated_servo",
+        "no_list_price",
+        "peak_basis_unknown"
+      ],
+      "notes": "Square-flange (80x80 mm) solid-shaft integrated direct-drive servo (no-brake variant); with-brake option 157.0 mm / 3000.0 g / 3.2 Nm brake."
+    },
+    {
+      "id": "synapticon_actilink_sc_8_2",
+      "vendor": "Synapticon",
+      "name": "ACTILINK-SC 8-2",
+      "country": "DE",
+      "gear": "direct",
+      "ratio": 1.0,
+      "hollow": false,
+      "OD_mm": null,
+      "width_mm": 80.0,
+      "height_mm": 80.0,
+      "L_mm": 137.0,
+      "mass_g": 2900.0,
+      "T_rated_Nm": 3.2,
+      "T_peak_Nm": 13.0,
+      "speed_rated_rpm": 3000.0,
+      "speed_max_rpm": 4500.0,
+      "power_rated_W": 1000.0,
+      "power_peak_W": 3400.0,
+      "I_rated_A": 24.0,
+      "I_peak_A": 120.0,
+      "efficiency_pct": 88.0,
+      "Kt_motor_NmA": 0.11,
+      "Kt_basis": "motor",
+      "I_basis": "dc",
+      "J_rotor_kgm2": 0.00018,
+      "load_radial_N": 392.0,
+      "load_axial_N": 147.0,
+      "pole_pairs": 5,
+      "voltage_V": 48.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 60.0,
+      "encoder_motor_bits": 18,
+      "encoder_out_bits": 18,
+      "comm": "EtherCAT / EtherNet/IP / PROFINET",
+      "ip_rating": "IP65",
+      "temp_ambient_max_C": 40.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-8-2.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ACTILINK-SC 8-2 Datasheet (80.0x80.0x137.0 mm, 3.2/13.0 Nm, 48 V 24-60 VDC, IP65)"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "hollow": 0,
+        "OD_mm": 0,
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "efficiency_pct": 0,
+        "Kt_motor_NmA": 0,
+        "Kt_basis": 0,
+        "I_basis": 0,
+        "J_rotor_kgm2": 0,
+        "load_radial_N": 0,
+        "load_axial_N": 0,
+        "pole_pairs": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "specs_extra": [
+        {
+          "key": "brake_option_L_mm",
+          "value": 170.0,
+          "src": 0,
+          "unit": "mm"
+        },
+        {
+          "key": "brake_option_mass_g",
+          "value": 3300.0,
+          "src": 0,
+          "unit": "g"
+        },
+        {
+          "key": "brake_option_torque_Nm",
+          "value": 3.2,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "Ke_V_per_krpm",
+          "value": 7.3,
+          "src": 0,
+          "unit": "V/krpm"
+        }
+      ],
+      "flags": [
+        "square_flange_no_OD",
+        "direct_drive_integrated_servo",
+        "no_list_price",
+        "peak_basis_unknown"
+      ],
+      "notes": "Square-flange (80x80 mm) solid-shaft integrated direct-drive servo (no-brake variant); with-brake option 170.0 mm / 3300.0 g / 3.2 Nm brake."
+    },
+    {
+      "id": "zbdynamix_zpa43_10_25_f_co",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA43-10-25-F-CO",
+      "Kt_out_NmA": 4.71,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA43-10-25-F-CO: Kt=4.71 Nm/A, Kv=- rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa43_10_40_d_co",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA43-10-40-D-CO",
+      "Kt_out_NmA": 7.4,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA43-10-40-D-CO: Kt=7.4 Nm/A, Kv=- rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa43_15_36_d_co",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA43-15-36-D-CO",
+      "Kt_out_NmA": 2.93,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA43-15-36-D-CO: Kt=2.93 Nm/A, Kv=87.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 87.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa60_10_39_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA60-10-39-D",
+      "Kt_out_NmA": 3.3,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA60-10-39-D: Kt=3.3 Nm/A, Kv=81.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 81.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa60_13_36_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA60-13-36-D",
+      "Kt_out_NmA": 2.29,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA60-13-36-D: Kt=2.29 Nm/A, Kv=50.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 50.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa72_10_36_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA72-10-36-D",
+      "Kt_out_NmA": 5.0,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA72-10-36-D: Kt=5.0 Nm/A, Kv=50.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 50.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa76_15_25_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA76-15-25-D",
+      "Kt_out_NmA": 3.9,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA76-15-25-D: Kt=3.9 Nm/A, Kv=45.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 45.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa81_12_18_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA81-12-18-D",
+      "Kt_out_NmA": 1.785,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA81-12-18-D: Kt=1.785 Nm/A, Kv=71.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 71.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa100_20_10_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA100-20-10-D",
+      "Kt_out_NmA": 1.86,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA100-20-10-D: Kt=1.86 Nm/A, Kv=40.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 40.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa100_20_18_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA100-20-18-D",
+      "Kt_out_NmA": 3.3,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA100-20-18-D: Kt=3.3 Nm/A, Kv=40.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 40.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa105_27_18_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA105-27-18-D",
+      "Kt_out_NmA": 4.17,
+      "Kt_basis": "out_Arms",
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "control_rate_kHz": 2.0,
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA105-27-18-D: Kt=4.17 Nm/A, Kv=27.0 rpm/V, 14-bit encoders, 2000 Hz control, 60 dB"
+        }
+      ],
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment: Kt_out_NmA (rms basis inferred from A(rms) nominal current matching T_rated/I_rated), Kv, 14-bit dual encoders, 2 kHz loop.",
+      "Kv_rpm_per_V": 27.0,
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0,
+        "noise_dB": 0,
+        "Kv_rpm_per_V": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpa_lite_35_10_8_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA-Lite-35-10-8-D",
+      "Kt_out_NmA": 1.0,
+      "Kt_basis": "out_Arms",
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA-Lite-35-10-8-D: Kt=1.0 Nm/A, 60 dB"
+        }
+      ],
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "noise_dB": 0
+      },
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment on ZPA-Lite Kt_out_NmA and acoustic noise."
+    },
+    {
+      "id": "zbdynamix_zpa_lite_43_10_20_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA-Lite-43-10-20-D",
+      "Kt_out_NmA": 3.42,
+      "Kt_basis": "out_Arms",
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA-Lite-43-10-20-D: Kt=3.42 Nm/A, 60 dB"
+        }
+      ],
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "noise_dB": 0
+      },
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment on ZPA-Lite Kt_out_NmA and acoustic noise."
+    },
+    {
+      "id": "zbdynamix_zpa_lite_43_15_36_d",
+      "vendor": "ZBDynamiX",
+      "name": "ZPA-Lite-43-15-36-D",
+      "Kt_out_NmA": 4.28,
+      "Kt_basis": "out_Arms",
+      "noise_dB": 60.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZPA-Lite-43-15-36-D: Kt=4.28 Nm/A, 60 dB"
+        }
+      ],
+      "field_src": {
+        "Kt_out_NmA": 0,
+        "Kt_basis": 0,
+        "noise_dB": 0
+      },
+      "flags": [
+        "Kt_rms_basis_inferred_from_I_rms"
+      ],
+      "notes": "V261110 ZPA PDF enrichment on ZPA-Lite Kt_out_NmA and acoustic noise."
+    },
+    {
+      "id": "zbdynamix_zha_r48_101_dnn_co_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R48-101-DNN-CO-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 62.4,
+      "I_rated_A": 1.3,
+      "I_peak_A": 3.2,
+      "hollow": true,
+      "bore_mm": 8.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R48-101-DNN-CO-I: 30.0 rpm, 62.4 W, bore 8.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 2500,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r58_101_dnn_co_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R58-101-DNN-CO-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 168.0,
+      "I_rated_A": 3.5,
+      "I_peak_A": 10.8,
+      "hollow": true,
+      "bore_mm": 8.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R58-101-DNN-CO-I: 30.0 rpm, 168.0 W, bore 8.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 2500,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r68_101_dnn_co_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R68-101-DNN-CO-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 260.16,
+      "I_rated_A": 5.42,
+      "I_peak_A": 16.3,
+      "hollow": true,
+      "bore_mm": 12.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R68-101-DNN-CO-I: 30.0 rpm, 260.16 W, bore 12.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 2500,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r83_101_dnn_co_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R83-101-DNN-CO-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 288.0,
+      "I_rated_A": 6.0,
+      "I_peak_A": 15.9,
+      "hollow": true,
+      "bore_mm": 11.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R83-101-DNN-CO-I: 30.0 rpm, 288.0 W, bore 11.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 3000,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r102_161_dbn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R102-161-DBN-I",
+      "speed_rated_rpm": 18.0,
+      "power_rated_W": 446.4,
+      "I_rated_A": 9.3,
+      "I_peak_A": 33.8,
+      "hollow": true,
+      "bore_mm": 20.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R102-161-DBN-I: 18.0 rpm, 446.4 W, bore 20.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 1800,
+          "src": 0,
+          "unit": "rpm"
+        },
+        {
+          "key": "brake_torque_Nm",
+          "value": 1.7,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r102_161_fbn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R102-161-FBN-I",
+      "speed_rated_rpm": 18.0,
+      "power_rated_W": 446.4,
+      "I_rated_A": 9.3,
+      "I_peak_A": 33.8,
+      "hollow": true,
+      "bore_mm": 12.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R102-161-FBN-I: 18.0 rpm, 446.4 W, bore 12.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 1800,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r120_161_fbn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R120-161-FBN-I",
+      "speed_rated_rpm": 11.0,
+      "power_rated_W": 720.0,
+      "I_rated_A": 15.0,
+      "I_peak_A": 45.0,
+      "hollow": true,
+      "bore_mm": 23.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R120-161-FBN-I: 11.0 rpm, 720.0 W, bore 23.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 1800,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_r120_161_max_fbn",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R120-161-MAX-FBN",
+      "speed_rated_rpm": 11.0,
+      "power_rated_W": 763.2,
+      "I_rated_A": 15.9,
+      "I_peak_A": 38.1,
+      "hollow": true,
+      "bore_mm": 22.0,
+      "encoder_motor_bits": 19,
+      "encoder_out_bits": 19,
+      "control_rate_kHz": 20.0,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R120-161-MAX-FBN: 11.0 rpm, 763.2 W, bore 22.0 mm, 19-bit dual encoders, 20 kHz current loop"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "control_rate_kHz": 0
+      },
+      "specs_extra": [
+        {
+          "key": "motor_nominal_speed_rpm",
+          "value": 1800,
+          "src": 0,
+          "unit": "rpm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract."
+    },
+    {
+      "id": "zbdynamix_zha_lite_r48_101_dnn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-Lite-R48-101-DNN-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 62.4,
+      "hollow": true,
+      "bore_mm": 6.0,
+      "encoder_motor_bits": 21,
+      "encoder_out_bits": 21,
+      "backlash_arcmin": 0.5,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-Lite-R48-101-DNN-I: 30 rpm, 62.4 W, bore 6.0 mm, 21-bit encoders, <30 arcsec repeat"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "backlash_arcmin": 0
+      },
+      "notes": "V260930 Harmonic datasheet deep extract for ZHA-Lite."
+    },
+    {
+      "id": "zbdynamix_zha_lite_r58_101_dnn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-Lite-R58-101-DNN-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 168.0,
+      "hollow": true,
+      "bore_mm": 8.0,
+      "encoder_motor_bits": 21,
+      "encoder_out_bits": 21,
+      "backlash_arcmin": 0.5,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-Lite-R58-101-DNN-I: 30 rpm, 168.0 W, bore 8.0 mm, 21-bit encoders, <30 arcsec repeat"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "backlash_arcmin": 0
+      },
+      "notes": "V260930 Harmonic datasheet deep extract for ZHA-Lite."
+    },
+    {
+      "id": "zbdynamix_zha_lite_r68_101_dnn_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-Lite-R68-101-DNN-I",
+      "speed_rated_rpm": 30.0,
+      "power_rated_W": 260.16,
+      "hollow": true,
+      "bore_mm": 18.0,
+      "encoder_motor_bits": 21,
+      "encoder_out_bits": 21,
+      "backlash_arcmin": 0.5,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-Lite-R68-101-DNN-I: 30 rpm, 260.16 W, bore 18.0 mm, 21-bit encoders, <30 arcsec repeat"
+        }
+      ],
+      "field_src": {
+        "speed_rated_rpm": 0,
+        "power_rated_W": 0,
+        "hollow": 0,
+        "bore_mm": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0,
+        "backlash_arcmin": 0
+      },
+      "notes": "V260930 Harmonic datasheet deep extract for ZHA-Lite."
+    },
+    {
+      "id": "zbdynamix_zha_r52_100_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R52-100-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R52-100-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 12 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 12,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 6.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r60_100_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R60-100-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R60-100-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 25 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 25,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 9.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r70_100_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R70-100-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R70-100-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 40 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 40,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 9.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r72_100_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R72-100-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R72-100-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 70 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 70,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 10.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r82_120_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R82-120-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R82-120-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 110 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 110,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 13.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r110_100_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R110-100-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R110-100-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 210 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 210,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "hollow": true,
+      "bore_mm": 15.0,
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0,
+        "hollow": 0,
+        "bore_mm": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zha_r142_120_fbt_ec_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R142-120-FBT-EC-I",
+      "backlash_arcmin": 0.333,
+      "control_rate_kHz": 1.6,
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-07",
+          "quote": "ZHA-R142-120-FBT-EC-I: <=20 arcsec repeat, 1600 Hz current loop bandwidth, torque sensor 480 Nm"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "torque_sensor_range_Nm",
+          "value": 480,
+          "src": 0,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "V260930 Harmonic datasheet deep extract for torque-sensed FBT-EC-I series.",
+      "field_src": {
+        "backlash_arcmin": 0,
+        "control_rate_kHz": 0
+      }
+    },
+    {
+      "id": "zbdynamix_zpax_r50_25_dnn",
+      "vendor": "ZBDynamiX",
+      "name": "ZPAX-R50-25-DNN",
+      "country": "CN",
+      "gear": "planetary",
+      "ratio": 25.0,
+      "OD_mm": 50.0,
+      "L_mm": 60.0,
+      "bore_mm": 4.0,
+      "hollow": true,
+      "mass_g": 300.0,
+      "T_peak_Nm": null,
+      "T_max_Nm": 11.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog pp.11-12: ZPAX-R50-25-DNN, 50.0x60.0 mm, bore 4.0 mm, 300.0 g, Peak Torque <2s 11.0 Nm"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_max_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_is_instantaneous_under_2s"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 pp.11-12; 'Peak Torque (N·m, <2 s)' mapped to T_max_Nm=11.0 per HFB-0267."
+    },
+    {
+      "id": "zbdynamix_zpax_r65_22_7_dnn",
+      "vendor": "ZBDynamiX",
+      "name": "ZPAX-R65-22.7-DNN",
+      "country": "CN",
+      "gear": "planetary",
+      "ratio": 22.7,
+      "OD_mm": 65.0,
+      "L_mm": 65.0,
+      "bore_mm": 4.5,
+      "hollow": true,
+      "mass_g": 500.0,
+      "T_peak_Nm": null,
+      "T_max_Nm": 39.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog pp.11-12: ZPAX-R65-22.7-DNN, 65.0x65.0 mm, bore 4.5 mm, 500.0 g, Peak Torque <2s 39.0 Nm"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_max_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_is_instantaneous_under_2s"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 pp.11-12; 'Peak Torque (N·m, <2 s)' mapped to T_max_Nm=39.0 per HFB-0267."
+    },
+    {
+      "id": "zbdynamix_zpax_r84_21_6_dnn",
+      "vendor": "ZBDynamiX",
+      "name": "ZPAX-R84-21.6-DNN",
+      "country": "CN",
+      "gear": "planetary",
+      "ratio": 21.6,
+      "OD_mm": 84.0,
+      "L_mm": 67.0,
+      "bore_mm": 4.5,
+      "hollow": true,
+      "mass_g": 700.0,
+      "T_peak_Nm": null,
+      "T_max_Nm": 60.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog pp.11-12: ZPAX-R84-21.6-DNN, 84.0x67.0 mm, bore 4.5 mm, 700.0 g, Peak Torque <2s 60.0 Nm"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_max_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_is_instantaneous_under_2s"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 pp.11-12; 'Peak Torque (N·m, <2 s)' mapped to T_max_Nm=60.0 per HFB-0267."
+    },
+    {
+      "id": "zbdynamix_zpax_r100_22_2_dnn",
+      "vendor": "ZBDynamiX",
+      "name": "ZPAX-R100-22.2-DNN",
+      "country": "CN",
+      "gear": "planetary",
+      "ratio": 22.2,
+      "OD_mm": 100.0,
+      "L_mm": 69.0,
+      "bore_mm": 7.5,
+      "hollow": true,
+      "mass_g": 1100.0,
+      "T_peak_Nm": null,
+      "T_max_Nm": 220.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog pp.11-12: ZPAX-R100-22.2-DNN, 100.0x69.0 mm, bore 7.5 mm, 1100.0 g, Peak Torque <2s 220.0 Nm"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_max_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_is_instantaneous_under_2s"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 pp.11-12; 'Peak Torque (N·m, <2 s)' mapped to T_max_Nm=220.0 per HFB-0267."
+    },
+    {
+      "id": "zbdynamix_zpax_r122_25_1_dnn",
+      "vendor": "ZBDynamiX",
+      "name": "ZPAX-R122-25.1-DNN",
+      "country": "CN",
+      "gear": "planetary",
+      "ratio": 25.1,
+      "OD_mm": 122.0,
+      "L_mm": 69.0,
+      "bore_mm": 8.0,
+      "hollow": true,
+      "mass_g": 1600.0,
+      "T_peak_Nm": null,
+      "T_max_Nm": 314.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog pp.11-12: ZPAX-R122-25.1-DNN, 122.0x69.0 mm, bore 8.0 mm, 1600.0 g, Peak Torque <2s 314.0 Nm"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_max_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_is_instantaneous_under_2s",
+        "out_of_focus"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 pp.11-12; 'Peak Torque (N·m, <2 s)' mapped to T_max_Nm=314.0 per HFB-0267."
+    },
+    {
+      "id": "zbdynamix_zha_r58_101_fnt_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R58-101-FNT-I",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 58.0,
+      "L_mm": 77.2,
+      "mass_g": 710.0,
+      "T_peak_Nm": 45.0,
+      "brake": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog p.18: ZHA-R58-101-FNT-I, 58.0x77.2 mm, 710.0 g, 45.0 Nm peak, torque sensor T"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_peak_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "torque_sensor_variant"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 p.18 enhanced torque-sensor variant (-FNT-I / -FBT-I)."
+    },
+    {
+      "id": "zbdynamix_zha_r68_101_fbt_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R68-101-FBT-I",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 68.0,
+      "L_mm": 82.55,
+      "mass_g": 1150.0,
+      "T_peak_Nm": 82.0,
+      "brake": true,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog p.18: ZHA-R68-101-FBT-I, 68.0x82.55 mm, 1150.0 g, 82.0 Nm peak, torque sensor T"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_peak_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "torque_sensor_variant"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 p.18 enhanced torque-sensor variant (-FNT-I / -FBT-I)."
+    },
+    {
+      "id": "zbdynamix_zha_r83_101_fbt_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R83-101-FBT-I",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 83.0,
+      "L_mm": 79.25,
+      "mass_g": 1600.0,
+      "T_peak_Nm": 120.0,
+      "brake": true,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog p.18: ZHA-R83-101-FBT-I, 83.0x79.25 mm, 1600.0 g, 120.0 Nm peak, torque sensor T"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_peak_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "torque_sensor_variant"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 p.18 enhanced torque-sensor variant (-FNT-I / -FBT-I)."
+    },
+    {
+      "id": "zbdynamix_zha_r102_161_fbt_i",
+      "vendor": "ZBDynamiX",
+      "name": "ZHA-R102-161-FBT-I",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 161.0,
+      "OD_mm": 102.0,
+      "L_mm": 89.6,
+      "mass_g": 2600.0,
+      "T_peak_Nm": 350.0,
+      "brake": true,
+      "price_usd": null,
+      "price_route": "rfq",
+      "buy": "rfq",
+      "sources": [
+        {
+          "url": "https://www.zbdynamix.com/photo/zbdynamix/document/161157/ZBDynamiX%20-%20Robotic%20Solutions%20%20Catalog%20_V261112.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "V261112 Catalog p.18: ZHA-R102-161-FBT-I, 102.0x89.6 mm, 2600.0 g, 350.0 Nm peak, torque sensor T"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_peak_Nm": 0,
+        "brake": 0,
+        "price_route": 0,
+        "buy": 0
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "torque_sensor_variant",
+        "out_of_focus"
+      ],
+      "notes": "ZBDynamiX Robotic Solutions Catalog V261112 p.18 enhanced torque-sensor variant (-FNT-I / -FBT-I)."
+    },
+    {
+      "id": "sito_ta_52",
+      "vendor": "Sito",
+      "name": "TA-52",
+      "T_rated_Nm": 3.7,
+      "T_peak_Nm": 12.0,
+      "T_max_Nm": 17.0,
+      "speed_max_rpm": 80.0,
+      "power_rated_W": 30.0,
+      "power_peak_W": 170.0,
+      "voltage_V": 24.0,
+      "voltage_min_V": 10.0,
+      "voltage_max_V": 60.0,
+      "backlash_arcmin": 0.583,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 508.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-52 50:1: 3.7/12/17 Nm, 80 rpm, 30/170 W, 10-60V (rec 24V), 35 arcsec repeat, IP54, 80C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-52-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "SITO DRIVE TA-52 Rotary Actuator $508.00 Without Brake (in stock) / $538.00 With Brake (in stock)"
+        }
+      ],
+      "field_src": {
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "backlash_arcmin": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      },
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 4.8,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "repeatability_arcsec",
+          "value": 35,
+          "src": 0,
+          "unit": "arcsec"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 538.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": true,
+          "src": 1
+        }
+      ],
+      "notes": "Enriched from TA_Actuator_Catelog.pdf and live aifitlab storefront ($508 no-brake / $538 with-brake, both in stock)."
+    },
+    {
+      "id": "sito_ta_40_50",
+      "vendor": "Sito",
+      "name": "TA-40 50:1",
+      "speed_max_rpm": 80.0,
+      "power_rated_W": 30.0,
+      "power_peak_W": 90.0,
+      "backlash_arcmin": 0.583,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 448.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-40 50:1: 80.0 rpm, 30.0/90.0 W, avg 2.3 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-40-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-40: $448 no-brake / $488 with-brake, available=True"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 2.3,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 488.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": true,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=True).",
+      "ip_rating": "IP54",
+      "T_max_Nm": 6.6,
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "ip_rating": 0,
+        "T_max_Nm": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_40_100",
+      "vendor": "Sito",
+      "name": "TA-40 100:1",
+      "speed_max_rpm": 40.0,
+      "power_rated_W": 25.0,
+      "power_peak_W": 80.0,
+      "backlash_arcmin": 0.3,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 448.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-40 100:1: 40.0 rpm, 25.0/80.0 W, avg 3.3 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-40-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-40: $448 no-brake / $488 with-brake, available=True"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 3.3,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 488.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": true,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=True).",
+      "ip_rating": "IP54",
+      "T_max_Nm": 9.0,
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "ip_rating": 0,
+        "T_max_Nm": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_70_50",
+      "vendor": "Sito",
+      "name": "TA-70 50:1",
+      "speed_max_rpm": 80.0,
+      "power_rated_W": 60.0,
+      "power_peak_W": 190.0,
+      "backlash_arcmin": 0.5,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 568.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-70 50:1: 80.0 rpm, 60.0/190.0 W, avg 18.0 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-70-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-70: $568 no-brake / $598 with-brake, available=True"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 18.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 598.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": true,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=True).",
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_70_100",
+      "vendor": "Sito",
+      "name": "TA-70 100:1",
+      "speed_max_rpm": 40.0,
+      "power_rated_W": 72.0,
+      "power_peak_W": 240.0,
+      "backlash_arcmin": 0.25,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 568.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-70 100:1: 40.0 rpm, 72.0/240.0 W, avg 27.0 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-70-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-70: $568 no-brake / $598 with-brake, available=True"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 27.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 598.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": true,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=True).",
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_80_50",
+      "vendor": "Sito",
+      "name": "TA-80 50:1",
+      "speed_max_rpm": 80.0,
+      "power_rated_W": 90.0,
+      "power_peak_W": 280.0,
+      "backlash_arcmin": 0.417,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 608.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-80 50:1: 80.0 rpm, 90.0/280.0 W, avg 24.0 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-80-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-80: $608 no-brake / $638 with-brake, available=False"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 24.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 638.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": false,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=False).",
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_80_100",
+      "vendor": "Sito",
+      "name": "TA-80 100:1",
+      "speed_max_rpm": 40.0,
+      "power_rated_W": 100.0,
+      "power_peak_W": 270.0,
+      "backlash_arcmin": 0.25,
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 608.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-80 100:1: 40.0 rpm, 100.0/270.0 W, avg 34.0 Nm, IP54, 80.0C"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-80-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-80: $608 no-brake / $638 with-brake, available=False"
+        }
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 34.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 638.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_in_stock",
+          "value": false,
+          "src": 1
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf deep extract + live aifitlab inventory/pricing (2026-12-07; in_stock=False).",
+      "field_src": {
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "backlash_arcmin": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      }
+    },
+    {
+      "id": "sito_ta_52_100",
+      "vendor": "Sito",
+      "name": "TA-52 100:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 100.0,
+      "OD_mm": 52.0,
+      "L_mm": 68.63,
+      "bore_mm": 8.0,
+      "hollow": true,
+      "mass_g": 470.0,
+      "T_rated_Nm": 5.4,
+      "T_peak_Nm": 19.0,
+      "T_max_Nm": 30.0,
+      "speed_max_rpm": 40.0,
+      "power_rated_W": 25.0,
+      "power_peak_W": 160.0,
+      "voltage_V": 24.0,
+      "voltage_min_V": 10.0,
+      "voltage_max_V": 60.0,
+      "backlash_arcmin": 0.3,
+      "comm": "CAN 2.0B, 1 Mbit/s",
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 80.0,
+      "brake": false,
+      "price_usd": 508.0,
+      "price_route": "distributor",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-07",
+          "quote": "TA-52 100:1: 52x68.63 mm, bore 8 mm, 470 g, 5.4/19/30 Nm, 40 rpm, 25/160 W, 18 arcsec repeat, IP54"
+        },
+        {
+          "url": "https://aifitlab.com/products/sito-drive-ta-52-rotary-actuator",
+          "kind": "distributor",
+          "accessed": "2026-12-07",
+          "quote": "aifitlab TA-52 100 / Without Brake $508.00 (in stock); Instantaneous Max prints 35 Nm vs 30 Nm in PDF"
+        }
+      ],
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "backlash_arcmin": 0,
+        "comm": 0,
+        "ip_rating": 0,
+        "temp_ambient_max_C": 0,
+        "brake": 0,
+        "price_usd": 1,
+        "price_route": 1,
+        "price_date": 1,
+        "buy": 1
+      },
+      "specs_extra": [
+        {
+          "key": "repeatability_arcsec",
+          "value": 18,
+          "src": 0,
+          "unit": "arcsec"
+        },
+        {
+          "key": "aifitlab_with_brake_usd",
+          "value": 538.0,
+          "src": 1,
+          "unit": "USD"
+        },
+        {
+          "key": "aifitlab_T_max_printed_Nm",
+          "value": 35.0,
+          "src": 1,
+          "unit": "Nm"
+        }
+      ],
+      "notes": "TA_Actuator_Catelog.pdf gives T_max=30 Nm (aifitlab page prints 35 Nm); $508 no-brake in stock at aifitlab."
+    },
+    {
+      "id": "sito_ta_40_ec_51",
+      "vendor": "Sito",
+      "name": "TA-40-EC 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 40.0,
+      "L_mm": 57.0,
+      "bore_mm": 6.0,
+      "hollow": true,
+      "mass_g": 200.0,
+      "T_rated_Nm": 1.6,
+      "T_peak_Nm": 3.1,
+      "T_max_Nm": 6.1,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "EtherCAT",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 570.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1345",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-40-EC 51:1: 40.0x57.0 mm, bore 6.0 mm, 200.0 g, 1.6/3.1/6.1 Nm, $570 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 2.1,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (EtherCAT): Start/Stop Torque 3.1 Nm -> T_peak_Nm; higher Peak Torque column 6.1 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_40_ec_101",
+      "vendor": "Sito",
+      "name": "TA-40-EC 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 40.0,
+      "L_mm": 57.0,
+      "bore_mm": 6.0,
+      "hollow": true,
+      "mass_g": 200.0,
+      "T_rated_Nm": 2.4,
+      "T_peak_Nm": 4.6,
+      "T_max_Nm": 8.7,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "EtherCAT",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 570.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1345",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-40-EC 101:1: 40.0x57.0 mm, bore 6.0 mm, 200.0 g, 2.4/4.6/8.7 Nm, $570 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 3.2,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (EtherCAT): Start/Stop Torque 4.6 Nm -> T_peak_Nm; higher Peak Torque column 8.7 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ea_40_c_51",
+      "vendor": "Sito",
+      "name": "EA-40-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 40.0,
+      "L_mm": 55.0,
+      "bore_mm": 3.8,
+      "hollow": true,
+      "mass_g": 175.0,
+      "T_rated_Nm": 1.6,
+      "T_peak_Nm": 3.1,
+      "T_max_Nm": 6.1,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 345.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1346",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-40-C 51:1: 40.0x55.0 mm, bore 3.8 mm, 175.0 g, 1.6/3.1/6.1 Nm, $345 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 2.1,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 3.1 Nm -> T_peak_Nm; higher Peak Torque column 6.1 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ea_40_c_101",
+      "vendor": "Sito",
+      "name": "EA-40-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 40.0,
+      "L_mm": 55.0,
+      "bore_mm": 3.8,
+      "hollow": true,
+      "mass_g": 175.0,
+      "T_rated_Nm": 2.4,
+      "T_peak_Nm": 4.6,
+      "T_max_Nm": 8.7,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 345.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1346",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-40-C 101:1: 40.0x55.0 mm, bore 3.8 mm, 175.0 g, 2.4/4.6/8.7 Nm, $345 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 3.2,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 4.6 Nm -> T_peak_Nm; higher Peak Torque column 8.7 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ea_52_c_51",
+      "vendor": "Sito",
+      "name": "EA-52-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 52.0,
+      "L_mm": 69.0,
+      "bore_mm": 5.2,
+      "hollow": true,
+      "mass_g": 390.0,
+      "T_rated_Nm": 3.2,
+      "T_peak_Nm": 7.8,
+      "T_max_Nm": 15.0,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 395.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1347",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-52-C 51:1: 52.0x69.0 mm, bore 5.2 mm, 390.0 g, 3.2/7.8/15.0 Nm, $395 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 5.1,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 7.8 Nm -> T_peak_Nm; higher Peak Torque column 15.0 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ea_52_c_101",
+      "vendor": "Sito",
+      "name": "EA-52-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 52.0,
+      "L_mm": 69.0,
+      "bore_mm": 5.2,
+      "hollow": true,
+      "mass_g": 390.0,
+      "T_rated_Nm": 4.8,
+      "T_peak_Nm": 10.5,
+      "T_max_Nm": 23.0,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 395.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1347",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-52-C 101:1: 52.0x69.0 mm, bore 5.2 mm, 390.0 g, 4.8/10.5/23.0 Nm, $395 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 8.7,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 10.5 Nm -> T_peak_Nm; higher Peak Torque column 23.0 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ea_70_c_51",
+      "vendor": "Sito",
+      "name": "EA-70-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 70.0,
+      "L_mm": 74.0,
+      "bore_mm": 5.2,
+      "hollow": true,
+      "mass_g": 575.0,
+      "T_rated_Nm": 4.5,
+      "T_peak_Nm": 13.0,
+      "T_max_Nm": 25.0,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 445.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1348",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-70-C 51:1: 70.0x74.0 mm, bore 5.2 mm, 575.0 g, 4.5/13.0/25.0 Nm, $445 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 6.8,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 13.0 Nm -> T_peak_Nm; higher Peak Torque column 25.0 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ea_70_c_101",
+      "vendor": "Sito",
+      "name": "EA-70-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 70.0,
+      "L_mm": 74.0,
+      "bore_mm": 5.2,
+      "hollow": true,
+      "mass_g": 575.0,
+      "T_rated_Nm": 7.4,
+      "T_peak_Nm": 19.0,
+      "T_max_Nm": 40.0,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 24.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 445.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product_detail?productid=1348",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "EA-70-C 101:1: 70.0x74.0 mm, bore 5.2 mm, 575.0 g, 7.4/19.0/40.0 Nm, $445 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 10.8,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 19.0 Nm -> T_peak_Nm; higher Peak Torque column 40.0 Nm -> T_max_Nm.",
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0
+      }
+    },
+    {
+      "id": "sito_ta_40_c_51",
+      "vendor": "Sito",
+      "name": "TA-40-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 40.0,
+      "L_mm": 52.0,
+      "bore_mm": 6.0,
+      "hollow": true,
+      "mass_g": 210.0,
+      "T_rated_Nm": 1.6,
+      "T_peak_Nm": 3.1,
+      "T_max_Nm": 6.1,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 475.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA40",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-40-C 51:1: 40.0x52.0 mm, bore 6.0 mm, 210.0 g, 1.6/3.1/6.1 Nm, $475 (inv=94)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 2.1,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 94,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 3.1 Nm -> T_peak_Nm; higher Peak Torque column 6.1 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_40_c_101",
+      "vendor": "Sito",
+      "name": "TA-40-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 40.0,
+      "L_mm": 52.0,
+      "bore_mm": 6.0,
+      "hollow": true,
+      "mass_g": 210.0,
+      "T_rated_Nm": 2.4,
+      "T_peak_Nm": 4.6,
+      "T_max_Nm": 8.7,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 475.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA40",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-40-C 101:1: 40.0x52.0 mm, bore 6.0 mm, 210.0 g, 2.4/4.6/8.7 Nm, $475 (inv=89)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 3.2,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 89,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 4.6 Nm -> T_peak_Nm; higher Peak Torque column 8.7 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_52_c_51",
+      "vendor": "Sito",
+      "name": "TA-52-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 52.0,
+      "L_mm": 68.0,
+      "bore_mm": 8.0,
+      "hollow": true,
+      "mass_g": 480.0,
+      "T_rated_Nm": 4.5,
+      "T_peak_Nm": 13.0,
+      "T_max_Nm": 25.0,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 30.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 538.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA52",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-52-C 51:1: 52.0x68.0 mm, bore 8.0 mm, 480.0 g, 4.5/13.0/25.0 Nm, $538 (inv=95)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 6.8,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 95,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 13.0 Nm -> T_peak_Nm; higher Peak Torque column 25.0 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_52_c_101",
+      "vendor": "Sito",
+      "name": "TA-52-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 52.0,
+      "L_mm": 68.0,
+      "bore_mm": 8.0,
+      "hollow": true,
+      "mass_g": 480.0,
+      "T_rated_Nm": 7.4,
+      "T_peak_Nm": 19.0,
+      "T_max_Nm": 40.0,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 25.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 24.0,
+      "voltage_min_V": 24.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 538.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA52",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-52-C 101:1: 52.0x68.0 mm, bore 8.0 mm, 480.0 g, 7.4/19.0/40.0 Nm, $538 (inv=99)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 10.8,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 99,
+          "src": 0,
+          "unit": "units"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 19.0 Nm -> T_peak_Nm; higher Peak Torque column 40.0 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_70_c_51",
+      "vendor": "Sito",
+      "name": "TA-70-C 51:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 51.0,
+      "OD_mm": 70.0,
+      "L_mm": 69.0,
+      "bore_mm": 12.0,
+      "hollow": true,
+      "mass_g": 780.0,
+      "T_rated_Nm": 11.0,
+      "T_peak_Nm": 23.0,
+      "T_max_Nm": 48.0,
+      "speed_max_rpm": 60.0,
+      "power_rated_W": 60.0,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 48.0,
+      "voltage_min_V": 48.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 598.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA70",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-70-C 51:1: 70.0x69.0 mm, bore 12.0 mm, 780.0 g, 11.0/23.0/48.0 Nm, $598 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 18.0,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "with_brake_price_usd",
+          "value": 628.0,
+          "src": 0,
+          "unit": "USD"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 23.0 Nm -> T_peak_Nm; higher Peak Torque column 48.0 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    },
+    {
+      "id": "sito_ta_70_c_101",
+      "vendor": "Sito",
+      "name": "TA-70-C 101:1",
+      "country": "CN",
+      "gear": "strain_wave",
+      "ratio": 101.0,
+      "OD_mm": 70.0,
+      "L_mm": 69.0,
+      "bore_mm": 12.0,
+      "hollow": true,
+      "mass_g": 780.0,
+      "T_rated_Nm": 16.0,
+      "T_peak_Nm": 37.0,
+      "T_max_Nm": 71.0,
+      "speed_max_rpm": 30.0,
+      "power_rated_W": 72.0,
+      "backlash_arcmin": 0.167,
+      "voltage_V": 48.0,
+      "voltage_min_V": 48.0,
+      "voltage_max_V": 48.0,
+      "comm": "CAN",
+      "temp_ambient_max_C": 80.0,
+      "price_usd": 598.0,
+      "price_route": "official_store",
+      "price_date": "2026-12-07",
+      "buy": "cc_direct",
+      "sources": [
+        {
+          "url": "https://www.sitodrive.com/en/product/TA70",
+          "kind": "store",
+          "accessed": "2026-12-07",
+          "quote": "TA-70-C 101:1: 70.0x69.0 mm, bore 12.0 mm, 780.0 g, 16.0/37.0/71.0 Nm, $598 (inv=100)"
+        }
+      ],
+      "flags": [
+        "sito_peak_column_is_overload_tier_above_start_stop"
+      ],
+      "specs_extra": [
+        {
+          "key": "average_load_torque_Nm",
+          "value": 27.5,
+          "src": 0,
+          "unit": "Nm"
+        },
+        {
+          "key": "sitodrive_store_inventory",
+          "value": 100,
+          "src": 0,
+          "unit": "units"
+        },
+        {
+          "key": "with_brake_price_usd",
+          "value": 628.0,
+          "src": 0,
+          "unit": "USD"
+        }
+      ],
+      "notes": "sitodrive.com direct store SKU (CAN): Start/Stop Torque 37.0 Nm -> T_peak_Nm; higher Peak Torque column 71.0 Nm -> T_max_Nm.",
+      "brake": false,
+      "field_src": {
+        "country": 0,
+        "gear": 0,
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "hollow": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_max_rpm": 0,
+        "power_rated_W": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "comm": 0,
+        "temp_ambient_max_C": 0,
+        "price_usd": 0,
+        "price_route": 0,
+        "price_date": 0,
+        "buy": 0,
+        "brake": 0
+      }
+    }
+  ]
+}

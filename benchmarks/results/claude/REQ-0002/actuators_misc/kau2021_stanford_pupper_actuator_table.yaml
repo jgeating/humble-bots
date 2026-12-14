@@ -1,0 +1,25 @@
+source_class: paper
+title: "Stanford Pupper: A Low-Cost Agile Quadruped Robot for Benchmarking and Education (Table II actuator comparison)"
+authors: "Nathan Kau (Stanford)"
+venue: "arXiv:2110.00736"
+url: https://ar5iv.labs.arxiv.org/html/2110.00736
+accessed: 2026-11-08
+retrieved_by: claude
+values:
+  table:
+    columns: [actuator, mass_g, max_speed_rad_s, peak_torque_Nm, continuous_torque_Nm, torque_bandwidth_Hz, efficiency_pct, output_inertia_kgm2]
+    rows:
+      - ["Pupper (DJI M2006 gearmotor + C610), measured by author on dyno", 90, 60, 1.8, 1.0, 17, "68-72", 0.0024]
+      - ["Solo (Grimminger et al.)", "<150 (incl. leg segment)", "<60 (estimated)", 2.7, null, null, null, null]
+      - ["Mini Cheetah (Katz et al. ICRA 2019)", 480, 40, 17, 6.9, 30, "90-95", 0.0023]
+derived_by_claude:
+  mini_cheetah_peak_torque_density: {number: 35.4, unit: N*m/kg, formula: "17 N*m / 0.480 kg"}
+  pupper_peak_torque_density: {number: 20, unit: N*m/kg, formula: "1.8 / 0.090"}
+notes: |
+  Mini Cheetah values are SECONDARY (copied from Katz et al.; primary ICRA paper and Katz 2018 thesis not reachable -
+  dspace.mit.edu returned HTTP 429). A separate secondary source (Kim et al., arXiv:1909.06586) independently states
+  17 N*m and 40 rad/s for Mini Cheetah joints, consistent. Mini Cheetah gear ratio (commonly quoted 6:1) NOT verified here.
+  No Km/Kt/R found for Mini Cheetah. Confidence: medium (Pupper measured), medium-low (Mini Cheetah secondary).
+raw_quotes:
+  - "Comparison of actuator specifications between low-cost quadruped robots."
+  - "the maximum joint velocity and torque are 40 rad/s and 17 N m"   # arXiv:1909.06586

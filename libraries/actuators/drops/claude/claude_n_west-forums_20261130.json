@@ -1,0 +1,1947 @@
+{
+ "drop": "claude_n_west-forums_20261130",
+ "kind": "actuators",
+ "author": "claude-subagent",
+ "date": "2026-11-30",
+ "fx": "CNY/7.2; EUR x 1.087 (= 1/0.92, as used by the third-party notes)",
+ "searched": [
+  "WebSearch: reddit robotics actuator bought aliexpress planetary BLDC CAN joint review cheap 2026",
+  "WebSearch: hackaday.io robot actuator integrated FOC planetary gearbox sold tindie",
+  "WebSearch: Fourier FSA actuator specifications peak torque mass FSA 8014 FSA 6024",
+  "WebSearch: hlaboratories A1 actuator torque mass price cycloidal",
+  "WebSearch: Tinymovr Axion R1 actuator 10:1 planetary peak torque 160 g price",
+  "WebSearch: INNFOS QDD Lite-NE30-36 actuator price kickstarter Gluon $99 peak torque",
+  "WebSearch: \"Steadywin GIM6010-8\" vs \"CyberGear\" hackaday spider bot measured",
+  "WebSearch: Xiaomi CyberDog 2 joint motor teardown weight gear ratio torque CyberGear successor",
+  "WebSearch: reddit r/robotics robstride vs damiao vs cubemars which actuator did you buy price",
+  "WebSearch: \"cycloidal actuator\" tindie OR etsy OR \"buy now\" integrated BLDC driver CAN robot joint 2026",
+  "WebSearch: Skyentific actuator review youtube robstride 02 test torque measured",
+  "WebSearch (allowed_domains reddit.com): actuator robot joint motor bought price Nm weight -> refused",
+  "WebSearch (allowed_domains youtube.com): quasi direct drive actuator review cheap aliexpress",
+  "WebSearch (allowed_domains tindie.com): robot actuator planetary BLDC integrated driver",
+  "WebSearch (allowed_domains hackaday.io): actuator teardown weight grams torque Nm bought",
+  "WebSearch: \"Are These the Best Robot Actuators You Can Actually Buy\"",
+  "WebSearch (allowed_domains hackaday.com): robot actuator review cycloidal planetary commercial unit price",
+  "WebSearch (extended): Fourier FSA actuator datasheet rated torque peak torque weight 36:1 fftai.com",
+  "WebSearch: Dephy ActPack 4.1 specifications torque constant continuous torque peak mass price",
+  "WebSearch: hlabs A1 actuator hlaboratories.com specs torque Nm weight price ACB3",
+  "WebSearch: INNFOS QDD-NU80 smart compliant actuator 19.8 Nm 453.1 g World Robot Conference 2019",
+  "WebSearch: motionlayer Axion R1 actuator Tinymovr GIM4305 continuous 1 Nm peak 3 Nm 53 mm",
+  "WebSearch: Leadshine PJ3-58HXD17 PJ3-115HXD17 joint module peak torque 360 N.m catalogue",
+  "WebSearch: shop.unitree.com B1 motor price 140 N.m torque constant 2.165 IP68",
+  "WebSearch: \"B1 Motor\" unitree shop \"$3,000\" joint motor",
+  "(failed, shared budget exhausted) WebSearch: Unitree Z1 arm joint motor spare part price buy harmonic 33 N.m 405 g",
+  "(failed, shared budget exhausted) WebSearch: tinymovr.com Axion actuator planetary 10:1 160 g sold out",
+  "git clone github.com/kreier/actuator (INNFOS QDD Lite-NE30-36 v1.8 and QDD-NE30-36 v2.3 maker sheet images, Kickstarter note)",
+  "raw.githubusercontent.com thejerrycheng/thejerrycheng.github.io actuators/actuators_data.json (298 actuators, 30 companies, updated 2026-06-18): diffed every model against the registry",
+  "raw.githubusercontent.com Miyamura80/actuatorlist frontend/src/data/actuators.json (87 rows, re-diffed: nothing new)",
+  "git clone github.com/nathmo/actuatorReview @42a8f81: research/_consolidated.csv diffed (141 actuators); datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf; datasheets/qdd-western/hebi_x-series_datasheet.pdf; datasheets/robstride-steadywin/steadywin_planetary_reduction_motor_selection_table.xlsx (all 33 Steadywin variants checked against registry: already complete)",
+  "gh search repositories: innfos, mintasca, actpack, awesome actuator robot, qdd actuator list, robot joint motor comparison, quadruped motor comparison, humanoid actuator database, actuator benchmark dyno, joint module comparison",
+  "gh search code: NE30 \"Peak torque\" innfos | QDD-PRO-NU80 innfos | innfos \"QDD PRO\" torque | NU80 innfos | NE60 innfos peak torque | mintasca peak torque | Axion org:tinymovr | Axion R1 tinymovr | axion actuator GIM4305 | ActPack \"torque constant\" | ActPack 4.1 datasheet | opensourceleg actpack specifications | robot actuator comparison steadywin robstride damiao price | GIM8115 price | actuator BOM robstride damiao steadywin price USD | quadruped actuator aliexpress price GIM | \"NU80\" torque | innfos \"QDD-NU80\"",
+  "gh search issues (is:issue): GIM8108 weight | robstride weight measured | damiao weight | cybergear teardown | GIM6010 torque measured | backlash measured actuator | actuator price aliexpress | steadywin price | encos actuator | hightorque actuator | lingzu | actuator teardown; bodies read: Pliskin-Industries/3d-Printed-FFB#2,#4, Miyamura80/actuatorlist#93",
+  "raw reads: mintasca/innfos-gluon-cpp-sdk mechnical_unit.h; motionlayer/Tinymovr docs/troubleshooting.rst; opensourceleg/opensourceleg.github.io lib/hardware/datasheets.ts; neurobionics/opensourceleg actuators/README.md + dephy.py; younghyopark robot-arm-actuators post; nickthelegend/thenar-jx1 actuator_selection.md; sandraschi/norirobotics-mcp ACTUATOR_ALTERNATIVES.md; Heinvdm/dodgy hexapod notes; AlessioPagliai/primo motor-selection.md (AI-written project notes: no new vendor, not used)"
+ ],
+ "blocked": [
+  {
+   "url": "https://www.reddit.com/",
+   "why": "WebSearch allowed_domains=reddit.com refused: 'domains are not accessible to our user agent' (search tool policy); unfiltered queries returned no reddit hits"
+  },
+  {
+   "url": "https://hackaday.io/",
+   "why": "cloud network policy: DNS does not resolve in this session (WebFetch)"
+  },
+  {
+   "url": "https://kreier.github.io/actuator",
+   "why": "cloud network policy: DNS (read the same content from the GitHub repo instead)"
+  },
+  {
+   "url": "https://community.simplefoc.com/",
+   "why": "cloud network policy: DNS"
+  },
+  {
+   "url": "https://www.scribd.com/document/581699645/Dephy-DS-ActPack41-1",
+   "why": "cloud network policy: DNS"
+  },
+  {
+   "url": "https://www.multiplex-rc.de/",
+   "why": "cloud network policy: DNS"
+  },
+  {
+   "url": "https://www.leadshine.com/upfiles/downloads/83c872d4fb96f0ce789879bb61a67ba5_1763715808412.pdf",
+   "why": "cloud network policy: no connection"
+  },
+  {
+   "url": "https://store.leadshine.com/ and https://cdn.shopify.com/",
+   "why": "cloud network policy: no connection"
+  },
+  {
+   "url": "https://shop.unitree.com/products/b1-motor",
+   "why": "cloud network policy: no connection"
+  },
+  {
+   "url": "https://drive.google.com/ (Dephy ActPack 4.1 datasheet linked by opensourceleg)",
+   "why": "cloud network policy: no connection"
+  },
+  {
+   "url": "https://github.com/thejerrycheng/thejerrycheng.github.io (git clone)",
+   "why": "clone timed out (repo size); raw file read instead"
+  },
+  {
+   "url": "WebSearch",
+   "why": "shared per-turn WebSearch budget (200 calls, all agents) exhausted after 25 queries of this sweep; not refused by any site"
+  }
+ ],
+ "leads": [
+  {
+   "vendor": "Leadshine",
+   "name": "PJ3-58HXD17-NK-C, PJ3-75CHXD17-NK-C, PJ3-96BHXD17-NK-C, PJ3-96CHXD17-NK-C, PJ3-115HXD17-NK-C",
+   "url": "https://www.leadshine.com/upfiles/downloads/83c872d4fb96f0ce789879bb61a67ba5_1763715808412.pdf",
+   "snippet_numbers": "third-party dataset (thejerrycheng): PJ3-58 8.37/30 N*m O58x61; PJ3-96C 49.1/220 N*m O96x70; PJ3-115 88.0/360 N*m O115x61; registry has only PJ3-60/75/97 CAN/EC",
+   "why_not_ingested": "maker catalogue PDF unreachable; dataset says catalogue calls PJ3 'harmonic' while web copy says planetary; read the PDF next open-network pass"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Z1 arm joint motor",
+   "url": "https://www.unitree.com/mobile/z1/",
+   "snippet_numbers": "third-party dataset: 33 N*m max, 405 g, O65x52, strain-wave >=60:1, ~6 arcmin, 15-bit, RS-485 1 kHz",
+   "why_not_ingested": "not confirmed as sold standalone; search budget ran out before checking shop listings"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "B1-16 official-store price",
+   "url": "https://shop.unitree.com/products/b1-motor",
+   "snippet_numbers": "third-party dataset says $3,000 on official shop; xboom.in 'Unitree B1 Motor' snippet gives a conflicting 65/120 N*m, 150 rpm, 2.5-3 kg",
+   "why_not_ingested": "price not visible in any snippet; shop unreachable"
+  },
+  {
+   "vendor": "Dephy",
+   "name": "ActPack 4.1 (1:1, 6:1, 9:1)",
+   "url": "https://www.scribd.com/document/581699645/Dephy-DS-ActPack41-1",
+   "snippet_numbers": "Scribd snippet: masses 350 g and 533 g (column mapping garbled); opensourceleg SDK constant NM_PER_AMP 0.1133 (motor side), winding max 110 C, case 80 C",
+   "why_not_ingested": "datasheet unreachable (Scribd, Google Drive); too little to tie numbers to a configuration"
+  },
+  {
+   "vendor": "Fourier (FFTAI)",
+   "name": "FSA smart actuators",
+   "url": "https://support.fftai.com/en/docs/Component/FSA/",
+   "snippet_numbers": "none",
+   "why_not_ingested": "still no per-model numbers indexed (extended search returned only damper actuators)"
+  },
+  {
+   "vendor": "hlabs (H Laboratories)",
+   "name": "A1 / A1m",
+   "url": "https://www.ycombinator.com/launches/PfX-hlabs-us-made-robot-actuators-and-electronics",
+   "snippet_numbers": "none",
+   "why_not_ingested": "no indexed spec or price; searches return Unitree A1"
+  },
+  {
+   "vendor": "maxon",
+   "name": "IDX 70 compact drive; HEJ Hercules",
+   "url": "https://www.maxongroup.com/en-gb/news-and-events/news/maxon-launches-high-torque-density-drive-system-for-tough-environments-261574",
+   "snippet_numbers": "IDX 70: 3.2/7.27 N*m, 24-60 V, 750 W, IP65 (direct motor+drive, no gear); HEJ Hercules 150/300 N*m in development",
+   "why_not_ingested": "IDX has no gearbox (out of scope unless sold with GPX gear as one unit); Hercules not sold"
+  },
+  {
+   "vendor": "maxon",
+   "name": "HPJ DT65S-WGA25, DT65M-WGU25, DT85M-WGA32, DT85L-WGU32",
+   "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/maxon.md",
+   "snippet_numbers": "third-party notes give 69/127/151/281 N*m but say rev1.6 flyer no longer publishes them",
+   "why_not_ingested": "no maker joint data in the flyer copy; frameless motor data only"
+  },
+  {
+   "vendor": "INNFOS",
+   "name": "SCA QDD Lite-EL20-36, Lite-PR60-36, QDD-EL20-36, QDD-PR60-36, QDD Pro-NE30 50/70, QDD Pro-PR60 80/90",
+   "url": "https://raw.githubusercontent.com/mintasca/innfos-gluon-cpp-sdk/HEAD/sdk/sdk/include/mechnical_unit.h",
+   "snippet_numbers": "model codes only (SDK enum)",
+   "why_not_ingested": "no parameter sheet found; maker dormant"
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X8-3 / X8-9 / X8-16 price",
+   "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+   "snippet_numbers": "third-party: ~EUR 4,595.95 (inferred X5 + EUR 650)",
+   "why_not_ingested": "inferred price, not a listing"
+  },
+  {
+   "vendor": "third-party dataset",
+   "name": "thejerrycheng 'Joint Actuator Guide' (298 actuators, 30 companies)",
+   "url": "https://raw.githubusercontent.com/thejerrycheng/thejerrycheng.github.io/HEAD/actuators/actuators_data.json",
+   "snippet_numbers": "aggregator",
+   "why_not_ingested": "use as lead list only; diffed fully this pass (new: INNFOS, Tinymovr; rest already in registry or frameless/linear/hydraulic)"
+  },
+  {
+   "vendor": "forum",
+   "name": "hackaday.io spider-bot logs: GIM6010-8 stock controller vs ODrive vs Tinymovr",
+   "url": "https://hackaday.io/project/202366-the-unnamed-spider-bot/log/239789-steadywin-gim6010-8-stock-controller-vs-odrive-vs-tinymovr",
+   "snippet_numbers": "snippet only",
+   "why_not_ingested": "hackaday.io unreachable; may hold more measured numbers"
+  },
+  {
+   "vendor": "forum",
+   "name": "YouTube: 'I found Best Robot Actuator (GYEMS: RMD x8)', 'Are These the Best Robot Actuators You Can Actually Buy?', 'OrbitDrive V1.0 QDD initial tests'",
+   "url": "https://www.youtube.com/watch?v=yhRF3-3SX4Y",
+   "snippet_numbers": "titles only",
+   "why_not_ingested": "video content not readable here"
+  },
+  {
+   "vendor": "Steadywin",
+   "name": "GIM8108-9 + driver (row missing voltage, currents, L, Kv, pole pairs, loads)",
+   "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/robstride-steadywin/steadywin_planetary_reduction_motor_selection_table.xlsx",
+   "snippet_numbers": "maker selection table has two GIM8108-9 columns (48 V GDS810 and 24 V GDZ810)",
+   "why_not_ingested": "registry row does not say which driver/voltage, so the fill would be a guess; completeness space should resolve the variant"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "west-forums",
+   "queries": [
+    "WebSearch: reddit robotics actuator bought aliexpress planetary BLDC CAN joint review cheap 2026",
+    "WebSearch: hackaday.io robot actuator integrated FOC planetary gearbox sold tindie",
+    "WebSearch: Fourier FSA actuator specifications peak torque mass FSA 8014 FSA 6024",
+    "WebSearch: hlaboratories A1 actuator torque mass price cycloidal",
+    "WebSearch: Tinymovr Axion R1 actuator 10:1 planetary peak torque 160 g price",
+    "WebSearch: INNFOS QDD Lite-NE30-36 actuator price kickstarter Gluon $99 peak torque",
+    "WebSearch: \"Steadywin GIM6010-8\" vs \"CyberGear\" hackaday spider bot measured",
+    "WebSearch: Xiaomi CyberDog 2 joint motor teardown weight gear ratio torque CyberGear successor",
+    "WebSearch: reddit r/robotics robstride vs damiao vs cubemars which actuator did you buy price",
+    "WebSearch: \"cycloidal actuator\" tindie OR etsy OR \"buy now\" integrated BLDC driver CAN robot joint 2026",
+    "WebSearch: Skyentific actuator review youtube robstride 02 test torque measured",
+    "WebSearch (allowed_domains reddit.com): actuator robot joint motor bought price Nm weight -> refused",
+    "WebSearch (allowed_domains youtube.com): quasi direct drive actuator review cheap aliexpress",
+    "WebSearch (allowed_domains tindie.com): robot actuator planetary BLDC integrated driver",
+    "WebSearch (allowed_domains hackaday.io): actuator teardown weight grams torque Nm bought",
+    "WebSearch: \"Are These the Best Robot Actuators You Can Actually Buy\"",
+    "WebSearch (allowed_domains hackaday.com): robot actuator review cycloidal planetary commercial unit price",
+    "WebSearch (extended): Fourier FSA actuator datasheet rated torque peak torque weight 36:1 fftai.com",
+    "WebSearch: Dephy ActPack 4.1 specifications torque constant continuous torque peak mass price",
+    "WebSearch: hlabs A1 actuator hlaboratories.com specs torque Nm weight price ACB3",
+    "WebSearch: INNFOS QDD-NU80 smart compliant actuator 19.8 Nm 453.1 g World Robot Conference 2019",
+    "WebSearch: motionlayer Axion R1 actuator Tinymovr GIM4305 continuous 1 Nm peak 3 Nm 53 mm",
+    "WebSearch: Leadshine PJ3-58HXD17 PJ3-115HXD17 joint module peak torque 360 N.m catalogue",
+    "WebSearch: shop.unitree.com B1 motor price 140 N.m torque constant 2.165 IP68",
+    "WebSearch: \"B1 Motor\" unitree shop \"$3,000\" joint motor",
+    "(failed, shared budget exhausted) WebSearch: Unitree Z1 arm joint motor spare part price buy harmonic 33 N.m 405 g",
+    "(failed, shared budget exhausted) WebSearch: tinymovr.com Axion actuator planetary 10:1 160 g sold out",
+    "git clone github.com/kreier/actuator (INNFOS QDD Lite-NE30-36 v1.8 and QDD-NE30-36 v2.3 maker sheet images, Kickstarter note)",
+    "raw.githubusercontent.com thejerrycheng/thejerrycheng.github.io actuators/actuators_data.json (298 actuators, 30 companies, updated 2026-06-18): diffed every model against the registry",
+    "raw.githubusercontent.com Miyamura80/actuatorlist frontend/src/data/actuators.json (87 rows, re-diffed: nothing new)",
+    "git clone github.com/nathmo/actuatorReview @42a8f81: research/_consolidated.csv diffed (141 actuators); datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf; datasheets/qdd-western/hebi_x-series_datasheet.pdf; datasheets/robstride-steadywin/steadywin_planetary_reduction_motor_selection_table.xlsx (all 33 Steadywin variants checked against registry: already complete)",
+    "gh search repositories: innfos, mintasca, actpack, awesome actuator robot, qdd actuator list, robot joint motor comparison, quadruped motor comparison, humanoid actuator database, actuator benchmark dyno, joint module comparison",
+    "gh search code: NE30 \"Peak torque\" innfos | QDD-PRO-NU80 innfos | innfos \"QDD PRO\" torque | NU80 innfos | NE60 innfos peak torque | mintasca peak torque | Axion org:tinymovr | Axion R1 tinymovr | axion actuator GIM4305 | ActPack \"torque constant\" | ActPack 4.1 datasheet | opensourceleg actpack specifications | robot actuator comparison steadywin robstride damiao price | GIM8115 price | actuator BOM robstride damiao steadywin price USD | quadruped actuator aliexpress price GIM | \"NU80\" torque | innfos \"QDD-NU80\"",
+    "gh search issues (is:issue): GIM8108 weight | robstride weight measured | damiao weight | cybergear teardown | GIM6010 torque measured | backlash measured actuator | actuator price aliexpress | steadywin price | encos actuator | hightorque actuator | lingzu | actuator teardown; bodies read: Pliskin-Industries/3d-Printed-FFB#2,#4, Miyamura80/actuatorlist#93",
+    "raw reads: mintasca/innfos-gluon-cpp-sdk mechnical_unit.h; motionlayer/Tinymovr docs/troubleshooting.rst; opensourceleg/opensourceleg.github.io lib/hardware/datasheets.ts; neurobionics/opensourceleg actuators/README.md + dephy.py; younghyopark robot-arm-actuators post; nickthelegend/thenar-jx1 actuator_selection.md; sandraschi/norirobotics-mcp ACTUATOR_ALTERNATIVES.md; Heinvdm/dodgy hexapod notes; AlessioPagliai/primo motor-selection.md (AI-written project notes: no new vendor, not used)"
+   ],
+   "pages_read": 31,
+   "new_records": 8,
+   "new_fields": 8,
+   "saturated": false,
+   "notes": "Tool-limited pass, NOT saturated. Reddit refused by the search tool (domain filter) and unfiltered queries surface no reddit threads; hackaday.io, simplefoc, ODrive/mjbots forums, scribd, maker stores do not resolve; WebSearch's shared budget ran out after 25 queries. Yield came from GitHub copies of maker sheets found via hobby projects and aggregators: INNFOS QDD Lite-NE30-36 / QDD-NE30-36 (maker sheet images), QDD-NU80 (press), Tinymovr Axion R1 (third-party dataset), maxon HPJ-DT x4 (flyer), HEBI X-series x6 (datasheet; the same six rows were added tonight by claude_n_region-eu-us-other_20261130, so here they corroborate and add the reseller X5 price and bus-current fields). Enrichments: Unitree IM6014 official-store price, SteadyWin GIM6010-8 forum-reported stall torque. Next: open-network session for reddit/hackaday/simplefoc threads, Tindie, YouTube descriptions; Leadshine PJ3 catalogue; Unitree Z1/B1 store."
+  }
+ ],
+ "records": [
+  {
+   "id": "innfos_sca_qdd_lite_ne30_36",
+   "name": "SCA QDD Lite-NE30-36",
+   "vendor": "INNFOS",
+   "vendor_local": null,
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "Isolated CAN",
+   "voltage_V": 42,
+   "voltage_min_V": 24,
+   "voltage_max_V": 45,
+   "OD_mm": 52,
+   "L_mm": 68.8,
+   "mass_g": 232.1,
+   "T_rated_Nm": 2.3,
+   "T_peak_Nm": 10,
+   "speed_rated_rpm": 56,
+   "speed_noload_rpm": 167,
+   "Kt_out_NmA": 1.2545,
+   "Kt_basis": "unknown",
+   "I_rated_A": 4.8,
+   "I_peak_A": 16.5,
+   "I_basis": "unknown",
+   "power_peak_W": 75,
+   "backlash_arcmin": 18,
+   "load_axial_N": 600,
+   "load_radial_N": 900,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 50,
+   "R_basis": "unknown",
+   "price_usd": null,
+   "qty": 1,
+   "buy": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/kreier/actuator/blob/48d454207d6a80c5a1e2bbce5fa12ee106d2935d/pic/Lite-NE30-36.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "INNFOS 'QDD Lite-NE30-36 Parameter Diagram' v1.8 (maker sheet image, INNFOS SCA logo), third-party copy in GitHub repo kreier/actuator; read visually"
+    },
+    {
+     "url": "https://github.com/kreier/actuator/blob/48d454207d6a80c5a1e2bbce5fa12ee106d2935d/README.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "maker's project notes: 'kickstarter campaign ($99 for one Lite-NE30-36 actuator)'"
+    },
+    {
+     "url": "https://github.com/kreier/actuator/blob/48d454207d6a80c5a1e2bbce5fa12ee106d2935d/gearbox/README.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "same author restates 2.3/10 N*m, 56/167 rpm, 42 V, 4.8 A, 16.5 A, 232 g"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0,
+    "backlash_arcmin": 0,
+    "load_axial_N": 0,
+    "load_radial_N": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "encoder_resolution",
+     "value": 19,
+     "unit": "bit",
+     "basis": "589824 step/turn, multiturn absolute, side not stated",
+     "src": 0
+    },
+    {
+     "key": "encoder_multiturn_range",
+     "value": 127,
+     "unit": "turns (+/-)",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "quiescent_current",
+     "value": 0.08,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": 0,
+     "unit": "C",
+     "basis": "ambient range 0~+50 C",
+     "src": 0
+    },
+    {
+     "key": "flange_bolt_circle_outer",
+     "value": 45,
+     "unit": "mm",
+     "basis": "drawing",
+     "src": 0
+    },
+    {
+     "key": "kickstarter_pledge_price",
+     "value": 99,
+     "unit": "USD",
+     "basis": "crowdfunding pledge reported by a builder (c. 2019-2020), not a current offer",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "noise_is_upper_bound_le_70dBA",
+    "I_peak_is_full_range_phase_current",
+    "I_rated_is_nominal_power_current",
+    "Kt_side_unstated",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_sheet",
+    "no_current_buy_route_found",
+    "gear_type_not_on_sheet_planetary_per_third_party"
+   ],
+   "notes": "Composite-gear 'Lite' version of the INNFOS SCA QDD NE30 joint (powers the INNFOS GLUON arm). The maker sheet gives ratio 36:1; a builder's notes say the two-stage gearbox is 33.6:1 nominal, so the published 36 is kept. INNFOS (Beijing) appears dormant: a third-party dataset reports innfos.com now parked; no store found. Space west-forums: found through a hobbyist actuator project."
+  },
+  {
+   "id": "innfos_sca_qdd_ne30_36",
+   "name": "SCA QDD-NE30-36",
+   "vendor": "INNFOS",
+   "vendor_local": null,
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "Isolated CAN",
+   "voltage_V": 42,
+   "voltage_min_V": 24,
+   "voltage_max_V": 45,
+   "OD_mm": 52,
+   "L_mm": 70.8,
+   "mass_g": 300,
+   "T_rated_Nm": 6.912,
+   "T_peak_Nm": 20.7,
+   "speed_rated_rpm": 111,
+   "speed_noload_rpm": 167,
+   "Kt_out_NmA": 1.2545,
+   "Kt_basis": "unknown",
+   "I_rated_A": 4.8,
+   "I_peak_A": 16.5,
+   "I_basis": "unknown",
+   "backlash_arcmin": 18,
+   "load_axial_N": 600,
+   "load_radial_N": 900,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 80,
+   "R_basis": "unknown",
+   "price_usd": null,
+   "qty": 1,
+   "buy": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/kreier/actuator/blob/48d454207d6a80c5a1e2bbce5fa12ee106d2935d/investivation/QDD-NE30-36.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "INNFOS 'QDD-NE30-36 Parameter' table, version v2.3 (maker web page screenshot), third-party copy in GitHub repo kreier/actuator; read visually"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/mintasca/innfos-gluon-cpp-sdk/HEAD/sdk/sdk/include/mechnical_unit.h",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maker SDK enum lists QDD_LITE_PR60_36, QDD_LITE_NE30_36, QDD_LITE_EL20_36, QDD_PR60_36, QDD_NE30_36, QDD_EL20_36, QDD_PRO_NU80_100_110, QDD_PRO_PR60_80_90, QDD_PRO_NE30_50_70"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "Kt_out_NmA": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "backlash_arcmin": 0,
+    "load_axial_N": 0,
+    "load_radial_N": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0
+   },
+   "specs_extra": [
+    {
+     "key": "motor_power",
+     "value": 200,
+     "unit": "W",
+     "basis": "'Motor power' as published, rated vs peak not stated",
+     "src": 0
+    },
+    {
+     "key": "encoder_resolution",
+     "value": 19,
+     "unit": "bit",
+     "basis": "589824 step/turn, multiturn absolute, side not stated",
+     "src": 0
+    },
+    {
+     "key": "quiescent_current",
+     "value": 0.08,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -20,
+     "unit": "C",
+     "basis": "ambient range -20~+80 C",
+     "src": 0
+    },
+    {
+     "key": "protection_temp_settable_max",
+     "value": 120,
+     "unit": "C",
+     "basis": "motor and inverter protection temperature settable 25-120 C",
+     "src": 0
+    },
+    {
+     "key": "encoder_multiturn_range",
+     "value": 127,
+     "unit": "turns (+/-)",
+     "basis": "encoder counter range",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "noise_is_upper_bound_le_70dBA",
+    "I_peak_is_full_range_phase_current",
+    "I_rated_is_nominal_power_current",
+    "Kt_side_unstated",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_sheet",
+    "no_current_buy_route_found",
+    "gear_type_not_on_sheet_planetary_per_third_party"
+   ],
+   "notes": "Metal-gear standard version (v2.3 sheet) of the NE30 frame; same Kt, currents and envelope as the Lite but 20.7 vs 10 N*m peak and 300 vs 232 g. No price or store found; maker appears dormant."
+  },
+  {
+   "id": "innfos_sca_qdd_nu80",
+   "name": "SCA QDD-NU80",
+   "vendor": "INNFOS",
+   "vendor_local": null,
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "CAN",
+   "T_peak_Nm": 19.8,
+   "mass_g": 453.1,
+   "L_mm": 37,
+   "price_usd": null,
+   "qty": 1,
+   "buy": null,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.businesswire.com/news/home/20190829005291/en/",
+     "kind": "press",
+     "accessed": "2026-11-30",
+     "note": "INNFOS press release 2019-08-29 (WRC 2019): QDD-NU80 453.1 g, 19.8 N*m peak, integrated reducer; read as search snippet"
+    },
+    {
+     "url": "https://china.huanqiu.com/article/9CaKrnKmjY2",
+     "kind": "press",
+     "accessed": "2026-11-30",
+     "note": "Chinese report of the same launch, same figures (search snippet)"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/thejerrycheng/thejerrycheng.github.io/HEAD/actuators/actuators_data.json",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party dataset (thejerrycheng 'Joint Actuator Guide', updated 2026-06-18) quoting the press release: thickness 37 mm; SDK ratio 100/110"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/mintasca/innfos-gluon-cpp-sdk/HEAD/sdk/sdk/include/mechnical_unit.h",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maker SDK enum QDD_PRO_NU80_100_110"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "L_mm": 2
+   },
+   "specs_extra": [
+    {
+     "key": "ratio_options_per_sdk_enum",
+     "value": "100 or 110",
+     "unit": ":1",
+     "basis": "read from SDK enum name QDD_PRO_NU80_100_110, not a datasheet",
+     "src": 3
+    }
+   ],
+   "flags": [
+    "numbers_from_press_release_snippet",
+    "L_from_third_party_dataset",
+    "gear_type_unstated_third_party_says_strain_wave",
+    "ratio_unconfirmed",
+    "peak_duration_unknown",
+    "no_current_buy_route_found",
+    "out_of_production_likely"
+   ],
+   "notes": "Thin 'pancake' QDD Pro joint launched at WRC Beijing 2019 for quadrupeds, parallel robots and exoskeletons. Only press figures; no sheet, OD or price found."
+  },
+  {
+   "id": "tinymovr_axion_r1",
+   "name": "Axion R1",
+   "vendor": "Tinymovr",
+   "vendor_local": "MotionLayer P.C.",
+   "country": null,
+   "gear": "planetary",
+   "ratio": 10,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "CAN 1 Mbps (dual port), UART, SPI",
+   "voltage_min_V": 12,
+   "voltage_max_V": 38,
+   "OD_mm": 53,
+   "L_mm": 26,
+   "mass_g": 160,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 3,
+   "speed_max_rpm": 320,
+   "power_rated_W": 50,
+   "I_peak_A": 8.0,
+   "I_basis": "unknown",
+   "backlash_arcmin": 6,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "price_orig": 169,
+   "price_currency_orig": "EUR",
+   "price_usd": 183.7,
+   "price_route": "official_store",
+   "price_date": "2026-06-18",
+   "qty": 1,
+   "buy": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": "third-party dataset says it uses a GIM4305 motor with the Tinymovr M5 controller; not seen on a maker page here"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/thejerrycheng/thejerrycheng.github.io/HEAD/actuators/actuators_data.json",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party dataset entry citing https://motionlayer.company/en-us/products/axion-r1-actuator (maker page not reachable from this session): 10:1 planetary, 0.1 deg backlash, 1/3 N*m, 320 rpm @24 V, 12-38 V, 50 W continuous, 8.0 A max phase current, 53 x 26 mm, 160 g, EUR 169 (~$182), sold out, 'used engineering samples'"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/motionlayer/Tinymovr/HEAD/docs/troubleshooting.rst",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maker docs FAQ names 'the Tinymovr or Axion R1 actuator' (product exists); no numbers"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "I_peak_A": 0,
+    "backlash_arcmin": 0,
+    "price_usd": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.1,
+     "unit": "deg",
+     "basis": "as quoted; converted to 6 arcmin",
+     "src": 0
+    },
+    {
+     "key": "idle_power",
+     "value": 0.5,
+     "unit": "W",
+     "basis": "as quoted",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "source_third_party_aggregator_unverified",
+    "price_date_is_dataset_update_date",
+    "sold_out_engineering_samples_only",
+    "price_converted_eur_at_1.087",
+    "speed_is_max_at_24V",
+    "peak_duration_unknown",
+    "out_of_focus_small"
+   ],
+   "notes": "Greek/EU open-hardware FOC maker (Tinymovr, now MotionLayer). Tiny QDD with the Tinymovr M5 controller built in. Every number is from a third-party dataset that quotes the maker page; re-read motionlayer.company when reachable."
+  },
+  {
+   "id": "maxon_hpj_dt38s_wga14",
+   "name": "HPJ DT38S-WGA14",
+   "vendor": "maxon",
+   "vendor_local": null,
+   "country": "CH",
+   "gear": "strain_wave",
+   "integration": [
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "OD_mm": 74,
+   "L_mm": 74,
+   "mass_g": 900,
+   "T_peak_Nm": 19,
+   "speed_max_rpm": 167.1,
+   "hollow": true,
+   "Kt_motor_NmA": 0.0165,
+   "Kt_basis": "motor",
+   "R_ohm": 0.26,
+   "R_basis": "LL",
+   "price_usd": null,
+   "qty": 1,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "system name carries the maxon EC frameless DT38S motor (flyer table: OD 42 mm, rotor ID 17 mm, Kt FOC amplitude 16.5 mNm/A, R phase-phase 0.26 ohm, MSat 0.5 N*m, stator+rotor 71 g)"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maxon 'Robotics Drives - Products and Services' flyer rev. 1.6, Sept 2025 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "peak_joint_torque_repetitive_low",
+     "value": 12,
+     "unit": "N*m",
+     "basis": "published range low end (depends on configuration/ratio)",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_torque_repetitive_high",
+     "value": 19,
+     "unit": "N*m",
+     "basis": "published range high end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_low",
+     "value": 8.8,
+     "unit": "rad/s",
+     "basis": "published range low end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_high",
+     "value": 17.5,
+     "unit": "rad/s",
+     "basis": "published range high end; speed_max_rpm converted from it",
+     "src": 0
+    },
+    {
+     "key": "motor_saturation_torque",
+     "value": 0.5,
+     "unit": "N*m",
+     "basis": "frameless motor MSat at 30 % linearity deviation (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_stator_rotor_mass",
+     "value": 71,
+     "unit": "g",
+     "basis": "frameless motor without flange",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_peak_is_upper_end_of_published_range",
+    "T_peak_is_repetitive_peak",
+    "ratio_unpublished_available_in_different_ratios",
+    "Kt_R_are_frameless_motor_values",
+    "Kt_is_FOC_amplitude_phase_peak",
+    "speed_converted_from_rad_s",
+    "customizable_configuration",
+    "no_price_published",
+    "source_third_party_github_copy_of_maker_pdf"
+   ],
+   "notes": "maxon High Precision Joint: EC frameless DT motor + strain-wave gear + 2 encoders + output bearing, hollow shaft; brake, electronics and safety optional. Contact-sales product; only four of eight DT sizes have joint data."
+  },
+  {
+   "id": "maxon_hpj_dt38m_wgu14",
+   "name": "HPJ DT38M-WGU14",
+   "vendor": "maxon",
+   "vendor_local": null,
+   "country": "CH",
+   "gear": "strain_wave",
+   "integration": [
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "OD_mm": 74,
+   "L_mm": 86,
+   "mass_g": 1000,
+   "T_peak_Nm": 36,
+   "speed_max_rpm": 167.1,
+   "hollow": true,
+   "Kt_motor_NmA": 0.0322,
+   "Kt_basis": "motor",
+   "R_ohm": 0.37,
+   "R_basis": "LL",
+   "price_usd": null,
+   "qty": 1,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "system name carries the maxon EC frameless DT38M motor (flyer table: OD 42 mm, rotor ID 17 mm, Kt FOC amplitude 32.2 mNm/A, R phase-phase 0.37 ohm, MSat 1.0 N*m, stator+rotor 104 g)"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maxon 'Robotics Drives - Products and Services' flyer rev. 1.6, Sept 2025 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "peak_joint_torque_repetitive_low",
+     "value": 23,
+     "unit": "N*m",
+     "basis": "published range low end (depends on configuration/ratio)",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_torque_repetitive_high",
+     "value": 36,
+     "unit": "N*m",
+     "basis": "published range high end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_low",
+     "value": 8.8,
+     "unit": "rad/s",
+     "basis": "published range low end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_high",
+     "value": 17.5,
+     "unit": "rad/s",
+     "basis": "published range high end; speed_max_rpm converted from it",
+     "src": 0
+    },
+    {
+     "key": "motor_saturation_torque",
+     "value": 1.0,
+     "unit": "N*m",
+     "basis": "frameless motor MSat at 30 % linearity deviation (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_stator_rotor_mass",
+     "value": 104,
+     "unit": "g",
+     "basis": "frameless motor without flange",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_peak_is_upper_end_of_published_range",
+    "T_peak_is_repetitive_peak",
+    "ratio_unpublished_available_in_different_ratios",
+    "Kt_R_are_frameless_motor_values",
+    "Kt_is_FOC_amplitude_phase_peak",
+    "speed_converted_from_rad_s",
+    "customizable_configuration",
+    "no_price_published",
+    "source_third_party_github_copy_of_maker_pdf"
+   ],
+   "notes": "maxon High Precision Joint: EC frameless DT motor + strain-wave gear + 2 encoders + output bearing, hollow shaft; brake, electronics and safety optional. Contact-sales product; only four of eight DT sizes have joint data."
+  },
+  {
+   "id": "maxon_hpj_dt50s_wga20",
+   "name": "HPJ DT50S-WGA20",
+   "vendor": "maxon",
+   "vendor_local": null,
+   "country": "CH",
+   "gear": "strain_wave",
+   "integration": [
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "OD_mm": 94,
+   "L_mm": 81,
+   "mass_g": 1500,
+   "T_peak_Nm": 64,
+   "speed_max_rpm": 127.0,
+   "hollow": true,
+   "Kt_motor_NmA": 0.060399999999999995,
+   "Kt_basis": "motor",
+   "R_ohm": 0.58,
+   "R_basis": "LL",
+   "price_usd": null,
+   "qty": 1,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "system name carries the maxon EC frameless DT50S motor (flyer table: OD 54 mm, rotor ID 28 mm, Kt FOC amplitude 60.4 mNm/A, R phase-phase 0.58 ohm, MSat 1.5 N*m, stator+rotor 123 g)"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maxon 'Robotics Drives - Products and Services' flyer rev. 1.6, Sept 2025 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "peak_joint_torque_repetitive_low",
+     "value": 39,
+     "unit": "N*m",
+     "basis": "published range low end (depends on configuration/ratio)",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_torque_repetitive_high",
+     "value": 64,
+     "unit": "N*m",
+     "basis": "published range high end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_low",
+     "value": 4.2,
+     "unit": "rad/s",
+     "basis": "published range low end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_high",
+     "value": 13.3,
+     "unit": "rad/s",
+     "basis": "published range high end; speed_max_rpm converted from it",
+     "src": 0
+    },
+    {
+     "key": "motor_saturation_torque",
+     "value": 1.5,
+     "unit": "N*m",
+     "basis": "frameless motor MSat at 30 % linearity deviation (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_stator_rotor_mass",
+     "value": 123,
+     "unit": "g",
+     "basis": "frameless motor without flange",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_peak_is_upper_end_of_published_range",
+    "T_peak_is_repetitive_peak",
+    "ratio_unpublished_available_in_different_ratios",
+    "Kt_R_are_frameless_motor_values",
+    "Kt_is_FOC_amplitude_phase_peak",
+    "speed_converted_from_rad_s",
+    "customizable_configuration",
+    "no_price_published",
+    "source_third_party_github_copy_of_maker_pdf"
+   ],
+   "notes": "maxon High Precision Joint: EC frameless DT motor + strain-wave gear + 2 encoders + output bearing, hollow shaft; brake, electronics and safety optional. Contact-sales product; only four of eight DT sizes have joint data."
+  },
+  {
+   "id": "maxon_hpj_dt50m_wgu20",
+   "name": "HPJ DT50M-WGU20",
+   "vendor": "maxon",
+   "vendor_local": null,
+   "country": "CH",
+   "gear": "strain_wave",
+   "integration": [
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "OD_mm": 94,
+   "L_mm": 86,
+   "mass_g": 1800,
+   "T_peak_Nm": 120,
+   "speed_max_rpm": 210.1,
+   "hollow": true,
+   "Kt_motor_NmA": 0.09259999999999999,
+   "Kt_basis": "motor",
+   "R_ohm": 0.76,
+   "R_basis": "LL",
+   "price_usd": null,
+   "qty": 1,
+   "buy": "rfq",
+   "price_route": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "system name carries the maxon EC frameless DT50M motor (flyer table: OD 54 mm, rotor ID 28 mm, Kt FOC amplitude 92.6 mNm/A, R phase-phase 0.76 ohm, MSat 2.2 N*m, stator+rotor 163 g)"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/maxon/maxon_robotics_flyer_rev1.6.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "maxon 'Robotics Drives - Products and Services' flyer rev. 1.6, Sept 2025 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "peak_joint_torque_repetitive_low",
+     "value": 27,
+     "unit": "N*m",
+     "basis": "published range low end (depends on configuration/ratio)",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_torque_repetitive_high",
+     "value": 120,
+     "unit": "N*m",
+     "basis": "published range high end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_low",
+     "value": 4.2,
+     "unit": "rad/s",
+     "basis": "published range low end",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_high",
+     "value": 22.0,
+     "unit": "rad/s",
+     "basis": "published range high end; speed_max_rpm converted from it",
+     "src": 0
+    },
+    {
+     "key": "motor_saturation_torque",
+     "value": 2.2,
+     "unit": "N*m",
+     "basis": "frameless motor MSat at 30 % linearity deviation (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_stator_rotor_mass",
+     "value": 163,
+     "unit": "g",
+     "basis": "frameless motor without flange",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "T_peak_is_upper_end_of_published_range",
+    "T_peak_is_repetitive_peak",
+    "ratio_unpublished_available_in_different_ratios",
+    "Kt_R_are_frameless_motor_values",
+    "Kt_is_FOC_amplitude_phase_peak",
+    "speed_converted_from_rad_s",
+    "customizable_configuration",
+    "no_price_published",
+    "source_third_party_github_copy_of_maker_pdf"
+   ],
+   "notes": "maxon High Precision Joint: EC frameless DT motor + strain-wave gear + 2 encoders + output bearing, hollow shaft; brake, electronics and safety optional. Contact-sales product; only four of eight DT sizes have joint data."
+  },
+  {
+   "id": "hebi_robotics_x5_1",
+   "name": "X5-1",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 31,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 330,
+   "T_peak_Nm": 2.5,
+   "T_rated_Nm": 1.3,
+   "speed_max_rpm": 90,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 0.5,
+   "I_peak_A": 1.6,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "price_reseller",
+    "price_reported_by_third_party_notes_not_seen",
+    "price_converted_eur_at_1.087",
+    "price_date_is_notes_commit_date"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_orig": 3945.95,
+   "price_currency_orig": "EUR",
+   "price_usd": 4289.08,
+   "price_route": "distributor",
+   "price_date": "2026-09-07",
+   "buy": null
+  },
+  {
+   "id": "hebi_robotics_x5_4",
+   "name": "X5-4",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 31,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 345,
+   "T_peak_Nm": 7,
+   "T_rated_Nm": 4,
+   "speed_max_rpm": 32,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 0.5,
+   "I_peak_A": 1.6,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "price_reseller",
+    "price_reported_by_third_party_notes_not_seen",
+    "price_converted_eur_at_1.087",
+    "price_date_is_notes_commit_date"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_orig": 3945.95,
+   "price_currency_orig": "EUR",
+   "price_usd": 4289.08,
+   "price_route": "distributor",
+   "price_date": "2026-09-07",
+   "buy": null
+  },
+  {
+   "id": "hebi_robotics_x5_9",
+   "name": "X5-9",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 31,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 360,
+   "T_peak_Nm": 13,
+   "T_rated_Nm": 8,
+   "speed_max_rpm": 14,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 0.5,
+   "I_peak_A": 1.6,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "price_reseller",
+    "price_reported_by_third_party_notes_not_seen",
+    "price_converted_eur_at_1.087",
+    "price_date_is_notes_commit_date"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_orig": 3945.95,
+   "price_currency_orig": "EUR",
+   "price_usd": 4289.08,
+   "price_route": "distributor",
+   "price_date": "2026-09-07",
+   "buy": null
+  },
+  {
+   "id": "hebi_robotics_x8_3",
+   "name": "X8-3",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 45,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 455,
+   "T_peak_Nm": 7,
+   "T_rated_Nm": 3,
+   "speed_max_rpm": 84,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 1.3,
+   "I_peak_A": 3.0,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "no_public_price"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_usd": null,
+   "buy": null,
+   "price_route": "rfq"
+  },
+  {
+   "id": "hebi_robotics_x8_9",
+   "name": "X8-9",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 45,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 475,
+   "T_peak_Nm": 20,
+   "T_rated_Nm": 8,
+   "speed_max_rpm": 30,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 1.3,
+   "I_peak_A": 3.0,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "no_public_price"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_usd": null,
+   "buy": null,
+   "price_route": "rfq"
+  },
+  {
+   "id": "hebi_robotics_x8_16",
+   "name": "X8-16",
+   "vendor": "HEBI Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethernet"
+   ],
+   "comm": "100 Mbps Ethernet (dual port)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "width_mm": 110,
+   "height_mm": 73,
+   "L_mm": 45,
+   "bore_mm": 15,
+   "hollow": true,
+   "mass_g": 490,
+   "T_peak_Nm": 38,
+   "T_rated_Nm": 16,
+   "speed_max_rpm": 15,
+   "temp_ambient_max_C": 50,
+   "I_rated_A": 1.3,
+   "I_peak_A": 3.0,
+   "I_basis": "dc",
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/datasheets/qdd-western/hebi_x-series_datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI 'X-Series Actuator' 2-page datasheet, updated 2021-10-01 (maker PDF), third-party copy in GitHub repo nathmo/actuatorReview; pdftotext"
+    },
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/42a8f8152de177b4840f2d43755a28bef4aef431/research/qdd-western.md",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "third-party research notes: X-series legacy, still sold; reseller mybotshop.de EUR 3,945.95 (X5 models); X8 price only inferred"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "temp_ambient_max_C": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "backlash_raw",
+     "value": 0.25,
+     "unit": "deg (+/-)",
+     "basis": "as published '+/- 0.25 deg'",
+     "src": 0
+    },
+    {
+     "key": "angular_resolution",
+     "value": 0.005,
+     "unit": "deg",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "torque_resolution",
+     "value": 0.01,
+     "unit": "N*m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient_min",
+     "value": -10,
+     "unit": "C",
+     "basis": "ambient -10 to 50 C",
+     "src": 0
+    },
+    {
+     "key": "current_test_bus_voltage",
+     "value": 36,
+     "unit": "V",
+     "basis": "cont./peak current are bus-side at 36 V",
+     "src": 0
+    },
+    {
+     "key": "multiturn_absolute_range",
+     "value": 4,
+     "unit": "turns (+/-)",
+     "basis": "angular position multi-turn absolute",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "series_elastic_actuator",
+    "gear_type_and_ratio_not_on_datasheet",
+    "currents_are_bus_side_at_36V",
+    "legacy_line_replaced_by_T_series",
+    "box_shaped_dimensions_110x73",
+    "peak_duration_unknown",
+    "source_third_party_github_copy_of_maker_pdf",
+    "no_public_price"
+   ],
+   "notes": "HEBI X-Series series-elastic actuator (brushless motor, gear train, spring, encoders, control, IMU). Legacy line; the registry already holds T/R/H-series. Third-party notes take ratios and Kt from the T-series table; not copied here.",
+   "price_usd": null,
+   "buy": null,
+   "price_route": "rfq"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "IM6014 (N6014B-12.6)",
+   "price_usd": 539.0,
+   "price_orig": 539,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://shop.unitree.com/products/unitree-im6014-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "official Unitree shop listing as shown in a search snippet: '$539.00 USD'; a second collection listing (education-industry) snippet shows '$299.00 USD'"
+    },
+    {
+     "url": "https://shop.unitree.com/collections/education-industry/products/unitree-im6014-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "specs_extra": [
+    {
+     "key": "official_store_alt_listing_price",
+     "value": 299,
+     "unit": "USD",
+     "basis": "second listing in the education collection (search snippet; variant or discount not identified)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_search_snippet",
+    "official_store_two_prices_299_and_539"
+   ],
+   "notes": "Official-store price (maker) next to the registry's $399 reseller price."
+  },
+  {
+   "vendor": "SteadyWin",
+   "name": "GIM6010-8",
+   "sources": [
+    {
+     "url": "https://hackaday.io/project/202366-the-unnamed-spider-bot/log/239239-steadywin-gim6010-8-vs-xiaomi-cybergear-micromotor",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "hackaday.io build log (search snippet; page not reachable): cites another builder's measurement of ~3 N*m stall torque vs 11 N*m advertised; author's own push test at equal force drew 2.29 A (GIM6010-8) vs 1.99 A (CyberGear)"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "forum_reported_stall_torque",
+     "value": 3,
+     "unit": "N*m",
+     "basis": "forum measurement, second-hand (quoted from another builder's project), driver and current not stated",
+     "src": 0
+    },
+    {
+     "key": "forum_current_at_equal_push_force",
+     "value": 2.29,
+     "unit": "A",
+     "basis": "forum measurement: same scale force (~7 lb 11 oz) as a CyberGear drawing 1.99 A; lever arm not stated",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "forum_measurement_unverified"
+   ],
+   "notes": "Builder reports suggest the GIM6010-8 delivers far less than its 11 N*m peak in some setups (second-hand)."
+  }
+ ]
+}

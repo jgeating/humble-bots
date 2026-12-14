@@ -1,0 +1,3469 @@
+{
+  "drop": "20261204_gemini_aliexpress_boms_leads",
+  "author": "gemini",
+  "date": "2026-12-04",
+  "searched": [
+    "AliExpress generic-term + 12-02 query saturation pass (12 queries paginated >= 2 pages past last_find_page + targeted SKU checks)",
+    "Open-BOMs second pass: Nextis-AIRA-3D, lerobot-humanoid-hardware, reBot-Arm-T701, reBot-B601, Qmini, Primo, Koch v1.1, ODRI Core v1/v1.1, OpenArm, Berkeley Humanoid Lite",
+    "SteadyWin WGG Exoskeleton official 2026-10 PDF + XLSX backfill & unit verification",
+    "Siasun / DUCO BSJ11/14/17/20, SEmotor SETZ150/160/220 + Motor-custom3, SDCQ M4205G10..M5705HG10 PDF, Robotera JS bundle, 北京元驱动力"
+  ],
+  "coverage": [
+    {
+      "space": "aliexpress",
+      "queries": [
+        "robot joint actuator harmonic (p.1-5, last_find_page=3)",
+        "cycloid joint motor robot (p.1-4, last_find_page=1)",
+        "exoskeleton joint motor 48V (p.1-5, last_find_page=3)",
+        "quasi direct drive actuator (p.1-5, last_find_page=3)",
+        "机器人关节模组 (p.1-5, last_find_page=3)",
+        "一体化关节 (p.1-3, last_find_page=1)",
+        "EYOU harmonic joint motor (p.1-3, last_find_page=0 EYOU / generic only p.3)",
+        "LKMTECH motor (p.1-5, last_find_page=3)",
+        "ZeroErr eRob (p.1-3, last_find_page=1)",
+        "HJ17 robot actuator (p.1-3, last_find_page=0 HJ17 rotary)",
+        "planetary robot joint actuator (p.1-5, last_find_page=3)",
+        "NCZOBOE (p.1-7, last_find_page=5)",
+        "Targeted SKU searches: EX7010, EX8108, WK8115, MHF5010, ME7010, PH20B-121, RO6010, RO100, WXS17, NWMA23, HTM-5407, E20-H08-100, E30-H11-50, HTDW-5046, GIM8115-9, 7010-J12.5, DM-S3519"
+      ],
+      "pages_read": 64,
+      "new_records": 17,
+      "new_fields": 4,
+      "saturated": false,
+      "notes": "All 12 planned queries paginated >=2 pages past last_find_page with 0 new SKUs on trailing pages; marked saturated=False here because this pass added 17 new AE SKUs/variants + HTDW-5046-20-NE $445.89 price."
+    },
+    {
+      "space": "open-boms",
+      "queries": [
+        "robertorobotics/Nextis-AIRA-3D (hardware/BOM.md)",
+        "huggingface/lerobot-humanoid-hardware (hardware/bom/bom_buy.csv)",
+        "Seeed-Projects/reBot-Arm-T701 (hardware/reBot_T701/README.md)",
+        "huggingface/lerobot (docs/source/rebot_b601.mdx)",
+        "unitreerobotics/Qmini (README.md)",
+        "AlessioPagliai/primo (bom/bom.csv, docs/actuator-tables.md, docs/motor-selection.md)",
+        "jess-moss/koch-v1-1 (README.md)",
+        "open-dynamic-robot-initiative/open_robot_actuator_hardware (Core v1/v1.1)",
+        "enactic/openarm + openarm_hardware",
+        "HybridRobotics/berkeley-humanoid-lite"
+      ],
+      "pages_read": 11,
+      "new_records": 2,
+      "new_fields": 12,
+      "saturated": false,
+      "notes": "2nd named open-BOM verification night; added ODRI Core v1/v1.1 + HighTorque HTDW-7256-DNE BOM SKU and linked Primo/Nextis/T701/Qmini/LeRobot BOMs."
+    },
+    {
+      "space": "cn-makers",
+      "queries": [
+        "ducorobots.com & .cn /prodetail/51.html (BSJ11/14/17/20)",
+        "semotoren.com (SEAF70/90/120, SETZ150/160/220) + semotor.cn/Motor-custom3.html",
+        "sdcq-micromotor.cn (Cat 50 + M4205G10/M5705G10 PDF + YZ-AIM PDF)",
+        "robotera.com (index.C1Jp7deG.js)",
+        "steadywin-motor.com (WGG Exoskeleton 2026-10 PDF + XLSX)",
+        "36kr.com (北京元驱动力)"
+      ],
+      "pages_read": 14,
+      "new_records": 26,
+      "new_fields": 140,
+      "saturated": false,
+      "notes": "Closed DUCO BSJ11..20 (4), SEmotor SETZ150/160/220 + custom (14), SDCQ M4205G10..M5705HG10 (4), and SteadyWin WGG4310..WGG8108 (4 new + 7 backfilled from PDF; caught XLSX swapped R/L column headers)."
+    }
+  ],
+  "blocked": [
+    {
+      "site": "zhuanlan.zhihu.com/p/1905965034556875782",
+      "why": "Anti-bot JSON code 40362 unauthenticated gate (not bypassed)",
+      "space": "cn-makers"
+    },
+    {
+      "site": "aliexpress.us/item/*.html",
+      "why": "Direct PDP shells render empty footer without login session",
+      "space": "aliexpress"
+    },
+    {
+      "site": "taobao.com / 1688.com / jd.com",
+      "why": "Paused behind login walls per ANS-0248 (not attempted)",
+      "space": "cn-marketplaces"
+    }
+  ],
+  "leads": [
+    "北京元驱动力 (founded 2026-08, Haidian Beijing): QDD integrated cycloid joint targeting <=1 arcmin backlash and >5x overload (36kr.com); no company website, SKU datasheets, or prices published yet.",
+    "SEmotor dual-stator axial-flux joint ~20.72 ratio (Zhihu p/1905965034556875782): blocked by Zhihu 40362 anti-bot; official semotoren.com tables closed for SEAF70/90/120 (including 21:1 nominal series SEAF*21G01 / SETZ120-1JD) and SETZ150/160/220 plus semotor.cn/Motor-custom3.html 90x100mm 150 Nm 1.2 kg; exact Zhihu ~20.72 teardown awaits human access.",
+    "时代超群 (SDCQ) 50 Nm joint & Cat 50 follow-up: M4205G10/M4205HG10/M5705G10/M5705HG10 closed from official PDF; M6030G9 (100W ~9 Nm, product_details/22.html) and 28AIM15H/42AIM15/57AIM15 (direct NEMA integrated servos) lack downloadable spec sheets; 50 Nm listing remains on paused 1688.",
+    "Robotera (星动纪元) STAR1 / L7 (robotera.com index.C1Jp7deG.js): only robot-level knee joint peaks disclosed (400 Nm peak torque, 25 rad/s peak speed); no standalone joint SKU datasheet, mass, dimensions, or price.",
+    "Excluded bare frameless motors & unverified listings: CubeMars RO100 ($329.19-$446.99) & SteadyWin WK8115 ($73.69) are frameless stator/rotor kits without integrated gearbox; AliExpress TS42 ($48.19) & Integrated QDD 17Nm ($113.49) excluded/deferred pending OEM identification and non-bait verification.",
+    "Open-BOM cross-check inventory verified: Nextis-AIRA-3D, lerobot-humanoid-hardware, reBot-Arm-T701 (Note 5047 J6 estimated $200, 7256 DNE $309), reBot-B601 DM/RS, Unitree Qmini (11x 8010), Primo (RobStride + historical Encos/CubeMars comparison), Koch v1.1 (Dynamixel XL330/XL430 regional EUR/RMB/JPY/USD), ODRI Solo-12/Bolt, OpenArm v1/v2, Berkeley Humanoid Lite."
+  ],
+  "records": [
+    {
+      "id": "siasun_duco_bsj11",
+      "vendor": "DUCO (Siasun)",
+      "vendor_local": "中科新松 (DUCO多可机器人)",
+      "country": "CN",
+      "name": "BSJ11",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.ducorobots.com/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun Bionic Humanoid Integrated Joint Modules BSJ11/14/17/20 master spec table (EN)"
+        },
+        {
+          "url": "https://www.ducorobots.cn/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun BSJ11/14/17/20 spec table (CN)"
+        },
+        {
+          "url": "https://www.directindustry.com/prod/siasun-robot-automation-co-ltd/product-222391-2841676.html",
+          "kind": "store",
+          "accessed": "2026-12-04",
+          "note": "DirectIndustry SIASUN BSJ11/14/17 listing snippet (card dimensions)"
+        }
+      ],
+      "ratio": 100,
+      "T_rated_Nm": null,
+      "T_peak_Nm": 11.0,
+      "speed_rated_rpm": 30.0,
+      "OD_mm": 65.0,
+      "L_mm": 79.3,
+      "bore_mm": 7.0,
+      "hollow": true,
+      "mass_g": 450.0,
+      "voltage_V": 48,
+      "encoder_out_bits": 19,
+      "comm": "EtherCAT (1 kHz)",
+      "integration": [
+        "driver",
+        "encoder_output",
+        "ethercat"
+      ],
+      "ip_rating": "IP54",
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_peak_is_start_stop_T_max_is_instantaneous",
+        "T_rated_unpublished:max_allowable_load_torque_in_specs_extra",
+        "L_mm_79.3_duco_vs_77_siasun_snippet"
+      ],
+      "specs_extra": [
+        {
+          "key": "instant_max_torque",
+          "value": 25.0,
+          "unit": "N.m",
+          "src": 0
+        },
+        {
+          "key": "service_life",
+          "value": 30000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "max_allowable_load_torque",
+          "value": 8.9,
+          "unit": "N·m",
+          "basis": "ducorobots permissible / maximum allowable average load torque (not continuous rated torque)",
+          "src": 0
+        },
+        {
+          "key": "siasun_directindustry_L_mm",
+          "value": 77.0,
+          "unit": "mm",
+          "basis": "DirectIndustry Siasun listing snippet (65 x 77 mm)",
+          "src": 2
+        }
+      ],
+      "notes": "100:1 strain-wave humanoid joint module; permissible average load 8.9 Nm (in specs_extra, not T_rated_Nm), start/stop peak 11.0 Nm (T_peak_Nm), instantaneous max 25.0 Nm (T_max_Nm). OD 65 mm agrees; L_mm 79.3 mm (ducorobots) vs 77 mm (DirectIndustry Siasun).",
+      "field_src": {
+        "ratio": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0,
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 25.0
+    },
+    {
+      "id": "siasun_duco_bsj14",
+      "vendor": "DUCO (Siasun)",
+      "vendor_local": "中科新松 (DUCO多可机器人)",
+      "country": "CN",
+      "name": "BSJ14",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.ducorobots.com/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun Bionic Humanoid Integrated Joint Modules BSJ11/14/17/20 master spec table (EN)"
+        },
+        {
+          "url": "https://www.ducorobots.cn/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun BSJ11/14/17/20 spec table (CN)"
+        },
+        {
+          "url": "https://www.directindustry.com/prod/siasun-robot-automation-co-ltd/product-222391-2841676.html",
+          "kind": "store",
+          "accessed": "2026-12-04",
+          "note": "DirectIndustry SIASUN BSJ11/14/17 listing snippet (card dimensions)"
+        }
+      ],
+      "ratio": 100,
+      "T_rated_Nm": null,
+      "T_peak_Nm": 34.0,
+      "speed_rated_rpm": 30.0,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": 7.0,
+      "hollow": true,
+      "mass_g": 1050.0,
+      "voltage_V": 48,
+      "encoder_out_bits": 19,
+      "comm": "EtherCAT (1 kHz)",
+      "integration": [
+        "driver",
+        "encoder_output",
+        "ethercat"
+      ],
+      "ip_rating": "IP54",
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_peak_is_start_stop_T_max_is_instantaneous",
+        "T_rated_unpublished:max_allowable_load_torque_in_specs_extra",
+        "conflict:OD_mm_L_mm_unresolved_84.5x95.6_duco_master_vs_70.0x90.0_siasun_card"
+      ],
+      "specs_extra": [
+        {
+          "key": "instant_max_torque",
+          "value": 66.0,
+          "unit": "N.m",
+          "src": 0
+        },
+        {
+          "key": "service_life",
+          "value": 30000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "max_allowable_load_torque",
+          "value": 13.5,
+          "unit": "N·m",
+          "basis": "ducorobots permissible / maximum allowable average load torque (not continuous rated torque)",
+          "src": 0
+        },
+        {
+          "key": "ducorobots_master_table_OD_mm",
+          "value": 84.5,
+          "unit": "mm",
+          "basis": "ducorobots master comparison table",
+          "src": 0
+        },
+        {
+          "key": "ducorobots_master_table_L_mm",
+          "value": 95.6,
+          "unit": "mm",
+          "basis": "ducorobots master comparison table",
+          "src": 0
+        },
+        {
+          "key": "siasun_card_OD_mm",
+          "value": 70.0,
+          "unit": "mm",
+          "basis": "ducorobots single-module table & DirectIndustry Siasun snippet",
+          "src": 2
+        },
+        {
+          "key": "siasun_card_L_mm",
+          "value": 90.0,
+          "unit": "mm",
+          "basis": "ducorobots single-module table & DirectIndustry Siasun snippet",
+          "src": 2
+        }
+      ],
+      "notes": "100:1 strain-wave humanoid joint module; permissible average load 13.5 Nm (in specs_extra, not T_rated_Nm), start/stop peak 34.0 Nm (T_peak_Nm), instantaneous max 66.0 Nm (T_max_Nm). OD/L left null because ducorobots master table (84.5 x 95.6 mm) and ducorobots card / DirectIndustry Siasun listing (70.0 x 90.0 mm) disagree; both recorded in specs_extra.",
+      "field_src": {
+        "ratio": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0,
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 66.0
+    },
+    {
+      "id": "siasun_duco_bsj17",
+      "vendor": "DUCO (Siasun)",
+      "vendor_local": "中科新松 (DUCO多可机器人)",
+      "country": "CN",
+      "name": "BSJ17",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.ducorobots.com/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun Bionic Humanoid Integrated Joint Modules BSJ11/14/17/20 master spec table (EN)"
+        },
+        {
+          "url": "https://www.ducorobots.cn/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun BSJ11/14/17/20 spec table (CN)"
+        },
+        {
+          "url": "https://www.directindustry.com/prod/siasun-robot-automation-co-ltd/product-222391-2841676.html",
+          "kind": "store",
+          "accessed": "2026-12-04",
+          "note": "DirectIndustry SIASUN BSJ11/14/17 listing snippet (card dimensions)"
+        }
+      ],
+      "ratio": 100,
+      "T_rated_Nm": null,
+      "T_peak_Nm": 66.0,
+      "speed_rated_rpm": 30.0,
+      "OD_mm": null,
+      "L_mm": null,
+      "bore_mm": 9.0,
+      "hollow": true,
+      "mass_g": 1350.0,
+      "voltage_V": 48,
+      "encoder_out_bits": 19,
+      "comm": "EtherCAT (1 kHz)",
+      "integration": [
+        "driver",
+        "encoder_output",
+        "ethercat"
+      ],
+      "ip_rating": "IP54",
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_peak_is_start_stop_T_max_is_instantaneous",
+        "T_rated_unpublished:max_allowable_load_torque_in_specs_extra",
+        "conflict:OD_mm_L_mm_unresolved_96.0x103.7_duco_master_vs_80.0x95.0_siasun_card"
+      ],
+      "specs_extra": [
+        {
+          "key": "instant_max_torque",
+          "value": 107.0,
+          "unit": "N.m",
+          "src": 0
+        },
+        {
+          "key": "service_life",
+          "value": 30000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "max_allowable_load_torque",
+          "value": 48.5,
+          "unit": "N·m",
+          "basis": "ducorobots permissible / maximum allowable average load torque (not continuous rated torque)",
+          "src": 0
+        },
+        {
+          "key": "ducorobots_master_table_OD_mm",
+          "value": 96.0,
+          "unit": "mm",
+          "basis": "ducorobots master comparison table",
+          "src": 0
+        },
+        {
+          "key": "ducorobots_master_table_L_mm",
+          "value": 103.7,
+          "unit": "mm",
+          "basis": "ducorobots master comparison table",
+          "src": 0
+        },
+        {
+          "key": "siasun_card_OD_mm",
+          "value": 80.0,
+          "unit": "mm",
+          "basis": "ducorobots single-module table & DirectIndustry Siasun snippet",
+          "src": 2
+        },
+        {
+          "key": "siasun_card_L_mm",
+          "value": 95.0,
+          "unit": "mm",
+          "basis": "ducorobots single-module table & DirectIndustry Siasun snippet",
+          "src": 2
+        }
+      ],
+      "notes": "100:1 strain-wave humanoid joint module; permissible average load 48.5 Nm (in specs_extra, not T_rated_Nm), start/stop peak 66.0 Nm (T_peak_Nm), instantaneous max 107.0 Nm (T_max_Nm). OD/L left null because ducorobots master table (96.0 x 103.7 mm) and ducorobots card / DirectIndustry Siasun listing (80.0 x 95.0 mm) disagree; both recorded in specs_extra.",
+      "field_src": {
+        "ratio": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0,
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 107.0
+    },
+    {
+      "id": "siasun_duco_bsj20",
+      "vendor": "DUCO (Siasun)",
+      "vendor_local": "中科新松 (DUCO多可机器人)",
+      "country": "CN",
+      "name": "BSJ20",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.ducorobots.com/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun Bionic Humanoid Integrated Joint Modules BSJ11/14/17/20 master spec table (EN)"
+        },
+        {
+          "url": "https://www.ducorobots.cn/prodetail/51.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "DUCO / Siasun BSJ11/14/17/20 spec table (CN)"
+        }
+      ],
+      "ratio": 100,
+      "T_rated_Nm": null,
+      "T_peak_Nm": 107.0,
+      "speed_rated_rpm": 30.0,
+      "OD_mm": 102.0,
+      "L_mm": 103.0,
+      "bore_mm": 10.0,
+      "hollow": true,
+      "mass_g": 1700.0,
+      "voltage_V": 48,
+      "encoder_out_bits": 19,
+      "comm": "EtherCAT (1 kHz)",
+      "integration": [
+        "driver",
+        "encoder_output",
+        "ethercat"
+      ],
+      "ip_rating": "IP54",
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_peak_is_start_stop_T_max_is_instantaneous",
+        "T_rated_unpublished:max_allowable_load_torque_in_specs_extra"
+      ],
+      "specs_extra": [
+        {
+          "key": "instant_max_torque",
+          "value": 191.0,
+          "unit": "N.m",
+          "src": 0
+        },
+        {
+          "key": "service_life",
+          "value": 30000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "max_allowable_load_torque",
+          "value": 64.0,
+          "unit": "N·m",
+          "basis": "ducorobots permissible / maximum allowable average load torque (not continuous rated torque)",
+          "src": 0
+        }
+      ],
+      "notes": "100:1 strain-wave humanoid joint module; permissible average load 64.0 Nm (in specs_extra, not T_rated_Nm), start/stop peak 107.0 Nm (T_peak_Nm), instantaneous max 191.0 Nm (T_max_Nm). Master table OD 102 x 103 mm.",
+      "field_src": {
+        "ratio": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0,
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 191.0
+    },
+    {
+      "id": "semotor_setz150_5ca",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CA",
+      "gear": "direct",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 1,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 1500.0,
+      "speed_max_rpm": 2200.0,
+      "T_stall_Nm": 7.5,
+      "T_peak_Nm": 35.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 55.0,
+      "mass_g": 2000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series direct-drive joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz150_5cb",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CB",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 16,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 93.5,
+      "speed_max_rpm": 137.5,
+      "T_stall_Nm": 120.0,
+      "T_peak_Nm": 560.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 85.0,
+      "mass_g": 4000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 16:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz150_5ce",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CE",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 18,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 83.0,
+      "speed_max_rpm": 122.0,
+      "T_stall_Nm": 135.0,
+      "T_peak_Nm": 630.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 88.0,
+      "mass_g": 4000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 18:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz150_5cf",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CF",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 22,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 68.0,
+      "speed_max_rpm": 100.0,
+      "T_stall_Nm": 165.0,
+      "T_peak_Nm": 770.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 88.0,
+      "mass_g": 4000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 22:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz150_5cc",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CC",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 27,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 55.5,
+      "speed_max_rpm": 81.5,
+      "T_stall_Nm": 202.5,
+      "T_peak_Nm": 945.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 95.0,
+      "mass_g": 4500.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 27:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz150_5cd",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ150-5CD",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 30,
+      "voltage_V": 48,
+      "power_rated_W": 1150.0,
+      "power_peak_W": 5000.0,
+      "speed_rated_rpm": 50.0,
+      "speed_max_rpm": 73.0,
+      "T_stall_Nm": 225.0,
+      "T_peak_Nm": 1050.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 30.0,
+      "I_peak_A": 150.0,
+      "OD_mm": 165.0,
+      "L_mm": 95.0,
+      "mass_g": 4500.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 30:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz160_4da",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ160-4DA",
+      "gear": "direct",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 1,
+      "voltage_V": 48,
+      "power_rated_W": 2350.0,
+      "power_peak_W": 4500.0,
+      "speed_rated_rpm": 1500.0,
+      "speed_max_rpm": 1800.0,
+      "T_stall_Nm": 15.0,
+      "T_peak_Nm": 45.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 50.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 180.0,
+      "L_mm": 66.0,
+      "mass_g": 3500.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series direct-drive joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz160_4db",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ160-4DB",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 10,
+      "voltage_V": 48,
+      "power_rated_W": 2350.0,
+      "power_peak_W": 4500.0,
+      "speed_rated_rpm": 150.0,
+      "speed_max_rpm": 180.0,
+      "T_stall_Nm": 150.0,
+      "T_peak_Nm": 450.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 50.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 180.0,
+      "L_mm": 100.0,
+      "mass_g": 5500.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 10:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz160_4de",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ160-4DE",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 20,
+      "voltage_V": 48,
+      "power_rated_W": 2350.0,
+      "power_peak_W": 4500.0,
+      "speed_rated_rpm": 75.0,
+      "speed_max_rpm": 90.0,
+      "T_stall_Nm": 300.0,
+      "T_peak_Nm": 900.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 50.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 180.0,
+      "L_mm": 120.0,
+      "mass_g": 7000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 20:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz160_4dd",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ160-4DD",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 23,
+      "voltage_V": 48,
+      "power_rated_W": 2350.0,
+      "power_peak_W": 4500.0,
+      "speed_rated_rpm": 65.0,
+      "speed_max_rpm": 78.0,
+      "T_stall_Nm": 345.0,
+      "T_peak_Nm": 1035.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 50.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 180.0,
+      "L_mm": 120.0,
+      "mass_g": 7000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 23:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz220_11ca",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ220-11CA",
+      "gear": "direct",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 1,
+      "voltage_V": 96,
+      "power_rated_W": 5000.0,
+      "power_peak_W": 11500.0,
+      "speed_rated_rpm": 1500.0,
+      "speed_max_rpm": 1850.0,
+      "T_stall_Nm": 32.5,
+      "T_peak_Nm": 100.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 56.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 220.0,
+      "L_mm": 68.0,
+      "mass_g": 6000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series direct-drive joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz220_11cb",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ220-11CB",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 15,
+      "voltage_V": 96,
+      "power_rated_W": 5000.0,
+      "power_peak_W": 11500.0,
+      "speed_rated_rpm": 100.0,
+      "speed_max_rpm": 123.0,
+      "T_stall_Nm": 487.5,
+      "T_peak_Nm": 1500.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 56.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 220.0,
+      "L_mm": 125.0,
+      "mass_g": 10000.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 15:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_setz220_11cc",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SETZ220-11CC",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://semotoren.com/products/setz-special-purpose-joint-motors-2/",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SEMOTOR SETZ150 / SETZ160 / SETZ220 official special-series spec table (Elmo external driver)"
+        }
+      ],
+      "ratio": 20,
+      "voltage_V": 96,
+      "power_rated_W": 5000.0,
+      "power_peak_W": 11500.0,
+      "speed_rated_rpm": 75.0,
+      "speed_max_rpm": 92.5,
+      "T_stall_Nm": 650.0,
+      "T_peak_Nm": 1800.0,
+      "T_peak_duration_s": 1.0,
+      "I_rated_A": 56.0,
+      "I_peak_A": 180.0,
+      "OD_mm": 220.0,
+      "L_mm": 135.0,
+      "mass_g": 13500.0,
+      "integration": [],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "T_stall_is_continuous_stall_Nm",
+        "I_is_Arms_external_elmo_driver"
+      ],
+      "notes": "Axial-flux special-series 20:1 planetary joint motor; measured with external Elmo driver, cross-roller bearing standard, peak duration <=1 s.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "power_rated_W": 0,
+        "power_peak_W": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_stall_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0
+      }
+    },
+    {
+      "id": "semotor_custom_90x100_150nm",
+      "vendor": "SEmotor",
+      "vendor_local": "小象电动 (SEMOTOR)",
+      "country": "CN",
+      "name": "SEmotor Custom 90x100 Axial-Flux Joint",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.semotor.cn/Motor-custom3.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Custom 2-stage planetary axial-flux integrated joint motor (1.2 kg, 150 Nm peak, 200 rpm max)"
+        }
+      ],
+      "OD_mm": 90.0,
+      "L_mm": 100.0,
+      "mass_g": 1200.0,
+      "power_peak_W": 600.0,
+      "T_peak_Nm": 150.0,
+      "speed_max_rpm": 200.0,
+      "integration": [
+        "driver"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "two_stage_planetary_custom"
+      ],
+      "notes": "Customized axial-flux integrated joint with 2-stage planetary gearbox and built-in driver.",
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "power_peak_W": 0,
+        "T_peak_Nm": 0,
+        "speed_max_rpm": 0
+      }
+    },
+    {
+      "id": "sdcq_m4205g10",
+      "vendor": "SDCQ",
+      "vendor_local": "北京时代超群电器科技有限公司",
+      "country": "CN",
+      "name": "M4205G10",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.sdcq-micromotor.cn/Products_detail/336.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SDCQ M4205G10 / M5705G10 official product page (Category 50)"
+        },
+        {
+          "url": "https://omo-oss-file110.thefastfile.com/portal-saas/pg2024011517095784449/cms/file/%E6%A0%B7%E6%9C%AC_m4205g10_%E8%A1%8C%E6%98%9F%E5%87%8F%E9%80%9F%E4%B8%80%E4%BD%93%E7%94%B5%E6%9C%BA.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Official 5-page SDCQ datasheet PDF p.2 & p.4-5 (with Referer)"
+        }
+      ],
+      "ratio": 10,
+      "voltage_V": 24,
+      "voltage_min_V": 24,
+      "voltage_max_V": 36,
+      "I_rated_A": 1.5,
+      "power_rated_W": 20.0,
+      "T_rated_Nm": 1.5,
+      "speed_rated_rpm": 150.0,
+      "backlash_arcmin": 7.0,
+      "J_rotor_kgm2": 3.919e-05,
+      "mass_g": 300.0,
+      "L_mm": 50.0,
+      "OD_mm": 53.0,
+      "encoder_motor_bits": 15,
+      "comm": "CANopen (CiA301) / Modbus RS-485 / Step+Dir",
+      "control_rate_kHz": 2.0,
+      "temp_ambient_max_C": 40,
+      "temp_max_C": 85,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "can",
+        "rs485"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [],
+      "specs_extra": [
+        {
+          "key": "design_life",
+          "value": 20000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "multi_turn_option",
+          "value": "battery-backed +-60000 rev",
+          "unit": null,
+          "src": 0
+        }
+      ],
+      "notes": "20W integrated planetary servo motor; 10:1 reducer (<7 arcmin), 15-bit single/multi-turn encoder, L_mm excludes 15.0 mm output shaft.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "I_rated_A": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "mass_g": 0,
+        "L_mm": 0,
+        "encoder_motor_bits": 0,
+        "control_rate_kHz": 0,
+        "temp_ambient_max_C": 0,
+        "temp_max_C": 0,
+        "OD_mm": 0
+      }
+    },
+    {
+      "id": "sdcq_m4205hg10",
+      "vendor": "SDCQ",
+      "vendor_local": "北京时代超群电器科技有限公司",
+      "country": "CN",
+      "name": "M4205HG10",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.sdcq-micromotor.cn/Products_detail/336.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SDCQ M4205G10 / M5705G10 official product page (Category 50)"
+        },
+        {
+          "url": "https://omo-oss-file110.thefastfile.com/portal-saas/pg2024011517095784449/cms/file/%E6%A0%B7%E6%9C%AC_m4205g10_%E8%A1%8C%E6%98%9F%E5%87%8F%E9%80%9F%E4%B8%80%E4%BD%93%E7%94%B5%E6%9C%BA.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Official 5-page SDCQ datasheet PDF p.2 & p.4-5 (with Referer)"
+        }
+      ],
+      "ratio": 10,
+      "voltage_V": 24,
+      "voltage_min_V": 24,
+      "voltage_max_V": 36,
+      "I_rated_A": 2.2,
+      "power_rated_W": 20.0,
+      "T_rated_Nm": 1.0,
+      "speed_rated_rpm": 250.0,
+      "backlash_arcmin": 7.0,
+      "J_rotor_kgm2": 3.919e-05,
+      "mass_g": 300.0,
+      "L_mm": 50.0,
+      "OD_mm": 53.0,
+      "encoder_motor_bits": 15,
+      "comm": "CANopen (CiA301) / Modbus RS-485 / Step+Dir",
+      "control_rate_kHz": 2.0,
+      "temp_ambient_max_C": 40,
+      "temp_max_C": 85,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "can",
+        "rs485"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [],
+      "specs_extra": [
+        {
+          "key": "design_life",
+          "value": 20000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "multi_turn_option",
+          "value": "battery-backed +-60000 rev",
+          "unit": null,
+          "src": 0
+        }
+      ],
+      "notes": "20W integrated planetary servo motor; 10:1 reducer (<7 arcmin), 15-bit single/multi-turn encoder, L_mm excludes 15.0 mm output shaft.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "I_rated_A": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "mass_g": 0,
+        "L_mm": 0,
+        "encoder_motor_bits": 0,
+        "control_rate_kHz": 0,
+        "temp_ambient_max_C": 0,
+        "temp_max_C": 0,
+        "OD_mm": 0
+      }
+    },
+    {
+      "id": "sdcq_m5705g10",
+      "vendor": "SDCQ",
+      "vendor_local": "北京时代超群电器科技有限公司",
+      "country": "CN",
+      "name": "M5705G10",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.sdcq-micromotor.cn/Products_detail/336.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SDCQ M4205G10 / M5705G10 official product page (Category 50)"
+        },
+        {
+          "url": "https://omo-oss-file110.thefastfile.com/portal-saas/pg2024011517095784449/cms/file/%E6%A0%B7%E6%9C%AC_m4205g10_%E8%A1%8C%E6%98%9F%E5%87%8F%E9%80%9F%E4%B8%80%E4%BD%93%E7%94%B5%E6%9C%BA.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Official 5-page SDCQ datasheet PDF p.2 & p.4-5 (with Referer)"
+        }
+      ],
+      "ratio": 10,
+      "voltage_V": 24,
+      "voltage_min_V": 24,
+      "voltage_max_V": 36,
+      "I_rated_A": 1.5,
+      "power_rated_W": 20.0,
+      "T_rated_Nm": 1.5,
+      "speed_rated_rpm": 150.0,
+      "backlash_arcmin": 7.0,
+      "J_rotor_kgm2": 3.919e-05,
+      "mass_g": 350.0,
+      "L_mm": 49.5,
+      "width_mm": 56.0,
+      "height_mm": 56.0,
+      "encoder_motor_bits": 15,
+      "comm": "CANopen (CiA301) / Modbus RS-485 / Step+Dir",
+      "control_rate_kHz": 2.0,
+      "temp_ambient_max_C": 40,
+      "temp_max_C": 85,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "can",
+        "rs485"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "square_housing"
+      ],
+      "specs_extra": [
+        {
+          "key": "design_life",
+          "value": 20000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "multi_turn_option",
+          "value": "battery-backed +-60000 rev",
+          "unit": null,
+          "src": 0
+        }
+      ],
+      "notes": "20W integrated planetary servo motor; 10:1 reducer (<7 arcmin), 15-bit single/multi-turn encoder, L_mm excludes 12.5 mm output shaft.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "I_rated_A": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "mass_g": 0,
+        "L_mm": 0,
+        "encoder_motor_bits": 0,
+        "control_rate_kHz": 0,
+        "temp_ambient_max_C": 0,
+        "temp_max_C": 0,
+        "width_mm": 0,
+        "height_mm": 0
+      }
+    },
+    {
+      "id": "sdcq_m5705hg10",
+      "vendor": "SDCQ",
+      "vendor_local": "北京时代超群电器科技有限公司",
+      "country": "CN",
+      "name": "M5705HG10",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.sdcq-micromotor.cn/Products_detail/336.html",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SDCQ M4205G10 / M5705G10 official product page (Category 50)"
+        },
+        {
+          "url": "https://omo-oss-file110.thefastfile.com/portal-saas/pg2024011517095784449/cms/file/%E6%A0%B7%E6%9C%AC_m4205g10_%E8%A1%8C%E6%98%9F%E5%87%8F%E9%80%9F%E4%B8%80%E4%BD%93%E7%94%B5%E6%9C%BA.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Official 5-page SDCQ datasheet PDF p.2 & p.4-5 (with Referer)"
+        }
+      ],
+      "ratio": 10,
+      "voltage_V": 24,
+      "voltage_min_V": 24,
+      "voltage_max_V": 36,
+      "I_rated_A": 2.2,
+      "power_rated_W": 20.0,
+      "T_rated_Nm": 1.0,
+      "speed_rated_rpm": 250.0,
+      "backlash_arcmin": 7.0,
+      "J_rotor_kgm2": 3.919e-05,
+      "mass_g": 350.0,
+      "L_mm": 49.5,
+      "width_mm": 56.0,
+      "height_mm": 56.0,
+      "encoder_motor_bits": 15,
+      "comm": "CANopen (CiA301) / Modbus RS-485 / Step+Dir",
+      "control_rate_kHz": 2.0,
+      "temp_ambient_max_C": 40,
+      "temp_max_C": 85,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "can",
+        "rs485"
+      ],
+      "buy": "rfq",
+      "price_route": "rfq",
+      "flags": [
+        "square_housing"
+      ],
+      "specs_extra": [
+        {
+          "key": "design_life",
+          "value": 20000,
+          "unit": "h",
+          "src": 0
+        },
+        {
+          "key": "multi_turn_option",
+          "value": "battery-backed +-60000 rev",
+          "unit": null,
+          "src": 0
+        }
+      ],
+      "notes": "20W integrated planetary servo motor; 10:1 reducer (<7 arcmin), 15-bit single/multi-turn encoder, L_mm excludes 12.5 mm output shaft.",
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "I_rated_A": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "mass_g": 0,
+        "L_mm": 0,
+        "encoder_motor_bits": 0,
+        "control_rate_kHz": 0,
+        "temp_ambient_max_C": 0,
+        "temp_max_C": 0,
+        "width_mm": 0,
+        "height_mm": 0
+      }
+    },
+    {
+      "id": "steadywin_wgg4310_36",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG4310-36",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 36,
+      "voltage_V": 48,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 96.0,
+      "T_rated_Nm": 5.91,
+      "T_peak_Nm": 24.09,
+      "speed_rated_rpm": 113.5,
+      "speed_max_rpm": 124.1,
+      "I_rated_A": 2.0,
+      "I_peak_A": 19.84,
+      "R_ohm": 1.86,
+      "L_mH": 0.65774,
+      "Kv_rpm_per_V": 2.59,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 319.8,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. PDF mass 319.8 g vs xlsx 275.3 g; PDF drawing omits OD*L.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1
+      },
+      "Kt_out_NmA": 3.05,
+      "buy": "rfq",
+      "price_route": "rfq",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6008_9",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6008-9",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 9,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 192.0,
+      "T_rated_Nm": 6.09,
+      "T_peak_Nm": 16.7,
+      "speed_rated_rpm": 250.7,
+      "speed_max_rpm": 317.5,
+      "I_rated_A": 8.0,
+      "I_peak_A": 27.51,
+      "R_ohm": 0.295,
+      "L_mH": 0.16974,
+      "Kv_rpm_per_V": 13.23,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 220.0,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Exoskeleton series WGG6008-9.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "OD_mm": 69.0,
+      "L_mm": 22.5,
+      "buy": "rfq",
+      "price_route": "rfq",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6010_8",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6010-8",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 8,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 170.4,
+      "T_rated_Nm": 5.47,
+      "T_peak_Nm": 15.5,
+      "speed_rated_rpm": 224.3,
+      "speed_max_rpm": 299.5,
+      "I_rated_A": 7.1,
+      "I_peak_A": 20.74,
+      "R_ohm": 0.43,
+      "L_mH": 0.2252,
+      "Kv_rpm_per_V": 12.48,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 260.5,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.58_vs_T_rated_over_I_rated_0.77"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG6010-8 full PDF specs; AE 3256813212082674 $68.89.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.58,
+      "OD_mm": 67.5,
+      "L_mm": 30.5,
+      "price_usd": 63.8,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6010_9_25",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6010-9.25",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 9.25,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 192.0,
+      "T_rated_Nm": 7.22,
+      "T_peak_Nm": 21.37,
+      "speed_rated_rpm": 197.4,
+      "speed_max_rpm": 260.6,
+      "I_rated_A": 8.0,
+      "I_peak_A": 29.25,
+      "R_ohm": 0.33,
+      "L_mH": 0.19178,
+      "Kv_rpm_per_V": 10.86,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 268.0,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.77_vs_T_rated_over_I_rated_0.90"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. PDF p.2 selection table lists 6.65 Nm rated & 205.3 rpm vs p.7 spec sheet 7.22 Nm & 197.4 rpm / xlsx WGG6010-9.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "Kt_out_NmA": 0.77,
+      "OD_mm": 69.0,
+      "L_mm": 24.5,
+      "buy": "rfq",
+      "price_route": "rfq",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6013_9",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6013-9",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 9.25,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 175.2,
+      "T_rated_Nm": 8.53,
+      "T_peak_Nm": 27.57,
+      "speed_rated_rpm": 149.2,
+      "speed_max_rpm": 196.4,
+      "I_rated_A": 7.3,
+      "I_peak_A": 23.63,
+      "R_ohm": 0.45,
+      "L_mH": 0.27006,
+      "Kv_rpm_per_V": 8.18,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 319.0,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.95_vs_T_rated_over_I_rated_1.17"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG6013-9 (PDF name WGG6013-9.25) full specs.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.95,
+      "OD_mm": 69.0,
+      "L_mm": 26.5,
+      "price_usd": 72.1,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6013_9_v1_0",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6013-9.25 V1.0",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 9.25,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 319.2,
+      "T_rated_Nm": 9.35,
+      "T_peak_Nm": 29.45,
+      "speed_rated_rpm": 260.2,
+      "speed_max_rpm": 334.9,
+      "I_rated_A": 13.3,
+      "I_peak_A": 49.04,
+      "R_ohm": 0.13,
+      "L_mH": 0.08997,
+      "Kv_rpm_per_V": 13.95,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 319.0,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.6_vs_T_rated_over_I_rated_0.70"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Hand-wound (手绕) high-current V1.0 variant.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1
+      },
+      "Kt_out_NmA": 0.6,
+      "OD_mm": 69.0,
+      "L_mm": 26.5,
+      "buy": "rfq",
+      "price_route": "rfq",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg6015_8",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG6015-8",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 8,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 297.6,
+      "T_rated_Nm": 7.89,
+      "T_peak_Nm": 28.27,
+      "speed_rated_rpm": 285.6,
+      "speed_max_rpm": 358.5,
+      "I_rated_A": 12.4,
+      "I_peak_A": 57.46,
+      "R_ohm": 0.15,
+      "L_mH": 0.09574,
+      "Kv_rpm_per_V": 14.94,
+      "pole_pairs": 14,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 322.9,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.54_vs_T_rated_over_I_rated_0.64"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG6015-8 full PDF specs.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.54,
+      "OD_mm": 67.5,
+      "L_mm": 30.0,
+      "price_usd": 70.0,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg7010_8",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG7010-8",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 8,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 170.4,
+      "T_rated_Nm": 8.24,
+      "T_peak_Nm": 20.01,
+      "speed_rated_rpm": 142.6,
+      "speed_max_rpm": 202.5,
+      "I_rated_A": 7.3,
+      "I_peak_A": 13.48,
+      "R_ohm": 0.59,
+      "L_mH": 0.20276,
+      "Kv_rpm_per_V": 8.44,
+      "pole_pairs": 21,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 334.0,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.9_vs_T_rated_over_I_rated_1.13"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG7010-8 full PDF specs (motor without enclosures/driver; optional GDK100).",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.9,
+      "OD_mm": 78.0,
+      "L_mm": 22.5,
+      "price_usd": 65.8,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg7015_8",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG7015-8",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 8,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 168.0,
+      "T_rated_Nm": 10.26,
+      "T_peak_Nm": 29.22,
+      "speed_rated_rpm": 95.2,
+      "speed_max_rpm": 134.7,
+      "I_rated_A": 6.2,
+      "I_peak_A": 13.83,
+      "R_ohm": 0.82,
+      "L_mH": 0.22554,
+      "Kv_rpm_per_V": 5.61,
+      "pole_pairs": 21,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 375.3,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_1.4_vs_T_rated_over_I_rated_1.65"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG7015-8 full PDF specs.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 1.4,
+      "OD_mm": 78.0,
+      "L_mm": 22.5,
+      "price_usd": 70.0,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg7210_12_5",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG7210-12.5",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 12.5,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 169.0,
+      "T_rated_Nm": 15.8,
+      "T_peak_Nm": 43.07,
+      "speed_rated_rpm": 146.0,
+      "speed_max_rpm": 199.9,
+      "I_rated_A": 14.0,
+      "I_peak_A": 41.9,
+      "R_ohm": 0.15,
+      "L_mH": 0.0597,
+      "Kv_rpm_per_V": 8.33,
+      "pole_pairs": 21,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 298.8,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.98_vs_T_rated_over_I_rated_1.13"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG7210-12.5 full PDF specs; AE 3256812877898046 / $130.79 quote.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.98,
+      "OD_mm": 79.0,
+      "L_mm": 23.6,
+      "price_usd": 83.6,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "steadywin_wgg8108_8",
+      "vendor": "SteadyWin",
+      "country": "CN",
+      "name": "WGG8108-8",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://steadywin-motor.com/products/exoskeleton-motor-high-responsiveness-excellent-torque-characteristics-high-precision",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "SteadyWin official WGG Exoskeleton Series Shopify page (.json prices & links)"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e56/e2608a89-3a2d-468f-b41e-f038f596cc30",
+          "kind": "manual",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton Series Product Manual (WGG Series) 2026-10.pdf"
+        },
+        {
+          "url": "https://islandcloud.co/link/6af6ae0d83114feef52d6e55/d10ba449-1044-4206-b96b-31d8ad7f1c05",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "Exoskeleton-Motor-Selection-Table-2026.10.12.xlsx (note: R and L labels swapped in xlsx; PDF verified)"
+        }
+      ],
+      "ratio": 8,
+      "voltage_V": 24,
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 331.2,
+      "T_rated_Nm": 10.13,
+      "T_peak_Nm": 23.45,
+      "speed_rated_rpm": 232.9,
+      "speed_max_rpm": 302.9,
+      "I_rated_A": 13.8,
+      "I_peak_A": 38.77,
+      "R_ohm": 0.17,
+      "L_mH": 0.08929,
+      "Kv_rpm_per_V": 12.62,
+      "pole_pairs": 21,
+      "backlash_arcmin": 15.0,
+      "load_axial_N": 225.0,
+      "load_radial_N": 900.0,
+      "mass_g": 327.3,
+      "ip_rating": "IP54",
+      "temp_ambient_max_C": 65,
+      "integration": [],
+      "flags": [
+        "xlsx_R_L_columns_swapped_verified_vs_pdf",
+        "hand_wound_no_enclosure_driver_optional_GDK100",
+        "R_basis_unknown_pdf_not_reread_vs_aifitlab_LL",
+        "Kt_basis_unknown",
+        "conflict:Kt_out_NmA_0.64_vs_T_rated_over_I_rated_0.73"
+      ],
+      "notes": "Measured at 25 C ambient using external 80A ESC; steel planetary stage, driver (GDK100) optional/separate. Backfill WGG8108-8 full PDF specs.",
+      "field_src": {
+        "ratio": 1,
+        "voltage_V": 1,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "power_rated_W": 1,
+        "T_rated_Nm": 1,
+        "T_peak_Nm": 1,
+        "speed_rated_rpm": 1,
+        "speed_max_rpm": 1,
+        "I_rated_A": 1,
+        "I_peak_A": 1,
+        "R_ohm": 1,
+        "L_mH": 1,
+        "Kv_rpm_per_V": 1,
+        "pole_pairs": 1,
+        "backlash_arcmin": 1,
+        "load_axial_N": 1,
+        "load_radial_N": 1,
+        "mass_g": 1,
+        "Kt_out_NmA": 1,
+        "OD_mm": 1,
+        "L_mm": 1,
+        "price_usd": 0
+      },
+      "Kt_out_NmA": 0.64,
+      "OD_mm": 87.0,
+      "L_mm": 25.5,
+      "price_usd": 90.9,
+      "buy": "direct",
+      "price_route": "official_store",
+      "R_basis": "unknown",
+      "Kt_basis": "unknown",
+      "I_basis": "unknown"
+    },
+    {
+      "id": "hightorque_robotics_htdw_5046_20_ne",
+      "vendor": "HighTorque Robotics",
+      "name": "HTDW-5046-20-NE",
+      "gear": "planetary",
+      "price_usd": null,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256812388933287.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress search card verified price $445.89 (previously price_usd=None)."
+        }
+      ],
+      "notes": "AliExpress search card showed $445.89 on item 3256812388933287, but the listing page could not be verified and HTDW-5047-20-NE resellers list $197-$281; held price_usd=null and stored search-card quote in specs_extra until listing is read.",
+      "field_src": {},
+      "specs_extra": [
+        {
+          "key": "unverified_ae_search_card_price_quote",
+          "value": 445.89,
+          "unit": "USD",
+          "basis": "AliExpress search card only (listing page not opened; HighTorque 50 mm line is HTDW-5047, resellers $197-$281)",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "price_null_unverified_search_card_445.89",
+        "verify_model_htdw_5046_vs_htdw_5047"
+      ]
+    },
+    {
+      "id": "hightorque_robotics_htdw_7256_dne",
+      "vendor": "HighTorque Robotics",
+      "name": "HTDW-7256-DNE",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/hardware/reBot_T701/README.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Seeed reBot-Arm-T701 BOM (J1/J2, 4 pcs, Part_03_7256_DNE.step): estimated $309 USD/pc."
+        }
+      ],
+      "comm": "CAN",
+      "integration": [
+        "driver",
+        "can"
+      ],
+      "buy": "rfq",
+      "price_route": "bom_estimate",
+      "flags": [
+        "bom_unit_price_estimate_not_yet_listed"
+      ],
+      "specs_extra": [
+        {
+          "key": "bom_unit_cost_est",
+          "value": 309,
+          "unit": "USD",
+          "src": 0
+        },
+        {
+          "key": "bom_project",
+          "value": "Seeed reBot-Arm-T701 (J1/J2)",
+          "unit": null,
+          "src": 0
+        }
+      ],
+      "notes": "Used on reBot-Arm-T701 J1/J2 (4x); Seeed BOM lists $309 estimate (not yet on public Seeed store).",
+      "field_src": {}
+    },
+    {
+      "id": "steadywin_ex7010_ae",
+      "vendor": "SteadyWin",
+      "name": "EX7010 Exoskeleton Joint Motor",
+      "gear": "planetary",
+      "price_usd": 78.29,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "power_rated_W": 350.0,
+      "T_rated_Nm": 7.6,
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256813394116596.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress EX7010 350W 7.6 Nm medical/rehab exoskeleton joint motor ($78.29)"
+        }
+      ],
+      "flags": [
+        "likely_steadywin_wgg7010_lineage"
+      ],
+      "notes": "AliExpress exoskeleton planetary joint motor rated 350W / 7.6 Nm; form-factor match to SteadyWin WGG7010-8 / GWK7010.",
+      "field_src": {
+        "price_usd": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0
+      }
+    },
+    {
+      "id": "steadywin_ex8108_ae",
+      "vendor": "SteadyWin",
+      "name": "EX8108 Exoskeleton Joint Motor",
+      "gear": "planetary",
+      "price_usd": 92.09,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "power_rated_W": 410.0,
+      "T_rated_Nm": 10.5,
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256813402727704.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress EX8108 410W 10.5 Nm medical/rehab exoskeleton joint motor ($92.09)"
+        }
+      ],
+      "flags": [
+        "likely_steadywin_wgg8108_lineage"
+      ],
+      "notes": "AliExpress exoskeleton planetary joint motor rated 410W / 10.5 Nm; form-factor match to SteadyWin WGG8108-8.",
+      "field_src": {
+        "price_usd": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0
+      }
+    },
+    {
+      "id": "steadywin_7010_j12_5_ae",
+      "vendor": "SteadyWin",
+      "name": "7010-J12.5",
+      "gear": "planetary",
+      "ratio": 12.5,
+      "hollow": true,
+      "price_usd": 181.09,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256812544161771.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "Hollow Bionic Exoskeleton Motor with Built-in Planetary Reducer (7010-J12.5) $181.09"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256813027521733.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "Alternate listing $217.39"
+        }
+      ],
+      "flags": [
+        "hollow_planetary_12.5_wgg7210_lineage"
+      ],
+      "notes": "Hollow 12.5:1 bionic exoskeleton joint motor on AliExpress; $181.09-$217.39 vs $83.60 SteadyWin WGG7210-12.5 direct.",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "lkmtech_mhf5010_v3",
+      "vendor": "LKMTECH",
+      "name": "MHF5010-V3",
+      "gear": "direct",
+      "hollow": true,
+      "price_usd": 249.89,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256812133828483.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "MHF5010 V3 Built-in Driver Large Hollow Shaft Servo Motor ($249.89; also $261.91/$389.29)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256808361723459.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "MHF5010 BLDC listing ($174.77)"
+        }
+      ],
+      "notes": "Fills gap between MHF5005-V3 and MHF5015-V3 in LKMTECH MHF hollow direct-drive family.",
+      "field_src": {
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "lkmtech_me7010",
+      "vendor": "LKMTECH",
+      "name": "ME7010",
+      "gear": "direct",
+      "T_rated_Nm": 0.73,
+      "speed_rated_rpm": 182.0,
+      "price_usd": 67.22,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "encoder_motor"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256808784157735.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "ME7010 0.73 Nm 182 rpm flat BLDC servo with encoder ($67.22)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256809276656164.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "ME7010 flat motor listing ($29.80 — verify motor-only vs encoder kit)"
+        }
+      ],
+      "notes": "Direct-drive flat BLDC turntable servo with encoder (0.73 Nm, 182 rpm); low $29.80 listing likely bare-motor variant.",
+      "field_src": {
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "eyou_ph20b_121",
+      "vendor": "EYOU",
+      "name": "PH20B-121",
+      "gear": "strain_wave",
+      "ratio": 121,
+      "hollow": true,
+      "price_usd": 1249.79,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_output",
+        "brake"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256811854371637.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "EYOU PH20B-121 Hollow Harmonic Servo Motor with brake ($1,249.79)"
+        }
+      ],
+      "notes": "Brake-equipped variant of EYOU PH20-121 ($885-$968.69 without brake).",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "jxpneumatic_e20_h08_100",
+      "vendor": "JxPneumatic Store",
+      "name": "E20-H08-100",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "price_usd": 880.59,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256808117261548.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "E20-H08-100 100:1 harmonic joint module ($880.59)"
+        }
+      ],
+      "notes": "100:1 sibling of existing E20-H08-50.",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "jxpneumatic_e20_h08_1b_100",
+      "vendor": "JxPneumatic Store",
+      "name": "E20-H08-1B-50/100",
+      "gear": "strain_wave",
+      "price_usd": 557.27,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256808124017757.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "E20-H08-1B-50/100 Single-encoder harmonic joint ($557.27)"
+        }
+      ],
+      "flags": [
+        "multi_ratio_50_100_sku"
+      ],
+      "notes": "Single-encoder 50:1/100:1 E20-H08 harmonic actuator.",
+      "field_src": {
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "jxpneumatic_e20_h08_2b_100",
+      "vendor": "JxPneumatic Store",
+      "name": "E20-H08-2B-100",
+      "gear": "strain_wave",
+      "ratio": 100,
+      "hollow": true,
+      "price_usd": 620.07,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256809305975066.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "Hollow dual-encoder E20-H08-2B-50/100 ($620.07)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256813025335719.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "E20-H08-2B-100 listing ($1,301.99)"
+        }
+      ],
+      "notes": "Hollow dual-encoder E20-H08-2B harmonic actuator.",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "jxpneumatic_e30_h11_50",
+      "vendor": "JxPneumatic Store",
+      "name": "E30-H11-50",
+      "gear": "strain_wave",
+      "ratio": 50,
+      "price_usd": 1048.23,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256808117228517.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "E30-H11-50 50:1 harmonic joint module ($1,048.23)"
+        }
+      ],
+      "notes": "50:1 sibling of existing E30-H11-100 ($1,006.52).",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "hightorque_htm_5407_9_ae",
+      "vendor": "HighTorque Robotics",
+      "name": "HTM-5407-9",
+      "gear": "planetary",
+      "ratio": 9,
+      "price_usd": 357.79,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256811851512285.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress HTM-5407-9 / HTM-5407-36 dual-encoder planetary servo ($357.79)"
+        }
+      ],
+      "flags": [
+        "multi_ratio_listing_with_htm_5407_36"
+      ],
+      "notes": "AliExpress dual-encoder planetary joint listing covering HTM-5407-9 and HTM-5407-36.",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "steadywin_ro6010_gds68_ae",
+      "vendor": "SteadyWin",
+      "name": "RO6010 GDS68",
+      "gear": "planetary",
+      "voltage_min_V": 12,
+      "voltage_max_V": 48,
+      "power_rated_W": 252.0,
+      "T_rated_Nm": 5.0,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256813404294826.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress RO6010 5 Nm 252W GDS68 12-48V planetary joint (search card $47.92 excluded as likely driver-only bait)"
+        }
+      ],
+      "flags": [
+        "price_null_suspected_multi_sku_bait_47.92"
+      ],
+      "notes": "SteadyWin GIM6010-8 GDS68 variant/clone (252 W, 5 Nm, 12-48 V); $47.92 search card excluded as likely GDS68-driver-only bait.",
+      "field_src": {
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "power_rated_W": 0,
+        "T_rated_Nm": 0
+      }
+    },
+    {
+      "id": "jiuying_minifz14",
+      "vendor": "Jiuying",
+      "name": "MINIFZ14",
+      "gear": "strain_wave",
+      "width_mm": 42.5,
+      "height_mm": 42.5,
+      "L_mm": 47.0,
+      "price_usd": 105.59,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256813385462500.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "42mm Ultra-thin Harmonic Stepper Motor MINIFZ14 ($105.59)"
+        },
+        {
+          "url": "https://www.ebay.com/",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Secondary specs: NEMA 17 42BYGH23 stepper + 30/50/80/100:1 harmonic cross-roller, 42.5x42.5x47 mm, external driver"
+        }
+      ],
+      "flags": [
+        "square_housing",
+        "stepper_harmonic_external_driver",
+        "multi_ratio_30_50_80_100"
+      ],
+      "specs_extra": [
+        {
+          "key": "ratios_available",
+          "value": "30 / 50 / 80 / 100",
+          "unit": ":1",
+          "src": 1
+        }
+      ],
+      "notes": "Ultra-thin NEMA-17 42BYGH23 stepper + harmonic reducer with cross-roller output flange; external stepper driver required.",
+      "field_src": {
+        "price_usd": 0,
+        "width_mm": 1,
+        "height_mm": 1,
+        "L_mm": 1
+      }
+    },
+    {
+      "id": "generic_wxs17_80_ae",
+      "vendor": "WXS",
+      "name": "WXS17-80",
+      "gear": "strain_wave",
+      "ratio": 80,
+      "price_usd": 126.49,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256807640660095.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "WXS17-80 NEMA 23 Harmonic Drive Robot Joint Motor ($126.49)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256813521092070.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "WXS17-80 listing ($128.19); sibling WXS17-30 $123.49, -50 $124.79, -100 $131.39-$197.49"
+        }
+      ],
+      "flags": [
+        "verify_motor_included_vs_gearbox_only_on_sublistings"
+      ],
+      "notes": "Harmonic drive size-17 joint assembly on AliExpress (also offered in -30, -50, -100 ratios).",
+      "field_src": {
+        "ratio": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "hanpose_ig57e76_fh",
+      "vendor": "HANPOSE",
+      "name": "IG57E76-FH (NWMA23)",
+      "gear": "strain_wave",
+      "width_mm": 57.0,
+      "height_mm": 57.0,
+      "L_mm": 143.0,
+      "price_usd": 187.0,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver",
+        "encoder_motor"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256812847908764.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "NWMA23 IG57 Harmonic Drive Closed-Loop Integrated Motor ($187.00; also $219.93 / $276.79 / $315.49)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256808424416420.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "HANPOSE NWMA23 IG57E76-FH ($219.93)"
+        }
+      ],
+      "flags": [
+        "square_housing",
+        "stepper_harmonic_closed_loop"
+      ],
+      "notes": "NEMA 23 closed-loop integrated stepper motor + harmonic reducer (57 mm frame, 143 mm total assembly length, 38 mm output flange); bare non-integrated NWMA23 version at $91.26.",
+      "field_src": {
+        "width_mm": 0,
+        "height_mm": 0,
+        "L_mm": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "nczoboe_gim6010_8",
+      "vendor": "NCZOBOE",
+      "name": "GIM6010-8",
+      "gear": "planetary",
+      "ratio": 8,
+      "T_rated_Nm": 5.0,
+      "price_usd": 193.53,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "integration": [
+        "driver"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256813029383255.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress NCZOBOE p.4: GIM6010-8 Planetary 5 Nm ($193.53)"
+        }
+      ],
+      "flags": [
+        "white_label_steadywin_gim6010_8"
+      ],
+      "notes": "NCZOBOE storefront white-label resale of SteadyWin GIM6010-8 ($193.53 vs $70-$131.99 direct).",
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "nczoboe_j4310_2ec_v1_1",
+      "vendor": "NCZOBOE",
+      "name": "J4310-2EC V1.1",
+      "gear": "planetary",
+      "price_usd": 203.99,
+      "buy": "marketplace",
+      "price_route": "aliexpress",
+      "comm": "CAN",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256812557320858.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress NCZOBOE p.4: J4310-2EC V1.1 dual-encoder actuator ($203.99)"
+        },
+        {
+          "url": "https://www.aliexpress.us/item/3256812563648012.html",
+          "kind": "marketplace",
+          "accessed": "2026-12-04",
+          "note": "AliExpress NCZOBOE p.5 listing ($207.19)"
+        }
+      ],
+      "flags": [
+        "white_label_damiao_dm_j4310_2ec"
+      ],
+      "notes": "NCZOBOE storefront resale of Damiao DM-J4310-2EC V1.1 ($203.99-$207.79 vs $124.99 distributor).",
+      "field_src": {
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "odri_actuator_module_core_v1",
+      "vendor": "ODRI (MPI / NYU)",
+      "country": "DE",
+      "name": "Open Robot Actuator Module Core v1/v1.1",
+      "gear": "other",
+      "ratio": 9,
+      "mass_g": 150.0,
+      "L_mm": null,
+      "T_peak_Nm": 2.5,
+      "I_peak_A": 12.0,
+      "pole_pairs": 12,
+      "integration": [
+        "encoder_motor"
+      ],
+      "buy": "open_source_diy",
+      "price_route": "diy_bom",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/master/mechanics/actuator_module_v1/README.md",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "ODRI Brushless Actuator Module Core v1 spec & BOM (T-Motor Antigravity 4004 300kV + 9:1 dual-stage AT3 belt, Broadcom AEDT-9810-Z00)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/master/mechanics/actuator_module_v1/actuator_module_v1.1.md",
+          "kind": "official",
+          "accessed": "2026-12-04",
+          "note": "ODRI Core v1.1 (PWB Encoders GmbH pre-assembled shaft kit)"
+        }
+      ],
+      "flags": [
+        "dual_stage_timing_belt_qdd",
+        "external_driver_odri_micro_driver_v2",
+        "used_in_solo12_bolt",
+        "peak_duration_unknown",
+        "peak_basis_unknown",
+        "T_peak_2.5Nm_at_12A_short_duration"
+      ],
+      "specs_extra": [
+        {
+          "key": "motor_core",
+          "value": "T-Motor Antigravity 4004 300KV (53 g, OD 45 mm)",
+          "unit": null,
+          "src": 0
+        },
+        {
+          "key": "encoder",
+          "value": "Broadcom AEDT-9810-Z00 (5000 PPR / 20000 CPR)",
+          "unit": null,
+          "src": 0
+        },
+        {
+          "key": "transmission",
+          "value": "Dual-stage 3:1 x 3:1 Conti Synchroflex AT3 timing belt",
+          "unit": null,
+          "src": 0
+        },
+        {
+          "key": "bom_projects",
+          "value": "ODRI Solo-12 (12x), ODRI Bolt (6x)",
+          "unit": null,
+          "src": 0
+        },
+        {
+          "key": "leg_segment_length",
+          "value": 160.0,
+          "unit": "mm",
+          "basis": "Solo-12 / Bolt actuator module shell center-to-center leg length (not axial length)",
+          "src": 0
+        }
+      ],
+      "notes": "Open-source QDD belt-driven module powering ODRI Solo-12 and Bolt; 160 mm leg segment length, 150 g module mass, 2.5 Nm at 12 A.",
+      "field_src": {
+        "ratio": 0,
+        "mass_g": 0,
+        "T_peak_Nm": 0,
+        "I_peak_A": 0,
+        "pole_pairs": 0
+      },
+      "T_peak_duration_s": null
+    },
+    {
+      "id": "damiao_j8009p_2ec",
+      "vendor": "DAMIAO",
+      "name": "DM-J8009P-2EC",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/robertorobotics/Nextis-AIRA-3D/main/hardware/BOM.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Nextis-AIRA-3D BOM (2x, ~$395 USD, 9:1, 20/40 Nm); also AE NCZOBOE $797.55."
+        }
+      ],
+      "notes": "Nextis-AIRA-3D BOM (2x, ~$395 USD, 9:1, 20/40 Nm); also AE NCZOBOE $797.55.",
+      "field_src": {}
+    },
+    {
+      "id": "damiao_j4340p_2ec",
+      "vendor": "DAMIAO",
+      "name": "DM-J4340P-2EC",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/robertorobotics/Nextis-AIRA-3D/main/hardware/BOM.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Nextis-AIRA-3D BOM (2x, ~$175 USD, 40:1, 9/27 Nm) & Seeed reBot-B601-DM ($175 USD)."
+        }
+      ],
+      "notes": "Nextis-AIRA-3D BOM (2x, ~$175 USD, 40:1, 9/27 Nm) & Seeed reBot-B601-DM ($175 USD).",
+      "field_src": {}
+    },
+    {
+      "id": "damiao_j4310_2ec_v11",
+      "vendor": "DAMIAO",
+      "name": "DM-J4310-2EC V1.1",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/robertorobotics/Nextis-AIRA-3D/main/hardware/BOM.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Nextis-AIRA-3D BOM (3x, ~$125 USD, 10:1, 3/7 Nm)."
+        }
+      ],
+      "notes": "Nextis-AIRA-3D BOM (3x, ~$125 USD, 10:1, 3/7 Nm).",
+      "field_src": {}
+    },
+    {
+      "id": "hightorque_robotics_htdw_6056_36_ne",
+      "vendor": "HighTorque Robotics",
+      "name": "HTDW-6056-36-NE",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/hardware/reBot_T701/README.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Seeed reBot-Arm-T701 BOM (J4, 2x, $219 Seeed vs $236 existing); -JC crossed-roller variant $229 (J3, 2x)."
+        }
+      ],
+      "notes": "Seeed reBot-Arm-T701 BOM (J4, 2x, $219 Seeed vs $236 existing); -JC crossed-roller variant $229 (J3, 2x).",
+      "field_src": {}
+    },
+    {
+      "id": "hightorque_htdw_4438_30_ne",
+      "vendor": "HighTorque Robotics",
+      "name": "HTDW-4438-30-NE",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Seeed-Projects/reBot-Arm-T701/main/hardware/reBot_T701/README.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Seeed reBot-Arm-T701 BOM (J7 + Gripper, 4x, $189 Seeed)."
+        }
+      ],
+      "notes": "Seeed reBot-Arm-T701 BOM (J7 + Gripper, 4x, $189 Seeed).",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_edulite05",
+      "vendor": "RobStride",
+      "name": "RobStride EduLite 05",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.aliexpress.us/item/3256810350872680.html",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "AliExpress listing 3256810350872680 quote $68.19 USD (vs $80 official store)."
+        }
+      ],
+      "notes": "AliExpress listing 3256810350872680 quote $68.19 USD (vs $80 official store).",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_04",
+      "vendor": "RobStride",
+      "name": "RobStride 04",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AlessioPagliai/primo/main/bom/bom.csv",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Primo humanoid BOM (6x, 235 EUR net) & actuator-tables.md (~$255 USD, 120 Nm peak, 1.42 kg)."
+        }
+      ],
+      "notes": "Primo humanoid BOM (6x, 235 EUR net) & actuator-tables.md (~$255 USD, 120 Nm peak, 1.42 kg).",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_06",
+      "vendor": "RobStride",
+      "name": "RobStride 06",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AlessioPagliai/primo/main/bom/bom.csv",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Primo humanoid BOM (11x, 200 EUR net, 36 Nm peak, 0.621 kg) & reBot-B601-RS."
+        }
+      ],
+      "notes": "Primo humanoid BOM (11x, 200 EUR net, 36 Nm peak, 0.621 kg) & reBot-B601-RS.",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_03",
+      "vendor": "RobStride",
+      "name": "RobStride 03",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AlessioPagliai/primo/main/bom/bom.csv",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Primo humanoid BOM (3x, 210-214 EUR net) & LeRobot Humanoid bom_buy.csv (4x RS O3)."
+        }
+      ],
+      "notes": "Primo humanoid BOM (3x, 210-214 EUR net) & LeRobot Humanoid bom_buy.csv (4x RS O3).",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_00",
+      "vendor": "RobStride",
+      "name": "RobStride 00",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AlessioPagliai/primo/main/bom/bom.csv",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Primo humanoid BOM (8x, 116 EUR net) & LeRobot Humanoid (2x RS O0) & reBot-B601-RS."
+        }
+      ],
+      "notes": "Primo humanoid BOM (8x, 116 EUR net) & LeRobot Humanoid (2x RS O0) & reBot-B601-RS.",
+      "field_src": {}
+    },
+    {
+      "id": "robstride_05",
+      "vendor": "RobStride",
+      "name": "RobStride 05",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/AlessioPagliai/primo/main/bom/bom.csv",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Primo humanoid BOM (2x, 100 EUR net) & LeRobot Humanoid bom_buy.csv (4x RS O5)."
+        }
+      ],
+      "notes": "Primo humanoid BOM (2x, 100 EUR net) & LeRobot Humanoid bom_buy.csv (4x RS O5).",
+      "field_src": {}
+    },
+    {
+      "id": "unitree_go_m8010_6",
+      "vendor": "Unitree",
+      "name": "GO-M8010-6",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/unitreerobotics/Qmini/main/README.md",
+          "kind": "other",
+          "accessed": "2026-12-04",
+          "note": "Unitree Qmini open-source biped BOM uses 11x Unitree 8010 motors (10 legs + 1 neck expansion)."
+        }
+      ],
+      "notes": "Unitree Qmini open-source biped BOM uses 11x Unitree 8010 motors (10 legs + 1 neck expansion).",
+      "field_src": {}
+    }
+  ]
+}

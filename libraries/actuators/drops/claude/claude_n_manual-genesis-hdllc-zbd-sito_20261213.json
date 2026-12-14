@@ -1,0 +1,1512 @@
+{
+ "drop": "claude_n_manual-genesis-hdllc-zbd-sito_20261213",
+ "author": "claude-subagent",
+ "date": "2026-12-13",
+ "searched": [
+  "web search: Genesis LiveDrive LDD Kt Nm/Arms line-to-line (npat.com.tw, genesisrobotics.com, globalspec snippets)",
+  "web search: npat GENESIS-LDD-1830/1841/1850/1860 Kt, R, Km",
+  "web search: Harmonic Drive RSF Mini RSF-8B/11B torque constant Arms; RSF-17A/20A Kt R inertia; RSF.pdf",
+  "web search: Delta Line DJB 046/057/078/088/110/120 Resistance/Phase, torque constant, inertia (en.delta-line.com, fullingmotor.eu)",
+  "web search: ZBDynamiX ZHA-R / ZPA torque constant, phase resistance, moment of inertia (EN/JA/FR/ES/IT/DE product pages)",
+  "web search: Sito TA-40/52/70/80 inertia, torque constant (sitodrive.com catalog, aifitlab, rcdrone, robotdoo)",
+  "gh search repos/code: LiveDrive, Genesis Robotics LDD, zbdynamix, sitodrive, RSF Mini, DJB, LDD 1841"
+ ],
+ "blocked": [
+  "www.zbdynamix.com (all three catalog PDFs): proxy connect_rejected HTTP 403",
+  "zbdynamix.com: proxy connect_rejected HTTP 403",
+  "www.zbdynamix.com.cn: proxy connect_rejected HTTP 403",
+  "sitodrive.com / www.sitodrive.com: proxy connect_rejected HTTP 403",
+  "www.harmonicdrive.net (RSF Mini.pdf, RSF-Bmini_manual.pdf, RSA-8_RSF-5-IDT_Brochure.pdf): proxy connect_rejected HTTP 403",
+  "legacy.harmonicdrive.net: proxy connect_rejected HTTP 403",
+  "global.harmonicdrive.net: proxy connect_rejected HTTP 403",
+  "harmonicdrive.de: proxy connect_rejected HTTP 403",
+  "pub-mediabox-storage.rxweb-prd.com (Genesis 105922-A PDF): proxy connect_rejected HTTP 403",
+  "npat.com.tw: proxy connect_rejected HTTP 403",
+  "genesisrobotics.com: proxy connect_rejected HTTP 403",
+  "genesismotion.com: proxy connect_rejected HTTP 403",
+  "www.kollmorgen.com (LiveDrive LDD 1840 user manual): proxy connect_rejected HTTP 403",
+  "datasheets.globalspec.com: proxy connect_rejected HTTP 403",
+  "www.fullingmotor.eu: proxy connect_rejected HTTP 403",
+  "www.fullingmotor.com: proxy connect_rejected HTTP 403",
+  "en.delta-line.com: proxy connect_rejected HTTP 403",
+  "lotax.se (Delta Line catalogue): proxy connect_rejected HTTP 403",
+  "aifitlab.com: proxy connect_rejected HTTP 403",
+  "rcdrone.top: proxy connect_rejected HTTP 403",
+  "robotdoo.com: proxy connect_rejected HTTP 403",
+  "www.manualslib.com: proxy connect_rejected HTTP 403",
+  "www.slideshare.net: proxy connect_rejected HTTP 403",
+  "www.scribd.com: proxy connect_rejected HTTP 403",
+  "www.electromate.com: proxy connect_rejected HTTP 403",
+  "therobotreport.com: proxy connect_rejected HTTP 403",
+  "www.digikey.com: proxy connect_rejected HTTP 403",
+  "www.mouser.com: proxy connect_rejected HTTP 403",
+  "www.robotshop.com: proxy connect_rejected HTTP 403",
+  "openelab.io: proxy connect_rejected HTTP 403",
+  "www.directindustry.com: proxy connect_rejected HTTP 403",
+  "www.automate.org: proxy connect_rejected HTTP 403",
+  "github.com/zj-motor/dynamic-robot-joint-actuators: GitHub API 'access not enabled for this session' (403)"
+ ],
+ "leads": [
+  {
+   "name": "Genesis LDD 105922-A maker PDF",
+   "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf",
+   "why_not_ingested": "host blocked; would settle the maker-side Kt basis (site prints unqualified Nm/A that differs from npat's 110 °C A_rms)"
+  },
+  {
+   "name": "Kollmorgen LiveDrive LDD 1840 user manual",
+   "url": "https://www.kollmorgen.com/sites/default/files/LiveDrive-LDD-1840-User-Manual.pdf",
+   "why_not_ingested": "host blocked; sibling model, may define the Kt/R conventions"
+  },
+  {
+   "name": "HD LLC RSF Mini Series catalog (current and 2008/2010 revisions)",
+   "url": "https://www.harmonicdrive.net/_hd/content/catalogs/pdf/rsf-mini-series.pdf",
+   "why_not_ingested": "host blocked; snippets give Kt 0.62/1.1/2.1/0.4/0.66/1.5 Nm/A but never the A rms/A peak qualifier for RSF-8B/11B; one older note says currents are 'driver rated and maximum currents'"
+  },
+  {
+   "name": "harmonicdrive.de RSF mini engineering data 1019818",
+   "url": "https://harmonicdrive.de/fileadmin/user_upload/2015_06_ED_1019818_RSFmini.pdf",
+   "why_not_ingested": "host blocked; HD SE edition likely states Arms basis"
+  },
+  {
+   "name": "HD LLC RSF.pdf / RSF Series Catalog (17A/20A electrical table)",
+   "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF.pdf",
+   "why_not_ingested": "host blocked; Kt, R, max current for RSF-17A/20A not in any snippet"
+  },
+  {
+   "name": "ZBDynamiX Harmonic Joint Actuator Datasheet V260930",
+   "url": "https://www.zbdynamix.com/photo/zbdynamix/document/149412/ZBDynamiX-Harmonic%20Joint%20%20Actuator%20Datasheet_V260930.pdf",
+   "why_not_ingested": "host blocked; ZHA-R rows still lack Kt, R and inertia entirely; product-page snippets show only torque/current/mass"
+  },
+  {
+   "name": "ZBDynamiX ZPA76-15-25-D product page",
+   "url": "https://www.zbdynamix.com/sale-54404749-zbdynamix-zpa76-15-25-d-integrated-planetary-joint-actuator-90-nm-peak-torque-25-1-ratio-od-85-mm.html",
+   "why_not_ingested": "snippet shows J 103.17 kg·mm² next to R 0.87 Ω / Kt 5 Nm/A / L 0.63 mH, which are the ZPA72 row's values, not the ZPA76 row's (1.26 Ω, 3.9 Nm/A, 1.52 mH): page identity unclear, not filed"
+  },
+  {
+   "name": "ZBDynamiX ZPA72/ZPA105/ZPA60-10-39/ZPA43-10-25 inertia",
+   "url": "https://www.zbdynamix.com/photo/zbdynamix/document/153395/ZBDynamiX-Planetry%20Joint%20Actuator%20Datasheet_V261110.pdf",
+   "why_not_ingested": "no indexed snippet carries their inertia; PDF host blocked"
+  },
+  {
+   "name": "Sito TA catalog PDF",
+   "url": "https://sitodrive.com/docs/TA_Actuator_Catelog.pdf",
+   "why_not_ingested": "host blocked; indexed text shows no inertia or Kt rows, so the catalog may not publish them at all"
+  },
+  {
+   "name": "Delta Line DJB 046/057/078/088 electrical rows; DJB catalogue 2025/26",
+   "url": "https://www.delta-line.com/filedw.php?id=2678",
+   "why_not_ingested": "host blocked; snippets give DJB 046/057 Kt 0.94/1.48 Nm/A (no rms/peak qualifier) and no resistance; DJB 078 R 0.55 basis not seen"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "Genesis LDD Kt/R basis",
+    "HD LLC RSF / RSF mini Kt basis + inertia",
+    "Delta Line DJB R/Kt basis",
+    "ZBDynamiX ZHA-R/ZPA Kt, R, inertia",
+    "Sito TA inertia"
+   ],
+   "pages_read": 19,
+   "new_records": 0,
+   "new_fields": 160,
+   "saturated": false,
+   "notes": "Manual hunt, families Genesis LDD (16), HD LLC RSF (16), Delta Line DJB (7), ZBDynamiX ZHA-R (19) + ZPA (11), Sito TA (16). Every maker and distributor host refused (403); all facts are search-snippet reads, flagged snippet_only. Filled: 16 Genesis rows normalized to Kt out_Arms + R LL (Km-enabling); 4 RSF-17A/20A rows J_out + T_max; 2 DJB rows R_basis phase (Kt basis still unstated, no Km); 6 ZPA rows inertia in specs_extra (basis unstated). Not saturated: maker PDFs unread; RSF mini Kt basis, all ZHA-R electricals and Sito inertia remain open."
+  }
+ ],
+ "records": [
+  {
+   "id": "genesis_robotics_ldd_1830a_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1830A-xx7-BA",
+   "Kt_out_NmA": 11.1,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 30.4,
+   "R_basis": "LL",
+   "L_mH": 64.5,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1830/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 2.08,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 20°C', 1830A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 1.41,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 110°C', 1830A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.9,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 11.1 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1830a_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1830A-xx7-NA",
+   "Kt_out_NmA": 11.1,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 30.4,
+   "R_basis": "LL",
+   "L_mH": 64.5,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1830/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 2.08,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 20°C', 1830A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 1.41,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 110°C', 1830A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.9,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 11.1 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1830b_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1830B-xx7-BA",
+   "Kt_out_NmA": 4.95,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 6.89,
+   "R_basis": "LL",
+   "L_mH": 13.9,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1830/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 1.96,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 20°C', 1830B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 1.32,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 110°C', 1830B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 5.8,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 4.95 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1830b_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1830B-xx7-NA",
+   "Kt_out_NmA": 4.95,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 6.89,
+   "R_basis": "LL",
+   "L_mH": 13.9,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1830/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 1.96,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 20°C', 1830B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 1.32,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1830 table 'Km at 110°C', 1830B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 5.8,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 4.95 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1841a_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1841A-xx7-BA",
+   "Kt_out_NmA": 17.3,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 28.8,
+   "R_basis": "LL",
+   "L_mH": 88.4,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1841/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 3.2,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 20°C', 1841A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 2.25,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 110°C', 1841A column",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 2.07,
+     "unit": "A rms",
+     "basis": "npat LDD 1841 table continuous current, 1841A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 16.0,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km; A/B column mapping for 1841 per snippet reading, uncertain",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 17.3 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1841a_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1841A-xx7-NA",
+   "Kt_out_NmA": 17.3,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 28.8,
+   "R_basis": "LL",
+   "L_mH": 88.4,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1841/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 3.2,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 20°C', 1841A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 2.25,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 110°C', 1841A column",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 2.07,
+     "unit": "A rms",
+     "basis": "npat LDD 1841 table continuous current, 1841A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 16.0,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km; A/B column mapping for 1841 per snippet reading, uncertain",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 17.3 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1841b_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1841B-xx7-BA",
+   "Kt_out_NmA": 9.28,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 7.61,
+   "R_basis": "LL",
+   "L_mH": 20.0,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1841/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 3.33,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 20°C', 1841B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 2.35,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 110°C', 1841B column",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 4.04,
+     "unit": "A rms",
+     "basis": "npat LDD 1841 table continuous current, 1841B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.0,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km; A/B column mapping for 1841 per snippet reading, uncertain",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 9.28 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1841b_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1841B-xx7-NA",
+   "Kt_out_NmA": 9.28,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 7.61,
+   "R_basis": "LL",
+   "L_mH": 20.0,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1841/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 3.33,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 20°C', 1841B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 2.35,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1841 table 'Km at 110°C', 1841B column",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 4.04,
+     "unit": "A rms",
+     "basis": "npat LDD 1841 table continuous current, 1841B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.0,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km; A/B column mapping for 1841 per snippet reading, uncertain",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 9.28 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1850a_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1850A-xx7-BA",
+   "Kt_out_NmA": 20.2,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 23.3,
+   "R_basis": "LL",
+   "L_mH": 57.8,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1850/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.06,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1850 table 'Km at 20°C', 1850A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 2.7,
+     "unit": "A rms",
+     "basis": "npat LDD 1850 table continuous current, 1850A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 21.4,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 20.2 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1850a_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1850A-xx7-NA",
+   "Kt_out_NmA": 20.2,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 23.3,
+   "R_basis": "LL",
+   "L_mH": 57.8,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1850/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.06,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1850 table 'Km at 20°C', 1850A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 2.7,
+     "unit": "A rms",
+     "basis": "npat LDD 1850 table continuous current, 1850A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 21.4,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 20.2 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1850b_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1850B-xx7-BA",
+   "Kt_out_NmA": 10.7,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 6.22,
+   "R_basis": "LL",
+   "L_mH": 16.3,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1850/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.17,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1850 table 'Km at 20°C', 1850B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 5.23,
+     "unit": "A rms",
+     "basis": "npat LDD 1850 table continuous current, 1850B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 11.4,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 10.7 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1850b_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1850B-xx7-NA",
+   "Kt_out_NmA": 10.7,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 6.22,
+   "R_basis": "LL",
+   "L_mH": 16.3,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1850/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.17,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1850 table 'Km at 20°C', 1850B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "I_continuous_Arms",
+     "value": 5.23,
+     "unit": "A rms",
+     "basis": "npat LDD 1850 table continuous current, 1850B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 11.4,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 10.7 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column."
+  },
+  {
+   "id": "genesis_robotics_ldd_1860a_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1860A-xx7-BA",
+   "Kt_out_NmA": 21.3,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 18.7,
+   "R_basis": "LL",
+   "L_mH": 46.5,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1860/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.78,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 20°C', 1860A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 3.46,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 110°C', 1860A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 22.2,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 21.3 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column. For LDD 1860 the search snippet confirmed the Kt A_rms row and Km row; the resistance value 18.7 Ω and its line-to-line label come from the row's earlier drop (codex_mass_queue_20261203, same npat page), not re-seen tonight."
+  },
+  {
+   "id": "genesis_robotics_ldd_1860a_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1860A-xx7-NA",
+   "Kt_out_NmA": 21.3,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 18.7,
+   "R_basis": "LL",
+   "L_mH": 46.5,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1860/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.78,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 20°C', 1860A column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 3.46,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 110°C', 1860A column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 22.2,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 21.3 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column. For LDD 1860 the search snippet confirmed the Kt A_rms row and Km row; the resistance value 18.7 Ω and its line-to-line label come from the row's earlier drop (codex_mass_queue_20261203, same npat page), not re-seen tonight."
+  },
+  {
+   "id": "genesis_robotics_ldd_1860b_xx7_ba",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1860B-xx7-BA",
+   "Kt_out_NmA": 9.75,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 4.24,
+   "R_basis": "LL",
+   "L_mH": 10.4,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1860/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.59,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 20°C', 1860B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 3.31,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 110°C', 1860B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.7,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 9.75 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column. For LDD 1860 the search snippet confirmed the Kt A_rms row and Km row; the resistance value 4.24 Ω and its line-to-line label come from the row's earlier drop (codex_mass_queue_20261203, same npat page), not re-seen tonight."
+  },
+  {
+   "id": "genesis_robotics_ldd_1860b_xx7_na",
+   "vendor": "Genesis Robotics",
+   "name": "LDD 1860B-xx7-NA",
+   "Kt_out_NmA": 9.75,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 4.24,
+   "R_basis": "LL",
+   "L_mH": 10.4,
+   "sources": [
+    {
+     "url": "https://npat.com.tw/english/product/genesis-ldd-1860/",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Nippon Pulse Taiwan (Genesis distributor) LDD spec table, read via web-search snippet (host refused direct fetch). Row labels: 'Kt loaded at 110 °C up to continuous current, Nm/A_rms'; 'Resistance line-to-line at 20 °C (± 10 %), Ω'; 'Inductance line-to-line at 20 °C (± 10 %), mH'; 'Km at 20 °C, Nm/√(W)'."
+    },
+    {
+     "url": "https://genesisrobotics.com/products/direct-drive-rotary-motor-housed/ldd",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "Genesis Robotics own LDD page, via web-search snippet: 'Torque Constant' in Nm/A with no rms/peak qualifier."
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "Km_published_20C",
+     "value": 4.59,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 20°C', 1860B column (maker/distributor-published, not derived)",
+     "src": 0
+    },
+    {
+     "key": "Km_published_110C",
+     "value": 3.31,
+     "unit": "N·m/√W",
+     "basis": "npat LDD 1860 table 'Km at 110°C', 1860B column",
+     "src": 0
+    },
+    {
+     "key": "Kt_genesis_site_unqualified",
+     "value": 10.7,
+     "unit": "N·m/A",
+     "basis": "Genesis Robotics LDD page 'Torque Constant', no rms/peak or temperature qualifier; differs from npat 110 °C A_rms value; not used for Km",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "secondary_source:npat.com.tw (Nippon Pulse Taiwan distributor)",
+    "conflict:Kt_maker_site_unqualified_vs_distributor_Arms_110C"
+   ],
+   "notes": "Direct drive (ratio 1), so the motor-shaft Kt is the output Kt: Kt_out_NmA copies the row's existing Kt_motor_NmA 9.75 with the basis the npat table states ('Nm/A_rms', loaded at 110 °C). R_basis LL from the table row label 'Resistance line-to-line at 20°C (± 10 %)'. Brake (BA) and no-brake (NA) share the winding column. For LDD 1860 the search snippet confirmed the Kt A_rms row and Km row; the resistance value 4.24 Ω and its line-to-line label come from the row's earlier drop (codex_mass_queue_20261203, same npat page), not re-seen tonight."
+  },
+  {
+   "id": "harmonic_rsf_17a_50",
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-17A-50",
+   "J_out_kgm2": 0.05,
+   "T_max_Nm": 34,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "HD LLC RSF product page spec table via web-search snippet (host refused direct fetch): 'Moment of Inertia (GD2/4) kg·m² 0.05 0.19 0.1 0.39 0.19 0.77 0.67 2.7' and 'Maximum momentary torque' 34/54 (17A-50/100), 56/82 (20A-50/100); rated torque 9.8/20/19/35 matches the existing rows, confirming column order."
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "RSF catalog note via snippet: 'The moment of inertia is the total of moments of inertia of the motor shaft and HarmonicDrive gear converted into the output shaft side.'"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "T_max_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "J_out_basis",
+     "value": "motor_shaft_plus_gear_reflected_to_output",
+     "basis": "RSF catalog footnote: total of motor shaft and gear inertia converted to the output shaft side (GD²/4)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "peak_basis_momentary_only"
+   ],
+   "notes": "J_out is GD²/4 as printed, kg·m², output-reflected (motor + gear). 'Maximum momentary torque' filed as T_max_Nm per SCHEMA (momentary = one-off); no repeatable start-stop peak seen, T_peak_Nm left null. Kt, R basis not found in any indexed snippet."
+  },
+  {
+   "id": "harmonic_rsf_17a_100",
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-17A-100",
+   "J_out_kgm2": 0.19,
+   "T_max_Nm": 54,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "HD LLC RSF product page spec table via web-search snippet (host refused direct fetch): 'Moment of Inertia (GD2/4) kg·m² 0.05 0.19 0.1 0.39 0.19 0.77 0.67 2.7' and 'Maximum momentary torque' 34/54 (17A-50/100), 56/82 (20A-50/100); rated torque 9.8/20/19/35 matches the existing rows, confirming column order."
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "RSF catalog note via snippet: 'The moment of inertia is the total of moments of inertia of the motor shaft and HarmonicDrive gear converted into the output shaft side.'"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "T_max_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "J_out_basis",
+     "value": "motor_shaft_plus_gear_reflected_to_output",
+     "basis": "RSF catalog footnote: total of motor shaft and gear inertia converted to the output shaft side (GD²/4)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "peak_basis_momentary_only"
+   ],
+   "notes": "J_out is GD²/4 as printed, kg·m², output-reflected (motor + gear). 'Maximum momentary torque' filed as T_max_Nm per SCHEMA (momentary = one-off); no repeatable start-stop peak seen, T_peak_Nm left null. Kt, R basis not found in any indexed snippet."
+  },
+  {
+   "id": "harmonic_rsf_20a_50",
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-20A-50",
+   "J_out_kgm2": 0.1,
+   "T_max_Nm": 56,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "HD LLC RSF product page spec table via web-search snippet (host refused direct fetch): 'Moment of Inertia (GD2/4) kg·m² 0.05 0.19 0.1 0.39 0.19 0.77 0.67 2.7' and 'Maximum momentary torque' 34/54 (17A-50/100), 56/82 (20A-50/100); rated torque 9.8/20/19/35 matches the existing rows, confirming column order."
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "RSF catalog note via snippet: 'The moment of inertia is the total of moments of inertia of the motor shaft and HarmonicDrive gear converted into the output shaft side.'"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "T_max_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "J_out_basis",
+     "value": "motor_shaft_plus_gear_reflected_to_output",
+     "basis": "RSF catalog footnote: total of motor shaft and gear inertia converted to the output shaft side (GD²/4)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "peak_basis_momentary_only"
+   ],
+   "notes": "J_out is GD²/4 as printed, kg·m², output-reflected (motor + gear). 'Maximum momentary torque' filed as T_max_Nm per SCHEMA (momentary = one-off); no repeatable start-stop peak seen, T_peak_Nm left null. Kt, R basis not found in any indexed snippet."
+  },
+  {
+   "id": "harmonic_rsf_20a_100",
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-20A-100",
+   "J_out_kgm2": 0.39,
+   "T_max_Nm": 82,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "HD LLC RSF product page spec table via web-search snippet (host refused direct fetch): 'Moment of Inertia (GD2/4) kg·m² 0.05 0.19 0.1 0.39 0.19 0.77 0.67 2.7' and 'Maximum momentary torque' 34/54 (17A-50/100), 56/82 (20A-50/100); rated torque 9.8/20/19/35 matches the existing rows, confirming column order."
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13",
+     "note": "RSF catalog note via snippet: 'The moment of inertia is the total of moments of inertia of the motor shaft and HarmonicDrive gear converted into the output shaft side.'"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "T_max_Nm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "J_out_basis",
+     "value": "motor_shaft_plus_gear_reflected_to_output",
+     "basis": "RSF catalog footnote: total of motor shaft and gear inertia converted to the output shaft side (GD²/4)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "peak_basis_momentary_only"
+   ],
+   "notes": "J_out is GD²/4 as printed, kg·m², output-reflected (motor + gear). 'Maximum momentary torque' filed as T_max_Nm per SCHEMA (momentary = one-off); no repeatable start-stop peak seen, T_peak_Nm left null. Kt, R basis not found in any indexed snippet."
+  },
+  {
+   "id": "delta_line_djb_110",
+   "vendor": "Delta Line",
+   "name": "DJB 110",
+   "R_ohm": 0.39,
+   "R_basis": "phase",
+   "L_mH": 0.275,
+   "sources": [
+    {
+     "url": "https://en.delta-line.com/cat.pag/dynamic-joint-motor-djb-110-czk569kzpsxzk.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "Delta Line official page for DJB 110 0380 ND1000 CS402, via web-search snippet (host refused direct fetch): 'Resistance/Phase 0,39 Ω', 'Inductance/Phase 275 μH', 'Torque Constant 2,36 Nm/A', 'Back EMF constant 17 V/kRPM', 'No-Load Current 0,6 Arms', 'Peak Current 43 A'."
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 17,
+     "unit": "V/kRPM",
+     "basis": "Delta Line page, motor side, line basis unstated",
+     "src": 0
+    },
+    {
+     "key": "L_basis",
+     "value": "phase",
+     "basis": "page label 'Inductance/Phase'",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "Kt_current_basis_unstated_on_maker_page"
+   ],
+   "notes": "R_basis 'phase' from the page label 'Resistance/Phase'. Kt stays without a current basis: the page prints 'Torque Constant ... Nm/A' with no rms/peak qualifier (other current rows on the same page say Arms), so no Km. A search snippet of the Delta Line catalogue glossary mentions line-to-line resistance in its definitions; not seen in full, so if the builder sees a conflict, the product page label is the quoted source."
+  },
+  {
+   "id": "delta_line_djb_120",
+   "vendor": "Delta Line",
+   "name": "DJB 120",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.211,
+   "sources": [
+    {
+     "url": "https://en.delta-line.com/cat.pag/dynamic-joint-motor-djb-120-czk570kzpsxzk.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "Delta Line official page for DJB 120 0700 ND1000 CS402, via web-search snippet (host refused direct fetch): 'Resistance/Phase 0,16 Ω', 'Inductance/Phase 211 μH', 'Back EMF constant 16,9 V/kRPM', 'No-Load Current 0,7 Arms', 'Peak Current 90 A'."
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 16.9,
+     "unit": "V/kRPM",
+     "basis": "Delta Line page, motor side, line basis unstated",
+     "src": 0
+    },
+    {
+     "key": "L_basis",
+     "value": "phase",
+     "basis": "page label 'Inductance/Phase'",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "Kt_current_basis_unstated_on_maker_page"
+   ],
+   "notes": "R_basis 'phase' from the page label 'Resistance/Phase'. Kt stays without a current basis: the page prints 'Torque Constant ... Nm/A' with no rms/peak qualifier (other current rows on the same page say Arms), so no Km. A search snippet of the Delta Line catalogue glossary mentions line-to-line resistance in its definitions; not seen in full, so if the builder sees a conflict, the product page label is the quoted source."
+  },
+  {
+   "id": "zbdynamix_zpa43_10_40_d_co",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA43-10-40-D-CO",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/japanese/sale-54404714-zbdynamix-zpa43-10-40-d-co-integrated-planetary-joint-actuator-30-nm-peak-torque-40-1-ratio-od57-mm.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 5.581 kg·mm²; same snippet: phase resistance 2.09 Ω, Kt 7.4 Nm/A, 14 pole pairs, L 1.1 mH (all match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 5.581e-06,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 5.581 kg·mm²' with no rotor/output statement; 5.581 kg·mm² × 1e-6 = 5.581e-06 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  },
+  {
+   "id": "zbdynamix_zpa43_15_36_d_co",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA43-15-36-D-CO",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/sale-54404715-zbdynamix-zpa43-15-36-d-co-integrated-planetary-joint-actuator-70-nm-peak-torque-36-1-ratio-od56-mm.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 15.622 kg·mm²; same snippet: Kt 2.93 Nm/A, phase resistance 0.9 Ω, 14 pole pairs (match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 1.5622e-05,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 15.622 kg·mm²' with no rotor/output statement; 15.622 kg·mm² × 1e-6 = 1.5622e-05 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  },
+  {
+   "id": "zbdynamix_zpa60_13_36_d",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA60-13-36-D",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/sale-54404740-zbdynamix-zpa60-13-36-d-integrated-planetary-joint-actuator-50-nm-peak-torque-36-1-ratio-od73-mm.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 17.79 kg·mm²; same snippet: 7 pole pairs, phase resistance 0.62 Ω, L 0.46 mH (match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 1.779e-05,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 17.79 kg·mm²' with no rotor/output statement; 17.79 kg·mm² × 1e-6 = 1.779e-05 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  },
+  {
+   "id": "zbdynamix_zpa81_12_18_d",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA81-12-18-D",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/sale-54404755-zbdynamix-zpa81-12-18-d-integrated-planetary-joint-actuator-90-nm-peak-torque-18-1-ratio-od105-mm.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 43.465 kg·mm²; same snippet: 14 pole pairs, phase resistance 0.282 Ω, L 0.217 mH (match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 4.3465e-05,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 43.465 kg·mm²' with no rotor/output statement; 43.465 kg·mm² × 1e-6 = 4.3465e-05 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  },
+  {
+   "id": "zbdynamix_zpa100_20_10_d",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA100-20-10-D",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/sale-54404757-zbdynamix-zpa100-20-10-d-high-torque-planetary-joint-actuator-170-nm-peak-torque-10-1-reduction-rati.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 12.288 kg·mm²; same snippet: 21 pole pairs, phase resistance 0.208 Ω (match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 1.2288e-05,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 12.288 kg·mm²' with no rotor/output statement; 12.288 kg·mm² × 1e-6 = 1.2288e-05 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown",
+    "conflict:ZPA100_inertia_12.288_vs_226.912_kg_mm2_same_motor_(18x,_not_ratio²)"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  },
+  {
+   "id": "zbdynamix_zpa100_20_18_d",
+   "vendor": "ZBDynamiX",
+   "name": "ZPA100-20-18-D",
+   "sources": [
+    {
+     "url": "https://www.zbdynamix.com/sale-54404764-zbdynamix-zpa100-20-18-d-high-torque-planetary-joint-actuator-for-robotics-300-nm-peak-torque-18-1-r.html",
+     "kind": "official",
+     "accessed": "2026-12-13",
+     "note": "ZBDynamiX product page attribute table via web-search snippet (host refused direct fetch). 'Moment of inertia' 226.912 kg·mm²; same snippet: 21 pole pairs, phase resistance 0.208 Ω (match the row)."
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "moment_of_inertia_basis_unstated",
+     "value": 0.000226912,
+     "unit": "kg·m²",
+     "basis": "page prints 'Moment of inertia 226.912 kg·mm²' with no rotor/output statement; 226.912 kg·mm² × 1e-6 = 0.000226912 kg·m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "inertia_basis_unknown",
+    "conflict:ZPA100_inertia_12.288_vs_226.912_kg_mm2_same_motor_(18x,_not_ratio²)"
+   ],
+   "notes": "Inertia filed only in specs_extra because the page does not say rotor, output or reflected. Torque values untouched."
+  }
+ ]
+}

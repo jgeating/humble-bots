@@ -1,0 +1,23 @@
+{
+  "values": {
+    "half_width_mm": 0.036389,
+    "p_max_MPa": 1399.58,
+    "tau_max_MPa": 420.27,
+    "z_tau_max_mm": 0.028607
+  },
+  "unit": {
+    "half_width_mm": "mm",
+    "p_max_MPa": "MPa",
+    "tau_max_MPa": "MPa",
+    "z_tau_max_mm": "mm"
+  },
+  "method": "Closed-form Hertz line contact (Johnson, Contact Mechanics ch.4): q = F/L = 80 N/mm, R = 1.5 mm (plane R = inf), E* = [2(1-nu^2)/E]^-1 = 115.385 GPa, b = sqrt(4qR/(pi E*)), p0 = 2q/(pi b). Subsurface stresses on the load axis from McEwen's closed form, sigma_y = nu(sigma_x+sigma_z) (plane strain); the largest of the three principal shears (sigma_max - sigma_min)/2 maximised over depth with a bounded scalar optimiser. Second route: the same subsurface field by numerically integrating the Flamant line-load kernel against the elliptical pressure (quad), which agrees to all printed digits. Headline is the closed form.",
+  "wall_s": 0.009,
+  "model": "claude-opus-5-5 (blind subagent of the claude-fable-5.1 orchestrator session)",
+  "convergence": "Closed form; no discretisation. Depth maximisation xatol 1e-10 mm. Flamant-integration route: tau_max 420.2709 MPa at z 0.028607 mm vs closed 420.2709 at 0.028607 (agreement < 1e-6 relative). Ratios: tau_max/p0 = 0.30028, z/b = 0.78615. Surface check: tau(z->0) = 0.200 p0 (involves sigma_y), so the subsurface (sigma_x - sigma_z)/2 maximum governs.",
+  "assumptions": [
+    "2-D plane strain, uniform load along 5 mm length, no end effects or edge crowning",
+    "frictionless, linear elastic, small strain",
+    "'maximum principal shear' = max over principal pairs of (s1-s3)/2 on the load axis (not orthogonal shear tau_xz, which is 0.25 p0 at 0.5 b off-axis)"
+  ]
+}

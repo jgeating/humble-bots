@@ -1,0 +1,4984 @@
+{
+"drop": "claude_c_industrial_servo",
+"author": "claude-subagent",
+"date": "2026-11-26",
+"searched": [
+"docs.hebi.us/hardware.html",
+"docs.hebi.us T-Series and H-Series datasheets",
+"shophebi.com/products.json (Shopify)",
+"emanual.robotis.com DYNAMIXEL-P / -Y / -X pages",
+"robotis.us search pages (prices)",
+"harmonicdrive.net FHA-Mini, FHA-C, SHA-SG pages + FHA-14C/17C drawings",
+"zeroerr.com/rotary_actuators",
+"rcdrone.top and aifitlab.com Shopify JSON (eRob, Feetech)",
+"ZeroErr brochure V1.15 (hannovermesse.de) and 选型手册 V3.3 (zeroerr.cn)",
+"rozum.com RDrive_50-110.pdf",
+"ichome.com RDrive listings",
+"maxon HEJ 70 / HEJ 90 datasheets",
+"Kinova KIMA actuators technical sheet R.05",
+"mybotshop.de Kinova K-75+/K-58 (price on request, no specs)",
+"synapticon.com ACTILINK-JD / -JP pages",
+"catalog.synapticon.com/shop",
+"Spinea catalogue 2021 (diequa.com)",
+"igus.com ReBeL and robolink pages",
+"openelab.io Feetech STS3250",
+"web search: HIWIN DATORKER joint, Sensodrive SensoJoint, Leaderdrive 绿的谐波 integrated joint, Kinova KA-75+/KA-58, Synapticon ACTILINK-S"
+],
+"blocked": [
+"https://www.zero-err.com/en/: HTTP 403",
+"https://en.zeroerr.cn/rotary_actuators/*: per-model spec tables load by JS; static HTML has no numbers (used maker list page + reseller copies)",
+"https://www.robotis.us/dynamixel-p/: HTTP 429 once (store search pages worked later)",
+"https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf: scanned image PDF, no text layer (not OCR'd)",
+"https://zeroerr.cn/d/file/eRob/零差云控选型手册V3.3.pdf: torque tables are outlines/images, not extractable",
+"https://rozum.com/robotic-actuators/: 404"
+],
+"leads": [
+{
+"name": "Harmonic Drive LPA / RSA-8A IDT / FHA-Mini Integrated Drive / SHA with servo drive",
+"url": "https://www.harmonicdrive.net/products/integrated-actuators",
+"why_not_ingested": "time; integrated-drive versions of rows already in; RFQ"
+},
+{
+"name": "Harmonic Drive LA servo linear actuator",
+"url": "https://www.harmonicdrive.net/products/linear-actuators/linear-actuators/la-servo-linear-actuator",
+"why_not_ingested": "linear, out of scope"
+},
+{
+"name": "HEBI R-Series (R8, R25) IP67",
+"url": "https://shophebi.com/products/r-series-actuators",
+"why_not_ingested": "same mechanics as T8/T25 rows; R8 $4,500, R25 $5,500 listed"
+},
+{
+"name": "HEBI H25-140",
+"url": "https://docs.hebi.us/resources/datasheets/H-SeriesDatasheet.pdf",
+"why_not_ingested": "280 Nm peak, out of focus; $10,000"
+},
+{
+"name": "ZeroErr eRob T-series (with torque sensor) and 142I/170I",
+"url": "https://www.zeroerr.com/rotary_actuators",
+"why_not_ingested": "T = I + torque sensor, longer; 142/170 out of focus. AIFITLAB lists eRob70T $1,300 ... eRob142T $1,870 at ratio 100"
+},
+{
+"name": "Kinova Gen2/Gen3 KA-75+, KA-58 actuators",
+"url": "https://www.mybotshop.de/Kinova-Actuator-K-75_1",
+"why_not_ingested": "price on request, no torque/ratio published"
+},
+{
+"name": "Synapticon ACTILINK-JP 25/32, JD 12 DUO",
+"url": "https://www.synapticon.com/en/products/actilink-jp",
+"why_not_ingested": "out of focus (>150 Nm / >110 mm)"
+},
+{
+"name": "Synapticon ACTILINK-S / SC (motor + drive, no gearbox)",
+"url": "https://www.synapticon.com/en/products/actilink-s",
+"why_not_ingested": "integrated servo motor without reducer; belongs in the motor base"
+},
+{
+"name": "HIWIN DATORKER DRA rotary actuator (strain wave + AC servo)",
+"url": "https://www.hiwin.com/wp-content/uploads/Datorker_Strain_Wave_Gear-E-1.pdf",
+"why_not_ingested": "no numbers found in time; RFQ"
+},
+{
+"name": "Sensodrive SensoJoint (Series 3000-7000)",
+"url": "https://www.surgicalroboticstechnology.com/company/sensodrive-gmbh/sensojoints/",
+"why_not_ingested": "only third-party ranges found; official datasheet not located"
+},
+{
+"name": "Leaderdrive 绿的谐波 integrated joint modules",
+"url": "https://www.directindustry.com/prod/leader-harmonious-drive-systems-co-ltd/product-245080-2757766.html",
+"why_not_ingested": "no joint-module datasheet found (reducers only)"
+},
+{
+"name": "igus robolink RL-D-20-A0202 / RL-D-50-A0204 rotary axes with motor (worm gear)",
+"url": "https://www.igus.com/robolink/rotary-axis-with-dc-motor",
+"why_not_ingested": "worm gear; torque not on page; $756.39 / $1,151.06 listed"
+},
+{
+"name": "igus RL-S-17/20 strain-wave joint with NEMA stepper",
+"url": "https://blog.igus.eu/?p=1036",
+"why_not_ingested": "~4-5 Nm max per search summary; datasheet not fetched"
+},
+{
+"name": "Spinea DriveSpin DSF (flat) 050/070/095",
+"url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+"why_not_ingested": "same ratings as DS rows (18/50/85 Nm), shorter: DSF 050 71 mm 1.2 kg"
+},
+{
+"name": "Nidec drive-for-robot joints, Kollmorgen, Nabtesco integrated, Rokae/Rotero joint modules",
+"url": "none found",
+"why_not_ingested": "not searched in depth this pass; no COTS datasheet found"
+},
+{
+"name": "Feetech SM-series brushless and FT-series high-torque servos (SM-120BL, FT1000 ...)",
+"url": "https://aifitlab.com/collections/feetech",
+"why_not_ingested": "outside size focus or PWM-only; prices listed on AIFITLAB"
+},
+{
+"name": "Lynxmotion smart servos",
+"url": "https://www.robotshop.com/collections/lynxmotion",
+"why_not_ingested": "not searched; low-torque"
+}
+],
+"records": [
+{
+"id": "harmonicdrive_fha_8c_50_24v",
+"name": "FHA-8C-50 (24 VDC winding)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": 66,
+"L_mm": 48.5,
+"bore_mm": 6.2,
+"mass_g": 400,
+"T_rated_Nm": null,
+"T_peak_Nm": 3.3,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 120,
+"Kt_out_NmA": 1.3,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_mini_actuators/fha-14c-xxx-us200.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"square_flange",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Housing is a 50 mm square flange with corners cut to the published dia 66 mm (OD_mm = that dia). Max torque as published; Kt is the 24 VDC column, output side, Nm/Arms. Mass = incremental-encoder version. Column mapping A=square, B=dia, F=length, E=hollow bore confirmed against the FHA-14C drawing (75 sq, dia 100, L 66, hollow 13.5). Drive (DDP) sold separately."
+},
+{
+"id": "harmonicdrive_fha_11c_50_24v",
+"name": "FHA-11C-50 (24 VDC winding)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": 80,
+"L_mm": 56,
+"bore_mm": 8,
+"mass_g": 620,
+"T_rated_Nm": null,
+"T_peak_Nm": 8.3,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 120,
+"Kt_out_NmA": 1.3,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_mini_actuators/fha-14c-xxx-us200.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"square_flange",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Housing is a 60 mm square flange with corners cut to the published dia 80 mm (OD_mm = that dia). Max torque as published; Kt is the 24 VDC column, output side, Nm/Arms. Mass = incremental-encoder version. Column mapping A=square, B=dia, F=length, E=hollow bore confirmed against the FHA-14C drawing (75 sq, dia 100, L 66, hollow 13.5). Drive (DDP) sold separately."
+},
+{
+"id": "harmonicdrive_fha_14c_50_24v",
+"name": "FHA-14C-50 (24 VDC winding)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": 100,
+"L_mm": 66,
+"bore_mm": 13.5,
+"mass_g": 1200,
+"T_rated_Nm": null,
+"T_peak_Nm": 18,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 120,
+"Kt_out_NmA": 1.4,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_mini_actuators/fha-14c-xxx-us200.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"square_flange",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Housing is a 75 mm square flange with corners cut to the published dia 100 mm (OD_mm = that dia). Max torque as published; Kt is the 24 VDC column, output side, Nm/Arms. Mass = incremental-encoder version. Column mapping A=square, B=dia, F=length, E=hollow bore confirmed against the FHA-14C drawing (75 sq, dia 100, L 66, hollow 13.5). Drive (DDP) sold separately."
+},
+{
+"id": "harmonicdrive_fha_14c_100_24v",
+"name": "FHA-14C-100 (24 VDC winding)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": 100,
+"L_mm": 66,
+"bore_mm": 13.5,
+"mass_g": 1200,
+"T_rated_Nm": null,
+"T_peak_Nm": 28,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": 2.9,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-mini",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_mini_actuators/fha-14c-xxx-us200.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"square_flange",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Housing is a 75 mm square flange with corners cut to the published dia 100 mm (OD_mm = that dia). Max torque as published; Kt is the 24 VDC column, output side, Nm/Arms. Mass = incremental-encoder version. Column mapping A=square, B=dia, F=length, E=hollow bore confirmed against the FHA-14C drawing (75 sq, dia 100, L 66, hollow 13.5). Drive (DDP) sold separately."
+},
+{
+"id": "harmonicdrive_fha_17c_50",
+"name": "FHA-17C-50",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": null,
+"OD_mm": 128,
+"L_mm": 78,
+"bore_mm": 18,
+"mass_g": 2500,
+"T_rated_Nm": null,
+"T_peak_Nm": 39,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 96,
+"Kt_out_NmA": 21,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0,
+"J_out_kgm2": 0.17,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_actuators/fha-17c.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 1,
+"L_mm": 1,
+"bore_mm": 1,
+"speed_noload_rpm": 0,
+"J_out_kgm2": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"supply_200VAC",
+"speed_is_max_allowable_not_noload",
+"backlash_maker_states_zero",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Kt is the 200 VAC winding, output side, Nm/Arms (100 VAC winding: half). Flange dia 128, body dia 108, L 78 without brake (drawing). J_out = published moment of inertia GD^2/4 at output. 24 VDC FHA-17C spec sheet exists but is a scanned image (not read)."
+},
+{
+"id": "harmonicdrive_fha_17c_100",
+"name": "FHA-17C-100",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": null,
+"OD_mm": 128,
+"L_mm": 78,
+"bore_mm": 18,
+"mass_g": 2500,
+"T_rated_Nm": null,
+"T_peak_Nm": 57,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 48,
+"Kt_out_NmA": 42,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0,
+"J_out_kgm2": 0.67,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.harmonicdrive.net/media/support/caddownloads/dxf/fha_actuators/fha-17c.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 1,
+"L_mm": 1,
+"bore_mm": 1,
+"speed_noload_rpm": 0,
+"J_out_kgm2": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"supply_200VAC",
+"speed_is_max_allowable_not_noload",
+"backlash_maker_states_zero",
+"no_driver_included",
+"T_rated_not_on_page"
+],
+"notes": "Kt is the 200 VAC winding, output side, Nm/Arms (100 VAC winding: half). Flange dia 128, body dia 108, L 78 without brake (drawing). J_out = published moment of inertia GD^2/4 at output. 24 VDC FHA-17C spec sheet exists but is a scanned image (not read)."
+},
+{
+"id": "harmonicdrive_fha_25c_50",
+"name": "FHA-25C-50",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": null,
+"OD_mm": 155,
+"L_mm": 90.5,
+"bore_mm": 32,
+"mass_g": 4000,
+"T_rated_Nm": null,
+"T_peak_Nm": 150,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 90,
+"Kt_out_NmA": 22,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0,
+"J_out_kgm2": 0.81,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/fha-c",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"J_out_kgm2": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"supply_200VAC",
+"speed_is_max_allowable_not_noload",
+"backlash_maker_states_zero",
+"dims_from_page_letter_table",
+"no_driver_included"
+],
+"notes": "Dims from the page's lettered table (E=155 flange, U=90.5 length, J=32 inside dia), mapping checked on the 17C drawing."
+},
+{
+"id": "harmonicdrive_sha20a_51_48v",
+"name": "SHA-20A-51 (48 VDC)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 2000,
+"T_rated_Nm": 16.0,
+"T_peak_Nm": 68,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 63,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"OD_not_on_page",
+"no_driver_included"
+],
+"notes": "SHA-SG low-voltage (48 VDC) table. Max current 14.9 Arms, continuous current 4.7 Arms (size 20) / 8.5 Arms (size 25). Mass without brake. Drive DDP-090-36 separate."
+},
+{
+"id": "harmonicdrive_sha20a_101_48v",
+"name": "SHA-20A-101 (48 VDC)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 2000,
+"T_rated_Nm": 33.4,
+"T_peak_Nm": 107,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 32,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"OD_not_on_page",
+"no_driver_included"
+],
+"notes": "SHA-SG low-voltage (48 VDC) table. Max current 12.0 Arms, continuous current 4.7 Arms (size 20) / 8.5 Arms (size 25). Mass without brake. Drive DDP-090-36 separate."
+},
+{
+"id": "harmonicdrive_sha25a_51_48v",
+"name": "SHA-25A-51 (48 VDC)",
+"vendor": "Harmonic Drive LLC",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 3100,
+"T_rated_Nm": 28,
+"T_peak_Nm": 100,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 75,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"speed_is_max_allowable_not_noload",
+"OD_not_on_page",
+"no_driver_included"
+],
+"notes": "SHA-SG low-voltage (48 VDC) table. Max current 25.5 Arms, continuous current 4.7 Arms (size 20) / 8.5 Arms (size 25). Mass without brake. Drive DDP-090-36 separate."
+},
+{
+"id": "zeroerr_erob70i_100",
+"name": "eRob 70I-100",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 70,
+"L_mm": 71,
+"bore_mm": 18,
+"mass_g": 880,
+"T_rated_Nm": 10,
+"T_peak_Nm": 36,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1150,
+"price_currency_orig": "USD",
+"price_orig": 1150,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/zeroerr-erob-70-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/zeroerr-erob-70-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"ratio": 1,
+"T_rated_Nm": 1,
+"T_peak_Nm": 1,
+"speed_noload_rpm": 1,
+"voltage_V": 1,
+"bore_mm": 1,
+"price_usd": 2
+},
+"flags": [
+"peak_is_start_stop_repeated_peak",
+"price_reseller",
+"per_ratio_table_from_reseller_copy_of_maker_table"
+],
+"notes": "Peak = 'peak torque for start and stop'; permissible max momentary torque 70 Nm. Speed = max output speed. Maker list (OD/L/mass) has no per-ratio table in static HTML; ratio table read from rcdrone.top copy. Price: AIFITLAB (HK, USD) variant 'eRob 70 I (CANopen Without Brake) / 100', cheapest CANopen no-brake; rcdrone.top lists the same variant higher. Brake optional."
+},
+{
+"id": "zeroerr_erob80i_100",
+"name": "eRob 80I-100",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 80,
+"L_mm": 64.2,
+"bore_mm": 18,
+"mass_g": 1090,
+"T_rated_Nm": 31,
+"T_peak_Nm": 70,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1220,
+"price_currency_orig": "USD",
+"price_orig": 1220,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/zeroerr-erob-80-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/zeroerr-erob-80-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"ratio": 1,
+"T_rated_Nm": 1,
+"T_peak_Nm": 1,
+"speed_noload_rpm": 1,
+"voltage_V": 1,
+"bore_mm": 1,
+"price_usd": 2
+},
+"flags": [
+"peak_is_start_stop_repeated_peak",
+"price_reseller",
+"per_ratio_table_from_reseller_copy_of_maker_table",
+"conflict:mass 1.09 kg (maker list) vs 1.03 kg (reseller copy of maker page)"
+],
+"notes": "Peak = 'peak torque for start and stop'; permissible max momentary torque 143 Nm. Speed = max output speed. Maker list (OD/L/mass) has no per-ratio table in static HTML; ratio table read from rcdrone.top copy. Price: AIFITLAB (HK, USD) variant 'eRob 80 I (CANopen Without Brake) / 100', cheapest CANopen no-brake; rcdrone.top lists the same variant higher. Brake optional."
+},
+{
+"id": "zeroerr_erob90i_100",
+"name": "eRob 90I-100",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 90,
+"L_mm": 75.9,
+"bore_mm": 18,
+"mass_g": 1639,
+"T_rated_Nm": 52,
+"T_peak_Nm": 107,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1390,
+"price_currency_orig": "USD",
+"price_orig": 1390,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/zeroerr-erob-90-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/zeroerr-erob-90-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"ratio": 1,
+"T_rated_Nm": 1,
+"T_peak_Nm": 1,
+"speed_noload_rpm": 1,
+"voltage_V": 1,
+"bore_mm": 1,
+"price_usd": 2
+},
+"flags": [
+"peak_is_start_stop_repeated_peak",
+"price_reseller",
+"per_ratio_table_from_reseller_copy_of_maker_table"
+],
+"notes": "Peak = 'peak torque for start and stop'; permissible max momentary torque 191 Nm. Speed = max output speed. Maker list (OD/L/mass) has no per-ratio table in static HTML; ratio table read from rcdrone.top copy. Price: AIFITLAB (HK, USD) variant 'eRob 90 I (CANopen Without Brake) / 100', cheapest CANopen no-brake; rcdrone.top lists the same variant higher. Brake optional."
+},
+{
+"id": "zeroerr_erob110i_100",
+"name": "eRob 110I-100",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 110,
+"L_mm": 80.2,
+"bore_mm": 18,
+"mass_g": 2680,
+"T_rated_Nm": 87,
+"T_peak_Nm": 204,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1450,
+"price_currency_orig": "USD",
+"price_orig": 1450,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/zeroerr-erob-110-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/zeroerr-erob-110-i-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"ratio": 1,
+"T_rated_Nm": 1,
+"T_peak_Nm": 1,
+"speed_noload_rpm": 1,
+"voltage_V": 1,
+"bore_mm": 1,
+"price_usd": 2
+},
+"flags": [
+"peak_is_start_stop_repeated_peak",
+"price_reseller",
+"per_ratio_table_from_reseller_copy_of_maker_table",
+"out_of_focus",
+"conflict:mass 2.68 kg (maker list) vs 2.57 kg (reseller copy); reseller ratio headers read 25-50/25-80/25-100"
+],
+"notes": "Peak = 'peak torque for start and stop'; permissible max momentary torque 369 Nm. Speed = max output speed. Maker list (OD/L/mass) has no per-ratio table in static HTML; ratio table read from rcdrone.top copy. Price: AIFITLAB (HK, USD) variant 'eRob 110 I (CANopen Without Brake) / 100', cheapest CANopen no-brake; rcdrone.top lists the same variant higher. Brake optional."
+},
+{
+"id": "zeroerr_erob70f",
+"name": "eRob 70F (flat)",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 70,
+"L_mm": 51,
+"bore_mm": null,
+"mass_g": 630,
+"T_rated_Nm": null,
+"T_peak_Nm": 19,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1150,
+"price_currency_orig": "USD",
+"price_orig": 1150,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/zeroerr-erob-70f-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.hannovermesse.de/apollo/hannover_messe_2024/obs/Binary/A1338527/Product%20Brochure%20V1.15%20Compressed.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"T_peak_Nm": 2,
+"price_usd": 1
+},
+"flags": [
+"ratio_for_peak_unstated",
+"peak_from_2024_brochure_V1.15",
+"conflict:brochure 2024 lists 60.4 mm / 0.77 kg; 2026 maker list 51 mm / 0.63 kg",
+"price_reseller"
+],
+"notes": "Maker list Max.Torque 35 Nm (momentary, best ratio). Brochure: peak start/stop 19 Nm. Price = ratio-100 CANopen no-brake variant at AIFITLAB."
+},
+{
+"id": "zeroerr_erob80f",
+"name": "eRob 80F (flat)",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 80,
+"L_mm": 57.5,
+"bore_mm": null,
+"mass_g": 890,
+"T_rated_Nm": null,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.zeroerr.com/rotary_actuators",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_start_stop_not_found",
+"price_not_found"
+],
+"notes": "Maker list Max.Torque 71 Nm (permissible momentary, best ratio), 60 rpm. Not entered as T_peak because the other eRob rows use start/stop peak."
+},
+{
+"id": "rozum_rdrive_50",
+"name": "RDrive 50",
+"vendor": "Rozum Robotics",
+"vendor_local": null,
+"country": "BY",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 53,
+"L_mm": 85,
+"bore_mm": 9,
+"mass_g": 600,
+"T_rated_Nm": 11,
+"T_peak_Nm": null,
+"speed_rated_rpm": 55,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.3,
+"J_out_kgm2": null,
+"price_usd": 2399,
+"price_currency_orig": "USD",
+"price_orig": 2399,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://ichome.com/product-detail/rozum-robotics/rdrive-50",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"OD_mm": 0,
+"bore_mm": 0,
+"speed_rated_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1
+},
+"flags": [
+"price_reseller",
+"broker_listing_stock_unverified",
+"peak_blank_in_datasheet"
+],
+"notes": "Harmonic gearhead 100:1, backlash 0.3 arcmin, rated power 65 W, RMS current 1.16 A, RMS peak current 4.5 A (datasheet). Digits in the PDF are CID-encoded; decoded with the PDF's own ToUnicode map. Price from ichome.com electronics broker (qty 1); Rozum itself is RFQ."
+},
+{
+"id": "rozum_rdrive_60",
+"name": "RDrive 60",
+"vendor": "Rozum Robotics",
+"vendor_local": null,
+"country": "BY",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 63,
+"L_mm": 89,
+"bore_mm": 11,
+"mass_g": 900,
+"T_rated_Nm": 39,
+"T_peak_Nm": 54,
+"speed_rated_rpm": 55,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.3,
+"J_out_kgm2": null,
+"price_usd": 2799,
+"price_currency_orig": "USD",
+"price_orig": 2799,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://ichome.com/product-detail/rozum-robotics/rdrive-60",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"OD_mm": 0,
+"bore_mm": 0,
+"speed_rated_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1
+},
+"flags": [
+"price_reseller",
+"broker_listing_stock_unverified",
+"conflict:rozum.com joints page states 0.89 kg / 88 mm length; datasheet 0.9 kg / 89 mm"
+],
+"notes": "Harmonic gearhead 100:1, backlash 0.3 arcmin, rated power 225 W, RMS current 3.1 A, RMS peak current 5.6 A (datasheet). Digits in the PDF are CID-encoded; decoded with the PDF's own ToUnicode map. Price from ichome.com electronics broker (qty 1); Rozum itself is RFQ."
+},
+{
+"id": "rozum_rdrive_70",
+"name": "RDrive 70",
+"vendor": "Rozum Robotics",
+"vendor_local": null,
+"country": "BY",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 73,
+"L_mm": 105,
+"bore_mm": 13,
+"mass_g": 1300,
+"T_rated_Nm": 49,
+"T_peak_Nm": 82,
+"speed_rated_rpm": 30,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.3,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"OD_mm": 0,
+"bore_mm": 0,
+"speed_rated_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0
+},
+"flags": [
+"price_not_found"
+],
+"notes": "Harmonic gearhead 100:1, backlash 0.3 arcmin, rated power 155 W, RMS current 5 A, RMS peak current 9 A (datasheet). Digits in the PDF are CID-encoded; decoded with the PDF's own ToUnicode map. Price from ichome.com electronics broker (qty 1); Rozum itself is RFQ."
+},
+{
+"id": "rozum_rdrive_85",
+"name": "RDrive 85",
+"vendor": "Rozum Robotics",
+"vendor_local": null,
+"country": "BY",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 88,
+"L_mm": 112,
+"bore_mm": 13,
+"mass_g": 2100,
+"T_rated_Nm": 108,
+"T_peak_Nm": 157,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.3,
+"J_out_kgm2": null,
+"price_usd": 3399,
+"price_currency_orig": "USD",
+"price_orig": 3399,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://ichome.com/product-detail/rozum-robotics/rdrive-85",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"OD_mm": 0,
+"bore_mm": 0,
+"speed_rated_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1
+},
+"flags": [
+"price_reseller",
+"broker_listing_stock_unverified"
+],
+"notes": "Harmonic gearhead 100:1, backlash 0.3 arcmin, rated power 450 W, RMS current 8.8 A, RMS peak current 26 A (datasheet). Digits in the PDF are CID-encoded; decoded with the PDF's own ToUnicode map. Price from ichome.com electronics broker (qty 1); Rozum itself is RFQ."
+},
+{
+"id": "rozum_rdrive_110",
+"name": "RDrive 110",
+"vendor": "Rozum Robotics",
+"vendor_local": null,
+"country": "BY",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 115,
+"L_mm": 150,
+"bore_mm": 17,
+"mass_g": 3900,
+"T_rated_Nm": 216,
+"T_peak_Nm": 333,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.3,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"OD_mm": 0,
+"bore_mm": 0,
+"speed_rated_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0
+},
+"flags": [
+"price_not_found",
+"out_of_focus",
+"length_incl_brake"
+],
+"notes": "Harmonic gearhead 100:1, backlash 0.3 arcmin, rated power 680 W, RMS current 9 A, RMS peak current 18 A (datasheet). Digits in the PDF are CID-encoded; decoded with the PDF's own ToUnicode map. Price from ichome.com electronics broker (qty 1); Rozum itself is RFQ."
+},
+{
+"id": "maxon_hej_70_48_60",
+"name": "HEJ 70-48-60",
+"vendor": "maxon",
+"vendor_local": null,
+"country": "CH",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 88,
+"L_mm": 77,
+"bore_mm": null,
+"mass_g": 1040,
+"T_rated_Nm": 27,
+"T_peak_Nm": 63,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 170.0,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": 0.0112,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_70_48_60_rev1.2.pdf?hsLang=en",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"J_out_kgm2": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"gear_type_and_ratio_unstated",
+"peak_duration_1-5s",
+"speed_converted_from_rad_s",
+"backlash_0.5deg_avg_not_entered"
+],
+"notes": "Datasheet rev 1.2, Jun 2026 (preliminary). Peak = max joint torque, actively controlled & repetitive; nominal = indefinite, free air, 2 rad/s. Max joint velocity 17.8 rad/s at 48 V converted to rpm. Mechanical backlash 0.5 deg average (= 30 arcmin; compensator in firmware). Total system loss published per operating point: stall losses at 48 V: 27 Nm -> 48 W, 40 Nm -> 90 W, 60 Nm -> 392 W; 10 rad/s & 50 Nm -> 297 W. Diameter/length 'ca.', excluding connectors."
+},
+{
+"id": "maxon_hej_90_48_140",
+"name": "HEJ 90-48-140",
+"vendor": "maxon",
+"vendor_local": null,
+"country": "CH",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 108,
+"L_mm": 90,
+"bore_mm": null,
+"mass_g": 2006,
+"T_rated_Nm": 75,
+"T_peak_Nm": 140,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 99.3,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": 0.045,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_90_48_140_rev2.3.pdf?hsLang=en",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"J_out_kgm2": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"gear_type_and_ratio_unstated",
+"peak_duration_1-5s",
+"speed_converted_from_rad_s",
+"backlash_0.5deg_avg_not_entered"
+],
+"notes": "Datasheet rev 2.3, Jun 2026. Peak = max joint torque, actively controlled & repetitive; nominal = indefinite, free air, 2 rad/s. Max joint velocity 10.4 rad/s at 48 V converted to rpm. Mechanical backlash 0.5 deg average (= 30 arcmin; compensator in firmware). Total system loss published per operating point: stall losses at 48 V: 30 Nm -> 24 W, 60 Nm -> 92 W, 80 Nm -> 173 W, 140 Nm -> 664 W. Diameter/length 'ca.', excluding connectors."
+},
+{
+"id": "hebi_t5_4",
+"name": "T5-4",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 762.222,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 450,
+"T_rated_Nm": 4,
+"T_peak_Nm": 7,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 32,
+"Kt_out_NmA": 3.1,
+"Kt_basis": "unknown",
+"R_ohm": 10.0,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 3000,
+"price_currency_orig": "USD",
+"price_orig": 3000,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 126 x 74 x 34 mm, 15 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t5_9",
+"name": "T5-9",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 1742.222,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 450,
+"T_rated_Nm": 8,
+"T_peak_Nm": 13,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 14,
+"Kt_out_NmA": 7.1,
+"Kt_basis": "unknown",
+"R_ohm": 10.0,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 3000,
+"price_currency_orig": "USD",
+"price_orig": 3000,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 126 x 74 x 34 mm, 15 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t8_3plus",
+"name": "T8-3+",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 272.222,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 575,
+"T_rated_Nm": 4,
+"T_peak_Nm": 8,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 110,
+"Kt_out_NmA": 1.8,
+"Kt_basis": "unknown",
+"R_ohm": 3.0,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 3500,
+"price_currency_orig": "USD",
+"price_orig": 3500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 126 x 74 x 48 mm, 15 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t8_9plus",
+"name": "T8-9+",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 762.222,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 575,
+"T_rated_Nm": 10,
+"T_peak_Nm": 23,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 39,
+"Kt_out_NmA": 5.1,
+"Kt_basis": "unknown",
+"R_ohm": 3.0,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 3500,
+"price_currency_orig": "USD",
+"price_orig": 3500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 126 x 74 x 48 mm, 15 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t8_16plus",
+"name": "T8-16+",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 1462.222,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 575,
+"T_rated_Nm": 20,
+"T_peak_Nm": 44,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 20,
+"Kt_out_NmA": 9.8,
+"Kt_basis": "unknown",
+"R_ohm": 3.0,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 3500,
+"price_currency_orig": "USD",
+"price_orig": 3500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 126 x 74 x 48 mm, 15 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t25_8",
+"name": "T25-8",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 253.657,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 36,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 1500,
+"T_rated_Nm": 8,
+"T_peak_Nm": 16,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 118,
+"Kt_out_NmA": 1.6,
+"Kt_basis": "unknown",
+"R_ohm": 0.5,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 4500,
+"price_currency_orig": "USD",
+"price_orig": 4500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 170 x 105 x 67 mm, 20 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t25_20",
+"name": "T25-20",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 638.682,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 36,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 1500,
+"T_rated_Nm": 20,
+"T_peak_Nm": 40,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 47,
+"Kt_out_NmA": 4.0,
+"Kt_basis": "unknown",
+"R_ohm": 0.5,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 4500,
+"price_currency_orig": "USD",
+"price_orig": 4500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 170 x 105 x 67 mm, 20 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_t25_40",
+"name": "T25-40",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "other",
+"ratio": 1301.345,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output"
+],
+"voltage_V": 36,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 1500,
+"T_rated_Nm": 40,
+"T_peak_Nm": 80,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 23,
+"Kt_out_NmA": 8.2,
+"Kt_basis": "unknown",
+"R_ohm": 0.5,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 4500,
+"price_currency_orig": "USD",
+"price_orig": 4500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/T-Series+Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/t-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"ratio": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1,
+"price_usd": 2,
+"voltage_V": 1
+},
+"flags": [
+"series_elastic",
+"gear_type_unstated",
+"box_shape_OD_null",
+"Kt_is_approximate_per_maker",
+"backlash_pm0.25deg_not_entered",
+"R_listed_once_per_frame_size"
+],
+"notes": "Datasheet updated 2024-07-25. Box 170 x 105 x 67 mm, 20 mm bore. Kt = 'approximate torque constant' and R = 'motor winding resistance' from docs.hebi.us (basis not stated; Kt appears output-referred). Speed = max speed. Supply 24-48 V DC (T25: 36-48 V); Ethernet over POF. Backlash +/-0.25 deg as published. Same mechanics as legacy X-series."
+},
+{
+"id": "hebi_h25_45",
+"name": "H25-45",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": 20,
+"mass_g": 2900,
+"T_rated_Nm": 45,
+"T_peak_Nm": 90,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 100,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0,
+"J_out_kgm2": null,
+"price_usd": 10000,
+"price_currency_orig": "USD",
+"price_orig": 10000,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/H-SeriesDatasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/h-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"bore_mm": 0,
+"backlash_arcmin": 0,
+"price_usd": 1
+},
+"flags": [
+"box_shape_OD_null",
+"ratio_unstated",
+"backlash_maker_states_none",
+"brake_optional_+500USD"
+],
+"notes": "'Harmonic-type reducer', backlash 'None'. Box 126 x 115 x 114 mm. 24-48 V, cont. current 5 A / peak 10 A at 36 V. $10,000 without brake, $10,500 with."
+},
+{
+"id": "hebi_h25_90",
+"name": "H25-90",
+"vendor": "HEBI Robotics",
+"vendor_local": null,
+"country": "US",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": 20,
+"mass_g": 2900,
+"T_rated_Nm": 90,
+"T_peak_Nm": 180,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 50,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0,
+"J_out_kgm2": null,
+"price_usd": 10000,
+"price_currency_orig": "USD",
+"price_orig": 10000,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://docs.hebi.us/resources/datasheets/H-SeriesDatasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shophebi.com/products/h-series-actuators",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"mass_g": 0,
+"bore_mm": 0,
+"backlash_arcmin": 0,
+"price_usd": 1
+},
+"flags": [
+"box_shape_OD_null",
+"ratio_unstated",
+"backlash_maker_states_none",
+"brake_optional_+500USD"
+],
+"notes": "'Harmonic-type reducer', backlash 'None'. Box 126 x 115 x 114 mm. 24-48 V, cont. current 5 A / peak 10 A at 36 V. $10,000 without brake, $10,500 with."
+},
+{
+"id": "robotis_ph54_200_s500_r",
+"name": "DYNAMIXEL PH54-200-S500-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 501.923,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 855,
+"T_rated_Nm": 44.7,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 33.1,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 3541.89,
+"price_currency_orig": "USD",
+"price_orig": 3541.89,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 13,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/p/ph54-200-s500-r/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ph54",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 1
+},
+"flags": [
+"box_shape_OD_null",
+"gear_type_unstated",
+"peak_from_store_tile_not_emanual",
+"backlash_is_upper_bound",
+"T_max_is_store_stall_figure_not_in_e-manual: ROBOTIS calls it stall torque, defined as maximum momentary; the P-series e-manual table gives only continuous torque (HFB-0267, ANS-7003)"
+],
+"notes": "Box 54 x 126 x 54 mm. T_rated = e-manual continuous torque (calculated from core motor spec). T_peak = 'Torque' on robotis.us tile (no definition). Backlash < 6 arcmin. robotis.us lead time 'Estimated 3-4 Months' (13 wk entered).",
+"T_max_Nm": 73
+},
+{
+"id": "robotis_ph54_100_s500_r",
+"name": "DYNAMIXEL PH54-100-S500-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 501.923,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 740,
+"T_rated_Nm": 25.3,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 33.3,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 3288.89,
+"price_currency_orig": "USD",
+"price_orig": 3288.89,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 13,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/p/ph54-100-s500-r/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ph54",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 1
+},
+"flags": [
+"box_shape_OD_null",
+"gear_type_unstated",
+"peak_from_store_tile_not_emanual",
+"backlash_is_upper_bound",
+"T_max_is_store_stall_figure_not_in_e-manual: ROBOTIS calls it stall torque, defined as maximum momentary; the P-series e-manual table gives only continuous torque (HFB-0267, ANS-7003)"
+],
+"notes": "Box 54 x 108 x 54 mm. T_rated = e-manual continuous torque (calculated from core motor spec). T_peak = 'Torque' on robotis.us tile (no definition). Backlash < 6 arcmin. robotis.us lead time 'Estimated 3-4 Months' (13 wk entered).",
+"T_max_Nm": 67
+},
+{
+"id": "robotis_ph42_020_s300_r",
+"name": "DYNAMIXEL PH42-020-S300-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 303.75,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 340,
+"T_rated_Nm": 5.1,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 32.7,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 1897.39,
+"price_currency_orig": "USD",
+"price_orig": 1897.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 13,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/p/ph42-020-s300-r/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ph42",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 1
+},
+"flags": [
+"box_shape_OD_null",
+"gear_type_unstated",
+"peak_from_store_tile_not_emanual",
+"backlash_is_upper_bound",
+"T_max_is_store_stall_figure_not_in_e-manual: ROBOTIS calls it stall torque, defined as maximum momentary; the P-series e-manual table gives only continuous torque (HFB-0267, ANS-7003)"
+],
+"notes": "Box 42 x 84 x 42 mm. T_rated = e-manual continuous torque (calculated from core motor spec). T_peak = 'Torque' on robotis.us tile (no definition). Backlash < 6 arcmin. robotis.us lead time 'Estimated 3-4 Months' (13 wk entered).",
+"T_max_Nm": 21.5
+},
+{
+"id": "robotis_pm54_060_s250_r",
+"name": "DYNAMIXEL PM54-060-S250-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 251.417,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 855,
+"T_rated_Nm": 10.1,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 33.1,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 2196.39,
+"price_currency_orig": "USD",
+"price_orig": 2196.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 13,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/p/pm54-060-s250-r/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=pm54",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 1
+},
+"flags": [
+"box_shape_OD_null",
+"gear_type_unstated",
+"peak_from_store_tile_not_emanual",
+"backlash_is_upper_bound",
+"T_max_is_store_stall_figure_not_in_e-manual: ROBOTIS calls it stall torque, defined as maximum momentary; the P-series e-manual table gives only continuous torque (HFB-0267, ANS-7003)"
+],
+"notes": "Box 54 x 126 x 54 mm. T_rated = e-manual continuous torque (calculated from core motor spec). T_peak = 'Torque' on robotis.us tile (no definition). Backlash < 6 arcmin. robotis.us lead time 'Estimated 3-4 Months' (13 wk entered).",
+"T_max_Nm": 38
+},
+{
+"id": "robotis_pm42_010_s260_r",
+"name": "DYNAMIXEL PM42-010-S260-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 257.019,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 270,
+"T_rated_Nm": 1.7,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 28.0,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 1092.39,
+"price_currency_orig": "USD",
+"price_orig": 1092.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 13,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/p/pm42-010-s260-r/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=pm42",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 1
+},
+"flags": [
+"box_shape_OD_null",
+"gear_type_unstated",
+"peak_from_store_tile_not_emanual",
+"backlash_is_upper_bound",
+"T_max_is_store_stall_figure_not_in_e-manual: ROBOTIS calls it stall torque, defined as maximum momentary; the P-series e-manual table gives only continuous torque (HFB-0267, ANS-7003)"
+],
+"notes": "Box 42 x 72 x 42 mm. T_rated = e-manual continuous torque (calculated from core motor spec). T_peak = 'Torque' on robotis.us tile (no definition). Backlash < 6 arcmin. robotis.us lead time 'Estimated 3-4 Months' (13 wk entered).",
+"T_max_Nm": 5.7
+},
+{
+"id": "robotis_ym070_210_r051_rh",
+"name": "DYNAMIXEL-Y YM070-210-R051-RH",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "cycloid",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": 70,
+"L_mm": 71.1,
+"bore_mm": 14,
+"mass_g": 790,
+"T_rated_Nm": 8.2,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 111.3,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 3,
+"J_out_kgm2": null,
+"price_usd": 2748.39,
+"price_currency_orig": "USD",
+"price_orig": 2748.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 22,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-r051-rh/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ym070",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/ym080-230-r051-rh",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_y_info.yml: maximumtorque 16.3 N.m, conttorque 8.2 N.m; footnote 2 in _includes/en/dxl/y/specifications_y.md)"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"gear_type_from_robotis_DYD_cycloid_description",
+"T_max_is_Maximum_Torque: e-manual Y-series footnote 2 'maximum instantaneous output'; not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Cycloid reducer (ROBOTIS DYD drive unit; robotis.us product text). Maximum torque per e-manual footnote 2 (short duration). Hollow shaft. Brake variants (A0xx) +$230. robotis.us lead time 'Estimated: 4-6 months' (22 wk entered).",
+"T_max_Nm": 16.3
+},
+{
+"id": "robotis_ym070_210_r099_rh",
+"name": "DYNAMIXEL-Y YM070-210-R099-RH",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "cycloid",
+"ratio": 99,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": 70,
+"L_mm": 71.1,
+"bore_mm": 14,
+"mass_g": 790,
+"T_rated_Nm": 14.6,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 57.3,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 3,
+"J_out_kgm2": null,
+"price_usd": 2748.39,
+"price_currency_orig": "USD",
+"price_orig": 2748.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 22,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/y/ym070-210-r099-rh/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ym070",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/ym080-230-r051-rh",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"gear_type_from_robotis_DYD_cycloid_description",
+"T_max_is_Maximum_Torque: e-manual Y-series footnote 2 'maximum instantaneous output'; not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Cycloid reducer (ROBOTIS DYD drive unit; robotis.us product text). Maximum torque per e-manual footnote 2 (short duration). Hollow shaft. Brake variants (A0xx) +$230. robotis.us lead time 'Estimated: 4-6 months' (22 wk entered).",
+"T_max_Nm": 31.7
+},
+{
+"id": "robotis_ym080_230_r051_rh",
+"name": "DYNAMIXEL-Y YM080-230-R051-RH",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "cycloid",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": 80,
+"L_mm": 78.1,
+"bore_mm": 19,
+"mass_g": 1200,
+"T_rated_Nm": 15.8,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 62.5,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 3,
+"J_out_kgm2": null,
+"price_usd": 3070.39,
+"price_currency_orig": "USD",
+"price_orig": 3070.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 22,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/y/ym080-230-r051-rh/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ym080",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/ym080-230-r051-rh",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"gear_type_from_robotis_DYD_cycloid_description",
+"T_max_is_Maximum_Torque: e-manual Y-series footnote 2 'maximum instantaneous output'; not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Cycloid reducer (ROBOTIS DYD drive unit; robotis.us product text). Maximum torque per e-manual footnote 2 (short duration). Hollow shaft. Brake variants (A0xx) +$230. robotis.us lead time 'Estimated: 4-6 months' (22 wk entered).",
+"T_max_Nm": 31.6
+},
+{
+"id": "robotis_ym080_230_r099_rh",
+"name": "DYNAMIXEL-Y YM080-230-R099-RH",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "cycloid",
+"ratio": 99,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": 80,
+"L_mm": 78.1,
+"bore_mm": 19,
+"mass_g": 1200,
+"T_rated_Nm": 26.0,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 32.2,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 3,
+"J_out_kgm2": null,
+"price_usd": 3070.39,
+"price_currency_orig": "USD",
+"price_orig": 3070.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": 22,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/y/ym080-230-r099-rh/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=ym080",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/ym080-230-r051-rh",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"speed_noload_rpm": 0,
+"backlash_arcmin": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"gear_type_from_robotis_DYD_cycloid_description",
+"T_max_is_Maximum_Torque: e-manual Y-series footnote 2 'maximum instantaneous output'; not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Cycloid reducer (ROBOTIS DYD drive unit; robotis.us product text). Maximum torque per e-manual footnote 2 (short duration). Hollow shaft. Brake variants (A0xx) +$230. robotis.us lead time 'Estimated: 4-6 months' (22 wk entered).",
+"T_max_Nm": 61.4
+},
+{
+"id": "robotis_xm540_w270_r",
+"name": "DYNAMIXEL XM540-W270-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 272.5,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 12,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 165,
+"T_rated_Nm": null,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": 2.409,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 494.39,
+"price_currency_orig": "USD",
+"price_orig": 494.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/x/xm540-w270/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=xm540",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"Kt_from_stall_point",
+"box_shape_OD_null",
+"gear_type_unstated",
+"small_anchor",
+"T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Stall torque at 12 V (4.4 A, 2.409 Nm/A as published in the e-manual). Box 33.5 x 58.5 x 44 mm. -T (TTL) variant is $11.50 cheaper.",
+"T_max_Nm": 10.6
+},
+{
+"id": "robotis_xh540_w270_r",
+"name": "DYNAMIXEL XH540-W270-R",
+"vendor": "ROBOTIS",
+"vendor_local": null,
+"country": "KR",
+"gear": "other",
+"ratio": 272.5,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 12,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 165,
+"T_rated_Nm": null,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 39,
+"Kt_out_NmA": 2.02,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 632.39,
+"price_currency_orig": "USD",
+"price_orig": 632.39,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://emanual.robotis.com/docs/en/dxl/x/xh540-w270/",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.robotis.us/search?q=xh540",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://emanual.robotis.com/",
+"kind": "manual",
+"accessed": "2026-12-07",
+"note": "read via the e-manual's GitHub source ROBOTIS-GIT/emanual (_data/dxl_*_info.yml, _includes/en/dxl/note_performance_graph.md); the cloud run cannot open emanual.robotis.com"
+}
+],
+"field_src": {
+"ratio": 0,
+"Kt_out_NmA": 0,
+"mass_g": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0,
+"price_usd": 1,
+"T_max_Nm": 0
+},
+"flags": [
+"Kt_from_stall_point",
+"box_shape_OD_null",
+"gear_type_unstated",
+"small_anchor",
+"T_max_is_stall_torque: ROBOTIS e-manual defines stall torque as the maximum momentary torque (note_performance_graph); not a repeatable start-stop peak (HFB-0267, ANS-7003)"
+],
+"notes": "Stall torque at 12 V (4.9 A, 2.02 Nm/A as published in the e-manual). Box 33.5 x 58.5 x 44 mm. -T (TTL) variant is $11.50 cheaper.",
+"T_max_Nm": 9.9
+},
+{
+"id": "kinova_kima_act065",
+"name": "KIMA ACT065",
+"vendor": "Kinova",
+"vendor_local": null,
+"country": "CA",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 65,
+"L_mm": 84,
+"bore_mm": null,
+"mass_g": 700,
+"T_rated_Nm": 12,
+"T_peak_Nm": 36,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://cdn.prod.website-files.com/69c3f542a6a406f6fa93f2f4/6a5f6becbb7c3ee2b299f097_9119fa03fd30ad5db78d8aece7e64016_KIMA_Actuators_Technical_Sheet_R.05.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.kinovarobotics.com/medical/actuator-series",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"ratio": 0,
+"mass_g": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"design_estimation_not_measured",
+"mass_is_maximum"
+],
+"notes": "Technical sheet TS-A01000-001 R.05 (2026-07): 'HD gear size equivalent 14', redundant torque sensor, safety brake, EtherCAT/FSoE, 24 or 48 V variants. Speed = max velocity at 48 V. Medical line; price on request."
+},
+{
+"id": "kinova_kima_act080",
+"name": "KIMA ACT080",
+"vendor": "Kinova",
+"vendor_local": null,
+"country": "CA",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 80,
+"L_mm": 95,
+"bore_mm": null,
+"mass_g": 1150,
+"T_rated_Nm": 32,
+"T_peak_Nm": 70,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 45,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://cdn.prod.website-files.com/69c3f542a6a406f6fa93f2f4/6a5f6becbb7c3ee2b299f097_9119fa03fd30ad5db78d8aece7e64016_KIMA_Actuators_Technical_Sheet_R.05.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.kinovarobotics.com/medical/actuator-series",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"ratio": 0,
+"mass_g": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"design_estimation_not_measured",
+"mass_is_maximum"
+],
+"notes": "Technical sheet TS-A01000-001 R.05 (2026-07): 'HD gear size equivalent 17', redundant torque sensor, safety brake, EtherCAT/FSoE, 24 or 48 V variants. Speed = max velocity at 48 V. Medical line; price on request."
+},
+{
+"id": "kinova_kima_act090",
+"name": "KIMA ACT090",
+"vendor": "Kinova",
+"vendor_local": null,
+"country": "CA",
+"gear": "strain_wave",
+"ratio": 100,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 90,
+"L_mm": 101,
+"bore_mm": null,
+"mass_g": 1600,
+"T_rated_Nm": 55,
+"T_peak_Nm": 107,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://cdn.prod.website-files.com/69c3f542a6a406f6fa93f2f4/6a5f6becbb7c3ee2b299f097_9119fa03fd30ad5db78d8aece7e64016_KIMA_Actuators_Technical_Sheet_R.05.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.kinovarobotics.com/medical/actuator-series",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"ratio": 0,
+"mass_g": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"design_estimation_not_measured",
+"mass_is_maximum"
+],
+"notes": "Technical sheet TS-A01000-001 R.05 (2026-07): 'HD gear size equivalent 20', redundant torque sensor, safety brake, EtherCAT/FSoE, 24 or 48 V variants. Speed = max velocity at 48 V. Medical line; price on request."
+},
+{
+"id": "kinova_kima_act110",
+"name": "KIMA ACT110",
+"vendor": "Kinova",
+"vendor_local": null,
+"country": "CA",
+"gear": "strain_wave",
+"ratio": 120,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 110,
+"L_mm": 110,
+"bore_mm": null,
+"mass_g": 2900,
+"T_rated_Nm": 110,
+"T_peak_Nm": 217,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://cdn.prod.website-files.com/69c3f542a6a406f6fa93f2f4/6a5f6becbb7c3ee2b299f097_9119fa03fd30ad5db78d8aece7e64016_KIMA_Actuators_Technical_Sheet_R.05.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.kinovarobotics.com/medical/actuator-series",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"ratio": 0,
+"mass_g": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"speed_noload_rpm": 0,
+"voltage_V": 0
+},
+"flags": [
+"design_estimation_not_measured",
+"mass_is_maximum",
+"values_marked_extrapolated",
+"out_of_focus"
+],
+"notes": "Technical sheet TS-A01000-001 R.05 (2026-07): 'HD gear size equivalent 25', redundant torque sensor, safety brake, EtherCAT/FSoE, 24 or 48 V variants. Speed = max velocity at 48 V. Medical line; price on request."
+},
+{
+"id": "synapticon_actilink_jd_8",
+"name": "ACTILINK-JD 8",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "planetary",
+"ratio": 7.75,
+"integration": [
+"driver",
+"encoder_motor",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 78.5,
+"L_mm": 65.5,
+"bore_mm": null,
+"mass_g": 510,
+"T_rated_Nm": 7,
+"T_peak_Nm": 17,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 22,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jd",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-8-2715",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"qdd_class",
+"conflict:shop page rated torque 6 Nm vs product page continuous 7 Nm"
+],
+"notes": "Single-stage planetary + SOMANET Circulo drive, EtherCAT, STO. Mass/length = single-encoder variant (S1-SS); dual-encoder heavier. Shop lists RFQ only."
+},
+{
+"id": "synapticon_actilink_jd_9",
+"name": "ACTILINK-JD 9",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 88,
+"L_mm": 70.29,
+"bore_mm": null,
+"mass_g": 680,
+"T_rated_Nm": 11,
+"T_peak_Nm": 30,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jd",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-9-2717",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"qdd_class"
+],
+"notes": "Single-stage planetary + SOMANET Circulo drive, EtherCAT, STO. Mass/length = single-encoder variant (S1-SS); dual-encoder heavier. Shop lists RFQ only."
+},
+{
+"id": "synapticon_actilink_jd_10",
+"name": "ACTILINK-JD 10",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 106,
+"L_mm": 72.8,
+"bore_mm": null,
+"mass_g": 1050,
+"T_rated_Nm": 21,
+"T_peak_Nm": 68,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 13,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jd",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-10-2709",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"qdd_class",
+"conflict:shop page 20 / 60 Nm, OD 98 mm vs product page 21 / 68 Nm, OD 106 mm"
+],
+"notes": "Single-stage planetary + SOMANET Circulo drive, EtherCAT, STO. Mass/length = single-encoder variant (S1-SS); dual-encoder heavier. Shop lists RFQ only."
+},
+{
+"id": "synapticon_actilink_jd_12",
+"name": "ACTILINK-JD 12",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 120,
+"L_mm": 72.8,
+"bore_mm": null,
+"mass_g": 1580,
+"T_rated_Nm": 29,
+"T_peak_Nm": 102,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 11,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jd",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-12-2712",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_is_upper_bound",
+"qdd_class",
+"conflict:shop page 40 / 110 Nm vs product page 29 / 102 Nm"
+],
+"notes": "Single-stage planetary + SOMANET Circulo drive, EtherCAT, STO. Mass/length = single-encoder variant (S1-SS); dual-encoder heavier. Shop lists RFQ only."
+},
+{
+"id": "synapticon_actilink_jd_10_duo",
+"name": "ACTILINK-JD 10 DUO",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "planetary",
+"ratio": 19.612,
+"integration": [
+"driver",
+"encoder_motor",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 96,
+"L_mm": 101.3,
+"bore_mm": null,
+"mass_g": 1542,
+"T_rated_Nm": 43,
+"T_peak_Nm": 120,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jd",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0
+},
+"flags": [
+"two_stage_planetary",
+"backlash_not_listed"
+],
+"notes": "AJB-10-120-150. Two-stage planetary."
+},
+{
+"id": "synapticon_actilink_jp_14_101",
+"name": "ACTILINK-JP 14 (101:1)",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 72,
+"L_mm": 117.7,
+"bore_mm": 11,
+"mass_g": 1220,
+"T_rated_Nm": 9.6,
+"T_peak_Nm": 34,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.167,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jp",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jp-circulo-14-6611",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_converted_from_10_arcsec",
+"peak_is_during_acceleration"
+],
+"notes": "Rated torque at 2000 rpm motor speed; peak = 'peak torque during acceleration'. Gear backlash 10 arcsec (converted to arcmin). Mass SS variant. Other ratios 31/51/81/121 on shop. RFQ only."
+},
+{
+"id": "synapticon_actilink_jp_17_101",
+"name": "ACTILINK-JP 17 (101:1)",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 80,
+"L_mm": 128.2,
+"bore_mm": 11,
+"mass_g": 1790,
+"T_rated_Nm": 30,
+"T_peak_Nm": 66,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.167,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jp",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jp-circulo-17-6612",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_converted_from_10_arcsec",
+"peak_is_during_acceleration"
+],
+"notes": "Rated torque at 2000 rpm motor speed; peak = 'peak torque during acceleration'. Gear backlash 10 arcsec (converted to arcmin). Mass SS variant. Other ratios 31/51/81/121 on shop. RFQ only."
+},
+{
+"id": "synapticon_actilink_jp_20_101",
+"name": "ACTILINK-JP 20 (101:1)",
+"vendor": "Synapticon",
+"vendor_local": null,
+"country": "DE",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"brake",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 90,
+"L_mm": 141.0,
+"bore_mm": 11,
+"mass_g": 2290,
+"T_rated_Nm": 50,
+"T_peak_Nm": 102,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": 0.167,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.synapticon.com/en/products/actilink-jp",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://catalog.synapticon.com/shop/actilink-jp-circulo-20-6613",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"bore_mm": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"backlash_converted_from_10_arcsec",
+"peak_is_during_acceleration"
+],
+"notes": "Rated torque at 2000 rpm motor speed; peak = 'peak torque during acceleration'. Gear backlash 10 arcsec (converted to arcmin). Mass SS variant. Other ratios 31/51/81/121 on shop. RFQ only."
+},
+{
+"id": "feetech_sts3215_c018",
+"name": "STS3215-C018 (12 V)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 12,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 55,
+"T_rated_Nm": 0.981,
+"T_peak_Nm": 2.942,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 26,
+"price_currency_orig": "USD",
+"price_orig": 26,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-sts3215-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"voltage_V": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor"
+],
+"notes": "Published in kgf.cm: stall 30, rated 10 (x 0.0980665 -> N.m). Box 45.2 x 24.7 x 35 mm. Price AIFITLAB (HK, USD) variant 'ST-3215-C018(12V30KG)'. TTL bus servo, 12-bit magnetic encoder. Ratio not stated for C018."
+},
+{
+"id": "feetech_sts3250_c002",
+"name": "STS3250-C002 (12 V)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": 345,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 12,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 74.5,
+"T_rated_Nm": 1.569,
+"T_peak_Nm": 4.903,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 75,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 88,
+"price_currency_orig": "USD",
+"price_orig": 88,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-sts3250-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://openelab.io/products/feetech-sts3250-c002-servo-12v",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"voltage_V": 0,
+"speed_noload_rpm": 0,
+"ratio": 1
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor"
+],
+"notes": "Published in kgf.cm: stall 50, rated 16 (x 0.0980665 -> N.m). Box 45.22 x 24.72 x 35 mm. Price AIFITLAB (HK, USD) variant 'ST-3250-C002 Motor (Without Bracket)'. Coreless motor; no-load 0.133 s/60 deg (~75 rpm as restated by OpenELAB). Stall 4.2 A at 12 V. Specs from the C001 column; C002 differs in shaft/bracket."
+},
+{
+"id": "feetech_hl3950_c001",
+"name": "HL-3950-C001 (12 V)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": 345,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 12,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 74.5,
+"T_rated_Nm": 1.226,
+"T_peak_Nm": 4.903,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 75,
+"Kt_out_NmA": 2.04,
+"Kt_basis": "unknown",
+"R_ohm": 1.2,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 85,
+"price_currency_orig": "USD",
+"price_orig": 85,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-hl-3950-c001-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"voltage_V": 0,
+"speed_noload_rpm": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"ratio": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor",
+"Kt_converted_from_kgf_cm_per_A",
+"R_is_DC_terminal_resistance"
+],
+"notes": "Published in kgf.cm: stall 50, rated 12.5 (x 0.0980665 -> N.m). Box 45.22 x 24.72 x 35 mm. Price AIFITLAB (HK, USD) variant 'HL-3950-C001 (12V50KG)'. Rated load 12.5 kgf.cm at 0.6 A; stall 2.4 A. KT 20.8 kgf.cm/A (output side, DC) and terminal resistance 1.2 ohm as published: one of very few cheap servos with both. Constant-torque mode."
+},
+{
+"id": "feetech_sm105b_c002",
+"name": "SM-105B-C002 (24 V brushless)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 200,
+"T_rated_Nm": 4.903,
+"T_peak_Nm": 14.71,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 188,
+"price_currency_orig": "USD",
+"price_orig": 188,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-sm105b-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"voltage_V": 0,
+"speed_noload_rpm": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor",
+"backlash_le_0.5deg_not_entered"
+],
+"notes": "Published in kgf.cm: stall 150, rated 50 (x 0.0980665 -> N.m). Box 58.5 x 33.5 x 44 mm. Price AIFITLAB (HK, USD) variant 'SM-105B-C002 (24V150KG)'. Brushless; backlash <= 0.5 deg; stall current 6.3 A."
+},
+{
+"id": "feetech_sm160b_c001",
+"name": "SM-160B-C001 (24 V brushless)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 211,
+"T_rated_Nm": 3.923,
+"T_peak_Nm": 15.691,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 385,
+"price_currency_orig": "USD",
+"price_orig": 385,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-sm160b-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"voltage_V": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor",
+"backlash_le_0.5deg_not_entered"
+],
+"notes": "Published in kgf.cm: stall 160, rated 40 (x 0.0980665 -> N.m). Box 62 x 34 x 47 mm. Price AIFITLAB (HK, USD) variant 'SM-160B-C001'. 4-pole brushless; backlash <= 0.5 deg; stall 9 A at 24 V; no-load 0.181 s/60 deg."
+},
+{
+"id": "feetech_ap2224_c001",
+"name": "AP-2224-C001 (24 V)",
+"vendor": "Feetech",
+"vendor_local": "飞特",
+"country": "CN",
+"gear": "other",
+"ratio": 290,
+"integration": [
+"driver",
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 6.865,
+"T_peak_Nm": 21.575,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 45,
+"Kt_out_NmA": 3.315,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 325,
+"price_currency_orig": "USD",
+"price_orig": 325,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/feetech-ap-series-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"price_usd": 0,
+"voltage_V": 0,
+"speed_noload_rpm": 0,
+"Kt_out_NmA": 0,
+"ratio": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"torque_converted_from_kgf_cm",
+"box_shape_OD_null",
+"gear_type_unstated_steel_train",
+"price_reseller",
+"small_anchor",
+"Kt_converted_from_kgf_cm_per_A",
+"mass_not_listed",
+"pwm_180deg_servo"
+],
+"notes": "Published in kgf.cm: stall 220, rated 70 (x 0.0980665 -> N.m). Box not listed mm. Price AIFITLAB (HK, USD) variant 'AP-2224-C001 (24V220KG)'. Locked-rotor 220 kgf.cm at 24 V; rated load 70 kgf.cm at 2.0 A; steel gears 1:290; 180 deg PWM servo."
+},
+{
+"id": "igus_rebel_80",
+"name": "ReBeL gearbox size 80",
+"vendor": "igus",
+"vendor_local": null,
+"country": "DE",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"driver",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": 80,
+"L_mm": 60,
+"bore_mm": null,
+"mass_g": 330,
+"T_rated_Nm": 2,
+"T_peak_Nm": 3,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 10,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "official_store",
+"price_date": null,
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.igus.com/info/rebel-gearbox-system",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.igus.com/product/20710",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"speed_noload_rpm": 0
+},
+"flags": [
+"polymer_strain_wave",
+"price_not_captured",
+"conflict:web search summary says igus German page lists other values (size 105: 900 g, 20 Nm max, 70:1); not verified"
+],
+"notes": "Plastic (tribo-polymer) strain-wave gear with integrated BLDC motor, control electronics and absolute encoder; needs a CAN master. Output speed 10 rpm. Life >= 1e6 cycles. Shop page (RL-SE-80-50-0020) price not rendered in fetch."
+},
+{
+"id": "igus_rebel_105",
+"name": "ReBeL gearbox size 105",
+"vendor": "igus",
+"vendor_local": null,
+"country": "DE",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"driver",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": 105,
+"L_mm": 62,
+"bore_mm": null,
+"mass_g": 1000,
+"T_rated_Nm": 10,
+"T_peak_Nm": 12.5,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 10,
+"Kt_out_NmA": null,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": "unknown",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "official_store",
+"price_date": null,
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.igus.com/info/rebel-gearbox-system",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.igus.com/product/20710",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"L_mm": 0,
+"speed_noload_rpm": 0
+},
+"flags": [
+"polymer_strain_wave",
+"price_not_captured",
+"conflict:web search summary says igus German page lists other values (size 105: 900 g, 20 Nm max, 70:1); not verified"
+],
+"notes": "Plastic (tribo-polymer) strain-wave gear with integrated BLDC motor, control electronics and absolute encoder; needs a CAN master. Output speed 10 rpm. Life >= 1e6 cycles. Shop page (RL-SE-80-50-0020) price not rendered in fetch."
+},
+{
+"id": "spinea_drivespin_ds050_63_24v",
+"name": "DriveSpin DS 050-63 (24 VDC)",
+"vendor": "Spinea",
+"vendor_local": null,
+"country": "SK",
+"gear": "cycloid",
+"ratio": 63,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": 99,
+"bore_mm": null,
+"mass_g": 900,
+"T_rated_Nm": 18,
+"T_peak_Nm": 36,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.032,
+"Kt_basis": "motor",
+"R_ohm": 0.2,
+"R_basis": "LL",
+"backlash_arcmin": 1.5,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"backlash_arcmin": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"voltage_V": 0
+},
+"flags": [
+"peak_is_acceleration_braking_torque",
+"backlash_is_lost_motion_upper_bound",
+"Kt_motor_side_Nm_per_Arms",
+"OD_not_in_text",
+"no_driver_included",
+"gear_twinspin_cycloid_family",
+"catalogue_2021_via_distributor"
+],
+"notes": "TwinSpin bearing-reducer actuator (catalogue 2021, distributor-hosted copy). T_peak = acceleration/braking output torque. Kt is the 24 VDC motor torque constant (motor side, Nm/Arms); R = terminal resistance line-line. Mass/length = resolver, no brake. Also 320/560 VDC windings."
+},
+{
+"id": "spinea_drivespin_ds070_75_24v",
+"name": "DriveSpin DS 070-75 (24 VDC)",
+"vendor": "Spinea",
+"vendor_local": null,
+"country": "SK",
+"gear": "cycloid",
+"ratio": 75,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": 115,
+"bore_mm": null,
+"mass_g": 2300,
+"T_rated_Nm": 50,
+"T_peak_Nm": 100,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.0677,
+"Kt_basis": "motor",
+"R_ohm": 0.13,
+"R_basis": "LL",
+"backlash_arcmin": 1.5,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"backlash_arcmin": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"voltage_V": 0
+},
+"flags": [
+"peak_is_acceleration_braking_torque",
+"backlash_is_lost_motion_upper_bound",
+"Kt_motor_side_Nm_per_Arms",
+"OD_not_in_text",
+"no_driver_included",
+"gear_twinspin_cycloid_family",
+"catalogue_2021_via_distributor"
+],
+"notes": "TwinSpin bearing-reducer actuator (catalogue 2021, distributor-hosted copy). T_peak = acceleration/braking output torque. Kt is the 24 VDC motor torque constant (motor side, Nm/Arms); R = terminal resistance line-line. Mass/length = resolver, no brake. Also 320/560 VDC windings."
+},
+{
+"id": "spinea_drivespin_ds095_73_24v",
+"name": "DriveSpin DS 095-73 (24 VDC)",
+"vendor": "Spinea",
+"vendor_local": null,
+"country": "SK",
+"gear": "cycloid",
+"ratio": 73,
+"integration": [
+"encoder_motor"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": 118,
+"bore_mm": null,
+"mass_g": 4900,
+"T_rated_Nm": 85,
+"T_peak_Nm": 170,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.052,
+"Kt_basis": "motor",
+"R_ohm": 0.052,
+"R_basis": "LL",
+"backlash_arcmin": 1.0,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": "rfq",
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.diequa.com/wp-content/uploads/2021/10/Catalogue-SPINEA-2021.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"backlash_arcmin": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"mass_g": 0,
+"L_mm": 0,
+"voltage_V": 0
+},
+"flags": [
+"peak_is_acceleration_braking_torque",
+"backlash_is_lost_motion_upper_bound",
+"Kt_motor_side_Nm_per_Arms",
+"OD_not_in_text",
+"no_driver_included",
+"gear_twinspin_cycloid_family",
+"catalogue_2021_via_distributor"
+],
+"notes": "TwinSpin bearing-reducer actuator (catalogue 2021, distributor-hosted copy). T_peak = acceleration/braking output torque. Kt is the 24 VDC motor torque constant (motor side, Nm/Arms); R = terminal resistance line-line. Mass/length = resolver, no brake. Also 320/560 VDC windings."
+}
+]
+}

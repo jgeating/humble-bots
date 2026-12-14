@@ -1,0 +1,3544 @@
+{
+  "drop": "20261206_gemini_ans1010_tradeshows_procurement_reconcile",
+  "author": "gemini",
+  "date": "2026-12-06",
+  "note": "ANS-1010 items #1-#4: BonSystems BCSA 070 verification + KO T_max_Nm + FA60 motor datasheet, ECOME reconciliation, trade-shows (WRC 2026 Zhuoyu 24 SKUs / SEENPIN 4 SKUs / Zhidongli T_max_Nm; CIIF 2026 RS2026 directory + TC Drive HarmoCore T_max_Nm & new 14X(H)/14B(H)/11B SKUs; iREX 2025 403 block + Nidec/NSK notes), and public-procurement (HIT DM-J3507-2EC qty 80 @ CNY 536.75; UToronto XL430-W250-T $23.90; NJUST/Fudan/BUAA/NIT/HUAT/Uniroma1 leads).",
+  "coverage": [
+    {
+      "space": "completeness",
+      "queries": [
+        "direct fetch: https://www.siggear.cn/product/428.html & 341.html & 400.html & 407.html & Catalog-of-SigGear.pdf & GitHub cpm80-25/datasheet.md & performance-test-data.md",
+        "direct fetch: https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/ & bonsystems.com KO page & EN/KO 2026-09-15 catalogs & NURIROBOT FA60 PDF",
+        "direct fetch: https://openelab.io/cart.js & openelab.io/pages/payment-information & openelab.com/cart.js & myactuator.us/rmd-x8-p20-150-e-03 PDF"
+      ],
+      "pages_read": 17,
+      "new_records": 0,
+      "new_fields": 49,
+      "saturated": false,
+      "notes": "NOT saturated: fixed SigGear R_ohm (224/240 uOhm -> null with verbatim specs_extra) in prior drops, verified BonSystems 070 + FA60 motor specs + KO T_max_Nm, and reconciled ECOME currency/gear/white_label."
+    },
+    {
+      "space": "trade-shows",
+      "queries": [
+        "direct fetch: https://www.worldrobotconference.com/expo/ (314 exhibitors) & 21 company pages & 16 brochure PDFs (Zhuoyu A775.pdf, SEENPIN c193d7.pdf, Zhidongli A809.pdf, Dongyi A077.pdf, Motorevo A108.pdf, Giant Crab A042.pdf, Kaite A724.pdf)",
+        "direct api/pdf fetch: https://api.ciif-expo.com/gbh-portal/webDownload/webExhibitDataDownload -> RS2026——展商名录.pdf (7 pages) + 7.1H-终版.pdf + 8.1H-终版.pdf + tc-drive.com HarmoCore 2026-10-07 PDF",
+        "irex 2025 check: irex.nikkan.co.jp/booth/exhibitor/ & /online/ & /datas/news/*.pdf (403 Forbidden), one.nidec.com/irex2025_report, nsk.com iREX 2025 release"
+      ],
+      "pages_read": 45,
+      "new_records": 31,
+      "new_fields": 268,
+      "saturated": false,
+      "notes": "NOT saturated: added 24 Joy-Motion (Suzhou Zhuoyu) JRM-A/C/finger SKUs, 4 SEENPIN XG SKUs, 3 TC Drive HarmoCore SKUs + 11 T_max_Nm updates, and 5 Zhidongli T_max_Nm updates; irex.nikkan.co.jp remains 403-blocked and CIIF 2026 zero-row exhibitors (e.g. Ruchuan, Boyin, Zhetron, Huilun) lack public multi-spec PDFs."
+    },
+    {
+      "space": "public-procurement",
+      "queries": [
+        "direct fetch: HIT HITZG-20262555 (DM-J3507-2EC 80 units) & NJUST ZZ0079-G26HC0286 (encos 10020-P2-24 3-motor bundles) & Fudan KYJX2024082801 & BUAA 62030/54366/46618/53646 & HUAT 1505/2263",
+        "pdf fetch: UToronto SuMI paper BOM PDF (XL430-W250-T) & NIT Tiruchirappalli CAPEX PDF (AK80-9) & Sapienza Uniroma1 Determina 240/2024 PDF",
+        "search_web university tender PDFs (DM-J, RMD-X, AK80, GO-M8010, Dynamixel)"
+      ],
+      "pages_read": 15,
+      "new_records": 0,
+      "new_fields": 6,
+      "saturated": false,
+      "notes": "NOT saturated: ingested HIT DM-J3507-2EC bulk award (qty 80 @ CNY 536.75) and UToronto XL430-W250-T BOM price ($23.90); NJUST/Fudan bundles, BUAA Marvin 24-unit award (CNY 7,924/unit across undisclosed axis mix), NIT AK80-9 pre-award RFP, and bare-motor HUAT exclusions documented as closed leads."
+    }
+  ],
+  "blocked": [
+    {
+      "host": "openelab.io/products/* & openelab.com/products/*",
+      "kind": "http_429",
+      "note": "Shopify product pages, .js, .json, /collections/joint-motor, and /search?q=ECOME returned HTTP 429; /cart.js and /pages/payment-information returned 200 OK."
+    },
+    {
+      "host": "www.myactuator.cn/RMDXV3xilie/*",
+      "kind": "connection_closed",
+      "note": "Curl returned HTTP 000 on mainland myactuator.cn pages; myactuator.us and cdn.sanity.io Spec PDF V1.0 (2026-08-08) returned 200 OK."
+    },
+    {
+      "host": "irex.nikkan.co.jp",
+      "kind": "http_403",
+      "note": "Exhibitor directory (/booth/exhibitor/), online list (/online/), webinars, and Post-Show Report PDF (/datas/news/...pdf) all returned 403 Forbidden."
+    },
+    {
+      "host": "www.ciif-expo.com/exhibitor/",
+      "kind": "timeout",
+      "note": "Timed out directly; official api.ciif-expo.com/gbh-portal/webDownload/webExhibitDataDownload returned 200 OK with RS2026——展商名录.pdf (7 pages) and 7.1H/8.1H final floorplan PDFs."
+    }
+  ],
+  "leads": [
+    {
+      "name": "CLOSED: Nanjing Univ. of Science & Tech ZZ0079-G26HC0286 (encos 10020-P2-24 three-motor module)",
+      "url": "http://zbpt.njust.edu.cn/cjgg/44107.jhtml",
+      "status": "closed_bundle",
+      "why_not_ingested_price": "2026-07-28 award for 4 three-motor module sets ('高精度机器人电机三联模组', encos 10020-P2-24) at CNY 100,000/set (CNY 400,000 total); multi-actuator assembly pricing not attributable to 1 bare actuator."
+    },
+    {
+      "name": "CLOSED: Fudan University KYJX2024082801 humanoid lower-limb joint motor",
+      "url": "https://cz.fudan.edu.cn/fudanstatic/zbgghw/20240830/2272.html",
+      "status": "closed_bundle",
+      "why_not_ingested_price": "2024-08-30 award to 杭州锐欧朴科技有限公司 for CNY 594,000 lacks unit count and SKU breakdown."
+    },
+    {
+      "name": "CLOSED: BUAA 62030.htm Tianji Marvin 24 joint actuators",
+      "url": "https://zbcg.buaa.edu.cn/info/1048/62030.htm",
+      "status": "closed_bundle",
+      "why_not_ingested_price": "Verified 24 units / CNY 190,176 (= CNY 7,924 avg) mixed across Tianji Marvin-14/17/20/25 sizes without per-SKU split; remaining BUAA notices (46618/53646/54366/.vsb PDFs) are torque-motor/aluminum-honeycomb exclusions."
+    },
+    {
+      "name": "CLOSED: HUAT HCG20250082 & HCG20260200 + Uniroma1 Rep.240/2024 + LZPU + WHUT",
+      "url": "https://cgxt.huat.edu.cn/jgjjcg/2263.chtml",
+      "status": "closed_non_actuator",
+      "why_not_ingested_price": "HUAT awards cover bare torque motors (SENYD SYD-CM-10429-B, Yujie CTSM106-30A35-A) without gearbox; Uniroma1 PDF covers spherical drone kit; LZPU/WHUT cover test bench / quadruped robot requirements without per-joint SKU awards."
+    },
+    {
+      "name": "OPEN: NIT Tiruchirappalli CAPEX tender NITT/F.NO:013/CAPEX(OH-35)/2026-27/ICE (CubeMars AK80-9 x2)",
+      "url": "https://www.tenderfiles.com/tenderdocuments/92026/3/589743e0-e98b-4043-ac94-4bcd0f78702c?FileName=tender.pdf",
+      "status": "open_lead",
+      "why_not_ingested_price": "2026-09-03 tender PDF requests 2x CubeMars AK80-9 + CAN shield; award price bid not yet published on eprocure.gov.in."
+    },
+    {
+      "name": "CLOSED: WRC 2026 non-rotary-actuator & covered-family brochures",
+      "url": "https://www.worldrobotconference.com/expo/",
+      "status": "closed_verified",
+      "why_not_ingested": "Verified Fanzhou (869, reducers), Sanxie (643, frameless motors), Qingzhuo (806, digital hydraulics), Caiyi (820, brakes), Xingyuan (831, reseller), Jiuyueba (888, roller screws), Xuanji (795, quadrupeds), Chaowei (877, humanoid), Kefeng (633, roller screws/overview), Huilun (408/191/192, marketing specs without fixed SKUs); PHYBOT PhyArc 47-150 (475/A077.pdf) & JUXIE CE-RB (A042.pdf) already ingested in registry; Aerospace Kaite (845/A724.pdf) LJJM family already in registry."
+    },
+    {
+      "name": "CLOSED: CIIF 2026 & iREX 2025 overview captures",
+      "url": "https://one.nidec.com/irex2025_report",
+      "status": "closed_verified",
+      "why_not_ingested": "Nidec iREX 2025 (E5-27) showcased bare reducers (KINEX, FLEXWAVE, ABLE); NSK iREX 2025 rotary actuators & bilateral gear are unprinted prototype announcements; CIIF 2026 Welling (8.1H-E175) & Liangzhi (8.1H-F132) & Huayan (8.1H-C190) showcase highlights logged with RS2026 directory."
+    }
+  ],
+  "records": [
+    {
+      "vendor": "BonSystems",
+      "name": "BCSA 070-019-I",
+      "gear": "cycloid",
+      "sources": [
+        {
+          "url": "https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI English selection table (Rev 2026-02-05)"
+        },
+        {
+          "url": "https://bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI Korean table printing '순간 최대 토크(Nm)'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1CpM6f1RcQmZOYuhhoDwxWVifqrROgsZD/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems EN catalog PDF p.5 (Spec Update 2026-09-15)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1iIVy7G67RCMvCzoMcwY1ZDLnr677xHOv/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems KO catalog PDF p.5 (사양 업데이트 일자 2026-09-15): '순간 최대 토크'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1eXzmCy_qpTfryfZoTD62Dc_6yNDrgQCE/view?usp=sharing",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems linked 'BCSA V4 070 Motor' datasheet: NURIROBOT FA60 frameless motor (28 poles, 900 mOhm L-L, 877.5 uH L-L, Kt=0.1 Nm/A, Kv=105.5 RPM/V, J=33.05 g.cm2, 190 W @ 48 V)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "speed_rated_rpm": 0,
+        "T_rated_Nm": 0,
+        "backlash_arcmin": 0,
+        "T_max_Nm": 1,
+        "R_ohm": 4,
+        "L_mH": 4,
+        "Kt_motor_NmA": 4,
+        "Kv_rpm_per_V": 4,
+        "pole_pairs": 4,
+        "J_rotor_kgm2": 4,
+        "temp_max_C": 4,
+        "temp_ambient_max_C": 4
+      },
+      "ratio": 19,
+      "OD_mm": 70,
+      "L_mm": 50,
+      "mass_g": 680,
+      "voltage_V": 48,
+      "I_rated_A": 5.6,
+      "I_peak_A": 16.8,
+      "speed_rated_rpm": 168,
+      "T_rated_Nm": 7,
+      "T_peak_Nm": null,
+      "T_max_Nm": 20,
+      "backlash_arcmin": 10,
+      "R_ohm": 0.9,
+      "R_basis": "LL",
+      "L_mH": 0.8775,
+      "Kt_motor_NmA": 0.1,
+      "Kv_rpm_per_V": 105.5,
+      "pole_pairs": 14,
+      "J_rotor_kgm2": 3.305e-06,
+      "J_basis": "motor",
+      "temp_max_C": 220,
+      "temp_ambient_max_C": 85,
+      "flags": [
+        "KO_instantaneous_torque_sungan_choedae_to_T_max_Nm",
+        "chatgpt_T_peak_Nm_should_migrate_to_T_max_Nm_per_HFB_0267"
+      ],
+      "notes": "All numeric values in ChatGPT's BCSA 070-019-I row match BonSystems EN/KO tables and 2026-09-15 catalogs verbatim. KO page and KO catalog label 20 Nm as '순간 최대 토크(Nm)' (instantaneous maximum torque -> T_max_Nm under HFB-0267; EN translates 'Peak Torque(Nm)' without duty). Linked 'BCSA V4 070 Motor' Drive PDF (NURIROBOT FA60) adds motor electrical/thermal fields (900 mOhm L-L, 877.5 uH L-L, Kt 0.1 Nm/A, Kv 105.5 RPM/V, 28 poles, J=33.05 g.cm2, 220 C winding limit).",
+      "specs_extra": [
+        {
+          "key": "motor_output_power_48V_W",
+          "value": 190,
+          "unit": "W",
+          "basis": "Linked NURIROBOT FA60 motor-only output power at 48 V, 3190 rpm",
+          "src": 4
+        },
+        {
+          "key": "motor_noload_speed_48V_rpm",
+          "value": 5064,
+          "unit": "rpm",
+          "basis": "Linked FA60 motor-only no-load speed at 48 V",
+          "src": 4
+        },
+        {
+          "key": "motor_mass_g",
+          "value": 159,
+          "unit": "g",
+          "basis": "Linked FA60 frameless motor bare mass",
+          "src": 4
+        }
+      ]
+    },
+    {
+      "vendor": "BonSystems",
+      "name": "BCSA 070-029-I",
+      "gear": "cycloid",
+      "sources": [
+        {
+          "url": "https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI English selection table (Rev 2026-02-05)"
+        },
+        {
+          "url": "https://bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI Korean table printing '순간 최대 토크(Nm)'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1CpM6f1RcQmZOYuhhoDwxWVifqrROgsZD/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems EN catalog PDF p.5 (Spec Update 2026-09-15)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1iIVy7G67RCMvCzoMcwY1ZDLnr677xHOv/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems KO catalog PDF p.5 (사양 업데이트 일자 2026-09-15): '순간 최대 토크'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1eXzmCy_qpTfryfZoTD62Dc_6yNDrgQCE/view?usp=sharing",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems linked 'BCSA V4 070 Motor' datasheet: NURIROBOT FA60 frameless motor (28 poles, 900 mOhm L-L, 877.5 uH L-L, Kt=0.1 Nm/A, Kv=105.5 RPM/V, J=33.05 g.cm2, 190 W @ 48 V)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "speed_rated_rpm": 0,
+        "T_rated_Nm": 0,
+        "backlash_arcmin": 0,
+        "T_max_Nm": 1,
+        "R_ohm": 4,
+        "L_mH": 4,
+        "Kt_motor_NmA": 4,
+        "Kv_rpm_per_V": 4,
+        "pole_pairs": 4,
+        "J_rotor_kgm2": 4,
+        "temp_max_C": 4,
+        "temp_ambient_max_C": 4
+      },
+      "ratio": 29,
+      "OD_mm": 70,
+      "L_mm": 50,
+      "mass_g": 680,
+      "voltage_V": 48,
+      "I_rated_A": 5.6,
+      "I_peak_A": 16.8,
+      "speed_rated_rpm": 110,
+      "T_rated_Nm": 10,
+      "T_peak_Nm": null,
+      "T_max_Nm": 29,
+      "backlash_arcmin": 10,
+      "R_ohm": 0.9,
+      "R_basis": "LL",
+      "L_mH": 0.8775,
+      "Kt_motor_NmA": 0.1,
+      "Kv_rpm_per_V": 105.5,
+      "pole_pairs": 14,
+      "J_rotor_kgm2": 3.305e-06,
+      "J_basis": "motor",
+      "temp_max_C": 220,
+      "temp_ambient_max_C": 85,
+      "flags": [
+        "KO_instantaneous_torque_sungan_choedae_to_T_max_Nm",
+        "chatgpt_T_peak_Nm_should_migrate_to_T_max_Nm_per_HFB_0267"
+      ],
+      "notes": "All numeric values in ChatGPT's BCSA 070-029-I row match BonSystems EN/KO tables and 2026-09-15 catalogs verbatim. KO page and KO catalog label 29 Nm as '순간 최대 토크(Nm)' (instantaneous maximum torque -> T_max_Nm under HFB-0267; EN translates 'Peak Torque(Nm)' without duty). Linked 'BCSA V4 070 Motor' Drive PDF (NURIROBOT FA60) adds motor electrical/thermal fields (900 mOhm L-L, 877.5 uH L-L, Kt 0.1 Nm/A, Kv 105.5 RPM/V, 28 poles, J=33.05 g.cm2, 220 C winding limit).",
+      "specs_extra": [
+        {
+          "key": "motor_output_power_48V_W",
+          "value": 190,
+          "unit": "W",
+          "basis": "Linked NURIROBOT FA60 motor-only output power at 48 V, 3190 rpm",
+          "src": 4
+        },
+        {
+          "key": "motor_noload_speed_48V_rpm",
+          "value": 5064,
+          "unit": "rpm",
+          "basis": "Linked FA60 motor-only no-load speed at 48 V",
+          "src": 4
+        },
+        {
+          "key": "motor_mass_g",
+          "value": 159,
+          "unit": "g",
+          "basis": "Linked FA60 frameless motor bare mass",
+          "src": 4
+        }
+      ]
+    },
+    {
+      "vendor": "BonSystems",
+      "name": "BCSA 070-039-I",
+      "gear": "cycloid",
+      "sources": [
+        {
+          "url": "https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI English selection table (Rev 2026-02-05)"
+        },
+        {
+          "url": "https://bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI Korean table printing '순간 최대 토크(Nm)'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1CpM6f1RcQmZOYuhhoDwxWVifqrROgsZD/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems EN catalog PDF p.5 (Spec Update 2026-09-15)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1iIVy7G67RCMvCzoMcwY1ZDLnr677xHOv/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems KO catalog PDF p.5 (사양 업데이트 일자 2026-09-15): '순간 최대 토크'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1eXzmCy_qpTfryfZoTD62Dc_6yNDrgQCE/view?usp=sharing",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems linked 'BCSA V4 070 Motor' datasheet: NURIROBOT FA60 frameless motor (28 poles, 900 mOhm L-L, 877.5 uH L-L, Kt=0.1 Nm/A, Kv=105.5 RPM/V, J=33.05 g.cm2, 190 W @ 48 V)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "speed_rated_rpm": 0,
+        "T_rated_Nm": 0,
+        "backlash_arcmin": 0,
+        "T_max_Nm": 1,
+        "R_ohm": 4,
+        "L_mH": 4,
+        "Kt_motor_NmA": 4,
+        "Kv_rpm_per_V": 4,
+        "pole_pairs": 4,
+        "J_rotor_kgm2": 4,
+        "temp_max_C": 4,
+        "temp_ambient_max_C": 4
+      },
+      "ratio": 39,
+      "OD_mm": 70,
+      "L_mm": 50,
+      "mass_g": 680,
+      "voltage_V": 48,
+      "I_rated_A": 5.6,
+      "I_peak_A": 16.8,
+      "speed_rated_rpm": 82,
+      "T_rated_Nm": 13,
+      "T_peak_Nm": null,
+      "T_max_Nm": 38,
+      "backlash_arcmin": 10,
+      "R_ohm": 0.9,
+      "R_basis": "LL",
+      "L_mH": 0.8775,
+      "Kt_motor_NmA": 0.1,
+      "Kv_rpm_per_V": 105.5,
+      "pole_pairs": 14,
+      "J_rotor_kgm2": 3.305e-06,
+      "J_basis": "motor",
+      "temp_max_C": 220,
+      "temp_ambient_max_C": 85,
+      "flags": [
+        "KO_instantaneous_torque_sungan_choedae_to_T_max_Nm",
+        "chatgpt_T_peak_Nm_should_migrate_to_T_max_Nm_per_HFB_0267"
+      ],
+      "notes": "All numeric values in ChatGPT's BCSA 070-039-I row match BonSystems EN/KO tables and 2026-09-15 catalogs verbatim. KO page and KO catalog label 38 Nm as '순간 최대 토크(Nm)' (instantaneous maximum torque -> T_max_Nm under HFB-0267; EN translates 'Peak Torque(Nm)' without duty). Linked 'BCSA V4 070 Motor' Drive PDF (NURIROBOT FA60) adds motor electrical/thermal fields (900 mOhm L-L, 877.5 uH L-L, Kt 0.1 Nm/A, Kv 105.5 RPM/V, 28 poles, J=33.05 g.cm2, 220 C winding limit).",
+      "specs_extra": [
+        {
+          "key": "motor_output_power_48V_W",
+          "value": 190,
+          "unit": "W",
+          "basis": "Linked NURIROBOT FA60 motor-only output power at 48 V, 3190 rpm",
+          "src": 4
+        },
+        {
+          "key": "motor_noload_speed_48V_rpm",
+          "value": 5064,
+          "unit": "rpm",
+          "basis": "Linked FA60 motor-only no-load speed at 48 V",
+          "src": 4
+        },
+        {
+          "key": "motor_mass_g",
+          "value": 159,
+          "unit": "g",
+          "basis": "Linked FA60 frameless motor bare mass",
+          "src": 4
+        }
+      ]
+    },
+    {
+      "vendor": "BonSystems",
+      "name": "BCSA 070-049-I",
+      "gear": "cycloid",
+      "sources": [
+        {
+          "url": "https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI English selection table (Rev 2026-02-05)"
+        },
+        {
+          "url": "https://bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems BCSA V4 RI Korean table printing '순간 최대 토크(Nm)'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1CpM6f1RcQmZOYuhhoDwxWVifqrROgsZD/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems EN catalog PDF p.5 (Spec Update 2026-09-15)"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1iIVy7G67RCMvCzoMcwY1ZDLnr677xHOv/view?usp=sharing",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "BonSystems KO catalog PDF p.5 (사양 업데이트 일자 2026-09-15): '순간 최대 토크'"
+        },
+        {
+          "url": "https://drive.google.com/file/d/1eXzmCy_qpTfryfZoTD62Dc_6yNDrgQCE/view?usp=sharing",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "BonSystems linked 'BCSA V4 070 Motor' datasheet: NURIROBOT FA60 frameless motor (28 poles, 900 mOhm L-L, 877.5 uH L-L, Kt=0.1 Nm/A, Kv=105.5 RPM/V, J=33.05 g.cm2, 190 W @ 48 V)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "voltage_V": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "speed_rated_rpm": 0,
+        "T_rated_Nm": 0,
+        "backlash_arcmin": 0,
+        "T_max_Nm": 1,
+        "R_ohm": 4,
+        "L_mH": 4,
+        "Kt_motor_NmA": 4,
+        "Kv_rpm_per_V": 4,
+        "pole_pairs": 4,
+        "J_rotor_kgm2": 4,
+        "temp_max_C": 4,
+        "temp_ambient_max_C": 4
+      },
+      "ratio": 49,
+      "OD_mm": 70,
+      "L_mm": 50,
+      "mass_g": 680,
+      "voltage_V": 48,
+      "I_rated_A": 5.6,
+      "I_peak_A": 16.8,
+      "speed_rated_rpm": 65,
+      "T_rated_Nm": 13,
+      "T_peak_Nm": null,
+      "T_max_Nm": 38,
+      "backlash_arcmin": 10,
+      "R_ohm": 0.9,
+      "R_basis": "LL",
+      "L_mH": 0.8775,
+      "Kt_motor_NmA": 0.1,
+      "Kv_rpm_per_V": 105.5,
+      "pole_pairs": 14,
+      "J_rotor_kgm2": 3.305e-06,
+      "J_basis": "motor",
+      "temp_max_C": 220,
+      "temp_ambient_max_C": 85,
+      "flags": [
+        "KO_instantaneous_torque_sungan_choedae_to_T_max_Nm",
+        "chatgpt_T_peak_Nm_should_migrate_to_T_max_Nm_per_HFB_0267"
+      ],
+      "notes": "All numeric values in ChatGPT's BCSA 070-049-I row match BonSystems EN/KO tables and 2026-09-15 catalogs verbatim. KO page and KO catalog label 38 Nm as '순간 최대 토크(Nm)' (instantaneous maximum torque -> T_max_Nm under HFB-0267; EN translates 'Peak Torque(Nm)' without duty). Linked 'BCSA V4 070 Motor' Drive PDF (NURIROBOT FA60) adds motor electrical/thermal fields (900 mOhm L-L, 877.5 uH L-L, Kt 0.1 Nm/A, Kv 105.5 RPM/V, 28 poles, J=33.05 g.cm2, 220 C winding limit).",
+      "specs_extra": [
+        {
+          "key": "motor_output_power_48V_W",
+          "value": 190,
+          "unit": "W",
+          "basis": "Linked NURIROBOT FA60 motor-only output power at 48 V, 3190 rpm",
+          "src": 4
+        },
+        {
+          "key": "motor_noload_speed_48V_rpm",
+          "value": 5064,
+          "unit": "rpm",
+          "basis": "Linked FA60 motor-only no-load speed at 48 V",
+          "src": 4
+        },
+        {
+          "key": "motor_mass_g",
+          "value": 159,
+          "unit": "g",
+          "basis": "Linked FA60 frameless motor bare mass",
+          "src": 4
+        }
+      ]
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-10",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://openelab.io/cart.js",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "Shopify cart API returning currency=EUR"
+        },
+        {
+          "url": "https://openelab.io/pages/payment-information",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "States bank transfers over EUR 500 must be completed in Euros (EUR)"
+        },
+        {
+          "url": "https://openelab.com/cart.js",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "US storefront cart API returning currency=USD"
+        },
+        {
+          "url": "https://openelab.com/pages/payment-information",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "States Currency: USD for OpenELAB US orders"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME 5-page manual (2026-10-30): zero gear-type wording anywhere; shows '极对数 Pole Pairs | Y | 11/10/Y' table-copy artifact"
+        },
+        {
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "MyActuator General Catalog (2025-12-12) pp.8-13: X4-P12-10-E, X4-P36-36-E, X6-P20-50-E-L match ECOME drawings/dimensions"
+        }
+      ],
+      "field_src": {},
+      "flags": [
+        "reconciled_openelab_io_checkout_EUR_vs_openelab_com_USD",
+        "reconciled_gear_unstated_in_ecome_manual_keep_other"
+      ],
+      "notes": "Settlement currency resolved: openelab.io/cart.js returns currency='EUR' and openelab.io/pages/payment-information requires 'Euros (EUR)'; openelab.com is the separate US store (cart.js currency='USD', payment-information 'Currency: USD'). Gear type never appears in ECOME's 5-page manual (2026-10-30), so gear stays 'other' in builder per HFB/schema rules; manual carries the deleted-label '极对数 Pole Pairs | Y | 11' copy artifact directly from MyActuator RMD-X4-P12-10-E.",
+      "specs_extra": [
+        {
+          "key": "openelab_io_checkout_currency",
+          "value": 1,
+          "unit": "EUR",
+          "basis": "openelab.io/cart.js returns EUR and payment-information specifies Euros (EUR)",
+          "src": 0
+        },
+        {
+          "key": "openelab_com_checkout_currency",
+          "value": 1,
+          "unit": "USD",
+          "basis": "openelab.com/cart.js returns USD and payment-information specifies USD",
+          "src": 2
+        }
+      ]
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-30",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://openelab.io/cart.js",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "Shopify cart API returning currency=EUR"
+        },
+        {
+          "url": "https://openelab.io/pages/payment-information",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "States bank transfers over EUR 500 must be completed in Euros (EUR)"
+        },
+        {
+          "url": "https://openelab.com/cart.js",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "US storefront cart API returning currency=USD"
+        },
+        {
+          "url": "https://openelab.com/pages/payment-information",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "States Currency: USD for OpenELAB US orders"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME 5-page manual (2026-10-30): zero gear-type wording anywhere; shows '极对数 Pole Pairs | Y | 11/10/Y' table-copy artifact"
+        },
+        {
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "MyActuator General Catalog (2025-12-12) pp.8-13: X4-P12-10-E, X4-P36-36-E, X6-P20-50-E-L match ECOME drawings/dimensions"
+        }
+      ],
+      "field_src": {},
+      "flags": [
+        "reconciled_openelab_io_checkout_EUR_vs_openelab_com_USD",
+        "reconciled_gear_unstated_in_ecome_manual_keep_other"
+      ],
+      "notes": "openelab.io settles in EUR (EUR 213.84 US geolocation / EUR 195.25 DE observed earlier), whereas openelab.com is the USD US storefront ($229 search snippet corresponds to EUR 213.84 USD conversion). Manual omits gear type completely ('gear: other' kept) and shows 'Pole Pairs | Y | 11' matching MyActuator RMD-X4-P36-36-E.",
+      "specs_extra": [
+        {
+          "key": "openelab_io_checkout_currency",
+          "value": 1,
+          "unit": "EUR",
+          "basis": "openelab.io/cart.js & payment-information",
+          "src": 0
+        }
+      ]
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-100",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME 5-page manual (2026-10-30): zero gear-type wording anywhere; shows '极对数 Pole Pairs | Y | 11/10/Y' table-copy artifact"
+        },
+        {
+          "url": "https://cdn.sanity.io/files/7rgy42zg/production/23ed90a13d44c695eb505bbd0038e526c20fd3dc.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "MyActuator RMD-X8-P20-150-E-03 Spec V1.0 (2026-08-08): 96x71 mm, 1.33 kg, bore 12.6 mm, Dual ABS-17/19-bit, 19.612:1, 48 V, 158/127 rpm, 43/120 Nm (150 stall), 574 W, 17.6 A rms, 10 pp, Y wiring"
+        },
+        {
+          "url": "https://openelab.io/cart.js",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "Shopify cart API returning currency=EUR"
+        },
+        {
+          "url": "https://openelab.io/pages/payment-information",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "States bank transfers over EUR 500 must be completed in Euros (EUR)"
+        }
+      ],
+      "field_src": {},
+      "flags": [
+        "white_label_confirmed_myactuator_rmd_x8_p20_150_e_03",
+        "reconciled_gear_unstated_in_ecome_manual_keep_other"
+      ],
+      "notes": "1.33 kg and 96x71 mm dimensions match MyActuator RMD-X8-P20-150-E-03 (Spec V1.0 2026-08-08: 1.33 kg, 96x71 mm, 12.6 mm bore, Dual ABS-17/19-bit, 19.612:1, 48 V, 158/127 rpm, 43/120 Nm, 574 W, 17.6 A rms, 10 pp, Y wiring), resolving prior ECO-100 vs X8-120 (1.40 kg, 76 mm) discrepancy. ECOME manual copy artifact 'Pole Pairs | Y | 10' confirms white_label origin alongside matching PCD 88 / PCD 55 / M3 / M4 installation drawing.",
+      "specs_extra": [
+        {
+          "key": "myactuator_exact_twin_mass_kg",
+          "value": 1.33,
+          "unit": "kg",
+          "basis": "RMD-X8-P20-150-E-03 V1.0 PDF p.10 matches ECO-100 1.33 kg verbatim",
+          "src": 1
+        },
+        {
+          "key": "myactuator_exact_twin_length_mm",
+          "value": 71.0,
+          "unit": "mm",
+          "basis": "RMD-X8-P20-150-E-03 V1.0 PDF p.10 matches ECO-100 71 mm verbatim",
+          "src": 1
+        }
+      ]
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A45",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 2.4,
+      "T_peak_Nm": 4.8,
+      "T_max_Nm": 9,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 48,
+      "OD_mm": 45,
+      "L_mm": 60.5,
+      "bore_mm": 6,
+      "mass_g": 380,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (4.8 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (9 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 20 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 3.3,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A52",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 5.0,
+      "T_peak_Nm": 11.0,
+      "T_max_Nm": 25,
+      "backlash_arcmin": 0.333,
+      "voltage_V": 48,
+      "OD_mm": 52,
+      "L_mm": 66.5,
+      "bore_mm": 8,
+      "mass_g": 600,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (11.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (25 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 20 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 8.9,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A70",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 9.5,
+      "T_peak_Nm": 33.0,
+      "T_max_Nm": 66,
+      "backlash_arcmin": 0.3,
+      "voltage_V": 48,
+      "OD_mm": 70,
+      "L_mm": 64.0,
+      "bore_mm": 15,
+      "mass_g": 750,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (33.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (66 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 18 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 13.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A80",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 29.0,
+      "T_peak_Nm": 67.0,
+      "T_max_Nm": 139,
+      "backlash_arcmin": 0.3,
+      "voltage_V": 48,
+      "OD_mm": 80,
+      "L_mm": 66.0,
+      "bore_mm": 18,
+      "mass_g": 1230,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (67.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (139 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 18 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 48.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A90",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 50.0,
+      "T_peak_Nm": 102.0,
+      "T_max_Nm": 185,
+      "backlash_arcmin": 0.3,
+      "voltage_V": 48,
+      "OD_mm": 90,
+      "L_mm": 70.5,
+      "bore_mm": 18,
+      "mass_g": 1550,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (102.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (185 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 18 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 61.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A110",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 84.0,
+      "T_peak_Nm": 194.0,
+      "T_max_Nm": 351,
+      "backlash_arcmin": 0.2,
+      "voltage_V": 48,
+      "OD_mm": 110,
+      "L_mm": 86.5,
+      "bore_mm": 20,
+      "mass_g": 2500,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 101:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (194.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (351 Nm -> T_max_Nm); 3500 rpm allowable avg input speed; 12 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 133.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 3500,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A122",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 160,
+      "T_rated_Nm": 180.0,
+      "T_peak_Nm": 450.0,
+      "T_max_Nm": 848,
+      "backlash_arcmin": 0.25,
+      "voltage_V": 48,
+      "OD_mm": 122,
+      "L_mm": 120.0,
+      "bore_mm": 19,
+      "mass_g": 4800,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 160:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (450.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (848 Nm -> T_max_Nm); 2000 rpm allowable avg input speed; 15 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 267.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-A137",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "backlash_arcmin": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 160,
+      "T_rated_Nm": 300.0,
+      "T_peak_Nm": 600.0,
+      "T_max_Nm": 1100,
+      "backlash_arcmin": 0.25,
+      "voltage_V": 48,
+      "OD_mm": 137,
+      "L_mm": 130.0,
+      "bore_mm": 24,
+      "mass_g": 5000,
+      "brake": false,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN / EtherCAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "backlash_is_upper_bound",
+        "mass_excludes_optional_brake"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.6 (2026-07-29): 160:1 rating table explicitly separates start-stop '启动停止时容许最大转矩' (600.0 Nm -> T_peak_Nm) from instantaneous '瞬间容许最大转矩' (1100 Nm -> T_max_Nm); 2000 rpm allowable avg input speed; 15 arcsec backlash; optional brake and torque sensor.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 450.0,
+          "unit": "N·m",
+          "basis": "平均负载转矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_avg_input_speed_rpm",
+          "value": 2000,
+          "unit": "rpm",
+          "basis": "容许平均输入转速",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C42",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 36.0,
+      "speed_rated_rpm": 115,
+      "speed_max_rpm": 115,
+      "T_rated_Nm": 3.0,
+      "T_peak_Nm": 12.0,
+      "peak_duration_s": 2,
+      "OD_mm": 42,
+      "L_mm": 48.0,
+      "mass_g": 180,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 3.0 Nm (20-min cont. 4.0 Nm), intermittent peak (<2 s) 12.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 4.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 48,
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C55",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 28.0,
+      "speed_rated_rpm": 120,
+      "speed_max_rpm": 140,
+      "T_rated_Nm": 5.0,
+      "T_peak_Nm": 25.0,
+      "peak_duration_s": 2,
+      "OD_mm": 55,
+      "L_mm": 53.0,
+      "mass_g": 360,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 5.0 Nm (20-min cont. 7.0 Nm), intermittent peak (<2 s) 25.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 7.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 48,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C63",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 36.0,
+      "speed_rated_rpm": 120,
+      "speed_max_rpm": 125,
+      "T_rated_Nm": 14.5,
+      "T_peak_Nm": 58.0,
+      "peak_duration_s": 2,
+      "OD_mm": 63,
+      "L_mm": 45.0,
+      "mass_g": 550,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 14.5 Nm (20-min cont. 19.0 Nm), intermittent peak (<2 s) 58.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 19.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 48,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C85",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 32.0,
+      "speed_rated_rpm": 117,
+      "speed_max_rpm": 117,
+      "T_rated_Nm": 38.0,
+      "T_peak_Nm": 155.0,
+      "peak_duration_s": 2,
+      "OD_mm": 85,
+      "L_mm": 67.0,
+      "mass_g": 1100,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 38.0 Nm (20-min cont. 53.0 Nm), intermittent peak (<2 s) 155.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 53.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 48,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C98",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 40.0,
+      "speed_rated_rpm": 50,
+      "speed_max_rpm": 70,
+      "T_rated_Nm": 22.0,
+      "T_peak_Nm": 91.0,
+      "peak_duration_s": 2,
+      "OD_mm": 98,
+      "L_mm": 63.0,
+      "mass_g": 1050,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 22.0 Nm (20-min cont. 31.0 Nm), intermittent peak (<2 s) 91.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 31.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 48,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C95-S",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 24.0,
+      "speed_rated_rpm": 140,
+      "speed_max_rpm": 166,
+      "T_rated_Nm": 36.0,
+      "T_peak_Nm": 135.0,
+      "peak_duration_s": 2,
+      "OD_mm": 95,
+      "L_mm": 70.0,
+      "mass_g": 1300,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 36.0 Nm (20-min cont. 45.0 Nm), intermittent peak (<2 s) 135.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 45.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 8.0,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C95",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 24.0,
+      "speed_rated_rpm": 140,
+      "speed_max_rpm": 166,
+      "T_rated_Nm": 46.0,
+      "T_peak_Nm": 200.0,
+      "peak_duration_s": 2,
+      "OD_mm": 95,
+      "L_mm": 77.0,
+      "mass_g": 1600,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 46.0 Nm (20-min cont. 66.0 Nm), intermittent peak (<2 s) 200.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 66.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 8.0,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C104-S",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 20.4,
+      "speed_rated_rpm": 156,
+      "speed_max_rpm": 196,
+      "T_rated_Nm": 32.0,
+      "T_peak_Nm": 120.0,
+      "peak_duration_s": 2,
+      "OD_mm": 104,
+      "L_mm": 75.0,
+      "mass_g": 1800,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 32.0 Nm (20-min cont. 40.0 Nm), intermittent peak (<2 s) 120.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 40.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 9.5,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C104",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 20.4,
+      "speed_rated_rpm": 156,
+      "speed_max_rpm": 196,
+      "T_rated_Nm": 42.0,
+      "T_peak_Nm": 232.0,
+      "peak_duration_s": 2,
+      "OD_mm": 104,
+      "L_mm": 83.5,
+      "mass_g": 2250,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 42.0 Nm (20-min cont. 60.0 Nm), intermittent peak (<2 s) 232.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 60.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 9.5,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C125-S",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 22.0,
+      "speed_rated_rpm": 136,
+      "speed_max_rpm": 140,
+      "T_rated_Nm": 55.0,
+      "T_peak_Nm": 204.0,
+      "peak_duration_s": 2,
+      "OD_mm": 125,
+      "L_mm": 75.0,
+      "mass_g": 2100,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 55.0 Nm (20-min cont. 68.0 Nm), intermittent peak (<2 s) 204.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 68.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 13.0,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C125",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_min_V": 0,
+        "voltage_max_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 22.0,
+      "speed_rated_rpm": 136,
+      "speed_max_rpm": 140,
+      "T_rated_Nm": 76.0,
+      "T_peak_Nm": 376.0,
+      "peak_duration_s": 2,
+      "OD_mm": 125,
+      "L_mm": 85.0,
+      "mass_g": 2900,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 76.0 Nm (20-min cont. 102.0 Nm), intermittent peak (<2 s) 376.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 102.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_min_V": 48,
+      "voltage_max_V": 72,
+      "bore_mm": 13.0,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C150",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "encoder_motor_bits": 0,
+        "voltage_V": 0,
+        "bore_mm": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 22.0,
+      "speed_rated_rpm": 80,
+      "speed_max_rpm": 80,
+      "T_rated_Nm": 112.0,
+      "T_peak_Nm": 600.0,
+      "peak_duration_s": 2,
+      "OD_mm": 150,
+      "L_mm": 100.0,
+      "mass_g": 4200,
+      "encoder_motor_bits": 17,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "CAN-FD/ECAT (CANopen / CANMIT opt.)",
+      "flags": [
+        "mass_stated_approx",
+        "peak_torque_under_2s_at_25C"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.7 (2026-07-29): planetary QDD at 25 C ambient; long-term cont. 112.0 Nm (20-min cont. 160.0 Nm), intermittent peak (<2 s) 600.0 Nm, dual encoder repeatability +/-40 arcsec.",
+      "specs_extra": [
+        {
+          "key": "continuous_torque_20min_Nm",
+          "value": 160.0,
+          "unit": "N·m",
+          "basis": "20min连续运行扭矩 (25 C ambient)",
+          "src": 0
+        },
+        {
+          "key": "encoder_repeatability_arcsec",
+          "value": 40,
+          "unit": "arcsec",
+          "basis": "+/-40 arcsec dual-encoder repeatability",
+          "src": 0
+        }
+      ],
+      "voltage_V": 72,
+      "bore_mm": 15.0,
+      "encoder_out_bits": 17
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C1534.95",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "voltage_V": 0,
+        "mass_g": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 25,
+      "speed_rated_rpm": 45,
+      "speed_max_rpm": 50,
+      "T_rated_Nm": 0.1,
+      "T_peak_Nm": 0.35,
+      "I_rated_A": 1.15,
+      "I_peak_A": 3.9,
+      "I_basis": "unknown",
+      "voltage_V": 12,
+      "mass_g": 23,
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "RS485 / CAN (CiA 301/402)",
+      "flags": [
+        "finger_micro_joint",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.8 (2026-07-29): 15-series dexterous-hand finger planetary rotary joint, 12 V, 14-bit single-turn abs encoder, solid shaft.",
+      "specs_extra": [
+        {
+          "key": "series_outer_diameter_class_mm",
+          "value": 15,
+          "unit": "mm",
+          "basis": "15系列 designation",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 14
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C1529",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "voltage_V": 0,
+        "mass_g": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 100,
+      "speed_rated_rpm": 40,
+      "speed_max_rpm": 50,
+      "T_rated_Nm": 0.13,
+      "T_peak_Nm": 0.35,
+      "I_rated_A": 1.05,
+      "I_peak_A": 2.6,
+      "I_basis": "unknown",
+      "voltage_V": 12,
+      "mass_g": 23,
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "RS485 / CAN (CiA 301/402)",
+      "flags": [
+        "finger_micro_joint",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.8 (2026-07-29): 15-series dexterous-hand finger planetary rotary joint, 12 V, 14-bit single-turn abs encoder, solid shaft.",
+      "specs_extra": [
+        {
+          "key": "series_outer_diameter_class_mm",
+          "value": 15,
+          "unit": "mm",
+          "basis": "15系列 designation",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 14
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C1629",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "voltage_V": 0,
+        "mass_g": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 100,
+      "speed_rated_rpm": 40,
+      "speed_max_rpm": 50,
+      "T_rated_Nm": 0.13,
+      "T_peak_Nm": 0.35,
+      "I_rated_A": 1.05,
+      "I_peak_A": 2.6,
+      "I_basis": "unknown",
+      "voltage_V": 12,
+      "mass_g": 23,
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "RS485 / CAN (CiA 301/402)",
+      "flags": [
+        "finger_micro_joint",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.8 (2026-07-29): 16-series dexterous-hand finger planetary rotary joint, 12 V, 14-bit single-turn abs encoder, solid shaft.",
+      "specs_extra": [
+        {
+          "key": "series_outer_diameter_class_mm",
+          "value": 16,
+          "unit": "mm",
+          "basis": "16系列 designation",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 14
+    },
+    {
+      "vendor": "Joy-Motion",
+      "vendor_local": "苏州卓誉电气技术有限公司",
+      "country": "CN",
+      "name": "JRM-C2039",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Suzhou Zhuoyu (Joy-Motion) brochure PDF pp.6-8 (2026-07-29)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/598.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 598: 苏州卓誉电气技术有限公司"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "voltage_V": 0,
+        "mass_g": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 132,
+      "speed_rated_rpm": 26,
+      "speed_max_rpm": 26,
+      "T_rated_Nm": 0.8,
+      "T_peak_Nm": 2.4,
+      "I_rated_A": 1.5,
+      "I_peak_A": 3.0,
+      "I_basis": "unknown",
+      "voltage_V": 12,
+      "mass_g": 55,
+      "integration": [
+        "driver",
+        "encoder_output"
+      ],
+      "comm": "RS485 / CAN (CiA 301/402)",
+      "flags": [
+        "finger_micro_joint",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 Zhuoyu brochure p.8 (2026-07-29): 20-series dexterous-hand finger planetary rotary joint, 12 V, 14-bit single-turn abs encoder, solid shaft.",
+      "specs_extra": [
+        {
+          "key": "series_outer_diameter_class_mm",
+          "value": 20,
+          "unit": "mm",
+          "basis": "20系列 designation",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 14
+    },
+    {
+      "vendor": "SEENPIN",
+      "vendor_local": "杭州新剑机电传动股份有限公司",
+      "country": "CN",
+      "name": "XGA",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/uploads/exfile/video/c193d7.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 SEENPIN brochure PDF p.32 (XG series intelligent flexible SEA joints)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/631.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 631: 杭州新剑机电传动股份有限公司"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "L_mm": 0,
+        "backlash_arcmin": 0,
+        "T_peak_Nm": 0,
+        "speed_max_rpm": 0,
+        "mass_g": 0
+      },
+      "voltage_V": 24,
+      "L_mm": 47,
+      "backlash_arcmin": 12.0,
+      "T_peak_Nm": 17.6,
+      "speed_max_rpm": 26,
+      "mass_g": 520,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "torque_sensor"
+      ],
+      "comm": "Ethernet",
+      "flags": [
+        "non_circular_prismatic_housing",
+        "series_elastic_actuator_gear_type_unstated",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 SEENPIN brochure pp.30-32: XG intelligent flexible SEA joint integrating motor, reducer, elastomer, torque sensor, 3-axis accel/gyro, temp & current sensing; prismatic housing 116x77x47 mm; backlash +/-0.2 deg (12 arcmin).",
+      "specs_extra": [
+        {
+          "key": "housing_width_mm",
+          "value": 116,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        },
+        {
+          "key": "housing_height_mm",
+          "value": 77,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        }
+      ]
+    },
+    {
+      "vendor": "SEENPIN",
+      "vendor_local": "杭州新剑机电传动股份有限公司",
+      "country": "CN",
+      "name": "XGB",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/uploads/exfile/video/c193d7.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 SEENPIN brochure PDF p.32 (XG series intelligent flexible SEA joints)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/631.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 631: 杭州新剑机电传动股份有限公司"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "L_mm": 0,
+        "backlash_arcmin": 0,
+        "T_peak_Nm": 0,
+        "speed_max_rpm": 0,
+        "mass_g": 0
+      },
+      "voltage_V": 24,
+      "L_mm": 47,
+      "backlash_arcmin": 12.0,
+      "T_peak_Nm": 7.0,
+      "speed_max_rpm": 27,
+      "mass_g": 400,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "torque_sensor"
+      ],
+      "comm": "Ethernet",
+      "flags": [
+        "non_circular_prismatic_housing",
+        "series_elastic_actuator_gear_type_unstated",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 SEENPIN brochure pp.30-32: XG intelligent flexible SEA joint integrating motor, reducer, elastomer, torque sensor, 3-axis accel/gyro, temp & current sensing; prismatic housing 115x77x47 mm; backlash +/-0.2 deg (12 arcmin).",
+      "specs_extra": [
+        {
+          "key": "housing_width_mm",
+          "value": 115,
+          "unit": "mm",
+          "basis": "115*77*47 mm",
+          "src": 0
+        },
+        {
+          "key": "housing_height_mm",
+          "value": 77,
+          "unit": "mm",
+          "basis": "115*77*47 mm",
+          "src": 0
+        }
+      ]
+    },
+    {
+      "vendor": "SEENPIN",
+      "vendor_local": "杭州新剑机电传动股份有限公司",
+      "country": "CN",
+      "name": "XGC",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/uploads/exfile/video/c193d7.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 SEENPIN brochure PDF p.32 (XG series intelligent flexible SEA joints)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/631.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 631: 杭州新剑机电传动股份有限公司"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "L_mm": 0,
+        "backlash_arcmin": 0,
+        "T_peak_Nm": 0,
+        "speed_max_rpm": 0,
+        "mass_g": 0
+      },
+      "voltage_V": 24,
+      "L_mm": 47,
+      "backlash_arcmin": 12.0,
+      "T_peak_Nm": 7.0,
+      "speed_max_rpm": 69,
+      "mass_g": 500,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "torque_sensor"
+      ],
+      "comm": "Ethernet",
+      "flags": [
+        "non_circular_prismatic_housing",
+        "series_elastic_actuator_gear_type_unstated",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 SEENPIN brochure pp.30-32: XG intelligent flexible SEA joint integrating motor, reducer, elastomer, torque sensor, 3-axis accel/gyro, temp & current sensing; prismatic housing 116x77x47 mm; backlash +/-0.2 deg (12 arcmin).",
+      "specs_extra": [
+        {
+          "key": "housing_width_mm",
+          "value": 116,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        },
+        {
+          "key": "housing_height_mm",
+          "value": 77,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        }
+      ]
+    },
+    {
+      "vendor": "SEENPIN",
+      "vendor_local": "杭州新剑机电传动股份有限公司",
+      "country": "CN",
+      "name": "XGD",
+      "gear": "other",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/uploads/exfile/video/c193d7.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 SEENPIN brochure PDF p.32 (XG series intelligent flexible SEA joints)"
+        },
+        {
+          "url": "https://www.worldrobotconference.com/expo/company/631.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 exhibitor profile 631: 杭州新剑机电传动股份有限公司"
+        }
+      ],
+      "field_src": {
+        "voltage_V": 0,
+        "L_mm": 0,
+        "backlash_arcmin": 0,
+        "T_peak_Nm": 0,
+        "speed_max_rpm": 0,
+        "mass_g": 0
+      },
+      "voltage_V": 24,
+      "L_mm": 47,
+      "backlash_arcmin": 12.0,
+      "T_peak_Nm": 34.0,
+      "speed_max_rpm": 14,
+      "mass_g": 530,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "torque_sensor"
+      ],
+      "comm": "Ethernet",
+      "flags": [
+        "non_circular_prismatic_housing",
+        "series_elastic_actuator_gear_type_unstated",
+        "peak_basis_unknown",
+        "peak_duration_unknown"
+      ],
+      "notes": "WRC 2026 SEENPIN brochure pp.30-32: XG intelligent flexible SEA joint integrating motor, reducer, elastomer, torque sensor, 3-axis accel/gyro, temp & current sensing; prismatic housing 116x77x47 mm; backlash +/-0.2 deg (12 arcmin).",
+      "specs_extra": [
+        {
+          "key": "housing_width_mm",
+          "value": 116,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        },
+        {
+          "key": "housing_height_mm",
+          "value": 77,
+          "unit": "mm",
+          "basis": "116*77*47 mm",
+          "src": 0
+        }
+      ]
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-11-100-FL-DC48-X05-HISE",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 25,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=19 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=25 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-14-101-FL-DC48-X05-HISE-TM2",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 36,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=24 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=36 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-14-101-B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 36,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=24 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=36 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-17-101-FL-DC48-X05-HISE-TH2",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 136,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=67 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=136 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-17-101-B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 136,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=67 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=136 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-20-101-FL-DC48-X05-HISE-TH2",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 181,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=102 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=181 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-20-101-B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 181,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=102 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=181 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-25-101-FL-DC48-X05-HISE-TH2",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 351,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=194 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=351 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-25-101-B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 351,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=194 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=351 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-32-101-FL-DC48-X05-HISE-TH2",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 799,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=411 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=799 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "name": "TCHL-32-101-B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0
+      },
+      "T_max_Nm": 799,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "flags": [
+        "ciif2026_harmocore_20261007_T_max_Nm_added"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3 row 4 confirms start/stop '启停扭矩' T_peak_Nm=411 Nm and row 5 adds instantaneous '峰值输出力矩' T_max_Nm=799 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec."
+    },
+    {
+      "vendor": "TC Drive",
+      "vendor_local": "深圳市同川科技有限公司",
+      "country": "CN",
+      "name": "HarmoCore-TCHL-11B",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "backlash_arcmin": 0,
+        "encoder_motor_bits": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 100,
+      "T_rated_Nm": 5.3,
+      "T_peak_Nm": 19,
+      "T_max_Nm": 25,
+      "speed_rated_rpm": 30.0,
+      "speed_max_rpm": 40.0,
+      "voltage_V": 48,
+      "OD_mm": 52,
+      "L_mm": 73.0,
+      "bore_mm": 8,
+      "mass_g": 450,
+      "brake": true,
+      "backlash_arcmin": 1.0,
+      "encoder_motor_bits": 17,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "ip_rating": "IP54 (IP65 w/ connector)",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "comm": "EtherCAT / CANFD",
+      "flags": [
+        "backlash_from_transmission_error_upper_bound"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3: start/stop T_peak_Nm=19 Nm, peak output T_max_Nm=25 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 7.7,
+          "unit": "N·m",
+          "basis": "平均负载矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_overturning_moment_Nm",
+          "value": 25,
+          "unit": "N·m",
+          "basis": "容许倾覆力矩",
+          "src": 0
+        },
+        {
+          "key": "output_inertia_kgm2",
+          "value": 0.069,
+          "unit": "kg·m²",
+          "basis": "输出转动惯量",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "TC Drive",
+      "vendor_local": "深圳市同川科技有限公司",
+      "country": "CN",
+      "name": "HarmoCore-TCHL-14X(H)",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "backlash_arcmin": 0,
+        "encoder_motor_bits": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 9.5,
+      "T_peak_Nm": 34,
+      "T_max_Nm": 66,
+      "speed_rated_rpm": 29.7,
+      "speed_max_rpm": 39.6,
+      "voltage_V": 48,
+      "OD_mm": 65,
+      "L_mm": 64.5,
+      "bore_mm": 10,
+      "mass_g": 500,
+      "brake": false,
+      "backlash_arcmin": 1.0,
+      "encoder_motor_bits": 17,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "ip_rating": "IP54 (IP65 w/ connector)",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output"
+      ],
+      "comm": "EtherCAT / CANFD",
+      "flags": [
+        "backlash_from_transmission_error_upper_bound"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3: start/stop T_peak_Nm=34 Nm, peak output T_max_Nm=66 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 13.3,
+          "unit": "N·m",
+          "basis": "平均负载矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_overturning_moment_Nm",
+          "value": 30,
+          "unit": "N·m",
+          "basis": "容许倾覆力矩",
+          "src": 0
+        },
+        {
+          "key": "output_inertia_kgm2",
+          "value": 0.11,
+          "unit": "kg·m²",
+          "basis": "输出转动惯量",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "TC Drive",
+      "vendor_local": "深圳市同川科技有限公司",
+      "country": "CN",
+      "name": "HarmoCore-TCHL-14B(H)",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373877208914.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "CIIF 2026 exhibitor Shenzhen Tongchuan (7.1H-D179) HarmoCore lightweight harmonic catalog (Rev.2610a, 2026-10-07): separates '启停扭矩' (start/stop T_peak_Nm) from '峰值输出力矩' (instantaneous T_max_Nm)"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_max_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_max_rpm": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "backlash_arcmin": 0,
+        "encoder_motor_bits": 0,
+        "temp_ambient_min_C": 0,
+        "temp_ambient_max_C": 0,
+        "encoder_out_bits": 0
+      },
+      "ratio": 101,
+      "T_rated_Nm": 9.5,
+      "T_peak_Nm": 34,
+      "T_max_Nm": 66,
+      "speed_rated_rpm": 29.7,
+      "speed_max_rpm": 39.6,
+      "voltage_V": 48,
+      "OD_mm": 65,
+      "L_mm": 76.5,
+      "bore_mm": 10,
+      "mass_g": 600,
+      "brake": true,
+      "backlash_arcmin": 1.0,
+      "encoder_motor_bits": 17,
+      "temp_ambient_min_C": -20,
+      "temp_ambient_max_C": 50,
+      "ip_rating": "IP54 (IP65 w/ connector)",
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "brake"
+      ],
+      "comm": "EtherCAT / CANFD",
+      "flags": [
+        "backlash_from_transmission_error_upper_bound"
+      ],
+      "notes": "CIIF 2026 (7.1H-D179) HarmoCore catalog Rev.2610a (2026-10-07) p.3: start/stop T_peak_Nm=34 Nm, peak output T_max_Nm=66 Nm; repeatability <=10 arcsec, transmission error <=60 arcsec.",
+      "specs_extra": [
+        {
+          "key": "max_allowable_avg_load_Nm",
+          "value": 13.3,
+          "unit": "N·m",
+          "basis": "平均负载矩容许最大值",
+          "src": 0
+        },
+        {
+          "key": "allowable_overturning_moment_Nm",
+          "value": 30,
+          "unit": "N·m",
+          "basis": "容许倾覆力矩",
+          "src": 0
+        },
+        {
+          "key": "output_inertia_kgm2",
+          "value": 0.116,
+          "unit": "kg·m²",
+          "basis": "输出转动惯量",
+          "src": 0
+        }
+      ],
+      "encoder_out_bits": 19
+    },
+    {
+      "vendor": "Zhidongli Robot",
+      "name": "Force-control harmonic 11 joint module",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729170002000440_20260729170002A809.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Zhidongli Robotics brochure PDF pp.17-18: HR planetary & harmonic (labeled '最大瞬时扭矩')"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 16,
+      "flags": [
+        "wrc2026_harmonic_labeled_max_instantaneous_torque_T_max_Nm"
+      ],
+      "notes": "WRC 2026 Zhidongli catalog p.18 explicitly prints '最大瞬时扭矩: 16Nm' (instantaneous maximum torque -> T_max_Nm under HFB-0267); exhibitor also confirmed at CIIF 2026 (7.1H-C080)."
+    },
+    {
+      "vendor": "Zhidongli Robot",
+      "name": "Force-control harmonic 14 joint module",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729170002000440_20260729170002A809.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Zhidongli Robotics brochure PDF pp.17-18: HR planetary & harmonic (labeled '最大瞬时扭矩')"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 61,
+      "flags": [
+        "wrc2026_harmonic_labeled_max_instantaneous_torque_T_max_Nm"
+      ],
+      "notes": "WRC 2026 Zhidongli catalog p.18 explicitly prints '最大瞬时扭矩: 61Nm' (instantaneous maximum torque -> T_max_Nm under HFB-0267); exhibitor also confirmed at CIIF 2026 (7.1H-C080)."
+    },
+    {
+      "vendor": "Zhidongli Robot",
+      "name": "Force-control harmonic 17 joint module",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729170002000440_20260729170002A809.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Zhidongli Robotics brochure PDF pp.17-18: HR planetary & harmonic (labeled '最大瞬时扭矩')"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 138,
+      "flags": [
+        "wrc2026_harmonic_labeled_max_instantaneous_torque_T_max_Nm"
+      ],
+      "notes": "WRC 2026 Zhidongli catalog p.18 explicitly prints '最大瞬时扭矩: 138Nm' (instantaneous maximum torque -> T_max_Nm under HFB-0267); exhibitor also confirmed at CIIF 2026 (7.1H-C080)."
+    },
+    {
+      "vendor": "Zhidongli Robot",
+      "name": "Force-control harmonic 25 joint module",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729170002000440_20260729170002A809.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Zhidongli Robotics brochure PDF pp.17-18: HR planetary & harmonic (labeled '最大瞬时扭矩')"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 369,
+      "flags": [
+        "wrc2026_harmonic_labeled_max_instantaneous_torque_T_max_Nm"
+      ],
+      "notes": "WRC 2026 Zhidongli catalog p.18 explicitly prints '最大瞬时扭矩: 369Nm' (instantaneous maximum torque -> T_max_Nm under HFB-0267); exhibitor also confirmed at CIIF 2026 (7.1H-C080)."
+    },
+    {
+      "vendor": "Zhidongli Robot",
+      "name": "Force-control harmonic 32 joint module",
+      "gear": "strain_wave",
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729170002000440_20260729170002A809.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "WRC 2026 Zhidongli Robotics brochure PDF pp.17-18: HR planetary & harmonic (labeled '最大瞬时扭矩')"
+        },
+        {
+          "url": "https://static.ciif-expo.com/annex/2026-11-19/054206/RS2026%E2%80%94%E2%80%94%E5%B1%95%E5%95%86%E5%90%8D%E5%BD%95.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-06",
+          "note": "Official CIIF 2026 Robotics Show (RS2026) exhibitor directory PDF (7 pages, 2026-11-19)"
+        }
+      ],
+      "field_src": {
+        "T_max_Nm": 0
+      },
+      "T_max_Nm": 841,
+      "flags": [
+        "wrc2026_harmonic_labeled_max_instantaneous_torque_T_max_Nm"
+      ],
+      "notes": "WRC 2026 Zhidongli catalog p.18 explicitly prints '最大瞬时扭矩: 841Nm' (instantaneous maximum torque -> T_max_Nm under HFB-0267); exhibitor also confirmed at CIIF 2026 (7.1H-C080)."
+    },
+    {
+      "vendor": "DAMIAO",
+      "name": "DM-J3507-2EC",
+      "gear": "planetary",
+      "sources": [
+        {
+          "url": "https://zcgl.hit.edu.cn/sfw_cms/e?page=cms.psms.scatter.print&id=713900cdbf6816ca5ddd1e4adb5151ba",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "HIT School of Astronautics procurement award HITZG-20262555 (2026-05-08): 80x 达妙科技/DM-J3507-2EC awarded directly to maker for CNY 42,940 (CNY 536.75/unit)"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "price_orig": 536.75,
+      "price_currency_orig": "CNY",
+      "price_usd": 74.55,
+      "price_route": "rfq",
+      "price_date": "2026-05-08",
+      "qty": 80,
+      "flags": [
+        "procurement_award_price_bulk_qty80"
+      ],
+      "notes": "HIT School of Astronautics self-purchase award HITZG-20262555 (2026-05-08): 80 units of DM-J3507-2EC awarded to maker Shenzhen Damiao Tech for CNY 42,940 total (= CNY 536.75/unit = $74.55 USD @ 7.20 CNY/USD)."
+    },
+    {
+      "vendor": "ROBOTIS",
+      "name": "DYNAMIXEL XL430-W250-T",
+      "gear": "spur",
+      "sources": [
+        {
+          "url": "https://medcvr.utm.utoronto.ca/assets/projects/SuMI/paper/sumi.pdf",
+          "kind": "bom",
+          "accessed": "2026-12-06",
+          "note": "University of Toronto SuMI paper Table II BOM: DYNAMIXEL XL430-W250-T unit price $23.90 (qty 4)"
+        }
+      ],
+      "field_src": {
+        "price_orig": 0,
+        "price_usd": 0,
+        "qty": 0
+      },
+      "price_orig": 23.9,
+      "price_currency_orig": "USD",
+      "price_usd": 23.9,
+      "price_route": "distributor",
+      "qty": 4,
+      "flags": [
+        "university_paper_bom_unit_price"
+      ],
+      "notes": "University of Toronto SuMI paper PDF Table II BOM reports unit price $23.90 USD (qty 4, $95.60 total) alongside U2D2 ($36.90)."
+    }
+  ]
+}

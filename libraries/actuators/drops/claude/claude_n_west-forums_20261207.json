@@ -1,0 +1,780 @@
+{
+ "drop": "claude_n_west-forums_20261207",
+ "author": "claude-subagent",
+ "date": "2026-12-07",
+ "searched": [
+  "WebFetch hlaboratories.com (DNS blocked)",
+  "WebSearch: hlabs A1 actuator hlaboratories torque weight price (extended)",
+  "WebSearch: hlaboratories.com A1m actuator specs preorder price ACB3",
+  "WebSearch: \"HTDW-4438-32\" HighTorque",
+  "WebSearch: combat robot brushless planetary gearmotor vendor BattleBots weapon drive gearbox integrated",
+  "WebSearch: hackaday.io actuator \"now available\" OR \"for sale\" robot joint BLDC planetary CAN",
+  "WebSearch: r/robotdog actuator which motor to buy quadruped 2026",
+  "WebSearch: Open Robotics discourse ROS 2 driver new robot joint actuator CAN released 2026",
+  "WebSearch: reddit r/humanoids actuator supplier new brand joint motor cheaper than robstride",
+  "WebSearch: news.ycombinator.com robot actuator startup N·m price per actuator 2026",
+  "WebSearch: instructables robot arm using off-the-shelf harmonic joint module CAN bought aliexpress",
+  "WebSearch: youtube robot joint actuator dyno test comparison 2026 robstride damiao myactuator encos lingzu benchmark",
+  "WebSearch: Westmag actuator robot joint torque specifications",
+  "WebSearch: Westmag raises $11M actuators US motors humanoid",
+  "WebSearch: Silica YC actuator force sensing gearbox preorder price torque",
+  "WebSearch: silicamachines Q-01 actuator Nm",
+  "WebSearch: Nori Robotics $1,688 humanoid actuators which motors joint",
+  "WebSearch: Open Actuation YC actuator product specs torque",
+  "WebSearch: zj-motor dynamic robot joint actuators open dataset",
+  "git clone github.com/zj-motor/dynamic-robot-joint-actuators @b5687030 (diffed 565 variants vs registry: all present; same commit already ingested 2026-11-27)",
+  "WebSearch: reddit AskEngineers off the shelf rotary actuator robot joint 30 Nm compact recommendation",
+  "WebSearch: hackaday 2026 actuator cycloidal OR planetary robot joint kit Tindie OR Lectronz OR Elecrow sale",
+  "WebSearch: \"Show HN\" actuator robot 2026",
+  "WebSearch: SimpleFOC community integrated actuator product launch 2026 gearbox encoder driver for sale",
+  "WebSearch: Electromate maxon HEJ 90 price USD buy online",
+  "WebSearch: youtube actuator review 2026 Nm new robot joint motor unboxing teardown Seeed OR openelab OR aifitlab",
+  "WebSearch: kickstarter 2026 robot joint actuator smart servo brushless N·m backer price",
+  "WebSearch: ODrive discourse actuator planetary integrated M8325s gearbox ODrive Robotics 2026",
+  "WebSearch: KPOWER RC10P coreless bus servo torque weight",
+  "WebSearch: KPOWER EXA4015 servo specifications",
+  "WebSearch: Kpower EPS5030 / RDM200T / RC20P / RC08P / HB300T / HB650T / HB165T / HB80T specifications (8 queries)",
+  "WebSearch: aifitlab kpower rdm200t price; aifitlab OR rcdrone kpower hb165t OR hb80t OR eps5030 price",
+  "WebSearch: hackaday.com 2026 actuator robot joint commercial product brushless announced price",
+  "WebSearch: \"Building An Actuator For A Walking Robot\" hackaday 2026",
+  "WebSearch: Seeed Studio reBot arm joint motor actuator 2026 price Nm",
+  "WebSearch: r/robotics \"I bought\" actuator review QDD damiao OR robstride OR steadywin OR encos OR hightorque",
+  "Registry diff (data/actuators.json, 5894 rows) for every candidate: hlabs, HTDW-4438, AK45-10 V3, AKE40-6, WHJ60, Honpine HPJM, Lin Engineering DriveCore, maxon HEJ, RobStride 10P, Unitree A1, BDI StrideCore, Westmag, Silica, Nori, Thrifty, Gearotons, Kpower (22 rows)"
+ ],
+ "blocked": [
+  "https://hlaboratories.com: WebFetch ENOTFOUND (session network policy, not refused by site)",
+  "https://fubsypoly-robots.pages.dev/robodog/vol-4: WebFetch ENOTFOUND (session network policy)",
+  "https://roboticscenter.ai/learn/robot-joint-motor-comparison: WebFetch ENOTFOUND (session network policy)",
+  "https://www.financialcontent.com/ (Kpower microduck press release): WebFetch ENOTFOUND (session network policy)",
+  "https://www.kpower.com/: WebFetch ENOTFOUND (session network policy); specs read from search summaries",
+  "https://servodatabase.com/: WebFetch ENOTFOUND (session network policy)",
+  "https://api.github.com/repos/zj-motor/...: GitHub API not enabled for this session (git clone over the proxy worked)"
+ ],
+ "leads": [
+  {
+   "name": "hlabs (H Laboratories, YC W26) A1 / A1m planetary-cycloidal actuator",
+   "url": "https://www.hlaboratories.com/",
+   "why_not_ingested": "4th night open. Homepage indexed but no torque/ratio/mass/price in any snippet; YC launch says preorder. Host DNS-blocked here. Needs an open-network fetch of hlaboratories.com product pages; otherwise record as dead end next night."
+  },
+  {
+   "name": "HTDW-4438-32-NE -- CLOSED dead end",
+   "url": "https://www.youtube.com/watch?v=amrJPNNRV6c",
+   "why_not_ingested": "Exact-string search returns only HTDW-4438-30-NE (in registry); zj-motor HighTorque family also has only -30-NE and -30-NE-JC. Treat '-32-' as a video-title typo. Side note for completeness: aifitlab/rcdrone snippet for 4438-30-NE gives 194 g, 10 N·m locked-rotor, 12-48 V, $215 backordered vs registry 237 g / $189 (possible conflict, not ingested: snippet did not name the store reliably)."
+  },
+  {
+   "name": "Silica (YC F26, silicamachines.com) Q-01 / Q-3 force-sensing actuators",
+   "url": "https://fondo.com/blog/silica-adds-force-sensing-inside-the-joints-that-move-robots",
+   "why_not_ingested": "NEW US vendor, not in registry. Gearbox-side torque sensing, preorders; samples Feb, production Jan 2027. No torque, mass, ratio or price indexed. Region-eu-us-other space should fetch silicamachines.com."
+  },
+  {
+   "name": "Westmag (South San Francisco) drone motors and robot actuators",
+   "url": "https://businesswire.com/news/home/20260602552448/en/Westmag-Emerges-With-11-Million-Seed-Led-By-Andreessen-Horowitz",
+   "why_not_ingested": "NEW US vendor, not in registry. $11M seed (a16z), June 2026; no product, model or spec published. Region-eu-us-other space."
+  },
+  {
+   "name": "Open Actuation (YC F26) custom motors/actuators",
+   "url": "https://fondo.com/blog/open-actuation-builds-custom-motors-around-robots-instead-of-catalog-constraints",
+   "why_not_ingested": "Custom-design service, no catalogue product; likely dead end for COTS."
+  },
+  {
+   "name": "Kpower HB650T (600 kg·cm brushless servo)",
+   "url": "https://www.kpower.com/hb650t_servo",
+   "why_not_ingested": "Snippet gives only construction (steel gears, 25T 16 mm spline, 6BB, magnetic encoder); no voltage/speed/mass. Servo-class space."
+  },
+  {
+   "name": "Kpower RC10P and EXA4015 coreless bus servos (microduck biped press release 2026-09-22)",
+   "url": "https://www.financialcontent.com/article/accwirecq-2026-9-22-microduck-puts-small-biped-robots-in-focus-as-kpower-presents-compact-joint-servo-options",
+   "why_not_ingested": "No spec indexed for either model; press-release host blocked. Servo-class space."
+  },
+  {
+   "name": "zj-motor dynamic-robot-joint-actuators -- CLOSED",
+   "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators",
+   "why_not_ingested": "Repo still at commit b5687030 (2026-08-04) already ingested by the 11-27 drop; all 565 variants map to registry rows."
+  },
+  {
+   "name": "Nori Robotics A3/L3 joints -- CLOSED dead end",
+   "url": "https://hn.svelte.dev/item/49525153",
+   "why_not_ingested": "Uses unnamed high-ratio servos inside a $1,688 robot; no joint sold separately."
+  },
+  {
+   "name": "Thrifty Cycloidal Gearbox kit ($219.99, 23:1) -- out of scope",
+   "url": "https://www.thethriftybot.com/products/thrifty-cycloidal-gearbox",
+   "why_not_ingested": "Gearbox only, no motor; FRC part."
+  },
+  {
+   "name": "Gearotons M17 NEMA-17 integrated servo -- out of scope",
+   "url": "https://forum.arduino.cc/t/m17-a-nema-17-servomotor-with-the-driver-encoder-and-motion-controller-built-in-arduino-library-rs-485/1459095",
+   "why_not_ingested": "Ungeared stepper-class servo."
+  },
+  {
+   "name": "Repeat Robotics brushless planetary gearmotors (combat robots) -- out of scope",
+   "url": "https://grabcad.com/repeat.robotics-1/models?page=2",
+   "why_not_ingested": "24 mm RC gearmotors without driver/encoder, several discontinued; not robot-joint actuators."
+  },
+  {
+   "name": "maxon HEJ 90 price via Electromate",
+   "url": "https://roboticstomorrow.com/news/2026/01/05/electromate-expands-mobile-robotics-offering-with-maxon-hej-90-high-efficiency-joint/25950",
+   "why_not_ingested": "Row exists; no public price found (distributor RFQ)."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "west-forums",
+   "queries": [
+    "WebFetch hlaboratories.com (DNS blocked)",
+    "WebSearch: hlabs A1 actuator hlaboratories torque weight price (extended)",
+    "WebSearch: hlaboratories.com A1m actuator specs preorder price ACB3",
+    "WebSearch: \"HTDW-4438-32\" HighTorque",
+    "WebSearch: combat robot brushless planetary gearmotor vendor BattleBots weapon drive gearbox integrated",
+    "WebSearch: hackaday.io actuator \"now available\" OR \"for sale\" robot joint BLDC planetary CAN",
+    "WebSearch: r/robotdog actuator which motor to buy quadruped 2026",
+    "WebSearch: Open Robotics discourse ROS 2 driver new robot joint actuator CAN released 2026",
+    "WebSearch: reddit r/humanoids actuator supplier new brand joint motor cheaper than robstride",
+    "WebSearch: news.ycombinator.com robot actuator startup N·m price per actuator 2026",
+    "WebSearch: instructables robot arm using off-the-shelf harmonic joint module CAN bought aliexpress",
+    "WebSearch: youtube robot joint actuator dyno test comparison 2026 robstride damiao myactuator encos lingzu benchmark",
+    "WebSearch: Westmag actuator robot joint torque specifications",
+    "WebSearch: Westmag raises $11M actuators US motors humanoid",
+    "WebSearch: Silica YC actuator force sensing gearbox preorder price torque",
+    "WebSearch: silicamachines Q-01 actuator Nm",
+    "WebSearch: Nori Robotics $1,688 humanoid actuators which motors joint",
+    "WebSearch: Open Actuation YC actuator product specs torque",
+    "WebSearch: zj-motor dynamic robot joint actuators open dataset",
+    "git clone github.com/zj-motor/dynamic-robot-joint-actuators @b5687030 (diffed 565 variants vs registry: all present; same commit already ingested 2026-11-27)",
+    "WebSearch: reddit AskEngineers off the shelf rotary actuator robot joint 30 Nm compact recommendation",
+    "WebSearch: hackaday 2026 actuator cycloidal OR planetary robot joint kit Tindie OR Lectronz OR Elecrow sale",
+    "WebSearch: \"Show HN\" actuator robot 2026",
+    "WebSearch: SimpleFOC community integrated actuator product launch 2026 gearbox encoder driver for sale",
+    "WebSearch: Electromate maxon HEJ 90 price USD buy online",
+    "WebSearch: youtube actuator review 2026 Nm new robot joint motor unboxing teardown Seeed OR openelab OR aifitlab",
+    "WebSearch: kickstarter 2026 robot joint actuator smart servo brushless N·m backer price",
+    "WebSearch: ODrive discourse actuator planetary integrated M8325s gearbox ODrive Robotics 2026",
+    "WebSearch: hackaday.com 2026 actuator robot joint commercial product brushless announced price",
+    "WebSearch: \"Building An Actuator For A Walking Robot\" hackaday 2026",
+    "WebSearch: Seeed Studio reBot arm joint motor actuator 2026 price Nm",
+    "WebSearch: r/robotics \"I bought\" actuator review QDD damiao OR robstride OR steadywin OR encos OR hightorque",
+    "Registry diff (data/actuators.json, 5894 rows) for every candidate: hlabs, HTDW-4438, AK45-10 V3, AKE40-6, WHJ60, Honpine HPJM, Lin Engineering DriveCore, maxon HEJ, RobStride 10P, Unitree A1, BDI StrideCore, Westmag, Silica, Nori, Thrifty, Gearotons, Kpower (22 rows)"
+   ],
+   "pages_read": 44,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": true,
+   "notes": "Snippet-only night again (every forum host DNS-blocked; WebSearch never surfaces reddit.com threads). Covered sub-communities not tried before: r/robotdog, r/humanoids, r/AskEngineers, BattleBots/combat robotics, Open Robotics Discourse/ROS index, Show HN/Launch HN, Kickstarter 2026, SimpleFOC launches, ODrive M8325s, Seeed reBot, Hackaday 2026 articles, YouTube dyno/teardown. Every actuator product hit was already in the registry; the only new vendors (Silica, Westmag, Open Actuation) publish no numbers. Two result pages past the last forum-space find with nothing new, so saturated per COVERAGE.md. hlabs A1 remains the one open lead (maker host blocked). The 7 Kpower records below came from a press-release lead and are credited to servo-class."
+  },
+  {
+   "space": "servo-class",
+   "queries": [
+    "WebSearch: KPOWER RC10P coreless bus servo torque weight",
+    "WebSearch: KPOWER EXA4015 servo specifications",
+    "WebSearch: Kpower EPS5030 / RDM200T / RC20P / RC08P / HB300T / HB650T / HB165T / HB80T specifications (8 queries)",
+    "WebSearch: aifitlab kpower rdm200t price; aifitlab OR rcdrone kpower hb165t OR hb80t OR eps5030 price"
+   ],
+   "pages_read": 12,
+   "new_records": 7,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Incidental: Kpower lead from a 2026-09 press release. Registry had 22 Kpower rows; added EPS5030, RDM200T, RC20P, RC08P, HB300T, HB165T, HB80T from maker-page and aifitlab/rcdrone search summaries. Kpower catalogue not exhausted (HB650T, RC10P, EXA4015, HBL-series, DHV-series not checked)."
+  },
+  {
+   "space": "open-boms",
+   "queries": [
+    "git clone zj-motor/dynamic-robot-joint-actuators (aggregator re-check)"
+   ],
+   "pages_read": 1,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "zj-motor repo unchanged since the 11-27 ingest; nothing new."
+  }
+ ],
+ "records": [
+  {
+   "id": "kpower_eps5030",
+   "vendor": "KPower",
+   "name": "EPS5030",
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver"
+   ],
+   "voltage_min_V": 9.0,
+   "voltage_max_V": 13.0,
+   "T_stall_Nm": 2.942,
+   "speed_noload_rpm": 111.111,
+   "mass_g": 65.0,
+   "L_mm": 47.0,
+   "width_mm": 27.0,
+   "height_mm": 30.0,
+   "sources": [
+    {
+     "url": "https://www.kpower.com/eps5030_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 30,
+     "unit": "kgf·cm",
+     "basis": "stall torque as published",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.09,
+     "unit": "s per 60°",
+     "basis": "no-load speed as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current",
+     "value": 10.0,
+     "unit": "A",
+     "basis": "10000mA",
+     "src": 0
+    },
+    {
+     "key": "travel_angle",
+     "value": 360,
+     "unit": "degree",
+     "basis": "360°, custom supported",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "via_search_summary",
+    "stall_voltage_unstated",
+    "gear_type_unstated",
+    "peak_basis_unknown"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "price_route": "rfq",
+   "buy": "rfq",
+   "notes": "Kpower smart robot servo line, external-rotor brushless motor, aluminium case, metal gears. Maker page is inquiry-only (no price). Read via WebSearch summary of the maker page; kpower.com DNS blocked in this session. Dimension order as published (47x27x30)."
+  },
+  {
+   "id": "kpower_rdm200t",
+   "vendor": "KPower",
+   "name": "RDM200T",
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver"
+   ],
+   "voltage_min_V": 12.0,
+   "voltage_max_V": 24.0,
+   "T_stall_Nm": 19.6133,
+   "speed_noload_rpm": 58.824,
+   "mass_g": 300.0,
+   "L_mm": 69.0,
+   "width_mm": 32.0,
+   "height_mm": 56.0,
+   "comm": "UART-TTL",
+   "price_usd": 1020.0,
+   "price_orig": 1020.0,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-07",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.kpower.com/rdm200t_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://aifitlab.com/products/kpower-rdm200t-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://rcdrone.top/products/kpower-rdm200t-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "L_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "mass_g": 1,
+    "comm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 200,
+     "unit": "kgf·cm",
+     "basis": "stall torque as published (retailers: at 12 V; a servo database: at 24 V)",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.17,
+     "unit": "s per 60°",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "price_alt_rcdrone",
+     "value": 1237.0,
+     "unit": "USD",
+     "basis": "rcdrone.top list price, sold out",
+     "src": 2
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "via_search_summary",
+    "stall_voltage_unstated",
+    "gear_type_unstated",
+    "price_reseller",
+    "conflict:mass_g:300 (aifitlab) vs ~345 (servodatabase 12.17 oz); maker page leaves weight blank",
+    "peak_basis_unknown"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Dual-output-shaft brushless robot servo, one-piece 6061 aluminium body, steel gears, TTL bus. aifitlab regular price $1,020 (collection page). Read via WebSearch summaries; maker and store hosts DNS-blocked in this session."
+  },
+  {
+   "id": "kpower_rc20p",
+   "vendor": "KPower",
+   "name": "RC20P",
+   "country": "CN",
+   "gear": "other",
+   "integration": [],
+   "voltage_min_V": 4.8,
+   "voltage_max_V": 8.4,
+   "T_stall_Nm": 2.0594,
+   "speed_noload_rpm": 50.0,
+   "mass_g": 65.0,
+   "price_usd": 80.0,
+   "price_orig": 80.0,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-07",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/kpower-rc20p-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://rcdrone.top/products/kpower-rc20p-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "mass_g": 0,
+    "price_usd": 0,
+    "T_stall_Nm": 1,
+    "speed_noload_rpm": 1
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 21,
+     "unit": "kgf·cm",
+     "basis": "stall at 7.4 V (rcdrone); aifitlab prints '21 kg' without unit",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_original",
+     "value": 5.3,
+     "unit": "kgf·cm (printed 'kg')",
+     "basis": "rated torque as printed by rcdrone",
+     "src": 1
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.2,
+     "unit": "s per 60°",
+     "basis": "at 7.4 V",
+     "src": 1
+    },
+    {
+     "key": "pwm_frequency_max",
+     "value": 333,
+     "unit": "Hz",
+     "basis": "working frequency 50-333 Hz",
+     "src": 1
+    },
+    {
+     "key": "price_alt_rcdrone",
+     "value": 103.0,
+     "unit": "USD",
+     "basis": "rcdrone.top, sold out",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "out_of_focus",
+    "via_search_summary",
+    "price_reseller",
+    "backordered",
+    "no_maker_page_found",
+    "gear_type_unstated"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Kpower RC-series robot servo (coreless family per search context). No kpower.com page surfaced; numbers are reseller copies."
+  },
+  {
+   "id": "kpower_rc08p",
+   "vendor": "KPower",
+   "name": "RC08P",
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver"
+   ],
+   "T_stall_Nm": 0.5884,
+   "speed_noload_rpm": 200.0,
+   "comm": "UART-TTL",
+   "mass_g": 26.1,
+   "sources": [
+    {
+     "url": "https://www.kpower.com/rc08p_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://servodatabase.com/servos?page=110",
+     "kind": "forum",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "comm": 0,
+    "mass_g": 1
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 6,
+     "unit": "kgf·cm",
+     "basis": "stall torque as published",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.05,
+     "unit": "s per 60°",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "mass_original",
+     "value": 0.92,
+     "unit": "oz",
+     "basis": "third-party servo database",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "out_of_focus",
+    "via_search_summary",
+    "stall_voltage_unstated",
+    "mass_third_party_database",
+    "gear_type_unstated"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "price_route": "rfq",
+   "buy": "rfq",
+   "notes": "Dual-output-shaft robot servo, CNC housing, TTL serial. Voltage range not visible in snippet. Database lists 1.10x0.83x0.94 in."
+  },
+  {
+   "id": "kpower_hb300t",
+   "vendor": "KPower",
+   "name": "HB300T",
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver",
+    "rs485"
+   ],
+   "voltage_V": 24.0,
+   "voltage_min_V": 24.0,
+   "voltage_max_V": 32.0,
+   "T_stall_Nm": 29.42,
+   "speed_noload_rpm": 55.556,
+   "mass_g": 500.0,
+   "L_mm": 64.0,
+   "width_mm": 33.0,
+   "height_mm": 92.3,
+   "comm": "PWM | UART-TTL | RS-485",
+   "price_usd": 1480.0,
+   "price_orig": 1480.0,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-07",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.kpower.com/hb300t_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://aifitlab.com/products/kpower-hb300t-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    },
+    {
+     "url": "https://rcdrone.top/products/kpower-hb300t-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "voltage_V": 2,
+    "comm": 2,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 300,
+     "unit": "kgf·cm",
+     "basis": "stall torque; retailers state at 24 V",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.18,
+     "unit": "s per 60°",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current",
+     "value": 6.0,
+     "unit": "A",
+     "basis": "6000mA",
+     "src": 0
+    },
+    {
+     "key": "spline_teeth",
+     "value": 25,
+     "unit": "teeth",
+     "basis": "25T",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "via_search_summary",
+    "price_reseller",
+    "backordered",
+    "peak_basis_unknown"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Ultra-high-torque brushless servo, aluminium case, steel gears. Sibling of registry rows HB150T/HB200T/HB400T. Read via WebSearch summaries (hosts DNS-blocked)."
+  },
+  {
+   "id": "kpower_hb165t",
+   "vendor": "KPower",
+   "name": "HB165T",
+   "country": "CN",
+   "gear": "other",
+   "integration": [
+    "driver"
+   ],
+   "voltage_V": 12.0,
+   "voltage_min_V": 9.0,
+   "voltage_max_V": 13.0,
+   "T_stall_Nm": 15.6906,
+   "speed_noload_rpm": 83.333,
+   "mass_g": 425.0,
+   "L_mm": 64.0,
+   "width_mm": 33.0,
+   "height_mm": 81.0,
+   "sources": [
+    {
+     "url": "https://www.kpower.com/hb165t_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 160,
+     "unit": "kgf·cm",
+     "basis": "stall at 12 V (spec table); title says 165 kg",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.12,
+     "unit": "s per 60°",
+     "basis": "at 12 V",
+     "src": 0
+    },
+    {
+     "key": "stall_current",
+     "value": 12.0,
+     "unit": "A",
+     "basis": "12000mA at 12 V",
+     "src": 0
+    },
+    {
+     "key": "travel_angle",
+     "value": 180,
+     "unit": "degree",
+     "basis": "standard, custom supported",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "via_search_summary",
+    "conflict:T_stall:spec table 160 kg·cm vs title 165 kg",
+    "peak_basis_unknown"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "price_route": "rfq",
+   "buy": "rfq",
+   "notes": "All-aluminium brushless high-torque servo, steel gears, 25T spline. Maker page inquiry-only."
+  },
+  {
+   "id": "kpower_hb80t",
+   "vendor": "KPower",
+   "name": "HB80T",
+   "country": "CN",
+   "gear": "other",
+   "integration": [],
+   "voltage_min_V": 4.8,
+   "voltage_max_V": 8.4,
+   "T_stall_Nm": 7.8453,
+   "speed_noload_rpm": 90.909,
+   "mass_g": 88.0,
+   "L_mm": 40.5,
+   "width_mm": 20.0,
+   "height_mm": 36.4,
+   "sources": [
+    {
+     "url": "https://www.kpower.com/hb80t_servo",
+     "kind": "datasheet",
+     "accessed": "2026-12-07"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "torque_original",
+     "value": 80,
+     "unit": "kgf·cm",
+     "basis": "stall torque as published",
+     "src": 0
+    },
+    {
+     "key": "no_load_transit",
+     "value": 0.11,
+     "unit": "s per 60°",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current",
+     "value": 12.3,
+     "unit": "A",
+     "basis": "12300mA",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "box_shape_OD_null",
+    "via_search_summary",
+    "stall_voltage_unstated",
+    "peak_basis_unknown"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "price_route": "rfq",
+   "buy": "rfq",
+   "notes": "Standard-size all-aluminium brushless servo, steel gears, potentiometer feedback. Maker page inquiry-only."
+  }
+ ]
+}

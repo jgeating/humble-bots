@@ -1,0 +1,970 @@
+{
+ "drop": "claude_n_manual-hiwin-bonsys-leaderdrive_20261212",
+ "author": "claude-subagent",
+ "date": "2026-12-12",
+ "searched": [
+  "WebSearch: HIWIN DATORKER DRA torque constant rotor inertia DRA20 / DRA25 (EN, JA), 'DRA20050' OR 'DRA25080', 'DRA20-E DRA25-E DRA32-E' catalog table, hiwin.* domain-restricted DRA inertia/current",
+  "curl: s3.amazonaws.com/www.motionusa.com/hiwin/2025/Datorker-Strain-Wave-Gear-Catalog_2025.pdf (downloaded, pdftotext: gear catalog only, no DRA actuator pages); 5 guessed motionusa DRA catalog names (403)",
+  "WebSearch: Leaderdrive KAH inertia / torque constant / phase resistance (EN, CN 绿的谐波 KAH 转动惯量), leaderdrive.com-restricted KAH-14/17/20/25/32/40 'Inertia moment Without brake With brake kg m2'",
+  "WebSearch: BonSystems BCSA motor table FB 89 / FA 85 / FA 76 Kt, R, inertia (bonsystems.com-restricted); NURIROBOT 누리로봇 FA/FB frameless motor datasheet",
+  "WebSearch: VAXOR terminal resistance phase-to-phase / footnote (vaxor-motor.com-restricted) for X16/X20/X25/X30 catalogs",
+  "WebSearch: 赢双 Windouble YSH 转矩常数 相电阻 转动惯量 (open + windouble.com.cn-restricted), EN 'Windouble YSH datasheet torque constant inertia'",
+  "gh api search/code: 'Leaderdrive KAH', 'KAH-17 inertia', 'BonSystems BCSA', 'VAXOR X25', 'HIWIN DRA20050', 'windouble YSH' (hits only this repo, eamars/OpenAutoTurret servo-selection.md, lm203688/kb-ecosystem llms-full.txt: no parameters)"
+ ],
+ "blocked": [
+  "www.hiwin.co.jp, www.hiwin.tw, www.hiwin.com, www.hiwin.it (DRA_HIWIN 2022.pdf): proxy 403 / ENOTFOUND (session network policy)",
+  "www.leaderdrive.com: ENOTFOUND (session network policy); read via search snippets only",
+  "en.bonsystems.com, drive.google.com (BonSystems motor datasheets): proxy 403",
+  "www.vaxor-motor.com: proxy 403",
+  "www.windouble.com.cn: proxy 403",
+  "aifitlab.com, www.roboticscenter.ai, m.made-in-china.com, pdf.directindustry.com, pr.mono.ipros.com, www.scribd.com: proxy 403",
+  "github.com zj-motor/dynamic-robot-joint-actuators: not enabled for this session (gh 403, web 403)"
+ ],
+ "leads": [
+  {
+   "name": "HIWIN DRA catalog (Italian mirror)",
+   "url": "https://www.hiwin.it/images/download/documenti/DRA_HIWIN%202022.pdf",
+   "why_not_ingested": "host blocked. Search snippet of the DRA32-E 80 row reads '304 · 60 · 37 · 18.6 · 4.65 · 313 · 53.9 · 6.9 · 7.6 · 671,088,640', which maps one-to-one to fields already on the row (peak, max/rated speed, Ipk/Irated, moment load, stiffness ×1e4 N·m/rad, mass no-brake/brake, counts). No Kt, R or inertia column appears in the table; Kt/J likely only in the separate HIWIN E-series servo motor manual (https://www.hiwin.it/images/download/documenti/E%20Series%20AC%20Servo%20Motor%20User%20Manual%20V1.4.pdf), but the DRA sheet does not name which motor model is inside."
+  },
+  {
+   "name": "Leaderdrive KAH-14CM3NE (220 VAC) inertia",
+   "url": "https://www.leaderdrive.com/product/9.html",
+   "why_not_ingested": "the inertia row's position relative to the 110/220/48 V blocks was not visible in snippets; 14C value (0.28 kg·m²) probably applies but not filed for the 220 VAC row."
+  },
+  {
+   "name": "Windouble YSH ratings mirror Leaderdrive KAH (peak 23/29/34 N·m for size 14 at 51/81/101, 42/53/66/66 for 17, 69/91/102/108 for 20, ...)",
+   "url": "https://www.windouble.com.cn/index.php?c=show&id=123",
+   "why_not_ingested": "same_component (Leaderdrive/LHSG-class strain-wave gear ratings) suspected, not a lineage drop; no YSH Kt/R/J found. If YSH uses the same gear, KAH J_out is NOT transferable (different motor)."
+  },
+  {
+   "name": "BonSystems BCSA V4 per-frame motor datasheets (FA 76, FA 85, FB 89, FB 109)",
+   "url": "https://en.bonsystems.com/product/robot-actuator-bcsa-v4-ri/",
+   "why_not_ingested": "the 070 row's linked FA60 datasheet is on drive.google.com (blocked); the RI/RO product pages may link similar Google Drive PDFs for the other frames. Snippets of the product pages show only rated/no-load speed, rated/max torque and rated current (already on rows)."
+  },
+  {
+   "name": "VAXOR catalog asterisk footnote on 'Terminal Resistance*' / 'Terminal Inductance*'",
+   "url": "https://www.vaxor-motor.com/uploads/upload/20260901/%CF%8630mm%20Micro%20Joint%20Actuator%20Product%20Catalog_VAXOR.pdf",
+   "why_not_ingested": "host blocked; snippets show the asterisk but cut off the footnote that may state the measurement basis (phase vs line-line). Reading that footnote would settle R_basis for 22 rows."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "HIWIN DRA manual/catalog Kt, R, J",
+    "Leaderdrive KAH inertia + 14C basis",
+    "BonSystems BCSA frame-motor datasheets",
+    "VAXOR R basis footnote",
+    "Windouble YSH motor parameters"
+   ],
+   "pages_read": 24,
+   "new_records": 0,
+   "new_fields": 58,
+   "saturated": false,
+   "notes": "Leaderdrive KAH: 27 rows gain J_out_kgm2 (maker 'Inertia moment', without brake, kg m2, filed as printed, side unstated but N²-scaling) + with-brake value in specs_extra; KAH-14C gains Kt_basis out_Arms + R_basis phase (unlocks Km). HIWIN DRA: catalog table (via snippet) has no Kt/R/J columns, all mapped columns already on rows: nothing filed. BonSystems BCSA, VAXOR X, Windouble YSH: maker sites, Drive PDFs blocked; snippets carry no Kt basis, R basis or inertia beyond what rows hold: nothing filed. Not saturated: every maker host was blocked; a session with leaderdrive.com, hiwin.it, vaxor-motor.com, bonsystems.com and drive.google.com allowed should re-read the PDFs."
+  }
+ ],
+ "records": [
+  {
+   "id": "leaderdrive_kah_14a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-14A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.09,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.11,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-14A (1:51): 0.09 / 0.11 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 3.46e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_14b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-14B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.19,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.22,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-14B (1:81): 0.19 / 0.22 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 2.90e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_14c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-14C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.28,
+   "field_src": {
+    "J_out_kgm2": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.31,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-14C (1:101): 0.28 / 0.31 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 2.74e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions. KAH-14C: the 48VDC block prints 'Torque constant N m/Arms' (6.01 in the 14C, 1:101 column, output side by magnitude) and 'Phase resistance Ohms 0.275' (one value for KAH-14, with 'Phase inductance mH 0.352', 'Back EMF Vrms/kRPM 6.32'). Fills the missing Kt_basis / R_basis on this row (values unchanged).",
+   "Kt_out_NmA": 6.01,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.275,
+   "R_basis": "phase"
+  },
+  {
+   "id": "leaderdrive_kah_17a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-17A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.15,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.17,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column",
+    "J_ratio_scaling_inconsistent_in_size17"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-17A (1:51): 0.15 / 0.17 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 5.77e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions. Size 17 J/N² spread (5.0e-5 to 7.9e-5) is wider than other sizes; 17D (1.16) may be a column slip; verify on the page."
+  },
+  {
+   "id": "leaderdrive_kah_17b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-17B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.41,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.45,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column",
+    "J_ratio_scaling_inconsistent_in_size17"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-17B (1:81): 0.41 / 0.45 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.25e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions. Size 17 J/N² spread (5.0e-5 to 7.9e-5) is wider than other sizes; 17D (1.16) may be a column slip; verify on the page."
+  },
+  {
+   "id": "leaderdrive_kah_17c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-17C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.51,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.56,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column",
+    "J_ratio_scaling_inconsistent_in_size17"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-17C (1:101): 0.51 / 0.56 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 5.00e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions. Size 17 J/N² spread (5.0e-5 to 7.9e-5) is wider than other sizes; 17D (1.16) may be a column slip; verify on the page."
+  },
+  {
+   "id": "leaderdrive_kah_17d",
+   "vendor": "Leaderdrive",
+   "name": "KAH-17D",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 1.16,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 1.28,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column",
+    "J_ratio_scaling_inconsistent_in_size17"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-17D (1:121): 1.16 / 1.28 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 7.92e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions. Size 17 J/N² spread (5.0e-5 to 7.9e-5) is wider than other sizes; 17D (1.16) may be a column slip; verify on the page."
+  },
+  {
+   "id": "leaderdrive_kah_20a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-20A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.19,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.22,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-20A (1:51): 0.19 / 0.22 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 7.30e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_20b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-20B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.57,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.63,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-20B (1:81): 0.57 / 0.63 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 8.69e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_20c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-20C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.86,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.95,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-20C (1:101): 0.86 / 0.95 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 8.43e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_20d",
+   "vendor": "Leaderdrive",
+   "name": "KAH-20D",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 1.23,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 1.35,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-20D (1:121): 1.23 / 1.35 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 8.40e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_20e",
+   "vendor": "Leaderdrive",
+   "name": "KAH-20E",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 2.18,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 2.35,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-20E (1:161): 2.18 / 2.35 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 8.41e-05 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_25a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-25A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 0.49,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 0.58,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-25A (1:51): 0.49 / 0.58 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.88e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_25b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-25B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 1.24,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 1.51,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-25B (1:81): 1.24 / 1.51 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.89e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_25c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-25C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 1.93,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 2.31,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-25C (1:101): 1.93 / 2.31 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.89e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_25d",
+   "vendor": "Leaderdrive",
+   "name": "KAH-25D",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 2.85,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 3.31,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-25D (1:121): 2.85 / 3.31 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.95e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_25e",
+   "vendor": "Leaderdrive",
+   "name": "KAH-25E",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 5.01,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 5.97,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-25E (1:161): 5.01 / 5.97 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.93e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_32a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-32A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 1.72,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 2.03,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-32A (1:51): 1.72 / 2.03 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.61e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_32b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-32B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 4.34,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 5.29,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-32B (1:81): 4.34 / 5.29 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.61e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_32c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-32C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 6.76,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 8.09,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-32C (1:101): 6.76 / 8.09 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.63e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_32d",
+   "vendor": "Leaderdrive",
+   "name": "KAH-32D",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 9.98,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 11.59,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-32D (1:121): 9.98 / 11.59 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.82e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_32e",
+   "vendor": "Leaderdrive",
+   "name": "KAH-32E",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 17.54,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 20.9,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-32E (1:161): 17.54 / 20.9 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 6.77e-04 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_40a",
+   "vendor": "Leaderdrive",
+   "name": "KAH-40A",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 3.91,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 4.62,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-40A (1:51): 3.91 / 4.62 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.50e-03 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_40b",
+   "vendor": "Leaderdrive",
+   "name": "KAH-40B",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 9.86,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 12.03,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-40B (1:81): 9.86 / 12.03 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.50e-03 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_40c",
+   "vendor": "Leaderdrive",
+   "name": "KAH-40C",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 15.36,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 18.39,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-40C (1:101): 15.36 / 18.39 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.51e-03 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_40d",
+   "vendor": "Leaderdrive",
+   "name": "KAH-40D",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 22.68,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 26.35,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-40D (1:121): 22.68 / 26.35 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.55e-03 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  },
+  {
+   "id": "leaderdrive_kah_40e",
+   "vendor": "Leaderdrive",
+   "name": "KAH-40E",
+   "sources": [
+    {
+     "url": "https://www.leaderdrive.com/product/9.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-12",
+     "note": "Leaderdrive KAH product page spec table, read through WebSearch result snippets (leaderdrive.com unreachable from this session)"
+    }
+   ],
+   "J_out_kgm2": 39.86,
+   "field_src": {
+    "J_out_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "inertia_moment_with_brake",
+     "value": 47.5,
+     "unit": "kg·m²",
+     "basis": "Maker row 'Inertia moment / With brake / kg m2'; same side as J_out_kgm2 (side not printed).",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "snippet_only",
+    "source_via_search_snippet",
+    "J_side_unstated_on_sheet",
+    "J_without_brake_column"
+   ],
+   "notes": "Maker table row 'Inertia moment', columns 'Without brake' / 'With brake', unit printed 'kg m2'; KAH-40E (1:161): 39.86 / 47.5 kg·m², no conversion. The sheet does not say rotor, output or reflected. Filed as J_out_kgm2 because the values scale ≈ N² within each size (J/N² = 1.54e-03 kg·m² here), i.e. motor-side inertia seen at the output; an earlier drop called this row a 'kg.m2 unit slip' and omitted it; magnitudes are typical of output-referred hollow strain-wave actuators, so it is filed as printed. Column mapping from search-engine extraction of the page table, two consistent extractions."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+"""Drop loading, number cleaning, plausibility flags, duplicate merge and tiering shared by the libraries.
+
+Factored out of actuators/build_actuators.py on 2026-12-13 without changing its output (the actuator build
+was rebuilt and diffed against the pre-refactor build). Every function takes the library's field lists as
+arguments, so a library keeps its schema in its own builder.
+"""
+import glob
+import json
+import math
+import os
+import re
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "_", (s or "").lower()).strip("_")
+
+
+def num(v):
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v) if math.isfinite(v) else None
+    try:
+        return float(str(v).replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def host(u):
+    return re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0].lower()
+
+
+def load_drops(globs, repo):
+    """Every JSON drop matched by globs, sorted by path; unreadable files come back as {"path", "error"}."""
+    drops = []
+    paths = sorted({p for g in globs for p in glob.glob(g, recursive=True)})
+    for p in paths:
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            drops.append({"path": p, "error": f"unreadable: {e}"})
+            continue
+        if isinstance(d, list):
+            d = {"drop": os.path.basename(p), "records": d}
+        d["path"] = os.path.relpath(p, repo) if p.startswith(repo) else "~/" + os.path.relpath(p, os.path.expanduser("~"))
+        d.setdefault("drop", os.path.splitext(os.path.basename(p))[0])
+        drops.append(d)
+    return drops
+
+
+def implausible(r, plausible):
+    """Flags 'implausible:<field>' for values outside the library's PLAUSIBLE ranges (flag only, never change)."""
+    return [f"implausible:{k}" for k, (lo, hi) in plausible.items() if r.get(k) is not None and not lo <= r[k] <= hi]
+
+
+def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_fields=()):
+    """Fold a duplicate record into base; agreement corroborates, disagreement flags. Every field is kept.
+    basis_fields: text fields where a stated value replaces "unknown" and two stated values conflict."""
+    off = len(base["sources"])  # new's field_src indices point into its own sources; shift them
+    # independent = the new drop cites at least one website the row did not already cite (TIERS.md T4)
+    indep = bool({_host(s.get("url")) for s in new["sources"]} - {_host(s.get("url")) for s in base["sources"]})
+    nsrc = new.get("field_src") or {}
+    for f in num_fields:
+        a, b = base.get(f), new.get(f)
+        if a is None and b is not None:
+            base[f] = b
+            base.setdefault("filled_by", {})[f] = new["drops"][0]
+            if isinstance(nsrc.get(f), int):
+                base.setdefault("field_src", {})[f] = nsrc[f] + off
+        elif a is not None and b is not None and f not in commercial:
+            if abs(a - b) > agree_tol * max(abs(a), abs(b), 1e-9):
+                base["flags"].append(f"conflict:{f}:{a} vs {b} ({new['drops'][0]})")
+            elif indep:
+                base.setdefault("agree", set()).add(f)
+        elif f == "price_usd" and a and b and abs(a - b) > 0.15 * max(a, b):
+            base.setdefault("price_alt", []).append({"usd": b, "drop": new["drops"][0],
+                                                     "route": new.get("price_route")})
+    for f in text_fields + ["price_breaks"]:
+        if base.get(f) in (None, "", []) and new.get(f) not in (None, "", []):
+            base[f] = new[f]
+    if new.get("images"):  # pictures from every drop are kept, first seen first (SCHEMA_COMMON.md)
+        seen = {i.get("url") for i in base.get("images") or [] if isinstance(i, dict)}
+        base["images"] = list(base.get("images") or []) + [i for i in new["images"] if isinstance(i, dict) and i.get("url") not in seen]
+    for f in basis_fields:
+        a, b = base.get(f), new.get(f)
+        if a == "unknown" and b not in (None, "", "unknown"):
+            base[f] = b
+            base.setdefault("filled_by", {})[f] = new["drops"][0]
+        elif a not in (None, "", "unknown") and b not in (None, "", "unknown") and a != b:
+            base["flags"].append(f"conflict:{f}:{a} vs {b} ({new['drops'][0]})")
+    ex = {(e.get("key"), e.get("basis")) for e in base.get("specs_extra") or []}
+    for e in new.get("specs_extra") or []:
+        if (e.get("key"), e.get("basis")) not in ex:
+            e = dict(e)
+            if isinstance(e.get("src"), int):
+                e["src"] += off
+            base.setdefault("specs_extra", []).append(e)
+    base["sources"] += new["sources"]
+    base["drops"] = sorted(set(base["drops"] + new["drops"]))
+    base["flags"] = sorted(set(base["flags"] + new.get("flags", [])))
+
+
+def _host(u):  # case kept as the actuator builder had it (merge's independence test)
+    return re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0]
+
+
+def tier(r, key_fields):
+    """T4 when a drop citing a different website agrees on one of key_fields; else T5 (protocol TIERS.md)."""
+    agree = r.get("agree", set())
+    return "T4" if len(r["drops"]) > 1 and (set(key_fields) & agree) else "T5"

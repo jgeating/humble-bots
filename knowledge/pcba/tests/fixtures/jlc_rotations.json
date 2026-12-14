@@ -1,0 +1,813 @@
+{
+ "_about": "Build data/jlc_rotations.json: JLC CPL rotation/offset correction per KiCad footprint, with sources.",
+ "_convention": "CPL rotation = KiCad rotation + rotation; CPL X/Y = KiCad X/Y - Rot(CPL rotation) * offset (mm, Y up). Applied by knowledge/pcba/lint_placement.py jlc_placement(); checked by bom_lint g-PLACE.",
+ "_sources": {
+  "jlc_guidance": "JLCPCB, 'Pick & Place file for PCB assembly' (https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly, updated Sep 09 2026, read 2026-11-08): rotation in degrees, positive counter-clockwise; JLCPCB's GitHub guide (https://github.com/JLCPCB/JLCPCB-SMT-Assembly-Components-orientation-fix): correct the CPL until the assembly viewer, which overlays JLC's library footprint, shows the part right.",
+  "easyeda": "JLCEDA/EasyEDA official library (https://easyeda.com, https://lceda.cn) footprint of the exact LCSC part, read through https://easyeda.com/api/products/<LCSC>/components on 2026-11-08; pad centres in data/easyeda_fp.json.",
+  "matthewlai": "https://raw.githubusercontent.com/matthewlai/JLCKicadTools/master/jlc_kicad_tools/cpl_rotations_db.csv, fetched 2026-11-08 (the table kicad-jlcpcb-tools downloads); copy in data/ref_rotations/.",
+  "kibot": "KiBot DEFAULT_ROTATIONS, https://raw.githubusercontent.com/INTI-CMNB/KiBot/master/kibot/misc.py, fetched 2026-11-08; copy in data/ref_rotations/."
+ },
+ "footprints": {
+  "C_0402_1005Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C15195",
+    "C1525",
+    "C1532",
+    "C1549",
+    "C1576",
+    "C53547"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "C0402",
+   "fit": "2/2 pads matched by number, rms 0.06 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "C105,C109,C120,C121,C201,C202,C203,C204,C205,C206,C207,C208,C209,C210,C211,C214,C215,C217,C219,C226,C311,C312,C321,C322,C331,C332,C401,C402,C403,C414,C415,C424,C425,C434,C435,C444,C445,C454,C455,C464,C465,C474,C475,C484,C485,C531,C541,C622,C642,C651,C661,C662,C701,C222,C223,C224,C225,C411,C421,C431,C441,C451,C461,C471,C481,C412,C413,C422,C423,C432,C433,C442,C443,C452,C453,C462,C463,C472,C473,C482,C483,C511,C521",
+   "side": [
+    "bottom"
+   ]
+  },
+  "C_0603_1608Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C14663",
+    "C1604",
+    "C162241",
+    "C1636",
+    "C23630",
+    "C559769"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "C0603",
+   "fit": "2/2 pads matched by number, rms 0.075 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "C106,C110,C111,C113,C117,C118,C119,C216,C218,C623,C641,C220,C221",
+   "side": [
+    "bottom"
+   ]
+  },
+  "C_0805_2012Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C15850",
+    "C28233"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "C0805",
+   "fit": "2/2 pads matched by number, rms 0.05 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "C104,C116,C122,C123,C212,C213,C652",
+   "side": [
+    "bottom"
+   ]
+  },
+  "C_1206_3216Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C12891",
+    "C13585"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "C1206",
+   "fit": "2/2 pads matched by number, rms 0.118 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "C112,C114,C115,C621",
+   "side": [
+    "top"
+   ]
+  },
+  "C_1210_3225Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C55530",
+    "C86054"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "C1210",
+   "fit": "2/2 pads matched by number, rms 0.042 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "C102,C103,C107,C108",
+   "side": [
+    "top"
+   ]
+  },
+  "Crystal_SMD_3215-2Pin_3.2x1.5mm": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C95361"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CRYSTAL-SMD_L3.2-W1.5-1",
+   "fit": "2/2 pads matched by number, rms 0.025 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "Y202",
+   "side": [
+    "top"
+   ]
+  },
+  "Crystal_SMD_3225-4Pin_3.2x2.5mm": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C9006"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+   "fit": "4/4 pads matched by number, rms 0.0 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "Y201",
+   "side": [
+    "top"
+   ]
+  },
+  "D_SMA": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C15874",
+    "C8678"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SMA_L4.3-W2.6-LS5.2-RD",
+   "fit": "2/2 pads matched by number, rms 0.2 mm, raw origin offset [0.0, 0.0] mm; pads renumbered by function from JLC's symbol: pad 1 = K, pad 2 = A",
+   "source": "JLC footprint fit",
+   "refs": "D101,D641",
+   "side": [
+    "top"
+   ]
+  },
+  "D_SMB": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C7420368"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SMB_L4.6-W3.5-LS5.3-RD",
+   "fit": "2/2 pads matched by number, rms 0.441 mm, raw origin offset [0.0, 0.0] mm; pads renumbered by function from JLC's symbol: pad 1 = K, pad 2 = A",
+   "source": "JLC footprint fit",
+   "refs": "D103,D106",
+   "side": [
+    "top"
+   ]
+  },
+  "D_SMC": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C408371"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SMC_L6.9-W5.9-LS7.9-RD",
+   "fit": "2/2 pads matched by number, rms 0.286 mm, raw origin offset [0.0, 0.0] mm; pads renumbered by function from JLC's symbol: pad 1 = C, pad 2 = A",
+   "source": "JLC footprint fit",
+   "refs": "D102",
+   "side": [
+    "top"
+   ]
+  },
+  "ESP32-C6-MINI-1": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C5736265"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "WIFIM-SMD_61P-L16.6-W13.2-P0.80-ESP32-C6-MINI-1-N4",
+   "fit": "52/52 pads matched by number, rms 0.012 mm, raw origin offset [0.0, -0.011] mm",
+   "source": "JLC footprint fit",
+   "refs": "U621",
+   "side": [
+    "top"
+   ]
+  },
+  "Fuse_1206_3216Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C2830236"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "F1206",
+   "fit": "2/2 pads matched by number, rms 0.045 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "F102,F311,F321,F331",
+   "side": [
+    "bottom"
+   ]
+  },
+  "HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C5383001"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP-1",
+   "fit": "8/8 pads matched by number, rms 0.033 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "U101",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_GH_BM03B-GHS-TBT_1x03-1MP_P1.25mm_Vertical": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    -0.281
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C161691"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-TH_BM03B-GHS-TBT-LF-SN",
+   "fit": "3/3 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.281] mm",
+   "source": "JLC footprint fit",
+   "refs": "J510,J520,J530,J540",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    -0.275
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C161692"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-SMD_4P-P1.25_BM04B-GHS-TBT-LF-SN",
+   "fit": "4/4 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.275] mm",
+   "source": "JLC footprint fit",
+   "refs": "J310,J320,J330,J701",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    -0.275
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C189891"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-SMD_BM05B-GHS-TBT",
+   "fit": "5/5 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.275] mm",
+   "source": "JLC footprint fit",
+   "refs": "J702",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    -0.275
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C189892"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-SMD_6P-P1.25_BM06B-GHS-TBT-LF-SN-N",
+   "fit": "6/6 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.275] mm",
+   "source": "JLC footprint fit",
+   "refs": "J704",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    -0.175
+   ],
+   "matthewlai": 180.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C133065"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-TH_SM06B-GHS-TB-LF-SN",
+   "fit": "6/6 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.175] mm",
+   "source": "JLC footprint fit; DISAGREES with matthewlai 180, kibot 180: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "J802",
+   "side": [
+    "top"
+   ]
+  },
+  "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C160404"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN",
+   "fit": "4/4 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -0.062] mm",
+   "source": "JLC footprint fit",
+   "refs": "J801",
+   "side": [
+    "top"
+   ]
+  },
+  "LED_0603_1608Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C2286",
+    "C84266",
+    "C84267",
+    "C84268"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "LED0603-RD",
+   "fit": "2/2 pads matched by number, rms 0.039 mm, raw origin offset [0.0, 0.0] mm; pads renumbered by function from JLC's symbol: pad 1 = -, pad 2 = +",
+   "source": "JLC footprint fit",
+   "refs": "D104,D203,D105,D204,D201,D202",
+   "side": [
+    "top"
+   ]
+  },
+  "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C5267406"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "LGA-14_L3.0-W2.5-P0.50-BR",
+   "fit": "14/14 pads matched by number, rms 0.008 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "U661",
+   "side": [
+    "top"
+   ]
+  },
+  "LQFP-144_20x20mm_P0.5mm": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 270.0,
+   "kibot": 270.0,
+   "lcsc": [
+    "C730146"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "LQFP-144_L20.0-W20.0-P0.50-LS22.0-BL",
+   "fit": "144/144 pads matched by number, rms 0.138 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; agrees with matthewlai, kibot",
+   "refs": "U201",
+   "side": [
+    "top"
+   ]
+  },
+  "L_0603_1608Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C85833"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "L0603",
+   "fit": "2/2 pads matched by number, rms 0.088 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "FB101,FB201",
+   "side": [
+    "bottom",
+    "top"
+   ]
+  },
+  "L_Bourns_SRP1245A": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C2041465"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "IND-SMD_L12.6-W12.5-SRP1265A-220M",
+   "fit": "2/2 pads matched by number, rms 0.2 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "L102",
+   "side": [
+    "top"
+   ]
+  },
+  "L_Changjiang_FXL0630": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C540965"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "IND-SMD_L6.5-W6.5_VISHAY",
+   "fit": "2/2 pads matched by number, rms 0.1 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "L101",
+   "side": [
+    "top"
+   ]
+  },
+  "L_Sunlord_SWPA5040S": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C14656"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "IND-SMD_L5.0-W5.0_LQH55DN",
+   "fit": "2/2 pads matched by number, rms 0.3 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "L103",
+   "side": [
+    "top"
+   ]
+  },
+  "PinHeader_2x07_P1.27mm_Vertical_SMD": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C55099228"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "HDR-SMD_14P-P1.27_HX-PZ1.27-2X7P-TP",
+   "fit": "14/14 pads matched by number, rms 0.05 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "J201",
+   "side": [
+    "top"
+   ]
+  },
+  "R_0402_1005Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C11463",
+    "C11702",
+    "C138067",
+    "C25091",
+    "C25117",
+    "C25741",
+    "C25744",
+    "C25749",
+    "C25756",
+    "C25765",
+    "C25779",
+    "C25867",
+    "C25879",
+    "C25903",
+    "C25905",
+    "C26978",
+    "C26989"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "R0402",
+   "fit": "2/2 pads matched by number, rms 0.077 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; same package, footprint not fetched for C25749, C26989, C26978, C11463, C25741, C25756, C25879, C11702, C25117, C25765, C25903, C138067, C25779, C25091, C25905, C25867 (JLC basic/extended chip parts share it)",
+   "refs": "R102,R104,R105,R106,R107,R111,R114,R311,R321,R331,R511,R512,R521,R522,R621,R622,R623,R661,R705,R109,R532,R542,R702,R716,R110,R112,R201,R632,R801,R802,R113,R203,R204,R205,R206,R403,R411,R412,R414,R421,R422,R424,R431,R432,R434,R441,R442,R444,R451,R452,R454,R461,R462,R464,R471,R472,R474,R481,R482,R484,R630,R631,R643,R701,R703,R704,R706,R707,R202,R401,R402,R416,R417,R426,R427,R436,R437,R446,R447,R456,R457,R466,R467,R476,R477,R486,R487,R531,R541,R624,R625,R628,R629,R712,R713,R714,R715,R641,R642,R644",
+   "side": [
+    "bottom"
+   ]
+  },
+  "R_0805_2012Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C17437",
+    "C17514",
+    "C17629",
+    "C276314"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "R0805",
+   "fit": "2/2 pads matched by number, rms 0.088 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; same package, footprint not fetched for C17514, C276314, C17437 (JLC basic/extended chip parts share it)",
+   "refs": "R101,R103,R108,R312,R322,R332",
+   "side": [
+    "bottom"
+   ]
+  },
+  "R_1206_3216Metric": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C18005"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "R1206",
+   "fit": "2/2 pads matched by number, rms 0.016 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit",
+   "refs": "R415,R425,R435,R445,R455,R465,R475,R485",
+   "side": [
+    "bottom"
+   ]
+  },
+  "SOIC-8_3.9x4.9mm_P1.27mm": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 270.0,
+   "kibot": 270.0,
+   "lcsc": [
+    "C3234993"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+   "fit": "8/8 pads matched by number, rms 0.125 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; agrees with matthewlai, kibot",
+   "refs": "U310,U320,U330",
+   "side": [
+    "top"
+   ]
+  },
+  "SOT-23": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 270.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C20917",
+    "C552486"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+   "fit": "3/3 pads matched by number, rms 0.059 mm, raw origin offset [0.021, 0.0] mm",
+   "source": "JLC footprint fit; agrees with kibot; DISAGREES with matthewlai 270: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "D310,D320,D330,Q621",
+   "side": [
+    "top"
+   ]
+  },
+  "SOT-23-5": {
+   "rotation": 180,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 270.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C129581",
+    "C165132",
+    "C398363"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+   "fit": "5/5 pads matched by number, rms 0.159 mm, raw origin offset [0.033, 0.0] mm",
+   "source": "JLC footprint fit; agrees with kibot; DISAGREES with matthewlai 270: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "U104,U105,U401",
+   "side": [
+    "top"
+   ]
+  },
+  "SOT-23-6": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 270.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C7519"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+   "fit": "6/6 pads matched by number, rms 0.012 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; agrees with matthewlai; DISAGREES with kibot 180: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "U641",
+   "side": [
+    "top"
+   ]
+  },
+  "SW_Push_1P1T_XKB_TS-1187A": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C318884"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+   "fit": "4/4 pads matched by number, rms 0.025 mm, raw origin offset [0.0, 0.0] mm; group fit: KiCad pads {'1': ['1', '2'], '2': ['3', '4']}",
+   "source": "JLC footprint fit",
+   "refs": "SW201,SW202,SW203",
+   "side": [
+    "top"
+   ]
+  },
+  "TSOT-23-6": {
+   "rotation": 270,
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "matthewlai": 180.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C780769"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "TSOT-26_L2.9-W1.6-P0.95-LS2.8-BL",
+   "fit": "6/6 pads matched by number, rms 0.062 mm, raw origin offset [0.0, 0.0] mm",
+   "source": "JLC footprint fit; DISAGREES with matthewlai 180, kibot 180: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "U102",
+   "side": [
+    "top"
+   ]
+  },
+  "USB_C_Receptacle_HRO_TYPE-C-31-M-12": {
+   "rotation": 0,
+   "offset": [
+    0.0,
+    -1.571
+   ],
+   "matthewlai": 180.0,
+   "kibot": 180.0,
+   "lcsc": [
+    "C165948"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+   "fit": "8/8 pads matched by number, rms 0.0 mm, raw origin offset [0.0, -1.571] mm",
+   "source": "JLC footprint fit; DISAGREES with matthewlai 180, kibot 180: chose the fit, because it is the footprint JLC's preview draws for this exact LCSC part today, and the tables are per-package guesses made against older JLC footprints (JLC's library has both pin-1 bottom-left and bottom-right variants of the same package, see jlc_footprint)",
+   "refs": "J641",
+   "side": [
+    "top"
+   ]
+  },
+  "microSD_HC_Hirose_DM3AT-SF-PEJM5": {
+   "rotation": 0,
+   "offset": [
+    0.075,
+    -0.175
+   ],
+   "matthewlai": null,
+   "kibot": null,
+   "lcsc": [
+    "C114218"
+   ],
+   "basis": "easyeda",
+   "jlc_footprint": "SD-SMD_DM3AT-SF-PEJM5",
+   "fit": "9/10 pads matched by number, rms 0.0 mm, raw origin offset [0.075, -0.175] mm; pads ['10'] numbered differently (ignored)",
+   "source": "JLC footprint fit",
+   "refs": "J651",
+   "side": [
+    "top"
+   ]
+  }
+ },
+ "overrides": {}
+}

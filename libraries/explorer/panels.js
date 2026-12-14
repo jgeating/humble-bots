@@ -1,0 +1,136 @@
+// Detail panel, "Build one" and "Sources" tabs, page render. Loaded after app.js.
+"use strict";
+const tile = (l, v, u, big, e) => v == null ? "" : `<div class="tile${big ? " big" : ""}${e ? " est" : ""}"${e ? ` title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}><div class="l">${l}${e ? " ≈" : ""}</div><div class="x">${fmt(v)}<small>${u}</small></div></div>`;
+const etile = (r, k, big) => { const F = TAB[tabOf(r)].F; return tile(F[k][3], F[k][2](r), F[k][1], big, isEst(r, k) ? r.est[k] : null); };
+const CONF_CLS = { confirmed: "good", likely: "good", suspected: "warn", ruled_out: "", unknown: "" };
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const PK = { maker: "Maker page", maker_doc: "Maker datasheet", distributor: "Distributor page", doc: "Document" };
+const goBtn = (u, t) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : "";
+const shopRow = (x) => `<div class="shop"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.host)}</a><span>${x.usd ? "$" + fmt(x.usd) : ""}</span></div>`;
+const srcList = (r) => (r.sources || []).filter((s, i, a) => s.url && a.findIndex((x) => x.url === s.url) === i);
+function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11-26)
+  const L = r.links || {}, m = L.maker_buy || [], d = L.distributors || [];
+  if (!m.length && !d.length) return "";
+  return `<details open><summary>Where to buy <span class="muted">${m.length + d.length}</span></summary><div>
+    ${m.length ? `<div class="shoph">Maker</div>${m.map(shopRow).join("")}` : ""}${d.length ? `<div class="shoph">Distributors</div>${d.map(shopRow).join("")}` : ""}</div></details>`;
+}
+
+function detail(r) { // one detail view for actuators and motors; per-tab parts come from TAB (fields.js)
+  const el = $("detail");
+  if (!r) { el.innerHTML = groupPanel(); bindGroupPanel(); return; }
+  const t = TAB[tabOf(r)], F = t.F, d = r.derived, flags = r.flags || [], ty = t.type.key(r), L = r.links || {};
+  const rel = (r.lineage || []).filter((l) => l.confidence !== "ruled_out"), [evl, evc] = t.evidence(r);
+  const all = Object.entries(F).filter(([k]) => k !== "n_fields").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
+    .map(([l, v, u, e]) => `<dt>${l}</dt><dd${e ? ` class="est" title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}>${e ? "≈ " : ""}${fmt(v, 4)} ${u}</dd>`).join("");
+  el.innerHTML = `${detailBar(r)}<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>
+   <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
+   <div class="pills"><span class="pill"><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
+     <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
+     <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span><span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
+     <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "two independent sources agree" : r.tier === "T5" ? esc(S.meta.motor_source || "") : "single source"}">${r.tier}</span>
+     ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="${esc((r.km_check || {}).badge || "")}">Km ${esc(evl)}</span>` : ""}
+     ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
+   <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
+   ${goBtn(L.product, PK[L.product_kind] || "Product page")}
+   ${buyHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
+   ${flags.length ? `<details><summary>Flags <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(f)}</span>`).join("")}</div></details>` : ""}
+   <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
+   ${isMotor(r) ? `<button class="go" id="dBuild" title="motor + gearbox → predicted actuator">Build an actuator with this motor</button>` : ""}`;
+  bindDetailBar(r);
+  document.querySelectorAll(".rel.tq[data-mid]").forEach((x) => x.dataset.mid && (x.onclick = () => select(S.M.find((m) => m.id === x.dataset.mid))));
+  if ($("dBuild")) $("dBuild").onclick = () => { S.buildMotor = r.id; location.hash = "#link"; };
+}
+function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
+  const q = r.tq_ref || {}; if (!q.name || /TQ/.test(r.vendor)) return "";
+  const o = S.M.find((m) => m.name === q.name);
+  return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
+    <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc(q.note || "")}</span></div></div></div></details>`;
+}
+function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
+  const t = [["Kt basis", r.Kt_basis], ["R basis", r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
+    ["Integration", (r.integration || []).join(", ")], ["Motor inside", r.motor_ref && r.motor_ref.motor_id], ["Price route", r.price_route],
+    ["Form factor", r.form_factor], ["Series", r.series], ["Topology", r.topology_full], ["Category", r.category], ["Status", r.status], ["Buying", r.buy_note],
+    ["Lead time", r.lead_time], ["Km check", r.km_check && r.km_check.badge],
+    ["Price (orig.)", r.price_orig && r.price_currency_orig && r.price_currency_orig !== "USD" ? `${r.price_currency_orig} ${fmt(r.price_orig)}` : null]];
+  return t.filter(([, v]) => v).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("") +
+    (r.specs_extra || []).map((e) => `<dt>${esc(String(e.key).replace(/_/g, " "))}</dt><dd title="${esc(e.basis || "")}">${typeof e.value === "number" ? fmt(e.value, 4) : esc(e.value)} ${esc(e.unit || "")}</dd>`).join("") +
+    (r.price_breaks || []).map((b) => `<dt>Price at ${esc(b.qty)}+</dt><dd>$${fmt(b.usd)}</dd>`).join("");
+}
+function makerHTML(r) {
+  const m = r.maker;
+  if (!m) return "";
+  return `<details><summary>Who makes it ${m.confidence ? `<span class="pill ${CONF_CLS[m.confidence] || ""}">${esc(m.confidence)}</span>` : ""}</summary><div><dl class="kv"><dt>Company</dt><dd>${esc(m.legal_entity_local || m.legal_entity || "—")}</dd><dt>HQ</dt><dd>${esc(m.hq || "—")}</dd><dt>Made in</dt><dd>${esc(r.made_in || "unknown")}</dd>${m.role ? `<dt>Role</dt><dd>${esc(m.role.replace(/_/g, " "))}</dd>` : ""}${r.price_route ? `<dt>Route</dt><dd>${esc(r.price_route)}</dd>` : ""}</dl></div></details>`;
+}
+function relHTML(r, rel) {
+  const twins = (S.meta.clone_candidates || []).filter((p) => p.a === r.id || p.b === r.id);
+  const item = (id, extra) => { const o = S.A.find((x) => x.id === id); return `<div class="rel">${o ? thumb(o) : ""}<div>${esc(nameOf(id))}<br><span class="muted">${extra}</span></div></div>`; };
+  if (rel.length) return `<details open><summary>Related</summary><div>${rel.map((l) => (l.members || []).filter((x) => x !== r.id).slice(0, 4).map((x) => item(x, `${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}`)).join("")).join("")}</div></details>`;
+  if (twins.length) return `<details><summary>Spec twins <span class="pill warn">unverified</span></summary><div>${twins.map((p) => item(p.a === r.id ? p.b : p.a, "same " + p.match.join(", "))).join("")}</div></details>`;
+  return "";
+}
+function summary() {
+  const D = TAB[S.tab].data(), n = (f) => D.filter(f).length, km = TAB[S.tab].F[TAB[S.tab].kmKey][2];
+  return `<div class="tiles">${tile(S.tab === "motors" ? "Motors" : "Actuators", D.length, "", 1)}${tile("Buy by card", n((r) => r.derived.sourceability === 3), "", 1)}${tile("With price", n((r) => r.price_usd), "")}${tile("With Km", n((r) => km(r) != null), "")}${S.tab === "actuators" ? tile("Two sources", n((r) => r.tier === "T4"), "") + tile("In clone groups", n((r) => r.lineage_group), "") : tile("Km cross-checked", n((r) => (r.km_check || {}).cls === "good"), "") + tile("Hollow", n((r) => r.derived.hollow), "")}${tile("Factory known", n((r) => r.made_in), "")}${tile("Numbers / row", D.length ? D.map((r) => r.derived.n_fields).sort((a, b) => a - b)[D.length >> 1] : null, "median")}</div><p class="hint">Hover a point · click for details</p>`;
+}
+
+// ---------- Build one (motor + gearbox -> predicted actuator) ----------
+const motorsForBuild = () => S.M.filter((m) => MF.Km[2](m) || m.T_peak_Nm).sort((a, b) => (a.vendor + a.name).localeCompare(b.vendor + b.name));
+function linkHTML() {
+  const ms = motorsForBuild(), inp = (id, l, v, st) => `<label>${l}<input class="in" id="${id}" type="number" value="${v}" step="${st}" min="0"></label>`;
+  return `<div class="page"><h2>Motor + gearbox → actuator</h2><div class="build"><div>
+    <label>Motor<select class="in" id="sm">${ms.map((m, i) => `<option value="${i}">${esc(m.vendor)} ${esc(m.name)}</option>`).join("")}</select></label>
+    ${inp("sn", "Ratio N", 15, 0.5)}${inp("se", "Gear efficiency η", 0.85, 0.01)}${inp("sg", "Gearbox mass g", 250, 10)}${inp("sc", "Gearbox cost $", 0, 10)}</div>
+    <div><div class="tiles" id="sout"></div><p class="hint" style="text-align:left;margin-top:10px">Shows on the Actuators chart as a dashed ◇</p></div></div>
+    <details><summary>How it is computed</summary><div class="muted">T_out = T_motor · N · η. Km_out = Km · N · η (same copper loss; gear friction as a constant torque fraction). η, gearbox mass and cost are your inputs, not data. Motors are the Gemini base (T5).</div></details>
+    <details><summary>Linking motors and actuators: proposal, open</summary><div class="muted"><ol style="margin:4px 0;padding-left:18px"><li>Actuators ÷ N appear on the Motors chart (hollow rings).</li><li>The motor inside is named only on evidence: vendor statement, same frame, teardown.</li><li>Any motor × N × η → predicted actuator (this calculator).</li><li>Compare within gear type, never across.</li></ol></div></details></div>`;
+}
+function bindLink() {
+  const ms = motorsForBuild(), pick = ms.findIndex((m) => (S.buildMotor ? m.id === S.buildMotor : /70x18/.test(m.name))); if (pick >= 0) $("sm").value = pick;
+  const upd = () => { const m = ms[+$("sm").value], N = +$("sn").value, e = +$("se").value, gm = +$("sg").value, gc = +$("sc").value;
+    const Km = MF.Km[2](m), T = m.T_peak_Nm ? m.T_peak_Nm * N * e : null, mass = m.mass_g ? m.mass_g + gm : null, price = m.price_usd ? m.price_usd + gc : null;
+    S.ghost = { id: "ghost", name: `${m.name} × ${N}:1`, vendor: m.vendor, ratio: N, OD_mm: m.OD_mm, mass_g: mass, T_peak_Nm: T, T_rated_Nm: m.T_rated_Nm ? m.T_rated_Nm * N * e : null, price_usd: price,
+      derived: { Tpk_per_kg: T && mass ? T / (mass / 1000) : null, usd_per_Nm: T && price ? price / T : null, Km_out: Km ? Km * N * e : null, T_motor_side_Nm: m.T_peak_Nm } };
+    const g = S.ghost, W = g.derived.Km_out && g.T_rated_Nm ? (g.T_rated_Nm / g.derived.Km_out) ** 2 : null;
+    $("sout").innerHTML = tile("Peak", T, "N·m", 1) + tile("Mass", mass, "g", 1) + tile("Density", g.derived.Tpk_per_kg, "N·m/kg") + tile("Km out", g.derived.Km_out, "N·m/√W") +
+      tile("Price", price, "$") + tile("Cost", g.derived.usd_per_Nm, "$/N·m") + tile("Loss at rated", W, "W"); };
+  ["sm", "sn", "se", "sg", "sc"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+}
+
+// ---------- Sources ----------
+function sourcesHTML() {
+  const vend = {}; S.A.forEach((r) => (vend[r.vendor] = (vend[r.vendor] || 0) + 1));
+  const leads = S.meta.drops.flatMap((d) => (d.leads || []).map((l) => ({ ...l, drop: d.drop })));
+  const L = []; S.A.forEach((r) => (r.lineage || []).forEach((l) => { const k = JSON.stringify(l.members) + l.relation; if (!L.some((x) => x.k === k)) L.push({ ...l, k }); }));
+  const order = { confirmed: 0, likely: 1, suspected: 2, unknown: 3, ruled_out: 4 }; L.sort((a, b) => (order[a.confidence] ?? 5) - (order[b.confidence] ?? 5));
+  const mem = (id) => { const o = S.A.find((x) => x.id === id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
+  return `<div class="page"><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tile("Drops", S.meta.drops.length, "", 1)}${tile("Brands", Object.keys(vend).length, "", 1)}${tile("Lineage links", L.length, "", 1)}${tile("Open leads", leads.length, "", 1)}</div>
+  ${coverageHTML()}
+  <div class="twocol"><div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>
+  <div><h2>Drops</h2><table><tbody>${S.meta.drops.map((d) => `<tr><td>${esc(d.drop)}</td><td class="muted">${esc(d.author || "")}</td><td class="n">${d.n}</td></tr>`).join("")}</tbody></table>
+  <details style="margin-top:12px"><summary>Brands <span class="muted">${Object.keys(vend).length}</span></summary><div class="pills">${Object.entries(vend).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="pill">${esc(v)} ${n}</span>`).join("")}</div></details>
+  <details><summary>Open leads <span class="muted">${leads.length}</span></summary><div>${leads.slice(0, 200).map((l) => `<div>${l.url ? link(l.url, l.name) : esc(l.name)} <span class="muted">${esc(l.why_not_ingested || "")}</span></div>`).join("")}</div></details></div></div></div>`;
+}
+
+function coverageHTML() { // search coverage per space and the stop rule (COVERAGE.md)
+  const c = S.meta.coverage; if (!c) return "";
+  const cls = { exhausted: "good", searched: "warn", "not searched": "" };
+  return `<div><h2>Search coverage <span class="muted" style="font-weight:400;font-size:12px">${c.n_exhausted} of ${c.n_spaces} spaces exhausted</span></h2>
+  <div class="pills" style="margin-top:6px" title="${esc(c.rule)}">${c.spaces.map((s) => `<span class="pill ${cls[s.status]}" title="${esc(s.what)} · ${s.nights} nights · +${s.records} records, +${s.fields} fields${s.last ? " · last " + s.last : ""}">${esc(s.space)}${s.nights ? " · " + s.nights : ""}</span>`).join("")}</div></div>`;
+}
+function render(keep) {
+  const chartTab = !!TAB[S.tab];
+  $("filters").hidden = !chartTab; $("detail").hidden = !chartTab;
+  $("main").style.gridTemplateColumns = chartTab ? "" : "minmax(0,1fr)";
+  const c = $("center");
+  if (chartTab) {
+    c.style.display = "";
+    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div>`;
+    $("filters").innerHTML = filtersHTML(); bindFilters(); detail(keep ? S.sel : null); draw();
+    return;
+  }
+  c.style.display = "block";
+  c.innerHTML = `<div class="card" style="height:100%">${S.tab === "link" ? linkHTML() : sourcesHTML()}</div>`;
+  if (S.tab === "link") bindLink();
+}
+load().catch((e) => { $("stamp").textContent = "data failed to load: " + e.message; });

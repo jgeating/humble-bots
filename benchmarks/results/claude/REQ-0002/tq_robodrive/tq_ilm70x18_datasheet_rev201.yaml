@@ -1,0 +1,50 @@
+# TQ RoboDrive ILM70x18 extended datasheet, retrieved by claude for REQ-0002
+source_class: datasheet
+title: "TQ-Systems DRVA_DB-ILM-Kits_ILM70x18 (Motor Parameters ILM70x18), file name Rev201, page footer _Rev 200, (c) TQ-Systems GmbH 2019"
+url: https://www.tq-group.com/filedownloads/files/products/robodrive/extended_data-sheets/DRVA_DB-ILM-Kits_ILM70x18_Rev201.pdf
+accessed: 2026-11-08
+retrieved_by: claude
+document_revision: "file name says Rev201; printed footer on every page reads 'DRVA_DB-ILM-Kits_ILM70x18_Rev 200'. Recorded both; treat as Rev 2.00/2.01."
+motor: ILM70x18
+interconnection_reference: star-serial (all headline values below unless stated)
+values:
+  power_rated: {number: 277, unit: W, condition: "star-serial, rated voltage 48 V"}
+  torque_rated: {number: 1.25, unit: N*m, condition: "star-serial; datasheet 'Rated torque T_r'. Thermal/cooling condition for 'rated' NOT stated on the extracted pages (unverified whether continuous with a stated mounting/heat sink)"}
+  torque_peak: {number: 4.05, unit: N*m, condition: "'Peak torque T_max @ 20% linearity deviation' (i.e. torque where kT has fallen 20%), not a thermal limit"}
+  voltage_rated: {number: 48, unit: V, condition: "star-serial"}
+  speed_max_no_load: {number: 2110, unit: rpm, condition: "theoretical no-load speed at 48 V, star-serial"}
+  current_rated: {number: 6.7, unit: A, condition: "phase current AMPLITUDE (peak of sinusoid), star-serial"}
+  copper_loss_rated: {number: 22.2, unit: W, condition: "P_L,r at T_r and 20 C winding"}
+  kT: {number: 187, unit: mN*m/A, condition: "@20 C, star-serial, per phase-current AMPLITUDE"}
+  kM: {number: 0.266, unit: N*m/sqrt(W), condition: "@20 C (cold winding); no hot-winding value given"}
+  R_terminal: {number: 660, unit: mOhm, condition: "terminal (line-to-line) resistance R_TT @20 C, star-serial; phase resistance = R_TT/2 = 330 mOhm"}
+  L_terminal: {number: 1460, unit: uH, condition: "terminal inductance L_TT, star-serial"}
+  rotor_inertia: {number: 0.321, unit: kg*cm^2}
+  pole_pairs: {number: 10, unit: "-"}
+  mass: {number: 330, unit: g, condition: "'Weight m' of the stator+rotor kit (frameless, no housing/bearings)"}
+  unlabelled_percent_row: {number: 90, unit: "%", condition: "UNVERIFIED LABEL: row label is glyph-encoded in the PDF and could not be decoded; position (after pole pairs) suggests max efficiency. Do not use until the label is confirmed visually."}
+interconnection_variants:   # from page 2 table 'CHARACTERISTICS INTERCONNECTION VARIANTS'
+  - {variant: star-serial, U_r_V: 48, I_r_A: 6.7, kT_mNm_per_A: 187, R_TT_mOhm: 660, L_TT_uH: 1460}
+  - {variant: delta-serial, U_r_V: 28, I_r_A: 11.6, kT_mNm_per_A: 108, R_TT_mOhm: 220, L_TT_uH: 487}
+  - {variant: star-parallel, U_r_V: 24, I_r_A: 13.4, kT_mNm_per_A: 94, R_TT_mOhm: 165, L_TT_uH: 365}
+  - {variant: delta-parallel, U_r_V: 14, I_r_A: 23.2, kT_mNm_per_A: 54, R_TT_mOhm: 55, L_TT_uH: 122}
+consistency_checks:   # computed by claude from the datasheet numbers above (not datasheet values)
+  kM_from_kT_and_RTT: {number: 0.2658, unit: N*m/sqrt(W), formula: "kT / sqrt(0.75 * R_TT)  (amplitude-current convention, star: P_cu = 1.5*I_amp^2*R_ph = 0.75*I_amp^2*R_TT)", matches_datasheet: True}
+  copper_loss_from_Ir_and_RTT: {number: 22.22, unit: W, formula: "0.75 * I_r^2 * R_TT", matches_datasheet: True}
+notes: |
+  Text extracted by claude directly from the PDF content streams (TQ's own document), page 1 performance table and page 2
+  interconnection table. Reliability: high for kT, kM, R_TT, I_r, masses (manufacturer datasheet, and kM/P_cu are
+  internally consistent with kT and R_TT to <1-2% under the amplitude-current convention). Ambiguities: (1) kT is per phase
+  current amplitude, not RMS (kT_rms = kT*sqrt(2)); (2) R_TT is line-to-line; (3) kM is at 20 C only; a hot (e.g. 100-130 C)
+  kM must be derated by sqrt(R20/Rhot) ~ 0.85-0.88; (4) the cooling/mounting condition behind 'rated torque' was not
+  found on the extracted pages; (5) peak torque is a 20%-linearity-deviation figure, not a thermal or demag limit; (6) the
+  T/n and T/I diagrams on pages 3-6 (measured @ 22 C) are images and were not digitised.
+  
+  Outer diameter / length are NOT in this datasheet; see tq_robodrive/tq_robodriveshop_dimensions.yaml.
+raw_quotes:
+  - "Torque constant kT @ 20°C [mNm/A] 187"
+  - "Motor constant kM @ 20°C ... 0.266"
+  - "Terminal resistance RTT @ 20°C ... 660"
+  - "Peak torque Tmax @ 20% linearity deviation [Nm] 4.05"
+  - "Rated current Ir (phase current amplitude) [A] 6.7"
+  - "Weight m [g] 330"

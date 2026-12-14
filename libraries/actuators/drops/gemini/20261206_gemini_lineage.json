@@ -1,0 +1,195 @@
+{
+  "drop": "20261206_gemini_lineage",
+  "kind": "lineage",
+  "author": "gemini",
+  "date": "2026-12-06",
+  "vendors": [
+    {
+      "vendor": "FAW",
+      "legal_entity": "FAW Tooling & Die Technology (Changchun) Co., Ltd.",
+      "legal_entity_local": "一汽模具科技（长春）股份有限公司",
+      "hq": "Changchun, Jilin, CN",
+      "made_in": "Changchun, CN",
+      "made_in_basis": "People's Daily Jilin (jl.people.com.cn/n2/2026/0426/c349771-41563702.html) & NE时代 (news.qq.com/rain/a/20260428A05JH400) covering FAW Tooling Intelligent Robotics BU Beijing 2026 exhibit",
+      "role": "designer_maker",
+      "designs_own": true,
+      "sources": [
+        {
+          "url": "http://jl.people.com.cn/n2/2026/0426/c349771-41563702.html",
+          "kind": "news",
+          "accessed": "2026-12-06"
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20260428A05JH400",
+          "kind": "news",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "FAW Group subsidiary (formerly 一汽模具制造有限公司) formed Intelligent Robotics BU in late 2025 with Beijing & Changchun centers; full-stack in-house harmonic & planetary FJM joint modules."
+    },
+    {
+      "vendor": "Pangu Power",
+      "legal_entity": "Zhejiang PanGood Power Technology Co., Ltd.",
+      "legal_entity_local": "浙江盘毂动力技术有限公司",
+      "hq": "Zhejiang, CN",
+      "made_in": "CN",
+      "made_in_basis": "Official pan-good.com releases (2025-05-30 and 2025-10-31)",
+      "role": "designer_maker",
+      "designs_own": true,
+      "sources": [
+        {
+          "url": "https://www.pan-good.com/pressmedia/news/2025/1031/1984153424186445824.shtml",
+          "kind": "official",
+          "accessed": "2026-12-06"
+        },
+        {
+          "url": "https://www.pan-good.com/pressmedia/news/2025/0530/1929791228061290496.shtml",
+          "kind": "official",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "confidence": "confirmed",
+      "notes": "In-house axial-flux motor + planetary reducer + drive electronics (PDS5K humanoid joint drive)."
+    },
+    {
+      "vendor": "ECOME",
+      "legal_entity": null,
+      "legal_entity_local": null,
+      "hq": null,
+      "made_in": "Suzhou / Dongguan, CN",
+      "made_in_basis": "Identical CAD drawings, dimensions, ratios, currents, Kt, backdrive torque, and encoder specs to MyActuator (Suzhou Micro Actuator Technology Co., Ltd.) RMD-X V4/V4.1 series",
+      "role": "brand_only",
+      "designs_own": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-06"
+        },
+        {
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf",
+          "kind": "manual",
+          "accessed": "2026-12-06"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "Rebranded MyActuator RMD-X planetary series distributed via OpenELAB; legal entity behind the ECOME badge is not printed in ECOME系列手册-261030-V1."
+    }
+  ],
+  "links": [
+    {
+      "members": [
+        "ecome_eco_03",
+        "myactuator_rmd_x2_3"
+      ],
+      "relation": "shared_platform",
+      "made_by": "MyActuator",
+      "made_in": "Suzhou / Dongguan, CN",
+      "evidence": [
+        {
+          "kind": "identical_specs",
+          "detail": "Both specify 48 V, 9:1 planetary, 0.9 Nm rated, 3 Nm peak, 444 rpm rated, 14-bit dual encoder, CAN bus (0.24 kg vs 0.23 kg).",
+          "url": "https://mono.ipros.com/product/detail/2001678545/"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "ECOME ECO-03 matches MyActuator RMD-X2-3 electrical/kinematic spec; ECOME PDF gives 0.24 kg vs Ipros 0.23 kg."
+    },
+    {
+      "members": [
+        "ecome_eco_10",
+        "myactuator_rmd_x4_p12_5_10",
+        "myactuator_rmd_x4_p12_10_e"
+      ],
+      "relation": "white_label",
+      "made_by": "MyActuator",
+      "made_in": "Suzhou / Dongguan, CN",
+      "evidence": [
+        {
+          "kind": "identical_drawing",
+          "detail": "ECOME manual p.2 and MyActuator General Catalog p.8 share identical housing/mounting geometry: Ø55-0.1 x 55.5 mm, Ø37 spigot, PCD Ø48 (6xM3 + 3xØ3 dowels), PCD Ø26 (6xM3 + 2xØ3 dowels), rear PCD Ø48 (4xM2.5).",
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf"
+        },
+        {
+          "kind": "identical_specs",
+          "detail": "12.5:1, 24 V, 317/238 rpm, 4/10 Nm, 100 W, 7.8/19.5 A, 69.5%, Kt 0.8 Nm/A, 0.33 kg, 17/18-bit dual encoder.",
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "Identical installation drawing and full parameter table between ECOME ECO-10 and MyActuator RMD-X4-P12-10-E / P12.5-10."
+    },
+    {
+      "members": [
+        "ecome_eco_30",
+        "myactuator_rmd_x4_p36_36",
+        "myactuator_rmd_x4_p36_36_e"
+      ],
+      "relation": "white_label",
+      "made_by": "MyActuator",
+      "made_in": "Suzhou / Dongguan, CN",
+      "evidence": [
+        {
+          "kind": "identical_drawing",
+          "detail": "ECOME manual p.3 and MyActuator General Catalog p.10 share identical geometry: Ø55 x 61 mm (58 mm body), Ø35 spigot, PCD Ø48, PCD Ø26, 4xM2.5 rear mounts.",
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf"
+        },
+        {
+          "kind": "identical_specs",
+          "detail": "36:1, 24 V, 111/83 rpm, 10.5/34 Nm, 100 W, 6.1/21.5 A, Kt 1.9 Nm/A, 1.14 Nm backdrive, 0.36 kg, 17/18-bit dual encoder.",
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "Identical installation drawing and parameter table between ECOME ECO-30 and MyActuator RMD-X4-P36-36-E."
+    },
+    {
+      "members": [
+        "ecome_eco_50",
+        "myactuator_rmd_x6_p20_50_e_l"
+      ],
+      "relation": "white_label",
+      "made_by": "MyActuator",
+      "made_in": "Suzhou / Dongguan, CN",
+      "evidence": [
+        {
+          "kind": "identical_drawing",
+          "detail": "ECOME manual p.4 (Ø80 x 63.5 mm, Ø8.6 mm through-hole, PCD Ø72.5, PCD Ø44, Ø53 spigot) matches MyActuator RMD-X6-P20-50-E-L (63.5 mm length, 8.6 mm bore, 780 g) and V4 X6-60 flange geometry.",
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf"
+        },
+        {
+          "kind": "identical_specs",
+          "detail": "19.61:1, 48 V, 176/153 rpm, 20/50 Nm, 320 W, 9.5/29.1 A, 72.7%, Kt 2.1 Nm/A, 10 pp, 1.6 Nm backdrive, 0.66 kg·cm², 0.78 kg.",
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "ECOME ECO-50 matches MyActuator RMD-X6-P20-50-E-L (50 Nm / 780 g / 63.5 mm vs X6-60 60 Nm / 820 g / 67.5 mm)."
+    },
+    {
+      "members": [
+        "ecome_eco_100",
+        "myactuator_rmd_x8_p20_150_e_03",
+        "myactuator_rmd_x8_p20_120"
+      ],
+      "relation": "white_label",
+      "made_by": "MyActuator",
+      "made_in": "Suzhou / Dongguan, CN",
+      "evidence": [
+        {
+          "kind": "identical_drawing",
+          "detail": "ECOME manual p.5 and MyActuator General Catalog p.16 share identical mounting layout: Ø96 mm OD, Ø12.6 mm through-hole, Ø64 spigot, PCD Ø88, PCD Ø55, 71 mm compact length matching RMD-X8-P20-150-E-03.",
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf"
+        },
+        {
+          "kind": "identical_specs",
+          "detail": "19.61:1, 48 V, 158/127 rpm, 43/120 Nm, 574 W, 17.6/43.8 A, 79%, Kt 2.4 Nm/A, 10 pp, 3.21 Nm backdrive, 1.5 kg·cm², 1.33 kg.",
+          "url": "https://www.daonautomation.com/upload/file/251212_MYACTUATOR_General_Catalog_L.pdf"
+        }
+      ],
+      "confidence": "likely",
+      "notes": "ECOME ECO-100 matches MyActuator RMD-X8-P20-150-E-03 / RMD-X8-P20-120 mechanical and electrical specs."
+    }
+  ]
+}

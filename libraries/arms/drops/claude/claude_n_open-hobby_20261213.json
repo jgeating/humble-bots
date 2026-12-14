@@ -1,0 +1,2533 @@
+{
+ "drop": "claude_n_open-hobby_20261213",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-13",
+ "searched": [
+  "WebSearch (~40 standard queries) over SO-100/101, Koch, myCobot/mechArm/myPalletizer/myArm, uArm Swift Pro, Waveshare RoArm, Dobot Magician/Lite/MG400/E6, AR4, Moveo, Thor, PAROL6, OpenArm, OpenMANIPULATOR-X, Hiwonder, Yahboom, Rotrics, Braccio++, WLKATA, DFRobot, Niryo, Adeept, SainSmart, eBay/AliExpress 6DOF kits",
+  "GitHub README fetches: TheRobotStudio/SO-ARM100, AngelLM/Thor, BCN3D-Moveo, PAROL6, low_cost_robot"
+ ],
+ "blocked": [
+  "www.seeedstudio.com, dobot-robots.com, www.dobot-robots.com, cdn.shopify.com, www.robotlab.com, robodk.com, robotis.us, evelta.com, qviro.com, emanual.robotis.com: DNS did not resolve (host outside the session's allowed network list); not retried another way. Their numbers come only from WebSearch result summaries and are flagged accordingly"
+ ],
+ "leads": [
+  {
+   "name": "Hiwonder LeRobot SO-ARM101 kits (unassembled/starter/standard/advanced)",
+   "url": "https://www.robotshop.com/products/hiwonder-hiwonder-lerobot-so-arm101-open-source-6-axis-robotic-arm-with-ai-vision-ai-recognition-embodied-intelligence-programming-standard-kit-assembled",
+   "why_not_ingested": "price not shown in search result; page fetch not allowed"
+  },
+  {
+   "name": "WowRobo SO-ARM101 DIY/assembled (listing USD 359 ambiguous)",
+   "url": "https://openelab.com/products/wowrobo-robotics-so-arm101-diykit",
+   "why_not_ingested": "price not tied to a variant"
+  },
+  {
+   "name": "PartaBot / RobotEd / RoboSEasy / ForgeMotion SO-101 kits",
+   "url": "https://github.com/TheRobotStudio/SO-ARM100",
+   "why_not_ingested": "no price found"
+  },
+  {
+   "name": "mechArm 270 Pi (launch USD 799, retail 849)",
+   "url": "https://www.notebookcheck.net/MechArm-270-Pi-lightweight-robot-arm-launches-based-on-Raspberry-Pi.628484.0.html",
+   "why_not_ingested": "specs not confirmed for Pi variant"
+  },
+  {
+   "name": "myCobot 280 Pi/Jetson/Arduino/RDK X5 variants",
+   "url": "https://evelta.com/6dof-collaborative-robotic-arm-mycobot-280-rdk-x5-280mm-reach-250g-payload/",
+   "why_not_ingested": "price not read"
+  },
+  {
+   "name": "Annin AR4 official store pages (reach, mass, price)",
+   "url": "https://wiki.opensourceecology.org/wiki/AR4_Robot_Arm",
+   "why_not_ingested": "used secondary pages"
+  },
+  {
+   "name": "SainSmart 6-axis desktop arm kit / S5",
+   "url": "https://drop.com/buy/sainsmart-6-axis-mechanical-desktop-robotic-arm-kit",
+   "why_not_ingested": "no payload/price visible"
+  },
+  {
+   "name": "Lynxmotion AL5D, XYZrobot 6DOF (Pololu 2743), Waveshare 4-DOF Pi arm USD 49.99, Freenove Pi arm, DOFBOT-PRO, Arduino Braccio original",
+   "url": "https://www.pololu.com/product/2743",
+   "why_not_ingested": "out of search budget"
+  },
+  {
+   "name": "OpenMANIPULATOR-P RM-P60 (3 kg, 645 mm)",
+   "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_p/specification/",
+   "why_not_ingested": "host not reachable; research tier"
+  },
+  {
+   "name": "Standard Bots Thor (30 kg, 2 m, USD 49,500)",
+   "url": "https://standardbots.com/products/thor",
+   "why_not_ingested": "industrial, belongs to another space"
+  },
+  {
+   "name": "Unitree/others via AliExpress listing pages",
+   "url": "https://www.aliexpress.com",
+   "why_not_ingested": "AliExpress pages not fetchable here"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-hobby",
+   "queries": [
+    "SO-101/SO-100 kits",
+    "Koch v1.1",
+    "Elephant myCobot/mechArm/myPalletizer/myArm",
+    "uArm",
+    "Waveshare RoArm",
+    "Dobot",
+    "AR4",
+    "Moveo",
+    "Thor",
+    "PAROL6",
+    "OpenArm",
+    "OpenMANIPULATOR-X",
+    "Hiwonder",
+    "Yahboom",
+    "Rotrics",
+    "Braccio",
+    "WLKATA",
+    "Poppy Ergo Jr",
+    "Niryo"
+   ],
+   "pages_read": 50,
+   "new_records": 42,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Most data from search summaries (maker sites not resolvable); price quality medium; many payload/reach unpublished."
+  },
+  {
+   "space": "marketplaces",
+   "queries": [
+    "AliExpress 6DOF aluminum arm",
+    "eBay 6DOF kit",
+    "robotshop/openelab/Amazon listings"
+   ],
+   "pages_read": 6,
+   "new_records": 4,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "AliExpress/Amazon not directly fetchable; eBay/aggregator snippets only."
+  }
+ ],
+ "records": [
+  {
+   "id": "therobotstudio_so_101_follower",
+   "name": "SO-ARM101 follower (BOM)",
+   "family": "SO-ARM",
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "vendor_local": null,
+   "country": "US",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "STS3215-C001 (7.4 V)",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3215_c001_7_4_v"
+    }
+   ],
+   "voltage_V": 5,
+   "controller": "Feetech serial-bus board (USB)",
+   "interfaces": [
+    "LeRobot",
+    "Python"
+   ],
+   "open_source": "open_hw_sw",
+   "license": "Apache-2.0",
+   "price_usd": 121.94,
+   "price_orig": 121.94,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "bom_total_by_repo",
+    "dof_count_inferred_from_6_servos",
+    "payload_reach_mass_not_published"
+   ],
+   "notes": "BOM total for ONE follower arm per repo README (USD 121.94; leader+follower USD 229.88). 6x STS3215 7.4 V 1/345 (C001); 12 V 30 kg*cm variant is optional upgrade. 3D-printed parts included in BOM total per repo; payload, reach, mass not stated. Gripper is the 6th servo; DOF counted as 5 + gripper.",
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "joints": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "seeed_so_arm101_pro_kit",
+   "name": "SO-ARM101 Pro Kit (pre-assembled)",
+   "family": "SO-ARM",
+   "vendor": "Seeed Studio",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    }
+   ],
+   "voltage_V": 12,
+   "controller": "Feetech bus servo driver boards; follower 12 V/2 A, leader 5 V/4 A (per search summary of Seeed page)",
+   "interfaces": [
+    "LeRobot",
+    "Python"
+   ],
+   "open_source": "open_hw_sw",
+   "license": "Apache-2.0",
+   "price_usd": 299,
+   "price_orig": 299,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "actuator_variant_unverified:12V_1_345_variant_id",
+    "price_via_search_summary",
+    "includes_leader_arm_and_camera"
+   ],
+   "notes": "Seeed lists three Pro tiers: servo motor kit USD 189, unassembled bundle USD 295, pre-assembled Pro Kit with USB camera USD 299 (leader+follower pair). Follower: 6x 12 V 1:345 STS3215, 30 kg*cm; leader 7.4 V mixed ratios. Price is for the PAIR. Payload/reach/mass unpublished.",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "seeed_so_arm100_pro",
+   "name": "SO-ARM100 Pro",
+   "family": "SO-ARM",
+   "vendor": "Seeed Studio",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    }
+   ],
+   "interfaces": [
+    "LeRobot"
+   ],
+   "open_source": "open_hw_sw",
+   "price_usd": 376.92,
+   "price_orig": 349,
+   "price_currency_orig": "EUR",
+   "price_route": "distributor",
+   "buy": "discontinued",
+   "flags": [
+    "listing_marked_EOL",
+    "price_incl_VAT",
+    "converted_EURx1.08",
+    "actuator_variant_unverified"
+   ],
+   "notes": "OpenELAB listing of Seeed SO-ARM100 Pro, EUR 349 sale price incl. VAT, marked EOL; 12 STS3215 (leader+follower) at 30 kg*cm 12 V per search summary. Superseded by SO-ARM101.",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/seeed-studio-so-arm100-pro",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "vassar_navrim",
+   "name": "Navrim arm kit",
+   "family": null,
+   "vendor": "Vassar Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "STS3215",
+     "actuator_vendor": "Feetech"
+    }
+   ],
+   "open_source": "open_hw",
+   "price_usd": 219,
+   "price_orig": 219,
+   "price_currency_orig": "USD",
+   "price_route": "forum_quote",
+   "buy": "cc_direct",
+   "flags": [
+    "servo_model_from_commenter_not_official",
+    "price_third_party_summary",
+    "assembled_price_299_unverified"
+   ],
+   "notes": "Launch HN: USD 219 unassembled, USD 299 assembled per aggregator; SO-101 kinematics with SLA-printed parts and two cameras. Payload/reach not found.",
+   "sources": [
+    {
+     "url": "https://hn.svelte.dev/item/44240302",
+     "kind": "forum",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://gigazine.net/gsc_news/en/20250611-navrim-robot/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "koch_v1_1_follower",
+   "name": "Koch v1.1 follower (BOM)",
+   "family": "Koch",
+   "vendor": "Alexander Koch / Jess Moss",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL430-W250-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl430_w250_t"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL430-W250-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl430_w250_t"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL330-M288-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl330_m288_t"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL330-M288-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl330_m288_t"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL330-M288-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl330_m288_t"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL330-M288-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl330_m288_t"
+    }
+   ],
+   "interfaces": [
+    "LeRobot",
+    "Python"
+   ],
+   "open_source": "open_hw_sw",
+   "price_usd": 258,
+   "price_orig": 258,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "dof_includes_gripper",
+    "license_not_stated_in_fetched_text",
+    "payload_reach_not_published",
+    "joint_mapping_inferred_from_servo_IDs"
+   ],
+   "notes": "Original low_cost_robot README materials table: follower USD 258 (intro 'about 250'); leader 6x XL330-M077 USD 183; pair about 430. Servo IDs 1-2 XL430-W250, 3-6 XL330-M288. ROBOTIS kit pricing seen in secondary source: follower USD 212.92, leader 204.85 excl. printed parts (unverified).",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/AlexanderKoch-Koch/low_cost_robot/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://github.com/jess-moss/koch-v1-1",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "joints": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mycobot_280_m5",
+   "name": "myCobot 280 M5",
+   "family": "myCobot",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 280,
+   "payload_kg": 0.25,
+   "repeatability_mm": 0.5,
+   "mass_kg": 0.85,
+   "controller": "M5Stack Basic / ESP32 in base",
+   "interfaces": [
+    "Python",
+    "ROS",
+    "myBlockly"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 638,
+   "price_orig": 638,
+   "price_currency_orig": "USD",
+   "price_route": "forum_quote",
+   "buy": "cc_direct",
+   "flags": [
+    "mass_conflict:0.78kg_vs_0.85kg",
+    "price_2023_review_stale",
+    "reach_is_working_radius"
+   ],
+   "notes": "280 mm = working radius; arm span 350 mm per review. 2023 review quotes USD 638 kit. Elephant official page not read.",
+   "sources": [
+    {
+     "url": "https://evelta.com/6dof-collaborative-robotic-arm-mycobot-280-m5stack-2023-280mm-reach-250g-payload-dual-screen/",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://the-gadgeteer.com/2023/06/02/elephant-robotics-mycobot-280-robotic-arm-review-a-cool-robotic-arm-that-costs-an-arm-and-a-leg/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mycobot_320_m5",
+   "name": "myCobot 320 M5",
+   "family": "myCobot",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 320,
+   "payload_kg": 1,
+   "mass_kg": 3,
+   "repeatability_mm": 0.5,
+   "interfaces": [
+    "Python",
+    "ROS"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 2972.08,
+   "price_orig": 2972.08,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_conflict:320_vs_350mm",
+    "repeatability_conflict:0.3_0.5_1mm",
+    "distributor_prices_range_2399_to_3499"
+   ],
+   "notes": "RobotShop sale price (includes tariffs per seller); Pandaily USD 2,399; another retailer USD 3,499. Reach 350 mm appears on resellers; 320 mm on RobotShop/Pandaily.",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/elephant-robotics-mycobot-320-m5-1kg-payload-6-dof-cobot",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://shop.pandaily.com/products/commercial-and-economic-six-axis-collaborative-robot",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "repeatability_mm": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mycobot_pro_630",
+   "name": "myCobot Pro 630",
+   "family": "myCobot",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 630,
+   "payload_kg": 2,
+   "repeatability_mm": 0.1,
+   "interfaces": [
+    "Python",
+    "ROS"
+   ],
+   "open_source": "closed",
+   "price_usd": 7701.83,
+   "price_orig": 7701.83,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "launch_price_6999_makezine"
+   ],
+   "notes": "RobotShop sale price with flat base. Make: starts at USD 6,999 direct from Elephant.",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/elephant-robotics-mycobot-pro-630-6-dof-robotics-arm-2kg-payload-commercial-collaborative-robot-with-flat-base",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://makezine.com/article/technology/robotics/elephant-brings-robotics-in-reach-with-mycobot-pro-630-6-axis-arm",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 1,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mycobot_pro_600",
+   "name": "myCobot Pro 600",
+   "family": "myCobot",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 600,
+   "payload_kg": 2,
+   "mass_kg": 8.8,
+   "repeatability_mm": 0.5,
+   "open_source": "closed",
+   "price_usd": null,
+   "price_route": "distributor",
+   "buy": "discontinued",
+   "flags": [
+    "superseded_by_pro_630",
+    "mass_conflict:RoboZaps_11.5kg_5kg_payload_ignored"
+   ],
+   "notes": "Pandaily listing figures; no price retained.",
+   "sources": [
+    {
+     "url": "https://shop.pandaily.com/products/mycobot-pro-600-2kg-payload-commercial-6-dof-cobot",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://robodk.com/robot/Elephant-Robotics/myCobot-Pro-600",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mypalletizer_260_m5",
+   "name": "myPalletizer 260 M5",
+   "family": "myPalletizer",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 260,
+   "payload_kg": 0.25,
+   "repeatability_mm": 0.5,
+   "open_source": "open_sw",
+   "price_usd": 799,
+   "price_orig": 799,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "price_listed_as_range_799_999",
+    "repeatability_conflict:qviro_2mm",
+    "qviro_5kg_2600mm_outlier_ignored"
+   ],
+   "notes": "Robozaps range USD 799-999 (low end used). OpenELAB shows EUR 978.05 sold out. Marketing text sometimes cites 300 g payload.",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/mypalletizer-260-m5",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.robozaps.com/products/mypalletizer-260",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_mecharm_270_m5",
+   "name": "mechArm 270 M5",
+   "family": "mechArm",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 270,
+   "payload_kg": 0.25,
+   "mass_kg": 1,
+   "repeatability_mm": 0.5,
+   "open_source": "open_sw",
+   "price_usd": 699,
+   "price_orig": 699,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "repeatability_conflict:manual_1mm_qviro_0.3mm",
+    "datasheet_read_via_search_summary"
+   ],
+   "notes": "270 mm working radius. Pi variant (270 Pi) is separate: launch USD 799 (retail 849), specs not confirmed.",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/elephant-robotics-elephant-robotics-mecharm-m5stack-the-most-compact-6-axis-robot-arm-ideal-makers-designers-anyone-who-loves-create",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://a.storyblok.com/f/298593/x/e071b28785/technical-datasheet-mecharm-m5.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "mass_kg": 1,
+    "repeatability_mm": 1,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_myarm_m750",
+   "name": "myArm M750",
+   "family": "myArm",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 0.5,
+   "payload_max_kg": 1,
+   "open_source": "closed",
+   "price_usd": 3087,
+   "price_orig": 3087,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "currency_assumed_USD",
+    "price_conflict:RobotShop_CA_2804.83_guide_1999"
+   ],
+   "notes": "Includes 1-DOF parallel gripper per listing.",
+   "sources": [
+    {
+     "url": "https://openelab.com/products/elephant-robotics-myarm-m750-robot-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "elephant_myarm_c650",
+   "name": "myArm C650",
+   "family": "myArm",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 650,
+   "open_source": "closed",
+   "price_usd": 1362,
+   "price_orig": 1362,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "teleoperation_leader_device_no_payload",
+    "currency_assumed_USD"
+   ],
+   "notes": "Motion-capture / leader arm for M750; 650 mm working radius.",
+   "sources": [
+    {
+     "url": "https://openelab.com/collections/elephant-robotics-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "ufactory_uarm_swift_pro",
+   "name": "uArm Swift Pro",
+   "family": "uArm",
+   "vendor": "UFactory",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "repeatability_mm": 0.2,
+   "mass_kg": 2.2,
+   "reach_mm": 320,
+   "tcp_speed_max_mps": 0.1,
+   "open_source": "open_sw",
+   "price_usd": 749,
+   "price_orig": 749,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "discontinued",
+   "flags": [
+    "reach_is_max_of_working_range_50_320mm",
+    "one_reseller_marks_discontinued",
+    "tcp_speed_100mm_s_from_summary"
+   ],
+   "notes": "List price USD 1,099 at one US reseller; EUR 863.15-1,089 in EU.",
+   "sources": [
+    {
+     "url": "https://sparkfun.com/products/14342",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://robotshop.com/en/uarm-swift-pro-standard-4-dof-metal-robotic-arm-bluetooth-suction-cup.html",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 1,
+    "reach_mm": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "waveshare_roarm_m2_s",
+   "name": "RoArm-M2-S",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "mass_kg": 0.826,
+   "voltage_V": 12,
+   "controller": "ESP32 driver board",
+   "interfaces": [
+    "WiFi",
+    "UART",
+    "Python"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 223.99,
+   "price_orig": 223.99,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "payload_stated_0.5kg_at_0.5m_unverified_basis",
+    "servo_model_not_named",
+    "price_amazon_2024"
+   ],
+   "notes": "'Load 0.5 kg @ 0.5 m' in spec table; servos 30 kg*cm at 12 V, 12-bit magnetic encoder. EUR 208.99 at RobotShop EU; USD 206.07 AliExpress (2024).",
+   "sources": [
+    {
+     "url": "https://waveshare.com/roarm-m2-s.htm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.cnx-software.com/2024/11/23/waveshare-roarm-m2-esp32-robotic-arms-offer-four-degrees-of-freedom-various-servo-options/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "waveshare_roarm_m3_pro_ai_kit",
+   "name": "RoArm-M3-Pro AI Kit",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.2,
+   "reach_mm": 316.15,
+   "mass_kg": 1.0208,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "STS3235",
+     "actuator_vendor": "Feetech",
+     "actuator_id": "feetech_sts3235"
+    }
+   ],
+   "interfaces": [
+    "ROS 2",
+    "LeRobot",
+    "ESP32"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 669.99,
+   "price_orig": 669.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_is_horizontal_316mm_workspace_1120mm",
+    "joint_actuator_assignment_assumed_all_ST3235",
+    "kit_includes_accessories",
+    "dof_5_plus_1"
+   ],
+   "notes": "Payload 200 g at 0.5 m. Pro uses ST3235 with dual-drive shoulder; mass excludes 290 g clamp; joint ranges base 360, shoulder 180, elbow 180, hand 135/270.",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm?sku=31269",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://cnx-software.com/?p=145755",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "reach_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "waveshare_roarm_m3_s_ai_kit",
+   "name": "RoArm-M3-S AI Kit",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.2,
+   "reach_mm": 316.15,
+   "interfaces": [
+    "ROS 2",
+    "LeRobot"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 499.99,
+   "price_orig": 499.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "servo_model_not_confirmed",
+    "payload_reach_taken_from_M3-Pro_article",
+    "dof_5_plus_1"
+   ],
+   "notes": "S uses standard servos per CNX; Newegg third party USD 653.38.",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm?sku=31268",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://cnx-software.com/?p=145755",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "dobot_magician",
+   "name": "Magician",
+   "family": "Magician",
+   "vendor": "Dobot",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "reach_mm": 320,
+   "repeatability_mm": 0.2,
+   "open_source": "closed",
+   "price_usd": 1899,
+   "price_orig": 1899,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "price_for_V3_standard_edition_robotlab",
+    "older_review_1199_base"
+   ],
+   "notes": "RobotLAB USD 1,899 V3; Rapid Online GBP 995.22 ex VAT.",
+   "sources": [
+    {
+     "url": "https://automate.org/products/shenzhen-yuejiang-technology-co-ltd-dobot/dobot-magician-robotic-arm",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.robotlab.com/store/dobot-magician/",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "dobot_magician_lite",
+   "name": "Magician Lite",
+   "family": "Magician",
+   "vendor": "Dobot",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.25,
+   "reach_mm": 340,
+   "repeatability_mm": 0.2,
+   "mass_kg": 2.4,
+   "open_source": "closed",
+   "price_usd": 995,
+   "price_orig": 995,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "robotshop_us_1203.95"
+   ],
+   "notes": "Stemfinity regular price; RobotLAB and School Specialty also USD 995.",
+   "sources": [
+    {
+     "url": "https://stemfinity.com/products/dobot-magician-lite",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.scan.co.uk/products/dobot-magician-lite-collaborative-4-axis-robotic-arm-max-payload-250g-340mm-working-radius-wireless",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "dobot_mg400",
+   "name": "MG400",
+   "family": "MG400",
+   "vendor": "Dobot",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "payload_max_kg": 0.75,
+   "reach_mm": 440,
+   "repeatability_mm": 0.05,
+   "open_source": "closed",
+   "price_usd": 3995,
+   "price_orig": 3995,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "RoboDK_conflict_394mm_0.2mm_ignored"
+   ],
+   "notes": "Pololu unit price; RobotLAB USD 3,780; RobotShop USD 3,885. RobotLAB 'Magician Pro' page is actually the MG400.",
+   "sources": [
+    {
+     "url": "https://www.pololu.com/product/5400",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.digikey.com/en/product-highlight/i/in-position-technologies/mg400-4-axis-robotic-arm",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "dobot_magician_e6",
+   "name": "Magician E6",
+   "family": "Magician",
+   "vendor": "Dobot",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.75,
+   "reach_mm": 450,
+   "repeatability_mm": 0.1,
+   "tcp_speed_max_mps": 0.5,
+   "mass_kg": 7.2,
+   "open_source": "closed",
+   "price_usd": 6995,
+   "price_orig": 6995,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_is_working_radius",
+    "price_spread_4120GBP_to_11759USD"
+   ],
+   "notes": "Maker page read via search summary only. Scan UK GBP 4,119.98; Unchained EUR 5,230 ex VAT.",
+   "sources": [
+    {
+     "url": "https://dobot-robots.com/products/education/magician-e6.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.robotlab.com/?p=10284",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/dobot-magician-e6",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "tcp_speed_max_mps": 0,
+    "mass_kg": 2,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "annin_ar4_mk5",
+   "name": "AR4 MK5",
+   "family": "AR",
+   "vendor": "Annin Robotics",
+   "vendor_local": null,
+   "country": "US",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 1.88,
+   "reach_mm": 628.65,
+   "mass_kg": 12.25,
+   "repeatability_mm": 0.2,
+   "power_max_W": 198,
+   "open_source": "open_hw_sw",
+   "price_usd": 1888,
+   "price_orig": 1888,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "buy": "cc_direct",
+   "flags": [
+    "converted_units",
+    "RoboDK_Encycam_conflict_1kg_600mm",
+    "price_is_combo_kit_1189_plus_electronics_699"
+   ],
+   "notes": "Maker figures via secondary pages: 24.75 in reach (x25.4), 4.15 lb payload (x0.4536), ~27 lb with aluminium arm. Price = combo kit USD 1,189 + motor/driver/PSU package USD 699; servo gripper parts USD 74.50 extra. Steppers with gearboxes (no registry link).",
+   "sources": [
+    {
+     "url": "https://www.cloudspress.com/?p=616629",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://wiki.opensourceecology.org/wiki/AR4_Robot_Arm",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "power_max_W": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "angellm_thor",
+   "name": "Thor",
+   "family": null,
+   "vendor": "Angel Larrañaga (AngelLM)",
+   "vendor_local": null,
+   "country": "ES",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.75,
+   "open_source": "open_hw_sw",
+   "license": "CC-BY-SA-4.0",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    },
+    {
+     "j": 2,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    },
+    {
+     "j": 3,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    },
+    {
+     "j": 4,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    },
+    {
+     "j": 5,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    },
+    {
+     "j": 6,
+     "gear": "other",
+     "actuator": "stepper motor, 3D-printed gears / GT2 belt"
+    }
+   ],
+   "price_usd": 378,
+   "price_orig": 350,
+   "price_currency_orig": "EUR",
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "price_is_upper_bound_below_350EUR",
+    "converted_EURx1.08",
+    "reach_not_stated_height_625mm_stretched"
+   ],
+   "notes": "README: payload up to 750 g incl. end effector; hardware cost below EUR 350 assuming own 3D printer; height 625 mm stretched. Not Standard Bots Thor.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/AngelLM/Thor/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "bcn3d_moveo",
+   "name": "Moveo",
+   "family": null,
+   "vendor": "BCN3D",
+   "vendor_local": null,
+   "country": "ES",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "open_source": "open_hw_sw",
+   "price_usd": null,
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "no_specs_published_in_readme",
+    "dof_from_search_summary"
+   ],
+   "notes": "Not commercialised; BOM on GitHub (not read). Arduino-controlled, 5 axes per project description.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/BCN3D/BCN3D-Moveo/master/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {},
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "source_robotics_parol6",
+   "name": "PAROL6",
+   "family": "PAROL",
+   "vendor": "Source Robotics",
+   "vendor_local": null,
+   "country": "HR",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 408,
+   "payload_kg": 0.5,
+   "payload_max_kg": 1,
+   "mass_kg": 5.5,
+   "repeatability_mm": 0.1,
+   "open_source": "open_hw_sw",
+   "license": "CERN-OHL-S-2.0 (hardware), GPL-3.0 (firmware)",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    },
+    {
+     "j": 2,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    },
+    {
+     "j": 3,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    },
+    {
+     "j": 4,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    },
+    {
+     "j": 5,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    },
+    {
+     "j": 6,
+     "gear": "other",
+     "actuator": "NEMA 17 stepper"
+    }
+   ],
+   "price_usd": null,
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "repeatability_claim_disputed_by_Hackaday",
+    "docs_reach_400mm_with_gripper",
+    "CAD_source_not_open"
+   ],
+   "notes": "Payload 1 kg near base, 0.5 kg across workspace (docs). Kit sold at source-robotics.com, price not read.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/PCrnjak/PAROL6-Desktop-robot-arm/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://source-robotics.github.io/PAROL-docs/page2_2",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "enactic_openarm",
+   "name": "OpenArm 2.0",
+   "family": "OpenArm",
+   "vendor": "Enactic",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "open_hobby",
+   "dof": 7,
+   "kinematics": "7R",
+   "payload_kg": 4.1,
+   "payload_max_kg": 6,
+   "reach_mm": 633,
+   "mass_kg": 5.5,
+   "open_source": "open_hw_sw",
+   "license": "Apache-2.0 / CERN-OHL-S-2.0",
+   "interfaces": [
+    "CAN-FD"
+   ],
+   "price_usd": null,
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_conflict:606_vs_633mm",
+    "price_ambiguous_6500_bimanual_5399_cereboto",
+    "wrist_actuators_DAMIAO_DM-J4310-2EC_not_in_registry_checked"
+   ],
+   "notes": "Nominal payload = held 1 min worst case, arm extended; peak 6 kg. Wrist J5-J7 and gripper: 4x DAMIAO DM-J4310-2EC V1.1 (3 N*m rated, 7 N*m peak). Explainx/humanoid.guide list USD 6,500 for bimanual system; not entered as per-arm price.",
+   "sources": [
+    {
+     "url": "https://www.cnx-software.com/2026/09/30/openarm-2-0-an-open-source-7-dof-robot-arm-with-qdd-joints-bilateral-force-feedback-in-hand-camera/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://github.com/enactic/openarm",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "mass_kg": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "robotis_openmanipulator_x",
+   "name": "OpenMANIPULATOR-X RM-X52-TNM",
+   "family": "OpenMANIPULATOR",
+   "vendor": "ROBOTIS",
+   "vendor_local": null,
+   "country": "KR",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "reach_mm": 380,
+   "mass_kg": 0.7,
+   "repeatability_mm": 0.2,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XM430-W350-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xm430_w350_t"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XM430-W350-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xm430_w350_t"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XM430-W350-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xm430_w350_t"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XM430-W350-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xm430_w350_t"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XM430-W350-T",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xm430_w350_t"
+    }
+   ],
+   "interfaces": [
+    "ROS",
+    "Dynamixel SDK"
+   ],
+   "open_source": "open_hw_sw",
+   "price_usd": 1629.09,
+   "price_orig": 1629.09,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "dof_4_arm_joints_plus_gripper",
+    "repeatability_is_less_than_0.2mm",
+    "price_includes_tariffs_per_seller",
+    "manual_read_via_search_summary"
+   ],
+   "notes": "Frame-only set RM-X52 USD 314.76 at ROBOTIS (not entered).",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/robotis-openmanipulator-x-rm-x52-tnm-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 1,
+    "reach_mm": 1,
+    "mass_kg": 1,
+    "repeatability_mm": 1,
+    "price_usd": 0,
+    "voltage_V": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "hiwonder_xarm_1s",
+   "name": "xArm 1S",
+   "family": "xArm (Hiwonder)",
+   "vendor": "Hiwonder",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "voltage_V": 7.5,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "LX-15D / LX-225",
+     "actuator_vendor": "Hiwonder"
+    }
+   ],
+   "open_source": "closed",
+   "price_usd": 199.99,
+   "price_orig": 199.99,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "servo_assignment_per_joint_unknown",
+    "payload_reach_not_published_on_pages_read",
+    "dof_includes_gripper_assumed"
+   ],
+   "notes": "Unassembled version; 7.5 V 6 A adapter. xArm UNO bundle USD 329.99. LewanSoul is former brand name.",
+   "sources": [
+    {
+     "url": "https://robotshop.com/products/hiwonder-hiwonder-xarm-1s-intelligent-bus-servo-robotic-arm-unassembled-version",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.hiwonder.com/products/xarm-1s",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "voltage_V": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "hiwonder_armpi_fpv",
+   "name": "ArmPi FPV",
+   "family": "ArmPi",
+   "vendor": "Hiwonder",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "mass_kg": 1.2,
+   "voltage_V": 7.5,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "OpenCV"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 539.99,
+   "price_orig": 539.99,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "price_is_Amazon_listing_via_search_snippet_with_Pi5_8GB",
+    "dof_5_plus_gripper"
+   ],
+   "notes": "Size 277x177x428 mm. RobotShop Pi 5 4GB developer kit USD 639.99.",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/hiwonder-armpi-fpv-standard",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.robotshop.com/products/hiwonder-hiwonder-armpi-fpv-ai-vision-raspberry-pi-5-ros-robotic-arm-with-python-open-source-developer-kit-with-raspberry-pi-5-4gb",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "hiwonder_armpi_pro",
+   "name": "ArmPi Pro",
+   "family": "ArmPi",
+   "vendor": "Hiwonder",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "interfaces": [
+    "ROS",
+    "Python"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 559.99,
+   "price_orig": 559.99,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "includes_mecanum_chassis",
+    "raspberry_pi_inclusion_unclear",
+    "no_official_spec_sheet_read",
+    "dof_5_plus_gripper"
+   ],
+   "notes": "Arm is the ArmPi FPV arm on a 4WD mecanum chassis; Amazon (LewanSoul-branded) Pi 5 8GB USD 689.99.",
+   "sources": [
+    {
+     "url": "https://robotshop.com/products/hiwonder-hiwonder-armpi-pro-raspberry-pi-ros-robotic-arm-developer-kit-w-4wd-mecanum-wheel-chassis-open-source-robot-car",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "yahboom_dofbot",
+   "name": "DOFBOT",
+   "family": "DOFBOT",
+   "vendor": "Yahboom",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.2,
+   "payload_max_kg": 0.5,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.5,
+   "interfaces": [
+    "ROS",
+    "Python"
+   ],
+   "open_source": "open_sw",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "15 kg bus servo"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "15 kg bus servo"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "15 kg bus servo"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "15 kg bus servo"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "15 kg bus servo"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "6 kg bus servo"
+    }
+   ],
+   "price_usd": 289,
+   "price_orig": 289,
+   "price_currency_orig": "USD",
+   "price_route": "forum_quote",
+   "buy": "cc_direct",
+   "flags": [
+    "price_2023_review_with_VGA_camera_no_SBC",
+    "payload_from_single_review_200g_extended_500g_retracted",
+    "repeatability_from_reseller_table",
+    "dof_includes_gripper"
+   ],
+   "notes": "RobotShop Jetson Nano 4GB bundle USD 619 (current-ish listing); CNX USD 481 with Nano (2023).",
+   "sources": [
+    {
+     "url": "https://www.cnx-software.com/2023/07/18/yahboom-dofbot-6-dof-ai-vision-robotic-arm-for-jetson-nano-sells-for-289-and-up/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://robotshop.com/products/yahboom-yahboom-6-dof-ai-vision-robotic-arm-w-ros-python-programming-jetson-nano-4gb-w-jetson-nano-sub-board",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 1,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "rotrics_dexarm",
+   "name": "DexArm",
+   "family": "DexArm",
+   "vendor": "Rotrics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "reach_mm": 380,
+   "repeatability_mm": 0.05,
+   "mass_kg": 2.4,
+   "tcp_speed_max_mps": 0.5,
+   "open_source": "closed",
+   "price_usd": 1051.3,
+   "price_orig": 827.86,
+   "price_currency_orig": "GBP",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "converted_GBPx1.27",
+    "price_incl_UK_VAT",
+    "dof_4_not_in_search_summary",
+    "Kickstarter_price_299_stale",
+    "tcp_speed_500mm_s_from_summary"
+   ],
+   "notes": "Starter kit; Luxury kit EUR 1,219.95 incl. 19% VAT at mybotshop.de.",
+   "sources": [
+    {
+     "url": "https://uk.robotshop.com/products/rotrics-robotic-arm-dexarm-starter-kit",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://all3dp.com/2/hexbot-all-in-1-robot-arm-pushes-the-limits-on-versatility/",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "arduino_braccio_plusplus",
+   "name": "Braccio++",
+   "family": "Braccio",
+   "vendor": "Arduino",
+   "vendor_local": null,
+   "country": "IT",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "SR418D",
+     "actuator_vendor": "Arduino"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "SR418D",
+     "actuator_vendor": "Arduino"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "SR418D",
+     "actuator_vendor": "Arduino"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "SR418D",
+     "actuator_vendor": "Arduino"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "SR312",
+     "actuator_vendor": "Arduino"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "SR312",
+     "actuator_vendor": "Arduino"
+    }
+   ],
+   "controller": "Arduino Nano RP2040 Connect + carrier",
+   "open_source": "open_sw",
+   "price_usd": 599,
+   "price_orig": 599,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "launch_price",
+    "SparkFun_listing_retired",
+    "reach_payload_not_published_in_results",
+    "servo_to_joint_split_4_arm_2_claw_per_summary"
+   ],
+   "notes": "Four SR418D joints and two SR312 (claw). Retailer figures of 80 cm / 400 g belong to the older TinkerKit Braccio, not recorded.",
+   "sources": [
+    {
+     "url": "https://www.tomshardware.com/news/rp2040-powered-arduino-robot-arm",
+     "kind": "news",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://sparkfun.com/products/19726",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "wlkata_mirobot",
+   "name": "Mirobot",
+   "family": "Mirobot",
+   "vendor": "WLKATA",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.25,
+   "payload_max_kg": 0.4,
+   "reach_mm": 315,
+   "repeatability_mm": 0.2,
+   "mass_kg": 2,
+   "open_source": "closed",
+   "price_usd": null,
+   "price_route": "distributor",
+   "buy": "rfq",
+   "flags": [
+    "6_plus_1_axes",
+    "RoboDK_payload_0.2kg_conflict",
+    "no_reliable_price"
+   ],
+   "notes": "Maker table: 250 g standard, 400 g max near desktop; 315 mm workspace; base 160 mm dia.",
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/pages/product-mirobot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://robodk.com/robot/Wlkata/Mirobot",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "wlkata_mt4",
+   "name": "MT4",
+   "family": "MT4",
+   "vendor": "WLKATA",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "4R",
+   "payload_kg": 0.5,
+   "payload_max_kg": 0.6,
+   "reach_mm": 359,
+   "repeatability_mm": 0.1,
+   "open_source": "closed",
+   "price_usd": 1380,
+   "price_orig": 1380,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_conflict:RoboDK_320mm",
+    "dof_4_plus_1",
+    "Kickstarter_price_569"
+   ],
+   "notes": "RobotShop Edu Kit US price.",
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/pages/mt4-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.robotshop.com/products/wlkata-mt4-edu-kitdesktop-4-axis-rebuildable-metal-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "wlkata_miromax_advanced",
+   "name": "MiroMAX Advanced Kit",
+   "family": "MiroMAX",
+   "vendor": "WLKATA",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 1,
+   "repeatability_mm": 0.05,
+   "interfaces": [
+    "ROS 2",
+    "PLC",
+    "MATLAB"
+   ],
+   "open_source": "closed",
+   "price_usd": 4950,
+   "price_orig": 4950,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_not_read"
+   ],
+   "notes": "Search summary of store page.",
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/products/wlkata-miromax-core-kit-6-axis-industrial-grade-robotic-arm-plc-ros2-matlab-voice-control-copy",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "dfrobot_6dof_25kg_v2",
+   "name": "6 DOF 25KG Digital Servo Desktop Arm V2 (ROB0036)",
+   "family": "ROB0036",
+   "vendor": "DFRobot",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "mass_kg": 0.95,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "actuator_vendor": "Tianyu"
+    }
+   ],
+   "open_source": "closed",
+   "price_usd": 259,
+   "price_orig": 259,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "flags": [
+    "25KG_is_servo_torque_not_payload",
+    "payload_reach_not_published",
+    "servo_vendor_assumed",
+    "dof_includes_gripper_assumed"
+   ],
+   "notes": "Servo stall 23.5 kg*cm typical, 26.8 max; mass 950 g +/-100 g; 4.4-8.4 V. Volume price USD 238 at 10+. RobotShop CA CAD-like 380.88.",
+   "sources": [
+    {
+     "url": "https://wiki.dfrobot.com/ROB0036",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://www.dfrobot.com/product-192.html",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "niryo_ned2",
+   "name": "Ned2",
+   "family": "Ned",
+   "vendor": "Niryo",
+   "vendor_local": null,
+   "country": "FR",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "payload_kg": 0.3,
+   "reach_mm": 440,
+   "repeatability_mm": 0.5,
+   "mass_kg": 7,
+   "interfaces": [
+    "Python",
+    "ROS"
+   ],
+   "open_source": "open_sw",
+   "price_usd": 4571.42,
+   "price_orig": 4571.42,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "reach_conflict:490mm_in_spec_PDF_and_RoboDK"
+   ],
+   "notes": "RS US price. Generation Robots EUR 3,990 ex VAT; RobotShop UK GBP 4,120.90.",
+   "sources": [
+    {
+     "url": "https://docs.niryo.com/product/ned2/source/hardware/technical_specifications.html",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://us.rs-online.com/product/niryo/ned2/73773592/",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "adeept_5dof_rpi_arm",
+   "name": "5-DOF Programmable Robotic Arm Kit for Raspberry Pi",
+   "family": "Adeept",
+   "vendor": "Adeept",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "5R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "AD002",
+     "actuator_vendor": "Adeept"
+    }
+   ],
+   "open_source": "closed",
+   "price_usd": 73.51,
+   "price_orig": 73.51,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "Raspberry_Pi_not_included",
+    "payload_reach_not_published",
+    "6_servos_incl_gripper"
+   ],
+   "notes": "Wholesale tiers at adeept.com USD 67.50 (2) to 57.25 (50).",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/adeept-5-dof-programmable-robotic-arm-black-kit-raspberry-pi",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "unbranded_arm_21n2_kit",
+   "name": "ARM-21N2 6DOF Metal Arm Kit (unassembled)",
+   "family": null,
+   "vendor": "unbranded (eBay seller)",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "open_source": "closed",
+   "price_usd": 133.67,
+   "price_orig": 133.67,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "buy": "cc_direct",
+   "flags": [
+    "marketplace_ebay",
+    "listing_claims_20kg_servos_not_arm_payload",
+    "payload_null",
+    "specs_via_search_snippet"
+   ],
+   "notes": "Listing says 20 kg digital servos; not a payload figure.",
+   "sources": [
+    {
+     "url": "https://www.ebay.co.uk/itm/175239920656",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "unbranded_abxy_6dof_clamp_kit",
+   "name": "6DOF Aluminium Clamp-Claw Robot Arm Kit (ABXY)",
+   "family": null,
+   "vendor": "ABXY (AliExpress seller)",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "open_source": "closed",
+   "price_usd": 21.74,
+   "price_orig": 21.74,
+   "price_currency_orig": "USD",
+   "price_route": "aliexpress",
+   "buy": "cc_direct",
+   "flags": [
+    "affiliate_aggregator_page",
+    "no_payload_stated",
+    "servo_not_named"
+   ],
+   "notes": "Aggregator page dated 2026-05-19, down from USD 32.94; Alibaba bulk from USD 25.50 for 1-19.",
+   "sources": [
+    {
+     "url": "https://ukrabot.github.io/robodeals/p/abxy-6dof-robot-mechanical-arm-clamp-claw-kit-dof-manipulato-1005009307542800.html",
+     "kind": "other",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "poppy_ergo_jr",
+   "name": "Poppy Ergo Jr",
+   "family": null,
+   "vendor": "Poppy Project",
+   "vendor_local": null,
+   "country": "FR",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "DYNAMIXEL XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "actuator_id": "robotis_dynamixel_xl_320"
+    }
+   ],
+   "controller": "Raspberry Pi",
+   "open_source": "open_hw_sw",
+   "price_usd": null,
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "flags": [
+    "no_price_reach_payload_found",
+    "actuator_model_per_summary_not_per_joint_verified"
+   ],
+   "notes": "Small 6-DOF Dynamixel XL-320 arm.",
+   "sources": [
+    {
+     "url": "https://gitee.com/poppy-project/poppy-ergo-jr",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {},
+   "price_date": "2026-12-13"
+  }
+ ]
+}

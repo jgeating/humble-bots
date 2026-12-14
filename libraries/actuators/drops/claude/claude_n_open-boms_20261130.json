@@ -1,0 +1,1289 @@
+{
+ "drop": "claude_n_open-boms_20261130",
+ "author": "claude-subagent",
+ "date": "2026-11-30",
+ "searched": [
+  "GitHub code search: 'M2006 P36 bom', 'GO-M8010-6 bom', 'RMD-X8 bom price', 'AK80-9 bom', 'DM-J4340 price', 'GIM8108 bom', 'damiao bom csv', 'cubemars bom', 'CyberGear bom'",
+  "GitHub code search: 'FSA \"Fourier\" actuator BOM', org:FFTAI peak torque / \"Nm\" / rated torque, 'FSA 1307 fourier', '\"FSA\" fourier \"peak torque\"', 'fourier N1 actuator torque', org:FFTAI \"36-10\", '\"fourier\" \"FSA\" \"N.m\"'",
+  "GitHub code search: 'hightorque bom price', 'Pupper v3 motor bom', 'mini pupper servo torque kg', 'petoi servo P1S torque', 'kbot robstride bom', 'actuator unit_price path:*.csv', 'actuator price path:bom.csv', 'GO-M8010 price', 'mini cheetah actuator price bom', 'LKMTECH MG bom price', 'MyActuator price bom.csv', 'encos actuator price'",
+  "GitHub code search: org:stanfordroboticsclub motor torque, 'pupperv3 motor', org:kscalelabs feetech STS3250 price, org:Open-Duck price servo, org:pollen-robotics dynamixel price, org:mangdangroboticsclub servo torque, 'M2006 C610 price', 'M2006 \"$\" bom', 'HTDW-5047-36-NE-JC', 'HTDW-6056-36-NE-JC', 'SCS0009 servo price', 'STS3215-C047'",
+  "raw/clone reads: robotmabel/open_mabel (README, hardware/bom/generated/bom_summary.json), robotmabel/website bom-table.js, Hyperspawn/dropbear_bom, matteocrua/Bones, Lain-Ego0/G-Exo BOM, machinekind/humanoid-construction shopping-list, nova-centauri/hux-robot actuator-shortlist, Basar-mte/CapLeg, enactic/openarm ActuatorsTable.tsx, kscalelabs/docs k-bot mechanical.md, lukas/weird_objects robot_cat BOM + rideable hexapod, duroey/ai-hardware-inspiration (seeed + dfrobot catalog snapshots), nathmo/actuatorReview (SteadyWin selection xlsx, motors.csv), FFTAI/FourierHardwareOpen (tree), Fourier4robot/fourier-grx-HXC (actuator types, pd_conversion), 5 M2006 manual transcriptions (RUOLINGDADA, AuroraThorne, loose-ice-cube, wuzhiu, njupt), stanfordroboticsclub pupperv3 dji_reference, mangdangroboticsclub MD-300-150, leonc-hen/biped actuator_candidates.csv, fanhao375/microduck-replica actuator-selection, c-daly/skala actuator_options.json, thejerrycheng actuators_data.json, AbdulMateenButt786/RobotEShop-1 (mock data, dead end)"
+ ],
+ "blocked": [
+  "WebSearch: per-turn search budget (200, shared by all agents) used up before this agent's first query; no web snippets this tick",
+  "https://gitee.com/: proxy 403 CONNECT refused (cloud network policy, not the site)",
+  "https://www.seeedstudio.com/: DNS refused in this session (cloud network policy); Seeed numbers taken from a GitHub catalog snapshot",
+  "https://api.github.com/repos/<owner>/<repo>/contents: 'access not enabled for this session' (sandbox GitHub integration); used raw.githubusercontent.com and git clone --filter=blob:none instead",
+  "https://store.dji.com/, https://fftai.com/, https://support.fftai.com/: not attempted (DNS policy same as previous ticks)"
+ ],
+ "leads": [
+  {
+   "name": "Fourier (FFTAI) FSA series",
+   "url": "https://github.com/Fourier4robot/fourier-grx-HXC/blob/main/src/fourier_grx/tool/pd_conversion.py",
+   "why_not_ingested": "GitHub side now exhausted: FFTAI and Fourier4robot repos give only type codes (FSA_TYPE_802030, 802029, 601750, 1307E, 13014E, 36B36E, 3611100, 361480) with PD gains, no ratings/mass/price. Needs fftai.com/support.fftai.com (blocked) or a WebSearch pass."
+  },
+  {
+   "name": "Fourier HXC uses ACE_TYPE_X6_60 / X10_40 actuators",
+   "url": "https://github.com/Fourier4robot/fourier-grx-HXC/blob/main/fourier-core/src/fourier_core/predefine/actuator/fi_actuator_fi_ace_type.py",
+   "why_not_ingested": "lineage hint only: names match MyActuator RMD-X6-60 / X10-40; no statement"
+  },
+  {
+   "name": "DJI RoboMaster M2006 P36 price",
+   "url": "https://store.dji.com/product/rm-m2006-p36-brushless-motor",
+   "why_not_ingested": "record ingested without price; only a third-party range '41-95 + ESC' in leonc-hen/biped results/actuator_candidates.csv"
+  },
+  {
+   "name": "MangDang MD-300-150 (3-in-1 coreless servo module, Mini Pupper)",
+   "url": "https://github.com/mangdangroboticsclub/mini_pupper/blob/main/docs/actuator/MD-300-150/README.md",
+   "why_not_ingested": "three servos in one 65 g housing (0.6 N.m stall at 11.1 V each, ratios 161.9/155.3/152.7); not a single joint actuator, no price; out of focus"
+  },
+  {
+   "name": "HighTorque HTDW-6056-36-NE at Seeed: '10 N.m peak' vs registry",
+   "url": "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-Actuator-p-6672.html",
+   "why_not_ingested": "Seeed $249 (registry $236); description peak 10 N.m looks like a copy slip vs the JC variant's 36 N.m; conflict for review, not merged"
+  },
+  {
+   "name": "OpenArm actuator costs (JPY)",
+   "url": "https://github.com/enactic/openarm/blob/main/website/src/components/ActuatorsTable.tsx",
+   "why_not_ingested": "DM-J8009P-2EC 4x JPY 205,790; DM-J4340P-2EC 2x 42,066; DM-J4340-2EC 2x 37,387; DM-J4310-2EC V1.1 8x 112,113; no JPY rate rule in the brief"
+  },
+  {
+   "name": "DFRobot catalog: unbranded 24 V brushless magnetic-encoder servos 450/600/750 kg.cm ($399/$550/$650)",
+   "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/dfrobot/dfrobot_motors_actuators.json",
+   "why_not_ingested": "maker unnamed in the snapshot; DFRobot product ids 2965/2967/2966"
+  },
+  {
+   "name": "Mosrac U16025, MyActuator -C variants, GIM10015-10-DE, RobStride CAN-FD manuals, Feetech STS3250 variant, XC430-T240BB-T price (from 2026-11-27 drop)",
+   "url": "https://github.com/generalroboticslab/Duke_Humanoid_V2_OpenSource",
+   "why_not_ingested": "not revisited this tick (budget went to new repos)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-boms",
+   "queries": [
+    "GitHub code search: 'M2006 P36 bom', 'GO-M8010-6 bom', 'RMD-X8 bom price', 'AK80-9 bom', 'DM-J4340 price', 'GIM8108 bom', 'damiao bom csv', 'cubemars bom', 'CyberGear bom'",
+    "GitHub code search: 'FSA \"Fourier\" actuator BOM', org:FFTAI peak torque / \"Nm\" / rated torque, 'FSA 1307 fourier', '\"FSA\" fourier \"peak torque\"', 'fourier N1 actuator torque', org:FFTAI \"36-10\", '\"fourier\" \"FSA\" \"N.m\"'",
+    "GitHub code search: 'hightorque bom price', 'Pupper v3 motor bom', 'mini pupper servo torque kg', 'petoi servo P1S torque', 'kbot robstride bom', 'actuator unit_price path:*.csv', 'actuator price path:bom.csv', 'GO-M8010 price', 'mini cheetah actuator price bom', 'LKMTECH MG bom price', 'MyActuator price bom.csv', 'encos actuator price'",
+    "GitHub code search: org:stanfordroboticsclub motor torque, 'pupperv3 motor', org:kscalelabs feetech STS3250 price, org:Open-Duck price servo, org:pollen-robotics dynamixel price, org:mangdangroboticsclub servo torque, 'M2006 C610 price', 'M2006 \"$\" bom', 'HTDW-5047-36-NE-JC', 'HTDW-6056-36-NE-JC', 'SCS0009 servo price', 'STS3215-C047'",
+    "raw/clone reads: robotmabel/open_mabel (README, hardware/bom/generated/bom_summary.json), robotmabel/website bom-table.js, Hyperspawn/dropbear_bom, matteocrua/Bones, Lain-Ego0/G-Exo BOM, machinekind/humanoid-construction shopping-list, nova-centauri/hux-robot actuator-shortlist, Basar-mte/CapLeg, enactic/openarm ActuatorsTable.tsx, kscalelabs/docs k-bot mechanical.md, lukas/weird_objects robot_cat BOM + rideable hexapod, duroey/ai-hardware-inspiration (seeed + dfrobot catalog snapshots), nathmo/actuatorReview (SteadyWin selection xlsx, motors.csv), FFTAI/FourierHardwareOpen (tree), Fourier4robot/fourier-grx-HXC (actuator types, pd_conversion), 5 M2006 manual transcriptions (RUOLINGDADA, AuroraThorne, loose-ice-cube, wuzhiu, njupt), stanfordroboticsclub pupperv3 dji_reference, mangdangroboticsclub MD-300-150, leonc-hen/biped actuator_candidates.csv, fanhao375/microduck-replica actuator-selection, c-daly/skala actuator_options.json, thejerrycheng actuators_data.json, AbdulMateenButt786/RobotEShop-1 (mock data, dead end)"
+   ],
+   "pages_read": 46,
+   "new_records": 5,
+   "new_fields": 31,
+   "saturated": false,
+   "notes": "GitHub-only tick (WebSearch budget for the turn exhausted before my first query; Gitee and seeedstudio.com refused). Yield came from catalog snapshots and open-BOM CNY prices, not new makers. Fourier FSA: GitHub exhausted, still no numbers. Not yet paged: code search page 2+ on most queries (noise-heavy: password lists dominate), Berkeley Humanoid, ODRI Solo, AgileX Piper, Unitree community repos, PAROL6/AR4 (stepper, likely out of scope), K-Scale zbot, ToddlerBot v2, Gitee (blocked)."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "DJI",
+   "vendor_local": "大疆",
+   "name": "RoboMaster M2006 P36",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "encoder_motor"
+   ],
+   "voltage_V": 24,
+   "mass_g": 90,
+   "T_rated_Nm": 1,
+   "speed_rated_rpm": 416,
+   "speed_noload_rpm": 500,
+   "I_rated_A": 3,
+   "I_basis": "dc",
+   "efficiency_pct": 66,
+   "T_stall_Nm": 7,
+   "Kt_out_NmA": 0.18,
+   "Kt_basis": "unknown",
+   "Kv_rpm_per_V": 32.96,
+   "R_ohm": 0.461,
+   "R_basis": "phase",
+   "L_mH": 0.06422,
+   "pole_pairs": 7,
+   "temp_ambient_max_C": 55,
+   "load_radial_N": 495,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "efficiency_pct": 0,
+    "T_stall_Nm": 0,
+    "Kt_out_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "temp_ambient_max_C": 0,
+    "load_radial_N": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noload_current_C610",
+     "value": 0.6,
+     "unit": "A",
+     "basis": "ESC input current, C610 at 24 V",
+     "src": 0
+    },
+    {
+     "key": "noload_speed_Z650",
+     "value": 777,
+     "unit": "rpm",
+     "basis": "with DJI Z650 ESC",
+     "src": 0
+    },
+    {
+     "key": "rated_speed_Z650",
+     "value": 555,
+     "unit": "rpm",
+     "basis": "with DJI Z650 ESC",
+     "src": 0
+    },
+    {
+     "key": "rated_torque_Z650",
+     "value": 0.8,
+     "unit": "N.m",
+     "basis": "max continuous, with Z650 ESC",
+     "src": 0
+    },
+    {
+     "key": "rated_current_Z650",
+     "value": 3.7,
+     "unit": "A",
+     "basis": "ESC input current",
+     "src": 0
+    },
+    {
+     "key": "stall_current_Z650",
+     "value": 27.3,
+     "unit": "A",
+     "basis": "ESC input current",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 110,
+     "unit": "rpm/(N.m)",
+     "basis": "motor characteristic table",
+     "src": 0
+    },
+    {
+     "key": "mechanical_time_constant",
+     "value": 52.78,
+     "unit": "ms",
+     "basis": "motor characteristic table",
+     "src": 0
+    },
+    {
+     "key": "ambient_temp_min",
+     "value": 0,
+     "unit": "C",
+     "basis": "使用环境温度 0-55",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/RUOLINGDADA/Robomaster-for-VS-Code-Studying/blob/main/%E5%8F%82%E8%80%83%E6%96%87%E6%A1%A3/markdown/RM_M2006_P36%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "markdown transcription of DJI 'RoboMaster M2006 P36 使用说明 v1.0 2019.03', pages 8-9 (特征参数, 电机特征值)"
+    },
+    {
+     "url": "https://github.com/stanfordroboticsclub/pupperv3-independent-study/blob/main/docs/reference/dji_reference.rst",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Stanford Pupper v3 course docs: the open quadruped uses the DJI M2006 with C610 ESC"
+    },
+    {
+     "url": "https://store.dji.com/product/rm-m2006-p36-brushless-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DJI store page; not fetched (cloud network policy)"
+    }
+   ],
+   "flags": [
+    "mirror_transcription_of_maker_manual",
+    "driver_separate_C610_or_Z650_ESC",
+    "current_is_ESC_input_current",
+    "efficiency_is_system_incl_ESC",
+    "rated_values_with_C610_at_24V",
+    "stall_values_with_Z650_ESC",
+    "Kt_basis_unstated (0.18 N.m/A at 24 V; stall 7 N.m / 27.3 A suggests output side)",
+    "Kv_basis_unstated (32.96 rpm/V x 24 V ~ output no-load with Z650: output side likely)",
+    "no_price_found",
+    "OD_not_published_in_transcription"
+   ],
+   "notes": "Geared BLDC (motor + 36:1 planetary + position sensor) sold as one unit; needs an external C610/Z650 ESC. Used by Stanford Pupper v3. Same manual family as the registry's M3508 P19.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "vendor_local": "飞特",
+   "country": "CN",
+   "name": "STS3215-C047 (12 V)",
+   "gear": "other",
+   "ratio": 345,
+   "voltage_V": 12,
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "comm": "TTL serial bus",
+   "T_stall_Nm": 2.942,
+   "T_peak_Nm": 2.942,
+   "T_rated_Nm": 0.9807,
+   "encoder_out_bits": 12,
+   "price_usd": 22,
+   "price_orig": 22,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/STS3215-30KG-Serial-Servo-p-6340.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6340, 'Feetech ST3215-C047 12V 30Kg Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "encoder_out_bits": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 30,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 10,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "price_qty5_tier_field",
+     "value": 23.99,
+     "unit": "USD",
+     "basis": "catalog field default_5 (meaning unclear)",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "stall_torque_converted_from_kgf_cm",
+    "peak_is_stall_torque",
+    "out_of_focus",
+    "box_shape_OD_null",
+    "new_variant_sku_C047"
+   ],
+   "notes": "12 V 30 kg.cm SKU sold for LeRobot SO-101; plastic case, metal 1:345 gearbox, 12-bit magnetic encoder.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "vendor_local": "飞特",
+   "country": "CN",
+   "name": "SCS0009",
+   "gear": "other",
+   "ratio": 416,
+   "voltage_V": 6,
+   "integration": [
+    "driver",
+    "encoder_output"
+   ],
+   "comm": "TTL serial bus (SCS)",
+   "T_stall_Nm": 0.2256,
+   "T_peak_Nm": 0.2256,
+   "T_rated_Nm": 0.0735,
+   "encoder_out_bits": 10,
+   "price_usd": 9,
+   "price_orig": 9,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Feetech-SCS0009-Servo-p-6535.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6535, 'Feetech SCS0009 Ultra-Compact Servo 6V 2.3kg for Amazing Hand and HopeJR'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    },
+    {
+     "url": "https://github.com/Red-Rabbit-Robotics/rx1_bom",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "RX1 humanoid BOM: SCS0009 at $6.67 (Alibaba), undated"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "encoder_out_bits": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 2.3,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 0.75,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "special_price",
+     "value": 8,
+     "unit": "USD",
+     "basis": "catalog special price 2026-04-09 to 2026-05-13",
+     "src": 1
+    },
+    {
+     "key": "price_alibaba_rx1_bom",
+     "value": 6.67,
+     "unit": "USD",
+     "basis": "RX1 BOM, undated",
+     "src": 2
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "stall_torque_converted_from_kgf_cm",
+    "peak_is_stall_torque",
+    "out_of_focus",
+    "box_shape_OD_null"
+   ],
+   "notes": "Micro serial-bus servo used in Pollen AmazingHand / HopeJR hands; plastic case, metal 1:416 gearbox. Lead from the 2026-11-27 drop closed.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "vendor_local": "高擎机电",
+   "country": "CN",
+   "name": "HTDW-5047-36-NE-JC",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "CAN",
+   "T_peak_Nm": 21,
+   "price_usd": 229,
+   "price_orig": 229,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Hightorque-HDTW-5047-36-NE-JC-Actuator-p-6671.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6671, 'Hightorque HTDW-5047-36-NE-JC 1:36 Gear Motor CAN'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "price_usd": 1
+   },
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "peak_duration_unknown",
+    "JC_suffix_meaning_unstated",
+    "encoder_side_unstated (absolute encoder)"
+   ],
+   "notes": "'-JC' variant of the registry's HTDW-5047-36-NE (frameless torque motor + absolute encoder + driver + planetary). Registry already holds HTDW-4438-30-NE-JC. Seeed's plain HTDW-5047-36-NE listing says 10 N.m peak for the 6056 (see leads).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "vendor_local": "高擎机电",
+   "country": "CN",
+   "name": "HTDW-6056-36-NE-JC",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "comm": "CAN",
+   "T_peak_Nm": 36,
+   "price_usd": 269,
+   "price_orig": 269,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-JC-Actuator-p-6673.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6673, 'Hightorque HTDW-6056-36-NE-JC 1:36 Gear Motor CAN'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "price_usd": 1
+   },
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "peak_duration_unknown",
+    "JC_suffix_meaning_unstated",
+    "encoder_side_unstated (absolute encoder)"
+   ],
+   "notes": "'-JC' variant of the registry's HTDW-6056-36-NE (frameless torque motor + absolute encoder + driver + planetary). Registry already holds HTDW-4438-30-NE-JC. Seeed's plain HTDW-6056-36-NE listing says 10 N.m peak for the 6056 (see leads).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "FashionStar",
+   "name": "RP6-U15H-M",
+   "gear": "other",
+   "ratio": 257,
+   "voltage_V": 12,
+   "T_stall_Nm": 1.471,
+   "T_rated_Nm": 0.1765,
+   "price_usd": 42,
+   "price_orig": 42,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Fashionstar-RP6-U15H-M-Servo-p-6514.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6514, 'Fashionstar RP6-U15H-M Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 15,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 1.8,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "stall_torque_converted_from_kgf_cm",
+    "out_of_focus"
+   ],
+   "notes": "Enrichment: adds T_stall_Nm (missing in registry) and a Seeed US route cheaper than the registry price.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "FashionStar",
+   "name": "HP6-U15H-M",
+   "gear": "other",
+   "ratio": 257,
+   "voltage_V": 12,
+   "T_stall_Nm": 1.471,
+   "T_rated_Nm": 0.1765,
+   "price_usd": 42,
+   "price_orig": 42,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Fashionstar-HP6-U15H-M-Servo-p-6515.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6515, 'Fashionstar HP6-U15H-M Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 15,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 1.8,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "stall_torque_converted_from_kgf_cm",
+    "out_of_focus"
+   ],
+   "notes": "Enrichment: adds T_stall_Nm (missing in registry) and a Seeed US route cheaper than the registry price.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "FashionStar",
+   "name": "HX8-U50H-M",
+   "gear": "other",
+   "ratio": 387,
+   "voltage_V": 12,
+   "T_stall_Nm": 4.9033,
+   "T_rated_Nm": 2.2555,
+   "price_usd": 112,
+   "price_orig": 112,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Fashionstar-HX8-U50H-M-Servo-p-6517.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6517, 'Fashionstar HX8-U50H-M Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 50,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 23,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "stall_torque_converted_from_kgf_cm",
+    "box_shape_OD_null"
+   ],
+   "notes": "Enrichment: adds T_stall_Nm (missing in registry) and a Seeed US route (registry price null).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "FashionStar",
+   "name": "HX8-U51H-M",
+   "gear": "other",
+   "ratio": 387,
+   "voltage_V": 12,
+   "T_stall_Nm": 4.9033,
+   "T_rated_Nm": 2.2555,
+   "price_usd": 116,
+   "price_orig": 116,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Fashionstar-HX8-U51H-M-Servo-p-6518.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6518, 'Fashionstar HX8-U51H-M Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 50,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 23,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "stall_torque_converted_from_kgf_cm",
+    "box_shape_OD_null"
+   ],
+   "notes": "Enrichment: adds T_stall_Nm (missing in registry) and a Seeed US route (registry price null).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "FashionStar",
+   "name": "RX18-U100H-M",
+   "gear": "other",
+   "ratio": 392,
+   "voltage_V": 12,
+   "T_stall_Nm": 9.8066,
+   "T_rated_Nm": 3.1381,
+   "price_usd": 221,
+   "price_orig": 221,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/RX18-U100H-M-Servo-100kg-p-6521.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6521, 'Fashionstar RX18-U100H-M Servo'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "T_stall_Nm": 1,
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "stall_torque_as_stated",
+     "value": 100,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    },
+    {
+     "key": "rated_torque_as_stated",
+     "value": 32,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "stall_torque_converted_from_kgf_cm",
+    "box_shape_OD_null"
+   ],
+   "notes": "Enrichment: adds T_stall_Nm (missing in registry) and a Seeed US route cheaper than the registry price.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "name": "STS3215-C001 (7.4 V)",
+   "gear": "other",
+   "T_rated_Nm": 0.4903,
+   "price_usd": 20,
+   "price_orig": 20,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/STS3215-19kg-cm-7-4V-Serial-Servo-p-6338.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6338, 'STS3215-C001 (7.4 V)'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "rated_torque_as_stated",
+     "value": 5,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "rated_torque_converted_from_kgf_cm",
+    "out_of_focus"
+   ],
+   "notes": "Enrichment: Seeed US distributor route ($20, cheaper than registry price_usd 99); rated torque from the Seeed description.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "name": "STS3215-C044 (7.4 V)",
+   "gear": "other",
+   "T_rated_Nm": 0.8826,
+   "price_usd": 20,
+   "price_orig": 20,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Feetech-ST-3215-C044-Heavy-Duty-Servo-7-4V-1-191-Gear-Reduction-p-6460.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6460, 'STS3215-C044 (7.4 V)'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "rated_torque_as_stated",
+     "value": 9,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "rated_torque_converted_from_kgf_cm",
+    "out_of_focus"
+   ],
+   "notes": "Enrichment: Seeed US distributor route ($20, cheaper than registry price_usd 99); rated torque from the Seeed description.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "Feetech",
+   "name": "STS3215-C046 (7.4 V)",
+   "gear": "other",
+   "T_rated_Nm": 0.4707,
+   "price_usd": 20,
+   "price_orig": 20,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/Feetech-ST-3215-C046-Standard-Torque-Servo-7-4V-1-147-Gear-Reduction-p-6461.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6461, 'STS3215-C046 (7.4 V)'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "rated_torque_as_stated",
+     "value": 4.8,
+     "unit": "kgf*cm",
+     "basis": "Seeed description",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "rated_torque_converted_from_kgf_cm",
+    "out_of_focus"
+   ],
+   "notes": "Enrichment: Seeed US distributor route ($20, cheaper than registry price_usd 99); rated torque from the Seeed description.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4310-2EC V1.1",
+   "gear": "planetary",
+   "price_usd": 120,
+   "price_orig": 120,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-05-09",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/DIP-Servo-Motor-24V-120RPM-Brushless-98-9mm-4P-L56-W56-H46mm-p-6660.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Seeed Studio listing (product_id 6660, 'Damiao 4310 Actuator Motor, CAN, OpenArm, ROS2, Python, C++ (image dm-j4310-2ec-v1.1)'); not fetched (DNS refused in this session); numbers from the Seeed Typesense catalog snapshot below"
+    },
+    {
+     "url": "https://github.com/duroey/ai-hardware-inspiration/blob/main/catalog/raw/seeed/seeed_servos.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "third-party repo snapshot of Seeed's catalog API (file committed 2026-05-09): name, short_description and USD price per product"
+    }
+   ],
+   "field_src": {
+    "price_usd": 1
+   },
+   "flags": [
+    "price_from_scraped_catalog_snapshot_2026-05-09",
+    "listing_not_fetched",
+    "price_reseller",
+    "enrich_existing_row",
+    "variant_inferred_from_listing_image_name"
+   ],
+   "notes": "Enrichment: Seeed US route $120 (registry 124.99).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J4340-2EC",
+   "gear": "planetary",
+   "price_usd": 124.86,
+   "price_orig": 899,
+   "price_currency_orig": "CNY",
+   "price_route": "taobao",
+   "price_date": "2026-07-31",
+   "qty": 1,
+   "buy": "cn_only",
+   "sources": [
+    {
+     "url": "https://github.com/robotmabel/open_mabel/blob/main/hardware/bom/generated/bom_summary.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "MABEL open humanoid BOM (price_date 31 July 2026), 'taobao' table: model, Taobao search string, list_cny, paid_cny"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "specs_extra": [
+    {
+     "key": "taobao_paid_price",
+     "value": 882.33,
+     "unit": "CNY",
+     "basis": "open_mabel BOM, paid",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-07-31",
+    "cny_converted_at_7.2",
+    "listing_not_fetched",
+    "enrich_existing_row",
+    "route_taobao"
+   ],
+   "notes": "Enrichment: Taobao list price CNY 899 from an open BOM, cheaper than the registry route.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J8009P-2EC",
+   "gear": "planetary",
+   "price_usd": 351.25,
+   "price_orig": 2529,
+   "price_currency_orig": "CNY",
+   "price_route": "taobao",
+   "price_date": "2026-07-31",
+   "qty": 1,
+   "buy": "cn_only",
+   "sources": [
+    {
+     "url": "https://github.com/robotmabel/open_mabel/blob/main/hardware/bom/generated/bom_summary.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "MABEL open humanoid BOM (price_date 31 July 2026), 'taobao' table: model, Taobao search string, list_cny, paid_cny"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "specs_extra": [
+    {
+     "key": "taobao_paid_price",
+     "value": 1899,
+     "unit": "CNY",
+     "basis": "open_mabel BOM, paid",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-07-31",
+    "cny_converted_at_7.2",
+    "listing_not_fetched",
+    "enrich_existing_row",
+    "route_taobao",
+    "variant_check: BOM says 'DM8009P ... V4'"
+   ],
+   "notes": "Enrichment: Taobao list price CNY 2529 from an open BOM, cheaper than the registry route.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "DAMIAO",
+   "name": "DM-J10422P-2EC",
+   "gear": "planetary",
+   "price_usd": 277.64,
+   "price_orig": 1999,
+   "price_currency_orig": "CNY",
+   "price_route": "taobao",
+   "price_date": "2026-07-31",
+   "qty": 1,
+   "buy": "cn_only",
+   "sources": [
+    {
+     "url": "https://github.com/robotmabel/open_mabel/blob/main/hardware/bom/generated/bom_summary.json",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "MABEL open humanoid BOM (price_date 31 July 2026), 'taobao' table: model, Taobao search string, list_cny, paid_cny"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "specs_extra": [],
+   "flags": [
+    "price_from_open_bom",
+    "bom_priced_as_of_2026-07-31",
+    "cny_converted_at_7.2",
+    "listing_not_fetched",
+    "enrich_existing_row",
+    "route_taobao",
+    "price_is_paid_not_list (list not given)",
+    "variant_check: BOM says 'DM10422P torso actuator, hollow-shaft planetary, dual inductive encoder'"
+   ],
+   "notes": "Enrichment: Taobao paid price CNY 1999 from an open BOM, cheaper than the registry route.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "SteadyWin",
+   "name": "GIM4315-8 24 V GDZ468",
+   "gear": "planetary",
+   "I_peak_A": 19.5,
+   "I_basis": "unknown",
+   "Kv_rpm_per_V": 16.875,
+   "power_rated_W": 44.64,
+   "encoder_motor_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/main/datasheets/robstride-steadywin/steadywin_planetary_reduction_motor_selection_table.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "copy of SteadyWin's English joint-motor selection table (sheet 关节电机选型表) in a third-party repo, repo commit 2026-09-07; version date not shown"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0,
+    "Kv_rpm_per_V": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noise",
+     "value": "<60",
+     "unit": "dB",
+     "basis": "table, text",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "enrich_existing_row",
+    "Kv_after_reduction_probably (table 'speed constant')",
+    "encoder_is_driver_board_encoder",
+    "table_version_undated"
+   ],
+   "notes": "Fills I_peak, Kv, rated power and driver encoder bits from the maker selection table column GIM4315-8 / GDZ468.",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  },
+  {
+   "vendor": "SteadyWin",
+   "name": "GIM8115-9 24 V SDC103",
+   "gear": "planetary",
+   "I_peak_A": 24.69,
+   "I_basis": "unknown",
+   "Kv_rpm_per_V": 5.375,
+   "power_rated_W": 189.6,
+   "encoder_motor_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/nathmo/actuatorReview/blob/main/datasheets/robstride-steadywin/steadywin_planetary_reduction_motor_selection_table.xlsx",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "copy of SteadyWin's English joint-motor selection table (sheet 关节电机选型表) in a third-party repo, repo commit 2026-09-07; version date not shown"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0,
+    "Kv_rpm_per_V": 0,
+    "power_rated_W": 0,
+    "encoder_motor_bits": 0
+   },
+   "specs_extra": [
+    {
+     "key": "noise",
+     "value": "<60",
+     "unit": "dB",
+     "basis": "table, text",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "enrich_existing_row",
+    "Kv_after_reduction_probably (table 'speed constant')",
+    "encoder_is_driver_board_encoder",
+    "table_version_undated",
+    "I_peak_stored_as_24.6913 in table, rounded"
+   ],
+   "notes": "Fills I_peak, Kv, rated power and driver encoder bits from the maker table column GIM8115-9, 24 V, driver GDS810(SDC103).",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   }
+  }
+ ]
+}

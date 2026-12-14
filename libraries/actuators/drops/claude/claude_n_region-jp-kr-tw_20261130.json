@@ -1,0 +1,2487 @@
+{
+ "drop": "claude_n_region-jp-kr-tw_20261130",
+ "author": "claude-subagent",
+ "date": "2026-11-30",
+ "note": "Region sweep JP/KR/TW. All numbers via WebSearch snippets (non-GitHub hosts fail DNS in this sandbox); every record flagged snippet_only. Search budget (shared 200/turn) ran out at ~60 queries into this pass.",
+ "searched": [
+  "Harmonic Drive SHA40A rated torque peak torque mass",
+  "HIWIN robot joint actuator integrated module torque",
+  "Oriental Motor DGM85R-AZAK price",
+  "로봇 관절 모듈 중공형 액추에이터 토크 kg 출시",
+  "TECO robot joint module system specifications",
+  "NSK actuator for robots peak torque 110 N·m φ80",
+  "에스비비테크 액추에이터 로봇 관절 모듈 사양",
+  "Neuromeka harmonic actuator 초경량 액츄에이터 사양",
+  "Harmonic Drive super flat actuators",
+  "Delta Electronics robot joint module humanoid",
+  "多摩川精機 ロボット関節 アクチュエータ 中空 減速機 一体",
+  "上銀 HIWIN 機器人關節模組 一體化 扭矩 重量",
+  "FLA-11A..FLA-20A maximum torque continuous torque mass",
+  "羅昇 ACTDG45-O 關節模組 規格",
+  "Panasonic トルクセンシング 関節モジュール",
+  "Harmonic Drive SHA-40A-51 SHA-SG",
+  "catalog.orientalmotor.com DGII DGM60 DGM85R DGM130R DGM200R",
+  "DGM130R-AZAK web price",
+  "DGM60-AZAK web price",
+  "DGB85R-AZAK DGB130R-AZAK",
+  "DGM200R-AZAC price",
+  "Neuromeka NEW CORE70 specs",
+  "삼현 로봇 액추에이터 휴머노이드 관절 모듈 사양",
+  "Angel Robotics phact actuator",
+  "ASPINA smart actuator CBA series",
+  "sgmechatronics SAM10 price",
+  "Rainbow Robotics actuator module",
+  "WIRobotics actuator",
+  "SPG SPN079V010-7",
+  "SAM10 18.75 580 g",
+  "Hiwin DRA rated torque",
+  "Nidec Drive Technology robot joint actuator FLEXWAVE 2026",
+  "ニデック ロボット 関節 アクチュエータ 一体 2026",
+  "NSK ロータリーアクチュエータ 定格トルク 減速比",
+  "nskeurope 1_rotally.pdf",
+  "ロボット関節ユニット 発売 中空 協働ロボット向け",
+  "関節アクチュエータ ヒューマノイド 国産 ピークトルク 質量 2026",
+  "機器人關節模組 台灣 廠商 2026 自動化展",
+  "로봇 관절 액추에이터 국산 출시 정격토크 2026",
+  "Nikon C3 eMotion specifications",
+  "Nikon IAU-60 IAU-200 mass diameter",
+  "ニコン インテリジェントアクチュエータユニット 仕様",
+  "LG AXIUM actuator specs 악시움",
+  "패러데이다이나믹스 액추에이터",
+  "富田電機 機器人關節模組 規格",
+  "HIWIN rotary actuator humanoid exoskeleton DATORKER 2025",
+  "上銀 旋轉致動器 人形機器人 外骨骼",
+  "Harmonic Drive RSF-11B RSF-17A RSF-20B",
+  "Harmonic Drive FHA-32C FHA-40C FHA-25C-100",
+  "Tamagawa Seiki hollow actuator robot joint",
+  "Neuromeka CORE100 CORE200 peak torque",
+  "Sumitomo Drive TUAKA specifications",
+  "住友重機械 TUAKA",
+  "TUAKA 2025 brochure torque table",
+  "catalog.synapticon.com TUAKA price",
+  "Nidec WPM price rated torque",
+  "台灣 關節模組 東元 台達 全球傳動 直得 銀泰 富田",
+  "SBB Tech actuator lineup",
+  "Tsubaki/Kyocera/Yaskawa/Kawasaki robot joint actuator",
+  "東元 TECO 關節模組 規格 TJM",
+  "TECO TJM M1-140",
+  "TECO CJM-M1 specification",
+  "TECO CJM-S1 specification"
+ ],
+ "blocked": [
+  "https://www.teco.com.tw/en-us/products/robot-joint-module-system/: DNS ENOTFOUND (sandbox egress)",
+  "https://www.nsk.com/tools-resources/research-and-development/technical-review/2026/actuators-for-robots/: DNS ENOTFOUND (sandbox egress)",
+  "https://rainbowrobotics.github.io/rby1-dev/docs/introduction/hw/mechanical-part.html: DNS ENOTFOUND (sandbox egress)",
+  "https://sgmechatronics.mycafe24.com/en/products/kit/sam10.php: DNS ENOTFOUND (sandbox egress)",
+  "WebSearch: shared per-turn budget (200 calls) exhausted mid-pass; queries for Tokyo Robotics, JP QDD makers, Dynamixel-Y new sizes, Kondo KRS-6000 series not run"
+ ],
+ "leads": [
+  {
+   "name": "TECO TJM Series (5 sizes, rated 17–361 N·m, peak ≤484 N·m, lightest 0.7 kg; M1-140 Taiwan Excellence gold)",
+   "url": "https://technews.tw/2026/07/15/tjm-series/",
+   "why_not_ingested": "only series ranges in snippets; no per-model table"
+  },
+  {
+   "name": "Samhyun AXLON humanoid actuators (12-model lineup, AXLON-O QDD)",
+   "url": "https://www.ddaily.co.kr/page/view/2026070818231689447",
+   "why_not_ingested": "no torque/mass numbers published in indexed articles"
+  },
+  {
+   "name": "LG Electronics AXIUM robot actuators (9-model lineup, Changwon mass production)",
+   "url": "https://www.lg.com/global/business/compressor-motor/robot-actuator/",
+   "why_not_ingested": "no numeric specs found"
+  },
+  {
+   "name": "Faraday Dynamics (KR) humanoid actuator lineup",
+   "url": "https://www.smarttoday.co.kr/ko-kr/articles/113777",
+   "why_not_ingested": "no specs found"
+  },
+  {
+   "name": "Fukuta Electric (富田電機, TW) robot joint motor 'motor+gear+controller' (peak 120–200 N·m, ~2.1 kg) and 2026 arm joint module",
+   "url": "https://www.cna.com.tw/news/afe/202608060159.aspx",
+   "why_not_ingested": "snippet truncated mid-spec; model names unknown"
+  },
+  {
+   "name": "Neuromeka harmonic-type ultralight actuator (RoboWorld 2025, mass production Dec 2025) and NEW CORE70/100/200 specs",
+   "url": "https://www.finance-scope.com/article/view/scp202510310007",
+   "why_not_ingested": "neuromeka.com specs are images; no numbers in snippets"
+  },
+  {
+   "name": "Panasonic torque-sensing joint module (iREX 2023 reference exhibit, 1/200–1/300 reducer, hollow)",
+   "url": "https://tech.panasonic.com/jp/robot/file/irex2023/6_robot_arm.pdf",
+   "why_not_ingested": "prototype, no torque/mass numbers"
+  },
+  {
+   "name": "HIGEN RNM Human-Friendly Actuator Platform (6 standardized designs 60–348 N·m, CES 2027)",
+   "url": "https://www.webull.com/news/15497459285566464",
+   "why_not_ingested": "HFA rows already in base; check whether the 6 'platform' SKUs differ"
+  },
+  {
+   "name": "Sumitomo TUAKA 80:1 variants (rated 22 / 63 N·m) and per-frame masses",
+   "url": "https://www.sumitomodrive.com/sites/default/files/2024-01/tuaka-bro-en-991481-01-2024.pdf",
+   "why_not_ingested": "peak torque and mass-to-size mapping not visible in snippets"
+  },
+  {
+   "name": "Nikon IAU datasheet ver1.4 (mass/OD/ratio of IAU-60/IAU-200)",
+   "url": "https://digital-sol.nikon.com/assets/pdf/intelligent-actuator-unit.pdf",
+   "why_not_ingested": "host not reachable; snippet table garbled"
+  },
+  {
+   "name": "HIWIN DRA series rated torque table and HIWIN humanoid rotary actuator (Automation Taipei 2025)",
+   "url": "https://www.hiwin.co.jp/product/dt-dra/",
+   "why_not_ingested": "catalog PDF not readable via snippets"
+  },
+  {
+   "name": "Harmonic Drive SHA-SG/SHA-CG size 40/45/58/65 and FLA FB mass table",
+   "url": "https://www.harmonicdrive.net/products/rotary-actuators/hollow-shaft-servo-actuators/sha-sg",
+   "why_not_ingested": "torque rows for 40A+ not in snippets; out of focus (9.9–37.5 kg)"
+  },
+  {
+   "name": "Oriental Motor DGB belt-type hollow rotary actuators (DGB85/DGB130 AZ DC)",
+   "url": "https://catalog.orientalmotor.com/printitems/dgb-dc-input-absolute-hollow-rotary-actuators/dgb85-hollow-rotary-actuators-az-dc",
+   "why_not_ingested": "price/torque fields blank in snippet"
+  },
+  {
+   "name": "Delta Electronics integrated humanoid joint modules (own line besides NSK collaboration)",
+   "url": "https://taiwannews.com.tw/en/news/6424957",
+   "why_not_ingested": "no specs"
+  },
+  {
+   "name": "SBB Tech (KR) actuator 'joint platform' (Cheonan actuator plant)",
+   "url": "https://hellot.net/mobile/article.html?no=110762",
+   "why_not_ingested": "no product names or numbers"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "region-jp-kr-tw",
+   "queries": [
+    "see searched (62 queries, JP/KR/zh-TW/EN)"
+   ],
+   "pages_read": 62,
+   "new_records": 43,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Tool-limited: every maker site failed DNS, all data from search snippets; shared WebSearch budget exhausted before Tokyo Robotics / JP QDD startups / Kondo KRS-6000 / Dynamixel-Y new sizes / Yaskawa / Kawasaki / Tsubaki / Kyocera / TBI / Chieftek were searched. New makers found: NSK, Nikon, Sumitomo (TUAKA), TECO, Angel Robotics, Ace Pillar. Open: TECO TJM, Samhyun AXLON, LG AXIUM, Faraday Dynamics, Fukuta, Neuromeka NEW CORE specs."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "NSK",
+   "name": "Rotary actuator for humanoid joints (NSK x Delta, φ80 × L79)",
+   "country": "JP",
+   "gear": "strain_wave",
+   "vendor_local": "日本精工",
+   "T_peak_Nm": 110,
+   "OD_mm": 80,
+   "L_mm": 79,
+   "mass_g": 900,
+   "bore_mm": 18,
+   "hollow": true,
+   "comm": "EtherCAT / CAN",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "ethercat",
+    "can"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.nsk.com/tools-resources/research-and-development/technical-review/2026/actuators-for-robots/",
+     "kind": "paper",
+     "accessed": "2026-11-30",
+     "note": "NSK Technical Review 2026, via search snippet"
+    },
+    {
+     "url": "https://www.nskeurope.com/content/dam/nsk/jp/ja/virtualexpo/robot/pdf/1_rotally.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "NSK virtual-expo reference-exhibit sheet (JP), via search snippet"
+    },
+    {
+     "url": "https://www.nsk.com/jp-ja/company/news/2025/robotics-actuators/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "NSK news release 2025-11, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 1,
+    "bore_mm": 1,
+    "hollow": 1,
+    "comm": 1,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "prototype_not_for_sale",
+    "market_launch_planned_2028",
+    "peak_is_repetitive_peak",
+    "conflict:mass_review_says_<=1.0kg_brochure_says_0.9kg",
+    "ratio_unpublished",
+    "T_rated_unpublished"
+   ],
+   "notes": "Co-developed with Delta Electronics (frameless motor, encoder, >97 % efficient integrated controller); NSK bearings and a Harmonic Drive Systems strain-wave reducer. Review: repetitive peak 110 N·m, ~110 N·m/kg, φ80 × L79 mm, ≤1.0 kg; brochure: 0.9 kg, hollow φ18, several fields T.B.D. Samples to customers; launch 2028. Smaller and larger sizes planned.",
+   "specs_extra": [
+    {
+     "key": "torque_to_mass_vendor",
+     "value": 110,
+     "unit": "N·m/kg",
+     "basis": "vendor-stated, approximate",
+     "src": 0
+    },
+    {
+     "key": "controller_efficiency_min",
+     "value": 97,
+     "unit": "%",
+     "basis": "Delta controller conversion efficiency",
+     "src": 0
+    }
+   ],
+   "id": "nsk_rotary_actuator_for_humanoid_joints_nsk_x_delta_80_l79"
+  },
+  {
+   "vendor": "Nikon",
+   "name": "C3 eMotion IAU-30",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "ニコン",
+   "T_peak_Nm": 30,
+   "T_rated_Nm": 10,
+   "speed_rated_rpm": 30,
+   "OD_mm": 70,
+   "L_mm": 161.1,
+   "mass_g": 1600,
+   "brake": true,
+   "temp_ambient_max_C": 40,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.nikon.com/news/2022/0303_encoder_01.htm",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon press release 2022-03-03 (IAU-30, IAU-300 specs), via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "brake": 0,
+    "temp_ambient_max_C": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "ratio_unpublished",
+    "price_rfq"
+   ],
+   "notes": "Compact type added 2022. C3 eMotion intelligent actuator unit: motor, reducer, driver, brake, dual absolute encoders (input and output) in one package; torque detection accuracy ±10 % F.S.; encoder accuracy ±15 arcsec max; 0–40 °C ambient.",
+   "id": "nikon_c3_emotion_iau_30"
+  },
+  {
+   "vendor": "Nikon",
+   "name": "C3 eMotion IAU-60",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "ニコン",
+   "T_peak_Nm": 55,
+   "T_rated_Nm": 55,
+   "voltage_V": 48,
+   "brake": true,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.nikon.com/news/2019/1211_encoder_01.htm",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon press release 2019-12-11 (IAU-60, IAU-200 specs), via search snippet"
+    },
+    {
+     "url": "https://digital-sol.nikon.com/assets/pdf/intelligent-actuator-unit.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon IAU datasheet ver1.4, via search snippet (table garbled)"
+    },
+    {
+     "url": "https://www.nikon.com/about/technology/rd/pdf/nrr_vol3_2021_04_e.pdf",
+     "kind": "paper",
+     "accessed": "2026-11-30",
+     "note": "Nikon Research Report Vol.3 2021, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "brake": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "ratio_unpublished",
+    "conflict:T_rated_press_release_55_vs_research_report_possibly_30",
+    "peak_equals_rated_as_published"
+   ],
+   "notes": "Released April 2020. Torque detection range ±55 N·m (datasheet). C3 eMotion intelligent actuator unit: motor, reducer, driver, brake, dual absolute encoders (input and output) in one package; torque detection accuracy ±10 % F.S.; encoder accuracy ±15 arcsec max; 0–40 °C ambient.",
+   "id": "nikon_c3_emotion_iau_60"
+  },
+  {
+   "vendor": "Nikon",
+   "name": "C3 eMotion IAU-200",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "ニコン",
+   "T_peak_Nm": 200,
+   "T_rated_Nm": 95,
+   "voltage_V": 48,
+   "brake": true,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.nikon.com/news/2019/1211_encoder_01.htm",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon press release 2019-12-11 (IAU-60, IAU-200 specs), via search snippet"
+    },
+    {
+     "url": "https://digital-sol.nikon.com/assets/pdf/intelligent-actuator-unit.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon IAU datasheet ver1.4, via search snippet (table garbled)"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "brake": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "ratio_unpublished",
+    "out_of_focus_size_unknown"
+   ],
+   "notes": "Released April 2020. Torque detection range ±200 N·m (datasheet). C3 eMotion intelligent actuator unit: motor, reducer, driver, brake, dual absolute encoders (input and output) in one package; torque detection accuracy ±10 % F.S.; encoder accuracy ±15 arcsec max; 0–40 °C ambient.",
+   "id": "nikon_c3_emotion_iau_200"
+  },
+  {
+   "vendor": "Nikon",
+   "name": "C3 eMotion IAU-300",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "ニコン",
+   "T_peak_Nm": 400,
+   "T_rated_Nm": 130,
+   "speed_rated_rpm": 15,
+   "OD_mm": 142,
+   "L_mm": 185,
+   "mass_g": 8900,
+   "hollow": true,
+   "brake": true,
+   "temp_ambient_max_C": 40,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.nikon.com/news/2022/0303_encoder_01.htm",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nikon press release 2022-03-03 (IAU-30, IAU-300 specs), via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "hollow": 0,
+    "brake": 0,
+    "temp_ambient_max_C": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "ratio_unpublished",
+    "out_of_focus"
+   ],
+   "notes": "Large hollow, high-torque type added 2022. C3 eMotion intelligent actuator unit: motor, reducer, driver, brake, dual absolute encoders (input and output) in one package; torque detection accuracy ±10 % F.S.; encoder accuracy ±15 arcsec max; 0–40 °C ambient.",
+   "id": "nikon_c3_emotion_iau_300"
+  },
+  {
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "TUAKA size 103 i=50",
+   "country": "JP",
+   "gear": "cycloid",
+   "vendor_local": "住友重機械工業 (Sumitomo Cyclo Drive Germany)",
+   "ratio": 50,
+   "T_rated_Nm": 16,
+   "T_peak_Nm": 34,
+   "hollow": true,
+   "brake": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/en-gb/documentation/tuaka-documentation/components/torque-sensor",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Sumitomo TUAKA documentation page with size/ratio torque table, via search snippet"
+    },
+    {
+     "url": "https://assets.sumitomodrive.com/cdn/ff/t2nGwUwAcu5kLiGnWOOBBJ_ZS2blF3NdB5oqawhnGkg/1750932093/public/2025-06/991540_bro_en_06-2025_tuaka-brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 991540 (05/2025), via search snippet"
+    },
+    {
+     "url": "https://www.sumitomodrive.com/sites/default/files/2024-01/tuaka-bro-en-991481-01-2024.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 2024, via search snippet"
+    },
+    {
+     "url": "https://catalog.synapticon.com/shop/category/integrated-motion-control/sumitomo-tuaka-actuators-1282",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Synapticon catalog: RFQ, price placeholder 0.00 EUR"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "hollow": 1,
+    "brake": 1
+   },
+   "flags": [
+    "snippet_only",
+    "peak_duration_unknown",
+    "made_in_DE_likely_Sumitomo_Cyclo_Drive_Germany",
+    "eu_site_coming_soon_us_site_available",
+    "mass_and_OD_not_mapped_to_size"
+   ],
+   "notes": "TUAKA = ECY cycloid-type precision gear + servo motor, hollow shaft, single or dual encoder, brake; variants Active (gear+motor), Servo (+encoder), Drive (+SBC/STO safety drive). Rated torque at n1 = 2000 rpm. 2024 brochure lists gear ODs Ø74 and Ø95 and a JP summary of the 2025 brochure gives masses ~1450–1550 g and ~3000–3200 g for the two frames; size-to-OD/mass mapping not confirmed per row, so left null. An 80:1 ratio (rated 22 / 63 N·m) also appears in the 2024 brochure but its peak torque was not seen.",
+   "id": "sumitomo_tuaka_size_103_i_50"
+  },
+  {
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "TUAKA size 103 i=100",
+   "country": "JP",
+   "gear": "cycloid",
+   "vendor_local": "住友重機械工業 (Sumitomo Cyclo Drive Germany)",
+   "ratio": 100,
+   "T_rated_Nm": 24,
+   "T_peak_Nm": 54,
+   "hollow": true,
+   "brake": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/en-gb/documentation/tuaka-documentation/components/torque-sensor",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Sumitomo TUAKA documentation page with size/ratio torque table, via search snippet"
+    },
+    {
+     "url": "https://assets.sumitomodrive.com/cdn/ff/t2nGwUwAcu5kLiGnWOOBBJ_ZS2blF3NdB5oqawhnGkg/1750932093/public/2025-06/991540_bro_en_06-2025_tuaka-brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 991540 (05/2025), via search snippet"
+    },
+    {
+     "url": "https://www.sumitomodrive.com/sites/default/files/2024-01/tuaka-bro-en-991481-01-2024.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 2024, via search snippet"
+    },
+    {
+     "url": "https://catalog.synapticon.com/shop/category/integrated-motion-control/sumitomo-tuaka-actuators-1282",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Synapticon catalog: RFQ, price placeholder 0.00 EUR"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "hollow": 1,
+    "brake": 1
+   },
+   "flags": [
+    "snippet_only",
+    "peak_duration_unknown",
+    "made_in_DE_likely_Sumitomo_Cyclo_Drive_Germany",
+    "eu_site_coming_soon_us_site_available",
+    "mass_and_OD_not_mapped_to_size"
+   ],
+   "notes": "TUAKA = ECY cycloid-type precision gear + servo motor, hollow shaft, single or dual encoder, brake; variants Active (gear+motor), Servo (+encoder), Drive (+SBC/STO safety drive). Rated torque at n1 = 2000 rpm. 2024 brochure lists gear ODs Ø74 and Ø95 and a JP summary of the 2025 brochure gives masses ~1450–1550 g and ~3000–3200 g for the two frames; size-to-OD/mass mapping not confirmed per row, so left null. An 80:1 ratio (rated 22 / 63 N·m) also appears in the 2024 brochure but its peak torque was not seen.",
+   "id": "sumitomo_tuaka_size_103_i_100"
+  },
+  {
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "TUAKA size 107 i=50",
+   "country": "JP",
+   "gear": "cycloid",
+   "vendor_local": "住友重機械工業 (Sumitomo Cyclo Drive Germany)",
+   "ratio": 50,
+   "T_rated_Nm": 39,
+   "T_peak_Nm": 98,
+   "hollow": true,
+   "brake": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/en-gb/documentation/tuaka-documentation/components/torque-sensor",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Sumitomo TUAKA documentation page with size/ratio torque table, via search snippet"
+    },
+    {
+     "url": "https://assets.sumitomodrive.com/cdn/ff/t2nGwUwAcu5kLiGnWOOBBJ_ZS2blF3NdB5oqawhnGkg/1750932093/public/2025-06/991540_bro_en_06-2025_tuaka-brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 991540 (05/2025), via search snippet"
+    },
+    {
+     "url": "https://www.sumitomodrive.com/sites/default/files/2024-01/tuaka-bro-en-991481-01-2024.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 2024, via search snippet"
+    },
+    {
+     "url": "https://catalog.synapticon.com/shop/category/integrated-motion-control/sumitomo-tuaka-actuators-1282",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Synapticon catalog: RFQ, price placeholder 0.00 EUR"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "hollow": 1,
+    "brake": 1
+   },
+   "flags": [
+    "snippet_only",
+    "peak_duration_unknown",
+    "made_in_DE_likely_Sumitomo_Cyclo_Drive_Germany",
+    "eu_site_coming_soon_us_site_available",
+    "mass_and_OD_not_mapped_to_size"
+   ],
+   "notes": "TUAKA = ECY cycloid-type precision gear + servo motor, hollow shaft, single or dual encoder, brake; variants Active (gear+motor), Servo (+encoder), Drive (+SBC/STO safety drive). Rated torque at n1 = 2000 rpm. 2024 brochure lists gear ODs Ø74 and Ø95 and a JP summary of the 2025 brochure gives masses ~1450–1550 g and ~3000–3200 g for the two frames; size-to-OD/mass mapping not confirmed per row, so left null. An 80:1 ratio (rated 22 / 63 N·m) also appears in the 2024 brochure but its peak torque was not seen.",
+   "id": "sumitomo_tuaka_size_107_i_50"
+  },
+  {
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "TUAKA size 107 i=100",
+   "country": "JP",
+   "gear": "cycloid",
+   "vendor_local": "住友重機械工業 (Sumitomo Cyclo Drive Germany)",
+   "ratio": 100,
+   "T_rated_Nm": 67,
+   "T_peak_Nm": 157,
+   "hollow": true,
+   "brake": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/en-gb/documentation/tuaka-documentation/components/torque-sensor",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Sumitomo TUAKA documentation page with size/ratio torque table, via search snippet"
+    },
+    {
+     "url": "https://assets.sumitomodrive.com/cdn/ff/t2nGwUwAcu5kLiGnWOOBBJ_ZS2blF3NdB5oqawhnGkg/1750932093/public/2025-06/991540_bro_en_06-2025_tuaka-brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 991540 (05/2025), via search snippet"
+    },
+    {
+     "url": "https://www.sumitomodrive.com/sites/default/files/2024-01/tuaka-bro-en-991481-01-2024.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TUAKA brochure 2024, via search snippet"
+    },
+    {
+     "url": "https://catalog.synapticon.com/shop/category/integrated-motion-control/sumitomo-tuaka-actuators-1282",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Synapticon catalog: RFQ, price placeholder 0.00 EUR"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "hollow": 1,
+    "brake": 1
+   },
+   "flags": [
+    "snippet_only",
+    "peak_duration_unknown",
+    "made_in_DE_likely_Sumitomo_Cyclo_Drive_Germany",
+    "eu_site_coming_soon_us_site_available",
+    "mass_and_OD_not_mapped_to_size"
+   ],
+   "notes": "TUAKA = ECY cycloid-type precision gear + servo motor, hollow shaft, single or dual encoder, brake; variants Active (gear+motor), Servo (+encoder), Drive (+SBC/STO safety drive). Rated torque at n1 = 2000 rpm. 2024 brochure lists gear ODs Ø74 and Ø95 and a JP summary of the 2025 brochure gives masses ~1450–1550 g and ~3000–3200 g for the two frames; size-to-OD/mass mapping not confirmed per row, so left null. An 80:1 ratio (rated 22 / 63 N·m) also appears in the 2024 brochure but its peak torque was not seen.",
+   "id": "sumitomo_tuaka_size_107_i_100"
+  },
+  {
+   "vendor": "TECO",
+   "name": "CJM-S1",
+   "country": "TW",
+   "gear": "other",
+   "vendor_local": "東元電機",
+   "T_rated_Nm": 16.0,
+   "T_peak_Nm": 32.0,
+   "speed_rated_rpm": 35.0,
+   "speed_max_rpm": 43.8,
+   "voltage_V": 48,
+   "I_rated_A": 2.3,
+   "I_peak_A": 4.7,
+   "I_basis": "rms",
+   "encoder_out_bits": 19,
+   "comm": "EtherCAT",
+   "integration": [
+    "driver",
+    "ethercat"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://industrialproducts.teco.com.tw/en/Products/Industrial Automation/TECO+Collaborative-robot+Joint+Module/CJM-S1",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TECO product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "encoder_out_bits": 0,
+    "comm": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "encoder_side_not_stated",
+    "mass_unpublished"
+   ],
+   "notes": "Collaborative-robot joint module for 3 kg payload arms. Peak = 'instantaneous maximum torque'. TECO Taiwan Excellence page mentions a 1.41 kg minimum joint module, model not stated. 19-bit absolute encoder; side not stated, put in encoder_out_bits provisionally.",
+   "id": "teco_cjm_s1"
+  },
+  {
+   "vendor": "TECO",
+   "name": "CJM-M1",
+   "country": "TW",
+   "gear": "other",
+   "vendor_local": "東元電機",
+   "T_rated_Nm": 60.1,
+   "T_peak_Nm": 120.1,
+   "voltage_V": 48,
+   "I_rated_A": 7.1,
+   "I_peak_A": 14.1,
+   "integration": [
+    "driver"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://industrialproducts.teco.com.tw/en/Products/Industrial Automation/TECO+Collaborative-robot+Joint+Module/CJM-M1",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "TECO product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "integration": 0
+   },
+   "flags": [
+    "snippet_only",
+    "gear_type_not_stated",
+    "mass_unpublished",
+    "speed_field_truncated_in_snippet"
+   ],
+   "notes": "Collaborative-robot joint module for 5 kg payload arms; DC 48 V ±10 %; currents in Arms.",
+   "I_basis": "rms",
+   "id": "teco_cjm_m1"
+  },
+  {
+   "vendor": "Angel Robotics",
+   "name": "angel KIT SAM10 smart actuator",
+   "country": "KR",
+   "gear": "planetary",
+   "vendor_local": "엔젤로보틱스",
+   "T_peak_Nm": 20,
+   "T_rated_Nm": 9.8,
+   "ratio": 18.75,
+   "mass_g": 580,
+   "power_rated_W": 100,
+   "power_peak_W": 200,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://sgmechatronics.mycafe24.com/en/products/kit/sam10.php",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "SG Mechatronics (KR reseller) product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "ratio": 0,
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "power_peak_W": 0
+   },
+   "flags": [
+    "snippet_only",
+    "reseller_page",
+    "gear_planetary_plus_spur",
+    "conflict:stall_torque_shown_as_(25)_ambiguous",
+    "power_values_min50_typ100_max200"
+   ],
+   "notes": "Compact actuator module with built-in planetary + spur reducer and 200 W frameless motor, low-impedance design for force control. Motor power table: 50 W min / 100 W typ / 200 W max (typ put in power_rated_W, max in power_peak_W). No price found.",
+   "specs_extra": [
+    {
+     "key": "stall_torque_ambiguous",
+     "value": 25,
+     "unit": "N·m",
+     "basis": "shown as '(25) Nm' on reseller page",
+     "src": 0
+    }
+   ],
+   "id": "angel_angel_kit_sam10_smart_actuator"
+  },
+  {
+   "vendor": "Oriental Motor",
+   "name": "DGM60-AZAK",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "オリエンタルモーター",
+   "T_rated_Nm": 0.9,
+   "speed_max_rpm": 200,
+   "voltage_V": 24,
+   "OD_mm": 60,
+   "hollow": true,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_usd": 1183,
+   "price_orig": 1183,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/printitems/dgii-dc-input-absolute-hollow-rotary-actuators/dg60-hollow-rotary-actuators-az-dc",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor USA catalog, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "hollow": 0,
+    "integration": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "snippet_only",
+    "permissible_torque_as_rated",
+    "driver_sold_separately",
+    "square_frame_60mm",
+    "conflict:price_1183_vs_1717_on_another_OM_listing",
+    "no_cross_roller_bearing_variant"
+   ],
+   "notes": "DGII hollow rotary actuator (alphaSTEP AZ stepper + proprietary hollow gear, cross-roller output bearing on R types); driver sold separately (AZD-K/AZD-KD/AZD-KX for DC). 'Permissible torque' copied to T_rated_Nm. Indexing-table class rather than a robot joint; kept for the cost lens. Permissible torque 7.9 lb-in (0.9 N·m); permissible speed 1200°/s (200 r/min); 24 VDC. Sibling DGM60R-AZAK (cross-roller) web price USD 1,525 on the same catalog.",
+   "id": "oriental_dgm60_azak"
+  },
+  {
+   "vendor": "Oriental Motor",
+   "name": "DGM85R-AZAK",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "オリエンタルモーター",
+   "T_rated_Nm": 4.5,
+   "speed_max_rpm": 200,
+   "OD_mm": 85,
+   "hollow": true,
+   "brake": false,
+   "load_axial_N": 500,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_usd": 2120,
+   "price_orig": 2120,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/printitems/dgii-dc-input-absolute-hollow-rotary-actuators/dg85-hollow-rotary-actuators-az-dc",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor USA catalog, web price, via search snippet"
+    },
+    {
+     "url": "https://www.orientalmotor.co.in/in/tech/calculation/sizing-actuator09",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor DGII selection page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "OD_mm": 0,
+    "hollow": 0,
+    "brake": 0,
+    "load_axial_N": 1,
+    "integration": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "snippet_only",
+    "permissible_torque_as_rated",
+    "driver_sold_separately",
+    "square_frame_85mm"
+   ],
+   "notes": "DGII hollow rotary actuator (alphaSTEP AZ stepper + proprietary hollow gear, cross-roller output bearing on R types); driver sold separately (AZD-K/AZD-KD/AZD-KX for DC). 'Permissible torque' copied to T_rated_Nm. Indexing-table class rather than a robot joint; kept for the cost lens. Permissible torque 39.80 lb-in (4.5 N·m); max holding torque 23.90 lb-in (2.7 N·m); 1200°/s (200 r/min). Brake variant DGM85R-AZMK USD 2,311; bundle with AZD-KD USD 2,654 (legacy page).",
+   "specs_extra": [
+    {
+     "key": "max_holding_torque",
+     "value": 2.7,
+     "unit": "N·m",
+     "basis": "power-off holding, catalog",
+     "src": 0
+    }
+   ],
+   "id": "oriental_dgm85r_azak"
+  },
+  {
+   "vendor": "Oriental Motor",
+   "name": "DGM130R-AZAK",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "オリエンタルモーター",
+   "T_rated_Nm": 12,
+   "speed_max_rpm": 150,
+   "OD_mm": 130,
+   "hollow": true,
+   "brake": false,
+   "load_axial_N": 2000,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_usd": 2393,
+   "price_orig": 2393,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/viewitems/dgii-dc-input-absolute-hollow-rotary-actuators/dg130-hollow-rotary-actuators-az-dc",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor USA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.orientalmotor.co.in/in/tech/calculation/sizing-actuator09",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor DGII selection page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "OD_mm": 0,
+    "hollow": 0,
+    "brake": 0,
+    "load_axial_N": 1,
+    "integration": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "snippet_only",
+    "permissible_torque_as_rated",
+    "driver_sold_separately",
+    "square_frame_130mm",
+    "conflict:speed_150rpm_current_vs_200rpm_older_listings"
+   ],
+   "notes": "DGII hollow rotary actuator (alphaSTEP AZ stepper + proprietary hollow gear, cross-roller output bearing on R types); driver sold separately (AZD-K/AZD-KD/AZD-KX for DC). 'Permissible torque' copied to T_rated_Nm. Indexing-table class rather than a robot joint; kept for the cost lens. Permissible torque 106.20 lb-in (12 N·m); 900°/s (150 r/min) current catalog. Bundle with AZD-KD USD 2,927 (legacy).",
+   "id": "oriental_dgm130r_azak"
+  },
+  {
+   "vendor": "Oriental Motor",
+   "name": "DGM200R-AZAC",
+   "country": "JP",
+   "gear": "other",
+   "vendor_local": "オリエンタルモーター",
+   "T_rated_Nm": 50,
+   "ratio": 18,
+   "speed_max_rpm": 110,
+   "OD_mm": 200,
+   "hollow": true,
+   "brake": false,
+   "load_axial_N": 4000,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_usd": 2858,
+   "price_orig": 2858,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/dgii-200mm-closed-loop-absolute-rotary-actuators/dg200r-azac",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor USA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.orientalmotor.co.in/in/tech/calculation/sizing-actuator09",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Oriental Motor DGII selection page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "ratio": 0,
+    "speed_max_rpm": 0,
+    "OD_mm": 0,
+    "hollow": 0,
+    "brake": 0,
+    "load_axial_N": 1,
+    "integration": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "snippet_only",
+    "permissible_torque_as_rated",
+    "ac_input",
+    "driver_sold_separately",
+    "square_frame_200mm",
+    "conflict:price_2858_actuator_vs_3569_with_AZD_driver",
+    "out_of_focus"
+   ],
+   "notes": "DGII hollow rotary actuator (alphaSTEP AZ stepper + proprietary hollow gear, cross-roller output bearing on R types); driver sold separately (AZD-K/AZD-KD/AZD-KX for DC). 'Permissible torque' copied to T_rated_Nm. Indexing-table class rather than a robot joint; kept for the cost lens. AC-input type. Permissible torque 442.54 lb-in (50 N·m); max holding torque 318.63 lb-in (36 N·m); 660°/s (110 r/min); 18:1. USD 2,858 actuator-only listing; USD 3,569 as DGM200R-AZAC/AZD-AD set.",
+   "specs_extra": [
+    {
+     "key": "max_holding_torque",
+     "value": 36,
+     "unit": "N·m",
+     "basis": "catalog",
+     "src": 0
+    }
+   ],
+   "id": "oriental_dgm200r_azac"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-50 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 6.7,
+   "T_rated_Nm": 1.7,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_11a_50_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-100 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 11,
+   "T_rated_Nm": 2.4,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_11a_100_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-50 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 11.2,
+   "T_rated_Nm": 2.6,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_14a_50_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-100 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 18.2,
+   "T_rated_Nm": 3.8,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_14a_100_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-50 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 23,
+   "T_rated_Nm": 7.9,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_17a_50_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-100 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 34,
+   "T_rated_Nm": 11.4,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_17a_100_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-20A-50 (FB)",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 33,
+   "T_rated_Nm": 13,
+   "voltage_V": 48,
+   "integration": [
+    "encoder_motor"
+   ],
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "voltage_V": 0,
+    "integration": 1
+   },
+   "flags": [
+    "snippet_only",
+    "voltage_column_48VDC_per_snippet",
+    "values_described_as_approximate_in_snippet",
+    "mass_unmapped",
+    "ratio_column_uncertain_20A_only_one_FB_column_seen"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated.",
+   "id": "harmonic_fla_20a_50_fb"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-08 (HP)",
+   "country": "US",
+   "gear": "planetary",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 8,
+   "T_peak_Nm": 1.8,
+   "T_rated_Nm": 0.6,
+   "mass_g": 390,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "mass_g": 2
+   },
+   "flags": [
+    "snippet_only",
+    "conflict:mass_390/620/870/1060_vs_420/720/940/1170_in_another_table",
+    "mass_mapped_by_size_order"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated. 24 VDC max/continuous current table (8.7/18.0/26.2/31.4 and 3.0/6.0/10.4/10.7 Arms) seen but column mapping unclear, not entered.",
+   "id": "harmonic_fla_11a_08_hp"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-08 (HP)",
+   "country": "US",
+   "gear": "planetary",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 8,
+   "T_peak_Nm": 3.7,
+   "T_rated_Nm": 1.2,
+   "mass_g": 620,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "mass_g": 2
+   },
+   "flags": [
+    "snippet_only",
+    "conflict:mass_390/620/870/1060_vs_420/720/940/1170_in_another_table",
+    "mass_mapped_by_size_order"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated. 24 VDC max/continuous current table (8.7/18.0/26.2/31.4 and 3.0/6.0/10.4/10.7 Arms) seen but column mapping unclear, not entered.",
+   "id": "harmonic_fla_14a_08_hp"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-09 (HP)",
+   "country": "US",
+   "gear": "planetary",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 9,
+   "T_peak_Nm": 7.3,
+   "T_rated_Nm": 3,
+   "mass_g": 870,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "mass_g": 2
+   },
+   "flags": [
+    "snippet_only",
+    "conflict:mass_390/620/870/1060_vs_420/720/940/1170_in_another_table",
+    "mass_mapped_by_size_order"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated. 24 VDC max/continuous current table (8.7/18.0/26.2/31.4 and 3.0/6.0/10.4/10.7 Arms) seen but column mapping unclear, not entered.",
+   "id": "harmonic_fla_17a_09_hp"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-20A-09 (HP)",
+   "country": "US",
+   "gear": "planetary",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 9,
+   "T_peak_Nm": 12.1,
+   "T_rated_Nm": 4.1,
+   "mass_g": 1060,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/fla_catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA catalog, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/fla",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA product page, via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA manual, via search snippet"
+    },
+    {
+     "url": "https://www.automate.org/news/harmonic-drive-launches-new-super-flat-actuators",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "press release copy"
+    }
+   ],
+   "field_src": {
+    "ratio": 1,
+    "T_peak_Nm": 1,
+    "T_rated_Nm": 1,
+    "mass_g": 2
+   },
+   "flags": [
+    "snippet_only",
+    "conflict:mass_390/620/870/1060_vs_420/720/940/1170_in_another_table",
+    "mass_mapped_by_size_order"
+   ],
+   "notes": "FLA ultra-flat brushless DC actuator (AGV wheels, exoskeletons); 24 VDC and 48 VDC windings. FB = Harmonic Drive strain-wave reducer (50:1, 100:1); HP = Harmonic Planetary (8:1, 9:1). Max torque / allowable continuous torque copied as T_peak / T_rated. 24 VDC max/continuous current table (8.7/18.0/26.2/31.4 and 3.0/6.0/10.4/10.7 Arms) seen but column mapping unclear, not entered.",
+   "id": "harmonic_fla_20a_09_hp"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-11B-30",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 30,
+   "T_peak_Nm": 4.5,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF%20Mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF Mini datasheet, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "snippet_only",
+    "mass_unmapped_0.3/0.5/0.8kg_for_sizes_8/11/14"
+   ],
+   "notes": "RSF mini servo actuator (CSF mini strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_11b_30"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-11B-50",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 8.3,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF%20Mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF Mini datasheet, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "snippet_only",
+    "mass_unmapped_0.3/0.5/0.8kg_for_sizes_8/11/14"
+   ],
+   "notes": "RSF mini servo actuator (CSF mini strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_11b_50"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-11B-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 11,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/RSF%20Mini.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF Mini datasheet, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "snippet_only",
+    "mass_unmapped_0.3/0.5/0.8kg_for_sizes_8/11/14"
+   ],
+   "notes": "RSF mini servo actuator (CSF mini strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_11b_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-17A-50",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_rated_Nm": 9.8,
+   "mass_g": 2100,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "snippet_only",
+    "T_peak_unreadable_in_snippet"
+   ],
+   "notes": "RSF servo actuator (strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_17a_50"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-17A-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_rated_Nm": 20,
+   "mass_g": 2100,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "snippet_only",
+    "T_peak_unreadable_in_snippet"
+   ],
+   "notes": "RSF servo actuator (strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_17a_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-20A-50",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_rated_Nm": 19,
+   "mass_g": 2900,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "snippet_only",
+    "T_peak_unreadable_in_snippet",
+    "mass_from_'next_size_up'_wording"
+   ],
+   "notes": "RSF servo actuator (strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_20a_50"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "RSF-20A-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_rated_Nm": 35,
+   "mass_g": 2900,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/rotary-actuators/actuators-without-hollow-shaft/rsf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RSF product page, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "snippet_only",
+    "T_peak_unreadable_in_snippet",
+    "mass_from_'next_size_up'_wording"
+   ],
+   "notes": "RSF servo actuator (strain wave + AC servo motor, solid shaft).",
+   "id": "harmonic_rsf_20a_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-25C-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 230,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_25c_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-25C-160",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 160,
+   "T_peak_Nm": 260,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_25c_160"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-32C-50",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 281,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_32c_50"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-32C-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 398,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_32c_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-32C-160",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 160,
+   "T_peak_Nm": 453,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_32c_160"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-40C-50",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 50,
+   "T_peak_Nm": 500,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_40c_50"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-40C-100",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 100,
+   "T_peak_Nm": 690,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_40c_100"
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FHA-40C-160",
+   "country": "US",
+   "gear": "strain_wave",
+   "vendor_local": "ハーモニック・ドライブ・システムズ",
+   "ratio": 160,
+   "T_peak_Nm": 820,
+   "voltage_V": 200,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://legacy.harmonicdrive.net/products/actuators/fha-c/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Legacy FHA-C page (200 V), via search snippet"
+    },
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents1/FHA-C-H_Flyer.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FHA-C-H (680 VDC) flyer, via search snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "ratio_column_mapping_from_published_order_17C/25C/32C/40C_x_50/100/160",
+    "out_of_focus",
+    "conflict:FHA-C-H_680VDC_values_differ_slightly"
+   ],
+   "notes": "FHA-C hollow-shaft AC servo actuator, 200 V winding; max torque row '39 57 64 150 230 260 281 398 453 500 690 820' (first three match FHA-17C-50/100/160 already in the base). FHA-C-H 680 VDC: 233 / 398 / 686 N·m at 100:1 for 25C/32C/40C.",
+   "id": "harmonic_fha_40c_160"
+  },
+  {
+   "vendor": "Ace Pillar",
+   "name": "ACTDG45-O",
+   "country": "TW",
+   "gear": "strain_wave",
+   "vendor_local": "羅昇企業",
+   "mass_g": 10000,
+   "power_rated_W": 600,
+   "bore_mm": 52,
+   "hollow": true,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.ctee.com.tw/news/20260806700769-430201",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "Commercial Times news 2026-08-06, via search snippet"
+    },
+    {
+     "url": "https://wantrich.chinatimes.com/news/20260806900138-420101",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "China Times wantrich news, via search snippet"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "bore_mm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "snippet_only",
+    "news_report_not_datasheet",
+    "series_ratios_50/80/100/120",
+    "rated_torque_range_195-468Nm_across_ratios",
+    "out_of_focus"
+   ],
+   "notes": "First in-house robot joint module from 羅昇 (Ace Pillar, 8374), shown at Automation Taipei 2026: high-torque DD motor + dedicated strain-wave reducer + hollow rotary platform; Ø52 mm hollow output; rated output torque 195–468 N·m depending on ratio (50/80/100/120); angular transmission accuracy 1.0 arcmin; 600 W; 10 kg.",
+   "specs_extra": [
+    {
+     "key": "T_rated_range_min",
+     "value": 195,
+     "unit": "N·m",
+     "basis": "series range across ratios",
+     "src": 0
+    },
+    {
+     "key": "T_rated_range_max",
+     "value": 468,
+     "unit": "N·m",
+     "basis": "series range across ratios",
+     "src": 0
+    },
+    {
+     "key": "angular_transmission_accuracy",
+     "value": 1.0,
+     "unit": "arcmin",
+     "basis": "news report",
+     "src": 0
+    }
+   ],
+   "id": "ace_actdg45_o"
+  }
+ ]
+}

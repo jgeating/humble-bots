@@ -1,0 +1,2489 @@
+{
+ "drop": "claude_n_open-boms_20261210",
+ "author": "claude-subagent",
+ "date": "2026-12-10",
+ "searched": [
+  "GitHub code search: 'GO-M8010 rotor inertia', 'robstride rotor_inertia', 'robstride armature reflected_inertia', 'cybergear rotor inertia', 'org:unitreerobotics GO-M8010', 'GO-M8010-6 resistance', 'qdd100 armature', 'hightorque armature', 'HTDW rotor inertia', 'fourier FSA armature', 'mj5208 inertia', 'damiao armature reflected_inertia', 'myactuator armature rotor_inertia', 'cubemars armature rotor_inertia'",
+  "GitHub code search: 'steadywin armature', 'GIM8108 inertia', 'encos armature', 'westwood BEAR actuator inertia', 'ROTOR_INERTIA reflected_inertia mjlab', 'lkmotor MG armature', 'tmotor armature rotor_inertia', 'feetech sts3215 armature', 'dynamixel armature xm430', 'org:Westwood-Robotics resistance', 'mosrac armature'",
+  "GitHub code search (BOMs): '关节电机 path:*.csv', '关节模组 BOM', 'joint motor bom.csv humanoid', 'actuator unit_price humanoid path:*.csv', 'cycloidal actuator price bom', 'harmonic actuator price bom.csv', 'agibot powerflow actuator', 'quadruped actuator bom price path:*.md'",
+  "raw/clone reads: berkeley-humanoids/actuator-control actuators.json (183 rows), Hyperspawn/dropbear-wbc actuators_datasheet_v1.json, wiscohumanoids/robot robot_numbers.yaml, machinekind/humanoid-lab encos_datasheet.yaml, Rhoban/bam params, unitreerobotics/unitree_ros a1/go1/aliengo/go2/h1 URDFs, unitree_mujoco go2.xml, unitree_actuator_sdk, HighTorque-Robotics Pi_Isaaclab/Mini-Pi-Plus_AMP/Panthera-HT_Model BOM xlsx/Panthera-HT_SDK tree, whereispluto/mjlab biped_constants, BDX-R constants, drcl-deploy hector_mini, NicCusinato kbot leg_params, WATonomous wato.py, widemic actuator_specs.yaml, theo-kirby/cadex, OpenLegged/URDF-Studio motor library, robomotic/mujoco-motors, Zhengtianjin go2-supermimic, AntonioLAvila go2_backflip, tonylabs qmini, zj-motor/dynamic-robot-joint-actuators tree (already mined), jgillick spider-bot sysid, MarcDcls mjlab_upkie"
+ ],
+ "blocked": [
+  "https://www.encos.cn/filedownload/3062532: 403 session network policy",
+  "https://cdn.faulhaber.com/...robotic-joints-en.pdf: 403 session network policy",
+  "api.github.com/repos/zj-motor/dynamic-robot-joint-actuators: 403 repo not enabled for this session (read via git clone instead)",
+  "zju-helloworld.github.io: 403 session network policy"
+ ],
+ "leads": [
+  {
+   "name": "ENCOS EC-A10020-P2-24H (hollow)",
+   "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+   "why_not_ingested": "330 N.m, 2210 g, 124x84.5 mm, rotor 4770 g.cm2 (V3.19EAP p.126); probably the hollow twin of registry row EC-A10020-P2-24 (2180 g, 4.762e-4); left as lead to avoid a duplicate until a reviewer confirms they are distinct SKUs"
+  },
+  {
+   "name": "HighTorque HTDW-4530-02-DNE and HTDW-4438-30-CNE (cross-roller)",
+   "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Model/blob/main/3_BOM/BOM_v1.xlsx",
+   "why_not_ingested": "named in HighTorque's own Panthera-HT arm BOM (Taobao links only, login wall); no spec numbers found; WebSearch finds no page for 4530-02-DNE"
+  },
+  {
+   "name": "HighTorque sim armatures ARMATURE_5047 = 0.044277, ARMATURE_6056 = 0.066666 kg.m2",
+   "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_AMP/blob/main/legged_lab/assets/hightorque/hi.py",
+   "why_not_ingested": "vendor-authored but the ratio variant (9/20/36:1) is not named; if 36:1 the rotor would be 3.42e-5 and 5.14e-5 kg.m2"
+  },
+  {
+   "name": "Rhoban BAM sysid for Feetech STS3215 (7.4 V / 12 V), eRob80:50 / eRob80:100, Dynamixel XL320",
+   "url": "https://github.com/Rhoban/bam/tree/main/bam/params",
+   "why_not_ingested": "exact SKU (C001/C044/C046/C018/C047; eRob80H vs 80I, maker ZeroErr vs ARCSEC) not stated; XL320 not checked in registry"
+  },
+  {
+   "name": "kscalelabs/sysid STS3215-12V identified params (3 units)",
+   "url": "https://github.com/kscalelabs/sysid/tree/main/feetech/sts3215-12v",
+   "why_not_ingested": "SKU of the 12 V STS3215 not stated; not read (time)"
+  },
+  {
+   "name": "wiscohumanoids/robot motor_datasheets/*.jpg (MyActuator parameter sheets 2608-2609)",
+   "url": "https://github.com/wiscohumanoids/robot/tree/main/robots/wisco_v1/model",
+   "why_not_ingested": "primary vendor sheet images on GitHub; only the YAML transcription was read; read the images for full X4-10/X4-36/X6-60/X8-150 rows next night"
+  },
+  {
+   "name": "Hyperspawn/dropbear-wbc source PDFs (MyActuator X Series Product Manual 240403, XV3MAN_241227)",
+   "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+   "why_not_ingested": "PDFs live on the team's local disk (H:/), not in the repo"
+  },
+  {
+   "name": "MyActuator EPS-HM-60-15-100-C 'Inertia 0.1 kg.m2' and RMD-X6-P8-8 J_out 0.00068",
+   "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+   "why_not_ingested": "compile itself flags the EPS-HM cell as suspect; the X6-8 J_out does not equal 0.61 kg.cm2 x 8 or x 64; needs the catalog page"
+  },
+  {
+   "name": "Unitree Aliengo rotor link (0.146 kg, Ixx 1.38702e-4) and URDF-Studio 'A1-8010 armature 0.000636383', 'B1-10010 0.0011969'",
+   "url": "https://github.com/OpenLegged/URDF-Studio/blob/main/src/shared/data/defaultMotorLibrary.json",
+   "why_not_ingested": "basis unknown (library mixes rotor and output inertia); Aliengo motor not in registry"
+  },
+  {
+   "name": "BDX-R chirp sysid vs RobStride manual inertia (3x gap)",
+   "url": "https://github.com/BDX-R/BDX-R-MjLab/blob/main/src/bdx_r_mjlab/robots/bdxr/bdxr_constants.py",
+   "why_not_ingested": "recorded as specs_extra; the RobStride manual 'inertia' basis (rotor vs output) is still unconfirmed: NicCusinato/96v-gan-humanoid-drive divides it by N^2 as if output-side"
+  },
+  {
+   "name": "jgillick/spider-bot GIM8108-8 bench gear ratio 8.23 and sysid tool",
+   "url": "https://github.com/jgillick/spider-bot/blob/main/spiderbot/motor/sysid/README.md",
+   "why_not_ingested": "no identified numbers committed in the README"
+  },
+  {
+   "name": "Mosrac U16025, MyActuator -C variants, GIM10015-10-DE, RobStride CAN-FD manuals, Feetech STS3250 variant, XC430-T240BB-T price, OpenArm JPY costs (from 11-27/11-30 drops)",
+   "url": "",
+   "why_not_ingested": "not revisited tonight (budget went to depth)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-boms",
+   "queries": [
+    "GitHub code search: 'GO-M8010 rotor inertia', 'robstride rotor_inertia', 'robstride armature reflected_inertia', 'cybergear rotor inertia', 'org:unitreerobotics GO-M8010', 'GO-M8010-6 resistance', 'qdd100 armature', 'hightorque armature', 'HTDW rotor inertia', 'fourier FSA armature', 'mj5208 inertia', 'damiao armature reflected_inertia', 'myactuator armature rotor_inertia', 'cubemars armature rotor_inertia'",
+    "GitHub code search: 'steadywin armature', 'GIM8108 inertia', 'encos armature', 'westwood BEAR actuator inertia', 'ROTOR_INERTIA reflected_inertia mjlab', 'lkmotor MG armature', 'tmotor armature rotor_inertia', 'feetech sts3215 armature', 'dynamixel armature xm430', 'org:Westwood-Robotics resistance', 'mosrac armature'",
+    "GitHub code search (BOMs): '关节电机 path:*.csv', '关节模组 BOM', 'joint motor bom.csv humanoid', 'actuator unit_price humanoid path:*.csv', 'cycloidal actuator price bom', 'harmonic actuator price bom.csv', 'agibot powerflow actuator', 'quadruped actuator bom price path:*.md'",
+    "raw/clone reads: berkeley-humanoids/actuator-control actuators.json (183 rows), Hyperspawn/dropbear-wbc actuators_datasheet_v1.json, wiscohumanoids/robot robot_numbers.yaml, machinekind/humanoid-lab encos_datasheet.yaml, Rhoban/bam params, unitreerobotics/unitree_ros a1/go1/aliengo/go2/h1 URDFs, unitree_mujoco go2.xml, unitree_actuator_sdk, HighTorque-Robotics Pi_Isaaclab/Mini-Pi-Plus_AMP/Panthera-HT_Model BOM xlsx/Panthera-HT_SDK tree, whereispluto/mjlab biped_constants, BDX-R constants, drcl-deploy hector_mini, NicCusinato kbot leg_params, WATonomous wato.py, widemic actuator_specs.yaml, theo-kirby/cadex, OpenLegged/URDF-Studio motor library, robomotic/mujoco-motors, Zhengtianjin go2-supermimic, AntonioLAvila go2_backflip, tonylabs qmini, zj-motor/dynamic-robot-joint-actuators tree (already mined), jgillick spider-bot sysid, MarcDcls mjlab_upkie"
+   ],
+   "pages_read": 52,
+   "new_records": 9,
+   "new_fields": 115,
+   "saturated": false,
+   "notes": "Tonight targeted depth (rotor inertia, Kt, R) in sim configs and compiled datasets rather than prices. Richest finds: berkeley-humanoids/actuator-control (maker-cited rotor inertias incl. ENCOS Gen-1 V3.19EAP and Gen-2 V1.7EAP sheets dated 2026-11-16, newer than the registry's V3.13) and Hyperspawn/dropbear-wbc (page-cited MyActuator X10/X8 sheets). Not saturated: every armature/rotor query still returned unread repos on page 1; page 2 not reached for any query; BOM queries 关节模组 BOM (530 hits) and 'cycloidal actuator price bom' (779) only page 1. Gitee blocked."
+  }
+ ],
+ "records": [
+  {
+   "id": "encos_ec_a6408_p2_30_25hb",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A6408-P2-30.25HB",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 30.25,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 88.0,
+   "L_mm": 73.0,
+   "mass_g": 950.0,
+   "T_peak_Nm": 80.0,
+   "speed_noload_rpm": 130.0,
+   "J_rotor_kgm2": 7.4e-05,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.77 as transcribed by berkeley-humanoids/actuator-control (30.25:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (202). Rotor 740 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a10010_p2_16h",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A10010-P2-16H",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 16.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 124.0,
+   "L_mm": 71.5,
+   "mass_g": 2012.0,
+   "T_peak_Nm": 120.0,
+   "speed_noload_rpm": 162.0,
+   "J_rotor_kgm2": 0.000313699,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.101 as transcribed by berkeley-humanoids/actuator-control (16:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-1). Rotor 3136.99 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a10010_p2_24h",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A10010-P2-24H",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 24.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 124.0,
+   "L_mm": 76.5,
+   "mass_g": 1922.0,
+   "T_peak_Nm": 150.0,
+   "speed_noload_rpm": 159.0,
+   "J_rotor_kgm2": 0.000291925,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'",
+    "conflict:speed: printed 24:1 no-load speed exceeds/equals the 16:1 sibling (compile note)"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.106 as transcribed by berkeley-humanoids/actuator-control (24:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-1). Rotor 2919.25 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a10015_p2_16h",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A10015-P2-16H",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 16.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 124.0,
+   "L_mm": 76.5,
+   "mass_g": 2162.0,
+   "T_peak_Nm": 150.0,
+   "speed_noload_rpm": 154.0,
+   "J_rotor_kgm2": 0.00040708,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.111 as transcribed by berkeley-humanoids/actuator-control (16:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-1). Rotor 4070.8 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a10015_p2_24h",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A10015-P2-24H",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 24.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 124.0,
+   "L_mm": 79.5,
+   "mass_g": 2068.0,
+   "T_peak_Nm": 220.0,
+   "speed_noload_rpm": 157.0,
+   "J_rotor_kgm2": 0.000384532,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'",
+    "conflict:speed: printed 24:1 no-load speed exceeds/equals the 16:1 sibling (compile note)"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.116 as transcribed by berkeley-humanoids/actuator-control (24:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-1). Rotor 3845.32 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a10020_p2_16h",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A10020-P2-16H",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 16.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 124.0,
+   "L_mm": 81.5,
+   "mass_g": 2358.0,
+   "T_peak_Nm": 180.0,
+   "speed_noload_rpm": 144.0,
+   "J_rotor_kgm2": 0.00049981,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "hollow:H suffix and compile says 'hollow shaft'"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.121 as transcribed by berkeley-humanoids/actuator-control (16:1 two-stage planetary, hollow shaft, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-1). Rotor 4998.1 g.cm2.",
+   "hollow": true,
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a6416_h25_100b",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A6416-H25-100B",
+   "country": "CN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 87.0,
+   "L_mm": 109.0,
+   "mass_g": 1476.0,
+   "T_peak_Nm": 260.0,
+   "speed_noload_rpm": 27.0,
+   "J_rotor_kgm2": 0.000107,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.154 as transcribed by berkeley-humanoids/actuator-control (100:1 strain-wave, size 25, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p. 154). Rotor 1070 g.cm2.",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "encos_ec_a8116_h32_100b",
+   "vendor": "ENCOS",
+   "vendor_local": "因克斯",
+   "name": "EC-A8116-H32-100B",
+   "country": "CN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "can"
+   ],
+   "voltage_V": 48,
+   "OD_mm": 112.0,
+   "L_mm": 116.3,
+   "mass_g": 2492.0,
+   "T_peak_Nm": 600.0,
+   "speed_noload_rpm": 25.0,
+   "J_rotor_kgm2": 0.000225,
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3062532",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked (403 from session proxy); maker PDF not read",
+    "peak_basis_unknown",
+    "price_unknown",
+    "integration_assumed:ENCOS joint family convention (driver + CAN), not stated in the compile",
+    "implausible_check: compile notes 241 N.m/kg as printed"
+   ],
+   "notes": "ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p.159 as transcribed by berkeley-humanoids/actuator-control (100:1 strain-wave, size 32, 48 V. ENCOS Gen-1 joint datasheet V3.19EAP (2026-11-16) p. 159). Rotor 2250 g.cm2.",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_rotor_kgm2": 0
+   }
+  },
+  {
+   "id": "faulhaber_9317_bxi_g",
+   "vendor": "FAULHABER",
+   "name": "9317 BXI G",
+   "country": "DE",
+   "gear": "planetary",
+   "ratio": 10.5,
+   "integration": [
+    "encoder_motor"
+   ],
+   "voltage_max_V": 50,
+   "OD_mm": 100,
+   "L_mm": 34,
+   "mass_g": 987,
+   "T_peak_Nm": 20,
+   "speed_noload_rpm": 114,
+   "pole_pairs": 21,
+   "power_peak_W": 270,
+   "I_peak_A": 13,
+   "I_basis": "peak",
+   "price_usd": null,
+   "buy": "rfq",
+   "qty": 1,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": "21-pole-pair iron-core inner rotor (brochure, via compile)"
+   },
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://cdn.faulhaber.com/media/DAM/Documents/brochure/faulhaber-brochure-market-solution-robotic-joints-en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_max_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "cdn.faulhaber.com blocked (403 from session proxy); brochure not read",
+    "peak_basis_unknown: 'max. torque up to 20 N.m' over 0-50 V",
+    "speed_noload at 24 V, torque/power/current are 'up to' figures at up to 50 V",
+    "no_onboard_driver: pairs with external MC5010 controller",
+    "OD_uncertain: drawing also shows 106 mm",
+    "price_unknown"
+   ],
+   "specs_extra": [
+    {
+     "key": "encoder_ssi_absolute",
+     "value": 15,
+     "unit": "bit",
+     "basis": "15-bit SSI absolute encoder, position not stated",
+     "src": 0
+    }
+   ],
+   "notes": "FAULHABER robotic-joint drive, ident-no. 000.9001.02: iron-core inner rotor + 2-stage-in-1 low-backlash planetary + encoder, 100 x 34 mm."
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5016-P2-17H-A",
+   "J_rotor_kgm2": 8e-06,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5016-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 80 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.2 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5016_p2_17h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5016-P2-17H-B",
+   "J_rotor_kgm2": 8e-06,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5016-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 80 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.2 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5016_p2_17h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5020-P2-17H-A",
+   "J_rotor_kgm2": 1.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5020-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 110 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.9 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5020_p2_17h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5020-P2-17H-B",
+   "J_rotor_kgm2": 1.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5020-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 110 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.9 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5020_p2_17h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5025-P2-17H-A",
+   "J_rotor_kgm2": 1.3e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5025-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 130 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.16 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5025_p2_17h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5025-P2-17H-B",
+   "J_rotor_kgm2": 1.3e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A5025-P2-17H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 130 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.16 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a5025_p2_17h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7216-P2-22H-A",
+   "J_rotor_kgm2": 5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7216-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 500 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.23 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7216_p2_22h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7216-P2-22H-B",
+   "J_rotor_kgm2": 5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7216-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 500 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.23 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7216_p2_22h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7220-P2-22H-A",
+   "J_rotor_kgm2": 6.2e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7220-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 620 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.30 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7220_p2_22h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7220-P2-22H-B",
+   "J_rotor_kgm2": 6.2e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7220-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 620 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.30 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7220_p2_22h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7225-P2-22H-A",
+   "J_rotor_kgm2": 7.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7225-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 760 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.37 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7225_p2_22h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7225-P2-22H-B",
+   "J_rotor_kgm2": 7.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A7225-P2-22H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 760 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.37 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a7225_p2_22h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9016-P2-23.625H-A",
+   "J_rotor_kgm2": 0.0001181,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9016-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 1181 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.44 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9016_p2_23_625h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9016-P2-23.625H-B",
+   "J_rotor_kgm2": 0.0001181,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9016-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 1181 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.44 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9016_p2_23_625h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9020-P2-23.625H-A",
+   "J_rotor_kgm2": 0.0001509,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9020-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 1509 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.50 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9020_p2_23_625h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9020-P2-23.625H-B",
+   "J_rotor_kgm2": 0.0001509,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9020-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 1509 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.50 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9020_p2_23_625h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9025-P2-23.625H-A",
+   "J_rotor_kgm2": 0.0001825,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9025-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 1825 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.56 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9025_p2_23_625h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A9025-P2-23.625H-B",
+   "J_rotor_kgm2": 0.0001825,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A9025-P2-23.625H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 1825 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.56 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a9025_p2_23_625h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A10820-P2-24H-A",
+   "J_rotor_kgm2": 0.0003264,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A10820-P2-24H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 3264 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.62 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a10820_p2_24h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A10820-P2-24H-B",
+   "J_rotor_kgm2": 0.0003264,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A10820-P2-24H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 3264 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.62 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a10820_p2_24h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A10825-P2-24H-A",
+   "J_rotor_kgm2": 0.0004019,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A10825-P2-24H); the Gen-2 sheet prints forms A and B on the same page; applied to A"
+   ],
+   "notes": "Rotor inertia 4019 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.68 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a10825_p2_24h_a"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A10825-P2-24H-B",
+   "J_rotor_kgm2": 0.0004019,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A10825-P2-24H); the Gen-2 sheet prints forms A and B on the same page; applied to B"
+   ],
+   "notes": "Rotor inertia 4019 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.68 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a10825_p2_24h_b"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A10825-P2-24H-LC",
+   "J_rotor_kgm2": 0.0004019,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.encos.cn/filedownload/3063501",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "encos.cn blocked; maker file not read",
+    "variant_basis: compile gives one rotor inertia per frame (EC-A10825-P2-24H); the Gen-2 sheet prints forms A and B on the same page; applied to LC"
+   ],
+   "notes": "Rotor inertia 4019 g.cm2 as transcribed from ENCOS Gen-2 joint datasheet V1.7EAP (2026-11-16) p.68 by berkeley-humanoids/actuator-control; maker PDF not reachable from this session.",
+   "id": "encos_ec_a10825_p2_24h_lc"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A5020-P2-17H (hollow, 72 V)",
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "conflict:J_rotor_kgm2 registry 6.7e-06 vs 1.1e-05 in secondary_source"
+   ],
+   "notes": "Gen-2 V1.7EAP sheet (via compile) prints 110 g.cm2; registry value differs; check which sheet revision is right.",
+   "id": "encos_ec_a5020_p2_17h"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A7220-P2-22H (hollow, 72 V)",
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "conflict:J_rotor_kgm2 registry 3.9899999999999994e-05 vs 6.2e-05 in secondary_source"
+   ],
+   "notes": "Gen-2 V1.7EAP sheet (via compile) prints 620 g.cm2; registry value differs; check which sheet revision is right.",
+   "id": "encos_ec_a7220_p2_22h"
+  },
+  {
+   "vendor": "ENCOS",
+   "name": "EC-A3814-H14-107",
+   "J_rotor_kgm2": 3e-06,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/machinekind/humanoid-lab/blob/main/configs/actuators/encos_datasheet.yaml",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "secondary_source:github_machinekind/humanoid-lab"
+   ],
+   "notes": "30 g.cm2 (BH, Gen-1 sheet V3.19EAP p.136) and 3 kg.mm2 (machinekind encos_datasheet.yaml, from asimov-mjlab motor_parameters.md) agree.",
+   "id": "encos_ec_a3814_h14_107"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40-C-N",
+   "J_rotor_kgm2": 0.0005675,
+   "Kt_motor_NmA": 0.32,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.3,
+   "R_basis": "unknown",
+   "L_mH": 0.13,
+   "ratio": 7,
+   "speed_noload_rpm": 186.4,
+   "encoder_motor_bits": 16,
+   "encoder_out_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "J_rotor: vendor sheet prints 'Inertia 39.7 kg.cm2' = rotor 5675 g.cm2 x 7 (not squared, not output-side); 5675 g.cm2 is printed on the older RMD-X10 V3 sheet",
+    "R_basis_unknown: sheet says 'wire resistance'",
+    "I_basis_unknown"
+   ],
+   "notes": "Transcribed with page refs from MyActuator X10-40 package (catalog 240403 p.X-19/20) and the RMD-X10 V3 profile; BH compile independently reads rotor 5675 g.cm2.",
+   "id": "myactuator_rmd_x10_p7_40_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40-R-N",
+   "J_rotor_kgm2": 0.0005675,
+   "Kt_motor_NmA": 0.32,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.3,
+   "R_basis": "unknown",
+   "L_mH": 0.13,
+   "ratio": 7,
+   "speed_noload_rpm": 186.4,
+   "encoder_motor_bits": 16,
+   "encoder_out_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "J_rotor: vendor sheet prints 'Inertia 39.7 kg.cm2' = rotor 5675 g.cm2 x 7 (not squared, not output-side); 5675 g.cm2 is printed on the older RMD-X10 V3 sheet",
+    "R_basis_unknown: sheet says 'wire resistance'",
+    "I_basis_unknown"
+   ],
+   "notes": "Transcribed with page refs from MyActuator X10-40 package (catalog 240403 p.X-19/20) and the RMD-X10 V3 profile; BH compile independently reads rotor 5675 g.cm2.",
+   "id": "myactuator_rmd_x10_p7_40_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P35-100-C-N",
+   "J_rotor_kgm2": 0.0005675,
+   "Kt_motor_NmA": 0.32,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.3,
+   "R_basis": "unknown",
+   "L_mH": 0.13,
+   "ratio": 35,
+   "speed_noload_rpm": 53.6,
+   "encoder_motor_bits": 16,
+   "encoder_out_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "suspect:R, L, Kt, Kv and rotor inertia identical to the X10 1:7 sheet; no-load 53.6 rpm x 35 implies ~39 rpm/V, contradicting Kv 30 (repo's own note)",
+    "J_rotor: vendor field 'Inertia 198.6 kg.cm2' = 5675 g.cm2 x 35",
+    "I_basis_unknown",
+    "R_basis_unknown"
+   ],
+   "notes": "X10-100 (= RMD-X10 S2 1:35 V3), catalog 240403 p.X-21/22 via the dropbear transcription.",
+   "id": "myactuator_rmd_x10_p35_100_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P35-100-R-N",
+   "J_rotor_kgm2": 0.0005675,
+   "Kt_motor_NmA": 0.32,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.3,
+   "R_basis": "unknown",
+   "L_mH": 0.13,
+   "ratio": 35,
+   "speed_noload_rpm": 53.6,
+   "encoder_motor_bits": 16,
+   "encoder_out_bits": 14,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "suspect:R, L, Kt, Kv and rotor inertia identical to the X10 1:7 sheet; no-load 53.6 rpm x 35 implies ~39 rpm/V, contradicting Kv 30 (repo's own note)",
+    "J_rotor: vendor field 'Inertia 198.6 kg.cm2' = 5675 g.cm2 x 35",
+    "I_basis_unknown",
+    "R_basis_unknown"
+   ],
+   "notes": "X10-100 (= RMD-X10 S2 1:35 V3), catalog 240403 p.X-21/22 via the dropbear transcription.",
+   "id": "myactuator_rmd_x10_p35_100_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-25-C-N",
+   "J_rotor_kgm2": 0.00034,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.54,
+   "R_basis": "unknown",
+   "L_mH": 0.28,
+   "ratio": 9,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "J_rotor 3400 g.cm2 from the project's summary table, corroborated by the vendor field 'Inertia 30.6 kg.cm2' = 3400 x 9 / 1000 (both repos derive this)",
+    "R, L, Kv from the project's summary table (SIMPLE_PROFILE), not the vendor sheet",
+    "no_load speed disagrees between sources (160 vs 254.3 rpm); not filled",
+    "I_basis_unknown",
+    "R_basis_unknown"
+   ],
+   "notes": "X8-25 (= RMD-X8-Pro 1:9 V2), catalog 240403 p.X-11/12.",
+   "id": "myactuator_rmd_x8_p9_25_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-25-R-N",
+   "J_rotor_kgm2": 0.00034,
+   "Kv_rpm_per_V": 30,
+   "R_ohm": 0.54,
+   "R_basis": "unknown",
+   "L_mH": 0.28,
+   "ratio": 9,
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "secondary_source:github_Hyperspawn/dropbear-wbc",
+    "J_rotor 3400 g.cm2 from the project's summary table, corroborated by the vendor field 'Inertia 30.6 kg.cm2' = 3400 x 9 / 1000 (both repos derive this)",
+    "R, L, Kv from the project's summary table (SIMPLE_PROFILE), not the vendor sheet",
+    "no_load speed disagrees between sources (160 vs 254.3 rpm); not filled",
+    "I_basis_unknown",
+    "R_basis_unknown"
+   ],
+   "notes": "X8-25 (= RMD-X8-Pro 1:9 V2), catalog 240403 p.X-11/12.",
+   "id": "myactuator_rmd_x8_p9_25_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40",
+   "sources": [
+    {
+     "url": "https://github.com/Hyperspawn/dropbear-wbc/blob/main/data/robot/actuators_datasheet_v1.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "conflict:J_out_kgm2 0.00397 equals the vendor 'Inertia 39.7 kg.cm2' field, which two independent repos show is rotor 5675 g.cm2 x ratio 7, not output inertia (true reflected value 5675e-7 x 49 = 0.0278 kg.m2); flag for review, not changed"
+   ],
+   "notes": "Flag only.",
+   "id": "myactuator_mt_xv3_100_7_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E",
+   "J_rotor_kgm2": 2.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/wiscohumanoids/robot/blob/main/robots/wisco_v1/model/robot_numbers.yaml",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "secondary_source:github_wiscohumanoids/robot (datasheet image 260831: 0.25 kg.cm2)"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.25 kg.cm2, MyActuator 2025 product manual p9 as transcribed by BH.",
+   "id": "myactuator_rmd_x4_p12_10_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E-L",
+   "J_rotor_kgm2": 2.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/wiscohumanoids/robot/blob/main/robots/wisco_v1/model/robot_numbers.yaml",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row",
+    "secondary_source:github_wiscohumanoids/robot (datasheet image 260831: 0.25 kg.cm2)"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.25 kg.cm2, MyActuator 2025 product manual p9 (X4-10) as transcribed by BH.",
+   "id": "myactuator_rmd_x4_p12_10_e_l"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60-E",
+   "J_rotor_kgm2": 6.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/wiscohumanoids/robot/blob/main/robots/wisco_v1/model/robot_numbers.yaml",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "secondary_source:github_wiscohumanoids/robot (datasheet image 260901: 0.66 kg.cm2)"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.66 kg.cm2, MyActuator 2025 product manual  as transcribed by BH.",
+   "id": "myactuator_rmd_x6_p20_60_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60-C",
+   "J_rotor_kgm2": 6.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/wiscohumanoids/robot/blob/main/robots/wisco_v1/model/robot_numbers.yaml",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row",
+    "secondary_source:github_wiscohumanoids/robot (datasheet image 260901: 0.66 kg.cm2)"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.66 kg.cm2, MyActuator 2025 product manual  as transcribed by BH.",
+   "id": "myactuator_rmd_x6_p20_60_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120-E",
+   "J_rotor_kgm2": 0.00015,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 1.5 kg.cm2, MyActuator 2025 product manual p15 as transcribed by BH.",
+   "id": "myactuator_rmd_x8_p20_120_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120-C",
+   "J_rotor_kgm2": 0.00015,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 1.5 kg.cm2, MyActuator 2025 product manual p15 as transcribed by BH.",
+   "id": "myactuator_rmd_x8_p20_120_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X12-P20-320-E",
+   "J_rotor_kgm2": 0.00129,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 12.9 kg.cm2, MyActuator 2025 product manual  as transcribed by BH.",
+   "id": "myactuator_rmd_x12_p20_320_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X15-P20-450-E",
+   "J_rotor_kgm2": 0.00316,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 31.6 kg.cm2, MyActuator 2025 product manual  as transcribed by BH.",
+   "id": "myactuator_rmd_x15_p20_450_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-50-C",
+   "J_rotor_kgm2": 8.7e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.87 kg.cm2, MyActuator 2025 product manual p14 as transcribed by BH.",
+   "id": "myactuator_rmd_x8_p9_50_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-50-R",
+   "J_rotor_kgm2": 8.7e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.87 kg.cm2, MyActuator 2025 product manual p14 as transcribed by BH.",
+   "id": "myactuator_rmd_x8_p9_50_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-C",
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.61 kg.cm2, MyActuator 2025 product manual p11 as transcribed by BH.",
+   "id": "myactuator_rmd_x6_p8_8_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-C-N",
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.61 kg.cm2, MyActuator 2025 product manual p11 as transcribed by BH.",
+   "id": "myactuator_rmd_x6_p8_8_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-R-N",
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.61 kg.cm2, MyActuator 2025 product manual p11 as transcribed by BH.",
+   "id": "myactuator_rmd_x6_p8_8_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8",
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker catalog not re-read this session",
+    "variant_basis: catalog value printed for the frame; applied to this comm/variant row"
+   ],
+   "notes": "Rotor 'Moment of Inertia' 0.61 kg.cm2, MyActuator 2025 product manual p11 as transcribed by BH.",
+   "id": "myactuator_mt_xv3_60_8_48"
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-4438-30-NE",
+   "J_rotor_kgm2": 9.1498e-06,
+   "sources": [
+    {
+     "url": "https://github.com/whereispluto/mjlab/blob/main/src/mjlab/asset_zoo/robots/custom_biped/biped_constants.py",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_AMP/blob/main/legged_lab/assets/hightorque/hi.py",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_whereispluto/mjlab (states rotor 9.1498 kg.mm2 converted from the spec)",
+    "maker sheet not read",
+    "conflict:T_rated_Nm registry 10.0 vs 2.0 in secondary_source"
+   ],
+   "notes": "Vendor's own Mini-Pi-Plus sim sets ARMATURE_4438 = 0.008419 kg.m2 (= 9.35e-6 x 30^2); within 2.3 % of 9.1498e-6 x 900.",
+   "specs_extra": [
+    {
+     "key": "sim_armature_vendor",
+     "value": 0.008419,
+     "unit": "kg.m2",
+     "basis": "output-side armature in HighTorque-Robotics/Mini-Pi-Plus_AMP hi.py (ARMATURE_4438)",
+     "src": 1
+    }
+   ],
+   "id": "hightorque_htdw_4438_30_ne"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Go2 Body replacement joint motor",
+   "J_rotor_kgm2": 0.000111842,
+   "sources": [
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/urdf/go2_description.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/urdf/go1.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_unitreerobotics/unitree_ros (maker-published URDF, not a datasheet)",
+    "basis: spin-axis inertia of the *_rotor link (0.089 kg) in Unitree's go2 URDF; identical to the go1 URDF, so possibly copied",
+    "J_rotor_from_sim_model"
+   ],
+   "notes": "Unitree's own sim (unitree_mujoco go2.xml) instead uses armature 0.01 kg.m2 per joint, about 2x the 1.118e-4 x 6.33^2 = 0.0045 reflection (noted in github_AntonioLAvila/go2_backflip).",
+   "id": "unitree_go2_body_replacement_joint_motor"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Go2 Thigh replacement joint motor",
+   "J_rotor_kgm2": 0.000111842,
+   "sources": [
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/urdf/go2_description.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/urdf/go1.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_unitreerobotics/unitree_ros (maker-published URDF, not a datasheet)",
+    "basis: spin-axis inertia of the *_rotor link (0.089 kg) in Unitree's go2 URDF; identical to the go1 URDF, so possibly copied",
+    "J_rotor_from_sim_model"
+   ],
+   "notes": "Unitree's own sim (unitree_mujoco go2.xml) instead uses armature 0.01 kg.m2 per joint, about 2x the 1.118e-4 x 6.33^2 = 0.0045 reflection (noted in github_AntonioLAvila/go2_backflip).",
+   "id": "unitree_go2_thigh_replacement_joint_motor"
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Go2 Calf replacement joint motor",
+   "J_rotor_kgm2": 0.000111842,
+   "sources": [
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/urdf/go2_description.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/urdf/go1.urdf",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_unitreerobotics/unitree_ros (maker-published URDF, not a datasheet)",
+    "basis: spin-axis inertia of the *_rotor link (0.089 kg) in Unitree's go2 URDF; identical to the go1 URDF, so possibly copied",
+    "J_rotor_from_sim_model"
+   ],
+   "notes": "Unitree's own sim (unitree_mujoco go2.xml) instead uses armature 0.01 kg.m2 per joint, about 2x the 1.118e-4 x 6.33^2 = 0.0045 reflection (noted in github_AntonioLAvila/go2_backflip).",
+   "id": "unitree_go2_calf_replacement_joint_motor"
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "H25-90-B",
+   "J_rotor_kgm2": 0.00025,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "same value as the non-brake rows already in the registry"
+   ],
+   "notes": "2500 g.cm2.",
+   "id": "hebi_robotics_h25_90_b"
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "H25-140-B",
+   "J_rotor_kgm2": 0.00025,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "same value as the non-brake rows already in the registry"
+   ],
+   "notes": "2500 g.cm2.",
+   "id": "hebi_robotics_h25_140_b"
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob80T",
+   "J_rotor_kgm2": 7.0637e-05,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators/erob80t",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker page/manual not re-read this session"
+   ],
+   "notes": "Rotor inertia 70637 g.mm2 as transcribed by BH (ZeroErr product page).",
+   "id": "zeroerr_erob80t"
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob90T",
+   "J_rotor_kgm2": 0.000147025,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://www.zeroerr.com/rotary_actuators/erob90t",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker page/manual not re-read this session"
+   ],
+   "notes": "Rotor inertia 147025 g.mm2 as transcribed by BH (ZeroErr product page).",
+   "id": "zeroerr_erob90t"
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob142H-160",
+   "J_rotor_kgm2": 0.001244894,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker page/manual not re-read this session"
+   ],
+   "notes": "Rotor inertia 1244894 g.mm2 as transcribed by BH (ZeroErr manual V3.36 Table 2-1).",
+   "id": "zeroerr_erob142h_160"
+  },
+  {
+   "vendor": "ZeroErr",
+   "name": "eRob170H-160",
+   "J_rotor_kgm2": 0.001517148,
+   "sources": [
+    {
+     "url": "https://github.com/berkeley-humanoids/actuator-control/blob/main/docs/data/actuators.json",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_berkeley-humanoids/actuator-control",
+    "maker page/manual not re-read this session"
+   ],
+   "notes": "Rotor inertia 1517148 g.mm2 as transcribed by BH (ZeroErr manual V3.36 Table 2-1).",
+   "id": "zeroerr_erob170h_160"
+  },
+  {
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-64AT (2.0)",
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/mx64/m1.json",
+     "kind": "paper",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_Rhoban/bam (sysid, Duclusaud et al. 2024)"
+   ],
+   "notes": "Identified parameters, kept out of the maker fields.",
+   "specs_extra": [
+    {
+     "key": "sysid_kt_out",
+     "value": 1.6225,
+     "unit": "N.m/A",
+     "basis": "BAM model m1 identified (fit), output side; not a datasheet Kt",
+     "src": 0
+    },
+    {
+     "key": "sysid_R",
+     "value": 3.9494,
+     "unit": "ohm",
+     "basis": "BAM model m1 identified (fit)",
+     "src": 0
+    },
+    {
+     "key": "sysid_armature",
+     "value": 0.011951,
+     "unit": "kg.m2",
+     "basis": "BAM model m1 identified, output side, includes gearbox",
+     "src": 0
+    }
+   ],
+   "id": "robotis_dynamixel_mx_64at_2_0"
+  },
+  {
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL MX-106T (2.0)",
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/mx106/m1.json",
+     "kind": "paper",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_Rhoban/bam (sysid, Duclusaud et al. 2024)"
+   ],
+   "notes": "Identified parameters, kept out of the maker fields.",
+   "specs_extra": [
+    {
+     "key": "sysid_kt_out",
+     "value": 2.1914,
+     "unit": "N.m/A",
+     "basis": "BAM model m1 identified (fit), output side; not a datasheet Kt",
+     "src": 0
+    },
+    {
+     "key": "sysid_R",
+     "value": 2.965,
+     "unit": "ohm",
+     "basis": "BAM model m1 identified (fit)",
+     "src": 0
+    },
+    {
+     "key": "sysid_armature",
+     "value": 0.026609,
+     "unit": "kg.m2",
+     "basis": "BAM model m1 identified, output side, includes gearbox",
+     "src": 0
+    }
+   ],
+   "id": "robotis_dynamixel_mx_106t_2_0"
+  },
+  {
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XL330-M288-T",
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/xl330/m1.json",
+     "kind": "paper",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_Rhoban/bam (sysid, Duclusaud et al. 2024)"
+   ],
+   "notes": "Identified parameters, kept out of the maker fields.",
+   "specs_extra": [
+    {
+     "key": "sysid_kt_out",
+     "value": 0.3706,
+     "unit": "N.m/A",
+     "basis": "BAM model m1 identified (fit), output side; not a datasheet Kt",
+     "src": 0
+    },
+    {
+     "key": "sysid_R",
+     "value": 3.4523,
+     "unit": "ohm",
+     "basis": "BAM model m1 identified (fit)",
+     "src": 0
+    },
+    {
+     "key": "sysid_armature",
+     "value": 0.001609,
+     "unit": "kg.m2",
+     "basis": "BAM model m1 identified, output side, includes gearbox",
+     "src": 0
+    }
+   ],
+   "id": "robotis_dynamixel_xl330_m288_t"
+  },
+  {
+   "vendor": "Waveshare",
+   "name": "ST3025",
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/waveshare_st3025/m1.json",
+     "kind": "paper",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_Rhoban/bam (sysid, Duclusaud et al. 2024)"
+   ],
+   "notes": "Identified parameters, kept out of the maker fields.",
+   "specs_extra": [
+    {
+     "key": "sysid_kt_out",
+     "value": 1.62,
+     "unit": "N.m/A",
+     "basis": "BAM model m1 identified (fit), output side; not a datasheet Kt",
+     "src": 0
+    },
+    {
+     "key": "sysid_R",
+     "value": 3.7305,
+     "unit": "ohm",
+     "basis": "BAM model m1 identified (fit)",
+     "src": 0
+    },
+    {
+     "key": "sysid_armature",
+     "value": 0.00436,
+     "unit": "kg.m2",
+     "basis": "BAM model m1 identified, output side, includes gearbox",
+     "src": 0
+    }
+   ],
+   "id": "waveshare_st3025"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 03",
+   "sources": [
+    {
+     "url": "https://github.com/BDX-R/BDX-R-MjLab/blob/main/src/bdx_r_mjlab/robots/bdxr/bdxr_constants.py",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_BDX-R/BDX-R-MjLab"
+   ],
+   "notes": "Chirp-identified armature 0.06 kg.m2 is about 3x the manual inertia figure on this row (J_out).",
+   "specs_extra": [
+    {
+     "key": "sysid_armature",
+     "value": 0.06,
+     "unit": "kg.m2",
+     "basis": "chirp system identification by the BDX-R team, output side",
+     "src": 0
+    }
+   ],
+   "id": "robstride_03"
+  },
+  {
+   "vendor": "RobStride",
+   "name": "RobStride 02",
+   "sources": [
+    {
+     "url": "https://github.com/BDX-R/BDX-R-MjLab/blob/main/src/bdx_r_mjlab/robots/bdxr/bdxr_constants.py",
+     "kind": "forum",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:github_BDX-R/BDX-R-MjLab"
+   ],
+   "notes": "Chirp-identified armature 0.0142 kg.m2 is about 3x the manual inertia figure on this row (J_out).",
+   "specs_extra": [
+    {
+     "key": "sysid_armature",
+     "value": 0.0142,
+     "unit": "kg.m2",
+     "basis": "chirp system identification by the BDX-R team, output side",
+     "src": 0
+    }
+   ],
+   "id": "robstride_02"
+  }
+ ]
+}

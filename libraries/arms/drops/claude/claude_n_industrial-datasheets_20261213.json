@@ -1,0 +1,4613 @@
+{
+ "drop": "claude_n_industrial-datasheets_20261213",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-13",
+ "searched": [
+  "datasheet pass over earlier drops: FANUC, ABB, KUKA, Staubli, Mecademic, Epson, Kawasaki, Yaskawa GP50, Nachi, Inovance, igus, Elephant, Waveshare, SO-ARM101"
+ ],
+ "blocked": [
+  "https://resources.mecademic.com/en/doc/MC-UM-MECA500/latest/manual/technical-specifications.html: HTTP 403 Cloudflare block",
+  "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp25: HTTP 403",
+  "https://library.e.abb.com/public/c9abe2862a7d4d588a7cbef0fa98cfa4/IRB%202600_datasheet_20231206.pdf: HTTP 403 (used the German IRB 2600 datasheet instead, a different document)",
+  "https://www.mitsubishifa.co.th/files/dl/l09139n.pdf: HTTP 403",
+  "https://new.abb.com/products/robotics/robots/articulated-robots/irb-1200: connection reset by proxy (HTTP/2 INTERNAL_ERROR), not retried",
+  "https://robotics.kawasaki.com/userAssets1/productPDF/RS080N-E.pdf: connection failed (no HTTP response)"
+ ],
+ "leads": [
+  {
+   "name": "Denso VS-060/VS-087 datasheets",
+   "url": "https://robodk.com/robot/ja/Denso/VS-060",
+   "why_not_ingested": "web search budget exhausted; no maker URL known"
+  },
+  {
+   "name": "Mitsubishi RV-FR catalog",
+   "url": "https://www.mitsubishifa.co.th/files/dl/l09139n.pdf",
+   "why_not_ingested": "403"
+  },
+  {
+   "name": "Hiwin multi-axis robots PDF",
+   "url": "https://hiwin.com/wp-content/uploads/Multi-Axis-Robots-Industrial-Robotics.pdf",
+   "why_not_ingested": "404 dead link"
+  },
+  {
+   "name": "Yaskawa GP7/GP8/GP12/GP25 datasheets",
+   "url": "https://www.motoman.com/en-us/products/robots/industrial/assembly-handling/gp-series/gp25",
+   "why_not_ingested": "403 / JS page; yaskawa.eu.com product pages (like GP50) are fetchable"
+  },
+  {
+   "name": "Kawasaki RS080N/RS010N/RS020N",
+   "url": "https://kawasakirobotics.com/uploads/sites/2/2025/06/General-Purpose-Robots_R-Series_Up-to-80kg_2505_KRI.pdf",
+   "why_not_ingested": "brochure layout garbled; per-model PDFs on kawasakirobotics.com/uploads/sites/2/2022/01/ (e.g. RS007N-B-E.pdf pattern) worth trying"
+  },
+  {
+   "name": "Borunte / Efort / Estun / Niryo Ned2 / Dobot / myCobot datasheets",
+   "url": "https://docs.niryo.com/product/ned2/source/hardware/technical_specifications.html",
+   "why_not_ingested": "JS shell or budget"
+  },
+  {
+   "name": "KUKA KR AGILUS Download Center datasheets",
+   "url": "https://www.kuka.com/en-us/services/downloads?terms=Language:en:1;product_name:KR 6 R700-2",
+   "why_not_ingested": "download links not resolved"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-west",
+   "queries": [
+    "ABB IRB 1200/1100/2600 datasheets",
+    "KUKA KR AGILUS product page",
+    "Staubli TX2/TS2 datasheets",
+    "Mecademic Meca500 brochure",
+    "igus ReBeL product pages"
+   ],
+   "pages_read": 13,
+   "new_records": 3,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "datasheet pass; KUKA page lacks repeatability/mass; Comau not touched"
+  },
+  {
+   "space": "industrial-jp-kr-tw",
+   "queries": [
+    "FANUC LR Mate/M-10/M-20 datasheets",
+    "Kawasaki RS007N/R-series brochure",
+    "Epson LS-B manual",
+    "Yaskawa GP50 page",
+    "Nachi R7709E"
+   ],
+   "pages_read": 11,
+   "new_records": 3,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Denso, Hiwin (404), Mitsubishi (403), Yaskawa GP7-GP25 (403/JS) not read; RS080N connection failed"
+  },
+  {
+   "space": "industrial-cn",
+   "queries": [
+    "Inovance robot selection brochure 2026"
+   ],
+   "pages_read": 1,
+   "new_records": 6,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Borunte, Efort, Estun, Siasun not fetched this pass"
+  },
+  {
+   "space": "region-eu-small",
+   "queries": [
+    "igus ReBeL",
+    "Staubli",
+    "Mecademic"
+   ],
+   "pages_read": 5,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "overlaps industrial-west"
+  },
+  {
+   "space": "open-hobby",
+   "queries": [
+    "Waveshare RoArm pages",
+    "Elephant mechArm datasheet",
+    "SO-ARM100 GitHub"
+   ],
+   "pages_read": 4,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Niryo docs and Dobot pages are JS-only shells; myCobot pages not read"
+  }
+ ],
+ "records": [
+  {
+   "id": "fanuc_lr_mate_200id_7l",
+   "name": "LR Mate 200iD/7L",
+   "family": "LR Mate",
+   "vendor": "FANUC",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 717,
+   "payload_kg": 7,
+   "repeatability_mm": 0.01,
+   "mass_kg": 25,
+   "ip_rating": "IP67 body/wrist (IP69K option)",
+   "power_W": 500,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 450
+    },
+    {
+     "j": 2,
+     "range_deg": 245,
+     "speed_dps": 380
+    },
+    {
+     "j": 3,
+     "range_deg": 420,
+     "speed_dps": 520
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 250,
+     "speed_dps": 545
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 1000
+    }
+   ],
+   "controller": "R-30iB Plus",
+   "interfaces": [
+    "6 in/2 out signals on upper arm",
+    "1 air line"
+   ],
+   "voltage_V": null,
+   "specs_extra": [
+    {
+     "key": "wrist_moment_J4",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "max load moment",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J4",
+     "value": 0.47,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J5",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J5",
+     "value": 0.47,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "footprint",
+     "value": "190 x 190",
+     "unit": "mm",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "noise_dB",
+     "value": 64.7,
+     "unit": "dB",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "temp_ambient",
+     "value": "0-45",
+     "unit": "C",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "supply_1ph",
+     "value": "200-230",
+     "unit": "V",
+     "basis": "average power 0.5 kW",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.fanuc.eu/eu-en/product/robot/lr-mate-200id",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://d16ohktstcjvly.cloudfront.net/asset/513891251684/document_o8tjkor90110b5bjvbtnnjiu7k",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1,
+    "ip_rating": 1,
+    "power_W": 1
+   },
+   "flags": [
+    "datasheet_ref_is_LR_Mate_200iD_reach_717_which_is_the_/7L"
+   ],
+   "notes": "MDS-03813 datasheet header reads 'LR Mate 200iD', max reach 717 mm, load 7 kg: that is the 200iD/7L variant. Repeatability marked *ISO 9283. IP67/IP69K body standard/optional per sheet.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "fanuc_m_10id_12",
+   "name": "M-10iD/12",
+   "family": "M-10",
+   "vendor": "FANUC",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1441,
+   "payload_kg": 12,
+   "repeatability_mm": 0.02,
+   "mass_kg": 145,
+   "ip_rating": "IP54 body (IP65 option), wrist & J3 arm IP67",
+   "power_W": 1000,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 260
+    },
+    {
+     "j": 2,
+     "range_deg": 235,
+     "speed_dps": 240
+    },
+    {
+     "j": 3,
+     "range_deg": 455,
+     "speed_dps": 260
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 430
+    },
+    {
+     "j": 5,
+     "range_deg": 280,
+     "speed_dps": 450
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 720
+    }
+   ],
+   "controller": "R-30iB Plus",
+   "interfaces": [
+    "8 in/8 out signals on upper arm",
+    "1 air line"
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_moment_J4",
+     "value": 26.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J4",
+     "value": 0.9,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J5",
+     "value": 26.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J5",
+     "value": 0.9,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J6",
+     "value": 11.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J6",
+     "value": 0.3,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "footprint",
+     "value": "340 x 340",
+     "unit": "mm",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "noise_dB",
+     "value": 57.4,
+     "unit": "dB",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "supply_3ph",
+     "value": "380-575",
+     "unit": "V",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "J1_range_option",
+     "value": 370,
+     "unit": "deg",
+     "basis": "optional",
+     "src": 1
+    },
+    {
+     "key": "J5_range_option",
+     "value": 360,
+     "unit": "deg",
+     "basis": "optional",
+     "src": 1
+    },
+    {
+     "key": "J6_range_option",
+     "value": 900,
+     "unit": "deg",
+     "basis": "optional",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.fanuc.eu/eu-en/m-10-series",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://d16ohktstcjvly.cloudfront.net/asset/513891251684/document_ko2s4e95ud28j57k55mpiavh7i",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "table_layout_garbled_in_text:range_cells_read_by_position"
+   ],
+   "notes": "Flyer MFL-03148-EN (M-10iD/12 hollow wrist). Joint ranges J1/J5/J6 are the standard values, optional wider ranges in specs_extra. Power = average power consumption 1 kW.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "fanuc_m_20id_25",
+   "name": "M-20iD/25",
+   "family": "M-20",
+   "vendor": "FANUC",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1831,
+   "payload_kg": 25,
+   "repeatability_mm": 0.02,
+   "mass_kg": 250,
+   "ip_rating": "IP54 body (IP65 option), wrist & J3 arm IP67",
+   "power_W": 1000,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 210
+    },
+    {
+     "j": 2,
+     "range_deg": 260,
+     "speed_dps": 210
+    },
+    {
+     "j": 3,
+     "range_deg": 458,
+     "speed_dps": 265
+    },
+    {
+     "j": 4,
+     "range_deg": 400,
+     "speed_dps": 420
+    },
+    {
+     "j": 5,
+     "range_deg": 280,
+     "speed_dps": 420
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 720
+    }
+   ],
+   "controller": "R-30iB Plus",
+   "interfaces": [
+    "8 in/8 out signals on upper arm"
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_moment_J4",
+     "value": 52.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J4",
+     "value": 2.4,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J5",
+     "value": 52.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J5",
+     "value": 2.4,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_moment_J6",
+     "value": 32.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "wrist_inertia_J6",
+     "value": 1.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "footprint",
+     "value": "343 x 343",
+     "unit": "mm",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "noise_dB",
+     "value": "<70",
+     "unit": "dB",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "supply_3ph",
+     "value": "380-575",
+     "unit": "V",
+     "basis": "",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.fanuc.eu/eu-en/m-20-series",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    },
+    {
+     "url": "https://d16ohktstcjvly.cloudfront.net/asset/513891251684/document_c14puth3hl2u3c4noes01cip0t",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "table_layout_garbled_in_text:range_cells_read_by_position"
+   ],
+   "notes": "Flyer MFL-03420-EN (M-20iD/25 hollow wrist).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_1200_7_0_7",
+   "name": "IRB 1200-7/0.7",
+   "family": "IRB 1200",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 700,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 52,
+   "ip_rating": "IP40 (IP67 option)",
+   "power_W": 390,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 288
+    },
+    {
+     "j": 2,
+     "range_deg": 235,
+     "speed_dps": 240
+    },
+    {
+     "j": 3,
+     "range_deg": 270,
+     "speed_dps": 300
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 400
+    },
+    {
+     "j": 5,
+     "range_deg": 260,
+     "speed_dps": 405
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 600
+    }
+   ],
+   "controller": "OmniCore C30, C90XT, IRC5 Compact / IRC5 Single Cabinet",
+   "interfaces": [
+    "10 signals on wrist",
+    "4 air lines 5 bar",
+    "one 10/100 Base-TX Ethernet port"
+   ],
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 0.3,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "base",
+     "value": "210 x 210",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "height",
+     "value": 869,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply",
+     "value": "200-600",
+     "unit": "V",
+     "basis": "4.5 kVA",
+     "src": 0
+    },
+    {
+     "key": "tcp_accel",
+     "value": 35,
+     "unit": "m/s2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "picking_cycle_1kg_25x300x25",
+     "value": 0.41,
+     "unit": "s",
+     "basis": "OmniCore C30",
+     "src": 0
+    },
+    {
+     "key": "noise_dB",
+     "value": "<70",
+     "unit": "dB",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_converted_from_+/-_to_total_span"
+   ],
+   "notes": "ABB IRB 1200 datasheet 9AKK106103A6066. Axis 1 +170/-170, axis 2 +135/-100 (7/0.7) or +130/-100 (5/0.9), axis 3 +70/-200, axis 4 +/-270, axis 5 +/-130, axis 6 +/-400 (spans entered in range_deg). Power consumption 0.39 kW.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_1200_5_0_9",
+   "name": "IRB 1200-5/0.9",
+   "family": "IRB 1200",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 900,
+   "payload_kg": 5,
+   "repeatability_mm": 0.025,
+   "mass_kg": 54,
+   "ip_rating": "IP40 (IP67 option)",
+   "power_W": 390,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 288
+    },
+    {
+     "j": 2,
+     "range_deg": 230,
+     "speed_dps": 240
+    },
+    {
+     "j": 3,
+     "range_deg": 270,
+     "speed_dps": 300
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 400
+    },
+    {
+     "j": 5,
+     "range_deg": 260,
+     "speed_dps": 405
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 600
+    }
+   ],
+   "controller": "OmniCore C30, C90XT, IRC5 Compact / IRC5 Single Cabinet",
+   "interfaces": [
+    "10 signals on wrist",
+    "4 air lines 5 bar",
+    "one 10/100 Base-TX Ethernet port"
+   ],
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 0.3,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "base",
+     "value": "210 x 210",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "height",
+     "value": 967,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "supply",
+     "value": "200-600",
+     "unit": "V",
+     "basis": "4.5 kVA",
+     "src": 0
+    },
+    {
+     "key": "tcp_accel",
+     "value": 36,
+     "unit": "m/s2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "picking_cycle_1kg_25x300x25",
+     "value": 0.42,
+     "unit": "s",
+     "basis": "OmniCore C30",
+     "src": 0
+    },
+    {
+     "key": "noise_dB",
+     "value": "<70",
+     "unit": "dB",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/a2343909f52f463794af0380c8525df7/IRB1200%20datasheet_220308.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_converted_from_+/-_to_total_span"
+   ],
+   "notes": "ABB IRB 1200 datasheet 9AKK106103A6066. Axis 1 +170/-170, axis 2 +135/-100 (7/0.7) or +130/-100 (5/0.9), axis 3 +70/-200, axis 4 +/-270, axis 5 +/-130, axis 6 +/-400 (spans entered in range_deg). Power consumption 0.39 kW.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_1100_4_0_475",
+   "name": "IRB 1100-4/0.475",
+   "family": "IRB 1100",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 475,
+   "payload_kg": 4,
+   "repeatability_mm": 0.01,
+   "mass_kg": 21,
+   "ip_rating": "IP40 (IP67 option; cleanroom class 4)",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 460,
+     "speed_dps": 460
+    },
+    {
+     "j": 2,
+     "range_deg": 228,
+     "speed_dps": 380
+    },
+    {
+     "j": 3,
+     "range_deg": 260,
+     "speed_dps": 280
+    },
+    {
+     "j": 4,
+     "range_deg": 460,
+     "speed_dps": 560
+    },
+    {
+     "j": 5,
+     "range_deg": 245,
+     "speed_dps": 420
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 750
+    }
+   ],
+   "controller": "OmniCore E10, C30, C90XT",
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 0.5,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "path_repeatability",
+     "value": 0.05,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "noise_dB",
+     "value": "max 70",
+     "unit": "dB(A)",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/6810bdc2bc0744edb5f050a6494daaea/Datenblatt_IRB1100_lowres.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "german_language_datasheet",
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Datenblatt IRB1100 (2024). Axis ranges +230/-230, +113/-115, +55/-205, +230/-230, +120/-125, +400/-400. J2 speed 380 deg/s, 360 deg/s for 4/0.58 (footnote).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_1100_4_0_58",
+   "name": "IRB 1100-4/0.58",
+   "family": "IRB 1100",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 580,
+   "payload_kg": 4,
+   "repeatability_mm": 0.01,
+   "mass_kg": 21,
+   "ip_rating": "IP40 (IP67 option; cleanroom class 4)",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 460,
+     "speed_dps": 460
+    },
+    {
+     "j": 2,
+     "range_deg": 228,
+     "speed_dps": 360
+    },
+    {
+     "j": 3,
+     "range_deg": 260,
+     "speed_dps": 280
+    },
+    {
+     "j": 4,
+     "range_deg": 460,
+     "speed_dps": 560
+    },
+    {
+     "j": 5,
+     "range_deg": 245,
+     "speed_dps": 420
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 750
+    }
+   ],
+   "controller": "OmniCore E10, C30, C90XT",
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 0.5,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "path_repeatability",
+     "value": 0.05,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "noise_dB",
+     "value": "max 70",
+     "unit": "dB(A)",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/6810bdc2bc0744edb5f050a6494daaea/Datenblatt_IRB1100_lowres.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "german_language_datasheet",
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Datenblatt IRB1100 (2024). Axis ranges +230/-230, +113/-115, +55/-205, +230/-230, +120/-125, +400/-400. J2 speed 380 deg/s, 360 deg/s for 4/0.58 (footnote).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_2600_12_1_65",
+   "name": "IRB 2600-12/1.65",
+   "family": "IRB 2600",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1650,
+   "payload_kg": 12,
+   "repeatability_mm": 0.04,
+   "mass_kg": null,
+   "ip_rating": "IP67 (Foundry Plus 2 option)",
+   "power_W": 940,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 175
+    },
+    {
+     "j": 2,
+     "range_deg": 250,
+     "speed_dps": 175
+    },
+    {
+     "j": 3,
+     "range_deg": 255,
+     "speed_dps": 175
+    },
+    {
+     "j": 4,
+     "range_deg": 800,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 500
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 15,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "path_repeatability",
+     "value": 0.13,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mass_range",
+     "value": "272 to 284",
+     "unit": "kg",
+     "basis": "sheet gives one range for all three variants",
+     "src": 0
+    },
+    {
+     "key": "base",
+     "value": "676 x 511",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/a0e90912800f4ad2abfd1074e776aff4/Datenblatt_IRB2600_lowres.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "german_language_datasheet",
+    "mass_given_as_range_not_assigned"
+   ],
+   "notes": "Datenblatt IRB2600 lowres. Axis ranges +180/-180, +155/-95, +75/-180, +400/-400, +120/-120, +400/-400. Power 0.92 kW (-20/1.65 and -12/1.85), 0.94 kW (-12/1.65). The sheet lists only these three variants: no IRB 2600-20/1.85 appears (earlier-drop record of that name is not supported by this sheet).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_2600_20_1_65",
+   "name": "IRB 2600-20/1.65",
+   "family": "IRB 2600",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1650,
+   "payload_kg": 20,
+   "repeatability_mm": 0.04,
+   "mass_kg": null,
+   "ip_rating": "IP67 (Foundry Plus 2 option)",
+   "power_W": 920,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 175
+    },
+    {
+     "j": 2,
+     "range_deg": 250,
+     "speed_dps": 175
+    },
+    {
+     "j": 3,
+     "range_deg": 255,
+     "speed_dps": 175
+    },
+    {
+     "j": 4,
+     "range_deg": 800,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 500
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 10,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "path_repeatability",
+     "value": 0.13,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mass_range",
+     "value": "272 to 284",
+     "unit": "kg",
+     "basis": "sheet gives one range for all three variants",
+     "src": 0
+    },
+    {
+     "key": "base",
+     "value": "676 x 511",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/a0e90912800f4ad2abfd1074e776aff4/Datenblatt_IRB2600_lowres.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "german_language_datasheet",
+    "mass_given_as_range_not_assigned"
+   ],
+   "notes": "Datenblatt IRB2600 lowres. Axis ranges +180/-180, +155/-95, +75/-180, +400/-400, +120/-120, +400/-400. Power 0.92 kW (-20/1.65 and -12/1.85), 0.94 kW (-12/1.65). The sheet lists only these three variants: no IRB 2600-20/1.85 appears (earlier-drop record of that name is not supported by this sheet).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "abb_irb_2600_12_1_85",
+   "name": "IRB 2600-12/1.85",
+   "family": "IRB 2600",
+   "vendor": "ABB",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1850,
+   "payload_kg": 12,
+   "repeatability_mm": 0.04,
+   "mass_kg": null,
+   "ip_rating": "IP67 (Foundry Plus 2 option)",
+   "power_W": 920,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 175
+    },
+    {
+     "j": 2,
+     "range_deg": 250,
+     "speed_dps": 175
+    },
+    {
+     "j": 3,
+     "range_deg": 255,
+     "speed_dps": 175
+    },
+    {
+     "j": 4,
+     "range_deg": 800,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 800,
+     "speed_dps": 500
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "armload",
+     "value": 10,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "path_repeatability",
+     "value": 0.16,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mass_range",
+     "value": "272 to 284",
+     "unit": "kg",
+     "basis": "sheet gives one range for all three variants",
+     "src": 0
+    },
+    {
+     "key": "base",
+     "value": "676 x 511",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/a0e90912800f4ad2abfd1074e776aff4/Datenblatt_IRB2600_lowres.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "german_language_datasheet",
+    "mass_given_as_range_not_assigned"
+   ],
+   "notes": "Datenblatt IRB2600 lowres. Axis ranges +180/-180, +155/-95, +75/-180, +400/-400, +120/-120, +400/-400. Power 0.92 kW (-20/1.65 and -12/1.85), 0.94 kW (-12/1.65). The sheet lists only these three variants: no IRB 2600-20/1.85 appears (earlier-drop record of that name is not supported by this sheet).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kuka_kr_6_r700_2",
+   "name": "KR 6 R700-2",
+   "family": "KR AGILUS",
+   "vendor": "KUKA",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 726,
+   "payload_kg": 6,
+   "ip_rating": "IP 65, IP 67",
+   "controller": "KR C5 micro-2",
+   "specs_extra": [
+    {
+     "key": "mounting",
+     "value": "Angle, Ceiling, Floor, Wall",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-agilus",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "payload_is_page_'total_load'"
+   ],
+   "notes": "KUKA KR AGILUS product page technical-data table (Total load, Maximum reach, Mounting, Protection class, Controller). Repeatability, mass and axis data are in the Download Center datasheets, not on the page.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kuka_kr_6_r900_2",
+   "name": "KR 6 R900-2",
+   "family": "KR AGILUS",
+   "vendor": "KUKA",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 901,
+   "payload_kg": 6,
+   "ip_rating": "IP 65, IP 67",
+   "controller": "KR C5 micro-2",
+   "specs_extra": [
+    {
+     "key": "mounting",
+     "value": "Angle, Ceiling, Floor, Wall",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-agilus",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "payload_is_page_'total_load'"
+   ],
+   "notes": "KUKA KR AGILUS product page technical-data table (Total load, Maximum reach, Mounting, Protection class, Controller). Repeatability, mass and axis data are in the Download Center datasheets, not on the page.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kuka_kr_10_r900_2",
+   "name": "KR 10 R900-2",
+   "family": "KR AGILUS",
+   "vendor": "KUKA",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 901,
+   "payload_kg": 11,
+   "ip_rating": "IP 65, IP 67",
+   "controller": "KR C5 micro-2",
+   "specs_extra": [
+    {
+     "key": "mounting",
+     "value": "Angle, Ceiling, Floor, Wall",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-agilus",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "payload_is_page_'total_load'"
+   ],
+   "notes": "KUKA KR AGILUS product page technical-data table (Total load, Maximum reach, Mounting, Protection class, Controller). Repeatability, mass and axis data are in the Download Center datasheets, not on the page.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kuka_kr_10_r1100_2",
+   "name": "KR 10 R1100-2",
+   "family": "KR AGILUS",
+   "vendor": "KUKA",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1101,
+   "payload_kg": 11,
+   "ip_rating": "IP 65, IP 67",
+   "controller": "KR C5 micro-2",
+   "specs_extra": [
+    {
+     "key": "mounting",
+     "value": "Angle, Ceiling, Floor, Wall",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.kuka.com/en-us/products/robotics-systems/industrial-robots/kr-agilus",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "payload_is_page_'total_load'"
+   ],
+   "notes": "KUKA KR AGILUS product page technical-data table (Total load, Maximum reach, Mounting, Protection class, Controller). Repeatability, mass and axis data are in the Download Center datasheets, not on the page.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_tx2_60",
+   "name": "TX2-60",
+   "family": "TX2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 670,
+   "payload_kg": 4.5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 52.2,
+   "ip_rating": "IP65/IP67",
+   "power_W": 405,
+   "tcp_speed_max_mps": 8.4,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 435
+    },
+    {
+     "j": 2,
+     "range_deg": 255,
+     "speed_dps": 410
+    },
+    {
+     "j": 3,
+     "range_deg": 285,
+     "speed_dps": 540
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 995
+    },
+    {
+     "j": 5,
+     "range_deg": 253.5,
+     "speed_dps": 1065
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 1445
+    }
+   ],
+   "controller": "CS9",
+   "interfaces": [
+    "10 electrical I/O lines + Multibus cat5e in arm",
+    "pneumatic lines"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_axis1_to_5_max",
+     "value": 600,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis5",
+     "value": 0.325,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis6",
+     "value": 0.1,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "+5 to +40",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanroom_iso14644",
+     "value": "ISO 5",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-60-6-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Staubli datasheet. Reach is between axis 1 and 6. Power consumption per VDMA 24608. Axis 6 software configurable up to +/-11250 deg. TCP speed = max speed at load gravity centre.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_tx2_60l",
+   "name": "TX2-60L",
+   "family": "TX2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 920,
+   "payload_kg": 3.7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 52.9,
+   "ip_rating": "IP65/IP67",
+   "power_W": 400,
+   "tcp_speed_max_mps": 11.1,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 435
+    },
+    {
+     "j": 2,
+     "range_deg": 255,
+     "speed_dps": 385
+    },
+    {
+     "j": 3,
+     "range_deg": 305,
+     "speed_dps": 500
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 995
+    },
+    {
+     "j": 5,
+     "range_deg": 253.5,
+     "speed_dps": 1065
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 1445
+    }
+   ],
+   "controller": "CS9",
+   "interfaces": [
+    "10 electrical I/O lines + Multibus cat5e in arm",
+    "pneumatic lines"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_axis1_to_5_max",
+     "value": 850,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis5",
+     "value": 0.125,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis6",
+     "value": 0.032,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "+5 to +40",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanroom_iso14644",
+     "value": "ISO 5",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-60-6-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Staubli datasheet. Reach is between axis 1 and 6. Power consumption per VDMA 24608. Axis 6 software configurable up to +/-11250 deg. TCP speed = max speed at load gravity centre.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_tx2_90",
+   "name": "TX2-90",
+   "family": "TX2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1000,
+   "payload_kg": 14,
+   "repeatability_mm": 0.02,
+   "mass_kg": 114,
+   "ip_rating": "IP65/IP67",
+   "power_W": 575,
+   "tcp_speed_max_mps": 10.9,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 330
+    },
+    {
+     "j": 2,
+     "range_deg": 277.5,
+     "speed_dps": 340
+    },
+    {
+     "j": 3,
+     "range_deg": 290,
+     "speed_dps": 430
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 540
+    },
+    {
+     "j": 5,
+     "range_deg": 255,
+     "speed_dps": 475
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 760
+    }
+   ],
+   "controller": "CS9",
+   "interfaces": [
+    "10 electrical I/O lines + Multibus cat5e in arm",
+    "pneumatic lines"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_axis1_to_5_max",
+     "value": 900,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis5",
+     "value": 1.5,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis6",
+     "value": 0.25,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "+5 to +40",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanroom_iso14644",
+     "value": "ISO 5",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-90-6-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Staubli datasheet. Reach is between axis 1 and 6. Power consumption per VDMA 24608. Axis 6 software configurable up to +/-11250 deg. TCP speed = max speed at load gravity centre.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_tx2_90l",
+   "name": "TX2-90L",
+   "family": "TX2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1200,
+   "payload_kg": 12,
+   "repeatability_mm": 0.02,
+   "mass_kg": 117,
+   "ip_rating": "IP65/IP67",
+   "power_W": 490,
+   "tcp_speed_max_mps": 11.1,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 345
+    },
+    {
+     "j": 2,
+     "range_deg": 277.5,
+     "speed_dps": 340
+    },
+    {
+     "j": 3,
+     "range_deg": 290,
+     "speed_dps": 420
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 540
+    },
+    {
+     "j": 5,
+     "range_deg": 255,
+     "speed_dps": 475
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 760
+    }
+   ],
+   "controller": "CS9",
+   "interfaces": [
+    "10 electrical I/O lines + Multibus cat5e in arm",
+    "pneumatic lines"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_axis1_to_5_max",
+     "value": 1100,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis5",
+     "value": 1.25,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis6",
+     "value": 0.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "+5 to +40",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanroom_iso14644",
+     "value": "ISO 5",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-90-6-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Staubli datasheet. Reach is between axis 1 and 6. Power consumption per VDMA 24608. Axis 6 software configurable up to +/-11250 deg. TCP speed = max speed at load gravity centre.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_tx2_90xl",
+   "name": "TX2-90XL",
+   "family": "TX2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1450,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 119,
+   "ip_rating": "IP65/IP67",
+   "power_W": 475,
+   "tcp_speed_max_mps": 11.6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 330
+    },
+    {
+     "j": 2,
+     "range_deg": 277.5,
+     "speed_dps": 350
+    },
+    {
+     "j": 3,
+     "range_deg": 290,
+     "speed_dps": 410
+    },
+    {
+     "j": 4,
+     "range_deg": 540,
+     "speed_dps": 540
+    },
+    {
+     "j": 5,
+     "range_deg": 255,
+     "speed_dps": 475
+    },
+    {
+     "j": 6,
+     "range_deg": 540,
+     "speed_dps": 760
+    }
+   ],
+   "controller": "CS9",
+   "interfaces": [
+    "10 electrical I/O lines + Multibus cat5e in arm",
+    "pneumatic lines"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_axis1_to_5_max",
+     "value": 1350,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis5",
+     "value": 1.0,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "+5 to +40",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanroom_iso14644",
+     "value": "ISO 5",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-90-6-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Staubli datasheet. Reach is between axis 1 and 6. Power consumption per VDMA 24608. Axis 6 software configurable up to +/-11250 deg. TCP speed = max speed at load gravity centre.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "staubli_ts2_60",
+   "name": "TS2-60",
+   "family": "TS2",
+   "vendor": "Staubli",
+   "vendor_local": null,
+   "country": "CH",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 620,
+   "payload_kg": 8.4,
+   "repeatability_mm": 0.01,
+   "mass_kg": 39,
+   "ip_rating": "IP34 std / IP54 with ball screw cover / IP65 with cover and bellows",
+   "power_W": 310,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 550
+    },
+    {
+     "j": 2,
+     "range_deg": 300,
+     "speed_dps": 720
+    },
+    {
+     "j": 3,
+     "speed_dps": null
+    },
+    {
+     "j": 4,
+     "range_deg": 1000,
+     "speed_dps": 2500
+    }
+   ],
+   "controller": "CS9",
+   "specs_extra": [
+    {
+     "key": "repeatability_Z",
+     "value": 0.004,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_Rz",
+     "value": 0.002,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "axis3_speed",
+     "value": 2500,
+     "unit": "mm/s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "z_stroke_option",
+     "value": "200 or 400",
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cycles_per_minute_25-300-25_2kg",
+     "value": 220,
+     "unit": "1/min",
+     "basis": "0.27 s",
+     "src": 0
+    },
+    {
+     "key": "max_inertia_axis4",
+     "value": 0.1,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mass_vertical_cable_outlet",
+     "value": 35,
+     "unit": "kg",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.staubli.com/content/dam/robotics/products/robots/ts2/TS2-60-4-axis-product-data-sheet-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "power_W": 0
+   },
+   "flags": [
+    "scara_4axis"
+   ],
+   "notes": "Reach = max reach between axis 1 and 4 (min 210 mm). Repeatability XY +/-0.01 mm.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "mecademic_meca500_r3",
+   "name": "Meca500 R3",
+   "family": "Meca500",
+   "vendor": "Mecademic",
+   "vendor_local": null,
+   "country": "CA",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 330,
+   "payload_kg": 0.5,
+   "payload_max_kg": 1,
+   "repeatability_mm": 0.005,
+   "mass_kg": 4.6,
+   "ip_rating": null,
+   "controller": "embedded in base",
+   "interfaces": [
+    "TCP socket API",
+    "industrial fieldbus"
+   ],
+   "specs_extra": [
+    {
+     "key": "reach_from_wrist",
+     "value": 260,
+     "unit": "mm",
+     "basis": "wrist centre",
+     "src": 0
+    },
+    {
+     "key": "resolution",
+     "value": 0.001,
+     "unit": "mm",
+     "basis": "1 um",
+     "src": 0
+    },
+    {
+     "key": "cleanroom",
+     "value": "ISO Class 6",
+     "unit": "",
+     "basis": "certified by Fraunhofer IPA",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://hs.mecademic.com/hubfs/Meca500/Meca500%20Documentation%20%2B%20FW%20(Latest)/Meca500%20Brochure%20EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "brochure_not_R3_specific"
+   ],
+   "notes": "Brochure (c) 2025: rated payload 500 g, max 1 kg under certain conditions; reach 330 mm from flange. Joint ranges/speeds live on resources.mecademic.com, blocked (Cloudflare 403).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "epson_ls3_b401s",
+   "name": "LS3-B401S",
+   "family": "LS-B",
+   "vendor": "Epson",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 400,
+   "payload_kg": 1,
+   "payload_max_kg": 3,
+   "repeatability_mm": 0.01,
+   "mass_kg": 14,
+   "controller": "RC90-B",
+   "joints": [
+    {
+     "j": 1
+    },
+    {
+     "j": 2
+    },
+    {
+     "j": 3,
+     "speed_dps": null
+    },
+    {
+     "j": 4,
+     "speed_dps": 2600
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "tcp_speed_joints_1+2",
+     "value": 5340,
+     "unit": "mm/s",
+     "basis": "max operating speed",
+     "src": 0
+    },
+    {
+     "key": "joint3_speed",
+     "value": 1100,
+     "unit": "mm/s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J3",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J4",
+     "value": 0.01,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motors_rated_W",
+     "value": "200/100/100/100",
+     "unit": "W",
+     "basis": "J1/J2/J3/J4",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": "LAeq 70 dB(A) or under (LS3-B)",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.epson.biz/robots/ww/data/pdf/en/LS-B_Robot.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "page_model_is_LS3-B401S-V1"
+   ],
+   "notes": "LS-B series manual Rev.14 Appendix A. Arm length #1+#2 = 400 mm (reach as arm length). Cables not included in 14 kg. J4 allowable inertia 0.005 rated / 0.05 max kg·m2.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "epson_ls6_b602s",
+   "name": "LS6-B602S",
+   "family": "LS-B",
+   "vendor": "Epson",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 600,
+   "payload_kg": 2,
+   "payload_max_kg": 6,
+   "repeatability_mm": 0.02,
+   "mass_kg": null,
+   "controller": "RC90-B",
+   "joints": [
+    {
+     "j": 1
+    },
+    {
+     "j": 2
+    },
+    {
+     "j": 3,
+     "speed_dps": null
+    },
+    {
+     "j": 4,
+     "speed_dps": 2000
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "tcp_speed_joints_1+2",
+     "value": 7850,
+     "unit": "mm/s",
+     "basis": "max operating speed",
+     "src": 0
+    },
+    {
+     "key": "joint3_speed",
+     "value": 1100,
+     "unit": "mm/s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J3",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J4",
+     "value": 0.01,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motors_rated_W",
+     "value": "200/200/100/100 (B502-B702 columns)",
+     "unit": "W",
+     "basis": "J1/J2/J3/J4",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": "LAeq 70 dB(A) or under (LS3-B)",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.epson.biz/robots/ww/data/pdf/en/LS-B_Robot.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "page_model_is_LS6-B602S-V1",
+    "mass_ambiguous_17_or_18_kg_in_text"
+   ],
+   "notes": "LS6-B table gives weights '17 kg / 18 kg' for four merged columns; not assigned. Arm length 600 mm.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "epson_ls10_b602s",
+   "name": "LS10-B602S",
+   "family": "LS-B",
+   "vendor": "Epson",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 600,
+   "payload_kg": 5,
+   "payload_max_kg": 10,
+   "repeatability_mm": 0.02,
+   "mass_kg": 23,
+   "controller": "RC90-B",
+   "joints": [
+    {
+     "j": 1
+    },
+    {
+     "j": 2
+    },
+    {
+     "j": 3,
+     "speed_dps": null
+    },
+    {
+     "j": 4,
+     "speed_dps": 2700
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "tcp_speed_joints_1+2",
+     "value": 9100,
+     "unit": "mm/s",
+     "basis": "max operating speed",
+     "src": 0
+    },
+    {
+     "key": "joint3_speed",
+     "value": 1100,
+     "unit": "mm/s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J3",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J4",
+     "value": 0.01,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motors_rated_W",
+     "value": "520/520/200/150",
+     "unit": "W",
+     "basis": "J1/J2/J3/J4",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": "LAeq 70 dB(A) or under (LS3-B)",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.epson.biz/robots/ww/data/pdf/en/LS-B_Robot.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "page_model_is_LS10-B60**_not_B602S",
+    "name_mismatch"
+   ],
+   "notes": "LS10-B60** column of Appendix A (arm 600 mm, weight 23 kg). The manual does not list a LS10-B602S as such.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "epson_ls20_b804s",
+   "name": "LS20-B804S",
+   "family": "LS-B",
+   "vendor": "Epson",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 800,
+   "payload_kg": 10,
+   "payload_max_kg": 20,
+   "repeatability_mm": 0.025,
+   "mass_kg": 48,
+   "controller": "RC90-B",
+   "joints": [
+    {
+     "j": 1
+    },
+    {
+     "j": 2
+    },
+    {
+     "j": 3,
+     "speed_dps": null
+    },
+    {
+     "j": 4,
+     "speed_dps": 1400
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "tcp_speed_joints_1+2",
+     "value": 9940,
+     "unit": "mm/s",
+     "basis": "max operating speed",
+     "src": 0
+    },
+    {
+     "key": "joint3_speed",
+     "value": 2300,
+     "unit": "mm/s",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J3",
+     "value": 0.01,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "repeatability_J4",
+     "value": 0.01,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motors_rated_W",
+     "value": "750/520/520/150",
+     "unit": "W",
+     "basis": "J1/J2/J3/J4",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": "LAeq 70 dB(A) or under (LS3-B)",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.epson.biz/robots/ww/data/pdf/en/LS-B_Robot.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "page_model_is_LS20-B804*"
+   ],
+   "notes": "LS20-B804* column (arm 800 mm, weight 48 kg).",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kawasaki_rs007n",
+   "name": "RS007N",
+   "family": "RS",
+   "vendor": "Kawasaki",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 730,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 35,
+   "ip_rating": "Wrist IP67, arm IP65 equivalent (arm IP67 option)",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "speed_dps": 470
+    },
+    {
+     "j": 2,
+     "range_deg": 270,
+     "speed_dps": 380
+    },
+    {
+     "j": 3,
+     "range_deg": 310,
+     "speed_dps": 520
+    },
+    {
+     "j": 4,
+     "range_deg": 400,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 250,
+     "speed_dps": 550
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 1000
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque_J4",
+     "value": 17.0,
+     "unit": "N·m",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "wrist_inertia_J4",
+     "value": 0.5,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "wrist_torque_J5",
+     "value": 17.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "wrist_inertia_J5",
+     "value": 0.5,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "wrist_torque_J6",
+     "value": 10.0,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "wrist_inertia_J6",
+     "value": 0.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "0-45",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "cleanliness",
+     "value": "Class 6 equivalent, not guaranteed",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/uploads/sites/2/2022/01/RS007N-B-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "page_model_RS007N-B",
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Spec 90151-0313DEC 3rd ed. 2024-09. Motion ranges +/-180, +/-135, +/-155, +/-200, +/-125, +/-360. Floor or ceiling mounting.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "kawasaki_rs003n",
+   "name": "RS003N",
+   "family": "RS",
+   "vendor": "Kawasaki",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 620,
+   "payload_kg": 3,
+   "mass_kg": 20,
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/uploads/sites/2/2025/06/General-Purpose-Robots_R-Series_Up-to-80kg_2505_KRI.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "two_column_text_layout_values_read_by_position",
+    "repeatability_not_assigned"
+   ],
+   "notes": "General-purpose R-series brochure 2505: payload 3 kg, reach 620 mm, mass 20 kg for the first column (RS003N); repeatability cell not unambiguous in text.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "yaskawa_gp50",
+   "name": "GP50",
+   "family": "GP",
+   "vendor": "Yaskawa",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 2061,
+   "payload_kg": 50,
+   "repeatability_mm": 0.03,
+   "mass_kg": 570,
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 187
+    },
+    {
+     "j": 3,
+     "speed_dps": 187
+    },
+    {
+     "j": 4,
+     "speed_dps": 250
+    },
+    {
+     "j": 5,
+     "speed_dps": 250
+    },
+    {
+     "j": 6,
+     "speed_dps": 360
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "power_supply",
+     "value": 4,
+     "unit": "kVA",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mounting",
+     "value": "Ceiling, Wall, Floor",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://yaskawa.eu.com/products/robots/handling-mounting/productdetail/product/gp50_701",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "page_text_reach_written_2.061 mm_read_as_2061"
+   ],
+   "notes": "Yaskawa Europe product page for GP50. Axes S/L/U/R/B/T speeds as listed. Page states a version with IP65/67 is available.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "nachi_mz07f_01",
+   "name": "MZ07F-01",
+   "family": "MZ",
+   "vendor": "Nachi",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 723,
+   "payload_kg": 7,
+   "repeatability_mm": 0.015,
+   "mass_kg": 41,
+   "ip_rating": "IP67 equivalent",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 450
+    },
+    {
+     "j": 2,
+     "range_deg": 215,
+     "speed_dps": 380
+    },
+    {
+     "j": 3,
+     "range_deg": 410,
+     "speed_dps": 520
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 550
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 1000
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "static_torque_J4",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "static_torque_J5",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "static_torque_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J4",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J5",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "0-45",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/R7709E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "new_model_name_vs_earlier_MZ07/MZ07L_drop",
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Nachi brochure R7709E: high-speed high-precision MZ07F/MZ07LF (successor of MZ07). J1 +/-170, J2 -135..+80, J3 -136..+270 (MZ07F) / -139..+270 (MZ07LF), J4 +/-190, J5 +/-120, J6 +/-360. Air tubes 2x phi6, 20 application wires.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "nachi_mz07lf_01",
+   "name": "MZ07LF-01",
+   "family": "MZ",
+   "vendor": "Nachi",
+   "vendor_local": null,
+   "country": "JP",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 912,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 43,
+   "ip_rating": "IP67 equivalent",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 300
+    },
+    {
+     "j": 2,
+     "range_deg": 215,
+     "speed_dps": 280
+    },
+    {
+     "j": 3,
+     "range_deg": 409,
+     "speed_dps": 360
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 550
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 1000
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "static_torque_J4",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "static_torque_J5",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "static_torque_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J4",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J5",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "temp_ambient",
+     "value": "0-45",
+     "unit": "C",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/R7709E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "new_model_name_vs_earlier_MZ07/MZ07L_drop",
+    "axis_ranges_as_total_span"
+   ],
+   "notes": "Nachi brochure R7709E: high-speed high-precision MZ07F/MZ07LF (successor of MZ07). J1 +/-170, J2 -135..+80, J3 -136..+270 (MZ07F) / -139..+270 (MZ07LF), J4 +/-190, J5 +/-120, J6 +/-360. Air tubes 2x phi6, 20 application wires.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r4_56s_int",
+   "name": "IR-R4-56S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 560.6,
+   "payload_kg": 4,
+   "repeatability_mm": 0.01,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 450
+    },
+    {
+     "j": 2,
+     "range_deg": 230,
+     "speed_dps": 460
+    },
+    {
+     "j": 3,
+     "range_deg": 274,
+     "speed_dps": 520
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 560
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 560
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 900
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-120~+110",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-69~+205",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 8.86,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 8.86,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 4.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 0.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 0.067,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r7h_70s_int",
+   "name": "IR-R7H-70S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 722.3,
+   "payload_kg": 7,
+   "repeatability_mm": 0.015,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 420
+    },
+    {
+     "j": 2,
+     "range_deg": 215,
+     "speed_dps": 336
+    },
+    {
+     "j": 3,
+     "range_deg": 260,
+     "speed_dps": 487.5
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 438
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 764.7
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-135~+80",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-70~+190",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r7h_90s_int",
+   "name": "IR-R7H-90S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 911.9,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 336
+    },
+    {
+     "j": 2,
+     "range_deg": 205,
+     "speed_dps": 280
+    },
+    {
+     "j": 3,
+     "range_deg": 260,
+     "speed_dps": 390
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 550
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 438
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 764.7
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-125~+80",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-70~+190",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 16.9,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 0.49,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r10_110s_int",
+   "name": "IR-R10-110S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1101.6,
+   "payload_kg": 10,
+   "repeatability_mm": 0.02,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 240
+    },
+    {
+     "j": 2,
+     "range_deg": 235,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 276,
+     "speed_dps": 330
+    },
+    {
+     "j": 4,
+     "range_deg": 380,
+     "speed_dps": 450
+    },
+    {
+     "j": 5,
+     "range_deg": 250,
+     "speed_dps": 420
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 720
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-135~+100",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-66~+210",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 18.59,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 18.59,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 9.8,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 0.6,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 0.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r16_210s_int",
+   "name": "IR-R16-210S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 2107,
+   "payload_kg": 16,
+   "repeatability_mm": 0.03,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 190
+    },
+    {
+     "j": 2,
+     "range_deg": 235,
+     "speed_dps": 175
+    },
+    {
+     "j": 3,
+     "range_deg": 235,
+     "speed_dps": 200
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 400
+    },
+    {
+     "j": 5,
+     "range_deg": 280,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 610
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-155~+80",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-75~+160",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 25,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 25,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 12,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 0.78,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 0.3,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "inovance_ir_r25_178s_int",
+   "name": "IR-R25-178S-INT",
+   "family": "IR-R",
+   "vendor": "Inovance",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "industrial",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1783,
+   "payload_kg": 25,
+   "repeatability_mm": 0.03,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 190
+    },
+    {
+     "j": 2,
+     "range_deg": 235,
+     "speed_dps": 175
+    },
+    {
+     "j": 3,
+     "range_deg": 235,
+     "speed_dps": 200
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 400
+    },
+    {
+     "j": 5,
+     "range_deg": 280,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 610
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "payload_label",
+     "value": "Maximum load",
+     "unit": "kg",
+     "basis": "table row 'Maximum Load'",
+     "src": 0
+    },
+    {
+     "key": "range_J2",
+     "value": "-155~+80",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "range_J3",
+     "value": "-75~+160",
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J4",
+     "value": 50,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J5",
+     "value": 50,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_torque_J6",
+     "value": 30,
+     "unit": "N·m",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J4",
+     "value": 2.2,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "allowed_wrist_inertia_J6",
+     "value": 1.5,
+     "unit": "kg·m2",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inovance.eu/fileadmin/downloads/Brochures/EN/New_Update-2026/Inovance_Robot_Selection_EN_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "columns_aligned_by_position_from_pdf_text",
+    "name_differs_from_earlier_drop",
+    "mass_not_assigned_table_mixed_with_SCARA"
+   ],
+   "notes": "Inovance Robot Selection brochure 2026, 6-axis table (12 models in one table); J1 +/-170 in sheet, J1 span entered as 340. Maximum load row used as payload_kg. Rated load row mixed with SCARA columns, not used. Weights are mixed with SCARA columns and not assigned.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "igus_rebel_6dof",
+   "name": "ReBeL 6DOF",
+   "family": "ReBeL",
+   "vendor": "igus",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "cobot",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 664,
+   "payload_kg": 2,
+   "repeatability_mm": 1,
+   "mass_kg": 8.2,
+   "specs_extra": [
+    {
+     "key": "nominal_reach",
+     "value": 400,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "picks_per_min_min",
+     "value": 7,
+     "unit": "1/min",
+     "basis": "with 500 g payload",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.igus.com/product/21465",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "price_not_on_page_text"
+   ],
+   "notes": "igus product page: max payload, maximum reach, repeatability +/-1 mm, net weight. Each joint rotates nearly 360 deg. Includes integrated control system.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "igus_rebel_5dof",
+   "name": "ReBeL 5DOF",
+   "family": "ReBeL",
+   "vendor": "igus",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "cobot",
+   "dof": 5,
+   "kinematics": "other",
+   "reach_mm": 617,
+   "payload_kg": 2.5,
+   "repeatability_mm": 1,
+   "mass_kg": 7.2,
+   "specs_extra": [
+    {
+     "key": "nominal_reach",
+     "value": 400,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "picks_per_min_min",
+     "value": 7,
+     "unit": "1/min",
+     "basis": "with 500 g payload",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.igus.com/product/22534",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "price_not_on_page_text"
+   ],
+   "notes": "igus product page: max payload, maximum reach, repeatability +/-1 mm, net weight. Each joint rotates nearly 360 deg. Includes integrated control system.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "igus_rebel_4dof",
+   "name": "ReBeL 4DOF",
+   "family": "ReBeL",
+   "vendor": "igus",
+   "vendor_local": null,
+   "country": "DE",
+   "category": "cobot",
+   "dof": 4,
+   "kinematics": "other",
+   "reach_mm": 495,
+   "payload_kg": 3,
+   "repeatability_mm": 1,
+   "mass_kg": 6.2,
+   "specs_extra": [
+    {
+     "key": "nominal_reach",
+     "value": 350,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "picks_per_min_min",
+     "value": 7,
+     "unit": "1/min",
+     "basis": "with 500 g payload",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.igus.com/product/20962",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "price_not_on_page_text"
+   ],
+   "notes": "igus product page: max payload, maximum reach, repeatability +/-1 mm, net weight. Each joint rotates nearly 360 deg. Includes integrated control system.",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "elephant_robotics_mecharm_270_m5",
+   "name": "mechArm 270 M5",
+   "family": "mechArm",
+   "vendor": "Elephant Robotics",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 270,
+   "payload_kg": 0.25,
+   "repeatability_mm": 0.5,
+   "mass_kg": 1,
+   "voltage_V": null,
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "speed_dps": 120
+    },
+    {
+     "j": 4,
+     "speed_dps": 120
+    },
+    {
+     "j": 5,
+     "speed_dps": 120
+    },
+    {
+     "j": 6,
+     "speed_dps": 120
+    }
+   ],
+   "interfaces": [
+    "USB Type-C",
+    "ROS"
+   ],
+   "specs_extra": [
+    {
+     "key": "power_input",
+     "value": "8-12V 5A",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "motor_type",
+     "value": "high precision magnetic",
+     "unit": "",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/e071b28785/technical-datasheet-mecharm-m5.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "working_radius_270_taken_as_reach",
+    "speed_120dps_labelled_Motor"
+   ],
+   "notes": "Technical datasheet mechArm 270-M5 (2021): DOF 6, payload 250 g, weight 1 kg, working radius 270 mm, repeatability +/-0.5 mm, max motion speed 120 deg/s.",
+   "price_usd": null,
+   "price_date": "2026-12-13",
+   "open_source": "closed"
+  },
+  {
+   "id": "waveshare_roarm_m2_s",
+   "name": "RoArm-M2-S",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 4,
+   "kinematics": "other",
+   "payload_kg": null,
+   "repeatability_mm": 4,
+   "mass_kg": 0.826,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360
+    },
+    {
+     "j": 2,
+     "range_deg": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 135
+    }
+   ],
+   "interfaces": [
+    "USB",
+    "UART",
+    "ESP-NOW",
+    "WiFi",
+    "JSON commands"
+   ],
+   "open_source": "open_sw",
+   "specs_extra": [
+    {
+     "key": "workspace_diameter",
+     "value": 1090,
+     "unit": "mm",
+     "basis": "horizontal, max",
+     "src": 0
+    },
+    {
+     "key": "workspace_vertical",
+     "value": 798,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "servo_torque",
+     "value": 30,
+     "unit": "kg·cm",
+     "basis": "@12V",
+     "src": 0
+    },
+    {
+     "key": "servo_speed",
+     "value": 40,
+     "unit": "rpm",
+     "basis": "no load",
+     "src": 0
+    },
+    {
+     "key": "hand_range_alt",
+     "value": 270,
+     "unit": "deg",
+     "basis": "clamp used as DOF 4 option",
+     "src": 0
+    },
+    {
+     "key": "mass_M2_Pro",
+     "value": 873.3,
+     "unit": "g",
+     "basis": "+/-15 g",
+     "src": 0
+    }
+   ],
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://waveshare.com/roarm-m2-s.htm",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "payload_value_hidden_by_email_obfuscation_on_page",
+    "reach_not_stated_only_workspace_diameter"
+   ],
+   "notes": "Page specs: weight 826 +/-15 g (S), 12V 5A, unidirectional positioning repeatability ~+/-4 mm under same load, 5 servos, 12-bit magnetic encoders. Price not assigned (two prices on page for S/Pro variants).",
+   "price_usd": null,
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "waveshare_roarm_m3_s_ai_kit",
+   "name": "RoArm-M3-S AI Kit",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "other",
+   "payload_kg": null,
+   "repeatability_mm": 5,
+   "mass_kg": 0.9735,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360
+    },
+    {
+     "j": 2,
+     "range_deg": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 135
+    }
+   ],
+   "interfaces": [
+    "USB",
+    "UART",
+    "ESP-NOW",
+    "WiFi",
+    "LeRobot"
+   ],
+   "open_source": "open_sw",
+   "specs_extra": [
+    {
+     "key": "workspace_diameter",
+     "value": 1120,
+     "unit": "mm",
+     "basis": "horizontal, max",
+     "src": 0
+    },
+    {
+     "key": "workspace_vertical",
+     "value": 798,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "servo_torque",
+     "value": 30,
+     "unit": "kg·cm",
+     "basis": "@12V; 20 kg·cm EoAT",
+     "src": 0
+    },
+    {
+     "key": "servo_speed",
+     "value": 40,
+     "unit": "rpm",
+     "basis": "no load",
+     "src": 0
+    }
+   ],
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm?sku=31268",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "payload_value_hidden_by_email_obfuscation_on_page",
+    "reach_not_stated_only_workspace_diameter",
+    "price_not_assigned_variant_ambiguous"
+   ],
+   "notes": "One page covers RoArm-M3-S and M3-Pro kits: DOF 5+1, 7 servos, repeatability ~+/-5 mm. Weight S 973.5 g, Pro 1020.8 g (+/-15 g).",
+   "price_usd": null,
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "waveshare_roarm_m3_pro_ai_kit",
+   "name": "RoArm-M3-Pro AI Kit",
+   "family": "RoArm",
+   "vendor": "Waveshare",
+   "vendor_local": null,
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "other",
+   "payload_kg": null,
+   "repeatability_mm": 5,
+   "mass_kg": 1.0208,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360
+    },
+    {
+     "j": 2,
+     "range_deg": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 135
+    }
+   ],
+   "interfaces": [
+    "USB",
+    "UART",
+    "ESP-NOW",
+    "WiFi",
+    "LeRobot"
+   ],
+   "open_source": "open_sw",
+   "specs_extra": [
+    {
+     "key": "workspace_diameter",
+     "value": 1120,
+     "unit": "mm",
+     "basis": "horizontal, max",
+     "src": 0
+    },
+    {
+     "key": "workspace_vertical",
+     "value": 798,
+     "unit": "mm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "servo_torque",
+     "value": 30,
+     "unit": "kg·cm",
+     "basis": "@12V; 20 kg·cm EoAT",
+     "src": 0
+    },
+    {
+     "key": "servo_speed",
+     "value": 40,
+     "unit": "rpm",
+     "basis": "no load",
+     "src": 0
+    }
+   ],
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm?sku=31268",
+     "kind": "store",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "payload_value_hidden_by_email_obfuscation_on_page",
+    "reach_not_stated_only_workspace_diameter",
+    "price_not_assigned_variant_ambiguous"
+   ],
+   "notes": "One page covers RoArm-M3-S and M3-Pro kits: DOF 5+1, 7 servos, repeatability ~+/-5 mm. Weight S 973.5 g, Pro 1020.8 g (+/-15 g).",
+   "price_usd": null,
+   "price_date": "2026-12-13"
+  },
+  {
+   "id": "therobotstudio_hugging_face_lerobot_so_arm101_follower_bom",
+   "name": "SO-ARM101 follower (BOM)",
+   "family": "SO-ARM",
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "vendor_local": null,
+   "country": "US",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "other",
+   "voltage_V": 7.4,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    },
+    {
+     "j": 2,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    },
+    {
+     "j": 3,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    },
+    {
+     "j": 4,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    },
+    {
+     "j": 5,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    },
+    {
+     "j": 6,
+     "gear": "servo",
+     "actuator": "Feetech STS3215 (1/345)"
+    }
+   ],
+   "price_usd": 121.94,
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "open_source": "open_hw_sw",
+   "specs_extra": [
+    {
+     "key": "servo_stall_torque_7.4V_version",
+     "value": 16.5,
+     "unit": "kg·cm",
+     "basis": "as stated on page, at 6V",
+     "src": 0
+    },
+    {
+     "key": "servo_stall_torque_12V_version",
+     "value": 30,
+     "unit": "kg·cm",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "bom_follower_EU",
+     "value": 124.3,
+     "unit": "EUR",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "bom_follower_CN",
+     "value": 682.23,
+     "unit": "CNY",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "bom_follower_JP",
+     "value": 24414,
+     "unit": "JPY",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "bom_leader_plus_follower_US",
+     "value": 229.88,
+     "unit": "USD",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "repo",
+     "accessed": "2026-12-13"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "bom_excludes_3d_printed_parts",
+    "reach_payload_not_stated"
+   ],
+   "notes": "GitHub README (fetched by WebFetch summary): follower arm BOM $121.94 US, six STS3215 7.4 V servos; leader+follower $229.88. Reach and payload not stated on the page.",
+   "price_date": "2026-12-13"
+  }
+ ]
+}

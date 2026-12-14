@@ -1,0 +1,4194 @@
+{
+ "drop": "claude_e_specs_myactuator_hightorque",
+ "author": "claude-subagent",
+ "date": "2026-11-26",
+ "kind": "records",
+ "searched": [
+  "myactuator.us product pages (18 products, page-embedded catalogue JSON and download links)",
+  "myactuator.us downloaded datasheet and 2D drawing PDFs (cdn.sanity.io), read with PDFKit text + visual check",
+  "store.hightorque.cn product pages (10 products)",
+  "www.hightorque.cn product pages id=115, 210, 2938 and their product-manual page images (cdn2.hightorque.cn)"
+ ],
+ "blocked": [
+  "www.hightorque.cn/download: HTTP 404",
+  "taobao item pages listed as sources: not fetched (login/anti-bot wall expected); no workaround attempted",
+  "HTCP-5031-06-CYC.zip on hightorque.cn (CAD archive): not downloaded"
+ ],
+ "leads": [
+  {
+   "name": "HighTorque HTDW/HTPU planetary models not in list (HTDW-4530-02-CNE, HTDW-5036-02-CNE, HTPW-7507-02-DNE, HTDW-4530-02-DNE)",
+   "url": "https://www.hightorque.cn/product",
+   "why_not_ingested": "named in the product-page model dropdown; no per-model page opened this run"
+  },
+  {
+   "name": "MyActuator catalogue JSON also embeds FL, FLO and L series hollow direct-drive actuators with specs and datasheet PDFs",
+   "url": "https://myactuator.us/products/rmd-x-series",
+   "why_not_ingested": "outside this group's row list (L-9015 etc.)"
+  },
+  {
+   "name": "MyActuator RH-xx-100-E-B-D (brake) variants with datasheet drawings (2408e538 RH-25-B, fcb761a7 RH-32-B, 4db360d9 RH-20-B, 4e0dd87b RH-17-B, 64bfa514 RH-14-B)",
+   "url": "https://myactuator.us/products/rh-series",
+   "why_not_ingested": "variants with brake; mass and length differ; not requested"
+  }
+ ],
+ "records": [
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X2-P28-7",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x2-p28-7",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/7bf1cba10f0d884feef6a1322179a2a29feebe99.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 28.17,
+   "voltage_V": 24,
+   "speed_noload_rpm": 178,
+   "speed_rated_rpm": 142,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 7,
+   "I_rated_A": 3,
+   "I_peak_A": 8.1,
+   "power_rated_W": 37,
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.61,
+   "R_basis": "unknown",
+   "L_mH": 0.13,
+   "pole_pairs": 13,
+   "backlash_arcmin": 12,
+   "J_rotor_kgm2": 1.7e-05,
+   "mass_g": 260,
+   "efficiency_pct": 63,
+   "T_backdrive_Nm": 0.4,
+   "OD_mm": 44,
+   "L_mm": 63.5,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 18,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 214,
+   "price_orig": 214,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 4.3,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page: Motor Back-EMF Constant; line/phase not stated"
+    },
+    {
+     "key": "no_load_current",
+     "value": 1,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table; page shows no value"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree' (upper bound)"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page: Maximum 50 units per product"
+    },
+    {
+     "key": "stall_15s_torque",
+     "value": 3.75,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 20 C, stall time 15 s, phase current 4.3 Arms"
+    },
+    {
+     "key": "stall_10s_torque",
+     "value": 5.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 48 C, stall time 10 s, phase current 5.7 Arms"
+    },
+    {
+     "key": "stall_8s_torque",
+     "value": 6.25,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 31 C, stall time 8 s, phase current 7.4 Arms"
+    },
+    {
+     "key": "stall_5s_torque",
+     "value": 7.5,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 59 C, stall time 5 s, phase current 8.6 Arms"
+    }
+   ],
+   "flags": [
+    "conflict:backlash page 12 arcmin vs drawing '<=15'",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated",
+    "J_rotor basis: page 'Inertia' 0.17 kg cm2; drawing labels it 'Rotor Inertia'",
+    "page 'diameter' field = 63.5 mm is actually the length (OD 44 mm on drawing)",
+    "drawing PDF linked from catalogue data embedded in the page; identified by its title block RMD-X2-P28-7"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12.5-10",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x4-p12-5-10",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/ffd33eeff32d690a22a5c22867dd9a1af97d6e8a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 12.5,
+   "voltage_V": 24,
+   "speed_noload_rpm": 317,
+   "speed_rated_rpm": 238,
+   "T_rated_Nm": 4,
+   "T_peak_Nm": 10,
+   "I_rated_A": 7.8,
+   "I_peak_A": 19.5,
+   "power_rated_W": 100,
+   "efficiency_pct": 69.5,
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.32,
+   "R_basis": "unknown",
+   "L_mH": 0.14,
+   "pole_pairs": 13,
+   "T_backdrive_Nm": 0.8,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 2.5e-05,
+   "mass_g": 330,
+   "OD_mm": 55,
+   "L_mm": 55.5,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 18,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 285,
+   "price_orig": 285,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "efficiency_pct": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 6,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 1,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "stall_10s_torque",
+     "value": 5.2,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 41 C, stall time 10 s, phase current 7.8 Arms"
+    },
+    {
+     "key": "stall_8s_torque",
+     "value": 6.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 16 C, stall time 8 s, phase current 9.1 Arms"
+    },
+    {
+     "key": "stall_5s_torque",
+     "value": 7.2,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 26 C, stall time 5 s, phase current 11 Arms"
+    },
+    {
+     "key": "stall_3s_torque",
+     "value": 8.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 30 C, stall time 3 s, phase current 12.1 Arms"
+    }
+   ],
+   "flags": [
+    "conflict:ratio page 12.5 vs drawing table 12.6",
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated",
+    "page 'diameter' 55.5 mm is the length; OD 55 mm from drawing"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "CEM-25",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/cem-series/cem-25",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/8f8f51e83aaf37041688e79b9503d2ae55cbdfee.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 30,
+   "voltage_V": 48,
+   "speed_noload_rpm": 130,
+   "speed_rated_rpm": 100,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 25,
+   "I_rated_A": 2.6,
+   "I_peak_A": 7.2,
+   "power_rated_W": 157,
+   "Kt_out_NmA": 3.6,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.7,
+   "R_basis": "unknown",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "backlash_arcmin": 5,
+   "J_rotor_kgm2": 7e-05,
+   "mass_g": 940,
+   "OD_mm": 70,
+   "L_mm": 82,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 999,
+   "price_orig": 999,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 8.37,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.25,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash page '<5 Arcmin' (upper bound; stored as 5)",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated",
+    "drawing PDF is the page's 'Datasheet' download: a size drawing with no table; OD/L read from drawing",
+    "OD 70 +-0.2 mm is the largest diameter on the drawing; length 82 +-0.5"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "CEM-45",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/cem-series/cem-45",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/c46103e6974cf7fd9a961de4e2623aa13e9be3b0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 30,
+   "voltage_V": 48,
+   "speed_noload_rpm": 100,
+   "speed_rated_rpm": 80,
+   "T_rated_Nm": 25,
+   "T_peak_Nm": 45,
+   "I_rated_A": 5.7,
+   "I_peak_A": 16.8,
+   "power_rated_W": 210,
+   "Kt_out_NmA": 4.2,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.25,
+   "R_basis": "unknown",
+   "L_mH": 0.38,
+   "pole_pairs": 10,
+   "backlash_arcmin": 5,
+   "J_rotor_kgm2": 7e-05,
+   "mass_g": 1090,
+   "OD_mm": 78,
+   "L_mm": 85.5,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 1449,
+   "price_orig": 1449,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 9.77,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.25,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash page '<5 Arcmin' (upper bound; stored as 5)",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated",
+    "drawing PDF is the page's 'Datasheet' download: a size drawing with no table; OD/L read from drawing",
+    "OD 78 mm read as the largest diameter on the drawing (78 +-0.1); other diameters 70, 58, 35; compare CEM-25 where 70 is the largest; verify"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-14-100-E-N-D",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rh-series/rh-14-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/6be08cc39b8ea0761dfd7f7497b81a34b7b94325.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 100,
+   "voltage_V": 48,
+   "speed_noload_rpm": 30,
+   "speed_rated_rpm": 25,
+   "speed_max_rpm": 30,
+   "T_rated_Nm": 11,
+   "T_peak_Nm": 28,
+   "I_rated_A": 2.8,
+   "I_peak_A": 5.7,
+   "power_rated_W": 28,
+   "Kt_out_NmA": 4,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.62,
+   "R_basis": "unknown",
+   "L_mH": 0.43,
+   "pole_pairs": 10,
+   "backlash_arcmin": 0.667,
+   "J_rotor_kgm2": 2.9e-05,
+   "mass_g": 780,
+   "OD_mm": 70,
+   "L_mm": 81.7,
+   "bore_mm": 10,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 799,
+   "price_orig": 799,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 1,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 1,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.4,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table"
+    },
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 1,
+     "basis": "as published ('<=40 Arcsec'); stored also as 0.667 arcmin"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash published in arcsec (40); converted to arcmin",
+    "speed 'Peak Speed (RPM)' in drawing = no-load speed on page; stored as speed_max_rpm and speed_noload_rpm",
+    "efficiency, axial and radial loads shown as '-' in drawing: not published",
+    "J_rotor: drawing 'Rotor Inertia (Kg.cm2)'",
+    "OD = largest flange diameter on drawing (body diameter smaller); bore = through-hole diameter on drawing",
+    "web_current_basis_not_stated",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "drawing PDF identified by its title block; linked from catalogue data embedded in myactuator.us pages"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-17-100-E-N-D",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rh-series/rh-17-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/6a15b15ed70f1f9eeb95a46616f54601cfbace9a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 100,
+   "voltage_V": 48,
+   "speed_noload_rpm": 30,
+   "speed_rated_rpm": 25,
+   "speed_max_rpm": 30,
+   "T_rated_Nm": 35,
+   "T_peak_Nm": 54,
+   "I_rated_A": 4.7,
+   "I_peak_A": 7.4,
+   "power_rated_W": 91,
+   "Kt_out_NmA": 7.4,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.7,
+   "R_basis": "unknown",
+   "L_mH": 0.47,
+   "pole_pairs": 10,
+   "backlash_arcmin": 0.667,
+   "J_rotor_kgm2": 5.2000000000000004e-05,
+   "mass_g": 1110,
+   "OD_mm": 80,
+   "L_mm": 90.2,
+   "bore_mm": 15,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 899,
+   "price_orig": 899,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 1,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 1,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.6,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table"
+    },
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 1,
+     "basis": "as published ('<=40 Arcsec'); stored also as 0.667 arcmin"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash published in arcsec (40); converted to arcmin",
+    "speed 'Peak Speed (RPM)' in drawing = no-load speed on page; stored as speed_max_rpm and speed_noload_rpm",
+    "efficiency, axial and radial loads shown as '-' in drawing: not published",
+    "J_rotor: drawing 'Rotor Inertia (Kg.cm2)'",
+    "OD = largest flange diameter on drawing (body diameter smaller); bore = through-hole diameter on drawing",
+    "web_current_basis_not_stated",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "drawing PDF identified by its title block; linked from catalogue data embedded in myactuator.us pages"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-20-100-E-N-D",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rh-series/rh-20-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/07ed42116ef4aaa24a5876495eeac45819d3bcfe.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 100,
+   "voltage_V": 48,
+   "speed_noload_rpm": 30,
+   "speed_rated_rpm": 25,
+   "speed_max_rpm": 30,
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 80,
+   "I_rated_A": 6.8,
+   "I_peak_A": 10.6,
+   "power_rated_W": 130,
+   "Kt_out_NmA": 7.3,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.36,
+   "R_basis": "unknown",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "backlash_arcmin": 0.667,
+   "J_rotor_kgm2": 8.7e-05,
+   "mass_g": 1450,
+   "OD_mm": 90,
+   "L_mm": 82.9,
+   "bore_mm": 14,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 959,
+   "price_orig": 959,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 1,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 1,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 1.2,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table"
+    },
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 1,
+     "basis": "as published ('<=40 Arcsec'); stored also as 0.667 arcmin"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash published in arcsec (40); converted to arcmin",
+    "speed 'Peak Speed (RPM)' in drawing = no-load speed on page; stored as speed_max_rpm and speed_noload_rpm",
+    "efficiency, axial and radial loads shown as '-' in drawing: not published",
+    "J_rotor: drawing 'Rotor Inertia (Kg.cm2)'",
+    "OD = largest flange diameter on drawing (body diameter smaller); bore = through-hole diameter on drawing",
+    "web_current_basis_not_stated",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "drawing PDF identified by its title block; linked from catalogue data embedded in myactuator.us pages",
+    "OD 90h7 flange; body 78 mm"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-25-100-E-N-D",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rh-series/rh-25-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/88d31f8865d51575938ef8a77993badec8ae9980.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 100,
+   "voltage_V": 48,
+   "speed_noload_rpm": 30,
+   "speed_rated_rpm": 25,
+   "speed_max_rpm": 30,
+   "T_rated_Nm": 108,
+   "T_peak_Nm": 157,
+   "I_rated_A": 10.6,
+   "I_peak_A": 14.1,
+   "power_rated_W": 282,
+   "Kt_out_NmA": 10.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.16,
+   "R_basis": "unknown",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "backlash_arcmin": 0.667,
+   "J_rotor_kgm2": 0.000194,
+   "mass_g": 2420,
+   "OD_mm": 110,
+   "L_mm": 89.5,
+   "bore_mm": 22,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 1250,
+   "price_orig": 1250,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 1,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 1,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 2,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table"
+    },
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 1,
+     "basis": "as published ('<=40 Arcsec'); stored also as 0.667 arcmin"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash published in arcsec (40); converted to arcmin",
+    "speed 'Peak Speed (RPM)' in drawing = no-load speed on page; stored as speed_max_rpm and speed_noload_rpm",
+    "efficiency, axial and radial loads shown as '-' in drawing: not published",
+    "J_rotor: drawing 'Rotor Inertia (Kg.cm2)'",
+    "OD = largest flange diameter on drawing (body diameter smaller); bore = through-hole diameter on drawing",
+    "web_current_basis_not_stated",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "drawing PDF identified by its title block; linked from catalogue data embedded in myactuator.us pages",
+    "suspicious: rated power 282 W identical for RH-25 and RH-32; RH-32 Kt (6.9) below RH-25 (10.1) despite higher torque"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-32-100-E-N-D",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rh-series/rh-32-100-e-n-d",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/ac9783ec051d095b83cf947d5603b7d8917c5db8.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 100,
+   "voltage_V": 48,
+   "speed_noload_rpm": 20,
+   "speed_rated_rpm": 18,
+   "speed_max_rpm": 20,
+   "T_rated_Nm": 150,
+   "T_peak_Nm": 229,
+   "I_rated_A": 21.8,
+   "I_peak_A": 32.1,
+   "power_rated_W": 282,
+   "Kt_out_NmA": 6.9,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.08,
+   "R_basis": "unknown",
+   "L_mH": 0.18,
+   "pole_pairs": 10,
+   "backlash_arcmin": 0.667,
+   "J_rotor_kgm2": 0.0006860000000000001,
+   "mass_g": 4320,
+   "OD_mm": 142,
+   "L_mm": 108.4,
+   "bore_mm": 24,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 1550,
+   "price_orig": 1550,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 1,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 1,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 26.7,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 2.8,
+     "unit": "A",
+     "src": 1,
+     "basis": "from drawing table"
+    },
+    {
+     "key": "backlash",
+     "value": 40,
+     "unit": "arcsec",
+     "src": 1,
+     "basis": "as published ('<=40 Arcsec'); stored also as 0.667 arcmin"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01 Degree'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "backlash published in arcsec (40); converted to arcmin",
+    "speed 'Peak Speed (RPM)' in drawing = no-load speed on page; stored as speed_max_rpm and speed_noload_rpm",
+    "efficiency, axial and radial loads shown as '-' in drawing: not published",
+    "J_rotor: drawing 'Rotor Inertia (Kg.cm2)'",
+    "OD = largest flange diameter on drawing (body diameter smaller); bore = through-hole diameter on drawing",
+    "web_current_basis_not_stated",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "drawing PDF identified by its title block; linked from catalogue data embedded in myactuator.us pages",
+    "suspicious: rated power 282 W identical for RH-25 and RH-32; RH-32 Kt (6.9) below RH-25 (10.1) despite higher torque"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x4-p36-36",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/47bc0ed2a3597d1a7f6e11586168b4cd7ab5950d.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "voltage_V": 24,
+   "speed_noload_rpm": 111,
+   "speed_rated_rpm": 83,
+   "T_rated_Nm": 10.5,
+   "T_peak_Nm": 34,
+   "I_rated_A": 6.1,
+   "I_peak_A": 21.5,
+   "I_basis": "rms",
+   "power_rated_W": 100,
+   "Kt_out_NmA": 1.9,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.35,
+   "R_basis": "unknown",
+   "L_mH": 0.17,
+   "pole_pairs": 13,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 3e-05,
+   "mass_g": 360,
+   "efficiency_pct": 63.1,
+   "T_backdrive_Nm": 1.14,
+   "OD_mm": 55,
+   "L_mm": 61,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 18,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 321,
+   "price_orig": 321,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 6,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page and drawing"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.9,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "page for slug rmd-x4-p36-36 lists Product Number RMD-X4-P36-36-E; this record and the other X4-P36-36 row carry identical data (same page)",
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "Peak 34 N m differs from sibling RMD-X4-P36-36-E-L (30 N m, own datasheet)",
+    "the page's 'Datasheet' download is actually the -E-L datasheet (not used here)",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "I_basis rms from page labels A(rms)"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36-E",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x4-p36-36",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/47bc0ed2a3597d1a7f6e11586168b4cd7ab5950d.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "voltage_V": 24,
+   "speed_noload_rpm": 111,
+   "speed_rated_rpm": 83,
+   "T_rated_Nm": 10.5,
+   "T_peak_Nm": 34,
+   "I_rated_A": 6.1,
+   "I_peak_A": 21.5,
+   "I_basis": "rms",
+   "power_rated_W": 100,
+   "Kt_out_NmA": 1.9,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.35,
+   "R_basis": "unknown",
+   "L_mH": 0.17,
+   "pole_pairs": 13,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 3e-05,
+   "mass_g": 360,
+   "efficiency_pct": 63.1,
+   "T_backdrive_Nm": 1.14,
+   "OD_mm": 55,
+   "L_mm": 61,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 18,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 321,
+   "price_orig": 321,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 6,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page and drawing"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.9,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "page for slug rmd-x4-p36-36 lists Product Number RMD-X4-P36-36-E; this record and the other X4-P36-36 row carry identical data (same page)",
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "Peak 34 N m differs from sibling RMD-X4-P36-36-E-L (30 N m, own datasheet)",
+    "the page's 'Datasheet' download is actually the -E-L datasheet (not used here)",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "I_basis rms from page labels A(rms)"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36-E-L",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x4-p36-36-e-l",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/3c195724e1cf66a99c947f146565051eec2bfc4a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "voltage_V": 24,
+   "speed_noload_rpm": 111,
+   "speed_rated_rpm": 83,
+   "T_rated_Nm": 10.5,
+   "T_peak_Nm": 30,
+   "T_stall_Nm": 36,
+   "T_backdrive_Nm": 0.2,
+   "I_rated_A": 6.1,
+   "I_peak_A": 21.2,
+   "I_basis": "rms",
+   "efficiency_pct": 64.7,
+   "Kt_out_NmA": 1.8,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.4,
+   "R_basis": "LL",
+   "L_mH": 0.18,
+   "pole_pairs": 11,
+   "backlash_arcmin": 15,
+   "load_axial_N": 1000,
+   "load_radial_N": 1300,
+   "J_rotor_kgm2": 8.2e-05,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 18,
+   "comm": "CAN / EtherCAT",
+   "mass_g": 360,
+   "OD_mm": 55,
+   "L_mm": 61,
+   "power_rated_W": 100,
+   "brake": false,
+   "price_usd": 269,
+   "price_orig": 269,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "speed_rated_rpm": 1,
+    "T_rated_Nm": 1,
+    "T_peak_Nm": 1,
+    "T_stall_Nm": 1,
+    "T_backdrive_Nm": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 1,
+    "Kt_out_NmA": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "load_axial_N": 1,
+    "load_radial_N": 1,
+    "J_rotor_kgm2": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "mass_g": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "power_rated_W": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "I_rated_phase_peak",
+     "value": 8.6,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet: rated phase current A(peak)"
+    },
+    {
+     "key": "I_stall_phase_rms",
+     "value": 21.2,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet stall phase current A(rms); web page labels it 'Peak Current'"
+    },
+    {
+     "key": "Kt_out_peak_basis",
+     "value": 1.3,
+     "unit": "N m/A",
+     "src": 1,
+     "basis": "datasheet 'Module Torque Constant' N m/A(peak)"
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 4.3,
+     "unit": "Vdc/krpm",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "no_load_input_current",
+     "value": 0.9,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 0.4,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.3,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "output_bearing_model",
+     "value": "XRBT 305",
+     "unit": "",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "J_page_value",
+     "value": 8.2e-06,
+     "unit": "kg m2",
+     "src": 0,
+     "basis": "web page 'Inertia 0.082 Kg.cm2' (differs 10x from datasheet)"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "thermal_equilibrium_0rpm_torque",
+     "value": 8.5,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_10.5Nm",
+     "value": 551,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_21Nm",
+     "value": 44,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_31.5Nm",
+     "value": 7,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_34Nm",
+     "value": 2,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_10rpm_torque",
+     "value": 8,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_10.5Nm",
+     "value": 745,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_21Nm",
+     "value": 36,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_30rpm_torque",
+     "value": 8.5,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_10.5Nm",
+     "value": 506,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_21Nm",
+     "value": 34,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_83rpm_torque",
+     "value": 7.5,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_83rpm_10.5Nm",
+     "value": 326,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_83rpm_15Nm",
+     "value": 58,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    }
+   ],
+   "flags": [
+    "conflict:J_rotor datasheet 0.000082 kg m2 vs web 0.082 kg cm2 (=8.2e-6 kg m2); datasheet value stored",
+    "datasheet 'Rated Torque' = best-efficiency 90-degree swing with 5 s hold, rated voltage and speed; 'Peak Torque' = at rated voltage and 10 rpm; rated data for robot use, derate for industrial use",
+    "Kt 1.8 N m/A(rms) and 1.3 N m/A(peak); KT_OUT on host software uses peak phase current",
+    "datasheet R and L are LINE values; page calls them 'phase'",
+    "axial/radial load in datasheet are dynamic ratings C / Cr (kN), stored as N",
+    "datasheet dimension 55x61 mm taken as OD x length",
+    "price 269 USD from page script data; visible page state not separately checked"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-150-E-03",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x8-p20-150-e-03",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/23ed90a13d44c695eb505bbd0038e526c20fd3dc.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 19.612,
+   "voltage_V": 48,
+   "speed_noload_rpm": 158,
+   "speed_rated_rpm": 127,
+   "T_rated_Nm": 43,
+   "T_peak_Nm": 120,
+   "T_stall_Nm": 150,
+   "T_backdrive_Nm": 0.34,
+   "I_rated_A": 17.6,
+   "I_peak_A": 67.18,
+   "I_basis": "rms",
+   "efficiency_pct": 75,
+   "Kt_out_NmA": 2.97,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.18,
+   "R_basis": "LL",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "backlash_arcmin": 15,
+   "load_axial_N": 1400,
+   "load_radial_N": 1900,
+   "J_rotor_kgm2": 0.001023,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "comm": "CAN / EtherCAT",
+   "mass_g": 1330,
+   "OD_mm": 96,
+   "L_mm": 71,
+   "bore_mm": 12.6,
+   "power_rated_W": 574,
+   "brake": false,
+   "price_usd": 725,
+   "price_orig": 725,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "speed_rated_rpm": 1,
+    "T_rated_Nm": 1,
+    "T_peak_Nm": 1,
+    "T_stall_Nm": 1,
+    "T_backdrive_Nm": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 1,
+    "Kt_out_NmA": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "load_axial_N": 1,
+    "load_radial_N": 1,
+    "J_rotor_kgm2": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "mass_g": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "power_rated_W": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "I_rated_phase_peak",
+     "value": 24.89,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet A(peak)"
+    },
+    {
+     "key": "I_stall_phase_rms",
+     "value": 67.18,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet stall phase current; web page labels it 'Peak Current'"
+    },
+    {
+     "key": "Kt_out_peak_basis",
+     "value": 2.1,
+     "unit": "N m/A",
+     "src": 1,
+     "basis": "datasheet N m/A(peak)"
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 13.74,
+     "unit": "Vdc/krpm",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "no_load_input_current",
+     "value": 1.6,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 0.1,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.2,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "output_bearing_model",
+     "value": "CRBT 655",
+     "unit": "",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "J_page_value",
+     "value": 0.0001023,
+     "unit": "kg m2",
+     "src": 0,
+     "basis": "web page 'Inertia 1.023 Kg.cm2' (10x lower than datasheet)"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "thermal_equilibrium_0rpm_torque",
+     "value": 34,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_43Nm",
+     "value": 1271,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_86Nm",
+     "value": 77,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_129Nm",
+     "value": 14,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_150Nm",
+     "value": 2,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_10rpm_torque",
+     "value": 38,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_43Nm",
+     "value": 1593,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_86Nm",
+     "value": 73,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_30rpm_torque",
+     "value": 36,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_43Nm",
+     "value": 913,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_86Nm",
+     "value": 44,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_127rpm_torque",
+     "value": 20,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_127rpm_43Nm",
+     "value": 306,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_127rpm_60Nm",
+     "value": 109,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    }
+   ],
+   "flags": [
+    "conflict:J_rotor datasheet 0.001023 kg m2 vs web 1.023 kg cm2",
+    "datasheet R and L are LINE values; page says phase",
+    "rated/peak torque definitions as in X4-P36-36-E-L datasheet (rated = 90-degree swing with 5 s hold; peak at 10 rpm)",
+    "axial/radial loads: datasheet C / Cr in kN",
+    "datasheet dimensions 96x71 taken as OD x length; hollow 12.6"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P20-200-E",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x10-p20-200-e",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/8f3a4619f4caada5b453e376d5bfc5e589ce9b1e.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 20,
+   "voltage_V": 48,
+   "speed_noload_rpm": 80,
+   "speed_rated_rpm": 74,
+   "T_rated_Nm": 60,
+   "T_peak_Nm": 170,
+   "T_stall_Nm": 200,
+   "T_backdrive_Nm": 1,
+   "I_rated_A": 12.7,
+   "I_peak_A": 56.6,
+   "I_basis": "rms",
+   "efficiency_pct": 80,
+   "Kt_out_NmA": 5.1,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.217,
+   "R_basis": "LL",
+   "L_mH": 0.304,
+   "pole_pairs": 20,
+   "backlash_arcmin": 15,
+   "load_axial_N": 1600,
+   "load_radial_N": 2100,
+   "J_rotor_kgm2": 0.003387,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 19,
+   "comm": "CAN / EtherCAT",
+   "mass_g": 1640,
+   "OD_mm": 124,
+   "L_mm": 63.5,
+   "bore_mm": 12,
+   "power_rated_W": 465,
+   "brake": false,
+   "price_usd": 899,
+   "price_orig": 899,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 1,
+    "voltage_V": 1,
+    "speed_noload_rpm": 1,
+    "speed_rated_rpm": 1,
+    "T_rated_Nm": 1,
+    "T_peak_Nm": 1,
+    "T_stall_Nm": 1,
+    "T_backdrive_Nm": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 1,
+    "Kt_out_NmA": 1,
+    "R_ohm": 1,
+    "L_mH": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "load_axial_N": 1,
+    "load_radial_N": 1,
+    "J_rotor_kgm2": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "mass_g": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "power_rated_W": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "I_rated_phase_peak",
+     "value": 17.9,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet A(peak)"
+    },
+    {
+     "key": "I_stall_phase_rms",
+     "value": 56.6,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet stall phase current; page labels it 'Peak Current'"
+    },
+    {
+     "key": "Kt_out_peak_basis",
+     "value": 3.6,
+     "unit": "N m/A",
+     "src": 1,
+     "basis": "datasheet N m/A(peak)"
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 24.9,
+     "unit": "Vdc/krpm",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "no_load_input_current",
+     "value": 1,
+     "unit": "A",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 0.2,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.1,
+     "unit": "deg",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "output_bearing_model",
+     "value": "CRBT 805",
+     "unit": "",
+     "src": 1,
+     "basis": "datasheet"
+    },
+    {
+     "key": "J_page_value",
+     "value": 0.0003387,
+     "unit": "kg m2",
+     "src": 0,
+     "basis": "web page 'Inertia 3.387 Kg.cm2'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "thermal_equilibrium_0rpm_torque",
+     "value": 53,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_60Nm",
+     "value": 3660,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_120Nm",
+     "value": 37,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_180Nm",
+     "value": 14,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_0rpm_200Nm",
+     "value": 2,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_10rpm_torque",
+     "value": 55,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_60Nm",
+     "value": 1916,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_10rpm_120Nm",
+     "value": 41,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_30rpm_torque",
+     "value": 52,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_60Nm",
+     "value": 1204,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_30rpm_120Nm",
+     "value": 38,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_equilibrium_74rpm_torque",
+     "value": 43,
+     "unit": "N m",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: torque sustainable to thermal equilibrium (90 min test) at this speed"
+    },
+    {
+     "key": "thermal_dwell_74rpm_60Nm",
+     "value": 599,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    },
+    {
+     "key": "thermal_dwell_74rpm_80Nm",
+     "value": 138,
+     "unit": "s",
+     "src": 1,
+     "basis": "datasheet temperature-rise table: time to thermal limit at this torque and speed"
+    }
+   ],
+   "flags": [
+    "conflict:J_rotor datasheet 0.003387 kg m2 vs web 3.387 kg cm2",
+    "datasheet R and L are LINE values; page says phase",
+    "datasheet PDF file is not linked from this product page (page links the 2D drawing); found in the myactuator.us catalogue data, identified by its product name RMD-X10-P20-200-E on page 1",
+    "datasheet dimensions 124x63.5 taken as OD x length; hollow 12"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x8-p20-120",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/f4646a25e80a6f6471855e1a8aeb0e60f0060d69.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 19.612,
+   "voltage_V": 48,
+   "speed_noload_rpm": 158,
+   "speed_rated_rpm": 127,
+   "T_rated_Nm": 43,
+   "T_peak_Nm": 120,
+   "I_rated_A": 17.6,
+   "I_peak_A": 43.8,
+   "I_basis": "rms",
+   "power_rated_W": 574,
+   "Kt_out_NmA": 2.4,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.18,
+   "R_basis": "unknown",
+   "L_mH": 0.31,
+   "pole_pairs": 10,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 0.00015,
+   "mass_g": 1400,
+   "efficiency_pct": 79,
+   "T_backdrive_Nm": 3.2,
+   "OD_mm": 96,
+   "L_mm": 76,
+   "bore_mm": 12.6,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 714,
+   "price_orig": 714,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page and drawing"
+    },
+    {
+     "key": "no_load_current",
+     "value": 1.6,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "the page's 'Datasheet' download is the RMD-X8-P20-150-E-03 datasheet, not this model (not used here)",
+    "backdrive torque 3.2 N m in drawing is 10x the 0.34 of the sibling -150-E-03 datasheet; possible typo",
+    "page lists Product Number RMD-X8-P20-120-E",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "I_basis rms from page A(rms) labels"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x6-p20-60",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/a1efa5609d98decbd3a05118e031fdbc55d58a57.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 19.612,
+   "voltage_V": 48,
+   "speed_noload_rpm": 176,
+   "speed_rated_rpm": 153,
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 60,
+   "I_rated_A": 9.5,
+   "I_peak_A": 29.1,
+   "power_rated_W": 320,
+   "efficiency_pct": 72.7,
+   "Kt_out_NmA": 2.1,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.41,
+   "R_basis": "unknown",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "T_backdrive_Nm": 1.6,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 6.6e-05,
+   "mass_g": 780,
+   "OD_mm": 80,
+   "L_mm": 67.5,
+   "bore_mm": 8.6,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 428,
+   "price_orig": 428,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 1,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "efficiency_pct": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 16,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.9,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "output_bearing_type",
+     "value": "Crossed roller",
+     "unit": "",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "T_peak_page_value",
+     "value": 50,
+     "unit": "N m",
+     "src": 0,
+     "basis": "web page 'Peak Torque 50'; drawing says 60 (stall table on page also lists 60 N m for 5 s)"
+    },
+    {
+     "key": "stall_15s_torque",
+     "value": 30.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 17 C, stall time 15 s, phase current 12.7 Arms"
+    },
+    {
+     "key": "stall_10s_torque",
+     "value": 40.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 29 C, stall time 10 s, phase current 17.7 Arms"
+    },
+    {
+     "key": "stall_8s_torque",
+     "value": 50.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 37 C, stall time 8 s, phase current 22.6 Arms"
+    },
+    {
+     "key": "stall_5s_torque",
+     "value": 60.0,
+     "unit": "N m",
+     "src": 0,
+     "basis": "page stall table: temp rise 24 C, stall time 5 s, phase current 28.3 Arms"
+    }
+   ],
+   "flags": [
+    "conflict:T_peak page 50 N m vs drawing 60 N m; drawing value stored",
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "conflict:mass page 0.78 kg vs drawing 0.82 kg (page value stored)",
+    "OD 80 mm from web page 'diameter 80 mm' field (drawing shows 80 +-0.1 as a hole spacing/outline dimension); length 67.5 from drawing; hollow 8.6",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-32-R",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x8-p9-32-r",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/e90049021b6ffd91c67131c39c0603c31bae9606.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 9,
+   "voltage_V": 24,
+   "speed_noload_rpm": 277,
+   "speed_rated_rpm": 244,
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 32,
+   "I_rated_A": 6.2,
+   "I_peak_A": 30,
+   "power_rated_W": 204,
+   "efficiency_pct": 82,
+   "Kt_out_NmA": 1.3,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.13,
+   "R_basis": "unknown",
+   "L_mH": 0.081,
+   "pole_pairs": 21,
+   "T_backdrive_Nm": 0.8,
+   "backlash_arcmin": 8,
+   "J_rotor_kgm2": 0.000143,
+   "mass_g": 550,
+   "OD_mm": 96,
+   "L_mm": 41.2,
+   "comm": "RS485",
+   "brake": false,
+   "price_usd": 571,
+   "price_orig": 571,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "efficiency_pct": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 10.9,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.9,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "encoder_single_bits",
+     "value": 18,
+     "unit": "bit",
+     "src": 1,
+     "basis": "page: Single Encoder; drawing ABS-18BIT"
+    },
+    {
+     "key": "inner_hole_diameter",
+     "value": 47,
+     "unit": "mm",
+     "src": 1,
+     "basis": "drawing: dimension Ø47 +-0.1 on side view (frameless hollow ring); not confirmed as through-bore"
+    },
+    {
+     "key": "winding_connection_delta",
+     "value": 1,
+     "unit": "",
+     "src": 0,
+     "basis": "page: phase connection 'Δ' (delta), not Y"
+    }
+   ],
+   "flags": [
+    "conflict:backlash page 8 arcmin vs drawing '<=10'",
+    "conflict:mass page 0.55 kg vs drawing 0.53 kg",
+    "L_mH page 0.081 vs drawing 0.08",
+    "delta-connected winding",
+    "thin hollow frameless unit; planetary ratio 9",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "web_current_basis_not_stated"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X12-P20-320",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x12-p20-320",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/ced8e326890d02e78deabf2ba71db84b30383225.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 20,
+   "voltage_V": 48,
+   "speed_noload_rpm": 125,
+   "speed_rated_rpm": 100,
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 320,
+   "I_rated_A": 30,
+   "I_peak_A": 100,
+   "I_basis": "rms",
+   "power_rated_W": 900,
+   "Kt_out_NmA": 3.3,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.12,
+   "R_basis": "unknown",
+   "L_mH": 0.05,
+   "pole_pairs": 20,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 0.0012900000000000001,
+   "mass_g": 2400,
+   "efficiency_pct": 75,
+   "T_backdrive_Nm": 3.8,
+   "OD_mm": 124,
+   "L_mm": 85,
+   "bore_mm": 12.6,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "CAN BUS / EtherCAT",
+   "brake": false,
+   "price_usd": 1285,
+   "price_orig": 1285,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 17.9,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page and drawing"
+    },
+    {
+     "key": "no_load_current",
+     "value": 2.7,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "I_basis rms from page A(rms) labels",
+    "OD = largest diameter on drawing (others on the side view are smaller body/spigot diameters 109/85 for X12, 144/124/115 for X15)",
+    "page 'diameter' field is not used",
+    "conflict:mass page 2.4 kg vs drawing 2.37 kg (page value stored)"
+   ]
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X15-P20-450",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://myactuator.us/products/rmd-x-series/rmd-x15-p20-450",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/9864c0ec51eccabef3bdcc1ab1cc53737c136b17.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 20.25,
+   "voltage_V": 72,
+   "speed_noload_rpm": 108,
+   "speed_rated_rpm": 98,
+   "T_rated_Nm": 145,
+   "T_peak_Nm": 450,
+   "I_rated_A": 25,
+   "I_peak_A": 69.2,
+   "I_basis": "rms",
+   "power_rated_W": 1480,
+   "Kt_out_NmA": 5.8,
+   "Kt_basis": "unknown",
+   "R_ohm": 0.08,
+   "R_basis": "unknown",
+   "L_mH": 0.14,
+   "pole_pairs": 20,
+   "backlash_arcmin": 10,
+   "J_rotor_kgm2": 0.0031600000000000005,
+   "mass_g": 3500,
+   "efficiency_pct": 82.4,
+   "T_backdrive_Nm": 4,
+   "OD_mm": 166,
+   "L_mm": 69,
+   "bore_mm": 21.5,
+   "encoder_motor_bits": 17,
+   "encoder_out_bits": 17,
+   "comm": "485 / EtherCAT / CAN BUS",
+   "brake": false,
+   "price_usd": 1785,
+   "price_orig": 1785,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "backlash_arcmin": 0,
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "efficiency_pct": 1,
+    "T_backdrive_Nm": 1,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "bore_mm": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "brake": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 29.9,
+     "unit": "Vdc/krpm",
+     "src": 0,
+     "basis": "page and drawing"
+    },
+    {
+     "key": "no_load_current",
+     "value": 3.5,
+     "unit": "A",
+     "src": 0,
+     "basis": "page"
+    },
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 0.01,
+     "unit": "deg",
+     "src": 0,
+     "basis": "'<0.01'"
+    },
+    {
+     "key": "max_order_qty",
+     "value": 50,
+     "unit": "units",
+     "src": 0,
+     "basis": "page"
+    }
+   ],
+   "flags": [
+    "conflict:backlash page 10 arcmin vs drawing '<=15'",
+    "web_loads_unit_dubious: page lists axial/radial load in 'N' (e.g. 0.25 N) but datasheet column is KN and drawings show '-'; not used",
+    "R_label: web page says 'Motor Phase Resistance' while MyActuator datasheets (X4-P36-36-E-L, X8-P20-150-E-03, X10-P20-200-E) call the same kind of value 'Motor Line Resistance'; basis left unknown",
+    "I_basis rms from page A(rms) labels",
+    "OD = largest diameter on drawing (others on the side view are smaller body/spigot diameters 109/85 for X12, 144/124/115 for X15)",
+    "ratio 20.25"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-4438-30-NE",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-4438-32-ne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 30,
+   "T_rated_Nm": 10,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 160,
+   "I_peak_A": 10,
+   "Kt_basis": "unknown",
+   "mass_g": 237,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 44,
+   "height_mm": 43.4,
+   "price_usd": 189,
+   "price_orig": 189,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_peak_A": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits",
+    "page title/model HTDW-4438-30-NE (alias HTDW-4530-02-DNE); URL slug says 4438-32-ne",
+    "page gives no locked-rotor torque, rated current, power or Kt",
+    "page lists only Length 44 mm and Height 43.4 mm"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTCP-4531-06-CYC cycloidal hollow",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htcp-4531-06-cyc",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 31,
+   "T_rated_Nm": 2,
+   "T_stall_Nm": 10,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 160,
+   "I_rated_A": 0.7,
+   "I_peak_A": 10,
+   "power_rated_W": 8.5,
+   "Kt_out_NmA": 0.272,
+   "Kt_basis": "unknown",
+   "mass_g": 237,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "width_mm": 44,
+   "height_mm": 44.9,
+   "price_usd": 259,
+   "price_orig": 259,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    },
+    {
+     "key": "poles",
+     "value": 14,
+     "unit": "",
+     "src": 0,
+     "basis": "page: 'Poles 14' (pole count, not pole pairs)"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits",
+    "page says 'Poles 14' (not 'pole pairs'): pole_pairs not stored, see specs_extra"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5022-02-DNE",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-5022-02-dne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 22,
+   "T_rated_Nm": 3.5,
+   "T_stall_Nm": 13,
+   "speed_rated_rpm": 82,
+   "speed_noload_rpm": 123,
+   "I_rated_A": 2,
+   "I_peak_A": 10,
+   "power_rated_W": 30,
+   "Kt_out_NmA": 0.54,
+   "Kt_basis": "unknown",
+   "mass_g": 322,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 50,
+   "height_mm": 47.4,
+   "price_usd": 189,
+   "price_orig": 189,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits",
+    "page title says '13Nm Peak' while the text says 13 Nm locked-rotor torque; T_peak_Nm not set",
+    "Kt 0.54 is identical to the 36:1 HTDW-5036 despite different ratio"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5036-02-DNE",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-5036-02-dne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "T_rated_Nm": 6,
+   "T_stall_Nm": 21,
+   "speed_rated_rpm": 50,
+   "speed_noload_rpm": 75,
+   "I_rated_A": 2,
+   "I_peak_A": 10,
+   "power_rated_W": 30,
+   "Kt_out_NmA": 0.54,
+   "Kt_basis": "unknown",
+   "mass_g": 323,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 50,
+   "height_mm": 47.4,
+   "price_usd": 189,
+   "price_orig": 189,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTPU-6035-04-CNE ultra-thin",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htpu-6035-04-cne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 35,
+   "T_rated_Nm": 10,
+   "T_stall_Nm": 36,
+   "speed_rated_rpm": 50,
+   "speed_noload_rpm": 60,
+   "I_rated_A": 3,
+   "I_peak_A": 15,
+   "power_rated_W": 52,
+   "Kt_out_NmA": 0.531,
+   "Kt_basis": "unknown",
+   "mass_g": 558,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 61.9,
+   "height_mm": 37,
+   "price_usd": 279,
+   "price_orig": 279,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    },
+    {
+     "key": "outline_length_mm",
+     "value": 115,
+     "unit": "mm",
+     "src": 0,
+     "basis": "Outline L x W x H first dimension"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits",
+    "outline L x W x H = 115 x 61.9 x 37 mm: width 61.9 and height 37 stored, length 115 in specs_extra"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-6036-02-DNE",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-6036-02-dne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "T_rated_Nm": 10,
+   "T_stall_Nm": 45,
+   "speed_rated_rpm": 60,
+   "speed_noload_rpm": 78,
+   "I_rated_A": 3,
+   "I_peak_A": 15,
+   "power_rated_W": 52,
+   "Kt_out_NmA": 0.531,
+   "Kt_basis": "unknown",
+   "mass_g": 565,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 60,
+   "height_mm": 56,
+   "price_usd": 219,
+   "price_orig": 219,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-6036-02-CNE (cross-roller)",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-6036-02-cne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 36,
+   "T_rated_Nm": 10,
+   "T_stall_Nm": 45,
+   "speed_rated_rpm": 60,
+   "speed_noload_rpm": 78,
+   "I_rated_A": 3,
+   "I_peak_A": 15,
+   "power_rated_W": 52,
+   "Kt_out_NmA": 0.531,
+   "Kt_basis": "unknown",
+   "mass_g": 570,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 60,
+   "height_mm": 56,
+   "price_usd": 229,
+   "price_orig": 229,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTPU-7033-04-CNE ultra-thin",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htpu-7033-04-cne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 33,
+   "T_rated_Nm": 20,
+   "T_stall_Nm": 50,
+   "speed_rated_rpm": 40,
+   "speed_noload_rpm": 48,
+   "I_rated_A": 4.8,
+   "I_peak_A": 20,
+   "power_rated_W": 84,
+   "Kt_out_NmA": 0.59,
+   "Kt_basis": "unknown",
+   "mass_g": 808,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 71.5,
+   "height_mm": 36.9,
+   "price_usd": 339,
+   "price_orig": 339,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    },
+    {
+     "key": "outline_length_mm",
+     "value": 140.5,
+     "unit": "mm",
+     "src": 0,
+     "basis": "Outline L x W x H first dimension"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits",
+    "outline L x W x H = 140.5 x 71.5 x 36.9 mm: width 71.5 and height 36.9 stored, length 140.5 in specs_extra"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-7535-02-CNE (cross-roller)",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://store.hightorque.cn/products/htdw-7535-02-cne",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 35,
+   "T_rated_Nm": 20,
+   "T_stall_Nm": 70,
+   "speed_rated_rpm": 50,
+   "speed_noload_rpm": 60,
+   "I_rated_A": 4.2,
+   "I_peak_A": 20,
+   "power_rated_W": 94,
+   "Kt_out_NmA": 0.602,
+   "Kt_basis": "unknown",
+   "mass_g": 850,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "pole_pairs": 14,
+   "width_mm": 75,
+   "height_mm": 56,
+   "price_usd": 309,
+   "price_orig": 309,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "power_rated_W": 0,
+    "Kt_out_NmA": 0,
+    "mass_g": 0,
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "backlash_arcmin": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "control_rate_kHz": 0,
+    "pole_pairs": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 12 arcmin'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 0,
+     "basis": "'under 15 arcmin'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 0
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 0
+    },
+    {
+     "key": "control_accuracy",
+     "value": 10,
+     "unit": "%",
+     "src": 0,
+     "basis": "'Control Accuracy +-10%'"
+    }
+   ],
+   "flags": [
+    "backlash published as 'under 10 arcmin' (upper bound)",
+    "store page text shows 'Sold out' next to the price: availability unverified",
+    "Kt (Nm/A) basis not stated; does not equal rated torque / rated current, so it may be motor-side or a different convention",
+    "'Locked-Rotor Torque' stored as T_stall_Nm",
+    "encoder: 'dual 14-bit' (high-speed and low-speed ends) mapped to motor/output bits"
+   ]
+  },
+  {
+   "vendor": "HighTorque",
+   "name": "HTDW-102020-03-CYC",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://www.hightorque.cn/product?id=115",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn2.hightorque.cn/wp-content/uploads/2023/07/20261113%E6%96%B0%E6%A8%A1%E7%BB%84%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C-%E5%8F%8CA5-%E6%A8%AA%E6%9D%BF_15.png",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 20,
+   "T_rated_Nm": 30,
+   "T_stall_Nm": 100,
+   "speed_rated_rpm": 161,
+   "speed_noload_rpm": 182,
+   "power_rated_W": 505,
+   "mass_g": 1380,
+   "OD_mm": 102,
+   "voltage_V": 48,
+   "voltage_min_V": 12,
+   "voltage_max_V": 60,
+   "I_rated_A": 13,
+   "I_peak_A": 40,
+   "Kt_out_NmA": 2.308,
+   "Kt_basis": "unknown",
+   "pole_pairs": 21,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 5,
+   "comm": "CANFD / CAN",
+   "L_mm": 64,
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "voltage_V": 1,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "Kt_out_NmA": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "control_rate_kHz": 1,
+    "L_mm": 1
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<12'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "torque_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "speed_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<15'"
+    }
+   ],
+   "flags": [
+    "Kt (Nm/A) basis not stated in the manual page",
+    "backlash '<10 arcmin' (upper bound) from manual image; the web page's generic spec block (backlash <1 arcmin, rated 12 Nm, IP54, -15..60 C) is a template identical across models and conflicts with the headline figures: not used",
+    "manual page parameter 'peak current' stored as I_peak_A; I_basis unknown",
+    "web page label 'length and width' vs round housing in the drawing",
+    "OD 102 mm: manual calls it length and width; installation drawing shows a circle labelled 102 (read at low resolution); L 64 mm = 'height'",
+    "OD 116 mm: manual 'length and width'; drawing shows Ø116; L 63.2 = 'height'"
+   ]
+  },
+  {
+   "vendor": "HighTorque",
+   "name": "HTCW-120023-06-CYC",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://www.hightorque.cn/product?id=210",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn2.hightorque.cn/wp-content/uploads/2023/07/20261113%E6%96%B0%E6%A8%A1%E7%BB%84%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C-%E5%8F%8CA5-%E6%A8%AA%E6%9D%BF_16.png",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 23,
+   "T_rated_Nm": 45,
+   "T_stall_Nm": 190,
+   "speed_rated_rpm": 45,
+   "speed_noload_rpm": 145,
+   "power_rated_W": 212,
+   "mass_g": 1850,
+   "OD_mm": 116,
+   "voltage_V": 48,
+   "voltage_min_V": 12,
+   "voltage_max_V": 60,
+   "I_rated_A": 6.7,
+   "I_peak_A": 60,
+   "Kt_out_NmA": 6.716,
+   "Kt_basis": "unknown",
+   "pole_pairs": 21,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 5,
+   "comm": "CANFD / CAN",
+   "L_mm": 63.2,
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "OD_mm": 1,
+    "voltage_V": 1,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "Kt_out_NmA": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "control_rate_kHz": 1,
+    "L_mm": 1
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<12'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "torque_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "speed_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 10,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<10'"
+    }
+   ],
+   "flags": [
+    "Kt (Nm/A) basis not stated in the manual page",
+    "backlash '<10 arcmin' (upper bound) from manual image; the web page's generic spec block (backlash <1 arcmin, rated 12 Nm, IP54, -15..60 C) is a template identical across models and conflicts with the headline figures: not used",
+    "manual page parameter 'peak current' stored as I_peak_A; I_basis unknown",
+    "web page label 'length and width' vs round housing in the drawing",
+    "OD 102 mm: manual calls it length and width; installation drawing shows a circle labelled 102 (read at low resolution); L 64 mm = 'height'",
+    "OD 116 mm: manual 'length and width'; drawing shows Ø116; L 63.2 = 'height'"
+   ]
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTCP-5031-06-CYC cycloidal hollow",
+   "gear": "cycloid",
+   "sources": [
+    {
+     "url": "https://www.hightorque.cn/product?id=2938",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://cdn2.hightorque.cn/wp-content/uploads/2026/03/20261112%E6%96%B0%E6%A8%A1%E7%BB%84%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C-%E5%8F%8CA5-%E6%A8%AA%E6%9D%BF_14.png",
+     "kind": "datasheet",
+     "accessed": "2026-11-26"
+    },
+    {
+     "url": "https://store.hightorque.cn/products/htcp-5031-06-cyc",
+     "kind": "store",
+     "accessed": "2026-11-26"
+    }
+   ],
+   "ratio": 31,
+   "T_rated_Nm": 4,
+   "T_stall_Nm": 16,
+   "speed_rated_rpm": 50,
+   "speed_noload_rpm": 103,
+   "power_rated_W": 21,
+   "mass_g": 385,
+   "width_mm": 50,
+   "height_mm": 53,
+   "voltage_V": 24,
+   "voltage_min_V": 12,
+   "voltage_max_V": 50.4,
+   "I_rated_A": 2,
+   "I_peak_A": 10,
+   "Kt_out_NmA": 0.54,
+   "Kt_basis": "unknown",
+   "pole_pairs": 14,
+   "backlash_arcmin": 10,
+   "encoder_motor_bits": 14,
+   "encoder_out_bits": 14,
+   "control_rate_kHz": 3,
+   "comm": "CANFD / CAN",
+   "price_usd": 259,
+   "price_orig": 259,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-26",
+   "qty": 1,
+   "buy": "cc_direct",
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "mass_g": 0,
+    "width_mm": 1,
+    "height_mm": 0,
+    "voltage_V": 1,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "Kt_out_NmA": 1,
+    "pole_pairs": 1,
+    "backlash_arcmin": 1,
+    "encoder_motor_bits": 1,
+    "encoder_out_bits": 1,
+    "control_rate_kHz": 1,
+    "price_usd": 2,
+    "price_orig": 2,
+    "qty": 0
+   },
+   "specs_extra": [
+    {
+     "key": "repeat_positioning_accuracy",
+     "value": 12,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<12'"
+    },
+    {
+     "key": "response_time",
+     "value": 140,
+     "unit": "us",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "can_baud_rate",
+     "value": 5,
+     "unit": "Mbps",
+     "src": 1,
+     "basis": "manual page"
+    },
+    {
+     "key": "torque_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "speed_control_accuracy",
+     "value": 5,
+     "unit": "%",
+     "src": 1,
+     "basis": "manual page '+-5%'"
+    },
+    {
+     "key": "absolute_positioning_accuracy",
+     "value": 15,
+     "unit": "arcmin",
+     "src": 1,
+     "basis": "manual page '<15'"
+    }
+   ],
+   "flags": [
+    "Kt (Nm/A) basis not stated in the manual page",
+    "backlash '<10 arcmin' (upper bound) from manual image; the web page's generic spec block (backlash <1 arcmin, rated 12 Nm, IP54, -15..60 C) is a template identical across models and conflicts with the headline figures: not used",
+    "manual page parameter 'peak current' stored as I_peak_A; I_basis unknown",
+    "square 50 x 50 mm housing (drawing), height 53 mm",
+    "store page (source 2) text gives no specs and shows 'Sold out'; specs from the manual image and the cn page"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6467 @@
+{
+"drop": "claude_b_china_joints",
+"author": "claude-subagent",
+"date": "2026-11-26",
+"searched": [
+"关节模组 价格",
+"准直驱 关节电机 淘宝 价格 行星减速 一体化关节模组",
+"一体化关节 淘宝",
+"摆线减速 关节模组 价格 机器人 摆线关节 一体化",
+"谐波关节模组 价格 (via 人形机器人 关节模组 成本 单价)",
+"机器狗 关节电机 拆解 成本 宇树 Go2",
+"人形机器人 关节 成本 单价 行星关节 谐波关节 元/个",
+"知乎 关节电机 选型 灵足 达妙 高擎 因克斯 价格",
+"电子发烧友 / bilibili 关节电机 拆解 RobStride",
+"灵足时代 RobStride 产品规格介绍 RS00-RS06",
+"达妙 DM-J4310-2EC 价格 元",
+"达妙 DM-J8009P-2EC 淘宝",
+"CyberGear 微电机 499元 参数",
+"高擎机电 关节电机 价格 参数",
+"ENCOS 因克斯 关节模组 参数",
+"意优 eyoubot 谐波关节 淘宝 价格",
+"傅利叶 FSA 一体化执行器 参数 价格",
+"智元 PowerFlow 关节模组 售价",
+"星汉动力 轴向磁通 关节模组",
+"雷赛 / 步科 Kinco 关节模组 价格",
+"Unitree GO-M8010-6 / A1 motor",
+"seeedstudio.com RobStride 00-06 product pages and datasheet PDFs",
+"rcdrone.top Shopify JSON: damiao-motor, eyou-motor, hexfellow, harmonic-robot-joint-actuator, brand search",
+"aifitlab.com Shopify JSON: encos-motor, robstride-motor, deep-robotics-motor, motorevo-motor, linkdynamics-motor, daran-motor, magiclab-motor, unitree, xiaomi-motor and 8 more brand collections",
+"store.hightorque.cn products.json",
+"shop.unitree.com products.json",
+"damiaokeji.com product pages",
+"worldrobotconference.com exhibitor PDFs (DAMIAO 2025 manual, EYOU 2026 selection manual, Juxie 2025 manual, Xianghan 2026-07 catalog)",
+"github: belovictor/cybergear-docs (CyberGear manual translation)"
+],
+"blocked": [
+"https://s.taobao.com/search: login wall, no listing data without sign-in",
+"https://s.1688.com/selloffer/offer_search.htm: anti-bot stub page (2.7 kB), no listings",
+"https://rcdrone.top/products/*: WebFetch HTTP 403; product .json endpoint reachable by plain GET",
+"https://www.robstride.com/: JavaScript shell, no product content",
+"https://www.fftai.cn/data/download/*.pdf (Fourier): returns HTML instead of the PDF",
+"https://www.agibot.com/qzproduct/news: HTTP 404 to fetcher",
+"https://www.seeedstudio.com/*: intermittent HTTP 429; 4 of 7 RobStride pages read",
+"https://store.hightorque.cn/: HTTP 429 / local_rate_limited on first tries; read after a pause",
+"https://www.mi.com/cyber-gear: page renders without price or specs"
+],
+"leads": [
+{
+"name": "Fourier FSA series (傅利叶)",
+"url": "https://support.fftai.com/en/docs/Component/FSA/",
+"why_not_ingested": "no public datasheet or price reachable; fftai.cn PDF links return HTML"
+},
+{
+"name": "Agibot PowerFlow R52 / PF86 (智元)",
+"url": "https://www.agibot.com/qzproduct/news",
+"why_not_ingested": "search snippet of the official page: R52 peak 19 N.m, rated 6 N.m, 0.45 kg; page 404 to fetcher, no price"
+},
+{
+"name": "Leadshine (雷赛) / Kinco (步科) / Inovance / Estun joint modules",
+"url": "https://www.leadshine.com/",
+"why_not_ingested": "no public joint-module listing or price found; frameless-motor makers in press, RFQ only"
+},
+{
+"name": "星汉动力 axial-flux joint module",
+"url": "https://www.bilibili.com/read/cv49820116",
+"why_not_ingested": "named in an industry article as entering volume production in 2026; no specs or price found"
+},
+{
+"name": "Xianghan (常州祥翰) DZA planetary / DZB cycloid joint modules",
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723094042000344_20260723094042A194.pdf",
+"why_not_ingested": "catalog has specs (e.g. DZA52: 36:1, 6.6/12 N.m, 400 g) but no price and garbled tables; cycloid series worth a follow-up"
+},
+{
+"name": "Juxie CE-RB planetary/harmonic series (巨蟹)",
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721144628000483_20260721144628A042.pdf",
+"why_not_ingested": "catalog tables extract garbled; only R68/R83 harmonic ingested from rcdrone"
+},
+{
+"name": "HighTorque HTPW-7507-02-DNE / HTDW-4438-30-NE-JC / HTDW-5036-02-CNE",
+"url": "https://store.hightorque.cn/collections/servo-joint-module",
+"why_not_ingested": "store lists price (USD 189/199/199) but empty description"
+},
+{
+"name": "DAMIAO DM-J6248-2EC (non-P), DM-D5730, DM-S3519-1EC",
+"url": "https://damiao.roboticscenter.ai/",
+"why_not_ingested": "J6248 has a roboticscenter price only; D5730 direct drive and S3519 discrete gearmotor out of scope for this pass"
+},
+{
+"name": "EYOU PHU/PHA/RHU other sizes, PH internal-rotor torque motors",
+"url": "https://rcdrone.top/collections/eyou-motor",
+"why_not_ingested": "priced on rcdrone (PHU11-40: USD 537-1593, PHA: 891-1199, RHU14-40: 495-1341); specs per size not pulled"
+},
+{
+"name": "ENCOS EC-A9016/9020/9025, A10820/10825, A13715/13720, harmonic A3814/A5013/A6013",
+"url": "https://aifitlab.com/collections/encos-motor",
+"why_not_ingested": "priced on aifitlab (USD 1375-2370) but outside 40-130 mm or >200 N.m, or harmonic; not pulled"
+},
+{
+"name": "DEEP Robotics J80-27P / J100-64P / J100-116P (云深处)",
+"url": "https://aifitlab.com/collections/deep-robotics-motor",
+"why_not_ingested": "72 V, 105-126 mm, USD 2335-4600; specs partly listed (rated 28/65/115.5 N.m), peak not pulled"
+},
+{
+"name": "Motorevo PA105-27-18, HA-80-100",
+"url": "https://aifitlab.com/collections/motorevo-motor",
+"why_not_ingested": "peak 400 / 304 N.m, out of focus (prices USD 900 / 790)"
+},
+{
+"name": "MagicLab P60N30, P90N20, P110, H60, H70, T28 (魔法原子)",
+"url": "https://aifitlab.com/collections/magiclab-motor",
+"why_not_ingested": "priced USD 1130-3770; specs not pulled"
+},
+{
+"name": "Lumos, Phybot, Nous, CmdRob, RealMan WHJ, Ti5 other sizes",
+"url": "https://aifitlab.com/collections/servo-motor",
+"why_not_ingested": "priced on aifitlab/rcdrone (mostly USD 750-5400, harmonic or premium); specs not pulled"
+},
+{
+"name": "LK-TECH (瓴控) MG geared motors, Haitai (海泰), Zhongling hub motors",
+"url": "https://aifitlab.com/collections/lkmtech-motor",
+"why_not_ingested": "large catalogs, mostly direct-drive or small geared servos; not pulled this pass"
+},
+{
+"name": "MyActuator (脉塔) RMD-X and RH harmonic series",
+"url": "https://rcdrone.top/collections/harmonic-robot-joint-actuator",
+"why_not_ingested": "RH-14..32 priced USD 1259-2259 on rcdrone; left for the segment that covers MyActuator to avoid duplicate rows"
+},
+{
+"name": "Unitree B1 motor / IM6014",
+"url": "https://shop.unitree.com/products/b1-motor",
+"why_not_ingested": "B1 listed USD 3000 unavailable, no specs in listing; IM6014 has no gearbox spec"
+},
+{
+"name": "Industry cost quotes (not products)",
+"url": "https://www.bilibili.com/read/cv49820116",
+"why_not_ingested": "promotional selection guide: harmonic rotary joint 1500-2500 CNY per joint, QDD joint 3000-6000 CNY (import-oriented); analyst note (中邮证券 via 163.com) puts Unitree G1 core joints at 27,500 CNY per robot. Context only"
+},
+{
+"name": "Taobao/Tmall small Shenzhen makers",
+"url": "https://s.taobao.com/search?q=%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84",
+"why_not_ingested": "login wall; search snippets returned no Taobao titles or prices for 关节模组 / 准直驱 queries"
+}
+],
+"records": [
+{
+"id": "robstride_rs00",
+"name": "RobStride 00",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 57,
+"L_mm": 51,
+"bore_mm": null,
+"mass_g": 310,
+"T_rated_Nm": 5,
+"T_peak_Nm": 14,
+"speed_rated_rpm": 260,
+"speed_noload_rpm": 315,
+"Kt_out_NmA": 1.48,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 125,
+"price_currency_orig": "USD",
+"price_orig": 125,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-00-Actuator-p-6664.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-00-qdd-14n-m-integrated-actuator-module-high-performance-robotics-joint-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output."
+},
+{
+"id": "robstride_rs01",
+"name": "RobStride 01",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 7.75,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 36,
+"OD_mm": 78.5,
+"L_mm": 40,
+"bore_mm": null,
+"mass_g": 380,
+"T_rated_Nm": 6,
+"T_peak_Nm": 17,
+"speed_rated_rpm": 275,
+"speed_noload_rpm": 315,
+"Kt_out_NmA": 1.22,
+"Kt_basis": "out_Arms",
+"R_ohm": 0.58,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 130,
+"price_currency_orig": "USD",
+"price_orig": 130,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-01-qdd-17n-m-integrated-actuator-module-7-75-1-reduction-ratio-36v-380g-foc-drive-14-bit-encoder-for-robotics-automation",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://files.seeedstudio.com/Bazaar/product_pdf/100029452.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output. Seeed datasheet PDF 100029452 (updated 2026-11-11) shows the same price. Single 14-bit encoder (rs01 only)."
+},
+{
+"id": "robstride_rs02",
+"name": "RobStride 02",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 7.75,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 78.5,
+"L_mm": 45.5,
+"bore_mm": null,
+"mass_g": 405,
+"T_rated_Nm": 6,
+"T_peak_Nm": 17,
+"speed_rated_rpm": 360,
+"speed_noload_rpm": 410,
+"Kt_out_NmA": 1.22,
+"Kt_basis": "out_Arms",
+"R_ohm": 0.58,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 145,
+"price_currency_orig": "USD",
+"price_orig": 145,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-02-qdd-17n-m-integrated-actuator-module-7-75-1-ratio-dual-14-bit-magnetic-encoders-48v-405g-foc-drive-for-robotics",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://files.seeedstudio.com/products/RobStride/Product%20Literature/RS02/RS02User%20Manual251112.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://files.seeedstudio.com/Bazaar/product_pdf/100064875.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 2,
+"R_ohm": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy",
+"conflict:mass_405g_listing_vs_380g_RS02_manual_251112"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output. RS02 user manual (251112): Kt 1.22 N.m/Arms, rated 6 N.m at 7 Apk, peak 17 N.m at 23 Apk, 28 poles. Seeed datasheet PDF 100064875 (updated 2026-11-11) shows the same price."
+},
+{
+"id": "robstride_rs03",
+"name": "RobStride 03",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 106,
+"L_mm": 56,
+"bore_mm": null,
+"mass_g": 880,
+"T_rated_Nm": 20,
+"T_peak_Nm": 60,
+"speed_rated_rpm": 180,
+"speed_noload_rpm": 195,
+"Kt_out_NmA": 2.36,
+"Kt_basis": "out_Arms",
+"R_ohm": 0.39,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 225,
+"price_currency_orig": "USD",
+"price_orig": 225,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-03-qdd-60n-m-integrated-actuator-module-48v-dual-encoders-planetary-reducer-ip52-9-1-ratio",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://files.seeedstudio.com/Bazaar/product_pdf/100081690.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output. Seeed datasheet PDF 100081690 (updated 2026-11-11) shows the same price."
+},
+{
+"id": "robstride_rs04",
+"name": "RobStride 04",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 120,
+"L_mm": 56,
+"bore_mm": null,
+"mass_g": 1420,
+"T_rated_Nm": 40,
+"T_peak_Nm": 120,
+"speed_rated_rpm": 167,
+"speed_noload_rpm": 200,
+"Kt_out_NmA": 2.1,
+"Kt_basis": "out_Arms",
+"R_ohm": 0.16,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 255,
+"price_currency_orig": "USD",
+"price_orig": 255,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-04-Actuator-p-6775.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-04-qdd-120n-m-integrated-actuator-module-48v-9-1-ratio-dual-magnetic-encoder-ip52-700w-output",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1,
+"R_ohm": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output."
+},
+{
+"id": "robstride_rs05",
+"name": "RobStride 05",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 7.75,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 46,
+"L_mm": 44,
+"bore_mm": null,
+"mass_g": 191,
+"T_rated_Nm": 1.6,
+"T_peak_Nm": 5.5,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 480,
+"Kt_out_NmA": 0.94,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 110,
+"price_currency_orig": "USD",
+"price_orig": 110,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-05-Actuator-p-6666.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-05-qdd-5-5n-m-integrated-robotic-actuator-module-7-75-1-ratio-48v-dual-magnetic-encoders-191g-foc-control",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output."
+},
+{
+"id": "robstride_rs06",
+"name": "RobStride 06",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 88,
+"L_mm": 49,
+"bore_mm": null,
+"mass_g": 621,
+"T_rated_Nm": 11,
+"T_peak_Nm": 36,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 480,
+"Kt_out_NmA": 1.1,
+"Kt_basis": "out_Arms",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 210,
+"price_currency_orig": "USD",
+"price_orig": 210,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/robstride-06-qdd-36n-m-integrated-actuator-module-48v-9-1-reduction-dual-magnetic-encoder-621g-lightweight-joint-drive-for-robotics-automation",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 1,
+"T_peak_Nm": 1,
+"T_rated_Nm": 1,
+"mass_g": 1,
+"OD_mm": 1,
+"Kt_out_NmA": 1
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Price: Seeed Studio store (Seeed is RobStride's distributor), USD excl. VAT. Specs: maker table reproduced on the rcdrone.top listing; size given as a box (W x W x H), so OD_mm is the box width. Kt stated per A rms at the output."
+},
+{
+"id": "robstride_rs10p",
+"name": "RobStride 10P",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 25,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 460,
+"T_rated_Nm": 14,
+"T_peak_Nm": 42,
+"speed_rated_rpm": null,
+"speed_noload_rpm": 125,
+"Kt_out_NmA": 3.73,
+"Kt_basis": "out_Arms",
+"R_ohm": 1.41,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 215,
+"price_currency_orig": "USD",
+"price_orig": 215,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/robstride-10p-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0,
+"ratio": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"OD_not_published_on_listing"
+],
+"notes": "aifitlab listing: rotate rated torque 14 N.m at 100 rpm, stall rated 10 N.m, peak 42 N.m at 19 Apk, machined steel gears, 0.00625 kg.m2 'moment inertia' (basis not stated, not entered)."
+},
+{
+"id": "robstride_edulite05",
+"name": "RobStride EduLite 05",
+"vendor": "RobStride",
+"vendor_local": "灵足时代 (RobStride Dynamics)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 46,
+"L_mm": 44,
+"bore_mm": null,
+"mass_g": 242,
+"T_rated_Nm": 1.8,
+"T_peak_Nm": 6,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 430,
+"Kt_out_NmA": 0.94,
+"Kt_basis": "out_Arms",
+"R_ohm": 2.72,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 80,
+"price_currency_orig": "USD",
+"price_orig": 80,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/robstride-edulite-05-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://aifitlab.com/products/robstride-edulite-05-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 1,
+"ratio": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown"
+],
+"notes": "Education version; rcdrone lists it at USD 97, aifitlab at USD 80."
+},
+{
+"id": "damiao_j3507_2ec",
+"name": "DM-J3507-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 7,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 46,
+"L_mm": 37.9,
+"bore_mm": null,
+"mass_g": 150,
+"T_rated_Nm": 0.8,
+"T_peak_Nm": 3,
+"speed_rated_rpm": 150,
+"speed_noload_rpm": 460,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.8,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 180,
+"price_currency_orig": "USD",
+"price_orig": 180,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/damiao-dm-j3507-2ec",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller",
+"price_from_only"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered. roboticscenter.ai shows 'From USD 180' (high markup reseller)."
+},
+{
+"id": "damiao_j4310_2ec_v11",
+"name": "DM-J4310-2EC V1.1",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 57,
+"L_mm": 46,
+"bore_mm": null,
+"mass_g": 300,
+"T_rated_Nm": 3,
+"T_peak_Nm": 7,
+"speed_rated_rpm": 120,
+"speed_noload_rpm": 200,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.85,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 124.99,
+"price_currency_orig": "USD",
+"price_orig": 124.99,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j4310-2ec-v1-1-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j4340_2ec",
+"name": "DM-J4340-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 40,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 57,
+"L_mm": 53.3,
+"bore_mm": null,
+"mass_g": 362,
+"T_rated_Nm": 9,
+"T_peak_Nm": 27,
+"speed_rated_rpm": 36,
+"speed_noload_rpm": 52.5,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.88,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 198.99,
+"price_currency_orig": "USD",
+"price_orig": 198.99,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j4340-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j4340p_2ec",
+"name": "DM-J4340P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 40,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 57,
+"L_mm": 56.5,
+"bore_mm": null,
+"mass_g": 375,
+"T_rated_Nm": 9,
+"T_peak_Nm": 27,
+"speed_rated_rpm": 36,
+"speed_noload_rpm": 52.5,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.88,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 254.99,
+"price_currency_orig": "USD",
+"price_orig": 254.99,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j4340p-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j6006_2ec",
+"name": "DM-J6006-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 6,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 76,
+"L_mm": 36.5,
+"bore_mm": null,
+"mass_g": 335,
+"T_rated_Nm": 4,
+"T_peak_Nm": 11,
+"speed_rated_rpm": 150,
+"speed_noload_rpm": 226,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.435,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 150.0,
+"price_currency_orig": "USD",
+"price_orig": 150.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j6006-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j6248p_2ec",
+"name": "DM-J6248P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 48,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 76,
+"L_mm": 62.5,
+"bore_mm": null,
+"mass_g": 628,
+"T_rated_Nm": 30,
+"T_peak_Nm": 97,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.17,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 425.0,
+"price_currency_orig": "USD",
+"price_orig": 425.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j6248p-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j8006_2ec_v11",
+"name": "DM-J8006-2EC V1.1",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 6,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 96,
+"L_mm": 40,
+"bore_mm": null,
+"mass_g": 559,
+"T_rated_Nm": 8,
+"T_peak_Nm": 20,
+"speed_rated_rpm": 120,
+"speed_noload_rpm": 194.2,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.4,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 230.0,
+"price_currency_orig": "USD",
+"price_orig": 230.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j8006-2ec-v1-1-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j8009_2ec",
+"name": "DM-J8009-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 98,
+"L_mm": 61.7,
+"bore_mm": null,
+"mass_g": 896,
+"T_rated_Nm": 20,
+"T_peak_Nm": 40,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 168,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.145,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 470.0,
+"price_currency_orig": "USD",
+"price_orig": 470.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j8009-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j8009p_2ec",
+"name": "DM-J8009P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 98,
+"L_mm": 61.7,
+"bore_mm": null,
+"mass_g": 921,
+"T_rated_Nm": 20,
+"T_peak_Nm": 40,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 168,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.145,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 494.99,
+"price_currency_orig": "USD",
+"price_orig": 494.99,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j8009p-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered."
+},
+{
+"id": "damiao_j10010_2ec",
+"name": "DM-J10010-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 112,
+"L_mm": 62,
+"bore_mm": null,
+"mass_g": 1485,
+"T_rated_Nm": 40,
+"T_peak_Nm": 150,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": 75,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.125,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 455.0,
+"price_currency_orig": "USD",
+"price_orig": 455.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j10010-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered. Max outline 120 mm per manual; D = 112 mm body."
+},
+{
+"id": "damiao_j10010l_2ec",
+"name": "DM-J10010L-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 120,
+"L_mm": 53,
+"bore_mm": null,
+"mass_g": 1375,
+"T_rated_Nm": 40,
+"T_peak_Nm": 120,
+"speed_rated_rpm": 70,
+"speed_noload_rpm": 100,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.11,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 225.0,
+"price_currency_orig": "USD",
+"price_orig": 225.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/damiao-dm-j10010l-2ec-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"price_reseller",
+"price_suspect_low_vs_j10010"
+],
+"notes": "Specs: DAMIAO 2025 selection manual (rated/peak torque, speeds at 24 V, ratio, D x H, mass 'approx.', 'interphase resistance' = line-line). Kt not published. Price: reseller, variant with integrated driver, 24 V where offered. rcdrone USD 225 vs roboticscenter USD 525 for the same model; rcdrone title says 48 V."
+},
+{
+"id": "damiao_j4310p_2ec",
+"name": "DM-J4310P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 57,
+"L_mm": 49,
+"bore_mm": null,
+"mass_g": 325,
+"T_rated_Nm": 3.5,
+"T_peak_Nm": 12.5,
+"speed_rated_rpm": 120,
+"speed_noload_rpm": 200,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.58,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 155.0,
+"price_currency_orig": "USD",
+"price_orig": 155.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-j4310p-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C."
+},
+{
+"id": "damiao_j10422p_2ec",
+"name": "DM-J10422P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 22,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 110,
+"L_mm": 89.9,
+"bore_mm": null,
+"mass_g": 2700,
+"T_rated_Nm": 100,
+"T_peak_Nm": 400,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": 120,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.081,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 557.0,
+"price_currency_orig": "USD",
+"price_orig": 557.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-j10422p-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy",
+"out_of_focus"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C. Phase 81 mOhm at 25 C; rated phase current 44.5 A, peak 165 A."
+},
+{
+"id": "damiao_jh11_101_2ec",
+"name": "DM-JH11-101-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 52,
+"L_mm": 60,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 4.8,
+"T_peak_Nm": 10.5,
+"speed_rated_rpm": 20,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 1.1,
+"R_basis": "phase",
+"backlash_arcmin": 0.667,
+"J_out_kgm2": null,
+"price_usd": 378.75,
+"price_currency_orig": "USD",
+"price_orig": 378.75,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-jh11-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy",
+"conflict:listing_price_variant_51_vs_spec_table_101"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C. Harmonic joint; both ratios listed at the same price; 17-bit dual encoders (JH14/JH17), CAN-FD 5 Mbps. Backlash 'less than 40 arcsec'. Mass not given."
+},
+{
+"id": "damiao_jh14_51_2ec",
+"name": "DM-JH14-51-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 70,
+"L_mm": 70,
+"bore_mm": null,
+"mass_g": 775,
+"T_rated_Nm": 5.4,
+"T_peak_Nm": 18,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.243,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 476.5,
+"price_currency_orig": "USD",
+"price_orig": 476.5,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-jh14-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C. Harmonic joint; both ratios listed at the same price; 17-bit dual encoders (JH14/JH17), CAN-FD 5 Mbps."
+},
+{
+"id": "damiao_jh14_101_2ec",
+"name": "DM-JH14-101-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 70,
+"L_mm": 70,
+"bore_mm": null,
+"mass_g": 775,
+"T_rated_Nm": 7.8,
+"T_peak_Nm": 28,
+"speed_rated_rpm": 20,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.243,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 476.5,
+"price_currency_orig": "USD",
+"price_orig": 476.5,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-jh14-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C. Harmonic joint; both ratios listed at the same price; 17-bit dual encoders (JH14/JH17), CAN-FD 5 Mbps."
+},
+{
+"id": "damiao_jh17_101_2ec",
+"name": "DM-JH17-101-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 80,
+"L_mm": 70,
+"bore_mm": null,
+"mass_g": 985,
+"T_rated_Nm": 24,
+"T_peak_Nm": 54,
+"speed_rated_rpm": 20,
+"speed_noload_rpm": 30,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 0.161,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 534.0,
+"price_currency_orig": "USD",
+"price_orig": 534.0,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/damiao-dm-jh17-2ec-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"price_usd": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"mass_g": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Specs and price from the rcdrone listing (maker table); phase resistance at 25 C. Harmonic joint; both ratios listed at the same price; 17-bit dual encoders (JH14/JH17), CAN-FD 5 Mbps."
+},
+{
+"id": "damiao_j4310m_2ec",
+"name": "DM-J4310M-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 5.2,
+"T_peak_Nm": 18,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=148",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class assumed from the joint-motor category, not stated."
+},
+{
+"id": "damiao_j6216p_2ec",
+"name": "DM-J6216P-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 10,
+"T_peak_Nm": 45,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=144",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class assumed from the joint-motor category, not stated."
+},
+{
+"id": "damiao_j6216l_2ec",
+"name": "DM-J6216L-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 10,
+"T_peak_Nm": 45,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=143",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class assumed from the joint-motor category, not stated."
+},
+{
+"id": "damiao_j8520p_2ec",
+"name": "DM-J8520P-2EC (hollow)",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 50,
+"T_peak_Nm": 176,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=142",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class assumed from the joint-motor category, not stated."
+},
+{
+"id": "damiao_jh20_51_2ec",
+"name": "DM-JH20-51-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 32,
+"T_peak_Nm": 69,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=149",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class from the harmonic category."
+},
+{
+"id": "damiao_jh20_101_2ec",
+"name": "DM-JH20-101-2EC",
+"vendor": "DAMIAO",
+"vendor_local": "达妙科技 (深圳市达妙科技有限公司)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 101,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 50,
+"T_peak_Nm": 102,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": null,
+"price_currency_orig": null,
+"price_orig": null,
+"price_route": null,
+"price_date": null,
+"qty": 1,
+"buy": "rfq",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.damiaokeji.com/index.php?c=show&id=149",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0
+},
+"flags": [
+"peak_duration_unknown",
+"spec_table_is_image",
+"no_listed_price_found"
+],
+"notes": "Official product page gives rated/peak torque only (detail table is an image). New 2026 model; gear class from the harmonic category."
+},
+{
+"id": "xiaomi_cybergear",
+"name": "CyberGear micromotor",
+"vendor": "Xiaomi",
+"vendor_local": "小米 CyberGear 微电机",
+"country": "CN",
+"gear": "planetary",
+"ratio": 7.75,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 80.5,
+"L_mm": 36.5,
+"bore_mm": null,
+"mass_g": 317,
+"T_rated_Nm": 4,
+"T_peak_Nm": 12,
+"speed_rated_rpm": 240,
+"speed_noload_rpm": 296,
+"Kt_out_NmA": 0.87,
+"Kt_basis": "out_Arms",
+"R_ohm": 0.45,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 169,
+"price_currency_orig": "USD",
+"price_orig": 169,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://github.com/belovictor/cybergear-docs/blob/main/instructionmanual/instructionmanual.md",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://rcdrone.top/products/xiaomi-cybergear-micromotor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://news.metal.com/newscontent/102352716",
+"kind": "forum",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.mi.com/cyber-gear",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"OD_mm": 1,
+"price_usd": 1
+},
+"flags": [
+"manual_is_community_translation",
+"launch_price_cny_499_2023"
+],
+"notes": "Manual (English translation of Xiaomi's instruction manual): line resistance 0.45 ohm +-10 %, Kt 0.87 N.m/Arms, rated 4 N.m at 6.5 A(pk), peak 12 N.m at 23 A(pk), 28 poles. Launch price 499 CNY (SMM news, 2023-08). mi.com product page shows no price today. Reseller USD 169."
+},
+{
+"id": "unitree_go_m8010_6",
+"name": "GO-M8010-6",
+"vendor": "Unitree",
+"vendor_local": "宇树科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 6.33,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": 24,
+"OD_mm": 96.5,
+"L_mm": 42.3,
+"bore_mm": null,
+"mass_g": 530,
+"T_rated_Nm": null,
+"T_peak_Nm": 23.7,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.63895,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 369,
+"price_currency_orig": "USD",
+"price_orig": 369,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.unitree.com/go1/motor",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shop.unitree.com/products/go1-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"price_usd": 1,
+"OD_mm": 0
+},
+"flags": [
+"OD_from_bounding_box",
+"peak_duration_unknown"
+],
+"notes": "Official page: 96.5 x 92.5 x 42.3 mm, about 530 g, 23.7 N.m peak, 30 rad/s at 24 V, 40 A max, Kt 0.63895 N.m/A (side not stated; 0.639 x 40 A ~ peak, so output-referred). No resistance published."
+},
+{
+"id": "unitree_a1_motor",
+"name": "A1 joint motor",
+"vendor": "Unitree",
+"vendor_local": "宇树科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"rs485"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 605,
+"T_rated_Nm": null,
+"T_peak_Nm": 33.5,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.9287,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 500,
+"price_currency_orig": "USD",
+"price_orig": 500,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://www.unitree.com/A1/motor",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://shop.unitree.com/products/unitree-a1-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"price_usd": 1
+},
+"flags": [
+"peak_duration_unknown",
+"ratio_not_on_official_page"
+],
+"notes": "Official page: 605 g, 33.5 N.m maximum instantaneous torque, 21 rad/s, 20-40 V, Kt 0.9287 N.m/A. Resellers state 1:9; not entered."
+},
+{
+"id": "hightorque_htdw_5022_02_dne",
+"name": "HTDW-5022-02-DNE",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 22,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 50,
+"L_mm": 47.4,
+"bore_mm": null,
+"mass_g": 322,
+"T_rated_Nm": 3.5,
+"T_peak_Nm": 13,
+"speed_rated_rpm": 82,
+"speed_noload_rpm": 123,
+"Kt_out_NmA": 0.54,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 189,
+"price_currency_orig": "USD",
+"price_orig": 189,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-5022-02-dne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 50 x 50 x 47.4 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htdw_5036_02_dne",
+"name": "HTDW-5036-02-DNE",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 50,
+"L_mm": 47.4,
+"bore_mm": null,
+"mass_g": 323,
+"T_rated_Nm": 6,
+"T_peak_Nm": 21,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": 75,
+"Kt_out_NmA": 0.54,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 189,
+"price_currency_orig": "USD",
+"price_orig": 189,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-5036-02-dne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 50 x 50 x 47.4 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htdw_6036_02_dne",
+"name": "HTDW-6036-02-DNE",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 60,
+"L_mm": 56,
+"bore_mm": null,
+"mass_g": 565,
+"T_rated_Nm": 10,
+"T_peak_Nm": 45,
+"speed_rated_rpm": 60,
+"speed_noload_rpm": 78,
+"Kt_out_NmA": 0.531,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 219,
+"price_currency_orig": "USD",
+"price_orig": 219,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-6036-02-dne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 60 x 60 x 56 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htdw_6036_02_cne",
+"name": "HTDW-6036-02-CNE (cross-roller)",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 60,
+"L_mm": 56,
+"bore_mm": null,
+"mass_g": 570,
+"T_rated_Nm": 10,
+"T_peak_Nm": 45,
+"speed_rated_rpm": 60,
+"speed_noload_rpm": 78,
+"Kt_out_NmA": 0.531,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 229,
+"price_currency_orig": "USD",
+"price_orig": 229,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-6036-02-cne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 60 x 60 x 56 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htdw_7535_02_cne",
+"name": "HTDW-7535-02-CNE (cross-roller)",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 35,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 75,
+"L_mm": 56,
+"bore_mm": null,
+"mass_g": 850,
+"T_rated_Nm": 20,
+"T_peak_Nm": 70,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": 0.602,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 309,
+"price_currency_orig": "USD",
+"price_orig": 309,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-7535-02-cne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 75 x 75 x 56 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htpu_6035_04_cne",
+"name": "HTPU-6035-04-CNE ultra-thin",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 35,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": 37,
+"bore_mm": null,
+"mass_g": 558,
+"T_rated_Nm": 10,
+"T_peak_Nm": 36,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": 60,
+"Kt_out_NmA": 0.531,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 279,
+"price_currency_orig": "USD",
+"price_orig": 279,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htpu-6035-04-cne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 115 x 61.9 x 37 mm (L x W x H). Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htpu_7033_04_cne",
+"name": "HTPU-7033-04-CNE ultra-thin",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 33,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": 36.9,
+"bore_mm": null,
+"mass_g": 808,
+"T_rated_Nm": 20,
+"T_peak_Nm": 50,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": 48,
+"Kt_out_NmA": 0.59,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 339,
+"price_currency_orig": "USD",
+"price_orig": 339,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htpu-7033-04-cne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 140.5 x 71.5 x 36.9 mm (L x W x H). Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htcp_4531_06_cyc",
+"name": "HTCP-4531-06-CYC cycloidal hollow",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "cycloid",
+"ratio": 31,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 44,
+"L_mm": 44.9,
+"bore_mm": null,
+"mass_g": 237,
+"T_rated_Nm": 2,
+"T_peak_Nm": 10,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": 160,
+"Kt_out_NmA": 0.272,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 259,
+"price_currency_orig": "USD",
+"price_orig": 259,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htcp-4531-06-cyc",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_locked_rotor_torque",
+"conflict:Kt_x_peak_current_does_not_reach_peak_torque",
+"OD_from_bounding_box"
+],
+"notes": "Official HighTorque store (USD). Peak = 'locked-rotor torque'. Outline 44 x 44 x 44.9 mm. Backlash 'under 10 arcmin' entered as 10. Kt as stated; Kt x peak current is well below the stated peak, so the basis is unclear. 12-50.4 V input, 24 V rated, CAN-FD 5 Mbps."
+},
+{
+"id": "hightorque_htcp_5031_06_cyc",
+"name": "HTCP-5031-06-CYC cycloidal hollow",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "cycloid",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": null,
+"T_peak_Nm": null,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 259,
+"price_currency_orig": "USD",
+"price_orig": 259,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htcp-5031-06-cyc",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"price_usd": 0
+},
+"flags": [
+"specs_not_published"
+],
+"notes": "Store page: 'contact us for detailed torque, speed and reduction-ratio specifications'."
+},
+{
+"id": "hightorque_htdw_4438_30_ne",
+"name": "HTDW-4438-30-NE",
+"vendor": "HighTorque Robotics",
+"vendor_local": "高擎机电 (广州高擎机电科技)",
+"country": "CN",
+"gear": "planetary",
+"ratio": 30,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": 43.4,
+"bore_mm": null,
+"mass_g": 237,
+"T_rated_Nm": 10,
+"T_peak_Nm": null,
+"speed_rated_rpm": 40,
+"speed_noload_rpm": 160,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 189,
+"price_currency_orig": "USD",
+"price_orig": 189,
+"price_route": "official_store",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://store.hightorque.cn/products/htdw-4438-32-ne",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0
+},
+"flags": [
+"suspect:10Nm_rated_at_237g_may_be_peak"
+],
+"notes": "Listing: length 44 mm, height 43.4 mm, 237 g, 30:1, 'rated torque 10 Nm'; no peak given."
+},
+{
+"id": "eyou_rp40c",
+"name": "RP40C",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 25,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 45,
+"L_mm": 52,
+"bore_mm": 4,
+"mass_g": 225,
+"T_rated_Nm": 2,
+"T_peak_Nm": 6,
+"speed_rated_rpm": 120,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 177,
+"price_currency_orig": "USD",
+"price_orig": 177,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp40c-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy",
+"conflict:mass_225g_listing_vs_215g_catalog"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 70 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rp50l",
+"name": "RP50L",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 19.5278,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 59,
+"L_mm": 53.5,
+"bore_mm": 5,
+"mass_g": 410,
+"T_rated_Nm": 5,
+"T_peak_Nm": 15,
+"speed_rated_rpm": 150,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 249,
+"price_currency_orig": "USD",
+"price_orig": 249,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp50l-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 70 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rp50h",
+"name": "RP50H",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 19.5278,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 59,
+"L_mm": 59.5,
+"bore_mm": 5,
+"mass_g": 465,
+"T_rated_Nm": 10,
+"T_peak_Nm": 30,
+"speed_rated_rpm": 150,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 279,
+"price_currency_orig": "USD",
+"price_orig": 279,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp50h-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 78 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rp70l",
+"name": "RP70L",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 20,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 77,
+"L_mm": 52.5,
+"bore_mm": 6,
+"mass_g": 670,
+"T_rated_Nm": 12,
+"T_peak_Nm": 36,
+"speed_rated_rpm": 130,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 315,
+"price_currency_orig": "USD",
+"price_orig": 315,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp70l-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 78 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rp70h",
+"name": "RP70H",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 19.5278,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 77,
+"L_mm": 58.3,
+"bore_mm": 6,
+"mass_g": 760,
+"T_rated_Nm": 17,
+"T_peak_Nm": 60,
+"speed_rated_rpm": 125,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 349,
+"price_currency_orig": "USD",
+"price_orig": 349,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp70h-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 78 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rp90l",
+"name": "RP90L",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 21.913,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 96.5,
+"L_mm": 56,
+"bore_mm": 8,
+"mass_g": 1075,
+"T_rated_Nm": 35,
+"T_peak_Nm": 120,
+"speed_rated_rpm": 115,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 11,
+"J_out_kgm2": null,
+"price_usd": 421,
+"price_currency_orig": "USD",
+"price_orig": 421,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rp90l-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0,
+"speed_rated_rpm": 1
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "Humanoid planetary joint, crossed-roller output, dual absolute encoders (17-bit input, 19-bit output), CAN-FD/CANopen, 48 V. Joint rated efficiency 82 %. Rated speed (rpm) from catalog P = T x omega check."
+},
+{
+"id": "eyou_rhu20l_70_r50",
+"name": "RHU20L-70 (50:1, no brake)",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 70,
+"L_mm": 68,
+"bore_mm": null,
+"mass_g": 811,
+"T_rated_Nm": 17,
+"T_peak_Nm": 39,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 0.333,
+"J_out_kgm2": null,
+"price_usd": 567,
+"price_currency_orig": "USD",
+"price_orig": 567,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rhu20l-70-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_is_start_stop_peak"
+],
+"notes": "Ratios 50/80/100: rated 17/24/28, start-stop peak 39/51/57 N.m; catalog also lists instantaneous max 69 N.m at 50:1. 13 mm hollow. Backlash <= 20 arcsec. 24-48 V. Brake option +USD ~100."
+},
+{
+"id": "eyou_rhu25l_80_r50",
+"name": "RHU25L-80 (50:1, no brake)",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 80,
+"L_mm": 80.5,
+"bore_mm": null,
+"mass_g": 1266,
+"T_rated_Nm": 27,
+"T_peak_Nm": 69,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 0.333,
+"J_out_kgm2": null,
+"price_usd": 651,
+"price_currency_orig": "USD",
+"price_orig": 651,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-rhu25l-80-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_is_start_stop_peak"
+],
+"notes": "Ratios 50/80/100: rated 27/44/47, peak 69/96/110 N.m. 18 mm hollow. Backlash <= 20 arcsec. 24-48 V. Brake option +USD ~100."
+},
+{
+"id": "eyou_phu17h_80_r51",
+"name": "PHU17H-80 (51:1, no brake)",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 80,
+"L_mm": 78,
+"bore_mm": null,
+"mass_g": 1140,
+"T_rated_Nm": 19.8,
+"T_peak_Nm": 42,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 0.333,
+"J_out_kgm2": null,
+"price_usd": 617,
+"price_currency_orig": "USD",
+"price_orig": 617,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-phu17h-80-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_is_start_stop_peak"
+],
+"notes": "Ratios 51/101: rated 19.8/30, peak 42/66 N.m at 2000 rpm input. Backlash <= 20 arcsec. 24-48 V. Brake option +USD ~100."
+},
+{
+"id": "eyou_pp11_36",
+"name": "PP11-36",
+"vendor": "EYOU",
+"vendor_local": "意优科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 52,
+"L_mm": 64,
+"bore_mm": null,
+"mass_g": 391,
+"T_rated_Nm": 6.6,
+"T_peak_Nm": 14,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.2,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 375,
+"price_currency_orig": "USD",
+"price_orig": 375,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/eyou-pp11-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"OD_mm": 1
+},
+"flags": [
+"conflict:peak_14Nm_listing_vs_10Nm_catalog",
+"conflict:length_64_listing_vs_61.2_catalog"
+],
+"notes": "OD 52 mm from the EYOU catalog PP table; listing gives length 64 mm, 391 g."
+},
+{
+"id": "encos_ec_a4310_p2_36",
+"name": "EC-A4310-P2-36",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 56,
+"L_mm": 60.5,
+"bore_mm": null,
+"mass_g": 382,
+"T_rated_Nm": 12,
+"T_peak_Nm": 36,
+"speed_rated_rpm": 75,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.4,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 700,
+"price_currency_orig": "USD",
+"price_orig": 700,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a4310-p2-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 71 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a4315_p2_36",
+"name": "EC-A4315-P2-36",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 56,
+"L_mm": 69.5,
+"bore_mm": null,
+"mass_g": 485,
+"T_rated_Nm": 25,
+"T_peak_Nm": 75,
+"speed_rated_rpm": 109,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.8,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 750,
+"price_currency_orig": "USD",
+"price_orig": 750,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a4315-p2-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 74 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a6408_p2_25",
+"name": "EC-A6408-P2-25",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 25,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 88,
+"L_mm": 59.5,
+"bore_mm": null,
+"mass_g": 625,
+"T_rated_Nm": 20,
+"T_peak_Nm": 60,
+"speed_rated_rpm": 133,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.35,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 875,
+"price_currency_orig": "USD",
+"price_orig": 875,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a6408-p2-25-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 72 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a6416_p2_25",
+"name": "EC-A6416-P2-25",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 25,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 88,
+"L_mm": 67.5,
+"bore_mm": null,
+"mass_g": 805,
+"T_rated_Nm": 40,
+"T_peak_Nm": 120,
+"speed_rated_rpm": 107,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.74,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 925,
+"price_currency_orig": "USD",
+"price_orig": 925,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a6416-p2-25-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 73 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a8112_p1_18",
+"name": "EC-A8112-P1-18",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 18,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 105,
+"L_mm": 53,
+"bore_mm": null,
+"mass_g": 868,
+"T_rated_Nm": 30,
+"T_peak_Nm": 90,
+"speed_rated_rpm": 155,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.1,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 1000,
+"price_currency_orig": "USD",
+"price_orig": 1000,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a8112-p1-18-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 78 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a8116_p1_18",
+"name": "EC-A8116-P1-18",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 18,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 105,
+"L_mm": 57,
+"bore_mm": null,
+"mass_g": 961,
+"T_rated_Nm": 40,
+"T_peak_Nm": 130,
+"speed_rated_rpm": 132,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.35,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 1125,
+"price_currency_orig": "USD",
+"price_orig": 1125,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a8116-p1-18-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 76 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a10020_p1_12",
+"name": "EC-A10020-P1-12",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 12,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 124,
+"L_mm": 60,
+"bore_mm": null,
+"mass_g": 1373,
+"T_rated_Nm": 50,
+"T_peak_Nm": 150,
+"speed_rated_rpm": 127,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.5,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 20,
+"J_out_kgm2": null,
+"price_usd": 1250,
+"price_currency_orig": "USD",
+"price_orig": 1250,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a10020-p1-12-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 79 %. Price is the CAN + dual-encoder variant."
+},
+{
+"id": "encos_ec_a5020_p2_17h",
+"name": "EC-A5020-P2-17H (hollow, 72 V)",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 17,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 72,
+"OD_mm": 60,
+"L_mm": 63.8,
+"bore_mm": null,
+"mass_g": 505,
+"T_rated_Nm": 10,
+"T_peak_Nm": 42,
+"speed_rated_rpm": 315,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.4,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 18,
+"J_out_kgm2": null,
+"price_usd": 905,
+"price_currency_orig": "USD",
+"price_orig": 905,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a5020-p2-17h-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 71 %. Price is the CAN + dual-encoder variant. H series: rated torque at 0 rpm, thickness without power connector; Model A mass."
+},
+{
+"id": "encos_ec_a7220_p2_22h",
+"name": "EC-A7220-P2-22H (hollow, 72 V)",
+"vendor": "ENCOS",
+"vendor_local": "因克斯",
+"country": "CN",
+"gear": "planetary",
+"ratio": 22,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 72,
+"OD_mm": 88,
+"L_mm": 67.8,
+"bore_mm": null,
+"mass_g": 1173,
+"T_rated_Nm": 38,
+"T_peak_Nm": 160,
+"speed_rated_rpm": 250,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.9,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 18,
+"J_out_kgm2": null,
+"price_usd": 1130,
+"price_currency_orig": "USD",
+"price_orig": 1130,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/encos-ec-a7220-p2-22h-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0
+},
+"flags": [
+"peak_duration_unknown",
+"specs_via_reseller_copy"
+],
+"notes": "aifitlab listing (maker table): 'motor size' O.D. x thickness, Kt as stated (output-referred by magnitude; current basis not stated), average efficiency 70 %. Price is the CAN + dual-encoder variant. H series: rated torque at 0 rpm, thickness without power connector; Model A mass."
+},
+{
+"id": "steadywin_gim8108_8",
+"name": "GIM8108-8 + GDS68 driver",
+"vendor": "SteadyWin",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 8,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 396,
+"T_rated_Nm": 7.5,
+"T_peak_Nm": 22,
+"speed_rated_rpm": 110,
+"speed_noload_rpm": 320,
+"Kt_out_NmA": 1.0,
+"Kt_basis": "unknown",
+"R_ohm": 0.67,
+"R_basis": "phase",
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 126,
+"price_currency_orig": "USD",
+"price_orig": 126,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/steadywin-gim8108-8-planetary-reducer-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0
+},
+"flags": [
+"peak_is_stall_torque"
+],
+"notes": "rcdrone listing (maker table). Peak = stall torque; steel gears, 15 arcmin. Mass with driver. Without driver USD 96 / 378 g."
+},
+{
+"id": "steadywin_gim8108_9",
+"name": "GIM8108-9 + driver",
+"vendor": "SteadyWin",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": null,
+"OD_mm": 96,
+"L_mm": 41.5,
+"bore_mm": null,
+"mass_g": 525,
+"T_rated_Nm": 8.19,
+"T_peak_Nm": 27.38,
+"speed_rated_rpm": 207,
+"speed_noload_rpm": 242,
+"Kt_out_NmA": 1.83,
+"Kt_basis": "unknown",
+"R_ohm": 0.73,
+"R_basis": "phase",
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 228,
+"price_currency_orig": "USD",
+"price_orig": 228,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/steadywin-gim8108-9-planetary-reducer-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"OD_mm": 0
+},
+"flags": [
+"peak_is_stall_torque"
+],
+"notes": "rcdrone listing (maker table). Peak = stall torque; steel gears, 15 arcmin. Mass 525 g is the motor without driver (with-driver mass not given); 96 mm housing, 41.5 mm long with driver. Without driver USD 132."
+},
+{
+"id": "steadywin_gim4310_40",
+"name": "GIM4310-40 + GDZ4-40 driver",
+"vendor": "SteadyWin",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 40,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 364.5,
+"T_rated_Nm": 8.5,
+"T_peak_Nm": 30.59,
+"speed_rated_rpm": 70,
+"speed_noload_rpm": 86,
+"Kt_out_NmA": 1.79,
+"Kt_basis": "unknown",
+"R_ohm": 0.27,
+"R_basis": "phase",
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 243,
+"price_currency_orig": "USD",
+"price_orig": 243,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/steadywin-gim4310-40-planetary-reducer-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0
+},
+"flags": [
+"peak_is_stall_torque"
+],
+"notes": "rcdrone listing (maker table). Peak = stall torque; steel gears, 15 arcmin. Mass with driver. Without driver USD 124 / 336.7 g."
+},
+{
+"id": "steadywin_gim4305_10",
+"name": "GIM4305-10 + GDS34 driver",
+"vendor": "SteadyWin",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 150,
+"T_rated_Nm": 1.0,
+"T_peak_Nm": 3.47,
+"speed_rated_rpm": 300,
+"speed_noload_rpm": 366,
+"Kt_out_NmA": 0.62,
+"Kt_basis": "unknown",
+"R_ohm": 1.15,
+"R_basis": "phase",
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 168,
+"price_currency_orig": "USD",
+"price_orig": 168,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/steadywin-gim4305-planetary-reducer-servo-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0
+},
+"flags": [
+"peak_is_stall_torque"
+],
+"notes": "rcdrone listing (maker table). Peak = stall torque; steel gears, 15 arcmin. Mass with driver. Nominal 1 N.m from listing title."
+},
+{
+"id": "deeprobotics_j60_6",
+"name": "J60-6",
+"vendor": "DEEP Robotics",
+"vendor_local": "云深处科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 76.5,
+"L_mm": 63,
+"bore_mm": null,
+"mass_g": 480,
+"T_rated_Nm": 6.09,
+"T_peak_Nm": 19.94,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.8982,
+"Kt_basis": "unknown",
+"R_ohm": 0.54,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 305,
+"price_currency_orig": "USD",
+"price_orig": 305,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/deep-robotics-j60-6-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"price_usd": 0
+},
+"flags": [
+"ratio_not_stated",
+"peak_duration_unknown"
+],
+"notes": "aifitlab listing: planetary reducer, 'joint torque constant' (output), motor line resistance 0.54 ohm +-5 %, 14-bit encoder, CAN 1 Mbps. Ratio not stated (model suffix suggests it, not entered)."
+},
+{
+"id": "deeprobotics_j60_10",
+"name": "J60-10",
+"vendor": "DEEP Robotics",
+"vendor_local": "云深处科技",
+"country": "CN",
+"gear": "planetary",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 76.5,
+"L_mm": 72.5,
+"bore_mm": null,
+"mass_g": 540,
+"T_rated_Nm": 9.58,
+"T_peak_Nm": 30.5,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.3473,
+"Kt_basis": "unknown",
+"R_ohm": 0.54,
+"R_basis": "LL",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 370,
+"price_currency_orig": "USD",
+"price_orig": 370,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/deep-robotics-j60-10-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"price_usd": 0
+},
+"flags": [
+"ratio_not_stated",
+"peak_duration_unknown"
+],
+"notes": "aifitlab listing: planetary reducer, 'joint torque constant' (output), motor line resistance 0.54 ohm +-5 %, 14-bit encoder, CAN 1 Mbps. Ratio not stated (model suffix suggests it, not entered)."
+},
+{
+"id": "motorevo_pa43_10_25",
+"name": "Motorevo PA43-10-25",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 25,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 263,
+"T_rated_Nm": 6,
+"T_peak_Nm": 18,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 4.71,
+"Kt_basis": "unknown",
+"R_ohm": 2.09,
+"R_basis": "phase",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 245,
+"price_currency_orig": "USD",
+"price_orig": 245,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa43-10-25-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa43_15_36",
+"name": "Motorevo PA43-15-36",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 530,
+"T_rated_Nm": 20,
+"T_peak_Nm": 70,
+"speed_rated_rpm": 80,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.93,
+"Kt_basis": "unknown",
+"R_ohm": 0.9,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 260,
+"price_currency_orig": "USD",
+"price_orig": 260,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa43-15-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa43_10_40",
+"name": "Motorevo PA43-10-40",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 40,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 356,
+"T_rated_Nm": 10,
+"T_peak_Nm": 30,
+"speed_rated_rpm": 31,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 7.4,
+"Kt_basis": "unknown",
+"R_ohm": 2.09,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 275,
+"price_currency_orig": "USD",
+"price_orig": 275,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa43-10-40-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa60_13_36",
+"name": "Motorevo PA60-13-36",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 610,
+"T_rated_Nm": 16,
+"T_peak_Nm": 50,
+"speed_rated_rpm": 50,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 2.29,
+"Kt_basis": "unknown",
+"R_ohm": 0.62,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 325,
+"price_currency_orig": "USD",
+"price_orig": 325,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa60-13-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa60_10_39",
+"name": "Motorevo PA60-10-39",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 39,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 640,
+"T_rated_Nm": 25,
+"T_peak_Nm": 76,
+"speed_rated_rpm": 80,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 3.3,
+"Kt_basis": "unknown",
+"R_ohm": 0.7,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 385,
+"price_currency_orig": "USD",
+"price_orig": 385,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa60-10-39-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa72_10_36",
+"name": "Motorevo PA72-10-36",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 630,
+"T_rated_Nm": 27,
+"T_peak_Nm": 82,
+"speed_rated_rpm": 30,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 5.0,
+"Kt_basis": "unknown",
+"R_ohm": 0.87,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 365,
+"price_currency_orig": "USD",
+"price_orig": 365,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa72-10-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa81_12_18_33",
+"name": "Motorevo PA81-12-18.33",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 18.33,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 900,
+"T_rated_Nm": 30,
+"T_peak_Nm": 90,
+"speed_rated_rpm": 150,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.785,
+"Kt_basis": "unknown",
+"R_ohm": 0.282,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 435,
+"price_currency_orig": "USD",
+"price_orig": 435,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa81-12-18-33-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa85_17_18",
+"name": "Motorevo PA85-17-18",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 18,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 1100,
+"T_rated_Nm": 33,
+"T_peak_Nm": 110,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 3.06,
+"Kt_basis": "unknown",
+"R_ohm": 0.28,
+"R_basis": "phase",
+"backlash_arcmin": 10,
+"J_out_kgm2": null,
+"price_usd": 490,
+"price_currency_orig": "USD",
+"price_orig": 490,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa85-17-18-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "motorevo_pa100_20_10",
+"name": "Motorevo PA100-20-10",
+"vendor": "Motorevo",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 10,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 1350,
+"T_rated_Nm": 40,
+"T_peak_Nm": 170,
+"speed_rated_rpm": 120,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.86,
+"Kt_basis": "unknown",
+"R_ohm": 0.208,
+"R_basis": "phase",
+"backlash_arcmin": 6,
+"J_out_kgm2": null,
+"price_usd": 425,
+"price_currency_orig": "USD",
+"price_orig": 425,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/motorevo-pa100-20-10-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"R_ohm": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_defined_as_gt_3s",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "aifitlab listing: 'Peak torque (>3s)', peak current in A rms, Kt in N.m/A (output by magnitude), phase resistance. CAN-FD/CAN, star winding variant."
+},
+{
+"id": "linkdynamics_ht52",
+"name": "LinkDynamics HT52",
+"vendor": "LinkDynamics",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 270,
+"T_rated_Nm": 2.3,
+"T_peak_Nm": 5.6,
+"speed_rated_rpm": 111,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 1.15,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 15,
+"J_out_kgm2": null,
+"price_usd": 110,
+"price_currency_orig": "USD",
+"price_orig": 110,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/linkdynamics-ht52-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"OD_not_published_on_listing",
+"peak_duration_unknown",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing; Kt x peak phase current ~ peak torque, so Kt is output-referred."
+},
+{
+"id": "linkdynamics_pa43",
+"name": "LinkDynamics PA43",
+"vendor": "LinkDynamics",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 20.25,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 263,
+"T_rated_Nm": 5,
+"T_peak_Nm": 18,
+"speed_rated_rpm": 100,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 3.42,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 16,
+"J_out_kgm2": null,
+"price_usd": 190,
+"price_currency_orig": "USD",
+"price_orig": 190,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/linkdynamics-pa43-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"OD_not_published_on_listing",
+"peak_duration_unknown",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing; Kt x peak phase current ~ peak torque, so Kt is output-referred."
+},
+{
+"id": "linkdynamics_p50",
+"name": "LinkDynamics P50",
+"vendor": "LinkDynamics",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 390,
+"T_rated_Nm": 12,
+"T_peak_Nm": 36,
+"speed_rated_rpm": 77,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 4.8,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 270,
+"price_currency_orig": "USD",
+"price_orig": 270,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/linkdynamics-p50-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"OD_not_published_on_listing",
+"peak_duration_unknown",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing; Kt x peak phase current ~ peak torque, so Kt is output-referred."
+},
+{
+"id": "linkdynamics_p80",
+"name": "LinkDynamics P80",
+"vendor": "LinkDynamics",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 16,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 810,
+"T_rated_Nm": 20,
+"T_peak_Nm": 80,
+"speed_rated_rpm": 70,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 4.4,
+"Kt_basis": "unknown",
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 12,
+"J_out_kgm2": null,
+"price_usd": 400,
+"price_currency_orig": "USD",
+"price_orig": 400,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/linkdynamics-p80-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"Kt_out_NmA": 0,
+"backlash_arcmin": 0,
+"price_usd": 0
+},
+"flags": [
+"OD_not_published_on_listing",
+"peak_duration_unknown",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing; Kt x peak phase current ~ peak torque, so Kt is output-referred."
+},
+{
+"id": "daran_pda_04",
+"name": "Daran PDA-04",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 8,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 80,
+"L_mm": 39.81,
+"bore_mm": null,
+"mass_g": 390,
+"T_rated_Nm": 4,
+"T_peak_Nm": 11.6,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 165,
+"price_currency_orig": "USD",
+"price_orig": 165,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-04-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "daran_pda_06_36",
+"name": "Daran PDA-06-36",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 55,
+"L_mm": 51.8,
+"bore_mm": null,
+"mass_g": 329,
+"T_rated_Nm": 6,
+"T_peak_Nm": 18,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 270,
+"price_currency_orig": "USD",
+"price_orig": 270,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-06-36-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "daran_pda_09",
+"name": "Daran PDA-09",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 36,
+"OD_mm": 96,
+"L_mm": 42,
+"bore_mm": null,
+"mass_g": 570,
+"T_rated_Nm": 9,
+"T_peak_Nm": 26.2,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 540,
+"price_currency_orig": "USD",
+"price_orig": 540,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-09-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "daran_pda_17",
+"name": "Daran PDA-17",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 9,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 36,
+"OD_mm": 96,
+"L_mm": 49,
+"bore_mm": null,
+"mass_g": 701,
+"T_rated_Nm": 17,
+"T_peak_Nm": 38.5,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 615,
+"price_currency_orig": "USD",
+"price_orig": 615,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-17-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "daran_pda_24",
+"name": "Daran PDA-24",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 36,
+"OD_mm": 96,
+"L_mm": 60.5,
+"bore_mm": null,
+"mass_g": 812,
+"T_rated_Nm": 24,
+"T_peak_Nm": 72,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 700,
+"price_currency_orig": "USD",
+"price_orig": 700,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-24-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "daran_pda_54",
+"name": "Daran PDA-54",
+"vendor": "Daran",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 36,
+"integration": [
+"driver",
+"encoder_motor",
+"can"
+],
+"voltage_V": 36,
+"OD_mm": 96,
+"L_mm": 67.5,
+"bore_mm": null,
+"mass_g": 910,
+"T_rated_Nm": 54,
+"T_peak_Nm": 108.5,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 780,
+"price_currency_orig": "USD",
+"price_orig": 780,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/daran-pda-54-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_stall_torque",
+"country_assumed_CN",
+"gear_class_assumed_planetary"
+],
+"notes": "aifitlab listing: rated and stall torque, diameter x length."
+},
+{
+"id": "magiclab_d90",
+"name": "MagicLab D90",
+"vendor": "MagicLab",
+"vendor_local": "魔法原子",
+"country": "CN",
+"gear": "other",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 24,
+"OD_mm": 98,
+"L_mm": 48.5,
+"bore_mm": null,
+"mass_g": 590,
+"T_rated_Nm": 9,
+"T_peak_Nm": 25,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 600,
+"price_currency_orig": "USD",
+"price_orig": 600,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://aifitlab.com/products/magiclab-d90-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"gear_and_ratio_not_stated",
+"peak_duration_unknown"
+],
+"notes": "aifitlab listing: phi 98 x 48.5, 590 g, 80 rpm max at 24 V, dual encoder."
+},
+{
+"id": "hexfellow_hexmotor_4342p",
+"name": "HEXMOTOR 4342P",
+"vendor": "HexFellow",
+"vendor_local": null,
+"country": "CN",
+"gear": "planetary",
+"ratio": 42,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can"
+],
+"voltage_V": 48,
+"OD_mm": 57,
+"L_mm": 53.3,
+"bore_mm": null,
+"mass_g": 398,
+"T_rated_Nm": 9,
+"T_peak_Nm": 30,
+"speed_rated_rpm": 105,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": 1.05,
+"R_basis": "phase",
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 235.99,
+"price_currency_orig": "USD",
+"price_orig": 235.99,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": "57 x 53.3 mm equals the DAMIAO J4340 outline; no vendor statement, not linked."
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/hexfellow-hexmotor-4342p-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"R_ohm": 0,
+"price_usd": 0
+},
+"flags": [
+"country_assumed_CN"
+],
+"notes": "rcdrone listing; CAN-FD, two 16-bit encoders."
+},
+{
+"id": "juxie_ce_hm_r68_51",
+"name": "CE-HM-R68 (51:1)",
+"vendor": "JUXIE Intelligent",
+"vendor_local": "巨蟹智能 (无锡巨蟹智能驱动科技)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 68,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 17,
+"T_peak_Nm": 41,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 0.25,
+"J_out_kgm2": null,
+"price_usd": 2040,
+"price_currency_orig": "USD",
+"price_orig": 2040,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/juxie-intelligent-ce-hm-r68-series-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721144628000483_20260721144628A042.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"price_usd": 0,
+"OD_mm": 1
+},
+"flags": [
+"OD_from_catalog_naming_rule"
+],
+"notes": "rcdrone: rated 17/33 N.m, peak 41/82 N.m at 51/101:1, 15 arcsec, 175 W. Juxie catalog: model code R68 = module outer diameter 68 mm."
+},
+{
+"id": "juxie_ce_hm_r83",
+"name": "CE-HM-R83",
+"vendor": "JUXIE Intelligent",
+"vendor_local": "巨蟹智能 (无锡巨蟹智能驱动科技)",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": 83,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": null,
+"T_rated_Nm": 27,
+"T_peak_Nm": 66,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": 0.25,
+"J_out_kgm2": null,
+"price_usd": 2559,
+"price_currency_orig": "USD",
+"price_orig": 2559,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/juxie-intelligent-ce-hm-r83-series-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721144628000483_20260721144628A042.pdf",
+"kind": "datasheet",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"price_usd": 0,
+"OD_mm": 1
+},
+"flags": [
+"OD_from_catalog_naming_rule",
+"ratio_for_torque_row_not_stated"
+],
+"notes": "rcdrone: 51/101/161:1 options, 250 W, 6 A rated / 16 A peak, 15 arcsec."
+},
+{
+"id": "ti5_cra_ri80_97_pro_s_51",
+"name": "CRA-RI80-97-PRO-S (51:1)",
+"vendor": "Ti5 Robot",
+"vendor_local": "钛虎机器人",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 51,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": null,
+"L_mm": 82.4,
+"bore_mm": null,
+"mass_g": 2100,
+"T_rated_Nm": 48,
+"T_peak_Nm": 121,
+"speed_rated_rpm": 54,
+"speed_noload_rpm": null,
+"Kt_out_NmA": 0.143,
+"Kt_basis": "motor",
+"R_ohm": 0.13,
+"R_basis": "phase",
+"backlash_arcmin": 0.333,
+"J_out_kgm2": null,
+"price_usd": 1671,
+"price_currency_orig": "USD",
+"price_orig": 1671,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/ti5-robot-cra-ri80-97-pro-s-xx-integrated-robot-joint-actuator-84-n-m-harmonic-hollow-shaft-ip65-can-ethercat-24-48-v",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"R_ohm": 0,
+"Kt_out_NmA": 0,
+"price_usd": 0
+},
+"flags": [
+"OD_not_published_on_listing"
+],
+"notes": "rcdrone: peak 121/169/194/207/217 N.m for 51/81/101/121/161:1; Kt 0.143 N.m/A is motor-side by magnitude; 20 arcsec; IP65; hollow."
+},
+{
+"id": "zeroerr_erob70_t",
+"name": "eRob 70 T (torque sensor)",
+"vendor": "ZeroErr",
+"vendor_local": "零差云控",
+"country": "CN",
+"gear": "strain_wave",
+"ratio": null,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": null,
+"OD_mm": 73,
+"L_mm": 99,
+"bore_mm": 18,
+"mass_g": 1240,
+"T_rated_Nm": 7,
+"T_peak_Nm": 23,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1955,
+"price_currency_orig": "USD",
+"price_orig": 1955,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/zeroerr-erob-70-t-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"OD_mm": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_start_stop_peak",
+"ratio_for_torque_row_not_stated"
+],
+"notes": "rcdrone: eRob70HXXT, 73 x 99 x 18 mm hollow, 1.24 kg, 60 rpm max; 50/80/100:1 options."
+},
+{
+"id": "tlibot_tsja17_50",
+"name": "TSJA17 (50:1)",
+"vendor": "TLIBOT",
+"vendor_local": null,
+"country": "CN",
+"gear": "strain_wave",
+"ratio": 50,
+"integration": [
+"driver",
+"encoder_motor",
+"encoder_output",
+"can",
+"ethercat"
+],
+"voltage_V": 48,
+"OD_mm": null,
+"L_mm": null,
+"bore_mm": null,
+"mass_g": 680,
+"T_rated_Nm": 20,
+"T_peak_Nm": 44,
+"speed_rated_rpm": null,
+"speed_noload_rpm": null,
+"Kt_out_NmA": null,
+"Kt_basis": null,
+"R_ohm": null,
+"R_basis": null,
+"backlash_arcmin": null,
+"J_out_kgm2": null,
+"price_usd": 1125,
+"price_currency_orig": "USD",
+"price_orig": 1125,
+"price_route": "distributor",
+"price_date": "2026-11-26",
+"qty": 1,
+"buy": "cc_direct",
+"lead_time_wk": null,
+"motor_ref": {
+"motor_id": null,
+"how": "none",
+"note": ""
+},
+"sources": [
+{
+"url": "https://rcdrone.top/products/tlibot-tsja17-motor",
+"kind": "store",
+"accessed": "2026-11-26"
+}
+],
+"field_src": {
+"ratio": 0,
+"T_peak_Nm": 0,
+"T_rated_Nm": 0,
+"mass_g": 0,
+"price_usd": 0
+},
+"flags": [
+"peak_is_start_stop_peak",
+"OD_not_published_on_listing",
+"country_assumed_CN"
+],
+"notes": "rcdrone: rated 20/28/31/31, start-stop peak 44/56/70/70 N.m for 50/80/100/120:1; 19-bit encoders."
+}
+]
+}

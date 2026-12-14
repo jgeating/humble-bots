@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workstation utilization</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3ef; --surface-1: #fcfcfb; --border: #e1e0d9;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --border: #2c2c2a;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121211; --surface-1: #1a1a19; --border: #2c2c2a;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 20px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 2px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.filters { display: flex; gap: 4px; }
+.filters button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-secondary); border-radius: 6px; cursor: pointer; }
+.filters button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--text-secondary); font-weight: 600; }
+.grid { display: grid; gap: 12px; margin-top: 14px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-width: 0; }
+.tile .v { font-size: 26px; font-weight: 600; margin-top: 2px; }
+.tile .l { color: var(--text-secondary); font-size: 13px; }
+.tile .d { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.verdict { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--series-1); background: var(--surface-1);
+  border-radius: 0 10px 10px 0; }
+.verdict li { margin: 2px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 4px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--c);
+  vertical-align: middle; margin-right: 5px; }
+.legend span.dash::before { border-top-style: dashed; }
+.legend span.fill::before { height: 8px; border: 0; background: var(--c); opacity: .35; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font-size: 11px; fill: var(--muted); }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); white-space: nowrap;
+  display: none; z-index: 2; }
+.tip b { font-weight: 600; }
+.tip .k { display: inline-block; width: 10px; border-top: 2px solid var(--c); vertical-align: middle; margin-right: 5px; }
+.tip .t { color: var(--muted); margin-bottom: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; border-bottom: 1px solid var(--axis); padding: 4px 8px 4px 0; }
+td { border-bottom: 1px solid var(--grid); padding: 4px 8px 4px 0; vertical-align: top; }
+td.r, th.r { text-align: right; }
+.scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+.status { display: inline-flex; align-items: center; gap: 5px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
+.note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+section { margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Simulation workstation</h1>
+      <div class="sub" id="stamp">loading&hellip;</div>
+    </div>
+    <div class="filters" role="group" aria-label="Time range">
+      <button data-r="24h">24 h</button><button data-r="7d">7 days</button><button data-r="30d">30 days</button><button data-r="all">All</button>
+    </div>
+  </header>
+
+  <div class="grid tiles" id="tiles"></div>
+  <div class="verdict" id="verdict"></div>
+
+  <section>
+    <div class="grid two">
+      <div class="card"><h2>Cores</h2><div class="sub">Slurm&rsquo;s 10 cores: handed to jobs vs actually computing</div>
+        <div class="legend"><span class="fill" style="--c:var(--series-1)">allocated to jobs</span><span style="--c:var(--series-2)">busy</span><span class="dash" style="--c:var(--muted)">capacity</span></div>
+        <div class="chart" id="c-cores"></div></div>
+      <div class="card"><h2>Memory (GB)</h2><div class="sub">Requested by jobs vs in use on the machine</div>
+        <div class="legend"><span class="fill" style="--c:var(--series-1)">requested by jobs</span><span style="--c:var(--series-2)">in use</span><span class="dash" style="--c:var(--muted)">Slurm limit</span></div>
+        <div class="chart" id="c-mem"></div></div>
+      <div class="card"><h2>Jobs waiting</h2><div class="sub">Waiting for free cores means demand exceeded the machine</div>
+        <div class="legend"><span style="--c:var(--series-2)">waiting for cores</span><span style="--c:var(--series-3)">waiting on another job</span></div>
+        <div class="chart" id="c-wait"></div></div>
+      <div class="card"><h2>Core-hours by job family</h2><div class="sub">Where the allocated time went in this range</div>
+        <div class="chart" id="c-family"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card"><h2>Now</h2><div class="sub" id="nowsub"></div>
+      <div class="scroll"><table id="t-queue"></table></div></div>
+  </section>
+
+  <section>
+    <div class="card"><h2>What would more compute buy?</h2>
+      <div class="sub">Measured on this machine by <code>sim/dash/scaling.py</code>: one ngsolve solve at 1&ndash;10 cores, and memory bandwidth at 1&ndash;10 cores</div>
+      <div id="scaling"></div></div>
+  </section>
+
+  <section>
+    <div class="card"><h2>Job history</h2><div class="sub">Most recent first. CPU use = CPU time &divide; (run time &times; cores).</div>
+      <div class="scroll"><table id="t-jobs"></table></div></div>
+  </section>
+  <p class="note" id="foot"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

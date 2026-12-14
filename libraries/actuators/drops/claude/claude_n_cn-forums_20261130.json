@@ -1,0 +1,915 @@
+{
+ "drop": "claude_n_cn-forums_20261130",
+ "author": "claude-subagent",
+ "date": "2026-11-30",
+ "searched": [
+  "DJI RoboMaster M2006 P36 电机 参数 额定扭矩 重量 价格",
+  "傅利叶 FSA 执行器 FSA-802510 参数 峰值扭矩 重量",
+  "INNFOS QDD PRO NE30 actuator peak torque weight datasheet",
+  "RoboMaster M2006 P36 specifications rated torque stall torque efficiency weight",
+  "知乎 关节电机 价格 对比 达妙 灵足 宇树 元 2026",
+  "B站 关节模组 拆解 准直驱 行星 内部结构 视频",
+  "宇树 M107 关节电机 峰值扭矩 360 重量 1.9kg 尺寸 H1",
+  "Fourier FSA actuator datasheet peak torque kg",
+  "小米 微电机 CyberGear 二代 参数 峰值扭矩 价格",
+  "RoboMaster M3508 P19 电机 价格 元 额定扭矩 重量",
+  "宇树 Go2 关节电机 单独购买 价格 元",
+  "智元 PowerFlow 关节 R52 R86 价格 参数",
+  "轮足机器人 关节电机 推荐 RoboMaster 战队 选型 本末 瓴控 达妙 小米 宇树 (extended)",
+  "2026年关节电机选购指南 主流厂家 今日头条",
+  "PM4310 关节电机 轮足 参数",
+  "四足机器人从零开始入门 知乎 灵足 RS02 GO-M8010 价格",
+  "因克斯 关节模组 型号 参数",
+  "同川科技 一体化关节模组 型号",
+  "良质关节 行星关节模组 型号",
+  "20260724161300A107 (WRC PDF id)",
+  "EYOU RHU14L-52 RHU17L-60 额定扭矩",
+  "Unitree G1 joint teardown 中邮证券 拆解",
+  "Unitree Go2 motor teardown simplexity",
+  "宇树 G1 膝关节 拆解 120 N·m 两级行星",
+  "Unitree GO-M8018-6 reverse engineering hackaday",
+  "M2006 P36 使用说明 堵转扭矩",
+  "关节电机 淘宝 价格 自制机器狗 csdn 选型 清单",
+  "新剑传动 旋转关节模组",
+  "鸣志 MOONS 一体化关节模组",
+  "大族电机 关节模组",
+  "Fourier FSA 802110/601750/361480/250830",
+  "Mintasca INNFOS SCA specifications",
+  "github fourier FSA config torque_constant",
+  "gh search code FSA_TYPE / FSAActuatorType / FSA80 / FSA100 (owner FFTAI)",
+  "git clone FFTAI/fourier_actuator_sdk (sparse)",
+  "git clone zj-motor/dynamic-robot-joint-actuators (diff vs registry: nothing new)",
+  "git clone njupt-robomasters/rmpp (M2006 manual PDF)",
+  "Fourier Smart Actuator FSA130 FSA80 FSA60 FSA36 specifications buy",
+  "关节电机 实测 峰值扭矩 测功机 达妙 DM8009",
+  "灵足 RS03 RS04 实测 温升 拆解",
+  "fftai.com FSA product page",
+  "灯哥开源 关节电机 四足",
+  "B站 UP主 自研 摆线 关节模组 开源 出售",
+  "RoboMaster 轮腿 关节电机 选型 DM8009 MG8016 A1",
+  "高工机器人 GGII 关节模组 企业 盘点 2026",
+  "发布 一体化关节 新品 峰值扭矩 2026年11月",
+  "机器人大讲堂 关节模组 厂商 盘点 2026",
+  "科盟创新 超薄关节模组 200Nm 2.5kg",
+  "微悍动力 HPD 关节模组",
+  "moflon KCEHM-R120",
+  "moflon KCERM-R90",
+  "moflon KCEFM-R50-50-C",
+  "moflon KCERP-M120 RS0300"
+ ],
+ "blocked": [
+  "https://www.robomaster.com/: DNS not resolvable in this cloud session (network policy), 2026-11-30",
+  "https://store.dji.com/: DNS not resolvable in this cloud session (network policy), 2026-11-30",
+  "https://www.worldrobotconference.com/: DNS not resolvable in this cloud session (network policy), 2026-11-30",
+  "https://www.simplexitypd.com/: DNS not resolvable in this cloud session (network policy), 2026-11-30",
+  "https://www.moflon.com/: DNS not resolvable in this cloud session (network policy), 2026-11-30",
+  "https://api.github.com/repos/FFTAI/fourier_actuator_sdk/contents: gh API 403 (repo not enabled for this session); public git clone used instead, not a retry of the API",
+  "Zhihu / Bilibili / CSDN / elecfans / 21ic / RoboMaster forum: not fetched (same network policy as 2026-11-27 drop); snippets only",
+  "WebSearch: shared per-turn budget (200 calls) exhausted after 49 queries in this drop; 2 queued queries not run ('宇树 M107 单独销售 价格', 'RoboMaster M2006 价格 元 大疆商城')"
+ ],
+ "leads": [
+  {
+   "name": "Unitree G1 knee actuator (teardown)",
+   "url": "https://www.china-amass.net/news/deep-dismantling-of-unitree-g1-knee-joint-actuator-full-analysis-of-120-n%c2%b7m-torque-twostage-planetary-reduction-and-dual-encoders/",
+   "why_not_ingested": "teardown snippet: ~1 kg, 22.5:1 two-stage planetary, dual encoders, 120 N·m; Munro/cnyes say ~15:1 for many G1 joints; not a catalogue product, no buy route"
+  },
+  {
+   "name": "Unitree Go2 joint motor teardown numbers",
+   "url": "https://www.simplexitypd.com/blog/unitree-go2-motor-teardown/",
+   "why_not_ingested": "snippet: 36 slots / 42 poles (21 pole pairs), sun 9 / planet 19 / ring 47 -> ~6.22:1 (secondary notes say ~9:1); joint position unassigned (body/thigh/calf rows exist), so not merged; host blocked"
+  },
+  {
+   "name": "Unitree GO-M8018-6 (Go2 motor)",
+   "url": "https://hackaday.com/2026/05/23/unitree-go-m8018-6-motor-reverse-engineering/",
+   "why_not_ingested": "model name absent from base; no published numbers in snippet; GitHub repo go2_motor_analysis (Thomas Flayols) to read next"
+  },
+  {
+   "name": "Kemeng Innovation (科盟创新) ultra-thin joint module",
+   "url": "https://www.bilibili.com/read/cv49820116",
+   "why_not_ingested": "article snippet: 2.5 kg, 200 N·m peak, 80 N·m/kg (May 2025); no model number; page blocked"
+  },
+  {
+   "name": "Weihan Power (微悍动力, RealMan subsidiary) HPD series",
+   "url": "https://news.pedaily.cn/20260104/121520.shtml",
+   "why_not_ingested": "launched 2026-01-04, hat-type hollow; +30% torque claim, 10,000 h life; no per-model numbers"
+  },
+  {
+   "name": "RealMan WHJ48V series",
+   "url": "https://www.qbitai.com/2025/12/359600.html",
+   "why_not_ingested": "named only (wide-voltage); no numbers"
+  },
+  {
+   "name": "INKS (因克斯) planetary/harmonic/cycloid joints",
+   "url": "https://www.cls.cn/detail/2231430",
+   "why_not_ingested": "three funding rounds, >100k joints/yr; no model table found"
+  },
+  {
+   "name": "Tongchuan Technology (同川科技) rotary modules",
+   "url": "https://www.csdn.net/article/2026-08-25/164060144",
+   "why_not_ingested": "listed in '2026 rotary module top-10' article; no models"
+  },
+  {
+   "name": "Liangzhi Joint (良质关节) planetary module 600 N·m / 4.1 kg",
+   "url": "https://damodev.csdn.net/6a742421662f9a54cb98c26f.html",
+   "why_not_ingested": "no model number; out of torque focus; repeat of 2026-11-27 lead"
+  },
+  {
+   "name": "Hangzhou Xinjian (新剑传动) intelligent modular joints",
+   "url": "https://www.worldrobotconference.com/uploads/exfile/video/c193d7.pdf",
+   "why_not_ingested": "WRC brochure snippet names a flexible-joint division, no models; host blocked"
+  },
+  {
+   "name": "MOFLON KCEFM-R50-50-C, KCERP-M120-XX-RS0300, KHSP-M17100-RS0130",
+   "url": "https://www.moflon.com/harmonic-gearbox/pdf/kcefm_r50_50_c.pdf",
+   "why_not_ingested": "absent from base; snippet torque rows (3.1/4.5/3.8/6.5/12/16 N·m) cannot be tied to a model; KCERP-M120 page also at moflon.com/harmonic-gearbox/kcerp_m120_xx_rs0300.html; host blocked"
+  },
+  {
+   "name": "MOFLON KCEHM-R120 / KCERM-R90 torque tables",
+   "url": "https://www.moflon.com/harmonic-gearbox/pdf/kcerm_r90.pdf",
+   "why_not_ingested": "rows added with mass only; torque, ratio, OD need the PDF (host blocked)"
+  },
+  {
+   "name": "Fourier FSA types in GR-1/GR-2 configs",
+   "url": "https://github.com/FFTAI/teleoperation/blob/main/configs/robot/gr2.yaml",
+   "why_not_ingested": "FSA_TYPE_1307E, FSA_TYPE_601750, FSA_TYPE_250830, FSA_TYPE_60_20_120B (fourier-grx-M4), linear FSA_TYPE_36_11_50: names only; map to the 6 SDK rows and find torque/mass"
+  },
+  {
+   "name": "INNFOS / Mintasca SCA / QDD PRO",
+   "url": "https://www.google.com/search?q=Mintasca+INNFOS+SCA",
+   "why_not_ingested": "no search hit with any number (two queries); possibly defunct"
+  },
+  {
+   "name": "RobStride education prices in CNY (Zhihu)",
+   "url": "https://www.zhihu.com/question/493092166/answer/1964851614461453698",
+   "why_not_ingested": "snippet: RS03 ~899 CNY edu price (older article); RobStride rows already priced; page blocked"
+  },
+  {
+   "name": "Fulling ARK QDD set (5.5/14/17/120 N·m) and Yongsheng/Xindemark motors",
+   "url": "https://www.automationindiaexpo.com/ExhibitorProduct/fulling-ark-motion/qdd-motor",
+   "why_not_ingested": "carried over from 2026-11-27; not re-searched (budget)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "cn-forums",
+   "queries": [
+    "DJI RoboMaster M2006 P36 电机 参数 额定扭矩 重量 价格",
+    "傅利叶 FSA 执行器 FSA-802510 参数 峰值扭矩 重量",
+    "INNFOS QDD PRO NE30 actuator peak torque weight datasheet",
+    "RoboMaster M2006 P36 specifications rated torque stall torque efficiency weight",
+    "知乎 关节电机 价格 对比 达妙 灵足 宇树 元 2026",
+    "B站 关节模组 拆解 准直驱 行星 内部结构 视频",
+    "宇树 M107 关节电机 峰值扭矩 360 重量 1.9kg 尺寸 H1",
+    "Fourier FSA actuator datasheet peak torque kg",
+    "小米 微电机 CyberGear 二代 参数 峰值扭矩 价格",
+    "RoboMaster M3508 P19 电机 价格 元 额定扭矩 重量",
+    "宇树 Go2 关节电机 单独购买 价格 元",
+    "智元 PowerFlow 关节 R52 R86 价格 参数",
+    "轮足机器人 关节电机 推荐 RoboMaster 战队 选型 本末 瓴控 达妙 小米 宇树 (extended)",
+    "2026年关节电机选购指南 主流厂家 今日头条",
+    "PM4310 关节电机 轮足 参数",
+    "四足机器人从零开始入门 知乎 灵足 RS02 GO-M8010 价格",
+    "因克斯 关节模组 型号 参数",
+    "同川科技 一体化关节模组 型号",
+    "良质关节 行星关节模组 型号",
+    "20260724161300A107 (WRC PDF id)",
+    "EYOU RHU14L-52 RHU17L-60 额定扭矩",
+    "Unitree G1 joint teardown 中邮证券 拆解",
+    "Unitree Go2 motor teardown simplexity",
+    "宇树 G1 膝关节 拆解 120 N·m 两级行星",
+    "关节电机 淘宝 价格 自制机器狗 csdn 选型 清单",
+    "Fourier Smart Actuator FSA130 FSA80 FSA60 FSA36 specifications buy",
+    "关节电机 实测 峰值扭矩 测功机 达妙 DM8009",
+    "灵足 RS03 RS04 实测 温升 拆解",
+    "fftai.com FSA product page",
+    "灯哥开源 关节电机 四足",
+    "B站 UP主 自研 摆线 关节模组 开源 出售",
+    "RoboMaster 轮腿 关节电机 选型 DM8009 MG8016 A1",
+    "高工机器人 GGII 关节模组 企业 盘点 2026",
+    "发布 一体化关节 新品 峰值扭矩 2026年11月"
+   ],
+   "pages_read": 2,
+   "new_records": 4,
+   "new_fields": 15,
+   "saturated": false,
+   "notes": "Snippet-level pass; every CN forum host still unreachable. pages_read = 2 repo documents (DJI M2006 manual PDF via rmpp mirror, FFTAI SDK config). Zhihu/Bilibili/CSDN queries keep returning the same 6-8 aggregator articles (bilibili cv49820116, cv47823651, damodev mirrors, huxiu 4863413); forum teardowns and CNY price threads do not surface in this search index. New records: DJI M2006 P36 (full manual), Unitree M107, MOFLON KCEHM-R120 + KCERM-R90 x2, Fourier FSA x6 (ratio/voltage only). Enrichments: DJI M3508 P19 price, AgiBot R52 conflict flag. WebSearch budget ran out; not saturated."
+  },
+  {
+   "space": "open-boms",
+   "queries": [
+    "gh search code FSA_TYPE owner:FFTAI",
+    "FFTAI/fourier_actuator_sdk",
+    "zj-motor/dynamic-robot-joint-actuators diff",
+    "njupt-robomasters/rmpp reference/电机"
+   ],
+   "pages_read": 3,
+   "new_records": 6,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Incidental: Fourier SDK gave 6 FSA variants (counted under cn-forums records too, do not double count: the 6 Fourier rows are the open-boms yield). zj-motor dataset fully mirrored in base already."
+  }
+ ],
+ "records": [
+  {
+   "id": "dji_robomaster_m2006_p36",
+   "name": "RoboMaster M2006 P36",
+   "vendor": "DJI",
+   "vendor_local": "大疆 RoboMaster",
+   "country": "CN",
+   "gear": "planetary",
+   "ratio": 36,
+   "integration": [
+    "encoder_motor"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 24.4,
+   "L_mm": 64.8,
+   "mass_g": 90,
+   "T_rated_Nm": 1,
+   "T_stall_Nm": 7,
+   "speed_noload_rpm": 500,
+   "speed_rated_rpm": 416,
+   "efficiency_pct": 66,
+   "I_rated_A": 3,
+   "I_basis": "dc",
+   "R_ohm": 0.461,
+   "R_basis": "phase",
+   "L_mH": 0.06422,
+   "pole_pairs": 7,
+   "load_radial_N": 495,
+   "temp_ambient_max_C": 55,
+   "Kt_out_NmA": null,
+   "Kt_basis": "unknown",
+   "comm": "CAN (via C610 ESC)",
+   "brake": false,
+   "price_usd": 55,
+   "price_orig": 55,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "buy": "cc_direct",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://github.com/njupt-robomasters/rmpp/blob/master/reference/%E7%94%B5%E6%9C%BA/RM%20M2006%20P36%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "DJI 'RoboMaster M2006 P36 直流无刷减速电机使用说明 v1.0 2019.03' PDF mirrored in a RoboMaster team repo; text extracted with pdftotext: 特征参数 / 电机特征值 tables and dimension drawing"
+    },
+    {
+     "url": "https://cdn-hz.robomaster.com/tem/RM%20M2006%20P36%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%20%E5%8F%91%E5%B8%83%E7%89%88.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "official DJI CDN copy of the same manual (search snippet only; host not reachable)"
+    },
+    {
+     "url": "https://store.dji.com/product/rm-m2006-p36-brushless-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet: USD $55 (host blocked, not opened)"
+    },
+    {
+     "url": "https://www.robomaster.com/zh-CN/products/components/detail/1277",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet: weight 90 g, OD 24.4 mm, no-load 500 rpm, continuous max torque 1 N·m, 416 rpm at 1 N·m; also shows USD 41 (conflicts with store)"
+    },
+    {
+     "url": "https://aifitlab.com/products/dji-robomaster-m2006-p36-brushless-dc-gear-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet: USD 95, backordered"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "efficiency_pct": 0,
+    "I_rated_A": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "load_radial_N": 0,
+    "temp_ambient_max_C": 0,
+    "price_usd": 2
+   },
+   "specs_extra": [
+    {
+     "key": "torque_constant_reported",
+     "value": 0.18,
+     "unit": "N·m/A",
+     "basis": "manual 电机特征值 '转矩常数'; motor vs output side not stated",
+     "src": 0
+    },
+    {
+     "key": "speed_constant_reported",
+     "value": 32.96,
+     "unit": "rpm/V",
+     "basis": "manual '转速常数'; side not stated (24 V x 32.96 = 791 rpm, close to the 777 rpm Z650 no-load output speed, so probably output side)",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 110,
+     "unit": "rpm/(N·m)",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "mechanical_time_constant",
+     "value": 52.78,
+     "unit": "ms",
+     "basis": "manual",
+     "src": 0
+    },
+    {
+     "key": "no_load_current_C610",
+     "value": 0.6,
+     "unit": "A",
+     "basis": "ESC input current, with C610 ESC, 24 V",
+     "src": 0
+    },
+    {
+     "key": "Z650_no_load_speed",
+     "value": 777,
+     "unit": "rpm",
+     "basis": "with DJI Z650 ESC, 24 V",
+     "src": 0
+    },
+    {
+     "key": "Z650_rated_speed",
+     "value": 555,
+     "unit": "rpm",
+     "basis": "with Z650 ESC",
+     "src": 0
+    },
+    {
+     "key": "Z650_rated_torque",
+     "value": 0.8,
+     "unit": "N·m",
+     "basis": "max continuous, with Z650 ESC",
+     "src": 0
+    },
+    {
+     "key": "Z650_rated_current",
+     "value": 3.7,
+     "unit": "A",
+     "basis": "ESC input current",
+     "src": 0
+    },
+    {
+     "key": "stall_current_Z650",
+     "value": 27.3,
+     "unit": "A",
+     "basis": "ESC input current, with Z650 ESC (stall torque 7 N·m is with Z650)",
+     "src": 0
+    },
+    {
+     "key": "output_shaft_dia",
+     "value": 6,
+     "unit": "mm",
+     "basis": "drawing (6 ±0.05)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "out_of_focus",
+    "driver_separate_C610_ESC",
+    "current_is_ESC_input_current",
+    "efficiency_is_system_incl_ESC",
+    "stall_torque_measured_with_Z650_not_C610",
+    "kt_kv_side_unstated",
+    "conflict:price robomaster.com shows USD 41 vs DJI store USD 55",
+    "L_mm_from_drawing_overall_64.8_pm1"
+   ],
+   "notes": "Geared BLDC (36:1 planetary) sold as one unit with a position sensor; needs a C610/C620 ESC. Ubiquitous in RoboMaster robots. Rated values are with C610 at 24 V, 25 °C. Found via cn-forums follow-up of the 2026-11-27 DJI lead."
+  },
+  {
+   "vendor": "DJI",
+   "name": "RoboMaster M3508 P19",
+   "price_usd": 99,
+   "price_orig": 99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://store.dji.com/product/rm-m3508-p19-brushless-dc-gear-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet: USD $99 (host blocked, not opened)"
+    },
+    {
+     "url": "https://www.seeedstudio.com/RoboMaster-M3508-P19-Brushless-DC-Gear-Motor-p-2904.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet: USD 115, marked Discontinued at Seeed"
+    },
+    {
+     "url": "https://aifitlab.com/products/dji-robomaster-m3508-p19-brushless-dc-gear-motor",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "search snippet: USD 125, out of stock"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_from_search_snippet"
+   ],
+   "notes": "Completeness: price only. Other channels: Seeed USD 115 (discontinued), aifitlab USD 125."
+  },
+  {
+   "id": "unitree_m107",
+   "name": "M107 joint motor",
+   "vendor": "Unitree",
+   "vendor_local": "宇树科技",
+   "country": "CN",
+   "gear": "planetary",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "mass_g": 1900,
+   "T_peak_Nm": 360,
+   "hollow": true,
+   "OD_mm": null,
+   "L_mm": null,
+   "price_usd": null,
+   "buy": null,
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://unitree.com/h1",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet of H1 spec page: M107 max torque 360 N·m, weight 1.9 kg, dimensions 107 x 74 mm, hollow shaft, dual encoder, torque/weight 189; page notes product still iterating"
+    },
+    {
+     "url": "https://humanoid.guide/?p=18252",
+     "kind": "forum",
+     "accessed": "2026-11-30",
+     "note": "search snippet: cites H1 knee M107 at 360 N·m / 189 N·m/kg"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "specs_extra": [
+    {
+     "key": "dimension_a",
+     "value": 107,
+     "unit": "mm",
+     "basis": "H1 page '107 x 74 mm'; axes not stated (likely OD x length)",
+     "src": 0
+    },
+    {
+     "key": "dimension_b",
+     "value": 74,
+     "unit": "mm",
+     "basis": "H1 page '107 x 74 mm'; axes not stated",
+     "src": 0
+    },
+    {
+     "key": "torque_to_weight_published",
+     "value": 189,
+     "unit": "N·m/kg",
+     "basis": "maker figure on H1 page",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "out_of_focus",
+    "snippet_only_page_not_opened",
+    "gear_type_assumed_planetary_from_unitree_lineup_not_stated",
+    "not_sold_separately_no_buy_route_found",
+    "dimension_axes_unstated",
+    "integration_from_page:dual_encoder"
+   ],
+   "notes": "H1 knee joint motor. Gear type not stated on the page; Unitree joints are planetary (flag). No standalone price or listing found."
+  },
+  {
+   "id": "moflon_kcehm_r120",
+   "name": "KCEHM-R120",
+   "vendor": "MOFLON",
+   "country": "CN",
+   "gear": "strain_wave",
+   "mass_g": 2500,
+   "L_mm": 75.5,
+   "sources": [
+    {
+     "url": "https://www.moflon.com/harmonic-gearbox/pdf/kcehm_r120.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet: KCEHM-R120 series, length 75.5 mm, 2.5 kg, hip and waist joints; torque table not in snippet (host blocked)"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "snippet_only_page_not_opened",
+    "torque_values_not_captured",
+    "likely_white_label_of_JUXIE_CE-HM-R120 (same 2.5 kg, same R-size naming; lineage check)"
+   ],
+   "notes": "Harmonic joint module, R120 size; sibling KCEHM-R58/R83/R102 rows exist. Ratio variants not captured."
+  },
+  {
+   "id": "moflon_kcerm_r90_without_brake",
+   "name": "KCERM-R90 without brake",
+   "vendor": "MOFLON",
+   "country": "CN",
+   "gear": "strain_wave",
+   "mass_g": 1550,
+   "brake": false,
+   "OD_mm": null,
+   "sources": [
+    {
+     "url": "https://www.moflon.com/harmonic-gearbox/pdf/kcerm_r90.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet: 'No brakes: 1.55Kg; Equipped with brakes: 1.65Kg (friction damping brake)'; unlabelled values 11.3, 6.4, 19.1 and 90/73 mm not assignable (host blocked)"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "brake": 0
+   },
+   "flags": [
+    "snippet_only_page_not_opened",
+    "torque_values_not_captured",
+    "ratio_not_captured",
+    "likely_white_label_of_JUXIE_CE-RMV3-R90 (lineage check)"
+   ],
+   "notes": "Harmonic joint module R90; siblings KCERM-R70/R80/R110/R142/R170 exist in the base."
+  },
+  {
+   "id": "moflon_kcerm_r90_with_brake",
+   "name": "KCERM-R90 with brake",
+   "vendor": "MOFLON",
+   "country": "CN",
+   "gear": "strain_wave",
+   "mass_g": 1650,
+   "brake": true,
+   "OD_mm": null,
+   "sources": [
+    {
+     "url": "https://www.moflon.com/harmonic-gearbox/pdf/kcerm_r90.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet: 'No brakes: 1.55Kg; Equipped with brakes: 1.65Kg (friction damping brake)'; unlabelled values 11.3, 6.4, 19.1 and 90/73 mm not assignable (host blocked)"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "brake": 0
+   },
+   "flags": [
+    "snippet_only_page_not_opened",
+    "torque_values_not_captured",
+    "ratio_not_captured",
+    "likely_white_label_of_JUXIE_CE-RMV3-R90 (lineage check)"
+   ],
+   "notes": "Harmonic joint module R90; siblings KCERM-R70/R80/R110/R142/R170 exist in the base."
+  },
+  {
+   "id": "fourier_fsa130_9e",
+   "name": "FSA130-9E",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 9.75,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 130.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA130_20V1 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "id": "fourier_fsa130_14e",
+   "name": "FSA130-14E",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 13.7,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 130.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA130_20V1 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "id": "fourier_fsa80_29e",
+   "name": "FSA80-29E",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 28.8,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 80.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA80_10V1 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "id": "fourier_fsa60_17_50z",
+   "name": "FSA60-17-50Z",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 51,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 60.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA60_08V1 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "id": "fourier_fsa60_17_80z",
+   "name": "FSA60-17-80Z",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 81,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 60.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA60_08V1 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "id": "fourier_fsa36b_14_80",
+   "name": "FSA36B-14-80",
+   "vendor": "Fourier",
+   "vendor_local": "傅利叶 (FFTAI)",
+   "country": "CN",
+   "gear": "other",
+   "ratio": 81,
+   "voltage_V": 48,
+   "comm": "Ethernet (UDP/IP, FSA SDK)",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/fourier_actuator_sdk/blob/main/Linux-x86_64/python/v2/example/demo_ctrl_config_set.py",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Fourier official FSA SDK: per-product config dicts (actuator_reduction_ratio, motor_type, motor_vbus 48V); cloned 2026-11-30"
+    },
+    {
+     "url": "https://fftai.com/products-gr2",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "GR-2 page: seven FSA types; robot-level 380 N·m peak (not per actuator)"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "sdk_motor_type",
+     "value": 36.0,
+     "unit": "frame code",
+     "basis": "SDK enum FSA36_08V0 (motor frame code, not a dimension claim)",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "spec_from_sdk_config_only",
+    "gear_type_unstated",
+    "torque_mass_unpublished",
+    "buy_route_unknown"
+   ],
+   "notes": "Fourier Smart Actuator used in GR-1/GR-2 humanoids; the SDK names these product variants and their reduction ratios. No torque, mass or price found; whether sold standalone is unconfirmed."
+  },
+  {
+   "vendor": "AgiBot",
+   "name": "PowerFlow R52",
+   "sources": [
+    {
+     "url": "https://agibot.com/products/X1",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "search snippet: one AgiBot page variant lists R52 0.35 kg, 25 N·m peak, 8 N·m rated, 150 rpm no-load, 50 rpm rated, 48 V; another lists 0.45 kg, 19 N·m, 6 N·m, 130 rpm, Φ52x71.6 mm"
+    }
+   ],
+   "flags": [
+    "conflict:agibot page variant 0.35 kg / 25 N·m peak / 8 N·m rated / 150 rpm vs base 0.45 kg / 19 / 6 / 130 rpm (revision?)"
+   ],
+   "notes": "Completeness: conflict flag only, no number changed."
+  }
+ ]
+}

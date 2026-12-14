@@ -1,0 +1,2977 @@
+{
+ "drop": "claude_n_manual-qdd_20261210",
+ "author": "claude-subagent",
+ "date": "2026-12-10",
+ "searched": [
+  "github code search org:mabrobotics 'pole pairs' / 'torque constant' / 'MA-p' / 'rotor inertia'",
+  "raw mabrobotics/motor_configs MAB/*.cfg, CubeMars/*.cfg, TEMPLATE.cfg; mabrobotics/mdtool mdtool_motors/*.cfg; mabrobotics/CANdle-SDK cfg copies (cross-check)",
+  "github code search hightorque armature / HTDW inertia / livelybot motor 5047; HighTorque-Robotics/Mini-Pi-Plus_AMP, Mini-Pi-Plus_BeyondMimic, livelybot_hardware_sdk",
+  "Seeed-Studio/wiki-documents HighTorque.md + cn_HighTorque.md",
+  "zj-motor/dynamic-robot-joint-actuators datasheets: MyActuator XV2/XV3/XV4/L/H/RH/CEM PDFs, HighTorque 20241203 PDF (pdftotext + page renders read by eye)",
+  "WebSearch: 'MAB Robotics MA-p-80 datasheet phase resistance inertia torque constant'; '高擎机电 HTDW-5047-36 相电阻 转矩常数 转动惯量 极对数'"
+ ],
+ "blocked": [
+  "www.mabrobotics.pl, files.seeedstudio.com, myactuator.com, hightorque.cn, damiao sites: not reachable from this session (network policy), not attempted by other routes",
+  "www.encos.cn: proxy 403 (network policy)",
+  "zju-helloworld.github.io: proxy 403 (network policy)",
+  "api.github.com repos/mabrobotics/mdtool/contents: 403 'GitHub access to this repository is not enabled' (used code search + raw instead)"
+ ],
+ "leads": [
+  {
+   "name": "HighTorque sim armature (vendor RL configs)",
+   "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic/blob/main/source/whole_body_tracking/whole_body_tracking/robots/hi.py",
+   "why_not_ingested": "ARMATURE_4438=0.008419, ARMATURE_5047=0.044277, ARMATURE_6056=0.066666 kg.m2 (output-reflected rotor inertia in HighTorque's own Isaac configs), but the ratio variant is not stated (5047 comes in 9/20/36:1); needs the variant before entering J_out"
+  },
+  {
+   "name": "HighTorque livelybot SDK torque scale factors",
+   "url": "https://github.com/HighTorque-Robotics/livelybot_hardware_sdk/blob/main/src/livelybot_serial/src/hardware/motor.cc",
+   "why_not_ingested": "per-model tqe int->Nm slopes (e.g. 5047_36 0.4938, 6056_36 0.6770, 7256_35, 60bm_35 0.7942) look like Kt_out per A of the raw current unit but the unit is undocumented"
+  },
+  {
+   "name": "MyActuator XV4 sheet X2-P28-7-E torque constant 0.047 N.m/A",
+   "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+   "why_not_ingested": "catalog RMD-X2-P28-7 has Kt_out 0.8 from myactuator.us; 0.047 is probably motor-side; owner should reconcile"
+  },
+  {
+   "name": "HighTorque HTDW-*.pdf datasheets (Seeed file host)",
+   "url": "https://files.seeedstudio.com/wiki/robotics/Actuator/hightorque/HTDW-5047-36-NE.pdf",
+   "why_not_ingested": "host blocked in this session; may carry R and inertia"
+  },
+  {
+   "name": "MAB MA-p / MA-H datasheet PDFs (mabrobotics.pl _files/ugd)",
+   "url": "https://www.mabrobotics.pl/_files/ugd/1cae09_452972372740437cb020287e8db154de.pdf",
+   "why_not_ingested": "host blocked in this session; inertia not in candletool configs"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "mabrobotics motor_configs / mdtool / CANdle-SDK cfg files",
+    "HighTorque-Robotics RL configs + livelybot SDK",
+    "Seeed wiki HighTorque spec table",
+    "zj-motor MyActuator XV2/XV3/XV4/L/H/RH/CEM + HighTorque PDFs",
+    "2 WebSearch queries (MAB datasheet, HighTorque CN params)"
+   ],
+   "pages_read": 34,
+   "new_records": 0,
+   "new_fields": 173,
+   "saturated": false,
+   "notes": "Manual hunt, families MyActuator RMD, DAMIAO DM, MAB Robotics MA/MD80, HighTorque HTDW. MAB: vendor candletool configs give R(phase), Kt(motor), pole pairs, L, Kv for MA-D gl30-gl100, MA-p-45-36, MA-p-80 9:1, MA-p-100 v2 KV60/KV100, MA-p-110, MA-H 17-50/17-100, MA-hs, AK80-9/AK60-6 MD80 kits; still missing: all MAB inertia, MA-p-40-10, MA-p-45-10, MA-p-60, MA-p-80 6:1, MA-p-100 rev1/generic, MA-p-100-30, MA-p-105-18, MA-H 14/20/25/32, MA-h-IP66 electricals. MyActuator: XV4/L/H/CEM/RH vendor PDFs give Kt, R(LL), L, pp, J for ~57 rows; V2/V3 X sheets print an 'Inertia' that scales linearly with ratio (kept in specs_extra only, not as J); still missing: R/Kt for all V2/V3 X rows (X4-P6, X6-P6, X6-P36, X8-P9-25, X8-P6, X8-P36, X10-P7, X10-P35), FL/FLO series, X5-P25, X6-P30, X8-P20-150-E, EPS-HM-*; flagged suspected 1000x/1e4x J conversion slips in existing H, EPS-CEM and RH rows. HighTorque: only Kt for 5047-36 and 4438-30 (Seeed wiki); R, L and inertia unpublished in reachable sources (vendor RL armature values logged as a lead). DAMIAO: already complete for R/Kt/pp/J_rotor on catalogued DM-J/H/G/S rows; 48 V and revision duplicates lack Kt/J only because they are separate rows (not filled: not exact-model); J_out unpublished; nothing added."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl30 (290KV)",
+   "pole_pairs": 7,
+   "R_ohm": 0.765,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.038,
+   "Kt_basis": "motor",
+   "L_mH": 0.165,
+   "Kv_rpm_per_V": 290,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL30_KV290.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-GL30_KV290.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl30_290kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl35 (100KV)",
+   "pole_pairs": 7,
+   "R_ohm": 1.8,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.115,
+   "Kt_basis": "motor",
+   "L_mH": 1.05,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL35.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-GL35.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl35_100kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl40 (70KV)",
+   "pole_pairs": 14,
+   "R_ohm": 2.25,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.15,
+   "Kt_basis": "motor",
+   "L_mH": 0.9,
+   "Kv_rpm_per_V": 70,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL40_KV70.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-GL40_KV70.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl40_70kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl60 (25KV)",
+   "pole_pairs": 14,
+   "R_ohm": 2.75,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.45,
+   "Kt_basis": "motor",
+   "L_mH": 1.36,
+   "Kv_rpm_per_V": 25,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL60_KV25.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-GL60_KV25.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl60_25kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl80 (60KV)",
+   "pole_pairs": 21,
+   "R_ohm": 0.225,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.178,
+   "Kt_basis": "motor",
+   "L_mH": 0.135,
+   "Kv_rpm_per_V": 60,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL80_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-GL80_KV60.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl80_60kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl100 (10KV)",
+   "pole_pairs": 20,
+   "R_ohm": 1.325,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 1.03,
+   "Kt_basis": "motor",
+   "L_mH": 1.175,
+   "Kv_rpm_per_V": 10,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-HS_GL100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_name:MA-D-HS_GL100 (only GL100 config; KV10 and max torque 7.7 match this row)"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-D-HS_GL100.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_d_gl100_10kv"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-45-36",
+   "pole_pairs": 14,
+   "R_ohm": 0.9,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.11,
+   "Kt_basis": "motor",
+   "L_mH": 0.55,
+   "Kv_rpm_per_V": 80,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-45-35.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_file_named_45-35_but_name_field_MA-P-45-36; gear 0.027778=1/36; max torque 24 matches"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P-45-35.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_45_36"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-110-IP66",
+   "pole_pairs": 21,
+   "R_ohm": 0.1914983,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.272,
+   "Kt_basis": "motor",
+   "L_mH": 0.2228233,
+   "Kv_rpm_per_V": 35,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-110.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:cfg max torque 150 Nm vs row T_peak 170 Nm"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P-110.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_110_ip66"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1",
+   "pole_pairs": 21,
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "L_mH": 0.058,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:cfg max torque 15 Nm vs row T_peak 18 Nm",
+    "cfg_identical_to_CubeMars_AK80-9.cfg_except_Kt(0.091 vs 0.095)"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_80.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_80_ip66_9_1"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1 48 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "L_mH": 0.058,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:cfg max torque 15 Nm vs row T_peak 18 Nm",
+    "cfg_identical_to_CubeMars_AK80-9.cfg_except_Kt(0.091 vs 0.095)"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_80.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_80_ip66_9_1_48_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1 60 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "L_mH": 0.058,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:cfg max torque 15 Nm vs row T_peak 18 Nm",
+    "cfg_identical_to_CubeMars_AK80-9.cfg_except_Kt(0.091 vs 0.095)"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_80.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_80_ip66_9_1_60_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 v2.0 KV100 9:1",
+   "pole_pairs": 21,
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "L_mH": 0.03,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV100.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_v2_0_kv100_9_1"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 100 rpm per V 48 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "L_mH": 0.03,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV100.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_48_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 100 rpm per V 60 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "L_mH": 0.03,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV100.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_60_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 v2.0 KV60 9:1",
+   "pole_pairs": 21,
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "L_mH": 0.0905,
+   "Kv_rpm_per_V": 60,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV60.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_v2_0_kv60_9_1"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 60 rpm per V 48 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "L_mH": 0.0905,
+   "Kv_rpm_per_V": 60,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV60.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_48_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 60 rpm per V 60 V limit",
+   "pole_pairs": 21,
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "L_mH": 0.0905,
+   "Kv_rpm_per_V": 60,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "cfg_revision_unstated:assigned_to_v2.0_rows_only"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-P_100_KV60.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_60_v_limit"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-H 17-50",
+   "pole_pairs": 14,
+   "R_ohm": 0.45,
+   "R_basis": "phase",
+   "L_mH": 0.43875,
+   "Kv_rpm_per_V": 120,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-H17_50.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-H17_50.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_h_17_50"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-H 17-100",
+   "pole_pairs": 14,
+   "R_ohm": 0.45,
+   "R_basis": "phase",
+   "L_mH": 0.43875,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-H17_100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:Kv 105 (MA-H17_100.cfg) vs 120 (MA-H17_100_no_brake.cfg); Kv left null"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (MAB/MA-H17_100.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_h_17_100"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "AK80-9 CubeMars with MD80",
+   "pole_pairs": 21,
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.095,
+   "Kt_basis": "motor",
+   "L_mH": 0.058,
+   "Kv_rpm_per_V": 100,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/CubeMars/AK80-9.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "unit_converted:L_H_to_mH",
+    "conflict:Kt 0.095 (motor_configs) vs 0.091 (mdtool legacy AK80-9.cfg)"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (CubeMars/AK80-9.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ak80_9_cubemars_with_md80"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "MA-hs-h-IP66",
+   "pole_pairs": 14,
+   "Kt_motor_NmA": 0.1,
+   "Kt_basis": "motor",
+   "Kv_rpm_per_V": 120,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/mdtool/blob/main/template_package/etc/mdtool/mdtool_motors/MA-hs.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "legacy_mdtool_config"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (mdtool MA-hs.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ma_hs_h_ip66"
+  },
+  {
+   "vendor": "MAB Robotics",
+   "name": "AK60-6 V1.1 CubeMars with MD80",
+   "pole_pairs": 14,
+   "Kt_motor_NmA": 0.119,
+   "Kt_basis": "motor",
+   "Kv_rpm_per_V": 80,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/mdtool/blob/main/template_package/etc/mdtool/mdtool_motors/AK60-6.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "source:vendor_github_motor_config",
+    "Kt_current_basis_unstated",
+    "legacy_mdtool_config"
+   ],
+   "notes": "Values from MAB Robotics' own candletool motor config (mdtool AK60-6.cfg) in the vendor GitHub org; TEMPLATE.cfg defines resistance/inductance as per-phase star equivalent (half of phase-to-phase) and torque constant in Nm/A at the motor (drive applies gear ratio separately); current basis (amplitude vs rms) not stated. L converted H->mH (x1000).",
+   "id": "mab_robotics_ak60_6_v1_1_cubemars_with_md80"
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-5047-36-NE",
+   "Kt_motor_NmA": 0.062,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/Seeed-Studio/wiki-documents/blob/docusaurus-version/sites/en/docs/Robotics/Robot_Actuator/HighTorque/HighTorque.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_Seeed-Studio/wiki-documents",
+    "Kt_side_inferred:0.062x36x10A=22 Nm ~ stall 24 Nm, page says only 'Torque Constant (Nm/A)'"
+   ],
+   "notes": "Seeed wiki spec table (links HighTorque's HTDW-5047-36-NE.pdf). Rated 2 A, peak 10 A, stall 24 Nm.",
+   "id": "hightorque_robotics_htdw_5047_36_ne"
+  },
+  {
+   "vendor": "HighTorque Robotics",
+   "name": "HTDW-4438-30-NE",
+   "Kt_motor_NmA": 0.039,
+   "Kt_basis": "motor",
+   "sources": [
+    {
+     "url": "https://github.com/Seeed-Studio/wiki-documents/blob/docusaurus-version/sites/en/docs/Robotics/Robot_Actuator/HighTorque/HighTorque.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "secondary_source:github_Seeed-Studio/wiki-documents",
+    "name_conflict:Seeed column header HTDW-4438-32-NE but ratio 30",
+    "Kt_side_inferred:0.039x30x5A=5.9 Nm ~ peak 6 Nm",
+    "conflict:HighTorque 20241203 joint-module PDF (zj-motor mirror) prints 0.272 Nm/A on the 4438/4530 page (two-column layout, owner ambiguous)"
+   ],
+   "notes": "Seeed wiki spec table; pole pairs printed '-'.",
+   "id": "hightorque_htdw_4438_30_ne"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P6-3",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 1.2,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv2_40_6_24"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P6-3-C-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 1.2,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x4_p6_3_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P6-7",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 4.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv2_60_6_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P6-7-C-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 4.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p6_7_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P6-7-R-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 4.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p6_7_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P36-40",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 28.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv2_60_36_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P36-40-C-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 28.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p36_40_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P36-40-R-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 28.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p36_40_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-25",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 30.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv2_80_9_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-25-C-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 30.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x8_p9_25_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-25-R-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV2%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V2 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 30.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x8_p9_25_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-C-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 6.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p8_8_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-R-N",
+   "pole_pairs": 14,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 6.8,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x6_p8_8_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P6-20",
+   "pole_pairs": 20,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 20,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv3_80_6_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P36-60",
+   "pole_pairs": 20,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 96,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv3_80_36_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 39.7,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv3_100_7_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40-C-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 39.7,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x10_p7_40_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P7-40-R-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 39.7,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x10_p7_40_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "X10-40",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 39.7,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_x10_40"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P35-100",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 198.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_mt_xv3_100_35_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P35-100-C-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 198.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x10_p35_100_c_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P35-100-R-N",
+   "pole_pairs": 21,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV3%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "inertia_basis_unclear:see specs_extra"
+   ],
+   "notes": "RMD-X V3 sheet (R-N/C-N variants). No R/Kt printed.",
+   "specs_extra": [
+    {
+     "key": "inertia_unstated_basis",
+     "value": 198.6,
+     "unit": "kg.cm2",
+     "basis": "'转动惯量 Inertia' as printed; scales ~linearly with ratio across the V2/V3 sheets (X6 6:1 4.8 vs 36:1 28.8; X10 7:1 39.7 vs 35:1 198.6), so neither rotor nor N^2-reflected; not entered as J",
+     "src": 0
+    }
+   ],
+   "id": "myactuator_rmd_x10_p35_100_r_n"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E",
+   "R_ohm": 0.32,
+   "R_basis": "LL",
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "unknown",
+   "L_mH": 0.14,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 2.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x4_p12_10_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10",
+   "R_ohm": 0.32,
+   "R_basis": "LL",
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "unknown",
+   "L_mH": 0.14,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 2.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase",
+    "value_from_sheet_model:RMD-X4-P12-10-E"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_mt_xv4_55_13_24"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-C",
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x6_p8_8_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8",
+   "R_ohm": 1.1,
+   "R_basis": "LL",
+   "Kt_out_NmA": 1.3,
+   "Kt_basis": "unknown",
+   "L_mH": 0.57,
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 6.1e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase",
+    "value_from_sheet_model:RMD-X6-P8-8-C"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_mt_xv3_60_8_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60-E",
+   "J_rotor_kgm2": 6.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x6_p20_60_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-32",
+   "J_rotor_kgm2": 0.000143,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase",
+    "value_from_sheet_model:RMD-X8-P9-32-R"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_mt_xv4_69_9_24"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120-E",
+   "R_ohm": 0.18,
+   "R_basis": "LL",
+   "Kt_out_NmA": 2.4,
+   "Kt_basis": "unknown",
+   "L_mH": 0.31,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.00015,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x8_p20_120_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X12-P20-320-E",
+   "J_rotor_kgm2": 0.00129,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x12_p20_320_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-X15-P20-450-E",
+   "R_ohm": 0.08,
+   "R_basis": "LL",
+   "Kt_out_NmA": 5.8,
+   "Kt_basis": "unknown",
+   "L_mH": 0.1,
+   "pole_pairs": 20,
+   "J_rotor_kgm2": 0.00316,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_XV4%E8%A1%8C%E6%98%9F%E6%A8%A1%E7%BB%84_260416.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "Kt_out_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated:entered_as_rotor_per_catalog_convention",
+    "R_basis_conflict_possible:CN sheet says line resistance, myactuator.us pages say phase"
+   ],
+   "notes": "RMD-X V4 sheet: 模组扭矩常数 (module torque constant, output side, current basis unstated), 电机线电阻 (line resistance => LL), 电机线电感, 极对数, 转动惯量 kg.cm2 converted x1e-4 to kg.m2 and entered as J_rotor per catalog convention for this sheet (basis not printed).",
+   "id": "myactuator_rmd_x15_p20_450_e"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4005-100-C",
+   "Kt_out_NmA": 0.05,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 5.6e-06,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4005_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4005-100-R",
+   "Kt_out_NmA": 0.05,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 5.6e-06,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4005_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4010-100-C",
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 8.1e-06,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4010_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4010-100-R",
+   "Kt_out_NmA": 0.1,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 8.1e-06,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4010_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4015-100-C",
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 1.05e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4015_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-4015-100-R",
+   "Kt_out_NmA": 0.12,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 1.05e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_4015_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5005-100-C",
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 1.36e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5005_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5005-100-R",
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 1.36e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5005_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5010-100-C",
+   "Kt_out_NmA": 0.16,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 2.02e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5010_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5010-100-R",
+   "Kt_out_NmA": 0.16,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 2.02e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5010_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5015-100-C",
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 2.68e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5015_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-5015-100-R",
+   "Kt_out_NmA": 0.23,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 2.68e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_5015_100_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-7015-200-C",
+   "Kt_out_NmA": 0.28,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 9.33e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_7015_200_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-7015-200-R",
+   "Kt_out_NmA": 0.28,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 9.33e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_7015_200_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-7025-200-C",
+   "Kt_out_NmA": 0.53,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.000104,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_7025_200_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-7025-200-R",
+   "Kt_out_NmA": 0.53,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.000104,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_7025_200_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-9015-200-C",
+   "Kt_out_NmA": 0.45,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.0003271,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_9015_200_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-9015-200-R",
+   "Kt_out_NmA": 0.45,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.0003271,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_9015_200_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-9025-200-C",
+   "Kt_out_NmA": 0.76,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.0004656,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_9025_200_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-L-9025-200-R",
+   "Kt_out_NmA": 0.76,
+   "Kt_basis": "unknown",
+   "J_rotor_kgm2": 0.0004656,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_rmd_l_9025_200_r"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "L-4010",
+   "J_rotor_kgm2": 8.1e-06,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_l_4010"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "L-5010",
+   "J_rotor_kgm2": 2.02e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_l_5010"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "L-7015",
+   "J_rotor_kgm2": 9.33e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_l_7015"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "L-5005",
+   "J_rotor_kgm2": 1.36e-05,
+   "Kt_out_NmA": 0.08,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_out_NmA": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_l_5005"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "L-7025",
+   "J_rotor_kgm2": 0.000104,
+   "Kt_out_NmA": 0.53,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_L%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_240618.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_out_NmA": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_gcm2_to_kgm2"
+   ],
+   "notes": "RMD-L sheet 240618: 扭矩常数 Torque Constant N.M/A (direct drive, so output = motor; current basis unstated), 转子惯量 Rotor Inertia gcm2 converted x1e-7 to kg.m2.",
+   "id": "myactuator_l_7025"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-H-30-08-15-C",
+   "J_rotor_kgm2": 1.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_H%E5%A4%96%E8%BD%AC%E5%AD%90%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_251028.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "RMD-H sheet 251028: 转动惯量 printed in kg.cm2, converted x1e-4 to kg.m2. Existing rows carry 1000x smaller values (e.g. 0.15 kg.cm2 stored as 1.5e-8): likely a kg.cm2->kg.m2 conversion slip in an earlier drop; flagged, not overwritten.",
+   "id": "myactuator_rmd_h_30_08_15_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-H-40-15-50-C",
+   "J_rotor_kgm2": 2.9e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_H%E5%A4%96%E8%BD%AC%E5%AD%90%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_251028.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "RMD-H sheet 251028: 转动惯量 printed in kg.cm2, converted x1e-4 to kg.m2. Existing rows carry 1000x smaller values (e.g. 0.15 kg.cm2 stored as 1.5e-8): likely a kg.cm2->kg.m2 conversion slip in an earlier drop; flagged, not overwritten.",
+   "id": "myactuator_rmd_h_40_15_50_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-H-50-15-100-C",
+   "J_rotor_kgm2": 5.7e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_H%E5%A4%96%E8%BD%AC%E5%AD%90%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_251028.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "RMD-H sheet 251028: 转动惯量 printed in kg.cm2, converted x1e-4 to kg.m2. Existing rows carry 1000x smaller values (e.g. 0.15 kg.cm2 stored as 1.5e-8): likely a kg.cm2->kg.m2 conversion slip in an earlier drop; flagged, not overwritten.",
+   "id": "myactuator_rmd_h_50_15_100_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-H-70-15-200-C",
+   "J_rotor_kgm2": 0.00018,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_H%E5%A4%96%E8%BD%AC%E5%AD%90%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_251028.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "RMD-H sheet 251028: 转动惯量 printed in kg.cm2, converted x1e-4 to kg.m2. Existing rows carry 1000x smaller values (e.g. 0.15 kg.cm2 stored as 1.5e-8): likely a kg.cm2->kg.m2 conversion slip in an earlier drop; flagged, not overwritten.",
+   "id": "myactuator_rmd_h_70_15_200_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RMD-H-90-15-400-C",
+   "J_rotor_kgm2": 0.00042,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_H%E5%A4%96%E8%BD%AC%E5%AD%90%E7%9B%B4%E9%A9%B1%E6%A8%A1%E7%BB%84_251028.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "RMD-H sheet 251028: 转动惯量 printed in kg.cm2, converted x1e-4 to kg.m2. Existing rows carry 1000x smaller values (e.g. 0.15 kg.cm2 stored as 1.5e-8): likely a kg.cm2->kg.m2 conversion slip in an earlier drop; flagged, not overwritten.",
+   "id": "myactuator_rmd_h_90_15_400_c"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "CEM-15",
+   "J_rotor_kgm2": 7e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_CEM%E6%91%86%E7%BA%BF%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated"
+   ],
+   "notes": "EPS-CEM sheet 250928: 转动惯量 0.7 kg.cm2 for CEM-15/25/45 (x1e-4 -> 7e-5 kg.m2; EPS-CEM rows currently carry 7e-8, a likely conversion slip), 极对数 10, 电机线电感.",
+   "id": "myactuator_cem_15"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-CEM-15-E-N",
+   "J_rotor_kgm2": 7e-05,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_CEM%E6%91%86%E7%BA%BF%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "EPS-CEM sheet 250928: 转动惯量 0.7 kg.cm2 for CEM-15/25/45 (x1e-4 -> 7e-5 kg.m2; EPS-CEM rows currently carry 7e-8, a likely conversion slip), 极对数 10, 电机线电感.",
+   "id": "myactuator_mt_cem_53_30_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-CEM-25-E-N",
+   "J_rotor_kgm2": 7e-05,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_CEM%E6%91%86%E7%BA%BF%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "EPS-CEM sheet 250928: 转动惯量 0.7 kg.cm2 for CEM-15/25/45 (x1e-4 -> 7e-5 kg.m2; EPS-CEM rows currently carry 7e-8, a likely conversion slip), 极对数 10, 电机线电感.",
+   "id": "myactuator_mt_cem_82_30_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-CEM-45-E-N",
+   "J_rotor_kgm2": 7e-05,
+   "pole_pairs": 10,
+   "L_mH": 0.38,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_CEM%E6%91%86%E7%BA%BF%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "unit_converted:J_kgcm2_to_kgm2",
+    "J_basis_unstated",
+    "suspect_existing_value:J_rotor_1000x_low"
+   ],
+   "notes": "EPS-CEM sheet 250928: 转动惯量 0.7 kg.cm2 for CEM-15/25/45 (x1e-4 -> 7e-5 kg.m2; EPS-CEM rows currently carry 7e-8, a likely conversion slip), 极对数 10, 电机线电感.",
+   "id": "myactuator_mt_cem_87_30_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-11-80-C-N-D",
+   "J_out_kgm2": 0.29,
+   "J_rotor_kgm2": 4.531e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_11_80_c_n_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-11",
+   "J_out_kgm2": 0.29,
+   "J_rotor_kgm2": 4.531e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_73_80_24"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-14 (100:1, 48 V)",
+   "J_out_kgm2": 0.29,
+   "J_rotor_kgm2": 2.9e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_80_100_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-17-100-E-B-D",
+   "J_out_kgm2": 0.56,
+   "J_rotor_kgm2": 5.6e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_B_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_17_100_e_b_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-17 (100:1, 48 V)",
+   "J_out_kgm2": 0.52,
+   "J_rotor_kgm2": 5.2e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_90_100_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-17-Lite-100-C-N-D",
+   "J_out_kgm2": 0.32,
+   "J_rotor_kgm2": 3.2e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_17_lite_100_c_n_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-17 Lite",
+   "J_out_kgm2": 0.32,
+   "J_rotor_kgm2": 3.2e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_85_100_24"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-20-100-E-B-D",
+   "J_out_kgm2": 0.95,
+   "J_rotor_kgm2": 9.5e-05,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_B_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_20_100_e_b_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-20 (100:1, 48 V)",
+   "J_out_kgm2": 0.87,
+   "J_rotor_kgm2": 8.7e-05,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_97_100_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-25-100-E-B-D",
+   "J_out_kgm2": 2.32,
+   "J_rotor_kgm2": 0.000232,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_B_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_25_100_e_b_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-25 (100:1, 48 V)",
+   "J_out_kgm2": 1.94,
+   "J_rotor_kgm2": 0.000194,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_105_100_48"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "RH-32-100-E-B-D",
+   "J_out_kgm2": 8.32,
+   "J_rotor_kgm2": 0.000832,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_B_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_rh_32_100_e_b_d"
+  },
+  {
+   "vendor": "MyActuator",
+   "name": "EPS-RH-32 (100:1, 48 V)",
+   "J_out_kgm2": 6.86,
+   "J_rotor_kgm2": 0.000686,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/main/datasheets/12_%E8%84%89%E5%A1%94_RH%E8%B0%90%E6%B3%A2%E6%A8%A1%E7%BB%84_250928.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-10"
+    }
+   ],
+   "field_src": {
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:github_zj-motor/dynamic-robot-joint-actuators (mirror of MyActuator PDF)",
+    "derived:J_rotor=J_out_printed/N^2",
+    "J_out_as_printed_N_variant",
+    "suspect_existing_value:J_out_1e4_low (existing rows read the printed kg.m2 as kg.cm2; printed values scale ~N^2 so they are reflected rotor inertia in kg.m2)"
+   ],
+   "notes": "EPS-RH sheet 250928: 转动惯量 printed in kg.m2 per ratio (50:1 / 100:1, N and B rows); the value scales ~N^2, so it is output-reflected. J_rotor here = printed value / N^2 (derived, same method as the existing N rows).",
+   "id": "myactuator_mt_rh_125_100_48"
+  }
+ ]
+}

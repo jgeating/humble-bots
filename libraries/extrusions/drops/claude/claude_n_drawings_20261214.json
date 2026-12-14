@@ -1,0 +1,2547 @@
+{
+ "drop": "claude_n_drawings_20261214",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-14",
+ "searched": [
+  "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+  "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+  "https://www.wellste.com/aluminum-cylinder-tubing",
+  "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+  "https://eastaihydraulic.en.made-in-china.com/product/KOgGINiZMHTy/China-High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.html",
+  "https://www.tradekey.com/product_view/Airtac-Double-Rods-Cylinder-Tube-tn-Tda--2054412.html",
+  "https://hts-alu.com/?p=12479",
+  "https://www.gabrian.com/cost-of-custom-aluminum-extrusions/",
+  "https://get-it-made.co.uk/services/custom-aluminium-extrusions",
+  "https://hlhrapid.com/aluminium-extrusion-services/"
+ ],
+ "blocked": [
+  "https://hts-alu.com/?p=12479: HTTP 520 (Cloudflare 'error code: 520', origin error) on two plain curl GETs 2026-12-14; not a refusal, not retried another way; HTS section images not collected"
+ ],
+ "leads": [
+  {
+   "name": "Wellste catalog PDF (no login)",
+   "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+   "why_not_ingested": "13 series (S001-S016) with letter-dimension tables and raster drawings; only S008 matches existing Wellste rows. S002 matches Chalco DNC table, S003/S004 an SI/SU-style series, S010, S006, S009, S012, S013, S015, S016 are new series not in the registry. HTS 'e_s_t' rows (20-100) equal Wellste S016 row for row (E, d1). New records belong to a pneumatic-tube-cn drop."
+  },
+  {
+   "name": "Chalco 'Additional pneumatic cylinder extrusion profiles' drawings",
+   "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+   "why_not_ingested": "Six drawing images (upload/image/20260316/...) of further profiles with letter dimensions and no value table; one detail prints R0.2/R0.4 and slot sizes. No size data, so no records."
+  },
+  {
+   "name": "Chalco blog other series (SDA, ACQ, CDQ2/CQS, C55/CD55, JCQ, JF, ADVU, guide/slide, MGP...)",
+   "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+   "why_not_ingested": "Each has a series section drawing and a dimension table; not in the registry (out of this drop's scope: existing profiles only)."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "pneumatic-tube-cn",
+   "queries": [
+    "revisit of existing supplier pages for section images, CAD and dimensioned drawings: Chalco (blog + knowledge page), Wellste (page + catalog PDF), East Ai (Made-in-China), CNC Electric (TradeKey), HTS Alu, Gabrian, Get It Made, HLH Rapid"
+   ],
+   "pages_read": 10,
+   "new_records": 0,
+   "new_fields": 67,
+   "saturated": false,
+   "notes": "Section images for 63 existing profiles (61 with a drawing link newly filled), 6 CHF hole pitches filled. No supplier publishes DXF/STEP/IGES, and no drawing prints every dimension of the closed outline (all are letter-dimension schematics: no corner radii, slot or cavity geometry), so zero exact sections. HTS page HTTP 520. Gabrian, Get It Made and HLH records are custom-extrusion terms with no profile, so no section image applies (their stock photos were rejected 2026-12-13). Drawings also settle column legends: Chalco A = outer for all blog series; ACE B and CHF C = hole pitch; DNC_B table B contradicts its drawing; CP95 drawing shows no round corner holes; Chalco SI/SU S = lug-tip envelope; Wellste T = hole pitch."
+  }
+ ],
+ "records": [
+  {
+   "id": "chalco_ace_32",
+   "supplier": "Chalco",
+   "name": "ace cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 48.5,
+   "outer_h_mm": 48.5,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi32-63), letter dimensions only. Drawing (three views: phi16-25, phi32-63, phi80-125) labels A = outer square, B = centre distance of the corner holes (phi32-63 view), C = side slot width, 4-d1 = corner holes. This confirms the earlier reading of A as outer and B as hole pitch. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 32.5
+  },
+  {
+   "id": "chalco_adn_32",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 49.0,
+   "outer_h_mm": 49.0,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi12-63), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc_b_32",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 50.0,
+   "outer_h_mm": 50.0,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi50-100), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_cp95_32",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 50.0,
+   "outer_h_mm": 50.0,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_32",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 50.0,
+   "outer_h_mm": 50.0,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi32: C = 34 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 34
+  },
+  {
+   "id": "chalco_dnc_b_40",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 52.0,
+   "outer_h_mm": 52.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:exact_size",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: drawing view labelled for exactly this bore (phi40), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_ace_40",
+   "supplier": "Chalco",
+   "name": "ace cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 54.0,
+   "outer_h_mm": 54.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi32-63), letter dimensions only. Drawing (three views: phi16-25, phi32-63, phi80-125) labels A = outer square, B = centre distance of the corner holes (phi32-63 view), C = side slot width, 4-d1 = corner holes. This confirms the earlier reading of A as outer and B as hole pitch. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 38.0
+  },
+  {
+   "id": "chalco_cp95_40",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 56.0,
+   "outer_h_mm": 56.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_40",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 56.0,
+   "outer_h_mm": 56.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi40: C = 40 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 40
+  },
+  {
+   "id": "chalco_dnc_b_50",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 57.0,
+   "outer_h_mm": 57.0,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi50-100), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_adn_40",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 58.0,
+   "outer_h_mm": 58.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi12-63), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_ace_50",
+   "supplier": "Chalco",
+   "name": "ace cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 64.5,
+   "outer_h_mm": 64.5,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi32-63), letter dimensions only. Drawing (three views: phi16-25, phi32-63, phi80-125) labels A = outer square, B = centre distance of the corner holes (phi32-63 view), C = side slot width, 4-d1 = corner holes. This confirms the earlier reading of A as outer and B as hole pitch. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 46.5
+  },
+  {
+   "id": "chalco_cp95_50",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 68.0,
+   "outer_h_mm": 68.0,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_50",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 68.0,
+   "outer_h_mm": 68.0,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi50: C = 49 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 49
+  },
+  {
+   "id": "chalco_adn_50",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 71.0,
+   "outer_h_mm": 71.0,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi12-63), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_ace_63",
+   "supplier": "Chalco",
+   "name": "ace cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 74.5,
+   "outer_h_mm": 74.5,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi32-63), letter dimensions only. Drawing (three views: phi16-25, phi32-63, phi80-125) labels A = outer square, B = centre distance of the corner holes (phi32-63 view), C = side slot width, 4-d1 = corner holes. This confirms the earlier reading of A as outer and B as hole pitch. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143912_56793.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 56.5
+  },
+  {
+   "id": "chalco_dnc_b_63",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 77.0,
+   "outer_h_mm": 77.0,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi50-100), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_cp95_63",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 84.0,
+   "outer_h_mm": 84.0,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_63",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 84.0,
+   "outer_h_mm": 84.0,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi63: C = 60 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 60
+  },
+  {
+   "id": "chalco_adn_63",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 84.0,
+   "outer_h_mm": 84.0,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi12-63), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc_b_80",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 94.0,
+   "outer_h_mm": 94.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi50-100), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_cp95_80",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 104.0,
+   "outer_h_mm": 104.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_80",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 104.0,
+   "outer_h_mm": 104.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi80: C = 74 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 74
+  },
+  {
+   "id": "chalco_adn_80",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 104.0,
+   "outer_h_mm": 104.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi80-100), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc_b_100",
+   "supplier": "Chalco",
+   "name": "dnc_b cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:table_B_vs_drawing (drawing labels B as bottom hole-centre distance; table B >= A-4)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi50-100), letter dimensions only. Drawing (two views: phi40, phi50-100) labels A = outer width, B = centre distance of the two bottom corner holes, C = top slot width (phi40) / side slot height (phi50-100), D = slot width, 4-d1 = corner holes. The table's B column cannot be the hole pitch the drawing labels (B is A-4 or equal to A), so table and drawing disagree; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143723_32440.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_cp95_100",
+   "supplier": "Chalco",
+   "name": "cp95 cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 124.0,
+   "outer_h_mm": 124.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "doubtful:corner_hole_d_mm (CP95 drawing shows no round corner holes)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot land width, E = vertical span of the side slot rails, d = bore. The drawing shows closed corner cavities and NO round corner holes, and has no C or d1; the table's d1 and C columns do not appear on it. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143834_28798.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_chf_100",
+   "supplier": "Chalco",
+   "name": "chf cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 124.0,
+   "outer_h_mm": 124.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "corner_hole_pitch_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "from_drawing:corner_hole_pitch_mm"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: one drawing for the whole series, letter dimensions only. Drawing labels A = outer, B = top slot width, C = centre distance of the two left corner holes, d = bore, 4-d1 = corner holes. So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). CHF table row phi100: C = 94 mm, read as hole pitch per the drawing's C label.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143959_91009.webp",
+    "kind": "image"
+   },
+   "corner_hole_pitch_mm": 94
+  },
+  {
+   "id": "chalco_adn_100",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 124.0,
+   "outer_h_mm": 124.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing (view labelled phi80-100), letter dimensions only. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_adn_125",
+   "supplier": "Chalco",
+   "name": "adn cylinder tube, bore 125",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 143.0,
+   "outer_h_mm": 143.0,
+   "bore_mm": 125.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_geometry,internal_cavity_geometry (drawing is a schematic with letter dimensions only; no radii, slot depths or cavity coordinates printed)",
+    "drawing_table_mismatch:B (drawing has B1 and B2, table one B)"
+   ],
+   "notes": "Section image on the Chalco dimension-table page: series-level drawing; no view is labelled for this bore. Drawing (two views: phi12-63, phi80-100) labels A = outer, B1 (vertical) and B2 (horizontal), C = side slot, 4-d1 = corner holes. The table has single B and C columns, so which of B1/B2 the table's B is, is not stated; B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). The ADN drawing's views are labelled phi12-63 and phi80-100; phi125 has no view.",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+     "page": "https://www.chalcoaluminum.com/blog/75-type-pneumati-cylinder",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20251202/20251202143846_94274.webp",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_compact12",
+   "supplier": "Chalco Aluminum",
+   "part_number": "Compact cylinder tube d=12",
+   "name": "Compact cylinder aluminum tube, bore 12",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 25.0,
+   "outer_h_mm": 25.0,
+   "bore_mm": 12.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_depths,positions_of_8x_phi4.15_holes"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, T (vertical and horizontal), F = slot spacing, slot width 3, 4-d1 = corner holes and 8-phi4.15 additional holes beside the slots. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). The 8 x phi4.15 holes are not in the record's corner_holes (4).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_compact16",
+   "supplier": "Chalco Aluminum",
+   "part_number": "Compact cylinder tube d=16",
+   "name": "Compact cylinder aluminum tube, bore 16",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 29.0,
+   "outer_h_mm": 29.0,
+   "bore_mm": 16.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_depths,positions_of_8x_phi4.15_holes"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, T (vertical and horizontal), F = slot spacing, slot width 3, 4-d1 = corner holes and 8-phi4.15 additional holes beside the slots. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). The 8 x phi4.15 holes are not in the record's corner_holes (4).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_compact20",
+   "supplier": "Chalco Aluminum",
+   "part_number": "Compact cylinder tube d=20",
+   "name": "Compact cylinder aluminum tube, bore 20",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 36.0,
+   "outer_h_mm": 36.0,
+   "bore_mm": 20.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_depths,positions_of_8x_phi4.15_holes"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, T (vertical and horizontal), F = slot spacing, slot width 3, 4-d1 = corner holes and 8-phi4.15 additional holes beside the slots. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). The 8 x phi4.15 holes are not in the record's corner_holes (4).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_compact25",
+   "supplier": "Chalco Aluminum",
+   "part_number": "Compact cylinder tube d=25",
+   "name": "Compact cylinder aluminum tube, bore 25",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 40.0,
+   "outer_h_mm": 40.0,
+   "bore_mm": 25.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,slot_depths,positions_of_8x_phi4.15_holes"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, T (vertical and horizontal), F = slot spacing, slot width 3, 4-d1 = corner holes and 8-phi4.15 additional holes beside the slots. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14). The 8 x phi4.15 holes are not in the record's corner_holes (4).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141543_68005.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc32",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=32",
+   "name": "DNC square aluminum cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 44.0,
+   "outer_h_mm": 44.0,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc40",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=40",
+   "name": "DNC square aluminum cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 51.0,
+   "outer_h_mm": 51.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_32",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 55.3,
+   "outer_h_mm": 55.3,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_32",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 55.3,
+   "outer_h_mm": 55.3,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc50",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=50",
+   "name": "DNC square aluminum cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 64.0,
+   "outer_h_mm": 64.0,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_40",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 65.0,
+   "outer_h_mm": 65.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_40",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 65.0,
+   "outer_h_mm": 65.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc63",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=63",
+   "name": "DNC square aluminum cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 75.0,
+   "outer_h_mm": 75.0,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_50",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 81.8,
+   "outer_h_mm": 81.8,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_50",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 81.8,
+   "outer_h_mm": 81.8,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc80",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=80",
+   "name": "DNC square aluminum cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 93.0,
+   "outer_h_mm": 93.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_63",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 93.5,
+   "outer_h_mm": 93.5,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_63",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 93.5,
+   "outer_h_mm": 93.5,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc100",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=100",
+   "name": "DNC square aluminum cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 111.0,
+   "outer_h_mm": 111.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_80",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_80",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_dnc125",
+   "supplier": "Chalco Aluminum",
+   "part_number": "DNC square cylinder tube d=125",
+   "name": "DNC square aluminum cylinder tube, bore 125",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 134.0,
+   "outer_h_mm": 134.0,
+   "bore_mm": 125.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:corner_radii,cavity_geometry,slot_positions (only slot widths/depth, E, A, T, d, d1 printed)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing. Drawing labels E = outer square, A = centre distance of the corner holes (both axes), T = distance between the side slot pair, 4-phi d1 = corner holes, and prints slot widths 5.1 +0.25/0 and 6.3 +0.25/0, slot depth 5, angles 30 deg and 45 deg. Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141400_71741.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_si_100",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SI Mickey-mouse cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 145.0,
+   "outer_h_mm": 145.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "chalco_su_100",
+   "supplier": "Chalco Aluminum",
+   "name": "Chalco SU Mickey-mouse cylinder tube, bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 145.0,
+   "outer_h_mm": 145.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "section_missing:lug_end_radius_R (drawing prints R with no value)"
+   ],
+   "notes": "Series-level section drawing on the Chalco cylinder-tube page (one drawing for all bores). Image = product photo plus section drawing (round tube with four lugs). Drawing labels S = lug-tip to lug-tip envelope (vertical), T = distance between adjacent lug holes, d = bore, D = tube outer diameter, E = lug width, 4-d = lug holes, 8-R3 = root fillets, R = lug end radius with no value. Confirms S as the envelope used for outer_w_mm and T as hole pitch. Same drawing for SI and SU. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14).",
+   "images": [
+    {
+     "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+     "page": "https://www.chalcoaluminum.com/knowledge/pneumatic-cylinder-tube",
+     "kind": "section_drawing"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.chalcoaluminum.com/upload/image/20230629141514_66071.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl32",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=32",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 32",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 43.5,
+   "outer_h_mm": 43.5,
+   "bore_mm": 32.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl40",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=40",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 40",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 49.0,
+   "outer_h_mm": 49.0,
+   "bore_mm": 40.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl50",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=50",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 50",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 60.5,
+   "outer_h_mm": 60.5,
+   "bore_mm": 50.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl63",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=63",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 63",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 70.5,
+   "outer_h_mm": 70.5,
+   "bore_mm": 63.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl80",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=80",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 80",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 90.0,
+   "outer_h_mm": 90.0,
+   "bore_mm": 80.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl100",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=100",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 100",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 107.0,
+   "outer_h_mm": 107.0,
+   "bore_mm": 100.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl125",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=125",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 125",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 135.0,
+   "outer_h_mm": 135.0,
+   "bore_mm": 125.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl160",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=160",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 160",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 176.0,
+   "outer_h_mm": 176.0,
+   "bore_mm": 160.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "wellste_cyl200",
+   "supplier": "Wellste Aluminum",
+   "part_number": "Aluminum cylinder tubing d=200",
+   "name": "Standard aluminum cylinder tubing (square profile), bore 200",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": 214.5,
+   "outer_h_mm": 214.5,
+   "bore_mm": 200.0,
+   "sources": [
+    {
+     "url": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2020/04/Wellste-Aluminum-Cylinder-Tube-Catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "image:series_level",
+    "series_code:S008 (Wellste catalog PDF p.4)",
+    "section_missing:flank_angles,mid_flat_peak_position,wall_thickness,lug_outline (drawing prints only E, T, B, d, d1 and a 1x90deg corner chamfer)"
+   ],
+   "notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch). The product photo shows the four-lug profile's cut end, series-level. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "section_drawing"
+    },
+    {
+     "url": "https://www.wellste.com/wp-content/uploads/2019/10/1-aluminum-air-cylinder-tubes.jpg",
+     "page": "https://www.wellste.com/aluminum-cylinder-tubing",
+     "kind": "product"
+    }
+   ],
+   "drawing": {
+    "url": "https://www.wellste.com/wp-content/uploads/2021/01/QQ%E6%88%AA%E5%9B%BE20210126152229.png",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "eastai_dnc_tube_mic",
+   "supplier": "East Ai Machinery (Made-in-China)",
+   "part_number": "KOgGINiZMHTy",
+   "name": "High Quality DNC Type Pneumatic Cylinder Aluminium Profile Tube",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": null,
+   "outer_h_mm": null,
+   "bore_mm": null,
+   "sources": [
+    {
+     "url": "https://eastaihydraulic.en.made-in-china.com/product/KOgGINiZMHTy/China-High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level",
+    "section_missing:everything (no drawing or dimensions on the listing)"
+   ],
+   "notes": "Listing gallery photos of cut ends: a bundle of square DNC-type barrels with corner holes (sizes mixed, none labelled) and a crate of the same profiles. Other gallery images show a four-lug round tube, factory and certificates, not this profile. No drawing, no dimensions; page specs are the generic 6000-series brochure (OD 3-250 mm, wall 0.3-50 mm, length 10-6000 mm), not filed. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00gvohcFPCbkYa/High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.webp",
+     "page": "https://eastaihydraulic.en.made-in-china.com/product/KOgGINiZMHTy/China-High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.html",
+     "kind": "section_photo"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00HMqhcCDFCbUt/High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.webp",
+     "page": "https://eastaihydraulic.en.made-in-china.com/product/KOgGINiZMHTy/China-High-Quality-DNC-Type-Pneumatic-Cylinder-Aluminium-Profile-Tube-Extrusion-Pneumatic-Cylinder-Tube.html",
+     "kind": "section_photo"
+    }
+   ]
+  },
+  {
+   "id": "cncelectric_dnc_pipe_tradekey",
+   "supplier": "CNC Electric Manufacturing Co., Ltd. (TradeKey)",
+   "part_number": "TN TDA / festo type DNC pneumatic pipe",
+   "name": "Airtac/Festo type cylinder tube listing (price range per metre)",
+   "kind": "cylinder_barrel",
+   "outer_w_mm": null,
+   "outer_h_mm": null,
+   "bore_mm": null,
+   "sources": [
+    {
+     "url": "https://www.tradekey.com/product_view/Airtac-Double-Rods-Cylinder-Tube-tn-Tda--2054412.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-14"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level",
+    "section_missing:all_values (drawing letters A, B, E, d; table masked for non-members)"
+   ],
+   "notes": "The listing's own two images: a photo of the cut end of the twin-bore TN/TDA double-rod tube and a letter-dimensioned drawing of it (4-R0.5 corners, slot 7.5 +0.1 and 10 +0.2, depth 3 and 1; A, B, E, d without values). These are the double-rod tube, not a DNC barrel. A related-products thumbnail 'festo type DNC pneumatic pipe' (https://img.tradekey.com/p-B691904-20120209024228/festo-type-dnc-pneumatic-pipe.jpg) belongs to another listing and is not filed. Images return 200 on GET.",
+   "images": [
+    {
+     "url": "https://img.tradekey.com/p-691904-20120209031508/airtac-double-rods-cylinder-tube-tn-tda.jpg",
+     "page": "https://www.tradekey.com/product_view/Airtac-Double-Rods-Cylinder-Tube-tn-Tda--2054412.html",
+     "kind": "section_photo"
+    },
+    {
+     "url": "https://img.tradekey.com/p-691904-20120209031545/airtac-double-rods-cylinder-tube-tn-tda.jpg",
+     "page": "https://www.tradekey.com/product_view/Airtac-Double-Rods-Cylinder-Tube-tn-Tda--2054412.html",
+     "kind": "section_drawing"
+    }
+   ]
+  }
+ ]
+}

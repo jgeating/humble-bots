@@ -1,0 +1,43 @@
+benchmark: B-001
+agent: gemini
+model: gemini-3.1-pro
+method: 2-D Q2 magnetostatic FEA (scikit-fem, piecewise mu_r=1.05 in magnets and mu_r=1.0
+  in inter-magnet air gaps) + closed-form Fourier harmonic subdomain cross-check
+wall_s: 4.6973
+values:
+  B_y_fund_T:
+    value: 0.311507
+    unit: T
+  B_y_peak_T:
+    value: 0.297587
+    unit: T
+  Kt_Nm_per_A:
+    value: 0.002799
+    unit: N*m/A
+B_y_fund_T: 0.311507
+B_y_peak_T: 0.297587
+Kt_Nm_per_A: 0.002799
+cross_check_fourier_uniform_mu:
+  B_y_fund_T: 0.310761
+  B_y_peak_T: 0.297124
+  Kt_Nm_per_A: 0.002792
+  parity_pct_vs_2d_fea: 0.2392
+convergence:
+  fea_grids:
+  - grid: 60x45
+    B_y_fund_T: 0.3115066024315213
+    B_y_peak_T: 0.2975975751176666
+    Kt_Nm_per_A: 0.0027987746804703437
+    ndofs: 11011
+  - grid: 120x90
+    B_y_fund_T: 0.3115066366080384
+    B_y_peak_T: 0.29758929486291663
+    Kt_Nm_per_A: 0.0027987749875340463
+    ndofs: 43621
+  - grid: 240x180
+    B_y_fund_T: 0.31150664510006865
+    B_y_peak_T: 0.2975872241025832
+    Kt_Nm_per_A: 0.002798775063831881
+    ndofs: 173641
+  rel_change_120_to_240_pct: 3.0e-06
+  fourier_99_vs_199_diff_T: 0.0

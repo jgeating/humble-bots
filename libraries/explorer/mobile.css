@@ -1,0 +1,59 @@
+/* Shared phone layer for the humble-bots benchmark explorers (arms, extrusions, actuators). Layout only: no data.
+   Phones (<= 760 px): one column (filters toggle, chart, details), the chart fits the width, the hover card
+   becomes a bottom sheet that a tap opens, tables scroll sideways. Touch screens: thumb-sized controls. */
+.m-toggle, .m-quick { display: none; }
+#cv { display: block; } /* no inline baseline gap under the chart canvas */
+@media (max-width: 760px) {
+  html, body { height: auto !important; }
+  .app { height: auto !important; padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important; gap: 8px !important; grid-template-columns: minmax(0, 1fr) !important; }
+  header { flex-wrap: wrap; gap: 6px 12px !important; }
+  header nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  header nav::-webkit-scrollbar { display: none; }
+  header nav a { flex: 1 0 auto; text-align: center; }
+  #stamp, .stamp { order: 2; flex-basis: 100%; margin-left: 0 !important; font-size: 11px !important; }
+  main { display: flex !important; flex-direction: column; gap: 8px !important; overflow: visible !important; min-width: 0; width: 100%; }
+  main > * { min-width: 0; max-width: 100%; }
+  .m-toggle { display: flex; order: 0; justify-content: space-between; align-items: center; width: 100%; font-weight: 600; }
+  #rail, .filters { order: 1; overflow: visible !important; }
+  main.m-hide-rail > #rail, main.m-hide-rail > .filters { display: none !important; }
+  .m-quick { order: 2; display: flex; flex-direction: column; gap: 6px; }
+  .plot, .center { order: 3; }
+  #side, .detail { order: 4; overflow: visible !important; }
+  .detail { max-height: 85svh; overflow: auto !important; } /* long hide/show lists scroll inside */
+  .m-qrow { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .m-qrow::-webkit-scrollbar { display: none; }
+  .m-qrow button { flex: none; white-space: nowrap; border-radius: 999px !important; }
+  .m-qrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .m-qrow select { flex: 1; min-width: 0; }
+  .m-ql { flex: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); width: 52px; }
+  .plot { height: auto !important; min-height: 0; display: flex !important; flex-direction: column; }
+  .plot > div:first-child { height: min(58svh, 460px); min-height: 300px; }
+  #strip .sc { width: 138px !important; }
+  .center { display: flex !important; flex-direction: column; gap: 8px !important; }
+  .center > .chart { height: min(66svh, 500px); min-height: 330px; flex: none; }
+  .center > #tablepane { max-height: 65svh; }
+  /* chart legend: bottom right, where rising scatter clouds leave room; the shift-click compare hint is desktop-only */
+  .chart > .legend { top: auto !important; bottom: 42px; font-size: 10.5px !important; max-width: 64% !important; padding: 3px 6px !important; gap: 2px 8px !important; }
+  .chart > .tray:not(.on) { display: none !important; }
+  .chart > .tray.on { bottom: auto !important; top: 8px; left: 56px !important; }
+  .card { max-width: 100%; }
+  table th:first-child, table td:first-child { position: sticky; left: 0; background: var(--panel); z-index: 1; }
+  /* hover card -> bottom sheet; tap it to jump to the full details */
+  .tip, #tip { position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important; max-width: none !important; max-height: 46svh; overflow: auto; pointer-events: auto !important; z-index: 50 !important; cursor: pointer; }
+  .tip:not([hidden]) { display: flex; align-items: flex-start; }
+  .tip img { width: 112px !important; flex: none; }
+  #tip img { float: left; max-width: 112px !important; max-height: 96px !important; margin: 0 10px 4px 0; }
+  #tip svg { max-height: 150px; max-width: 46%; float: left; margin-right: 10px; }
+  .tip::after, #tip::after { content: "Tap for full details \2193"; display: block; clear: both; font-size: 12px; font-weight: 600; color: var(--accent); padding: 6px 0 2px; }
+  .tip::after { position: absolute; right: 12px; bottom: 6px; padding: 0; }
+  .tip .tt { padding-bottom: 26px !important; }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  button, .chip, .seg button, .tg, nav a { min-height: 40px; min-width: 40px; padding-left: 12px !important; padding-right: 12px !important; font-size: 13.5px !important; box-sizing: border-box; }
+  nav a { display: inline-flex; align-items: center; justify-content: center; }
+  .seg, .chips { gap: 6px !important; }
+  input, select { font-size: 16px !important; min-height: 44px; }
+  .sbi { min-height: 40px; }
+  summary { min-height: 36px; align-items: center; }
+}

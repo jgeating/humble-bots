@@ -1,0 +1,2961 @@
+{
+ "drop": "claude_n_region-eu-us-other_20261130",
+ "author": "claude-subagent",
+ "date": "2026-11-30",
+ "note": "All numbers from WebSearch result snippets (WebFetch / curl to maker sites fail DNS in this session); every row flagged snippet_only. WebSearch budget (200/turn, shared) ran out mid-pass.",
+ "searched": [
+  "Harmonic Drive CanisDrive actuator rated torque mass datasheet",
+  "Schaeffler humanoid rotary actuator planetary strain wave specifications",
+  "Reach Robotics Bravo rotary actuator torque mass",
+  "CanisDrive-25A rated torque peak torque weight",
+  "Regal Rexnord humanoid robot actuator rotary joint",
+  "Timken humanoid robot rotary actuator joint module",
+  "HEBI X-series X5/X8 torque weight price",
+  "Reach Bravo RB-1100 robotshop price weight",
+  "Vertiq 81-08 position module torque weight price",
+  "Pollen Robotics Reachy 2 Orbita torque",
+  "Harmonic Drive AlopexDrive sizes torque weight",
+  "CanisDrive-14A/17A/20A/25A/32A/40A/50A/58A max torque",
+  "Spinea DriveSpin DSF 050/070/095 torque weight",
+  "Spinea DriveSpin DSM DSI series",
+  "Spinea DS 110/140/155",
+  "Kollmorgen RGM dimensions price",
+  "maxon HEJ new sizes",
+  "Synapticon ACTILINK-S",
+  "Genesis Robotics LiveDrive LDD",
+  "RobCo drive module S/M/L/XL torque",
+  "Beckhoff ATRO motor modules RM1xxx/RM3xxx torque",
+  "Infranor robot joint RJM sizes torque weight",
+  "Abass Motion robot joint actuator",
+  "Celera Motion / Allied Motion (Allient) integrated joint",
+  "Synapticon + Stabilus humanoid actuator",
+  "NEURA Robotics actuator sold separately",
+  "Moog robotic joint actuator",
+  "Lin Engineering DriveCore integrated joint",
+  "Electromate integrated joint actuator",
+  "Kollmorgen case study compact robotic actuators (HEBI H-series)",
+  "Dephy ActPack / Open Source Leg actuator",
+  "Svenzva Robotics actuator",
+  "Agile Robots integrated joint",
+  "Harmonic Drive super flat FLA actuator",
+  "Harmonic Drive SE LynxDrive / BHA",
+  "Harmonic Drive FHA-C mini price",
+  "SCHUNK PRL+ rotary module",
+  "Rozum RDrive 70/110 price",
+  "ANYbotics ANYdrive 2/3",
+  "Niryo Nate NA actuators",
+  "India startup robotic actuator joint module",
+  "Infranor RJM-17/20 datasheet",
+  "GitHub clone zj-motor/dynamic-robot-joint-actuators (open dataset; western rows only maxon HEJ, already in base)"
+ ],
+ "blocked": [
+  "https://www.harmonicdrive.net/*: WebFetch DNS failure (host outside session network allowlist)",
+  "docs.hebi.us, harmonicdrive.de, cdn.robotshop.com, reachrobotics.com: curl DNS failure in this cloud session (only GitHub reachable); numbers taken from search snippets instead",
+  "WebSearch: per-turn budget of 200 calls (shared by all agents) exhausted mid-pass; Turkey, Israel, Kikobot price, Kinova/igus/Westwood completeness queries not run"
+ ],
+ "leads": [
+  {
+   "name": "Schaeffler planetary gear actuator for humanoids (CES 2026, Hermes Award 2026)",
+   "url": "https://roboticsandautomationnews.com/2025/12/30/schaeffler-presents-innovative-planetary-gear-actuator-for-humanoid-robots/97939/",
+   "why_not_ingested": "only series range 60-250 N.m published; no SKU, mass or OD in snippets"
+  },
+  {
+   "name": "Harmonic Drive SE AlopexDrive (sizes 14-58, 18-647 N.m, ratio 50-160)",
+   "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/alopexdrive",
+   "why_not_ingested": "no per-size table in snippets; brochure Alopex_English_Screen_1.pdf needs a fetch"
+  },
+  {
+   "name": "CanisDrive-25A..58A other ratios and all masses",
+   "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+   "why_not_ingested": "table garbled in snippet; needs PDF fetch"
+  },
+  {
+   "name": "Harmonic Drive SE BHA (17-25, 44-229 N.m) and HHA hygienic (560 V) actuators",
+   "url": "https://harmonicdrive.de/fileadmin/user_upload/ED_BHA_E_1044880__09_2020_V00.pdf",
+   "why_not_ingested": "per-size table not in snippets"
+  },
+  {
+   "name": "Harmonic Drive SE LynxDrive-14D/17D/25D+",
+   "url": "https://harmonicdrive.de/en/products/servo-actuators-with-solid-shaft/lynxdrive-d",
+   "why_not_ingested": "only 20D table found"
+  },
+  {
+   "name": "Beckhoff ATRO motor modules (RM1222/1332/1442/3392/3492, ratio 160)",
+   "url": "https://www.beckhoff.com/en-us/products/motion/atro-automation-technology-for-robotics/tabular-product-overview/",
+   "why_not_ingested": "torque and mass not in snippets; Beckhoff product pages need a fetch"
+  },
+  {
+   "name": "Spinea DriveSpin DS 110/115/140/155, DSM 050-110, DSI 070, DSH 115/155",
+   "url": "https://www.spinea.com/svc/stream/media/downloads/Catalogue%20lists/DSM",
+   "why_not_ingested": "only rated torques (DS 110 122, 115 170, 140 268, 155 460; DSH 155 260 N.m at 109:1) without peak/mass; DSM/DSI not checked as separate SKUs"
+  },
+  {
+   "name": "Synapticon ACTILINK-S integrated servo (up to 13 N.m) and new JD 'Circulo' variants (40/110 N.m, 700 W)",
+   "url": "https://www.synapticon.com/en/products/actilink-s",
+   "why_not_ingested": "ACTILINK-S has no gear (servo motor); Circulo naming vs existing JD rows unresolved"
+  },
+  {
+   "name": "Abass Motion (Dongguan Abass Precision Drive) PG76-61, PG9640, PG4340, W57-101",
+   "url": "https://www.directindustry.com/prod/abass-motion/product-4619440-2867857.html",
+   "why_not_ingested": "Chinese maker, outside this space; hand to cn-makers/alibaba-mic: PG76-61 335 g 4/11 N.m 6:1; PG9640 550 g 8/20 N.m 6:1; PG4340 9/27 N.m 40:1; W57-101 3.5/12.5 N.m 10:1 24 V"
+  },
+  {
+   "name": "NSK rotary actuator for humanoid joints (110 N.m repetitive peak, launch 2028)",
+   "url": "https://www.nsk.com/tools-resources/research-and-development/technical-review/2026/actuators-for-robots/",
+   "why_not_ingested": "Japanese, pre-launch; hand to region-jp-kr-tw"
+  },
+  {
+   "name": "Cosine Robots (Bengaluru) single-joint actuator, target 300-400 USD",
+   "url": "https://swarajyamag.com/amp/story/technology%2Fcosine-robots-bengaluru-startup-on-a-mission-to-build-affordable-humanoid-robots-thatll-help-out-in-indian-factories-homes",
+   "why_not_ingested": "no specs published"
+  },
+  {
+   "name": "Twara Robotics, Perceptyne, iHUB Robotics (India) in-house actuators",
+   "url": "https://themachinemaker.com/madeinindia/twara-robotics-revolutionizing-indian-manufacturing/",
+   "why_not_ingested": "no SKU or numbers"
+  },
+  {
+   "name": "Dephy ActPack 4.1 (Open Source Leg actuator)",
+   "url": "https://www.scribd.com/document/581699645/Dephy-DS-ActPack41-1",
+   "why_not_ingested": "Kt 56-140 mN.m/A only; torque/mass/price not in snippets"
+  },
+  {
+   "name": "Pollen Robotics Orbita 2D/3D parallel joints (maxon ECX22 inside)",
+   "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/motors-actuators/",
+   "why_not_ingested": "multi-DOF parallel mechanism, not sold separately"
+  },
+  {
+   "name": "Harmonic Drive FHA-11C-100 new on eBay 3605.25 USD; FHA-14C-50 used 1540.13 USD",
+   "url": "https://www.ebay.com/itm/175410136045",
+   "why_not_ingested": "eBay is not an allowed price route; listing variant vs registry 'IDT' rows unconfirmed"
+  },
+  {
+   "name": "Rozum RDrive 70 (155 W, 30 rpm rated) / RDrive 110 (680 W datasheet vs 450 W table)",
+   "url": "https://rozum.com/tpl/pdf/RDrive_50-110.pdf",
+   "why_not_ingested": "fields already present or conflicting; prices RFQ only; lead time 2-8 wk"
+  },
+  {
+   "name": "Kollmorgen TBM2G inside HEBI H-series and RobCo modules",
+   "url": "https://www.kollmorgen.com/en-us/case-studies/achieving-precision-and-higher-payloads-compact-robotic-actuators",
+   "why_not_ingested": "motor_ref candidate for lineage drop (frame size not named)"
+  },
+  {
+   "name": "Turkey / Israel actuator makers",
+   "url": "",
+   "why_not_ingested": "queries not run: WebSearch budget exhausted"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "region-eu-us-other",
+   "queries": [
+    "Harmonic Drive CanisDrive actuator rated torque mass datasheet",
+    "Schaeffler humanoid rotary actuator planetary strain wave specifications",
+    "Reach Robotics Bravo rotary actuator torque mass",
+    "CanisDrive-25A rated torque peak torque weight",
+    "Regal Rexnord humanoid robot actuator rotary joint",
+    "Timken humanoid robot rotary actuator joint module",
+    "HEBI X-series X5/X8 torque weight price",
+    "Reach Bravo RB-1100 robotshop price weight",
+    "Vertiq 81-08 position module torque weight price",
+    "Pollen Robotics Reachy 2 Orbita torque",
+    "Harmonic Drive AlopexDrive sizes torque weight",
+    "CanisDrive-14A/17A/20A/25A/32A/40A/50A/58A max torque",
+    "Spinea DriveSpin DSF 050/070/095 torque weight",
+    "Spinea DriveSpin DSM DSI series",
+    "Spinea DS 110/140/155",
+    "Kollmorgen RGM dimensions price",
+    "maxon HEJ new sizes",
+    "Synapticon ACTILINK-S",
+    "Genesis Robotics LiveDrive LDD",
+    "RobCo drive module S/M/L/XL torque",
+    "Beckhoff ATRO motor modules RM1xxx/RM3xxx torque",
+    "Infranor robot joint RJM sizes torque weight",
+    "Abass Motion robot joint actuator",
+    "Celera Motion / Allied Motion (Allient) integrated joint",
+    "Synapticon + Stabilus humanoid actuator",
+    "NEURA Robotics actuator sold separately",
+    "Moog robotic joint actuator",
+    "Lin Engineering DriveCore integrated joint",
+    "Electromate integrated joint actuator",
+    "Kollmorgen case study compact robotic actuators (HEBI H-series)",
+    "Dephy ActPack / Open Source Leg actuator",
+    "Svenzva Robotics actuator",
+    "Agile Robots integrated joint",
+    "Harmonic Drive super flat FLA actuator",
+    "Harmonic Drive SE LynxDrive / BHA",
+    "Harmonic Drive FHA-C mini price",
+    "SCHUNK PRL+ rotary module",
+    "Rozum RDrive 70/110 price",
+    "ANYbotics ANYdrive 2/3",
+    "Niryo Nate NA actuators",
+    "India startup robotic actuator joint module",
+    "Infranor RJM-17/20 datasheet",
+    "GitHub clone zj-motor/dynamic-robot-joint-actuators (open dataset; western rows only maxon HEJ, already in base)"
+   ],
+   "pages_read": 45,
+   "new_records": 46,
+   "new_fields": 32,
+   "saturated": false,
+   "notes": "Tool-limited pass (snippets only, no page fetches, search budget exhausted). New makers found: Reach Robotics, Vertiq, RobCo, Infranor, Lin Engineering, Niryo, Genesis Robotics, Harmonic Drive SE (CanisDrive/LynxDrive), plus HEBI X-series and HD LLC FLA SKUs. Not yet searched: Turkey, Israel, Australia beyond Reach, IIT, Franka/Kassow/Staubli joints, Festo/SCHUNK PRL+ tables, AlopexDrive/BHA tables, Beckhoff ATRO numbers, Synapticon-Stabilus line."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X5-1",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 2.5,
+   "T_rated_Nm": 1.3,
+   "mass_g": 330,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X5-4",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 7,
+   "T_rated_Nm": 4,
+   "mass_g": 345,
+   "Kt_out_NmA": 3.1,
+   "Kv_rpm_per_V": 2.0,
+   "R_ohm": 10.0,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0,
+    "Kt_out_NmA": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X5-9",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 13,
+   "T_rated_Nm": 8,
+   "mass_g": 360,
+   "Kt_out_NmA": 7.1,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0,
+    "Kt_out_NmA": 1
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X8-3",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 7,
+   "T_rated_Nm": 3,
+   "mass_g": 455,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X8-9",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 20,
+   "T_rated_Nm": 8,
+   "mass_g": 475,
+   "Kt_out_NmA": 4.6,
+   "Kv_rpm_per_V": 1.3,
+   "R_ohm": 5.3,
+   "Kt_basis": "unknown",
+   "R_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0,
+    "Kt_out_NmA": 1,
+    "Kv_rpm_per_V": 1,
+    "R_ohm": 1
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "HEBI Robotics",
+   "name": "X8-16",
+   "country": "US",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "T_peak_Nm": 38,
+   "T_rated_Nm": 16,
+   "mass_g": 490,
+   "Kt_out_NmA": 8.8,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "X-Series datasheet, read via search snippet; column-to-model mapping from table order"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "HEBI hardware docs page, Kt / speed constant / resistance per model, via search snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0,
+    "Kt_out_NmA": 1
+   },
+   "flags": [
+    "gear_type_not_stated",
+    "column_order_mapping",
+    "possibly_superseded_by_T_series",
+    "conflict:blog_review_lists_other_masses",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "X-Series smart actuator (motor, gear train, driver, encoders, Ethernet). Continuous torque stored as T_rated. A 2018 blog (program-plc.blogspot.com) gives slightly different masses (315/335/360/~460/~480 g) and X5-9 cont 9 N.m; datasheet values kept."
+  },
+  {
+   "vendor": "Reach Robotics",
+   "name": "Bravo Inline Rotate RB-1100",
+   "country": "AU",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "distributor",
+   "integration": [
+    "driver"
+   ],
+   "T_peak_Nm": 20,
+   "OD_mm": 82,
+   "mass_g": 1000,
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "power_peak_W": 40,
+   "comm": "Ethernet, RS232, RS485",
+   "specs_extra": [
+    {
+     "key": "depth_rating",
+     "value": 300,
+     "unit": "m",
+     "basis": "subsea",
+     "src": 0
+    },
+    {
+     "key": "rotate_speed_nominal",
+     "value": 45,
+     "unit": "deg/s",
+     "basis": "nominal",
+     "src": 0
+    },
+    {
+     "key": "rotate_precision",
+     "value": 0.1,
+     "unit": "deg",
+     "basis": "",
+     "src": 0
+    },
+    {
+     "key": "mass_in_water",
+     "value": 600,
+     "unit": "g",
+     "basis": "in water",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://cdn.robotshop.com/media/B/Blp/RB-Blp-06/pdf/reach-robotics-bravo-inline-rotate-datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RobotShop-hosted maker datasheet, via search snippet"
+    },
+    {
+     "url": "https://robotshop.com/products/blueprint-reach-bravo-inline-rotate-actuator",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "RobotShop listing: 'On Demand', no price in snippet"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "OD_mm": 0,
+    "mass_g": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "power_peak_W": 0,
+    "comm": 0
+   },
+   "flags": [
+    "torque_basis_not_stated",
+    "subsea_actuator",
+    "price_not_listed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Subsea continuous-rotation actuator for Bravo manipulators. 'Joint torque 20 Nm' stored as T_peak (basis not stated). Mass 1 kg in air."
+  },
+  {
+   "vendor": "Vertiq",
+   "name": "81-08 150Kv module",
+   "country": "US",
+   "gear": "direct",
+   "buy": "cc_direct",
+   "price_route": "distributor",
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "ratio": 1,
+   "T_rated_Nm": 2.7,
+   "mass_g": 315,
+   "OD_mm": 87.1,
+   "L_mm": 35.32,
+   "price_usd": 430,
+   "price_orig": 430,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "lead_time_wk": 21,
+   "I_peak_A": 90,
+   "specs_extra": [
+    {
+     "key": "price_mouser",
+     "value": 559.6,
+     "unit": "EUR",
+     "basis": "Mouser, qty 1",
+     "src": 1
+    },
+    {
+     "key": "esc_continuous_current",
+     "value": 60,
+     "unit": "A",
+     "basis": "integrated ESC",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.crowdsupply.com/iq-motion-control/iq-vertiq-8108",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Crowd Supply campaign table, via search snippet"
+    },
+    {
+     "url": "https://www.mouser.bg/new/vertiq/vertiq-8108-150kv-controller",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "Mouser listing EUR 559.60, 21-wk factory lead time, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_rated_Nm": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "lead_time_wk": 1,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "drone_motor_module_with_position_mode",
+    "price_from_crowdfunding_campaign",
+    "continuous_torque_stored_as_rated",
+    "out_of_focus",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Integrated BLDC + 12S/60 A ESC + embedded position sensor; direct drive, sold for drones and robotics. 90 A pulsed current. Lead time 21 wk is Mouser factory lead for larger quantities."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-08HP (24 V)",
+   "country": "US",
+   "gear": "planetary",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 8,
+   "mass_g": 390,
+   "T_peak_Nm": 1.8,
+   "T_rated_Nm": 0.6,
+   "speed_max_rpm": 500,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "rows_14_17_close_in_extraction",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA super-flat actuator, Harmonic Planetary gear; continuous torque stored as T_rated. Motor + gear + encoder, external servo drive."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-08HP (24 V)",
+   "country": "US",
+   "gear": "planetary",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 8,
+   "mass_g": 620,
+   "T_peak_Nm": 3.7,
+   "T_rated_Nm": 1.2,
+   "speed_max_rpm": 500,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "rows_14_17_close_in_extraction",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA super-flat actuator, Harmonic Planetary gear; continuous torque stored as T_rated. Motor + gear + encoder, external servo drive."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-09HP (24 V)",
+   "country": "US",
+   "gear": "planetary",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 9,
+   "mass_g": 870,
+   "T_peak_Nm": 7.3,
+   "T_rated_Nm": 3,
+   "speed_max_rpm": 500,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "rows_14_17_close_in_extraction",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA super-flat actuator, Harmonic Planetary gear; continuous torque stored as T_rated. Motor + gear + encoder, external servo drive."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-20A-09HP (24 V)",
+   "country": "US",
+   "gear": "planetary",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 9,
+   "mass_g": 1060,
+   "T_peak_Nm": 12.1,
+   "T_rated_Nm": 4.1,
+   "speed_max_rpm": 400,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "rows_14_17_close_in_extraction",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA super-flat actuator, Harmonic Planetary gear; continuous torque stored as T_rated. Motor + gear + encoder, external servo drive."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-50FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 6.7,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-11A-100FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 11.0,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-50FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 11.2,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-14A-100FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 18.2,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-50FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 23,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-17A-100FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 34,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive LLC",
+   "name": "FLA-20A-50FB (24 V)",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 33,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/_hd/content/documents/FLA Brochure copy.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "FLA brochure, via search snippet; HP values typical with Yaskawa drives; 24 V"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "drive_external",
+    "name_suffix_constructed",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "FLA with FB Harmonic Drive (strain wave) reducer; max output torque from brochure table."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-14A-50",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 23,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-14A-100",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 36,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-17A-50",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 44,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-17A-100",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 70,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-20A-50",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 73,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-20A-100",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 107,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/upload/iblock/56b/zy9e9ylt8d5eijdye61gmupfmwes5w7r.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive engineering data (distributor-hosted), via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "peak_matches_gear_unit_rating_same_component",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Hollow-shaft servo actuator (series hollow 12-65.5 mm, 8 sizes, ratios 50-160, Tmax 23-1840 Nm)."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "CanisDrive-25A-50",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 127,
+   "T_rated_Nm": 72,
+   "hollow": true,
+   "sources": [
+    {
+     "url": "https://innodrive.ru/en/catalog/harmonic/servoactuator/19682/",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "InnoDrive listing CanisDrive-25A-50-AR-H-MGSe, via snippet"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Dokumentation_Vorgaengerversionen/Harmonic_Drive_CanisDrive-A_EN_1070431.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "CanisDrive-A doc, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "continuous_torque_stored_as_rated",
+    "drive_external",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Peak repetitive 127 N.m, continuous 72 N.m per distributor listing; Harmonic Drive design example also gives Tmax 127."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "LynxDrive-20D-50",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 50,
+   "T_peak_Nm": 73,
+   "mass_g": 2300,
+   "hollow": false,
+   "T_stall_Nm": 36,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/LynxDrive_DSL_Englisch_Screen.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LynxDrive-20D HIPERFACE DSL datasheet, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "hollow": 0,
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "drive_external",
+    "mass_without_brake",
+    "peak_matches_gear_unit_rating_same_component",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Solid-shaft servo actuator; mass 2.3 kg without brake, 2.8 kg with brake."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "LynxDrive-20D-80",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 80,
+   "T_peak_Nm": 96,
+   "mass_g": 2300,
+   "hollow": false,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/LynxDrive_DSL_Englisch_Screen.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LynxDrive-20D HIPERFACE DSL datasheet, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "drive_external",
+    "mass_without_brake",
+    "peak_matches_gear_unit_rating_same_component",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Solid-shaft servo actuator; mass 2.3 kg without brake, 2.8 kg with brake."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "LynxDrive-20D-100",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 100,
+   "T_peak_Nm": 107,
+   "mass_g": 2300,
+   "hollow": false,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/LynxDrive_DSL_Englisch_Screen.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LynxDrive-20D HIPERFACE DSL datasheet, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "drive_external",
+    "mass_without_brake",
+    "peak_matches_gear_unit_rating_same_component",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Solid-shaft servo actuator; mass 2.3 kg without brake, 2.8 kg with brake."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "LynxDrive-20D-120",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 120,
+   "T_peak_Nm": 113,
+   "mass_g": 2300,
+   "hollow": false,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/LynxDrive_DSL_Englisch_Screen.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LynxDrive-20D HIPERFACE DSL datasheet, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "drive_external",
+    "mass_without_brake",
+    "peak_matches_gear_unit_rating_same_component",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Solid-shaft servo actuator; mass 2.3 kg without brake, 2.8 kg with brake."
+  },
+  {
+   "vendor": "Harmonic Drive SE",
+   "name": "LynxDrive-20D-160",
+   "country": "DE",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor"
+   ],
+   "ratio": 160,
+   "T_peak_Nm": 120,
+   "mass_g": 2300,
+   "hollow": false,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/LynxDrive_DSL_Englisch_Screen.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LynxDrive-20D HIPERFACE DSL datasheet, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "drive_external",
+    "mass_without_brake",
+    "peak_matches_gear_unit_rating_same_component",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Solid-shaft servo actuator; mass 2.3 kg without brake, 2.8 kg with brake."
+  },
+  {
+   "vendor": "RobCo",
+   "name": "Drive module S (D86)",
+   "country": "DE",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "brake"
+   ],
+   "OD_mm": 86,
+   "T_rated_Nm": 51,
+   "T_peak_Nm": 70,
+   "power_rated_W": 102,
+   "ip_rating": "IP54",
+   "specs_extra": [
+    {
+     "key": "max_velocity",
+     "value": 230,
+     "unit": "deg/s",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "working_range",
+     "value": 270,
+     "unit": "+/- deg",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://info.rob.co/hubfs/Technical%20Data/RobCo_Technical_Specifications_enUS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RobCo technical specifications, via snippet"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "power_rated_W": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "sold_as_modular_robot_component",
+    "gear_type_not_stated",
+    "conflict:2022_sheet_lists_lower_torques",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Joint module of the RobCo modular robot (motor Kollmorgen TBM2G per Kollmorgen case study). 2022 German sheet gives 29.7/55/120 N.m nominal under other labels; current sheet kept."
+  },
+  {
+   "vendor": "RobCo",
+   "name": "Drive module M (D116)",
+   "country": "DE",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "brake"
+   ],
+   "OD_mm": 116,
+   "T_rated_Nm": 140,
+   "T_peak_Nm": 204,
+   "power_rated_W": 220,
+   "ip_rating": "IP54",
+   "specs_extra": [
+    {
+     "key": "max_velocity",
+     "value": 180,
+     "unit": "deg/s",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "working_range",
+     "value": 270,
+     "unit": "+/- deg",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://info.rob.co/hubfs/Technical%20Data/RobCo_Technical_Specifications_enUS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RobCo technical specifications, via snippet"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "power_rated_W": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "sold_as_modular_robot_component",
+    "gear_type_not_stated",
+    "conflict:2022_sheet_lists_lower_torques",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Joint module of the RobCo modular robot (motor Kollmorgen TBM2G per Kollmorgen case study). 2022 German sheet gives 29.7/55/120 N.m nominal under other labels; current sheet kept."
+  },
+  {
+   "vendor": "RobCo",
+   "name": "Drive module L (D148)",
+   "country": "DE",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "brake"
+   ],
+   "OD_mm": 148,
+   "T_rated_Nm": 281,
+   "T_peak_Nm": 433,
+   "power_rated_W": 441,
+   "ip_rating": "IP54",
+   "specs_extra": [
+    {
+     "key": "max_velocity",
+     "value": 180,
+     "unit": "deg/s",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "working_range",
+     "value": 270,
+     "unit": "+/- deg",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://info.rob.co/hubfs/Technical%20Data/RobCo_Technical_Specifications_enUS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RobCo technical specifications, via snippet"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "power_rated_W": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "sold_as_modular_robot_component",
+    "gear_type_not_stated",
+    "conflict:2022_sheet_lists_lower_torques",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Joint module of the RobCo modular robot (motor Kollmorgen TBM2G per Kollmorgen case study). 2022 German sheet gives 29.7/55/120 N.m nominal under other labels; current sheet kept."
+  },
+  {
+   "vendor": "RobCo",
+   "name": "Drive module XL (D193)",
+   "country": "DE",
+   "gear": "other",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "brake"
+   ],
+   "OD_mm": 193,
+   "T_rated_Nm": 638,
+   "T_peak_Nm": 1200,
+   "power_rated_W": 501,
+   "ip_rating": "IP54",
+   "specs_extra": [
+    {
+     "key": "max_velocity",
+     "value": 90,
+     "unit": "deg/s",
+     "basis": "max",
+     "src": 0
+    },
+    {
+     "key": "working_range",
+     "value": 270,
+     "unit": "+/- deg",
+     "basis": "",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://info.rob.co/hubfs/Technical%20Data/RobCo_Technical_Specifications_enUS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "RobCo technical specifications, via snippet"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "power_rated_W": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "sold_as_modular_robot_component",
+    "gear_type_not_stated",
+    "conflict:2022_sheet_lists_lower_torques",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Joint module of the RobCo modular robot (motor Kollmorgen TBM2G per Kollmorgen case study). 2022 German sheet gives 29.7/55/120 N.m nominal under other labels; current sheet kept."
+  },
+  {
+   "vendor": "Infranor",
+   "name": "RJM-14 straight joint",
+   "country": "CH",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethercat"
+   ],
+   "T_rated_Nm": 10,
+   "mass_g": 1000,
+   "voltage_V": 48,
+   "comm": "EtherCAT",
+   "sources": [
+    {
+     "url": "https://infranor.com/series/pdf/robot-joint/robot-joints.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joint module flyer, via snippet"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/infranor-group/product-4620720-2839644.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DirectIndustry listing, Tmax and weights per size, via snippet"
+    },
+    {
+     "url": "https://infranor.com/en/robot-joints/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joints page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "mass_g": 2,
+    "voltage_V": 1,
+    "comm": 1
+   },
+   "flags": [
+    "column_mapping_inferred",
+    "gear_type_assumed_from_ratio_50_160_backlash_free",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Robot joint module: motor + drive + zero-backlash gear (ratios 50-160), absolute encoder, 48 V, EtherCAT. Series Tmax 57.5-750 N.m, weights 1.0-8.7 kg. Straight-joint mass stored."
+  },
+  {
+   "vendor": "Infranor",
+   "name": "RJM-17 straight joint",
+   "country": "CH",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethercat"
+   ],
+   "T_rated_Nm": 31,
+   "mass_g": 1200,
+   "voltage_V": 48,
+   "comm": "EtherCAT",
+   "T_peak_Nm": 164,
+   "specs_extra": [
+    {
+     "key": "mass_T_joint",
+     "value": 2200,
+     "unit": "g",
+     "basis": "T-joint variant",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://infranor.com/series/pdf/robot-joint/robot-joints.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joint module flyer, via snippet"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/infranor-group/product-4620720-2839644.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DirectIndustry listing, Tmax and weights per size, via snippet"
+    },
+    {
+     "url": "https://infranor.com/en/robot-joints/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joints page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "mass_g": 1,
+    "voltage_V": 1,
+    "comm": 1,
+    "T_peak_Nm": 1
+   },
+   "flags": [
+    "gear_type_assumed_from_ratio_50_160_backlash_free",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Robot joint module: motor + drive + zero-backlash gear (ratios 50-160), absolute encoder, 48 V, EtherCAT. Series Tmax 57.5-750 N.m, weights 1.0-8.7 kg. Straight-joint mass stored."
+  },
+  {
+   "vendor": "Infranor",
+   "name": "RJM-20 straight joint",
+   "country": "CH",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethercat"
+   ],
+   "T_rated_Nm": 52,
+   "mass_g": 2000,
+   "voltage_V": 48,
+   "comm": "EtherCAT",
+   "T_peak_Nm": 324,
+   "specs_extra": [
+    {
+     "key": "mass_T_joint",
+     "value": 3000,
+     "unit": "g",
+     "basis": "T-joint variant",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://infranor.com/series/pdf/robot-joint/robot-joints.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joint module flyer, via snippet"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/infranor-group/product-4620720-2839644.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DirectIndustry listing, Tmax and weights per size, via snippet"
+    },
+    {
+     "url": "https://infranor.com/en/robot-joints/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joints page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "mass_g": 1,
+    "voltage_V": 1,
+    "comm": 1,
+    "T_peak_Nm": 1
+   },
+   "flags": [
+    "gear_type_assumed_from_ratio_50_160_backlash_free",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Robot joint module: motor + drive + zero-backlash gear (ratios 50-160), absolute encoder, 48 V, EtherCAT. Series Tmax 57.5-750 N.m, weights 1.0-8.7 kg. Straight-joint mass stored."
+  },
+  {
+   "vendor": "Infranor",
+   "name": "RJM-25 straight joint",
+   "country": "CH",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethercat"
+   ],
+   "T_rated_Nm": 87,
+   "mass_g": 3290,
+   "voltage_V": 48,
+   "comm": "EtherCAT",
+   "T_peak_Nm": 363,
+   "sources": [
+    {
+     "url": "https://infranor.com/series/pdf/robot-joint/robot-joints.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joint module flyer, via snippet"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/infranor-group/product-4620720-2839644.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DirectIndustry listing, Tmax and weights per size, via snippet"
+    },
+    {
+     "url": "https://infranor.com/en/robot-joints/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joints page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "mass_g": 2,
+    "voltage_V": 1,
+    "comm": 1,
+    "T_peak_Nm": 1
+   },
+   "flags": [
+    "column_mapping_inferred",
+    "gear_type_assumed_from_ratio_50_160_backlash_free",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Robot joint module: motor + drive + zero-backlash gear (ratios 50-160), absolute encoder, 48 V, EtherCAT. Series Tmax 57.5-750 N.m, weights 1.0-8.7 kg. Straight-joint mass stored."
+  },
+  {
+   "vendor": "Infranor",
+   "name": "RJM-32 straight joint",
+   "country": "CH",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "driver",
+    "encoder_output",
+    "ethercat"
+   ],
+   "T_rated_Nm": 178,
+   "mass_g": 5810,
+   "voltage_V": 48,
+   "comm": "EtherCAT",
+   "T_peak_Nm": 750,
+   "sources": [
+    {
+     "url": "https://infranor.com/series/pdf/robot-joint/robot-joints.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joint module flyer, via snippet"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/infranor-group/product-4620720-2839644.html",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "DirectIndustry listing, Tmax and weights per size, via snippet"
+    },
+    {
+     "url": "https://infranor.com/en/robot-joints/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Infranor robot joints page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "mass_g": 2,
+    "voltage_V": 1,
+    "comm": 1,
+    "T_peak_Nm": 1
+   },
+   "flags": [
+    "column_mapping_inferred",
+    "gear_type_assumed_from_ratio_50_160_backlash_free",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Robot joint module: motor + drive + zero-backlash gear (ratios 50-160), absolute encoder, 48 V, EtherCAT. Series Tmax 57.5-750 N.m, weights 1.0-8.7 kg. Straight-joint mass stored."
+  },
+  {
+   "vendor": "Lin Engineering",
+   "name": "DPC-T085CN008-48A-SA-80",
+   "country": "US",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "ratio": 80,
+   "OD_mm": 94,
+   "L_mm": 53,
+   "T_rated_Nm": 24,
+   "T_peak_Nm": 51,
+   "voltage_V": 48,
+   "speed_rated_rpm": 44,
+   "I_rated_A": 5.2,
+   "I_peak_A": 13.29,
+   "I_basis": "rms",
+   "efficiency_pct": 80,
+   "sources": [
+    {
+     "url": "https://www.linengineering.com/brushless-motors/drivecore/dpc-t085cn008-48a-sa-80",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Lin DriveCore product page, via snippet"
+    },
+    {
+     "url": "https://www.linengineering.com/brushless-motors/frameless-bldc-torque-motors/actuators/pc-t085cn008-48a-sa-80",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Lin actuator page (PC- prefix), via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "efficiency_pct": 1
+   },
+   "flags": [
+    "frame_size_stored_as_OD",
+    "part_prefix_PC_vs_DPC",
+    "efficiency_is_gear_only",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "DriveCore integrated robotic joint with strain-wave gear; 94 mm frame, 48 VDC."
+  },
+  {
+   "vendor": "Lin Engineering",
+   "name": "DPC-T085CH026-48A",
+   "country": "US",
+   "gear": "direct",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "ratio": 1,
+   "OD_mm": 97.7,
+   "L_mm": 53.5,
+   "T_rated_Nm": 3.13,
+   "T_peak_Nm": 8.63,
+   "voltage_V": 48,
+   "sources": [
+    {
+     "url": "https://www.linengineering.com/brushless-motors/drivecore/DPC-T085CH026-48A",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Lin DriveCore page, via snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "DriveCore direct-drive joint."
+  },
+  {
+   "vendor": "Niryo",
+   "name": "NA-11",
+   "country": "FR",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "distributor",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake",
+    "rs485"
+   ],
+   "ratio": 100,
+   "mass_g": 550,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 11,
+   "speed_max_rpm": 50,
+   "bore_mm": 10,
+   "hollow": true,
+   "OD_mm": 52,
+   "L_mm": 89,
+   "voltage_V": 48,
+   "brake": true,
+   "comm": "RS485, TOR",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 20,
+     "unit": "N.m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "encoder_resolution",
+     "value": 19,
+     "unit": "bit",
+     "basis": "dual encoder, side not stated",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://niryo.com/wp-content/uploads/2025/09/TECHNICAL%20SPECIFICARTIONS%20NATE%20ACTUATORS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nate actuators preliminary datasheet (values may change), via snippet"
+    },
+    {
+     "url": "https://niryo.com/product/actuators/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Niryo actuators page spec table, via snippet"
+    },
+    {
+     "url": "https://www.robotshop.com/products/niryo-na11-niryo-nate-actuator-series-bdlc-actuator-dual-encoder-1001-harmonic-hollow-shaft-rs485-tor-communication-9-nm-rated-torque-with-brake",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "RobotShop listing, price not in snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 1,
+    "bore_mm": 0,
+    "hollow": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "voltage_V": 0,
+    "brake": 0,
+    "comm": 0
+   },
+   "flags": [
+    "preliminary_datasheet",
+    "conflict:product_page_lists_CAN_FD_and_30_rpm",
+    "conflict:pdf_header_order_NA-11_NA-20_NA-17_vs_mass_order",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Nate actuator: BLDC, 100:1 harmonic, dual encoder, hollow shaft, brake; designed and made in France. Mass per Niryo table (NA-17 1000 g, NA-20 1425 g)."
+  },
+  {
+   "vendor": "Niryo",
+   "name": "NA-17",
+   "country": "FR",
+   "gear": "strain_wave",
+   "buy": "cc_direct",
+   "price_route": "distributor",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake",
+    "rs485"
+   ],
+   "ratio": 100,
+   "mass_g": 1000,
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 65,
+   "speed_max_rpm": 50,
+   "bore_mm": 14,
+   "hollow": true,
+   "OD_mm": 80,
+   "L_mm": 111,
+   "voltage_V": 48,
+   "brake": true,
+   "comm": "RS485, TOR",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 80,
+     "unit": "N.m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "encoder_resolution",
+     "value": 19,
+     "unit": "bit",
+     "basis": "dual encoder, side not stated",
+     "src": 0
+    }
+   ],
+   "price_usd": 1140.6,
+   "price_orig": 1140.6,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-30",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "https://niryo.com/wp-content/uploads/2025/09/TECHNICAL%20SPECIFICARTIONS%20NATE%20ACTUATORS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nate actuators preliminary datasheet (values may change), via snippet"
+    },
+    {
+     "url": "https://niryo.com/product/actuators/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Niryo actuators page spec table, via snippet"
+    },
+    {
+     "url": "https://www.robotshop.com/products/niryo-na17-niryo-nate-actuator-series-bdlc-actuator-dual-encoder-1001-harmonic-hollow-shaft-rs485-tor-communication-50-nm-rated-torque-with-brake",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "RobotShop NA17, sale price 1140.60 USD incl. US tariffs, 5 in stock"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 1,
+    "bore_mm": 0,
+    "hollow": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "voltage_V": 0,
+    "brake": 0,
+    "comm": 0,
+    "price_usd": 2,
+    "price_orig": 0
+   },
+   "flags": [
+    "preliminary_datasheet",
+    "conflict:product_page_lists_CAN_FD_and_30_rpm",
+    "conflict:pdf_header_order_NA-11_NA-20_NA-17_vs_mass_order",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Nate actuator: BLDC, 100:1 harmonic, dual encoder, hollow shaft, brake; designed and made in France. Mass per Niryo table (NA-17 1000 g, NA-20 1425 g)."
+  },
+  {
+   "vendor": "Niryo",
+   "name": "NA-20",
+   "country": "FR",
+   "gear": "strain_wave",
+   "buy": "rfq",
+   "price_route": "distributor",
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "brake",
+    "rs485"
+   ],
+   "ratio": 100,
+   "mass_g": 1425,
+   "T_rated_Nm": 65,
+   "T_peak_Nm": 105,
+   "speed_max_rpm": 40,
+   "bore_mm": 17,
+   "hollow": true,
+   "OD_mm": 90,
+   "L_mm": 118,
+   "voltage_V": 48,
+   "brake": true,
+   "comm": "RS485, TOR",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 150,
+     "unit": "N.m",
+     "basis": "",
+     "src": 1
+    },
+    {
+     "key": "encoder_resolution",
+     "value": 19,
+     "unit": "bit",
+     "basis": "dual encoder, side not stated",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://niryo.com/wp-content/uploads/2025/09/TECHNICAL%20SPECIFICARTIONS%20NATE%20ACTUATORS.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Nate actuators preliminary datasheet (values may change), via snippet"
+    },
+    {
+     "url": "https://niryo.com/product/actuators/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Niryo actuators page spec table, via snippet"
+    },
+    {
+     "url": "https://www.robotshop.com/products/niryo-na20-niryo-nate-actuator-series-bdlc-actuator-dual-encoder-1001-harmonic-hollow-shaft-rs485-tor-communication-65-nm-rated-torque-with-brake",
+     "kind": "store",
+     "accessed": "2026-11-30",
+     "note": "RobotShop listing, price not in snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 1,
+    "bore_mm": 0,
+    "hollow": 0,
+    "OD_mm": 1,
+    "L_mm": 1,
+    "voltage_V": 0,
+    "brake": 0,
+    "comm": 0
+   },
+   "flags": [
+    "preliminary_datasheet",
+    "conflict:product_page_lists_CAN_FD_and_30_rpm",
+    "conflict:pdf_header_order_NA-11_NA-20_NA-17_vs_mass_order",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Nate actuator: BLDC, 100:1 harmonic, dual encoder, hollow shaft, brake; designed and made in France. Mass per Niryo table (NA-17 1000 g, NA-20 1425 g)."
+  },
+  {
+   "vendor": "Genesis Robotics",
+   "name": "LiveDrive LDD 1800 series",
+   "country": "CA",
+   "gear": "direct",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "integration": [
+    "encoder_motor",
+    "brake"
+   ],
+   "ratio": 1,
+   "T_peak_Nm": 100,
+   "brake": true,
+   "ip_rating": "IP67",
+   "sources": [
+    {
+     "url": "https://www.therobotreport.com/genesis-robotics-launches-livedrive-ldd-1800-series-direct-drive-actuator/",
+     "kind": "news",
+     "accessed": "2026-11-30",
+     "note": "via snippet"
+    },
+    {
+     "url": "https://www.kollmorgen.com/sites/default/files/LiveDrive-LDD-1840-User-Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "LDD 1840 user manual, specs section not in snippet"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "brake": 0,
+    "ip_rating": 0
+   },
+   "flags": [
+    "series_level_figure",
+    "mass_unknown",
+    "out_of_focus_likely",
+    "snippet_only"
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "notes": "Direct-drive actuator, Hiperface DSL single cable, integrated holding brake, 4 feedback options; external third-party servo drive."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 050-063 24 VDC",
+   "T_rated_Nm": 18,
+   "T_peak_Nm": 36,
+   "sources": [
+    {
+     "url": "https://www.spinea.com/en/products/drivespin/flat/dsf050",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF050 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 050-063 320 VDC",
+   "T_rated_Nm": 18,
+   "T_peak_Nm": 36,
+   "sources": [
+    {
+     "url": "https://www.spinea.com/en/products/drivespin/flat/dsf050",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF050 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 050-063 560 VDC",
+   "T_rated_Nm": 18,
+   "T_peak_Nm": 36,
+   "sources": [
+    {
+     "url": "https://www.spinea.com/en/products/drivespin/flat/dsf050",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF050 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-057 24 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-057 320 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-057 560 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-075 24 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-075 320 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 070-075 560 VDC",
+   "T_rated_Nm": 50,
+   "T_peak_Nm": 100,
+   "sources": [
+    {
+     "url": "https://spinea.com/en/products/drivespin/flat/dsf070",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Spinea DSF070 page, via snippet"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-073 24 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-073 320 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-073 560 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-095 24 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-095 320 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "Spinea",
+   "name": "DriveSpin DSF 095-095 560 VDC",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 170,
+   "sources": [
+    {
+     "url": "https://conedrive.com/cycloidal-series-dsf/",
+     "kind": "datasheet",
+     "accessed": "2026-11-30",
+     "note": "Cone Drive (Timken) DSF series page, via snippet; secondary for size 095"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "enrich_only",
+    "secondary_source",
+    "snippet_only"
+   ],
+   "notes": "Rated / acceleration-braking output torque per size (all ratios, all voltages)."
+  },
+  {
+   "vendor": "maxon",
+   "name": "HEJ 70-48-50",
+   "control_rate_kHz": 1,
+   "efficiency_pct": 74,
+   "sources": [
+    {
+     "url": "https://controlglobal.com/manipulate/actuators/product/55311928/electromate-integrated-joint-actuator-serves-mobile-and-manipulation-robots",
+     "kind": "news",
+     "accessed": "2026-11-30",
+     "note": "Electromate HEJ 70 announcement, via snippet"
+    }
+   ],
+   "field_src": {
+    "control_rate_kHz": 0,
+    "efficiency_pct": 0
+   },
+   "flags": [
+    "efficiency_is_peak_at_12Nm_26rad_s",
+    "snippet_only"
+   ],
+   "notes": "Efficiency up to 74 % at 12 N.m and 26 rad/s; EtherCAT 1 kHz cycle; 14-bit absolute encoder; current-based torque sensing +/-0.8 N.m."
+  }
+ ]
+}

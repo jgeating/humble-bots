@@ -1,0 +1,132 @@
+# Actuator benchmark: record format and the motor link
+
+Owner request 2026-11-26: extend the motor benchmark to COTS rotary actuators; cost and
+sourceability count as much as performance and size. Owner: Claude.
+Contributors (Claude sweeps, Codex, Gemini, Dot) all write **drops** in this format; only
+`build_actuators.py` merges them into `data/actuators.json`.
+
+## Scope
+
+Rotary robot-joint actuators sold as one unit: motor + gearbox (or direct drive), usually with
+driver and encoder. Classes: QDD planetary (ratio < 12), multi-stage planetary, cycloid,
+strain-wave (harmonic), direct drive, smart servo. Size focus 40–130 mm OD, 1–200 N·m peak;
+anything outside is kept but flagged `out_of_focus`. Linear actuators are out of scope for now.
+
+## One record (JSON)
+
+```json
+{
+  "id": "cubemars_ak70_10",                 // vendor_model, lowercase, [a-z0-9_]
+  "name": "AK70-10 KV100",
+  "vendor": "CubeMars", "vendor_local": "酷燃 (T-Motor)", "country": "CN",
+  "gear": "planetary",                       // planetary|cycloid|strain_wave|direct|spur|other
+  "ratio": 10,
+  "integration": ["driver","encoder_motor"], // + encoder_output, brake, can, ethercat, rs485
+  "voltage_V": 24,
+  "OD_mm": 104, "L_mm": 49.6, "bore_mm": null, "mass_g": 521,
+  "T_rated_Nm": 8.3, "T_peak_Nm": 24.8, "speed_rated_rpm": null, "speed_noload_rpm": 148,
+  "Kt_out_NmA": 1.23, "Kt_basis": "out_Arms|out_Apk|motor|unknown",
+  "R_ohm": null, "R_basis": "LL|phase|unknown",
+  "backlash_arcmin": null, "J_out_kgm2": null,
+  "price_usd": 459, "price_currency_orig": "USD", "price_orig": 459,
+  "price_route": "official_store",           // official_store|aliexpress|taobao|1688|distributor|rfq|forum_quote
+  "price_date": "2026-11-26", "qty": 1,
+  "buy": "cc_direct",                        // cc_direct (credit card, ships to US)|cn_only|rfq|discontinued
+  "lead_time_wk": null,
+  "motor_ref": {"motor_id": null, "how": "vendor_states|same_frame|teardown|none", "note": ""},
+  "sources": [{"url": "...", "kind": "datasheet|store|forum|teardown|paper", "accessed": "2026-11-26"}],
+  "field_src": {"T_peak_Nm": 0, "price_usd": 1},   // index into sources for each number
+  "flags": [],                               // e.g. "peak_duration_unknown", "price_reseller", "conflict:<what>"
+  "notes": ""
+}
+```
+
+Rules, same as the motor base: every number cites a source and an access date; copy the
+maker's number and convention, never "fix" it, put doubt in `flags`; `null` beats a guess;
+forum and marketplace numbers are allowed but their source `kind` says so. Prices: quantity 1,
+the currency as listed, converted at the stated date (CNY ÷ 7.2 unless the drop says otherwise).
+
+## Full quantitative field list (owner 2026-11-26: completeness)
+
+"Make sure you collect all the info you can regardless of whether it is plotted. Go for completeness
+in quantitative information." Fill **every** field the maker or a seller publishes, plotted or not.
+All are optional numbers (null when unpublished); units are in the name; copy the maker's basis.
+
+| Group | Fields |
+|---|---|
+| Size | `OD_mm`, `L_mm`, `width_mm`, `height_mm` (box-shaped units), `bore_mm` (through-hole), `hollow` (bool: true = through-hole for cables/shaft, false = maker shows a solid shaft), `mass_g` |
+| Torque | `T_rated_Nm`, `T_peak_Nm` (repeatable start-stop peak), `T_max_Nm` (one-off instantaneous maximum), `T_peak_duration_s`, `T_stall_Nm`, `T_backdrive_Nm` |
+| Speed | `speed_rated_rpm`, `speed_noload_rpm`, `speed_max_rpm` |
+| Gear | `ratio`, `efficiency_pct`, `backlash_arcmin`, `stiffness_Nm_per_arcmin`, `J_out_kgm2`, `J_rotor_kgm2` |
+| Bearing loads | `load_axial_N`, `load_radial_N`, `load_moment_Nm` |
+| Electrical | `voltage_V` (nominal), `voltage_min_V`, `voltage_max_V`, `I_rated_A`, `I_peak_A`, `I_basis` (rms/peak/dc), `Kt_out_NmA`, `Kt_motor_NmA`, `Kv_rpm_per_V`, `R_ohm`, `L_mH`, `pole_pairs`, `power_rated_W`, `power_peak_W` |
+| Feedback, control | `encoder_motor_bits`, `encoder_out_bits`, `control_rate_kHz`, `comm` (text: CAN, CAN-FD, EtherCAT, RS485…), `brake` (bool) |
+| Environment | `temp_max_C` (winding or case limit), `temp_ambient_max_C`, `ip_rating` (text), `noise_dB` |
+| Commercial | `price_usd`, `price_breaks` ([{"qty", "usd"}]), `moq`, `lead_time_wk`, `warranty_months` |
+
+**Peak torque (owner 2026-12-04, HFB-0267):** the catalog ranks by the repeatable start-stop peak. Put the maker's
+start-stop (repeated, 启停) peak in `T_peak_Nm` and the one-off instantaneous or momentary maximum (瞬时最大) in
+`T_max_Nm`. When the maker prints a single peak without saying which, it goes in `T_peak_Nm` with flag
+`peak_basis_unknown`. A row flagged `T_peak_is_instant...` is kept but left out of peak rankings until fixed.
+
+Anything else with a number (thermal resistance, time constants, holding torque, repeatability…)
+goes in `specs_extra`: `[{"key": "thermal_resistance", "value": 1.2, "unit": "K/W", "basis": "...", "src": 0}]`.
+Each filled number gets its `field_src` index. A completeness drop may carry only `vendor`, `name`
+(exactly as in the registry, so it merges onto the existing row), the fields it adds, and sources.
+
+## Sourceability score (0–3, computed, not entered)
+
+3 = buy today by card, ships to US, price listed · 2 = listed price but China-only marketplace or
+distributor · 1 = RFQ / quote only · 0 = discontinued or no buying route found.
+
+## Derived (computed by `build_actuators.py`, never entered)
+
+| Quantity | Formula | Why |
+|---|---|---|
+| Peak torque density | T_peak / m [N·m/kg] | the headline actuator number |
+| Cost per peak N·m | price / T_peak [$/N·m] | the owner's cost lens |
+| Output Km | Kt_out / √R (only when both bases are stated) | heat per torque at the output |
+| Watts at rated torque | (T_rated / Km_out)² | owner rule: every operating point shows dissipation |
+| Motor-side peak torque | T_peak / ratio | the link below |
+
+## The motor ↔ actuator link (proposal for the owner)
+
+1. **Reflect every actuator to the motor side.** Motor-side torque T/N and, when R and Kt are
+   published, motor-side Km = Km_out / N. These points drop onto the motor plots as hollow
+   markers, so a geared actuator and a bare motor sit on one chart.
+2. **Name the motor inside when known** (`motor_ref`): vendor statement > same-frame match
+   (OD, KV, pole count all agree) > teardown. Never inferred from the name alone.
+3. **Synthesize the other way:** any motor in the motor base × a gear ratio N and an efficiency η
+   gives a predicted actuator point (T_peak·N·η, mass + gearbox mass ≈ k·T_out). This is
+   how a reference design (`reference.local.json`, e.g. your own target) appears on the actuator chart, labelled baseline, unvalidated,
+   until verified claims exist.
+4. **Compare at equal reflected inertia, not equal ratio.** Higher N always wins Km_out and
+   loses transparency; the chart colours by ratio class so QDD and strain-wave never mix silently.
+
+## Lineage drops: clones, white labels and where things are made
+
+Owner 2026-11-26: "find out which are clones or white labels of each other. And where they're
+actually made." Lineage goes in its own drop (`"kind": "lineage"`), never in product records:
+
+```json
+{"drop": "claude_lineage_vendors", "kind": "lineage", "author": "...", "date": "2026-11-26",
+ "vendors": [{"vendor": "RobStride", "legal_entity": "...", "legal_entity_local": "灵足时代…",
+   "hq": "Beijing, CN", "made_in": "City, Country", "made_in_basis": "factory address on manual",
+   "role": "designer_maker|brand_only|reseller|oem_factory|unknown",
+   "sources": [{"url": "...", "kind": "registry|official|manual|news|forum|teardown", "accessed": "..."}],
+   "confidence": "confirmed|likely|suspected|unknown", "notes": ""}],
+ "links": [{"members": ["<actuator id>", "<actuator id>"],
+   "relation": "white_label|clone|shared_platform|same_component|licensed|unrelated",
+   "made_by": "...", "made_in": "...",
+   "evidence": [{"kind": "identical_specs|identical_drawing|same_photo|same_manual|statement|registry|teardown|patent",
+                 "detail": "...", "url": "..."}],
+   "confidence": "confirmed|likely|suspected|ruled_out", "notes": ""}]}
+```
+
+Relations: `white_label` = same product sold under another brand; `clone` = copied design, different
+maker; `shared_platform` = same motor or gearbox inside, different product; `same_component` = specs
+match only because both use one catalogue part (e.g. a size-20 strain-wave gear's own ratings);
+`corporate_only` = investor, parent, alumni or incubator tie between companies, no shared product (never grouped);
+`unrelated` = looked alike, checked, not related. Vendor entries may add `designs_own` (bool); links may add
+`company_relation` (free text). Matching spec sheets alone are `suspected`; a
+shared drawing, manual, photo, factory address or a statement makes it `likely` or `confirmed`.

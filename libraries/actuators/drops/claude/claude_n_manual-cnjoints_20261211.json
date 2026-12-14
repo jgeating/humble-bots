@@ -1,0 +1,4542 @@
+{
+ "drop": "claude_n_manual-cnjoints_20261211",
+ "author": "claude-subagent",
+ "date": "2026-12-11",
+ "searched": [
+  "zj-motor mirror datasheets/1_清能德创_RJM机器人关节_20251016.pdf (pdftotext + 200 dpi renders)",
+  "zj-motor mirror datasheets/16_伟达立_行星关节模组.pdf, 16_伟达立_谐波关节模组.pdf (pdftotext + 200 dpi renders)",
+  "zj-motor mirror datasheets/24_小象SEmotor.pdf (4 pp, pdftotext + 200 dpi renders of every page)",
+  "zj-motor mirror datasheets/13_泉智博_Motorevo机器人关节.pdf (19 pp image-only; contact sheets + 300 dpi renders of pp.3 and 11)",
+  "zj-motor mirror datasheets/28_卓誉_JRM系列.docx (python-docx, all 9 tables cell by cell)",
+  "WebFetch https://sinofaraday.com/rjm70-ed/",
+  "WebFetch https://semotoren.com/wp-content/uploads/2026/11/SEAF70A16-21G01CANFD.pdf",
+  "WebSearch: Sinofaraday RJM70 torque constant phase resistance rotor inertia",
+  "WebSearch: Sunsoar Sinofaraday RJM90 robot joint module datasheet",
+  "WebSearch: SEmotor SEAF70A16 关节电机 转矩常数 相电阻 转动惯量",
+  "WebSearch: Motorevo PA100-20-18 torque constant phase resistance inertia datasheet",
+  "WebSearch: aifitlab Motorevo PA100-20-18 motor torque constant star delta phase resistance inductance pole pairs",
+  "WebSearch: 伟达立 RB200 关节模组 转矩常数 电机 相电阻",
+  "WebSearch: 卓誉科技 JRM 关节模组 力矩常数 转动惯量 joy-motion",
+  "WebSearch: ozrobotics JRM-C12585 22BN datasheet 转矩常数 转子转动惯量 相电阻 极对数"
+ ],
+ "blocked": [
+  "sinofaraday.com: WebFetch DNS refusal (host outside this session's allowed network domains; cloud proxy policy)",
+  "semotoren.com: WebFetch DNS refusal (cloud proxy policy); per-model SEAF PDFs (SEAF70A16-21G01CANFD.pdf, SEAF90A16-21G01CAN.pdf, SEAF120A16G01 CAN/CANFD) not read",
+  "after two hosts failed, no further WebFetch attempts per tool guidance: aifitlab.com, ozrobotics.com, d.veichi.com, joy-motion.com, axfluxtech.com not fetched"
+ ],
+ "leads": [
+  {
+   "name": "Sunsoar (Sinofaraday) RJM = SEmotor SETZ (lineage)",
+   "url": "https://sinofaraday.com/rjm70-ed/",
+   "why_not_ingested": "Every Sunsoar RJM row's model suffix and numbers match SEmotor SETZ exactly (e.g. RJM70-1CA 6.5 N·m / 45 A / 1600 rpm = SETZ70-1CA; RJM70-1DB internal 54 N·m / 50 A / 250 rpm = SETZ70CI-1DB; RJM120CI-1IF 352 N·m / 137.5 rpm = SETZ120CI-1IF). Likely white label; belongs in a lineage drop. No Sunsoar document found; SEmotor's catalogue publishes no Kt/R/J, so filling Sunsoar rows from it would add nothing beyond basis flags."
+  },
+  {
+   "name": "Tsino Dynatron RJM is a different maker",
+   "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/1_%E6%B8%85%E8%83%BD%E5%BE%B7%E5%88%9B_RJM%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82_20251016.pdf",
+   "why_not_ingested": "清能德创 TSINO DYNATRON (Beijing) RJM-14/17/20/25/32-100 harmonic joints; unrelated to Sunsoar RJM70/90/120; already in catalogue as Tsino Dynatron rows (and Infranor RJM rows). Sheet has no Kt/R/J."
+  },
+  {
+   "name": "AxFlux Technology Limited SETZ = SEmotor SETZ under older suffix codes",
+   "url": "https://www.axfluxtech.com/products/31-hub-motor-SETZ90series.html",
+   "why_not_ingested": "AxFlux rows cite semotor.cn/SEmotor.pdf and use codes like SETZ90-1DA (12 N·m, 75 A, 1600/2600 rpm) that match SEmotor SETZ90-1FA exactly; same product line, older letter codes. Mapping codes to current SEmotor models is spec-matching only, so no fields were copied across; lineage drop candidate (suspected→likely)."
+  },
+  {
+   "name": "SEmotor per-model SEAF PDFs",
+   "url": "https://semotoren.com/wp-content/uploads/2026/11/SEAF120A16G01%EF%BC%88CAN%EF%BC%89.pdf",
+   "why_not_ingested": "host blocked here; the only SEmotor documents that might carry Kt/R/J/pole pairs"
+  },
+  {
+   "name": "Honpine JRM-C series vs Joy-Motion JRM-C",
+   "url": "https://www.directindustry.com/prod/suzhou-honpine-precision-industry-co-ltd/product-4614476-2802411.html",
+   "why_not_ingested": "search results show Suzhou Honpine Precision selling a 'JRM series' and ozrobotics listing JRM-C12583 / JRM-C9579 under brand Honpine; catalogue files JRM-C rows under Joy-Motion (卓誉). Needs a lineage check before merging or renaming."
+  },
+  {
+   "name": "ozrobotics JRM-C12585-22BN-BG-ACA-S20 PDF",
+   "url": "https://ozrobotics.com/wp-content/uploads/2026/11/JRM-C12585-22BN-BG-ACA-S20.pdf",
+   "why_not_ingested": "fetched only as a search snippet (Kt 149 mN·m/A, rotor J 3.65e-4 kg·m²); read the PDF to get R, L, pole pairs and the current basis; ozrobotics probably hosts sibling PDFs for other JRM-C codes"
+  },
+  {
+   "name": "aifitlab Motorevo product tables (Star/Delta Kt, R, L)",
+   "url": "https://aifitlab.com/products/motorevo-pa105-27-18-motor",
+   "why_not_ingested": "search snippets show per-winding Kt/R/L tables on aifitlab for PA100-20-18, PA100-20-10, PA105-27-18, PA81-12-18.33, PA85-17-18; page not fetched here; fills Kt/R/L on the 9 Motorevo PA rows still lacking them (PA35-10-8, PA60-10-16-ZHK, PA76-15-25-ZHK, PA100-20-18, PA105-27-18 and the four high-speed-winding rows)"
+  },
+  {
+   "name": "VEICHI RB200 catalogue and manual",
+   "url": "https://d.veichi.com/catalog/rb200-series-ratotary-joint-catalog.pdf",
+   "why_not_ingested": "WEDALI RB200 is sold by VEICHI (伟创); catalogue PDF may state inertia side and motor data; not fetched here"
+  },
+  {
+   "name": "WEDALI short harmonic variants without catalogue rows",
+   "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+   "why_not_ingested": "the 短款 table lists 13 columns at 101:1/121:1 (G5211/G7014/G8017/G9020/G11025 with and without brake, G14232, G17040); only G4008 has a catalogue row at 101:1, the others exist as VEICHI 'short 50:1/100:1' rows with different ratios; not filed as new rows to avoid duplicates"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "1_清能德创_RJM机器人关节_20251016.pdf",
+    "16_伟达立_行星关节模组.pdf",
+    "16_伟达立_谐波关节模组.pdf",
+    "24_小象SEmotor.pdf",
+    "13_泉智博_Motorevo机器人关节.pdf",
+    "28_卓誉_JRM系列.docx",
+    "WebFetch sinofaraday.com (blocked)",
+    "WebFetch semotoren.com (blocked)",
+    "8 WebSearch queries listed in searched"
+   ],
+   "pages_read": 33,
+   "new_records": 0,
+   "new_fields": 452,
+   "saturated": false,
+   "notes": "Sunsoar RJM (56 rows): the mirror's RJM PDF is Tsino Dynatron (清能德创), a different maker; no Sunsoar document reachable; but the Sunsoar RJM rows are spec-identical to SEmotor SETZ (white-label lead). No fields filed. WEDALI RB (47 rows): neither sheet publishes Kt/R/L/pole pairs; harmonic sheet prints 转动惯量 (side unstated) -> filed in specs_extra on the 9 harmonic rows sourced from the sheet, plus max-average load torque; planetary sheet has no inertia. SEmotor SETZ (69 rows): the 4-page excerpt has no Kt/R/J; re-transcribed all 77 table rows and cross-checked against the catalogue (705 values, 1 mismatch: SETZ90-1FB L_mm, flagged); filled I_basis=rms on 13 special-series rows and I_rated_A on 5 rows from merged cells. AxFlux SETZ (31 rows): same product line under older suffix codes; nothing copied across. Joy-Motion JRM (31 rows): the docx is the same maker (北京卓誉科技, joy-motion.com) but a third-party compilation; no Kt/R/J; filed motor/gearbox sub-table values as specs_extra + motor_ref on 23 rows, corrected-by-flag JRM-80 I_peak; JRM-C125 rotor J from a search snippet; JRM-C rows may be Honpine (lead). Motorevo (PA 19 rows + RR 16): the mirror brochure covers only the older RR-PA/RR-HA rows -> filed motor KT (basis unstated), KV, pole pairs, height on 15 rows; the 19 'Motorevo PA..' rows only gained PA100-20-18 Kt_out from a search snippet."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ90-1GA",
+   "id": "semotor_setz90_1ga",
+   "I_rated_A": 12,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ90 external-drive table (p.9), 72 V rows; values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CA",
+   "id": "semotor_setz150_5ca",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ160-4DA",
+   "id": "semotor_setz160_4da",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ220-11CA",
+   "id": "semotor_setz220_11ca",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ90CI-1FD",
+   "id": "semotor_setz90ci_1fd",
+   "I_rated_A": 9.6,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "row_name_is_old_model_code_for:SEAF90A16NG01 (maker 旧型号 column)"
+   ],
+   "notes": "From the SETZ90CI internal-drive table (p.9); values measured by SEmotor with its own SEmotor-C internal drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ90CI-1GD",
+   "id": "semotor_setz90ci_1gd",
+   "I_rated_A": 9.6,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ90CI internal-drive table (p.9), 72 V row; values measured by SEmotor with its own SEmotor-C internal drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ90-1GD",
+   "id": "semotor_setz90_1gd",
+   "I_rated_A": 12,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ90 external-drive table (p.9), 72 V rows; values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ120CI-1ID",
+   "id": "semotor_setz120ci_1id",
+   "I_rated_A": 12,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "row_name_is_old_model_code_for:SEAF120A16NG01 (maker 旧型号 column)"
+   ],
+   "notes": "From the SETZ120CI internal-drive table (p.10); values measured by SEmotor with its own SEmotor-C internal drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ160-4DB",
+   "id": "semotor_setz160_4db",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CB",
+   "id": "semotor_setz150_5cb",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CE",
+   "id": "semotor_setz150_5ce",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CF",
+   "id": "semotor_setz150_5cf",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ160-4DE",
+   "id": "semotor_setz160_4de",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CC",
+   "id": "semotor_setz150_5cc",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ160-4DD",
+   "id": "semotor_setz160_4dd",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ150-5CD",
+   "id": "semotor_setz150_5cd",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ220-11CB",
+   "id": "semotor_setz220_11cb",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ220-11CC",
+   "id": "semotor_setz220_11cc",
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_basis": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue 'SEMOTOR轴向磁通永磁电机2025版V6.0' (pp.8-11)",
+    "unit_converted:kW->W (x1000), kg->g (x1000)",
+    "I_rated_A_is_continuous_stall_current(连续堵转电流, Arms)",
+    "T_peak_duration_s:maker says <=1 s (upper bound)",
+    "Kt_R_J_not_published_in_this_catalogue",
+    "current_values_from_merged_table_cell_spanning_the_voltage_group (read from 200 dpi render)"
+   ],
+   "notes": "From the SETZ special-series table (p.11); values measured by SEmotor with an Elmo external drive. Current basis printed as Arms. Torques are output-side. No torque constant, resistance, inductance, pole count or inertia appears anywhere in this 4-page excerpt."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-I4008",
+   "id": "wedali_wdl_rb200h_40_101_24",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 2.7e-05,
+     "unit": "kg·m²",
+     "basis": "转动惯量 0.27 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard (sheet column printed RB200-E4008) harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 3.3,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2",
+    "name_mismatch:sheet column header reads RB200-E4008 (24 V), catalogue name RB200-I4008"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G4008",
+   "id": "wedali_wdl_rb200hk_40_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 2.7e-05,
+     "unit": "kg·m²",
+     "basis": "转动惯量 0.27 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the short (短款) G4008 column harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 3.3,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G5211",
+   "id": "wedali_wdl_rb200h_52_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 9e-06,
+     "unit": "kg·m²",
+     "basis": "转动惯量 0.09 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard, no-brake column (465 g) harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 8.9,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G7014",
+   "id": "wedali_wdl_rb200h_70_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 1.9e-05,
+     "unit": "kg·m²",
+     "basis": "转动惯量 0.19 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 9.6,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2",
+    "conflict:standard-table G7014 column prints rated 13.5 / max-average 9.6 / peak 13.5 N·m, catalogue row carries 9.6 / 66 (the short-table values); rated/peak in the standard column look transposed or mistyped by the maker"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G8017",
+   "id": "wedali_wdl_rb200h_80_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 2.8e-05,
+     "unit": "kg·m²",
+     "basis": "转动惯量 0.28 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 49,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G9020",
+   "id": "wedali_wdl_rb200h_90_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 0.000207,
+     "unit": "kg·m²",
+     "basis": "转动惯量 2.07 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2",
+    "doubt:standard G9020 inertia 2.07 equals G11025; the short-version table prints 0.83 for G9020 (possible typo in one table)"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G11025",
+   "id": "wedali_wdl_rb200h_110_101_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 0.000207,
+     "unit": "kg·m²",
+     "basis": "转动惯量 2.07 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G14232",
+   "id": "wedali_wdl_rb200h_142_121_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 0.000382,
+     "unit": "kg·m²",
+     "basis": "转动惯量 3.82 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 267,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "WEDALI",
+   "name": "RB200-G17040",
+   "id": "wedali_wdl_rb200h_170_121_48",
+   "specs_extra": [
+    {
+     "key": "rotational_inertia_side_unstated",
+     "value": 0.000907,
+     "unit": "kg·m²",
+     "basis": "转动惯量 9.07 ×10^-4 kg·m², printed under 减速机参数 (gearbox parameters) in the standard harmonic table; the sheet does not say whether this is motor-side (input) or output-side inertia",
+     "src": 0
+    },
+    {
+     "key": "torque_average_load_limit",
+     "value": 557,
+     "unit": "N·m",
+     "basis": "最大平均负载转矩 (maximum average load torque), output side",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%B0%90%E6%B3%A2%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker WEDALI harmonic joint module sheet",
+    "unit_converted:1e-4 kg·m² -> kg·m² (x1e-4)",
+    "J_side_unstated:not filed as J_rotor_kgm2 or J_out_kgm2"
+   ],
+   "notes": "Inertia kept in specs_extra because the sheet labels it only 转动惯量 under gearbox parameters. Kt, R, L, pole pairs not published in either WEDALI sheet."
+  },
+  {
+   "vendor": "SEmotor",
+   "name": "SETZ90-1FB",
+   "id": "semotor_setz90_1fb",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/24_%E5%B0%8F%E8%B1%A1SEmotor.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "conflict:catalogue L_mm 72, but in the SETZ90 external-drive table (p.9, read at 200 dpi) the outline cell φ99*42 is merged across the 1FA and 1FB rows, while φ99*72 starts at 1FE; source says 42 mm for 1FB (cf. SETZ70-1FA 4:1 at 55 mm)",
+    "secondary_source:zj-motor GitHub mirror of maker SEmotor catalogue"
+   ],
+   "notes": "Flag-only record: no field filed, the conflict needs a human look at the merged cell."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-70-1015 (24 V)",
+   "id": "motorevo_qzb_pa_70_15_24",
+   "L_mm": 54.9,
+   "Kv_rpm_per_V": 100,
+   "Kt_motor_NmA": 0.082,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": true,
+   "bore_mm": 22,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0,
+    "bore_mm": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-81-1010 (24 V)",
+   "id": "motorevo_qzb_pa_81_10_24",
+   "L_mm": 47.6,
+   "Kv_rpm_per_V": 76,
+   "Kt_motor_NmA": 0.102,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-81-1210 (24 V)",
+   "id": "motorevo_qzb_pa_81_10_24_v2",
+   "L_mm": 49.6,
+   "Kv_rpm_per_V": 76,
+   "Kt_motor_NmA": 0.109,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-80-1835 (24 V)",
+   "id": "motorevo_qzb_pa_80_35_24",
+   "L_mm": 61.15,
+   "Kv_rpm_per_V": 61.8,
+   "Kt_motor_NmA": 0.125,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-100-1010 (24 V)",
+   "id": "motorevo_qzb_pa_100_10_24",
+   "L_mm": 39,
+   "Kv_rpm_per_V": 68.7,
+   "Kt_motor_NmA": 0.115,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-100-2012 (24 V)",
+   "id": "motorevo_qzb_pa_100_12_24",
+   "L_mm": 50,
+   "Kv_rpm_per_V": 69.8,
+   "Kt_motor_NmA": 0.111,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-PA-100-2020 (24 V)",
+   "id": "motorevo_qzb_pa_100_20_24",
+   "L_mm": 78.25,
+   "Kv_rpm_per_V": 69.8,
+   "Kt_motor_NmA": 0.111,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "hollow": false,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 0.3,
+     "unit": "deg",
+     "basis": "精度 ≤0.3° (gear section)",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0,
+    "hollow": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "hollow_from_中空轴mm_row (0 = solid)"
+   ],
+   "notes": "REVO PA series parameter table p.3. KT printed under motor parameters; no unit or current basis printed. Observation only (not used): KT x 60/(2π·KV) ratio is ~0.82-0.86 across columns, i.e. near √3/2, which would fit a peak-current/line-peak convention, but the maker does not say so."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-40-100 (24 V)",
+   "id": "motorevo_qzb_ha_40_100_24",
+   "L_mm": 57.6,
+   "Kv_rpm_per_V": 240,
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "KT_printed_as_'/'_for_this_column"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-50-80 (24 V)",
+   "id": "motorevo_qzb_ha_50_80_24",
+   "L_mm": 59.1,
+   "Kv_rpm_per_V": 240,
+   "Kt_motor_NmA": 0.04,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-50-100 (24 V)",
+   "id": "motorevo_qzb_ha_50_100_24",
+   "L_mm": 59.1,
+   "Kv_rpm_per_V": 240,
+   "Kt_motor_NmA": 0.04,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-60-80 (24 V)",
+   "id": "motorevo_qzb_ha_60_80_24",
+   "L_mm": 57.2,
+   "Kv_rpm_per_V": 115,
+   "Kt_motor_NmA": 0.083,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-60-100 (24 V)",
+   "id": "motorevo_qzb_ha_60_100_24",
+   "L_mm": 57.2,
+   "Kv_rpm_per_V": 115,
+   "Kt_motor_NmA": 0.083,
+   "Kt_basis": "motor",
+   "pole_pairs": 14,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-70-50 (24 V)",
+   "id": "motorevo_qzb_ha_70_50_24",
+   "L_mm": 68.5,
+   "Kv_rpm_per_V": 100,
+   "Kt_motor_NmA": 0.095,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 20,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 10000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure",
+    "conflict:model code says 50:1 and the catalogue row has ratio 50, but the maker's 减速比 row prints 100 for the 70-50 column"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-70-80 (24 V)",
+   "id": "motorevo_qzb_ha_70_80_24",
+   "L_mm": 68.5,
+   "Kv_rpm_per_V": 100,
+   "Kt_motor_NmA": 0.095,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-70-100 (24 V)",
+   "id": "motorevo_qzb_ha_70_100_24",
+   "L_mm": 68.5,
+   "Kv_rpm_per_V": 100,
+   "Kt_motor_NmA": 0.095,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "RR-HA-80-100 (24 V)",
+   "id": "motorevo_qzb_ha_80_100_24",
+   "L_mm": 79.1,
+   "Kv_rpm_per_V": 100,
+   "Kt_motor_NmA": 0.1,
+   "Kt_basis": "motor",
+   "pole_pairs": 21,
+   "specs_extra": [
+    {
+     "key": "positioning_accuracy_upper",
+     "value": 10,
+     "unit": "arcsec",
+     "basis": "精度 ≤ value (gear section)",
+     "src": 0
+    },
+    {
+     "key": "design_life",
+     "value": 15000,
+     "unit": "h",
+     "basis": "设计寿命 hour",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/13_%E6%B3%89%E6%99%BA%E5%8D%9A_Motorevo%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror of maker Motorevo (泉智博) brochure '泉智博 Motorevo机器人关节' (image-only PDF, tables read from 300 dpi renders)",
+    "Kt_current_basis_unstated:table row is bare 'KT' with no unit; listed under 电机参数 (motor parameters), so motor side",
+    "KV_unit_unstated:'KV' assumed rpm/V by convention of the column only; maker gives no unit",
+    "R_L_J_not_published_in_this_brochure"
+   ],
+   "notes": "REVO HA series parameter table p.11. Same KT/KV caveats as the PA table."
+  },
+  {
+   "vendor": "Motorevo",
+   "name": "Motorevo PA100-20-18",
+   "id": "motorevo_motorevo_pa100_20_18",
+   "Kt_out_NmA": 3.3,
+   "Kt_basis": "unknown",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa100-20-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0
+   },
+   "flags": [
+    "secondary_source:search_snippet (WebSearch summary of the aifitlab listing; page itself not fetched)",
+    "winding:value is for the Star winding; listing gives 2.0 N·m/A for Delta",
+    "Kt_side_unstated_in_snippet: filed as Kt_out because 3.3 ≈ 18/10 × the catalogue PA100-20-10 Kt_out 1.86; verify on the page",
+    "R_not_filed:two snippets disagreed on whether 0.208 Ω / 0.34 mH belong to -18 or only to -10"
+   ],
+   "notes": "Only a search-engine summary; confirm against the aifitlab table before trusting."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-32-50",
+   "id": "joy_motion_zy_jrm_32_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 13600,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-2508-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 13600,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 4.5,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.19,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 40,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 6500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox HD-05-50",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 10000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 1,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 2.8,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-2508-A2 named in the JRM-32 spec table (via compilation); gearbox HD-05-50"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-32-80",
+   "id": "joy_motion_zy_jrm_32_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 13600,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-2508-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 13600,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.05,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 4.5,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.19,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 25,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 6500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox HD-05-80",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 10000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 1.2,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 3.2,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-2508-A2 named in the JRM-32 spec table (via compilation); gearbox HD-05-80"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-45-50",
+   "id": "joy_motion_zy_jrm_45_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10800,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3806-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10800,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.1,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6.5,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.32,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 144,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox HD-08-50",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 2.75,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 7.95,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3806-A2 named in the JRM-45 spec table (via compilation); gearbox HD-08-50"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-45-80",
+   "id": "joy_motion_zy_jrm_45_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3806-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.1,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.64,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 18,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox HD-08-80",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 3.5,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 9,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3806-A2 named in the JRM-45 spec table (via compilation); gearbox HD-08-80"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-45-100",
+   "id": "joy_motion_zy_jrm_45_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3806-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.1,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.64,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 18,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 80,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox HD-08-100",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 3.95,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 10.8,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3806-A2 named in the JRM-45 spec table (via compilation); gearbox HD-08-100"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-55-50",
+   "id": "joy_motion_zy_jrm_55_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3812-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.21,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.64,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 18,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 160,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LCD-14-50-C-I-ST",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 4.6,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 23,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3812-A2 named in the JRM-55 spec table (via compilation); gearbox LCD-14-50-C-I-ST"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-55-80",
+   "id": "joy_motion_zy_jrm_55_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3812-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.21,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.64,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 18,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 100,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LCD-14-80-C-I-ST",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 6.2,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 29,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3812-A2 named in the JRM-55 spec table (via compilation); gearbox LCD-14-80-C-I-ST"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-55-100",
+   "id": "joy_motion_zy_jrm_55_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-3812-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 10200,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.21,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 6,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.64,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 18,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 80,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LCD-14-100-C-I-ST",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 8000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 33,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-3812-A2 named in the JRM-55 spec table (via compilation); gearbox LCD-14-100-C-I-ST"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-70-50",
+   "id": "joy_motion_zy_jrm_70_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 4000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-6006-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.33,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 3.75,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.93,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 12,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 37,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox RCSD-17-50",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 7000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 17,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 46,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-6006-A2 named in the JRM-70 spec table (via compilation); gearbox RCSD-17-50"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-70-80",
+   "id": "joy_motion_zy_jrm_70_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 4000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-6006-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.33,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 3.75,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.93,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 12,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 23.125,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox RCSD-17-80",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 7000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 21,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 54,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-6006-A2 named in the JRM-70 spec table (via compilation); gearbox RCSD-17-80"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-70-100",
+   "id": "joy_motion_zy_jrm_70_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 4000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-6006-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.33,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 3.75,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.93,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 12,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 18.5,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox RCSD-17-100",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 7000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 26,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 67,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-6006-A2 named in the JRM-70 spec table (via compilation); gearbox RCSD-17-100"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-70-120",
+   "id": "joy_motion_zy_jrm_70_120_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 4000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-6006-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 0.33,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 3.75,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 0.93,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 12,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 15.42,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox RCSD-17-120",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 7000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 26,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 67,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-6006-A2 named in the JRM-70 spec table (via compilation); gearbox RCSD-17-120"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-90-50",
+   "id": "joy_motion_zy_jrm_90_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-7020-B2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.27,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.48,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 45,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 60,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-20-50-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 42,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 121,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-7020-B2 named in the JRM-90 spec table (via compilation); gearbox LHSG-20-50-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-90-80",
+   "id": "joy_motion_zy_jrm_90_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-7020-B2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.27,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.48,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 45,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 37.5,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-20-80-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 58,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 158,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-7020-B2 named in the JRM-90 spec table (via compilation); gearbox LHSG-20-80-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation",
+    "conflict:assembly rated torque printed '—' in the source; catalogue T_rated 58 N·m comes from the gearbox sub-table"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-90-100",
+   "id": "joy_motion_zy_jrm_90_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-7020-B2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.27,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.48,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 45,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 30,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-20-100-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 182,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-7020-B2 named in the JRM-90 spec table (via compilation); gearbox LHSG-20-100-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-90-120",
+   "id": "joy_motion_zy_jrm_90_120_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-7020-B2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.27,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.48,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 45,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 25,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-20-120-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 182,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-7020-B2 named in the JRM-90 spec table (via compilation); gearbox LHSG-20-120-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-90-160",
+   "id": "joy_motion_zy_jrm_90_160_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-7020-B2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.27,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 14,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.48,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 45,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 18.75,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-20-160-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 6000,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 61,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 182,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-7020-B2 named in the JRM-90 spec table (via compilation); gearbox LHSG-20-160-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-110-50",
+   "id": "joy_motion_zy_jrm_110_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-8516-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.6,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.84,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 48,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 60,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-25-50-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 68.5,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 230,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-8516-A2 named in the JRM-110 spec table (via compilation); gearbox LHSG-25-50-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-110-80",
+   "id": "joy_motion_zy_jrm_110_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-8516-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.6,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.84,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 48,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 37.5,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-25-80-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 107,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 315,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-8516-A2 named in the JRM-110 spec table (via compilation); gearbox LHSG-25-80-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-110-100",
+   "id": "joy_motion_zy_jrm_110_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-8516-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.6,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.84,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 48,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 30,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-25-100-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 351,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-8516-A2 named in the JRM-110 spec table (via compilation); gearbox LHSG-25-100-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-110-120",
+   "id": "joy_motion_zy_jrm_110_120_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-8516-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.6,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.84,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 48,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 25,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-25-120-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 376,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-8516-A2 named in the JRM-110 spec table (via compilation); gearbox LHSG-25-120-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-110-160",
+   "id": "joy_motion_zy_jrm_110_160_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-8516-A2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3000,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 1.6,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 20,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 3.84,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 48,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 18.75,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-25-160-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 388,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-8516-A2 named in the JRM-110 spec table (via compilation); gearbox LHSG-25-160-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-142-50",
+   "id": "joy_motion_zy_jrm_142_50_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-11527-D2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 3.97,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 32,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 11.77,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 100,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 70,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-32-50-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 133,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 472,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-11527-D2 named in the JRM-142 spec table (via compilation); gearbox LHSG-32-50-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-142-80",
+   "id": "joy_motion_zy_jrm_142_80_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-11527-D2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 3.97,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 32,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 11.77,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 100,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 43.75,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-32-80-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 206,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 702,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-11527-D2 named in the JRM-142 spec table (via compilation); gearbox LHSG-32-80-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-142-100",
+   "id": "joy_motion_zy_jrm_142_100_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-11527-D2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 3.97,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 32,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 11.77,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 100,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 35,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-32-100-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 267,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 800,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-11527-D2 named in the JRM-142 spec table (via compilation); gearbox LHSG-32-100-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-142-120",
+   "id": "joy_motion_zy_jrm_142_120_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-11527-D2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 3.97,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 32,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 11.77,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 100,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 29.17,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-32-120-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 267,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 848,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-11527-D2 named in the JRM-142 spec table (via compilation); gearbox LHSG-32-120-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-142-160",
+   "id": "joy_motion_zy_jrm_142_160_48",
+   "specs_extra": [
+    {
+     "key": "motor_rated_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 额定转速, motor JM-11527-D2",
+     "src": 0
+    },
+    {
+     "key": "motor_max_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "电机 最高转速",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_torque",
+     "value": 3.97,
+     "unit": "N·m",
+     "basis": "电机 额定扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_rated_current",
+     "value": 32,
+     "unit": "A",
+     "basis": "电机 额定电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "motor_max_torque",
+     "value": 11.77,
+     "unit": "N·m",
+     "basis": "电机 最大扭矩 (motor side)",
+     "src": 0
+    },
+    {
+     "key": "motor_max_current",
+     "value": 100,
+     "unit": "A",
+     "basis": "电机 最大电流, basis unstated",
+     "src": 0
+    },
+    {
+     "key": "speed_at_max_torque",
+     "value": 21.88,
+     "unit": "rpm",
+     "basis": "总成 最大扭矩转速 (output)",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_input_speed",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "减速机 额定输入转速, gearbox LHSG-32-160-C-I",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_input_speed",
+     "value": 4500,
+     "unit": "rpm",
+     "basis": "减速机 最大输入转速",
+     "src": 0
+    },
+    {
+     "key": "gearbox_rated_torque",
+     "value": 267,
+     "unit": "N·m",
+     "basis": "减速机 额定扭矩",
+     "src": 0
+    },
+    {
+     "key": "gearbox_max_torque",
+     "value": 848,
+     "unit": "N·m",
+     "basis": "减速机 最大扭矩",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "Joy-Motion motor JM-11527-D2 named in the JRM-142 spec table (via compilation); gearbox LHSG-32-160-C-I"
+   },
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation"
+   ],
+   "notes": "Motor-side and gearbox sub-table values from the compiled joy-motion.com spec table. Motor rated torque / rated current would give a motor-side torque ratio, but no Kt is printed and none is filed."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-80-50",
+   "id": "joy_motion_zy_jrm_80_50_48",
+   "I_rated_A": 10,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation",
+    "conflict:catalogue I_peak_A=10 is the source's 额定电流 (rated current) row; the source's 最大电流 (max current) is '—' for JRM-80, so I_peak_A should be null",
+    "JRM-80 detail page on joy-motion.com reuses the JRM-70 spec image (per compilation); values come from the list-card preview"
+   ],
+   "notes": "Filed I_rated_A from the 额定电流 row; builder should drop the existing I_peak_A."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-80-80",
+   "id": "joy_motion_zy_jrm_80_80_48",
+   "I_rated_A": 10,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation",
+    "conflict:catalogue I_peak_A=10 is the source's 额定电流 (rated current) row; the source's 最大电流 (max current) is '—' for JRM-80, so I_peak_A should be null",
+    "JRM-80 detail page on joy-motion.com reuses the JRM-70 spec image (per compilation); values come from the list-card preview"
+   ],
+   "notes": "Filed I_rated_A from the 额定电流 row; builder should drop the existing I_peak_A."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-80-100",
+   "id": "joy_motion_zy_jrm_80_100_48",
+   "I_rated_A": 10,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation",
+    "conflict:catalogue I_peak_A=10 is the source's 额定电流 (rated current) row; the source's 最大电流 (max current) is '—' for JRM-80, so I_peak_A should be null",
+    "JRM-80 detail page on joy-motion.com reuses the JRM-70 spec image (per compilation); values come from the list-card preview"
+   ],
+   "notes": "Filed I_rated_A from the 额定电流 row; builder should drop the existing I_peak_A."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-80-120",
+   "id": "joy_motion_zy_jrm_80_120_48",
+   "I_rated_A": 7.77,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/28_%E5%8D%93%E8%AA%89_JRM%E7%B3%BB%E5%88%97.docx",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "flags": [
+    "secondary_source:zj-motor GitHub mirror; the .docx is a third-party compilation (author 'Cowork', 2026-05-09) of joy-motion.com product pages (lcid=231), not a maker document",
+    "current_basis_unstated",
+    "Kt_R_J_pole_pairs_not_published_in_this_compilation",
+    "conflict:catalogue I_peak_A=7.77 is the source's 额定电流 (rated current) row; the source's 最大电流 (max current) is '—' for JRM-80, so I_peak_A should be null",
+    "JRM-80 detail page on joy-motion.com reuses the JRM-70 spec image (per compilation); values come from the list-card preview"
+   ],
+   "notes": "Filed I_rated_A from the 额定电流 row; builder should drop the existing I_peak_A."
+  },
+  {
+   "vendor": "Joy-Motion",
+   "name": "JRM-C125",
+   "id": "joy_motion_jrm_c125",
+   "J_rotor_kgm2": 0.000365,
+   "specs_extra": [
+    {
+     "key": "torque_constant_side_unstated",
+     "value": 0.149,
+     "unit": "N·m/A",
+     "basis": "转矩常数 149 mN·m/A per search snippet; unit_converted mN·m/A -> N·m/A (x1e-3); side and current basis unstated",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozrobotics.com/wp-content/uploads/2026/11/JRM-C12585-22BN-BG-ACA-S20.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-11"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "secondary_source:search_snippet (WebSearch summary of the ozrobotics-hosted PDF; PDF not fetched)",
+    "match:catalogue JRM-C125 has OD 125, L 85, ratio 22, matching code JRM-C12585-22; not confirmed to be the same variant",
+    "conflict_in_source:snippet reports peak current 218 A (S2-5s) in one place and module peak current 150 A in another",
+    "lineage_doubt:ozrobotics lists sibling JRM-C12583 under brand 'Honpine' and DirectIndustry lists a 'JRM series' from Suzhou Honpine Precision; JRM-C rows may be Honpine, not Joy-Motion"
+   ],
+   "notes": "J_rotor from the snippet: 转子转动惯量 3.65×10^-4 kg·m² (rotor, motor side). Snippet also gives 转矩常数 149 mN·m/A (side and current basis unstated) - kept in specs_extra."
+  }
+ ]
+}

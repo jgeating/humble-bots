@@ -1,0 +1,55 @@
+{
+  "name": "Standard Company Metadata Schema",
+  "version": "1.0.0",
+  "properties": [
+    {
+      "name": "Part Number",
+      "propertyId": "partNumber",
+      "valueType": "STRING",
+      "required": true,
+      "description": "Unique ERP/PLM part number identifier."
+    },
+    {
+      "name": "Revision",
+      "propertyId": "revision",
+      "valueType": "STRING",
+      "required": true,
+      "description": "Controlled lifecycle revision string (e.g. A, B, 01)."
+    },
+    {
+      "name": "State",
+      "propertyId": "state",
+      "valueType": "ENUM",
+      "values": ["In Progress", "Pending Approval", "Released", "Obsolete"],
+      "default": "In Progress"
+    },
+    {
+      "name": "Material",
+      "propertyId": "material",
+      "valueType": "STRING",
+      "required": true,
+      "description": "Physical material assigned from material library."
+    },
+    {
+      "name": "Surface Finish",
+      "propertyId": "surfaceFinish",
+      "valueType": "STRING",
+      "required": false,
+      "description": "e.g. Anodized Black Type II, Passivated, Bead Blasted, As Machined"
+    },
+    {
+      "name": "Vendor",
+      "propertyId": "vendor",
+      "valueType": "STRING",
+      "required": false,
+      "description": "Commercial off-the-shelf (COTS) manufacturer or vendor."
+    },
+    {
+      "name": "Vendor Part Number",
+      "propertyId": "vendorPartNumber",
+      "valueType": "STRING",
+      "required": false,
+      "description": "COTS supplier catalog part number."
+    }
+  ]
+}

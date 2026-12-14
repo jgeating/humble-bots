@@ -1,0 +1,707 @@
+{
+ "drop": "claude_n_region-eu-us-other_20261206",
+ "author": "claude-subagent",
+ "date": "2026-12-06",
+ "note": "Unattended run, WebSearch only after 3 hosts failed DNS (github.com was reachable but held no numbers). Every number below comes from WebSearch result text and is flagged preview_only. EUR/AUD prices are kept as price_orig with price_usd null because no exchange rate for 2026-12-06 could be read; build_actuators.py or the 04:00 review should convert at the ECB rate of the day.",
+ "searched": [
+  "Celera Motion Omni+ robotic joint actuator torque weight",
+  "Schaeffler humanoid actuator rotary planetary 2026 torque weight specifications launch",
+  "TQ RoboDrive servo actuator with gear integrated joint unit rated torque weight",
+  "Electromate integrated joint actuator mobile manipulation robots torque weight specifications",
+  "maxon HEJ 70 price USD buy online shop",
+  "startup sells robot joint actuators humanoid 2026 US company actuator quasi-direct drive buy",
+  "Turkish company robot joint actuator harmonic integrated servo robot eklem aktuator",
+  "AROS robotic actuators ASBIS torque weight price",
+  "AutomationWare AW-Joint robotic joint rated torque peak torque weight",
+  "AW-J17 / AW-J20 / AW-J25 automationware joint Nm kg ratio (extended)",
+  "github.com/Automationware/aw_robotics README (WebFetch)",
+  "Agile Robots integrated joint module sold separately torque datasheet",
+  "Indian startup robot actuator joint module made in India price rupees",
+  "Bhairav Robotics Prabal QDD actuator torque weight specifications",
+  "Dhara Robotics Leicester actuator",
+  "Israeli company robotic joint actuator humanoid integrated motor gearbox",
+  "maxon joint drive actuator humanoid two-stage planetary dual encoders torque mass 2026",
+  "maxon exoskeleton joint actuator EJA torque Nm weight",
+  "Dephy ActPack 4.1 price USD",
+  "Reach Robotics Bravo rotate actuator RB-1200 / Bravo Bend torque weight",
+  "Reach Robotics Alpha Bend Alpha Rotate actuator 10Nm weight price",
+  "ANYdrive 3 actuator ANYbotics peak torque mass sold separately",
+  "Allient / Elmo / Nanotec / Moog integrated robot joint actuator 2026",
+  "European startup robotic actuator humanoid joints raises funding 2026",
+  "AILOS Robotics R2poweR actuator torque weight datasheet",
+  "Firgelli rotary robot joint actuator humanoid price torque",
+  "Australian company robotic joint actuator integrated servo 2026",
+  "HEBI X8-9 actuator price",
+  "yerli uretim robot eklem aktuatoru harmonik reduktorlu servo modul insansi robot (Turkish)",
+  "hexelus AutomationWare robot joints J17-J40 rated torque peak torque weight",
+  "Automatica 2026 / Hannover Messe 2026 new robot joint actuator series European manufacturer",
+  "Neugart Synapticon High-Density Joint Actuator humanoid torque mass diameter",
+  "catalog.synapticon.com ACTILINK-JD Circulo price EUR",
+  "catalog.synapticon.com ACTILINK-JD Circulo 9/10, ACTILINK-JP Circulo 14/17/20 price",
+  "igus ReBeL gearbox size 80 price RL-D-20 RL-D-30",
+  "digikey igus RL-SE-80-50-0010 price"
+ ],
+ "blocked": [
+  "https://www.schaeffler.com/: WebFetch DNS failure (host outside session network allowlist)",
+  "https://www.neobotix-robots.com/ (AutomationWare AW-J datasheet PDF): WebFetch DNS failure (host outside session network allowlist)",
+  "https://www.automationwareusa.com/literature/aw-catalog.pdf: WebFetch DNS failure (host outside session network allowlist); third failed host, fetching stopped per brief, rest of the run on WebSearch only"
+ ],
+ "leads": [
+  {
+   "name": "AutomationWare AW-J14 and full AW-J17..J40 table (ratio, mass, OD, LP/HP variants), AW-T series (T-17 rated 35-51 N.m)",
+   "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+   "why_not_ingested": "host blocked; only per-model power and the J17/J40 torque ends of the range appeared in search text"
+  },
+  {
+   "name": "AutomationWare US catalog (aw-catalog.pdf)",
+   "url": "https://www.automationwareusa.com/literature/aw-catalog.pdf",
+   "why_not_ingested": "host blocked"
+  },
+  {
+   "name": "Schaeffler planetary humanoid actuator (60-250 N.m, two-stage planetary, production-ready, Hermes Award 2026; preferred supplier to Humanoid (UK) through 2031)",
+   "url": "https://www.robotics247.com/article/ces-2026-schaeffler-presents-planetary-gear-actuator-for-humanoid-robots",
+   "why_not_ingested": "still no SKU, mass or OD published; schaeffler.com blocked"
+  },
+  {
+   "name": "Neugart + Synapticon High-Density Joint Actuator (up to 200 N.m/kg, pilot projects knee/shoulder/wrist)",
+   "url": "https://www.neugart.com/en/knowledge-news/news/detail/high-density-joint-actuator-automations-best-award",
+   "why_not_ingested": "no absolute torque, mass or size published"
+  },
+  {
+   "name": "Synapticon + Stabilus humanoid actuator line (partnership July 2026)",
+   "url": "https://www.automate.org/motion-control/news/synapticon-and-stabilus-partner-on-integrated-actuators-for-humanoid-robots",
+   "why_not_ingested": "no product or numbers yet"
+  },
+  {
+   "name": "AILOS Robotics (VUB spin-off, Brussels) R2poweR gearbox actuators, EUR 3.5 M seed Dec 2025",
+   "url": "https://www.therobotreport.com/ailos-robotics-introduces-drive-technology-making-robots-lighter-more-agile-safer/",
+   "why_not_ingested": "no numeric specs or SKU published"
+  },
+  {
+   "name": "Dhara Robotics (Leicester, UK, est. 2025) D1 Drive: QDD + cycloid, 80 N.m continuous, 2.1 kg, 19-bit, 48 V",
+   "url": "https://aakashluharpanchal.github.io/dhara_robotics",
+   "why_not_ingested": "waitlist only on a personal github.io page; not on sale, credibility unverified"
+  },
+  {
+   "name": "Bhairav Robotics (Kakinada, India) Prabal QDD actuators",
+   "url": "https://www.indiandefensenews.in/2025/08/bhairav-robotics-unveils-prabal-qdd.html",
+   "why_not_ingested": "no numbers published"
+  },
+  {
+   "name": "Cosine Robots (Bengaluru) cycloid and planetary servo actuator line, INR 22.4 crore raise Nov 2026, target 300-400 USD per joint",
+   "url": "https://evertiq.com/news/2026-11-25-cosine-robots-raises-24-million-to-scale-actuator-manufacturing",
+   "why_not_ingested": "no SKU or specs yet; recheck next nights"
+  },
+  {
+   "name": "Allient HeiMotion Dynamic integrated servo (motor + electronics + gearing, Robotics Summit 2026)",
+   "url": "https://www.therobotreport.com/allient-demonstrates-advanced-motion-control-systems-2026-robotics-summit-expo/",
+   "why_not_ingested": "custom demo, no catalogue numbers"
+  },
+  {
+   "name": "maxon humanoid joint shown at Automate 2026 (two-stage back-drivable planetary, dual encoders)",
+   "url": "https://www.machinedesign.com/55387704",
+   "why_not_ingested": "no model name, torque or mass in search text"
+  },
+  {
+   "name": "igus ReBeL gearbox size 80 prices: DigiKey AU RL-SE-80-50-0010 AUD 1472.48 ex GST; DigiKey US RL-SE-80-50-0000 USD 971.90 (one listing) vs USD 2069.73 per box (another) vs RBTX-IGUS-0183 USD 1919.12",
+   "url": "https://www.digikey.com/en/products/detail/igus/RL-SE-80-50-0000/21765013",
+   "why_not_ingested": "SKU-to-registry mapping ('ReBeL gearbox size 80' vs RL-S-17 rows) unclear and DigiKey listings conflict; needs a page read"
+  },
+  {
+   "name": "igus low-cost gear motor drive kit (Drives & Controls, 28 Aug 2026, possibly EUR 2,900 figure)",
+   "url": "https://drivesncontrols.com/lightweight-gear-motor-drive-kit-could-slash-robot-costs/",
+   "why_not_ingested": "snippet cut off; unclear whether it is a joint actuator or a robot"
+  },
+  {
+   "name": "Synapticon ACTILINK-JD Circulo 9 / 10, ACTILINK-JP Circulo 14 / 20 / 32 (Sample)",
+   "url": "https://catalog.synapticon.com/shop/category/actilink-actuators",
+   "why_not_ingested": "catalog shows RFQ or no price line for these"
+  },
+  {
+   "name": "Mentee Robotics (Israel) MenteeBot leg actuators",
+   "url": "https://en.globes.co.il/en/article-1001476899",
+   "why_not_ingested": "in-house, not sold"
+  },
+  {
+   "name": "Noble Machines (Australia) Moby3 humanoid",
+   "url": "https://humanoidintel-mono.pages.dev/news/noble-machines-moby3-humanoid-robot-debut",
+   "why_not_ingested": "actuators undisclosed, not sold"
+  },
+  {
+   "name": "Celera Motion Omni+ 60/70/100/130",
+   "url": "https://www.celeramotion.com/news/latest-news/celera-motion-expands-omni-direct-drive-motor-platform/",
+   "why_not_ingested": "frameless motor kits, not actuators; motor-base candidate"
+  },
+  {
+   "name": "TQ-RoboDrive custom actuators",
+   "url": "https://www.tq-group.com/en/products/tq-robodrive/",
+   "why_not_ingested": "custom-only; no catalogue actuator with gear"
+  },
+  {
+   "name": "maxon HEJ 70 / HEJ 90 / HEJ 50 price",
+   "url": "https://www.automation.com/en-us/products/july-2025/electromate-introduces-maxon-hej-series-in-canada",
+   "why_not_ingested": "no public price; Electromate (Canada) distributes, quote only"
+  },
+  {
+   "name": "HEBI X8-3/9/16, R8 Plus, R25, H25-140 prices",
+   "url": "https://docs.hebi.us/hardware.html",
+   "why_not_ingested": "X-series legacy, R8 legacy discounted 'while supplies last'; no price in search text"
+  },
+  {
+   "name": "Dephy ActPack 4.1 price",
+   "url": "https://www.scribd.com/document/581699645/Dephy-DS-ActPack41-1",
+   "why_not_ingested": "no price found; quote via Dephy, Maynard MA"
+  },
+  {
+   "name": "ANYbotics ANYdrive 3",
+   "url": "https://www.anybotics.com/",
+   "why_not_ingested": "no specs or sales route in search text"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "region-eu-us-other",
+   "queries": [
+    "Celera Omni+",
+    "Schaeffler humanoid actuator",
+    "TQ RoboDrive geared actuator",
+    "Electromate / maxon HEJ",
+    "maxon HEJ price",
+    "US QDD actuator startups",
+    "Turkey actuator (EN + TR, 2 queries)",
+    "AROS / ASBIS",
+    "AutomationWare AW-J (3 queries + github README)",
+    "Agile Robots",
+    "India actuator startups",
+    "Bhairav Prabal",
+    "Dhara Robotics",
+    "Israel actuator makers",
+    "maxon humanoid joint / EJA",
+    "Dephy price",
+    "Reach Bravo / Alpha",
+    "ANYdrive 3",
+    "Allient / Elmo / Nanotec / Moog",
+    "EU actuator startups funding",
+    "AILOS",
+    "Firgelli",
+    "Australia actuator makers",
+    "HEBI X8 price",
+    "Automatica / Hannover Messe 2026",
+    "Neugart + Synapticon HDJA",
+    "Synapticon catalog prices (2 queries)",
+    "igus ReBeL gearbox prices (2 queries)"
+   ],
+   "pages_read": 36,
+   "new_records": 7,
+   "new_fields": 26,
+   "saturated": false,
+   "notes": "Not saturated: new vendor AutomationWare (IT) found this night, and AutomationWare / Schaeffler / Neugart-Synapticon / AILOS / Cosine all have numbers behind blocked hosts. Turkey (2 queries, EN + TR) and Israel and Australia (1 query each) gave nothing new; India gave only leads without numbers. Not yet searched: Spain, Italy beyond AutomationWare, Nordics (Alva Industries makes frameless motors only), Poland beyond MAB, Canadian startups, US exoskeleton makers, Kinova KIMA prices, Westwood prices, Kollmorgen RGM prices."
+  },
+  {
+   "space": "completeness",
+   "queries": [
+    "Synapticon catalog prices",
+    "igus ReBeL gearbox prices",
+    "HEBI X8 price",
+    "maxon HEJ price",
+    "Dephy ActPack price"
+   ],
+   "pages_read": 10,
+   "new_records": 0,
+   "new_fields": 4,
+   "saturated": false,
+   "notes": "4 Synapticon list prices (EUR) added on existing rows; igus size-80 prices left as a lead because DigiKey listings conflict."
+  }
+ ],
+ "records": [
+  {
+   "id": "automationware_aw_j17",
+   "name": "AW-J17",
+   "vendor": "AutomationWare",
+   "vendor_local": null,
+   "country": "IT",
+   "gear": "strain_wave",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "T_rated_Nm": 51,
+   "T_peak_Nm": 70,
+   "brake": false,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "specs_extra": [
+    {
+     "key": "total_power",
+     "value": 154,
+     "unit": "W",
+     "basis": "datasheet 'total power' row, order J17, J20, J25, J32, J40",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/automationware/product-192516-2394256.html",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2023/03/24/automationware-prepares-for-future-with-new-robotic-joints/66234",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "brake": 2
+   },
+   "flags": [
+    "preview_only",
+    "peak_basis_unknown",
+    "torque_from_search_summary_of_range_ends",
+    "torque_from_series_range_ends_not_per_model_table"
+   ],
+   "notes": "Harmonic (strain-wave) reducer with integrated drive and encoder, ROS-controllable; LP and HP variants exist. Rated 51 / peak 70 N.m reported as the J17 end of the series range (DirectIndustry: 51-802 N.m). J17 and J20 use a mechanical pin-lock instead of an electromagnetic brake (brake=false). Ratio, mass, OD not visible; ROS driver names it awjoint1750 (suffix meaning not stated). Datasheet host blocked."
+  },
+  {
+   "id": "automationware_aw_j20",
+   "name": "AW-J20",
+   "vendor": "AutomationWare",
+   "vendor_local": null,
+   "country": "IT",
+   "gear": "strain_wave",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor"
+   ],
+   "brake": false,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "specs_extra": [
+    {
+     "key": "total_power",
+     "value": 270,
+     "unit": "W",
+     "basis": "datasheet 'total power' row",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2023/03/24/automationware-prepares-for-future-with-new-robotic-joints/66234",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "brake": 1
+   },
+   "flags": [
+    "preview_only",
+    "torque_unknown"
+   ],
+   "notes": "Series range 51-802 N.m; per-size torque not visible in search text. Mechanical pin-lock, no electromagnetic brake. ROS driver name awjoint2080."
+  },
+  {
+   "id": "automationware_aw_j25",
+   "name": "AW-J25",
+   "vendor": "AutomationWare",
+   "vendor_local": null,
+   "country": "IT",
+   "gear": "strain_wave",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "brake"
+   ],
+   "brake": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "specs_extra": [
+    {
+     "key": "total_power",
+     "value": 470,
+     "unit": "W",
+     "basis": "datasheet 'total power' row",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2023/03/24/automationware-prepares-for-future-with-new-robotic-joints/66234",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "brake": 1
+   },
+   "flags": [
+    "preview_only",
+    "torque_unknown"
+   ],
+   "notes": "Customised electromagnetic friction brake. ROS driver name awjoint2580."
+  },
+  {
+   "id": "automationware_aw_j32",
+   "name": "AW-J32",
+   "vendor": "AutomationWare",
+   "vendor_local": null,
+   "country": "IT",
+   "gear": "strain_wave",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "brake"
+   ],
+   "brake": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "specs_extra": [
+    {
+     "key": "total_power",
+     "value": 470,
+     "unit": "W",
+     "basis": "datasheet 'total power' row",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2023/03/24/automationware-prepares-for-future-with-new-robotic-joints/66234",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "brake": 1
+   },
+   "flags": [
+    "preview_only",
+    "torque_unknown",
+    "out_of_focus"
+   ],
+   "notes": "Electromagnetic friction brake. ROS driver name awjoint32100. Likely above 200 N.m (series top is 802 N.m) but not confirmed."
+  },
+  {
+   "id": "automationware_aw_j40",
+   "name": "AW-J40",
+   "vendor": "AutomationWare",
+   "vendor_local": null,
+   "country": "IT",
+   "gear": "strain_wave",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "brake"
+   ],
+   "T_rated_Nm": 586,
+   "T_peak_Nm": 802,
+   "brake": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "specs_extra": [
+    {
+     "key": "total_power",
+     "value": 570,
+     "unit": "W",
+     "basis": "datasheet 'total power' row",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Automationware-AW-Robotics-Joints-J-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://www.directindustry.com/prod/automationware/product-192516-2394256.html",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://roboticsandautomationnews.com/2023/03/24/automationware-prepares-for-future-with-new-robotic-joints/66234",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "brake": 2
+   },
+   "flags": [
+    "preview_only",
+    "peak_basis_unknown",
+    "torque_from_search_summary_of_range_ends",
+    "out_of_focus",
+    "torque_from_series_range_ends_not_per_model_table"
+   ],
+   "notes": "Top of the AW-J series (DirectIndustry max 802 N.m). Electromagnetic friction brake. ROS driver name awjoint40100."
+  },
+  {
+   "id": "maxon_exoskeleton_joint_actuator",
+   "name": "Exoskeleton Joint Actuator",
+   "vendor": "maxon",
+   "vendor_local": null,
+   "country": "CH",
+   "gear": "other",
+   "ratio": null,
+   "integration": [
+    "driver"
+   ],
+   "T_rated_Nm": 54,
+   "T_peak_Nm": 120,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": "pancake brushless DC motor with inertia-optimised rotor; frame not named"
+   },
+   "sources": [
+    {
+     "url": "https://www.therobotreport.com/maxon-motor-exoskeleton-joint-actuator/",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    },
+    {
+     "url": "https://www.controldesign.com/motion/motors/product/11309001/maxon-motor-motion-components-maxon-motor-exoskeleton-joint-actuator",
+     "kind": "paper",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "preview_only",
+    "peak_is_20pct_duty_cycle",
+    "availability_unknown_2018_launch"
+   ],
+   "notes": "2018 launch: 54 N.m continuous, 120 N.m at 20 % duty cycle; integrated controller. Gear type and mass not stated in search text. May be discontinued or custom-only now; not on maxon's current robotics joint list (HEJ, HPJ)."
+  },
+  {
+   "id": "reach_robotics_alpha_bend_ra_1400",
+   "name": "Alpha Bend RA-1400",
+   "vendor": "Reach Robotics",
+   "vendor_local": null,
+   "country": "AU",
+   "gear": "other",
+   "ratio": null,
+   "integration": [
+    "driver"
+   ],
+   "OD_mm": 40,
+   "mass_g": 320,
+   "T_peak_Nm": 10,
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "qty": 1,
+   "price_date": "2026-12-06",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://quote.reachrobotics.com/?p=684",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "preview_only",
+    "peak_basis_unknown",
+    "subsea_rated",
+    "limited_rotation_90deg"
+   ],
+   "notes": "High-torque version of Reach's 90-degree subsea rotary (bend) actuator; '10 N.m output torque', 320 g in air, 40 mm OD, 0.1 deg position control. Quote-only page."
+  },
+  {
+   "vendor": "Synapticon",
+   "name": "ACTILINK-JD 8",
+   "price_usd": null,
+   "price_orig": 749.0,
+   "price_currency_orig": "EUR",
+   "price_route": "official_store",
+   "price_date": "2026-12-06",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-8-2715",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "preview_only",
+    "price_usd_unconverted_eur",
+    "price_partner_pricelist"
+   ],
+   "notes": "Synapticon Direct Sales / Partner pricelist [EUR], variant STO+SBC via IO, single integrated encoder (cheapest). Other variants: 869.40 EUR (STO+SBC via IO, dual encoder), 1080.20 EUR (Safe Fieldbus / Safe Motion, dual encoder). Card checkout to US not verified, so buy left unset."
+  },
+  {
+   "vendor": "Synapticon",
+   "name": "ACTILINK-JD 12",
+   "price_usd": null,
+   "price_orig": 1044.1,
+   "price_currency_orig": "EUR",
+   "price_route": "official_store",
+   "price_date": "2026-12-06",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-12-2712",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "preview_only",
+    "price_usd_unconverted_eur",
+    "price_partner_pricelist"
+   ],
+   "notes": "Partner pricelist [EUR], STO+SBC via IO, single encoder. Other variants: 1164.50 EUR, 1375.30 EUR (Safe Fieldbus / Safe Motion, dual encoder)."
+  },
+  {
+   "vendor": "Synapticon",
+   "name": "ACTILINK-JD 10 DUO",
+   "price_usd": null,
+   "price_orig": 1305.0,
+   "price_currency_orig": "EUR",
+   "price_route": "official_store",
+   "price_date": "2026-12-06",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "https://catalog.synapticon.com/shop/actilink-jd-circulo-10-duo-sample-2711",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "preview_only",
+    "price_usd_unconverted_eur",
+    "price_partner_pricelist",
+    "sample_price"
+   ],
+   "notes": "Listed as 'ACTILINK-JD Circulo 10 Duo (Sample)': 1305.0 EUR STO+SBC via IO, 1484.0 EUR Safe Fieldbus / Safe Motion."
+  },
+  {
+   "vendor": "Synapticon",
+   "name": "ACTILINK-JP 17 (101:1)",
+   "price_usd": null,
+   "price_orig": 1094.0,
+   "price_currency_orig": "EUR",
+   "price_route": "official_store",
+   "price_date": "2026-12-06",
+   "qty": 1,
+   "sources": [
+    {
+     "url": "http://catalog.synapticon.com/shop/actilink-actuators-2/actilink-jp-circulo-17-sample-2721",
+     "kind": "store",
+     "accessed": "2026-12-06"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "preview_only",
+    "price_usd_unconverted_eur",
+    "price_partner_pricelist",
+    "sample_price",
+    "ratio_of_priced_sample_unverified"
+   ],
+   "notes": "Listed as 'ACTILINK-JP Circulo 17 (Sample)': 1094.0 EUR STO+SBC via IO, 1273.0 EUR Safe Fieldbus / Safe Motion. Ratio of the sample not visible in search text; merge onto the 101:1 row only if the 04:00 review confirms."
+  }
+ ]
+}

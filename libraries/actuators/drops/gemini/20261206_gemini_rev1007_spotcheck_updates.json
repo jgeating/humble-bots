@@ -1,0 +1,934 @@
+{
+  "drop": "20261206_gemini_rev1007_spotcheck_updates",
+  "author": "gemini",
+  "date": "2026-12-06",
+  "note": "REV-1007 verification & completeness fills for Claude 2026-12-05 cn-forums drop: FAW (news.qq.com NE时代 mirror), Pangu Power PDS5K (pan-good.com official releases), ECOME ECO-03/10/30/50/100 (ecome-eco-series-manual-en-cn.pdf + reachable OpenELAB pages), plus MyActuator RMD-X2-3 twin from ipros.com + finance.sina.com.cn.",
+  "coverage": [
+    {
+      "space": "completeness",
+      "queries": [
+        "direct fetch: https://news.qq.com/rain/a/20260428A05JH400 (FAW FJM-S-38-52-H / 70-80-H / P-100-142-H / S-11020-X)",
+        "direct fetch: https://www.pan-good.com/pressmedia/news/2025/1031/1984153424186445824.shtml & 2025/0530/1929791228061290496.shtml (Pangu Power PDS5K)",
+        "direct fetch: https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf (ECOME series manual V1)",
+        "direct fetch: https://openelab.io/products/ecome-eco-10-joint-actuator & ecome-eco-30-joint-actuator (?currency=USD)",
+        "direct fetch: https://bbs.robomaster.com/article/9594 & article/1972997 (DAMIAO DM-J8009-2EC)",
+        "direct fetch: https://mono.ipros.com/product/detail/2001678545/ & https://finance.sina.com.cn/roll/2026-05-19/doc-inhymumi7455276.shtml (MyActuator RMD-X2-3)"
+      ],
+      "pages_read": 10,
+      "new_records": 1,
+      "new_fields": 115,
+      "saturated": false,
+      "notes": "REV-1007 verification and completeness drop: verified FAW x4 via NE时代 qq.com mirror (filling L_mm and mass_g on 3 SKUs), verified Pangu PDS5K against pan-good.com official releases (adding gear=planetary, OD_mm=132, driver integration), verified ECOME ECO-03..100 technical specs & CAD drawings from official PDF manual + eco10/eco30 HTML, verified DM-J8009-2EC RM2024/2027 pricing, and added MyActuator RMD-X2-3."
+    }
+  ],
+  "blocked": [
+    {
+      "host": "zhuanlan.zhihu.com",
+      "kind": "anti_bot_403_zse_ck",
+      "note": "p/2032476412377084219, p/2027425723590145328, p/2070907104521720258, p/696534728 all returned HTTP 403 zse_ck JS challenge; not bypassed."
+    },
+    {
+      "host": "openelab.io",
+      "kind": "cloudflare_429_403_challenge",
+      "note": "eco10 and eco30 returned 200 OK (EUR 121.75 DE, EUR 195.25 DE / 213.84 US), plus ecome-eco-series-manual-en-cn.pdf 200 OK on cdn.shopify.com; eco03, eco50, eco100 hit HTTP 429 retry-after: 60 and then HTTP 403 Cloudflare managed challenge; not bypassed."
+    }
+  ],
+  "records": [
+    {
+      "vendor": "FAW",
+      "name": "FJM-S-38-52-H",
+      "gear": "strain_wave",
+      "OD_mm": 52,
+      "L_mm": 65,
+      "T_rated_Nm": 8,
+      "speed_rated_rpm": 35,
+      "mass_g": 310,
+      "noise_dB": 58,
+      "sources": [
+        {
+          "url": "https://news.qq.com/rain/a/20260428A05JH400",
+          "kind": "forum",
+          "accessed": "2026-12-06",
+          "note": "NE时代 2026-04-28 Beijing Auto Show report (identical text to unreachable Zhihu p/2032476412377084219): FJM-S-38-52-H OD 52 mm, rated 8 Nm, 35 rpm, height 65 mm, 0.31 kg; series specs repeatability ±0.01°, response <20 ms, noise <=58 dB, coaxiality <=0.03 mm."
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "mass_g": 0,
+        "noise_dB": 0
+      },
+      "specs_extra": [
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "FAW Beijing Auto Show series spec ±0.01°",
+          "src": 0
+        },
+        {
+          "key": "response_time_ms_max",
+          "value": 20,
+          "unit": "ms",
+          "basis": "FAW Beijing Auto Show series spec <20 ms",
+          "src": 0
+        },
+        {
+          "key": "coaxiality_mm_max",
+          "value": 0.03,
+          "unit": "mm",
+          "basis": "FAW Beijing Auto Show series spec <=0.03 mm",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "exhibit_prototype_no_buy_route",
+        "peak_torque_unpublished",
+        "L_mm_is_module_height_per_article"
+      ],
+      "notes": "REV-1007 verification via reachable NE时代 mirror on news.qq.com (200 OK); cited zhuanlan.zhihu.com/p/2032476412377084219 returned 403 zse_ck."
+    },
+    {
+      "vendor": "FAW",
+      "name": "FJM-S-70-80-H",
+      "gear": "strain_wave",
+      "OD_mm": 80,
+      "L_mm": 64,
+      "T_rated_Nm": 18,
+      "speed_rated_rpm": 60,
+      "mass_g": 950,
+      "noise_dB": 58,
+      "sources": [
+        {
+          "url": "https://news.qq.com/rain/a/20260428A05JH400",
+          "kind": "forum",
+          "accessed": "2026-12-06",
+          "note": "NE时代 2026-04-28 Beijing Auto Show report (200 OK): FJM-S-70-80-H OD 80 mm, rated 18 Nm, 60 rpm, height 64 mm, 0.95 kg; series specs repeatability ±0.01°, response <20 ms, noise <=58 dB, coaxiality <=0.03 mm."
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "mass_g": 0,
+        "noise_dB": 0
+      },
+      "specs_extra": [
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "FAW Beijing Auto Show series spec ±0.01°",
+          "src": 0
+        },
+        {
+          "key": "response_time_ms_max",
+          "value": 20,
+          "unit": "ms",
+          "basis": "FAW Beijing Auto Show series spec <20 ms",
+          "src": 0
+        },
+        {
+          "key": "coaxiality_mm_max",
+          "value": 0.03,
+          "unit": "mm",
+          "basis": "FAW Beijing Auto Show series spec <=0.03 mm",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "exhibit_prototype_no_buy_route",
+        "peak_torque_unpublished",
+        "L_mm_is_module_height_per_article"
+      ],
+      "notes": "REV-1007 verification & completeness fill (L_mm=64 mm, mass_g=950 g) from news.qq.com NE时代 full article."
+    },
+    {
+      "vendor": "FAW",
+      "name": "FJM-P-100-142-H",
+      "gear": "strain_wave",
+      "OD_mm": 142,
+      "L_mm": 105,
+      "T_rated_Nm": 143,
+      "speed_rated_rpm": 24,
+      "mass_g": 4000,
+      "noise_dB": 58,
+      "sources": [
+        {
+          "url": "https://news.qq.com/rain/a/20260428A05JH400",
+          "kind": "forum",
+          "accessed": "2026-12-06",
+          "note": "NE时代 2026-04-28 Beijing Auto Show report (200 OK): FJM-P-100-142-H OD 142 mm, rated 143 Nm, 24 rpm, height 105 mm, 4.00 kg; series specs repeatability ±0.01°, response <20 ms, noise <=58 dB, coaxiality <=0.03 mm."
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "mass_g": 0,
+        "noise_dB": 0
+      },
+      "specs_extra": [
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "FAW Beijing Auto Show series spec ±0.01°",
+          "src": 0
+        },
+        {
+          "key": "response_time_ms_max",
+          "value": 20,
+          "unit": "ms",
+          "basis": "FAW Beijing Auto Show series spec <20 ms",
+          "src": 0
+        },
+        {
+          "key": "coaxiality_mm_max",
+          "value": 0.03,
+          "unit": "mm",
+          "basis": "FAW Beijing Auto Show series spec <=0.03 mm",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "exhibit_prototype_no_buy_route",
+        "peak_torque_unpublished",
+        "L_mm_is_module_height_per_article",
+        "out_of_focus"
+      ],
+      "notes": "REV-1007 verification & completeness fill (L_mm=105 mm, mass_g=4000 g) from news.qq.com NE时代 full article."
+    },
+    {
+      "vendor": "FAW",
+      "name": "FJM-S-11020-X",
+      "gear": "planetary",
+      "ratio": 20,
+      "OD_mm": 110,
+      "L_mm": 90,
+      "T_rated_Nm": 140,
+      "speed_rated_rpm": 11,
+      "mass_g": 2800,
+      "noise_dB": 58,
+      "sources": [
+        {
+          "url": "https://news.qq.com/rain/a/20260428A05JH400",
+          "kind": "forum",
+          "accessed": "2026-12-06",
+          "note": "NE时代 2026-04-28 Beijing Auto Show report (200 OK): FJM-S-11020-X OD 110 mm, ratio 20, rated 140 Nm, 11 rpm, height 90 mm, aluminum alloy shell 2.80 kg or PEEK shell 2.40 kg."
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "L_mm": 0,
+        "ratio": 0,
+        "T_rated_Nm": 0,
+        "speed_rated_rpm": 0,
+        "mass_g": 0,
+        "noise_dB": 0
+      },
+      "specs_extra": [
+        {
+          "key": "mass_g_peek_shell",
+          "value": 2400,
+          "unit": "g",
+          "basis": "PEEK lightweight housing option (2.40 kg vs 2.80 kg aluminum alloy)",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "FAW Beijing Auto Show series spec ±0.01°",
+          "src": 0
+        },
+        {
+          "key": "response_time_ms_max",
+          "value": 20,
+          "unit": "ms",
+          "basis": "FAW Beijing Auto Show series spec <20 ms",
+          "src": 0
+        },
+        {
+          "key": "coaxiality_mm_max",
+          "value": 0.03,
+          "unit": "mm",
+          "basis": "FAW Beijing Auto Show series spec <=0.03 mm",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "exhibit_prototype_no_buy_route",
+        "peak_torque_unpublished",
+        "L_mm_is_module_height_per_article",
+        "dual_housing_mass_Al_2800g_PEEK_2400g"
+      ],
+      "notes": "REV-1007 verification & completeness fill (L_mm=90 mm, mass_g=2800 g Al / 2400 g PEEK) from news.qq.com NE时代 full article."
+    },
+    {
+      "vendor": "Pangu Power",
+      "name": "PDS5K",
+      "gear": "planetary",
+      "integration": [
+        "driver"
+      ],
+      "OD_mm": 132,
+      "T_rated_Nm": 160,
+      "T_peak_Nm": 550,
+      "T_peak_duration_s": 10,
+      "mass_g": 2750,
+      "sources": [
+        {
+          "url": "https://www.pan-good.com/pressmedia/news/2025/1031/1984153424186445824.shtml",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "Official PanGood Power release (2025-10-31, upgraded PDS5K): axial-flux motor + planetary reducer (轴向磁通电机+行星减速器), total drive mass 2.75 kg, max motor OD Φ132 mm, overall thickness <80 mm, rated torque 160 N·m, peak torque 550 N·m at 100A@10S."
+        },
+        {
+          "url": "https://www.pan-good.com/pressmedia/news/2025/0530/1929791228061290496.shtml",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "Official PanGood Power release (2025-05-30, Zhangjiang debut): axial-flux motor + reducer + drive electronics, 2.8 kg, Φ130.9 × 109.3 mm, rated 156 N·m, peak 437 N·m."
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_peak_duration_s": 0,
+        "mass_g": 0
+      },
+      "specs_extra": [
+        {
+          "key": "L_mm_upper_bound_202510",
+          "value": 80,
+          "unit": "mm",
+          "basis": "2025-10-31 pan-good.com states overall thickness <80 mm (整体厚度不到80mm)",
+          "src": 0
+        },
+        {
+          "key": "OD_mm_202505_rev",
+          "value": 130.9,
+          "unit": "mm",
+          "basis": "2025-05-30 Zhangjiang debut assembly OD Φ130.9 mm",
+          "src": 1
+        },
+        {
+          "key": "L_mm_202505_rev",
+          "value": 109.3,
+          "unit": "mm",
+          "basis": "2025-05-30 Zhangjiang debut assembly thickness 109.3 mm",
+          "src": 1
+        },
+        {
+          "key": "mass_g_202505_rev",
+          "value": 2800,
+          "unit": "g",
+          "basis": "2025-05-30 Zhangjiang debut total assembly mass 2.8 kg",
+          "src": 1
+        },
+        {
+          "key": "T_rated_Nm_202505_rev",
+          "value": 156,
+          "unit": "Nm",
+          "basis": "2025-05-30 Zhangjiang debut rated torque 156 Nm",
+          "src": 1
+        },
+        {
+          "key": "T_peak_Nm_202505_rev",
+          "value": 437,
+          "unit": "Nm",
+          "basis": "2025-05-30 Zhangjiang debut peak torque 437 Nm",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "axial_flux",
+        "gear_planetary_per_pan_good_official",
+        "peak_basis_unknown",
+        "out_of_focus",
+        "claude_base_drop_has_gear_null"
+      ],
+      "notes": "Verified directly on pan-good.com (200 OK). Gear is planetary per PanGood 2025-10-31 official release (note base Claude drop had gear:null so build_actuators merge retains 'other' until base drop sets 'planetary'). HFB-0267: 550 Nm at 100A@10S does not specify start-stop vs instantaneous."
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-03",
+      "gear": "planetary",
+      "ratio": 9,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 48,
+      "OD_mm": 46,
+      "L_mm": 48.2,
+      "hollow": false,
+      "mass_g": 240,
+      "T_rated_Nm": 0.9,
+      "T_peak_Nm": 3,
+      "speed_rated_rpm": 444,
+      "speed_noload_rpm": 666,
+      "efficiency_pct": 58,
+      "backlash_arcmin": 15,
+      "I_rated_A": 1.5,
+      "I_peak_A": 4.5,
+      "I_basis": "unknown",
+      "Kt_out_NmA": 0.6,
+      "Kt_basis": "unknown",
+      "power_rated_W": 41.8,
+      "encoder_motor_bits": 14,
+      "encoder_out_bits": 14,
+      "comm": "CAN BUS / CAN FD",
+      "brake": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME ECO series manual V1 (2026-10-30, PDF p.1 / printed pp.03-04): full spec table and Ø46x48.2 mm installation drawing."
+        },
+        {
+          "url": "https://openelab.io/products/ecome-eco-10-joint-actuator",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "OpenELAB ECO-10 page (200 OK) carries identical 5-model Product Comparison table confirming ECO-03 48V, 9:1, 0.9/3 Nm, 444 rpm, 0.24 kg."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_noload_rpm": 0,
+        "efficiency_pct": 0,
+        "backlash_arcmin": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "Kt_out_NmA": 0,
+        "power_rated_W": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_A",
+          "value": 0.4,
+          "unit": "A",
+          "basis": "no-load current in ECOME manual p.1",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "ECOME manual p.1 Repeatability Accuracy <0.01°",
+          "src": 0
+        },
+        {
+          "key": "L_body_mm",
+          "value": 44.8,
+          "unit": "mm",
+          "basis": "ECOME manual p.1 drawing body length excluding rear cap (48.2 mm overall)",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "Kt_I_basis_unstated_in_ecome_pdf",
+        "openelab_eco03_page_blocked_429_403_price_unverified_directly",
+        "white_label_of_myactuator_rmd_x2_3"
+      ],
+      "notes": "Verified from official ECOME manual PDF (200 OK) + ECO-10 Product Comparison table. Insulation Class F, no holding brake, solid output flange (3x Ø4 mm pins). Product page openelab.io/products/ecome-eco-03-joint-actuator hit 429/403 Cloudflare challenge so $109 price was not directly fetched. Matches MyActuator RMD-X2-3."
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-10",
+      "gear": "planetary",
+      "ratio": 12.5,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 48,
+      "OD_mm": 55,
+      "L_mm": 55.5,
+      "hollow": false,
+      "mass_g": 330,
+      "T_rated_Nm": 4,
+      "T_peak_Nm": 10,
+      "T_backdrive_Nm": 0.8,
+      "speed_rated_rpm": 238,
+      "speed_noload_rpm": 317,
+      "efficiency_pct": 69.5,
+      "backlash_arcmin": 15,
+      "J_rotor_kgm2": 2.5e-05,
+      "I_rated_A": 7.8,
+      "I_peak_A": 19.5,
+      "I_basis": "unknown",
+      "Kt_out_NmA": 0.8,
+      "Kt_basis": "unknown",
+      "pole_pairs": 11,
+      "power_rated_W": 100,
+      "encoder_motor_bits": 17,
+      "encoder_out_bits": 18,
+      "comm": "CAN BUS / CAN FD",
+      "brake": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME ECO series manual V1 (2026-10-30, PDF p.2 / printed pp.05-06): full spec table and Ø55x55.5 mm drawing."
+        },
+        {
+          "url": "https://openelab.io/products/ecome-eco-10-joint-actuator",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "OpenELAB ECO-10 product page (200 OK, Shopify.country=DE, currency=EUR): displays EUR 121.75 (incl. VAT / excl. VAT, qty=1), Deep-groove ball bearing, Powder metallurgy gears, 18-48 V supply range."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_backdrive_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_noload_rpm": 0,
+        "efficiency_pct": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "Kt_out_NmA": 0,
+        "pole_pairs": 0,
+        "power_rated_W": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_A",
+          "value": 1,
+          "unit": "A",
+          "basis": "no-load current in ECOME manual p.2 & OpenELAB page",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "ECOME manual p.2 Repeatability Accuracy <0.01°",
+          "src": 0
+        },
+        {
+          "key": "price_eur_de_incl_vat",
+          "value": 121.75,
+          "unit": "EUR",
+          "basis": "openelab.io direct fetch (Shopify.country=DE, currency=EUR, qty=1, incl. VAT / duties handled)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "Kt_I_basis_unstated_in_ecome_pdf",
+        "openelab_direct_fetch_served_EUR_121_75_DE",
+        "white_label_of_myactuator_rmd_x4_10"
+      ],
+      "notes": "Verified from official ECOME manual PDF + openelab.io ECO-10 page (200 OK). OpenELAB page states Deep-groove ball bearing, Powder metallurgy gears, Insulation Class F. Identical specs & drawing to MyActuator RMD-X4-P12-10-E."
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-30",
+      "gear": "planetary",
+      "ratio": 36,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 24,
+      "voltage_min_V": 18,
+      "voltage_max_V": 48,
+      "OD_mm": 55,
+      "L_mm": 61,
+      "hollow": false,
+      "mass_g": 360,
+      "T_rated_Nm": 10.5,
+      "T_peak_Nm": 34,
+      "T_backdrive_Nm": 1.14,
+      "speed_rated_rpm": 83,
+      "speed_noload_rpm": 111,
+      "efficiency_pct": 63,
+      "backlash_arcmin": 15,
+      "I_rated_A": 6.1,
+      "I_peak_A": 21.5,
+      "I_basis": "unknown",
+      "Kt_out_NmA": 1.9,
+      "Kt_basis": "unknown",
+      "pole_pairs": 11,
+      "power_rated_W": 100,
+      "encoder_motor_bits": 17,
+      "encoder_out_bits": 18,
+      "comm": "CAN BUS / CAN FD",
+      "brake": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME ECO series manual V1 (2026-10-30, PDF p.3 / printed pp.07-08): full spec table and Ø55x61 mm drawing."
+        },
+        {
+          "url": "https://openelab.io/products/ecome-eco-30-joint-actuator",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "OpenELAB ECO-30 page (200 OK): displays EUR 195.25 (DE) and EUR 213.84 (Shopify.country=US with ?currency=USD; ~USD 229 at 1.071 USD/EUR), Unit price / per qty=1, 'Import customs clearance and VAT are fully handled by us', Four-point contact bearing, Gear hobbing and shaping."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "voltage_min_V": 1,
+        "voltage_max_V": 1,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_backdrive_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_noload_rpm": 0,
+        "efficiency_pct": 0,
+        "backlash_arcmin": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "Kt_out_NmA": 0,
+        "pole_pairs": 0,
+        "power_rated_W": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_A",
+          "value": 0.9,
+          "unit": "A",
+          "basis": "no-load current in ECOME manual p.3 & OpenELAB page",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "ECOME manual p.3 Repeatability Accuracy <0.01°",
+          "src": 0
+        },
+        {
+          "key": "L_body_mm",
+          "value": 58,
+          "unit": "mm",
+          "basis": "ECOME manual p.3 drawing step length 58 mm (61 mm overall)",
+          "src": 0
+        },
+        {
+          "key": "price_eur_us_market",
+          "value": 213.84,
+          "unit": "EUR",
+          "basis": "openelab.io direct fetch with Shopify.country=US & ?currency=USD (EUR 213.84, qty=1, import duties/VAT handled)",
+          "src": 1
+        },
+        {
+          "key": "price_eur_de_incl_vat",
+          "value": 195.25,
+          "unit": "EUR",
+          "basis": "openelab.io direct fetch default Shopify.country=DE (EUR 195.25 incl. VAT, qty=1)",
+          "src": 1
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "Kt_I_basis_unstated_in_ecome_pdf",
+        "currency_stated_on_page_EUR_213_84_US_195_25_DE",
+        "white_label_of_myactuator_rmd_x4_36"
+      ],
+      "notes": "Settles REV-1007 ECO-30 price flag: live openelab.io page explicitly states currency (EUR 213.84 US / EUR 195.25 DE, qty=1, import duties/VAT handled); snippet omitted currency symbol. Output bearing: Four-point contact bearing; Gear manufacturing: Gear hobbing and shaping. Identical drawing/specs to MyActuator RMD-X4-P36-36-E."
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-50",
+      "gear": "planetary",
+      "ratio": 19.61,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 48,
+      "OD_mm": 80,
+      "L_mm": 63.5,
+      "bore_mm": 8.6,
+      "hollow": true,
+      "mass_g": 780,
+      "T_rated_Nm": 20,
+      "T_peak_Nm": 50,
+      "T_backdrive_Nm": 1.6,
+      "speed_rated_rpm": 153,
+      "speed_noload_rpm": 176,
+      "efficiency_pct": 72.7,
+      "backlash_arcmin": 15,
+      "J_rotor_kgm2": 6.6e-05,
+      "I_rated_A": 9.5,
+      "I_peak_A": 29.1,
+      "I_basis": "unknown",
+      "Kt_out_NmA": 2.1,
+      "Kt_basis": "unknown",
+      "pole_pairs": 10,
+      "power_rated_W": 320,
+      "encoder_motor_bits": 17,
+      "encoder_out_bits": 19,
+      "comm": "CAN BUS / CAN FD",
+      "brake": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME ECO series manual V1 (2026-10-30, PDF p.4 / printed pp.09-10): full spec table and Ø80x63.5 mm through-hole Ø8.6 mm drawing."
+        },
+        {
+          "url": "https://openelab.io/products/ecome-eco-10-joint-actuator",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "OpenELAB ECO-10 page (200 OK) carries identical 5-model Product Comparison table confirming ECO-50 48V, 19.61:1, 20/50 Nm, 153 rpm, 0.78 kg."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_backdrive_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_noload_rpm": 0,
+        "efficiency_pct": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "Kt_out_NmA": 0,
+        "pole_pairs": 0,
+        "power_rated_W": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_A",
+          "value": 0.9,
+          "unit": "A",
+          "basis": "no-load current in ECOME manual p.4",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "ECOME manual p.4 Repeatability Accuracy <0.01°",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "Kt_I_basis_unstated_in_ecome_pdf",
+        "openelab_eco50_page_blocked_429_403_price_unverified_directly",
+        "white_label_of_myactuator_rmd_x6_50_l"
+      ],
+      "notes": "Verified from official ECOME manual PDF (200 OK) + ECO-10 Product Comparison table. Product page openelab.io/products/ecome-eco-50-joint-actuator hit 429/403 Cloudflare challenge so $329 price was not directly fetched. Matches MyActuator RMD-X6-P20-50-E-L (780 g, 63.5 mm, Ø8.6 bore)."
+    },
+    {
+      "vendor": "ECOME",
+      "name": "ECO-100",
+      "gear": "planetary",
+      "ratio": 19.61,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 48,
+      "OD_mm": 96,
+      "L_mm": 71,
+      "bore_mm": 12.6,
+      "hollow": true,
+      "mass_g": 1330,
+      "T_rated_Nm": 43,
+      "T_peak_Nm": 120,
+      "T_backdrive_Nm": 3.21,
+      "speed_rated_rpm": 127,
+      "speed_noload_rpm": 158,
+      "efficiency_pct": 79,
+      "backlash_arcmin": 15,
+      "J_rotor_kgm2": 0.00015,
+      "I_rated_A": 17.6,
+      "I_peak_A": 43.8,
+      "I_basis": "unknown",
+      "Kt_out_NmA": 2.4,
+      "Kt_basis": "unknown",
+      "pole_pairs": 10,
+      "power_rated_W": 574,
+      "encoder_motor_bits": 17,
+      "encoder_out_bits": 19,
+      "comm": "CAN BUS / CAN FD",
+      "brake": false,
+      "sources": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/ecome-eco-series-manual-en-cn.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "ECOME ECO series manual V1 (2026-10-30, PDF p.5 / printed pp.11-12): full spec table and Ø96x71 mm through-hole Ø12.6 mm drawing."
+        },
+        {
+          "url": "https://openelab.io/products/ecome-eco-10-joint-actuator",
+          "kind": "store",
+          "accessed": "2026-12-06",
+          "note": "OpenELAB ECO-10 page (200 OK) carries identical 5-model Product Comparison table confirming ECO-100 48V, 19.61:1, 43/120 Nm, 127 rpm, 1.33 kg."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "OD_mm": 0,
+        "L_mm": 0,
+        "bore_mm": 0,
+        "mass_g": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "T_backdrive_Nm": 0,
+        "speed_rated_rpm": 0,
+        "speed_noload_rpm": 0,
+        "efficiency_pct": 0,
+        "backlash_arcmin": 0,
+        "J_rotor_kgm2": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "Kt_out_NmA": 0,
+        "pole_pairs": 0,
+        "power_rated_W": 0,
+        "encoder_motor_bits": 0,
+        "encoder_out_bits": 0
+      },
+      "specs_extra": [
+        {
+          "key": "I_noload_A",
+          "value": 1.6,
+          "unit": "A",
+          "basis": "no-load current in ECOME manual p.5",
+          "src": 0
+        },
+        {
+          "key": "repeatability_deg",
+          "value": 0.01,
+          "unit": "deg",
+          "basis": "ECOME manual p.5 Repeatability Accuracy <0.01°",
+          "src": 0
+        }
+      ],
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "Kt_I_basis_unstated_in_ecome_pdf",
+        "openelab_eco100_page_blocked_429_403_price_unverified_directly",
+        "white_label_of_myactuator_rmd_x8_120"
+      ],
+      "notes": "Verified from official ECOME manual PDF (200 OK) + ECO-10 Product Comparison table. Product page openelab.io/products/ecome-eco-100-joint-actuator hit 429/403 Cloudflare challenge so $479 price was not directly fetched. Matches MyActuator RMD-X8-P20-120 / RMD-X8-P20-150-E-03."
+    },
+    {
+      "id": "myactuator_rmd_x2_3",
+      "vendor": "MyActuator",
+      "vendor_local": "脉塔智能",
+      "country": "CN",
+      "name": "RMD-X2-3",
+      "gear": "planetary",
+      "ratio": 9,
+      "integration": [
+        "driver",
+        "encoder_motor",
+        "encoder_output",
+        "can"
+      ],
+      "voltage_V": 48,
+      "T_rated_Nm": 0.9,
+      "T_peak_Nm": 3,
+      "speed_rated_rpm": 444,
+      "mass_g": 230,
+      "comm": "CAN",
+      "price_usd": null,
+      "buy": "rfq",
+      "motor_ref": {
+        "motor_id": null,
+        "how": "none",
+        "note": ""
+      },
+      "sources": [
+        {
+          "url": "https://mono.ipros.com/product/detail/2001678545/",
+          "kind": "datasheet",
+          "accessed": "2026-12-06",
+          "note": "Teika Machine (MyActuator JP master distributor) Ipros listing for RMD-X V4.1 series: X2-3 ratio 9, 48 V, rated 0.9 Nm, rated 444 rpm, peak 3 Nm, 0.23 kg."
+        },
+        {
+          "url": "https://finance.sina.com.cn/roll/2026-05-19/doc-inhymumi7455276.shtml",
+          "kind": "news",
+          "accessed": "2026-06-12",
+          "note": "Sina Finance (2026-05-19) confirms MyActuator Suzhou/Dongguan launched new planetary RMD-X2-3 / RMD-X4-10 targeting consumer price tiers."
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "voltage_V": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "speed_rated_rpm": 0,
+        "mass_g": 0
+      },
+      "flags": [
+        "peak_basis_unknown",
+        "peak_duration_unknown",
+        "ipros_price_band_10k_to_100k_jpy_series_wide"
+      ],
+      "notes": "MyActuator RMD-X2-3 planetary actuator (new RMD-X V4.1 consumer-tier model); shares exact electrical/kinematic spec with ECOME ECO-03 (0.24 kg vs 0.23 kg)."
+    }
+  ]
+}
