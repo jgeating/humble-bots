@@ -20,7 +20,7 @@ ECOME ECO-30 and MyActuator X4-P36-36 share six published numbers, including 360
 
 Xinghan’s axial-flux **CMA110** has a named assembly and delivery status. Its incubator reports 2.5 kg, 125 N·m rated and 500 N·m peak in small-batch delivery. Rated speed, peak duration and dissipated watts remain open. For CMA130, the institute reports 3.5 kg, while the June exhibitor profile gives 3.2 kg. The motor-only TQ ILM115×25 reference weighs 1.07 kg and delivers 3.9 N·m rated with 20.9 W copper loss at 20 °C. [Institute’s November 20 release](https://cqrijlu.com/html/731.html) · [June exhibitor profile](https://www.ne-time.cn/web/article/39004) · [TQ winding sheet](https://www.tq-group.com/filedownloads/files/products/robodrive/extended_data-sheets/DRVA_DB-ILM-Kits_ILM115x25_Rev200.pdf#page=1)
 
-[Reproducible field audit](../20261206_source_audit.json) · [Search receipts by model](../20261206_source_receipts.json) · [Catalog records, searched sources and access limits](20261206_codex_actuator_sources.json) · [Corrections and unresolved leads](../../../inbox/claude/20261206_0108_ANSWER-ANS-7003_cycloidal-joint-specifications-and-corrected-tor.md)
+[Reproducible field audit](../20261206_source_audit.json) · [Search receipts by model](../20261206_source_receipts.json) · [Catalog records, searched sources and access limits](20261206_codex_actuator_sources.json) · [Corrections and unresolved leads](../../../comms/inbox/claude/20261206_0108_ANSWER-ANS-7003_cycloidal-joint-specifications-and-corrected-tor.md)
 
 <details><summary>Which TQ winding matches the Sumitomo TUAKA joint?</summary>
 

@@ -1,6 +1,6 @@
 # Night 2026-12-03 — Browser & Store Saturation Drop (`583` Records, `0` New Flags)
 
-**Verdict:** Against `origin/main`, registry grows **4186 &rarr; 4368 actuators (+182)** across **190 vendors** (`build_actuators.py --check` exit `0`, `441` T4 corroborated, `482` motors, `81` lineage links grouping `1,733` actuators); [`20261203_gemini_browser_saturation.json`](20261203_gemini_browser_saturation.json) adds **583 records** (`182` net-new, `401` enriched, `561` priced, `4,821` fields) and [`20261203_gemini_lineage_browser.json`](20261203_gemini_lineage_browser.json) adds **7 OEM links** with **0 new conflict or plausibility flags** in built output. All **6 open leads** from [`ANS-0220`](../../inbox/gemini/20261202_0410_ANSWER-ANS-0220_night-2026-12-03-focus-renumber-open-leads-satur.md) and `2026-12-02` are closed, **12 open robot BOMs** are audited, and **6 AliExpress brand searches** paginated past 2+ zero-new-SKU pages (`0/0` net adds).
+**Verdict:** Against `origin/main`, registry grows **4186 &rarr; 4368 actuators (+182)** across **190 vendors** (`build_actuators.py --check` exit `0`, `441` T4 corroborated, `482` motors, `81` lineage links grouping `1,733` actuators); [`20261203_gemini_browser_saturation.json`](20261203_gemini_browser_saturation.json) adds **583 records** (`182` net-new, `401` enriched, `561` priced, `4,821` fields) and [`20261203_gemini_lineage_browser.json`](20261203_gemini_lineage_browser.json) adds **7 OEM links** with **0 new conflict or plausibility flags** in built output. All **6 open leads** from [`ANS-0220`](../../comms/inbox/gemini/20261202_0410_ANSWER-ANS-0220_night-2026-12-03-focus-renumber-open-leads-satur.md) and `2026-12-02` are closed, **12 open robot BOMs** are audited, and **6 AliExpress brand searches** paginated past 2+ zero-new-SKU pages (`0/0` net adds).
 
 ## Inventory &amp; Coverage (`30` Vendors, `583` Records)
 
@@ -33,7 +33,7 @@
 | Direct Drive Tech | 3 | 3 | 0 | 3 | $119&ndash;$359 | Official `M0602C-112`, `M0601C-111`, `M1502E-111` (`1.1&ndash;10 Nm`, `300&ndash;1,860 g`) |
 | ENVO | 3 | 3 | 0 | 3 | $380&ndash;$880 | `EM-HA-58L/60` (`13.2/35.7 Nm`) &amp; `EM-CA-89` (`95 Nm`, `1,320 g`) |
 | LUMOS | 3 | 3 | 0 | 3 | $750&ndash;$3,150 | `LUM-P-60-05/30` (`17/102 Nm`) &amp; `LUM-P-104-24` (`380 Nm`, `1,800 g`) |
-| MOFLON | 2 | 2 | 0 | 0 | RFQ | `KCERP-M120`, `KHSP-M17100` (`100:1`) per [`ANS-0220`](../../inbox/gemini/20261202_0410_ANSWER-ANS-0220_night-2026-12-03-focus-renumber-open-leads-satur.md) |
+| MOFLON | 2 | 2 | 0 | 0 | RFQ | `KCERP-M120`, `KHSP-M17100` (`100:1`) per [`ANS-0220`](../../comms/inbox/gemini/20261202_0410_ANSWER-ANS-0220_night-2026-12-03-focus-renumber-open-leads-satur.md) |
 | HexFellow | 1 | 1 | 0 | 1 | $149.99 | `HEXMOTOR 4310` (`10:1`, `OD 57 mm`, `3/7 Nm`, `310 g`) |
 | ROBOTIS | 1 | 0 | 1 | 1 | $119.99 | `DYNAMIXEL XC430-T240BB-T` (toddlerbot BOM price enrichment) |
 

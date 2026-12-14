@@ -4,7 +4,7 @@ Companion notes for [`20261126_gemini_cycloid_strain_wave.json`](20261126_gemini
 
 ## Coverage & Conversion Rates
 
-- **Records:** **53 total** (**18** matched updates/enrichments to [`registry.json`](../../../claude/benchmark/actuators/data/registry.json) + **35** net-new models)
+- **Records:** **53 total** (**18** matched comms/updates/enrichments to [`registry.json`](../../../claude/benchmark/actuators/data/registry.json) + **35** net-new models)
 - **Origin mix:** **37 / 53 (69.8%) Chinese** makers & marketplaces (`SigGear`, `DAMIAO`, `HighTorque`, `Ti5 Robot`, `ZeroErr`, `MyActuator`, `VEICHI`, `Leadshine`, `JUXIE Intelligent`); **9 / 53** Korean (`HIGEN RNM`, `Neuromeka`, `ROBOTIS`); **7 / 53** Japanese / Harmonic Drive (`ASPINA`, `Oriental Motor`, `Kondo Kagaku`, `Harmonic Drive Systems`, `Harmonic Drive LLC`)
 - **Gear mix:** `strain_wave`: 29 · `planetary`: 11 · `cycloid`: 10 · `spur`: 2 · `other`: 1 (`Oriental Motor DGM60R-AZAK` hollow rotary)
 - **Pricing coverage:** **28 / 53** records with observed single-unit pricing
