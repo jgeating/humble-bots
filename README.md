@@ -16,6 +16,8 @@ Projects that use these libraries live in their own repositories and refer to th
 
 ## Libraries
 
+Browse them online: **https://jgeating.github.io/humble-bots/** (rebuilt from `libraries/` on every push to `main`). Locally:
+
 ```bash
 python3 -m http.server -d libraries 8000      # then open http://localhost:8000/explorer/ (actuators), /arms/explorer/, /extrusions/explorer/
 python3 libraries/common/new_library.py grippers --title "robot grippers" --rows grippers
