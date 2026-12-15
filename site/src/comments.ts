@@ -8,6 +8,6 @@ export const COMMENTS = {
 };
 
 /** Released pages get a Comments tab (placeholders do not); the thread belongs to the page, not a tab. */
-export function withComments<T extends { soon?: boolean }>(tabs: T[]): (T | { slug: string; title: string; comments: true })[] {
-  return COMMENTS.enabled && !tabs[0]?.soon ? [...tabs, { slug: 'comments', title: 'Comments', comments: true as const }] : tabs;
+export function withComments<T extends { soon?: boolean }>(tabs: T[], bare = false): (T | { slug: string; title: string; comments: true })[] {
+  return COMMENTS.enabled && !bare && !tabs[0]?.soon ? [...tabs, { slug: 'comments', title: 'Comments', comments: true as const }] : tabs;
 }
