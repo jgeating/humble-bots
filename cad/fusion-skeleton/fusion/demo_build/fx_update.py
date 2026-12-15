@@ -192,7 +192,7 @@ def get_latest_safe(name, wait_s=45, save=False):
 def replate(lid="L2"):
     """Rebuild a link part's plates in place (same file, so assemblies keep their reference)."""
     import fx_arm as A
-    from fx import material
+    from fx import colour, material
     doc, des = _open(f"{lid} {A.LINKS[lid]}")
     root = des.rootComponent
     for e in list(root.features.extrudeFeatures):     # agent features first, so nothing hangs on the old geometry
@@ -208,6 +208,7 @@ def replate(lid="L2"):
         ok.append(fc)
     body.name = f"{A.LINKS[lid]} plate"
     body.material = material("Aluminum 6061")
+    colour(des, body, "link plate")
     doc.save("plates rebuilt: own centre points constrained to the projected ones")
     print(json.dumps({"doc": doc.name, "constrained": ok, "plate": _bbox(body)}))
     doc.close(False)
@@ -273,7 +274,7 @@ def regenerate_part(lid="L2"):
     """Clear the part's own timeline, take a FRESH Derive of the saved skeleton (a new Derive always reads the latest
     version), rerun the plate recipe, save. Same file, so every assembly keeps its reference."""
     import fx_arm as A
-    from fx import material
+    from fx import colour, material
     doc, des = _open(f"{lid} {A.LINKS[lid]}")
     root = des.rootComponent
     tl = des.timeline
@@ -287,6 +288,7 @@ def regenerate_part(lid="L2"):
         ok.append(fc)
     body.name = f"{A.LINKS[lid]} plate"
     body.material = material("Aluminum 6061")
+    colour(des, body, "link plate")
     for s in root.sketches:
         if not s.name.startswith(f"{lid} plate"):
             s.isLightBulbOn = False
@@ -314,13 +316,14 @@ def extents(name, prefixes=("L2", "L3")):
 
 
 @keep_active
-def picture(name, path, view="front", w=1600, h=900):
-    """Wireframe picture of a saved document (shaded captures can come back black). Opens the document visibly,
+def picture(name, path, view="front", w=1600, h=900, shaded=False):
+    """Picture of a saved document: wireframe, or shaded (needs the fx.colour paints; metal appearances draw black). Opens the document visibly,
     shoots it, closes it unsaved; the owner's active document comes back through keep_active."""
     doc, des = _open(name)
     doc.activate()
     vp = app().activeViewport
-    vp.visualStyle = adsk.core.VisualStyles.WireframeWithHiddenEdgesVisualStyle
+    vs = adsk.core.VisualStyles
+    vp.visualStyle = vs.ShadedWithVisibleEdgesOnlyVisualStyle if shaded else vs.WireframeWithHiddenEdgesVisualStyle
     cam = vp.camera
     cam.cameraType = adsk.core.CameraTypes.OrthographicCameraType
     eye = {"front": (0, -1, 0), "top": (0, 0, 1), "iso": (1, -1, 1)}[view]
@@ -356,3 +359,24 @@ def interference(name):
                      "cm3": round(r.interferenceBody.volume, 4)})
     print(json.dumps({"doc": name, "bodies": bodies.count, "interferences": hits}))
     doc.close(False)
+
+
+@keep_active
+def recolour():
+    """Role colours (fx.colour) on every body of the parts and actuator placeholders, saved as a new version.
+    Assemblies show them after their references are updated (fx_update.get_latest_safe)."""
+    import fx_arm as A
+    from fx import ACT, colour
+    names = [f"{lid} {A.LINKS[lid]}" for lid in A.LINKS] + [f"{t} (bought, placeholder)" for t in ACT]
+    out = {}
+    for n in names:
+        doc, des = _open(n)
+        done = []
+        for b in des.rootComponent.bRepBodies:
+            role = "link plate" if "plate" in b.name else ("actuator housing" if b.name == "Housing" else "output flange")
+            colour(des, b, role)
+            done.append(f"{b.name}: {role}")
+        doc.save("role colours: light, self-lit paint (metal appearances drew black)")
+        out[n] = done
+        doc.close(False)
+    print(json.dumps(out))

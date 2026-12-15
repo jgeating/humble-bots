@@ -52,6 +52,36 @@ def appearance(des, name):
     return des.appearances.addByCopy(src, name)
 
 
+# Display colours by role: light, non-metal, self-lit paints. On this Mac the viewport lighting is near black
+# (2707.1.23, 2026-12-15): metal appearances (Aluminum - Satin, Steel - Satin) draw by reflecting that environment and
+# come out black, and a plain light paint comes out dark slate. A little emission, tinted with the same colour, makes
+# the role colour read with shading kept. Display only: mass comes from body.material. Never black.
+ROLE_RGB = {
+    "link plate": (120, 175, 235),        # light blue
+    "actuator housing": (245, 165, 70),   # orange
+    "output flange": (130, 205, 110),     # light green
+}
+PAINT_BASE = "Paint - Enamel Glossy (Black)"   # an opaque (non-metal) library appearance; its look is reset below
+GLOW_CD_M2 = 300.0
+
+
+def colour(des, body, role):
+    """Give body the design's paint for its role (made once per design from an opaque library paint)."""
+    name = f"fsk {role}"
+    a = des.appearances.itemByName(name)
+    if a is None:
+        a = des.appearances.addByCopy(appearance(des, PAINT_BASE), name)
+        c = adsk.core.Color.create(*ROLE_RGB[role], 255)
+        props = a.appearanceProperties
+        props.itemById("opaque_albedo").value = c
+        props.itemById("surface_roughness").value = 0.8
+        props.itemById("opaque_emission").value = True
+        props.itemById("opaque_luminance").value = GLOW_CD_M2
+        props.itemById("opaque_luminance_modifier").value = c
+    body.appearance = a
+    return a
+
+
 def frames():
     with open(os.path.join(HERE, "arm3_frames.json")) as f:
         return json.load(f)

@@ -4,6 +4,10 @@ A test of the method on the demo arm `examples/arm3_coincident.yaml`. In this va
 
 ![The demo arm in Fusion, wireframe](../../docs/arm3c_fusion.png)
 
+![The demo arm in Fusion, shaded](../../docs/arm3c_shaded.png)
+
+Colours: link plates light blue, actuator housings orange, actuator output flanges light green (`fx.colour`). They are light, self-lit paints, because metal appearances drew black on this setup; `fx_update.recolour()` applies them to the existing parts.
+
 | Document | What it is |
 |---|---|
 | `ACT50 Mount Skeleton`, `ACT50 Output Skeleton` (and ACT40) | Standard actuator skeletons: a face plane and a bolt pattern each, no bodies |

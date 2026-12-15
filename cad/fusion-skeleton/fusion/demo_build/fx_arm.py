@@ -7,7 +7,7 @@ import os
 import adsk.core
 import adsk.fusion
 
-from fx import (ACT, CM, HERE, VI, app, appearance, dim_diameter, find_file, finish, keep_active, material, new_doc, pt)
+from fx import (ACT, CM, HERE, VI, app, appearance, colour, dim_diameter, find_file, finish, keep_active, material, new_doc, pt)
 
 
 # ---------- step 3: link skeletons (layout sketch, frame triads, actuator interface holders) ----------
@@ -301,8 +301,7 @@ def dress_actuators():
         des = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
         for b in des.rootComponent.bRepBodies:
             b.material = material("Steel")
-            if b.name == "Housing":
-                b.appearance = appearance(des, "Paint - Enamel Glossy (Black)")
+            colour(des, b, "actuator housing" if b.name == "Housing" else "output flange")
         out[t] = [b.name for b in des.rootComponent.bRepBodies]
         doc.save("materials")
         doc.close(False)
@@ -333,6 +332,7 @@ def link_part(lid):
         ok.append(fc)
     body.name = f"{LINKS[lid]} plate"
     body.material = material("Aluminum 6061")
+    colour(des, body, "link plate")
     for o in root.allOccurrences:          # derived skeleton stays in the part, hidden
         o.isLightBulbOn = False
     for s in root.sketches:
