@@ -1,10 +1,17 @@
 ---
-import Base from '../layouts/Base.astro';
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
 import PostList from '../components/PostList.astro';
-import { posts } from '../posts';
-const all = await posts();
+import { SECTIONS, url } from '../nav';
+import { posts } from '../lib/posts';
+const recent = (await posts()).slice(0, 3);
 ---
-<Base>
-  <h1>Recent Posts</h1>
-  <PostList items={all} />
-</Base>
+<Shell heading="Humble Bots">
+  <p class="lede">Robot hardware built by one person and a few AI agents. Open part libraries, the methods and tools behind them, and notes along the way.</p>
+  <h2 class="h-label">Sections</h2>
+  <ul class="cards">
+    {SECTIONS.map((s) => <li><a class="card" href={url(s.slug + '/')}><span class="t"><Icon name={s.icon} />{s.title}</span><span class="d">{s.blurb}</span></a></li>)}
+  </ul>
+  <h2 class="h-label">Latest posts</h2>
+  <PostList items={recent} />
+</Shell>

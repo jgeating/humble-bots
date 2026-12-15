@@ -1,13 +1,14 @@
 ---
-import { url } from '../site';
-import { short } from '../posts';
+import { url } from '../nav';
+import { day } from '../lib/posts';
 const { items } = Astro.props;
 ---
 <ul class="posts">
   {items.map((p: any) => (
     <li>
-      <time datetime={p.data.date.toISOString()}>{short(p.data.date)}</time>
-      <span><a href={url(`blog/${p.id}/`)}>{p.data.title}</a>{p.data.draft && <span class="draft">draft</span>}</span>
+      <span class="m">{day(p.data.date)}{p.data.draft && ' · draft'}</span>{p.data.tags.map((t: string) => <a class="tag" href={url(`blog/category/${t}/`)}>{t}</a>)}<br />
+      <a class="t" href={url(`blog/${p.id}/`)}>{p.data.title}</a>
+      <p class="d">{p.data.description}</p>
     </li>
   ))}
 </ul>
