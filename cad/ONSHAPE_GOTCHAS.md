@@ -65,3 +65,14 @@ Traps on the way:
 - **Escape on a fresh dimension's value box keeps the dimension** (with its drawn value); delete or undo it. Delete with the dimension's text selected, never a nearby constraint icon, or a constraint goes instead.
 - **A revolve needs no axis line in the sketch:** pick a mate connector (from the feature list) as the Revolve axis; its z axis is used.
 - **The browser window can change size mid-session;** re-take a screenshot before trusting stored coordinates.
+
+## Frames, folders and visibility (2026-12-15, 7-DOF skeleton)
+
+- **Built-in visibility toggles** (Help › Keyboard shortcuts, customizable): `p` planes, `shift+h` sketches, `k` mate connectors, `shift+p` hide all construction. A FeatureScript feature cannot change what the view shows, so these are the toggle.
+- **`shift+n` renames the selection;** `z` / `shift+z` zoom out / in, which works where mouse-wheel zoom barely moves.
+- **Feature-list folders:** click the first feature, shift-click the last, right-click › Add selection to folder, type the name, Return. Folders do not carry through a Derived (its items arrive flat).
+- **Mate connector on a sketch vertex** comes in world-aligned (z = +Z). From there one Move rotation sets the axis: about X −90° gives +Y, about Y +90° gives +X.
+- **Picking a sketch vertex that already has a connector on it picks the connector.** Hide that connector (eye icon) while the dialog is open.
+- **A connector placed on another connector** (On entity, origin = a connector from the feature list) has Owner entity unticked by default. Tick it and pick a sketch curve, or the connector will not derive.
+- **Base mate connector between coincident connectors:** the view pick takes either one, and Select other (backtick) lists only the vertex, not the connectors. Check which one was picked by reading the next joint's local position after accepting. Avoid the problem by giving coincident frames distinct owners, or by picking in a zoomed view on an axis arrow.
+- **Context-menu Rename sits about 21 px below the right-click point,** so a run of renames can be clicked by coordinate.
