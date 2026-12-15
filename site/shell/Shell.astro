@@ -47,7 +47,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       </div>
     )}
     {embed
-      ? <iframe class="embed" src={embed} title={heading ?? title} loading="eager"></iframe>
+      ? <div class="embed-wrap"><div class="hb-loading" role="status"><span class="hb-spin"></span>Loading…</div>
+          <iframe class="embed" src={embed} title={heading ?? title} loading="eager"
+            onload="this.previousElementSibling?.remove()"></iframe></div>
       : <div class="content"><slot /></div>}
   </main>
   <script is:inline>

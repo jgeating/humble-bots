@@ -6,14 +6,15 @@
 <link rel="stylesheet" href="scatter.css">
 <link rel="stylesheet" href="mobile.css">
 <div class="app">
-<header><h1>Humble Bots <span>closed profiles with corner bores</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<header><h1>Humble Bots <span>closed profiles with corner bores</span></h1><nav id="tabs"><a href="#gallery" data-t="gallery">Gallery</a><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
 <details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's own CAD file or fully dimensioned drawing, transcribed by one agent and re-derived by another. Nothing is idealised or estimated. Until a profile has one, only its published dimensions are plotted, and the mass and stiffness views stay empty. Gemini and ChatGPT are finding and checking the maker drawings.</p></details>
 <details><summary>Today's takeaway</summary><p>Every profile found so far is quote-only from Chinese extruders (500 kg minimum); no shop sells ISO 15552 barrel profile by the metre with a card. Outer sizes from unlabelled table columns (SI/SU, CHF, CP95) are flagged doubtful and not drawn.</p></details></div></main>
-<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+<div class="card" id="v-gallery" hidden></div><div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
+<script>if (!location.hash) history.replaceState(null, "", "#gallery"); // the gallery is the first view</script>
 <script>
 "use strict";
 const C = (k) => (r) => r.calc && r.calc[k];
@@ -73,3 +74,74 @@ window.CFG = {
 </script>
 <script src="scatter.js"></script>
 <script src="mobile.js"></script>
+<style>
+#v-gallery { overflow: auto; padding: 12px 14px }
+.gbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; color: var(--muted) }
+.gbar b { color: var(--ink) } .gbar .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
+.gbar .seg button { border: 0; border-radius: 0; padding: 5px 12px; background: none; color: var(--muted); cursor: pointer; font: inherit }
+.gbar .seg button.on { background: var(--accent); color: #fff } .gbar .chip { cursor: pointer }
+.gbar input { padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; min-width: 180px }
+.ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px }
+.gc { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); text-align: left; font: inherit; font-size: 12px; line-height: 1.35; cursor: pointer }
+.gc:hover { border-color: var(--accent) }
+.gc .pic { height: 150px; display: grid; place-items: center; background: #fff; border-radius: 7px; overflow: hidden }
+.gc .pic img, .gc .pic svg { max-width: 100%; max-height: 146px; width: auto; height: auto; object-fit: contain; display: block }
+.gc .pic.none { background: var(--soft); color: var(--muted); font-size: 11.5px; text-align: center; padding: 10px }
+.gc .k { font-size: 10.5px; color: var(--muted) } .gc span { color: var(--muted) } .gc .n { color: var(--accent); font-weight: 600 }
+#gdlg { max-width: min(560px, 94vw); max-height: 86vh; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 14px 16px }
+#gdlg::backdrop { background: rgb(0 0 0 / .45) } #gdlg .x { float: right; cursor: pointer }
+</style>
+<dialog id="gdlg"></dialog>
+<script>
+"use strict";
+// Gallery: every profile's picture in a scrolling grid. Family = one card per cross-section type (a maker's
+// series, all sizes); All = every size. The exact to-scale section is shown when there is one, else the
+// supplier's picture, labelled. Profiles without either sort last.
+(() => {
+  const G = { rows: [], mode: "fam", fam: null, q: "" }, el = document.getElementById("v-gallery");
+  const pic = (r) => r.svg_markup ? { html: r.svg_markup, k: "exact section, to scale" }
+    : ph(r) ? { html: `<img loading="lazy" src="${ph(r).src}" alt="">`, k: ph(r).label } : null;
+  const size = (r) => `${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)}`;
+  const rank = (r) => (r.svg_markup ? 0 : ph(r) ? 1 : 2);
+  function show() {
+    const on = location.hash === "#gallery";
+    el.hidden = !on; if (!on) return;
+    document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === "gallery"));
+    ["v-chart", "v-table", "v-sources"].forEach((id) => (document.getElementById(id).hidden = true));
+    draw();
+  }
+  function draw() {
+    if (!G.rows.length) { el.innerHTML = '<p class="gbar">Loading profiles…</p>'; return; }
+    const q = G.q.toLowerCase();
+    let rs = G.rows.filter((r) => (!G.fam || CFG.family(r) === G.fam) && (!q || `${r.supplier} ${r.part_number || ""} ${r.name || ""} ${CFG.family(r)}`.toLowerCase().includes(q)));
+    rs.sort((a, b) => rank(a) - rank(b) || CFG.family(a).localeCompare(CFG.family(b)) || (a.outer_w_mm || 0) - (b.outer_w_mm || 0));
+    const fams = G.mode === "fam" && !G.fam, by = new Map();
+    if (fams) rs.forEach((r) => { const k = CFG.family(r); by.has(k) ? by.get(k).push(r) : by.set(k, [r]); });
+    const items = fams ? [...by.values()].map((g) => g.slice().sort((a, b) => rank(a) - rank(b))) : rs.map((r) => [r]);
+    const withPic = items.filter((g) => pic(g[0])).length;
+    el.innerHTML = `<div class="gbar"><span class="seg"><button data-m="fam" class="${fams ? "on" : ""}">Family</button><button data-m="all" class="${fams ? "" : "on"}">All</button></span>
+      <b>${fams ? items.length + " cross-section types" : items.length + " profiles"}</b><span>${withPic} with a picture</span>
+      ${G.fam ? `<button class="chip" data-fx>${E(G.fam)} ✕</button>` : ""}
+      <input type="search" placeholder="Search maker or model" value="${E(G.q)}"></div>
+      <div class="ggrid">${items.map((g, i) => { const r = g[0], p = pic(r);
+        const sizes = [...new Set(g.map((x) => n(x.outer_w_mm)))];
+        return `<button class="gc" data-i="${i}" title="${p ? E(p.k) : "no picture yet"}"><div class="pic${p ? "" : " none"}">${p ? p.html : "No exact drawing or supplier picture yet"}</div>
+          <b>${fams ? E(CFG.family(r)) : `${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}`}</b>
+          ${fams ? `<span>${g.length} size${g.length > 1 ? "s" : ""}: ${sizes.slice(0, 8).join(", ")}${sizes.length > 8 ? "…" : ""} mm</span><span class="n">See all ${g.length} ›</span>`
+                 : `<span>${size(r)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span><span>${r.price_usd_m ? "$" + n(r.price_usd_m) + "/m" : "no price"} · ${E(CFG.buy(r).route)}</span>`}
+          ${p ? `<span class="k">${E(p.k)}</span>` : ""}</button>`; }).join("")}</div>`;
+    el.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { G.mode = b.dataset.m; G.fam = null; draw(); }));
+    el.querySelector("[data-fx]") && (el.querySelector("[data-fx]").onclick = () => { G.fam = null; G.mode = "fam"; draw(); });
+    const inp = el.querySelector("input"); inp.oninput = () => { G.q = inp.value; const pos = inp.selectionStart; draw(); const i2 = el.querySelector("input"); i2.focus(); i2.setSelectionRange(pos, pos); };
+    el.querySelectorAll(".gc").forEach((b) => (b.onclick = () => {
+      const g = items[+b.dataset.i];
+      if (fams) { G.fam = CFG.family(g[0]); el.scrollTop = 0; draw(); return; }
+      const d = document.getElementById("gdlg"); d.innerHTML = `<button class="x" aria-label="Close">✕</button>${CFG.detail(g[0])}`;
+      d.querySelector(".x").onclick = () => d.close(); d.onclick = (e) => e.target === d && d.close(); d.showModal();
+    }));
+  }
+  Promise.all([fetch(CFG.data).then((r) => r.json()), TH || fetch("thumbs.json").then((r) => r.json()).then((t) => (TH = TH || t))])
+    .then(([d]) => { G.rows = d[CFG.rows] || []; draw(); }).catch(() => (el.innerHTML = '<p class="gbar">Could not load the profiles.</p>'));
+  window.addEventListener("hashchange", show); show();
+})();
+</script>

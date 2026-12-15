@@ -1,0 +1,184 @@
+{
+  "note": "How the builder ranks vendors for the owner. Edit the numbers, rebuild, and the page re-sorts. Overall score = best category + specialist + role + reach + evidence + buyability - penalties, clamped to 0..100. Inside one category the page ranks by that category's own score (cat_score), so a shop that merely also stocks the part does not outrank a specialist. Every vendor carries its 'why'.",
+  "home": [
+    "US"
+  ],
+  "near": [
+    "CA"
+  ],
+  "export_hubs": [
+    "CN",
+    "HK",
+    "TW"
+  ],
+  "focus": [
+    {
+      "id": "extrusion_profile",
+      "label": "Closed aluminium profile"
+    },
+    {
+      "id": "fan",
+      "label": "Cooling fans"
+    },
+    {
+      "id": "actuator",
+      "label": "Joint actuators"
+    },
+    {
+      "id": "motor",
+      "label": "Motors"
+    },
+    {
+      "id": "gearbox",
+      "label": "Gearboxes"
+    },
+    {
+      "id": "motor_driver",
+      "label": "Motor drivers"
+    },
+    {
+      "id": "encoder",
+      "label": "Encoders"
+    }
+  ],
+  "category": {
+    "extrusion_profile": 40,
+    "fan": 40,
+    "actuator": 40,
+    "motor": 32,
+    "gearbox": 32,
+    "motor_driver": 32,
+    "encoder": 28,
+    "linear_motion": 22,
+    "force_torque": 22,
+    "arm": 20,
+    "servo": 18,
+    "gripper": 16,
+    "sensor": 16,
+    "power_transmission": 16,
+    "thermal": 16,
+    "battery": 14,
+    "power": 12,
+    "compute": 12,
+    "vision": 12,
+    "lidar": 12,
+    "fab_service": 12,
+    "connectors": 10,
+    "hardware": 10,
+    "raw_material": 10,
+    "robot_platform": 8,
+    "electronics": 6,
+    "extrusion_tslot": 4
+  },
+  "role": {
+    "maker": 20,
+    "robot_reseller": 14,
+    "distributor": 8,
+    "marketplace": 6,
+    "unknown": 8
+  },
+  "reach": {
+    "note": "Makers are worth knowing wherever they are. A pure reseller only matters if the owner can buy from it: at home, nearby, or an export hub that ships worldwide.",
+    "maker": 5,
+    "reseller_home": 10,
+    "reseller_near": 6,
+    "reseller_export_hub": 4,
+    "reseller_unknown_country": -5,
+    "reseller_elsewhere": -25
+  },
+  "evidence": {
+    "note": "checked_ok counts only toward the category that was checked (extrusions so far)",
+    "checked_ok": 10,
+    "has_website": 4,
+    "found_by_2_searches": 3,
+    "found_by_3_searches": 6,
+    "in_a_parts_library": 4,
+    "library_10_plus_records": 4,
+    "max": 20
+  },
+  "buyability": {
+    "sells_by_card": 6,
+    "drawings_public": 4
+  },
+  "penalty": {
+    "lead": 15,
+    "unsourced": 10,
+    "unreachable_from_cloud": 3,
+    "role_unknown": 0
+  },
+  "owner": {
+    "keep": 30
+  },
+  "hidden_status": [
+    "dead",
+    "not_extrusion",
+    "drop"
+  ],
+  "specialist": {
+    "note": "fewer categories = more of a specialist in each",
+    "up_to_2_categories": 12,
+    "up_to_4_categories": 6
+  },
+  "extrusion_scope": {
+    "note": "owner 2026-12-15: closed profile with corner bores is the target; T-slot is out. Multiplies the extrusion_profile weight by what the stage-2 check found.",
+    "in_scope": 1.0,
+    "custom_die": 0.7,
+    "not_checked": 0.55,
+    "out_of_scope": 0.25,
+    "in_scope_types": [
+      "cylinder_barrel",
+      "tie_rod_corner_hole",
+      "linear_module_profile"
+    ]
+  },
+  "shop": {
+    "note": "Shops, suppliers and marketplaces are ranked by how useful they are as a place to buy, not by how specialised they are: breadth of the range, whether the owner can buy from them, how often independent searches found them, and whether an individual can check out by card.",
+    "range": {
+      "robot_shop": [
+        "actuator",
+        "servo",
+        "motor",
+        "motor_driver",
+        "sensor",
+        "encoder",
+        "lidar",
+        "vision",
+        "compute",
+        "robot_platform",
+        "arm",
+        "gripper",
+        "force_torque",
+        "battery"
+      ],
+      "supplier": [
+        "extrusion_profile",
+        "fan",
+        "thermal",
+        "motor",
+        "gearbox",
+        "linear_motion",
+        "power_transmission",
+        "hardware",
+        "raw_material",
+        "encoder",
+        "connectors",
+        "power",
+        "sensor"
+      ]
+    },
+    "per_category": 4,
+    "range_max": 32,
+    "reach": {
+      "home": 25,
+      "near": 15,
+      "export_hub": 8,
+      "unknown": 0,
+      "elsewhere": -10
+    },
+    "found_by_2": 8,
+    "found_by_3": 15,
+    "website": 5,
+    "in_library": 5,
+    "card_checkout": 10
+  }
+}

@@ -35,5 +35,30 @@
     }
     apply();
   });
+  // Loading indicator for the explorers and other embedded pages: a "Loading…" veil from first paint
+  // until the page has loaded and every fetch it started while loading has finished (their data files
+  // are megabytes). Requests made later, such as a detail opened on click, do not bring it back.
+  let pending = 0, done = false, veil = null;
+  const _fetch = window.fetch && window.fetch.bind(window);
+  if (_fetch) window.fetch = (...a) => {
+    if (done) return _fetch(...a);
+    pending++; const end = () => { pending--; check(); };
+    return _fetch(...a).then((r) => { const c = r.clone(); c.arrayBuffer().then(end, end); return r; }, (e) => { end(); throw e; });
+  };
+  const check = () => {
+    if (done || pending > 0 || document.readyState !== 'complete') return;
+    done = true; // two frames, so the page has drawn what the data built
+    requestAnimationFrame(() => requestAnimationFrame(() => { veil && veil.remove(); try { parent !== window && parent.postMessage({ hb: 'ready' }, location.origin); } catch {} }));
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('sidebar')) { done = true; return; } // a page of the site itself
+    veil = document.createElement('div'); veil.className = 'hb-loading'; veil.setAttribute('role', 'status');
+    veil.innerHTML = '<span class="hb-spin"></span>Loading…';
+    const st = document.createElement('style');
+    st.textContent = LOADER_CSS; document.head.append(st); document.body.append(veil);
+    if (!done) setTimeout(() => { if (!done) { done = true; veil.remove(); } }, 20000); // never stuck
+  });
+  window.addEventListener('load', check);
+  const LOADER_CSS = '.hb-loading{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;gap:10px;background:Canvas;color:GrayText;font:500 14px/1 system-ui,sans-serif}.hb-spin{width:18px;height:18px;border-radius:50%;border:2px solid rgb(128 128 128/.3);border-top-color:#14a596;animation:hb-spin .8s linear infinite}@keyframes hb-spin{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.hb-spin{animation-duration:2.4s}}';
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';
 })();
