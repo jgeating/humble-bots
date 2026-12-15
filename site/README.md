@@ -26,21 +26,6 @@ npm run build                  # dist/ = site + libraries/ copied to dist/librar
 | `src/styles/global.css` | the one stylesheet (light and dark) |
 | `scripts/copy-libraries.mjs` | copies the explorers in and adds the theme switch |
 
-## Custom domain
+## Domain
 
-Until a domain is set, the site lives at `https://jgeating.github.io/humble-bots/`. To move it to `humble-bots.com` (unregistered as of 2026-12-15):
-
-1. **Buy the domain** at an at-cost registrar (Cloudflare Registrar or Porkbun). Turn on WHOIS privacy and auto-renew.
-2. **Verify it with GitHub first** (stops anyone else's Pages from claiming it): GitHub → your *account* Settings → Pages → Add a domain. Add the `TXT` record it shows.
-3. **DNS records** at the registrar (if Cloudflare, set them to *DNS only*, grey cloud):
-
-   | Type | Name | Value |
-   |---|---|---|
-   | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records) |
-   | AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
-   | CNAME | `www` | `jgeating.github.io` |
-
-4. **Repo** Settings → Pages → Custom domain: `humble-bots.com`, Save, then tick *Enforce HTTPS* once the certificate is issued (minutes to an hour).
-5. **Re-run** the `pages` workflow (Actions → pages → Run workflow). `configure-pages` now reports the new origin and an empty base path, so every link moves to the domain root. No `CNAME` file is needed with Actions-based Pages.
-
-Old `jgeating.github.io/humble-bots/...` links redirect to the domain automatically.
+Live at **https://humble-bots.com** since 2026-12-15. Registered at Cloudflare (DNS there, every record *DNS only*: four `A` and four `AAAA` on `@` to GitHub Pages, `www` CNAME to `jgeating.github.io`, and the `_github-pages-challenge-jgeating` TXT that keeps the domain verified on the GitHub account; leave that one in place). Repo Settings → Pages has the custom domain with HTTPS enforced. Old `jgeating.github.io/humble-bots/...` links redirect to the domain.
