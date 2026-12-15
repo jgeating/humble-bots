@@ -1,13 +1,17 @@
 // Comments for humble-bots.com, on Cloudflare's free tier (Workers, D1, Turnstile) with Resend for email.
 //
-//   POST /submit        anyone, no login: name (optional), body, email (optional, only for reply notices)
+//   POST /submit        anyone, no login: name (optional), body, email (optional, only for reply notices).
+//                       Posts at once unless the filter (filter.js) flags it; then it waits for the owner.
+//                       The owner gets an email for every comment either way.
 //   GET  /comments      approved comments of one page: ?page=/path/
-//   GET  /moderate      the owner's link from the notice email: shows the comment, Approve / Reject
-//   POST /moderate      applies the decision; an approved reply emails the parent's author if they asked
+//   GET  /moderate      the owner's link from that email: shows the comment, Approve / Remove
+//   POST /moderate      applies the decision; a newly shown reply emails the parent's author if they asked
 //   GET|POST /unsubscribe   stop reply emails to an address
 //
 // Links in emails only ever open a page with a button: mail scanners follow links, so a GET never changes
 // anything. Every link is signed with SIGNING_SECRET, so only the emails' recipients can act on them.
+
+import { holdReason } from './filter.js';
 
 const MAX_BODY = 5000, MAX_NAME = 60, MAX_EMAIL = 200, PER_IP_10MIN = 5;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -54,16 +58,19 @@ async function submit(req, env) {
     if (!p) return json({ error: 'The comment you are replying to is gone.' }, 400);
   }
 
-  const id = 'c' + randomId(10);
-  await env.DB.prepare('INSERT INTO comments (id, page, parent, name, body, email, created, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(id, page, parent, name, body, email || null, now, ipHash).run();
+  const id = 'c' + randomId(10), held = holdReason(name, body);
+  const status = held ? 'pending' : 'approved';
+  await env.DB.prepare('INSERT INTO comments (id, page, parent, name, body, email, status, created, decided, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, page, parent, name, body, email || null, status, now, held ? null : now, ipHash).run();
+  if (!held && parent) await notifyParent(env, { id, page, parent, name, body, email: email || null });
 
   const link = `${env.SELF}/moderate?id=${id}&sig=${await hmac(env, 'mod:' + id)}`;
-  await sendMail(env, env.OWNER_EMAIL, `New comment on ${page}`, [
+  await sendMail(env, env.OWNER_EMAIL, held ? `Held for you: comment on ${page} (${held})` : `New comment on ${page}`, [
     `${name || 'Anonymous'}${email ? ` <${email}> (wants reply emails)` : ''} wrote on ${env.SITE}${page}${parent ? ` in reply to ${parent}` : ''}:`,
-    '', body, '', `Approve or reject: ${link}`,
+    '', body, '',
+    held ? `Held because of ${held}. It is not shown until you approve it: ${link}` : `It is live. Remove it: ${link}`,
   ].join('\n'));
-  return json({ ok: true });
+  return json({ ok: true, shown: !held });
 }
 
 async function list(url, env) {
@@ -86,16 +93,17 @@ async function moderate(req, url, env) {
   const quote = `<blockquote><b>${esc(c.name || 'Anonymous')}</b>${c.email ? ` &lt;${esc(c.email)}&gt;` : ''}<br>${esc(c.body).replace(/\n/g, '<br>')}</blockquote>`;
 
   if (req.method === 'POST') {
-    const action = f.action === 'approve' ? 'approved' : f.action === 'reject' ? 'rejected' : null;
+    const action = f.action === 'approve' ? 'approved' : f.action === 'remove' ? 'rejected' : null;
     if (!action) return page('?', '<p>Unknown action.</p>', 400);
     const was = c.status;
     await env.DB.prepare('UPDATE comments SET status = ?, decided = ? WHERE id = ?').bind(action, Math.floor(Date.now() / 1000), id).run();
     if (action === 'approved' && was !== 'approved' && c.parent) await notifyParent(env, c);
-    return page(action === 'approved' ? 'Approved' : 'Rejected',
-      `<p>${action === 'approved' ? 'Approved. It is live on' : 'Rejected. It will not appear on'} ${where}.</p>${quote}`);
+    return page(action === 'approved' ? 'Approved' : 'Removed',
+      `<p>${action === 'approved' ? 'Approved. It is live on' : 'Removed. It no longer appears on'} ${where}.</p>${quote}`);
   }
   const buttons = (a, label) => `<form method="post"><input type="hidden" name="id" value="${esc(id)}"><input type="hidden" name="sig" value="${esc(f.sig)}"><input type="hidden" name="action" value="${a}"><button class="${a}">${label}</button></form>`;
-  return page('Moderate comment', `<p>On ${where}${c.parent ? ' (a reply)' : ''}. Status: <b>${esc(c.status)}</b>.</p>${quote}<div class="row">${buttons('approve', 'Approve')}${buttons('reject', 'Reject')}</div>`);
+  const state = { approved: 'live', pending: 'held, not shown', rejected: 'removed' }[c.status] || c.status;
+  return page('Comment', `<p>On ${where}${c.parent ? ' (a reply)' : ''}. Now: <b>${esc(state)}</b>.</p>${quote}<div class="row">${c.status !== 'approved' ? buttons('approve', 'Approve') : ''}${c.status !== 'rejected' ? buttons('remove', 'Remove') : ''}</div>`);
 }
 
 async function notifyParent(env, c) {
@@ -133,9 +141,11 @@ async function readBody(req) {
 async function turnstileOk(env, token, ip) {
   if (!token) return false;
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST', body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip }),
+    method: 'POST', body: new URLSearchParams({ secret: String(env.TURNSTILE_SECRET || "").trim(), response: token, remoteip: ip }),
   });
-  return (await r.json()).success === true;
+  const out = await r.json();
+  if (!out.success) console.warn('turnstile failed', JSON.stringify(out['error-codes']), out.hostname || '');
+  return out.success === true;
 }
 
 async function sendMail(env, to, subject, text) {
