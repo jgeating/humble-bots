@@ -7,7 +7,10 @@ const { s } = Astro.props;
 ---
 <Shell title={s.title} section={s.slug} heading={s.title}>
   <p class="lede">{s.blurb}</p>
-  <ul class="cards">
-    {s.pages.map((p) => <li><a class="card" href={pageUrl(s.slug, p.slug)}><span class="t">{p.title}</span><span class="d">{p.blurb}</span></a></li>)}
-  </ul>
+  {[...new Set(s.pages.map((p) => p.group))].map((g) => <>
+    {g && <h2 class="h-label">{g}</h2>}
+    <ul class="cards">
+      {s.pages.filter((p) => p.group === g).map((p) => <li><a class="card" href={pageUrl(s.slug, p.slug)}><span class="t">{p.title}</span><span class="d">{p.blurb}</span></a></li>)}
+    </ul>
+  </>)}
 </Shell>

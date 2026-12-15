@@ -24,6 +24,13 @@ export default defineConfig({
     '/extrusions/explorer': at('/libraries/extrusions/'),
     '/categories': at('/blog/'),
     '/categories/[tag]': at('/blog/category/[tag]'),
+    // pages renamed or withdrawn on 2026-12-15
+    '/workflows/pcba': at('/workflows/ecad/'),
+    '/workflows/pcba/process': at('/workflows/ecad/process/'),
+    '/workflows/pcba/starter': at('/workflows/ecad/starter/'),
+    '/workflows/pcba/agent-guide': at('/workflows/ecad/agent-guide/'),
+    '/workflows/agentic-cad': at('/workflows/mcad/'),
+    '/projects/a0': at('/projects/'),
   },
   integrations: [mdx(), sitemap()],
   markdown: {

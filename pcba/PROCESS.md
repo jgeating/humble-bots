@@ -1,6 +1,6 @@
 # How we make PCBAs
 
-One owner, three AI agents (Claude, Gemini, ChatGPT), KiCad 9, JLCPCB. Four boards so far. Page: [`index.html`](index.html).
+One owner, three AI agents (Claude, Gemini, ChatGPT), KiCad 9, JLCPCB. Three boards so far. Page: [`index.html`](index.html).
 
 ## Two loops, four phases
 
@@ -59,7 +59,6 @@ Facts by evidence tier: [`tools/pcba/JLCPCB_MANUFACTURABILITY.md`](../tools/pcba
 | Lamp knob rev E: STM32G431 + AS5047P, 4 layers, 49 parts | Ordered 10 Oct, shipped 17 Oct, no JLC questions | Debug TX/RX crossed; polyfuse at its limit | [Review viewer](hubs/knob-review.html) |
 | Penny RCB3-CR: STM32H723 + ESP32-C6, 6 layers, 283 parts | Ordered 15 Nov ($518 for 5), shipped 27 Nov | TVS breaking down at 56 V regen; 32 V fuse on 50 V; 13+ wrong LCSC numbers | [Overview](hubs/rcb3-overview.html), [open items](hubs/rcb3-open-items.html), [owner review](hubs/rcb3-owner-review.html), [full review](hubs/rcb3-full-review.html) |
 | Penny PMB: 12S–14S, 80 A power board, 4 layers | Stopped by blind review | 7 blockers: E-stop defeated by backfeed, outputs reversed, resistors 9–12× over rating | [Review hub](hubs/pmb.html) |
-| A0 stator coil board: generated copper, 7 variants | Quoted only | Tooth-hole fit tighter than routing tolerance | [Review hub](hubs/a0.html) |
 
 Bring-up is the open gap: both ordered boards have shipped, and no bench results are recorded yet.
 

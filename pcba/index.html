@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How we make PCBAs</title>
-<meta name="description" content="How one owner and three AI agents take circuit boards from requirements to a JLCPCB order: a persistent owner-facing hub and agent review that grows in rigor and cost, with the four boards built so far.">
+<meta name="description" content="How one owner and three AI agents take circuit boards from requirements to a JLCPCB order: a persistent owner-facing hub and agent review that grows in rigor and cost, with the three boards built so far.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -253,7 +253,7 @@ const P=[
   blocks:['Brief','Outline, keep-outs','Decisions','Open questions'],tower:['datasheets','pin-map check'],h:70,
   gate:'Owner agrees the brief.',cost:'Minutes, one agent.',
   lessons:[['Parse polarity, don\u2019t remember it','Our notes had XT30 pin 1 positive; the footprint says negative.'],['No part numbers from memory','Fake MPN suffixes, a TVS that doesn\u2019t exist, a 32 V fuse on 56 V.']],
-  ex:[['knob-bottom','A decision in the brief: the encoder side carries only the encoder, on the knob’s axis.'],['a0-v1','Board class priced before layout: the coil board went to 16 vendors as 7 stack-ups.']]},
+  ex:[['knob-bottom','A decision in the brief: the encoder side carries only the encoder, on the knob’s axis.']]},
  {n:'Concept',full:'Concept development',hs:'Schematic, layers, 3D every check-in; owner comments',as:'Author + checker + planted faults + one critic',
   hub:['Every check-in shows pictures, not a summary.','Owner comments; each becomes a decision or a change.'],
   ag:['Intent as code: every pin’s net with its datasheet page.','Schematic and board generated, never hand-edited.','Checker on every change; planted faults prove it.'],
@@ -298,14 +298,7 @@ const B=[
   facts:[['Board','4 layers, 2 oz outer, 115 × 100 mm'],['Power','XT90 in, 80 A fuse, LM5069 hot-swap, 8× XT60 + 2× XT30 out'],['Safety','Two-stage precharge, E-stop, 140 W regen clamp'],['Sims','padne copper FEM'],['Status','Not ordered']],
   ph:['12S–14S envelope, 80 A, E-stop.','Generated schematic and board, author’s checks.','Declared release candidate, then a fresh blind review, 27 Oct.','Stopped: no order.'],
   caught:['E-stop and master switch defeated by a backfeed path.','Outputs wired with reversed polarity.','Braking resistors 9–12× over rating; precharge with no timeout.'],
-  shot:'hub-pmb',hub:'Snapshot of its review folder: the verdict, the seven blockers, copper sims.',links:[['Review hub','hubs/pmb.html']]},
- {id:'a0',name:'A0 stator coil board',st:'Quoted only',c:'var(--fab)',thumb:'a0-v1',
-  one:'Copper-only coil board for an axial-flux motor. Four to six stack to make one stator.',
-  imgs:[['a0-v1','Variant V1: 12 coils on the teeth, bolt notches, stack pads'],['a0-zoom','Winding check: odd layers in, even layers out, same sense']],
-  facts:[['Board','Ø64 / Ø26 mm annulus, 12 internal cut-outs'],['Variants','V1–V7: 4–8 layers, 1–4 oz'],['Parts','None: generated copper only'],['Checks','DRC, winding sense per layer'],['Vendors','16-vendor capability matrix'],['Status','Quote requests; not ordered']],
-  ph:['Motor geometry sets the coil board.','Board generated from the motor model, all 7 variants at once.','Critic checks of winding sense and hole positions.','Quote request to vendors, one Gerber set per variant.'],
-  caught:['Inside corners drawn sharp; routers deliver 0.4–0.5 mm.','Tooth-hole fit (0.05 mm a side) tighter than routing tolerance.','V7’s inner via pad shorts the first turn.'],
-  shot:'hub-a0',hub:'Snapshot of its quote package: variants, who can build each, what the checks found.',links:[['Review hub','hubs/a0.html']]}
+  shot:'hub-pmb',hub:'Snapshot of its review folder: the verdict, the seven blockers, copper sims.',links:[['Review hub','hubs/pmb.html']]}
 ];
 
 const $=s=>document.querySelector(s);
