@@ -119,3 +119,11 @@ Traps on the way:
 - **Overlapping end points:** a line started on a projected end point can land 0.01 mm off it. Right-click the spot › Select other… picks one vertex; reopen Select other and shift-click the second, then `i`.
 - **A view shortcut typed while a dialog field has focus goes into the field** (`shift+7` put "7" into Extrude's end type). Click empty canvas first.
 - **Revolve axis:** pick the derived Output connector in the feature list (works while hidden).
+
+## Re-owning many coincident connectors (2026-12-15)
+
+- **Several owner points on one vertex:** Select other lists only visible entities, and the pick prefers whichever owner point is shown. Type the connector's name in the feature-list filter box: the filtered list shows its connector row and its owner sketch row together. Right-click the owner row › Show, then right-click again › Hide other sketches, so that owner's point is the only pickable one. Then edit the connector, clear the owner field, and click the vertex. Check that the field reads "Point of <name> owner" before accepting.
+- **The filter list shifts by one row** when the match is the first or last row of a folder (no "..." row above or below it). Check row positions before clicking a fixed spot.
+- **A point placed while the layout sketch is hidden is not constrained,** and later owner points snap to it instead of the layout vertex. Keep the layout visible while placing owner points, and check each owner sketch's dependencies.
+- **Re-picking a Derived's source sketches keeps its Base mate connector,** including the choice between coincident connectors. In the picker the sketches are sorted by name: a plain click replaces the selection, cmd-click adds. Scroll the list to reach later names.
+- **Checking a frame in a link Part Studio:** select one derived connector in the feature list; the bottom-right readout shows its point (X, Y, Z). With two selected it shows the distance between them.
