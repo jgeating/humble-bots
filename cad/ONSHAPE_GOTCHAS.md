@@ -156,3 +156,18 @@ Traps on the way:
 - **A dimension's placing click can fail** with "A dimension cannot be created between these items" when it lands on derived geometry. Also check the circle edge you pick is not on top of a derived circle of nearly the same size.
 - **Don't name features with `shift+n` plus typing:** if the name box does not open, the letters run as shortcuts (planes, high-quality view, visibility). Use right-click › Rename. In this list the Rename item sits about 19 px below the click point.
 - **Assembly mates on part-owned connectors:** expand each instance in the list and click the connector rows. Insert puts each Part Studio at its own origin. A revolute between two copies of the same skeleton frame can still solve with the axis reversed. Measure a known distance (face to face) and use the flip button in the mate if it is wrong.
+
+## STEP import and Update from a script model (2026-12-15)
+
+- **Import without the file picker:** the page has hidden file inputs. Setting a file on the first one (the agent's `file_upload`) opens the Import dialog directly.
+  - **Combine to a single Part Studio** gives one tab, with one part per STEP solid, named from the STEP labels.
+  - Each part keeps its own coordinates, so parts built in their own link frames all overlap at the origin. That is fine.
+- **The uploaded file is kept** as a STEP element in an auto-made **CAD Imports** folder (tab manager).
+  - Right-click it › **Update...** replaces the file, and everything downstream rebuilds: the Import feature, the Derives that picked its parts, and assemblies.
+  - Update opens the browser's file chooser through the *second* hidden file input; set the file there.
+  - Check the round trip with Mass properties against the script's volume; it matched to 0.2 mm³.
+- **A Part Studio holding parts is offered in other Derived pickers.** So the import studio can feed each link studio, one part per Derive.
+- **The tab manager panel shifts the whole layout.** Close it (× at its top right) before using fixed click positions.
+- **Sketches used by a feature hide themselves.** To extrude a second set of regions from the same sketch, show it first. Pick from a view where the sketch is in front of the part: a sketch on the base plane needs the Bottom view (`shift+6`), or the pick takes the part face.
+- **The sketch origin cannot be picked while the Origin is hidden.** The click goes through to whatever is behind it (a bore) and the dimension fails. Show the Origin while dimensioning to it.
+- **A Hole feature puts its counterbore on the start face,** the plane of the points. For a counterbore on the far side, sketch the counterbore and through-hole circles on the far face (snapped to the derived hole centres, then a sketch circular pattern), and cut them with two Extrude › Remove features.
