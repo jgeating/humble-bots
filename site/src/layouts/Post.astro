@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import { url } from '../site';
+import { long } from '../posts';
+const { title, description, date, tags = [] } = Astro.props;
+const d = new Date(date);
+---
+<Base title={title} description={description}>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta"><time datetime={d.toISOString()}>{long(d)}</time>{tags.map((t: string) => <a href={url(`categories/${t}/`)}>{t}</a>)}</p>
+    <slot />
+  </article>
+  <p class="back"><a href={url('/')}>← All posts</a></p>
+</Base>

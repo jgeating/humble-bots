@@ -4,10 +4,12 @@ Open libraries and workflows for building robot hardware with a small team of AI
 
 | Folder | What it holds |
 |---|---|
+| [`site/`](site/) | The website: blog, about, and the library explorers, built with Astro and deployed to GitHub Pages. |
 | [`libraries/`](libraries/) | Benchmark libraries of bought parts: robot joint actuators and motors, robot arms, aluminium extrusions. Each one has a schema, a builder, review notes and an explorer page. [`libraries/common/`](libraries/common/) holds the shared pipeline and a template for starting a new library. |
 | [`knowledge/`](knowledge/) | Executable first principles: small models with tests (electromagnetics, geometry, PCB assembly lint). |
 | [`benchmarks/`](benchmarks/) | Problems with known answers, used to check agents and solvers. |
 | [`cad/`](cad/) | Agentic CAD in Autodesk Fusion: the skeleton method, the CAD agent's role and setup, Fusion gotchas, the robot-skeleton tool, CAD reviewer agents and a session-start skill. |
+| [`pcba/`](pcba/) | How we design and make circuit boards with agents: design intent as code, generated KiCad, seeded-fault checks, calibrated blind review, BOM/CPL lint, JLCPCB ordering. Page: [`pcba/index.html`](pcba/index.html). |
 | [`tools/`](tools/) | CAD (Onshape, build123d), PCB (JLCPCB manufacturability, KiCad), a simulation-workstation CLI (`tools/sim/`), and small utilities. |
 | [`agents/`](agents/) | Shared agent rules, skills (screw modeling, magnetic FEA, single truth, lockstep, crosscheck). |
 | [`protocol/`](protocol/) | How several agents work through one git repository: worktrees, evidence tiers, a claims register, a typed inbox, blind replication, merge checks. |
@@ -17,7 +19,7 @@ Projects that use these libraries live in their own repositories and refer to th
 
 ## Libraries
 
-Browse them online: **https://jgeating.github.io/humble-bots/** (rebuilt from `libraries/` on every push to `main`). Locally:
+Browse them online: **https://jgeating.github.io/humble-bots/libraries/** (the site in [`site/`](site/) rebuilds from `libraries/` on every push to `main`). Locally:
 
 ```bash
 python3 -m http.server -d libraries 8000      # then open http://localhost:8000/explorer/ (actuators), /arms/explorer/, /extrusions/explorer/

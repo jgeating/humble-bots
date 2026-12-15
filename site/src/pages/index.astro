@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { posts } from '../posts';
+const all = await posts();
+---
+<Base>
+  <h1>Recent Posts</h1>
+  <PostList items={all} />
+</Base>
