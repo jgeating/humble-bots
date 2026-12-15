@@ -127,3 +127,12 @@ Traps on the way:
 - **A point placed while the layout sketch is hidden is not constrained,** and later owner points snap to it instead of the layout vertex. Keep the layout visible while placing owner points, and check each owner sketch's dependencies.
 - **Re-picking a Derived's source sketches keeps its Base mate connector,** including the choice between coincident connectors. In the picker the sketches are sorted by name: a plain click replaces the selection, cmd-click adds. Scroll the list to reach later names.
 - **Checking a frame in a link Part Studio:** select one derived connector in the feature list; the bottom-right readout shows its point (X, Y, Z). With two selected it shows the distance between them.
+
+## Pulling an actuator skeleton from another document (2026-12-15)
+
+- **Cross-document Derived needs a version.** In the Derived picker › Other documents › search the name. A document with no version shows "Create a version in …", which makes one without opening that document.
+- **One Derived per source per Part Studio.** A second Derived of the same Part Studio and configuration fails: "Creating multiple Derived features from the same source and configuration is not allowed." To place one actuator at two frames, use one Derived and add both connectors to Locations. That also brings every selected sketch to both places.
+- **A Part Studio holding only a Derived is not listed in other pickers,** so it cannot act as a relay for a subset of another document's sketches.
+- **Placement Base mate connector + Locations:** after choosing Base mate connector, the Locations field is already active, so a click on a connector in the view adds a location, not the base. The base defaults to a source connector. Check the result by selecting derived connectors in the list and reading the bottom-right Point readout.
+- **The picker list jumps after the first click** (the other Part Studios collapse). Take a screenshot before cmd-clicking more rows.
+- **Telling apart connectors 0.2 mm apart:** draw a throwaway circle about 1 mm across at the spot (its centre snaps to the connector), accept, then right-click the sketch › Zoom to selection; delete the sketch afterwards. Mouse-wheel zoom is far too slow for this.
