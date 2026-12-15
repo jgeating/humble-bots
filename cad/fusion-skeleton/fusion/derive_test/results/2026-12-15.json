@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "fusion": "2707.1.23",
+  "route": "local Fusion MCP (127.0.0.1:27182), Python port of derive_params_test.ts, run step by step",
+  "fusion_folder": "<project> / zz fskel derive test <stamp> (throwaway documents: M master params, A derives M, B derives A, Mc control master, Ac control derives Mc)",
+  "verdicts": {
+    "api_can_derive_params": true,
+    "favourite_user_param_reaches_A": "yes, renamed a -> a_Ref (DerivedParameter)",
+    "non_favourite_stays_out": true,
+    "favourite_sketch_dim_reaches_A": "yes, d_sk -> d_sk_Ref",
+    "derived_param_drives_sketch_in_A": "yes, 'a_Ref * 2' = 20 mm",
+    "derived_param_read_only": "yes ('parameter is read only'); can be starred",
+    "two_levels_reach_B": "yes, starred a_Ref -> a_Ref_Ref; a user param 'a' in A also arrives in B as a_Ref (name collision risk)",
+    "triad_move_flows_to_A": "yes, after getLatestVersion + computeAll",
+    "param_change_flows_to_A": "NO: after save M, getLatestVersion, computeAll, save, close and reopen A, every derived param keeps its creation-time value. Clean control (Mc/Ac, params untouched downstream) shows the same.",
+    "fresh_derive_reads_current_values": true,
+    "favourites_toggle_off_on": "params with dependants stay as frozen orphans; re-enabling adds new <name>_Ref1 with current values",
+    "joint_origin_derivable": "no: a Derive of a JointOrigin builds a healthy feature but no joint origin appears"
+  },
+  "not_tested": "the UI 'Get Latest' button (no computer-use access this session); it may refresh params where the API does not"
+}

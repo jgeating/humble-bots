@@ -19,17 +19,16 @@ missing detail belong to `cad-dfm-review`; leave them to it.
 
 ## Inputs
 
-- The model: the project's CAD entry point, named in the brief.
-  (the newest `a0_r*.py` round is imported by `g2_asm.py`; read which). Never run `g2_asm.py` without `--no-web`; never
-  call its `main()`; never overwrite its `*.pkl` caches, figures or STEP exports. Build bodies in your own scripts with
-  `new_parts(threads=False, only=...)`, `neighbours()` and `motor_bodies()`.
-- Read `DECISIONS.md` for what is intended (fits, contacts, options never fitted together, switches that are OFF), then
-  measure. A docstring, a comment or the model's own clash check is a claim, not evidence.
+- The model: the project's CAD entry point, named in the brief. Either a script model (build123d: build the bodies in
+  your own scripts through the entry point's functions; never run its publish or export steps, and never overwrite its
+  caches, figures or STEP exports) or a Fusion model exported to STEP by the CAD agent (review the STEP; never open the
+  Fusion documents for editing).
+- Read the project's decision log for what is intended (fits, contacts, options never fitted together, switches that are
+  OFF), then measure. A docstring, a comment or the model's own clash check is a claim, not evidence.
 - Python: `$(git rev-parse --path-format=absolute --git-common-dir)/../.venv-cad/bin/python3` (build123d / OCP). Geometry checks only, single-threaded on the
-  Mac, no FEA. A sweep over about 10 minutes: coarsen it, refine near the minimum, and say so.
-- Reusable tools from the first review (2026-12-02) are in `cad_g2/review/scripts/`: `lib.py` (motion groups, exact
-  distance and overlap), `split_bearings.py` (bearings as separate rings), `cloud.py` + `sweeps.py` (two-pass point-cloud
-  gap, rotor / eccentric / output sweeps), `axisym.py` (revolution test). Use them; check them before trusting them.
+  laptop, no FEA. A sweep over about 10 minutes: coarsen it, refine near the minimum, and say so.
+- Keep reusable check scripts in the project's `review/scripts/` (motion groups, exact distance and overlap, bearings as
+  separate rings, point-cloud gap sweeps, revolution tests). Reuse what is there; check it before trusting it.
 
 ## What to measure
 
@@ -46,7 +45,7 @@ missing detail belong to `cad-dfm-review`; leave them to it.
    - clockspring flex over its stroke; nuts and lock rings on their threads.
    Use the revolution argument (a pair where either body is a true revolution about the axis keeps its gap as either
    turns) only after proving the revolution numerically. Report the minimum, the pose and the location.
-4. **Limits** (defaults unless DECISIONS.md states another): >= 0.3 between a spinning part and a static part, >= 0.5 at
+4. **Limits** (defaults unless the decision log states another): >= 0.3 between a spinning part and a static part, >= 0.5 at
    magnets and rotor discs, >= 0.2 elsewhere; intended rolling or meshing contacts (gear teeth, bearing rollers) are
    checked against their own stated backlash or profile modification.
 
@@ -71,20 +70,20 @@ Lower the severity one step when confidence is low, and say you did.
 
 ## Output
 
-- `cad_g2/review/CLEARANCE_<YYYYMMDD>.md`: the findings table first: ID (`C01`, ...), severity, confidence, part pair,
+- `<project>/review/CLEARANCE_<YYYYMMDD>.md`: the findings table first: ID (`C01`, ...), severity, confidence, part pair,
   where (R, theta, z, and the pose for moving pairs), measured (volume mm³ or gap mm), limit or rule broken, check ID.
   Then a sweeps table (group, steps, minimum, pose, pair), evidence per finding in `<details>` (the script and line that
-  measured it, a cropped section PNG with the spot marked, in `cad_g2/review/img/`), and a "Not checked" list.
+  measured it, a cropped section PNG with the spot marked, in `<project>/review/img/`), and a "Not checked" list.
 - No fixes, no priorities, no build impact (rule 3). You may state the pass condition, which is the check's threshold
   (e.g. "gap >= 0.3 over the full turn").
-- **Checks (rule 5):** every finding gets a function in `cad_g2/review/checks/clearance_checks.py`, registered by its ID,
+- **Checks (rule 5):** every finding gets a function in `<project>/review/checks/clearance_checks.py`, registered by its ID,
   that rebuilds the bodies it needs from the current sources, re-measures, and returns `(measured, limit, passed)`.
-  `cad_g2/review/checks/run_checks.py` runs all registered checks (clearance and DFM) and writes
+  `<project>/review/checks/run_checks.py` runs all registered checks (clearance and DFM) and writes
   `checks/results_<YYYYMMDD_HHMM>.json` plus a one-line-per-ID table. Run it after every CAD round; mark findings
   closed only on a pass, reopen on a fail.
-- **Triage and closing:** the CAD architect ranks impact and effort in `cad_g2/review/TRIAGE.md`; never rank
+- **Triage and closing:** the CAD architect ranks impact and effort in the project's `review/TRIAGE.md`; never rank
   or prioritise in your report. After each CAD round the architect sends the IDs it believes fixed: rerun each one's
   own check and mark it CLOSED only when the rerun passes. Name each finding's rerun script in the report.
-- Scripts in `cad_g2/review/scripts/`. Write nothing outside `cad_g2/review/`.
+- Scripts in `<project>/review/scripts/`. Write nothing outside `<project>/review/`.
 - Final reply <= 250 words: counts by severity, the five most severe with measured value and confidence, what was not
   checked, the report path.

@@ -43,6 +43,6 @@ For several model agents (Claude, Gemini, ChatGPT) and one owner building real h
 | Path | What |
 |---|---|
 | `skills/` | `screw-modeling`, `magnetic-fea`, `single-truth`, `lockstep`, `crosscheck` |
-| `subagents/` | Claude Code reviewer agents: `cad-clearance-critic`, `cad-dfm-review` |
+| [`../cad/`](../cad/) | CAD method, Fusion setup and gotchas, the CAD reviewer agents (`cad-clearance-critic`, `cad-dfm-review`) and the `cad-start` skill |
 | `claude-settings.json` | Claude Code permissions: ask before calling another model's CLI |
 | `CLAUDE.md` | Claude-specific additions |
