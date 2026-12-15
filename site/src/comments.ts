@@ -1,0 +1,13 @@
+// Comments (owner, 2026-12-15): anyone, no login, moderated by email. Service: ../comments/.
+// Shown under blog posts and as a "Comments" tab on released pages, once `enabled` is true.
+// COMMENTS_ENDPOINT / COMMENTS_SITEKEY override for local testing (wrangler dev + Turnstile test key).
+export const COMMENTS = {
+  enabled: false || !!process.env.COMMENTS_ENDPOINT,
+  endpoint: process.env.COMMENTS_ENDPOINT || 'https://comments.humble-bots.com',
+  sitekey: process.env.COMMENTS_SITEKEY || 'SET_AFTER_TURNSTILE_WIDGET_IS_CREATED',
+};
+
+/** Released pages get a Comments tab (placeholders do not); the thread belongs to the page, not a tab. */
+export function withComments<T extends { soon?: boolean }>(tabs: T[]): (T | { slug: string; title: string; comments: true })[] {
+  return COMMENTS.enabled && !tabs[0]?.soon ? [...tabs, { slug: 'comments', title: 'Comments', comments: true as const }] : tabs;
+}

@@ -1,0 +1,106 @@
+---
+// Comments under a page: anyone can write, no login; the owner approves each one by email before it
+// shows. Talks to the comments service (humble-bots/comments). Replies thread one level deep.
+interface Props { endpoint: string; sitekey: string; page: string }
+const { endpoint, sitekey, page } = Astro.props;
+---
+<section class="comments" data-endpoint={endpoint} data-sitekey={sitekey} data-page={page} id="comments">
+  <h2>Comments</h2>
+  <div class="c-list"><p class="muted">Loading comments…</p></div>
+  <form class="c-form" novalidate>
+    <h3 class="c-title">Leave a comment</h3>
+    <p class="c-replying" hidden>Replying to <b></b> · <button type="button" class="linklike c-cancel">cancel</button></p>
+    <label><span class="lbl">Name <span class="muted">(optional)</span></span><input name="name" maxlength="60" placeholder="Anonymous" autocomplete="name" /></label>
+    <label><span class="lbl">Comment</span><textarea name="body" rows="5" maxlength="5000" required></textarea></label>
+    <label><span class="lbl">Email <span class="muted">(optional)</span></span><input name="email" type="email" maxlength="200" autocomplete="email" />
+      <span class="hint">Only used to email you if someone replies. Never shown or shared.</span></label>
+    <label class="hp" aria-hidden="true">Leave this field empty<input name="hp_field" tabindex="-1" autocomplete="off" /></label>
+    <div class="c-turnstile"></div>
+    <div class="c-row"><button type="submit">Post comment</button><span class="c-msg" role="status"></span></div>
+    <p class="muted small">Comments are moderated and appear once approved.</p>
+  </form>
+</section>
+<style is:global>
+  .comments { max-width: var(--prose); margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .comments h2 { font-size: 20px; margin: 0 0 12px; }
+  .content > .comments:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .c-form .lbl .muted { font-weight: 400; }
+  .c-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .c-item .c-kids { margin: 8px 0 0 18px; padding-left: 14px; border-left: 2px solid var(--line); }
+  .c-item .c-kids .c-item:last-child { border-bottom: 0; }
+  .c-meta { font-size: 13px; color: var(--muted); } .c-meta b { color: var(--ink); font-weight: 600; }
+  .c-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0; }
+  .c-form { display: grid; gap: 12px; margin-top: 24px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .c-title { margin: 0; font-size: 16px; }
+  .c-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 560; }
+  .c-form input, .c-form textarea { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .c-form textarea { resize: vertical; min-height: 110px; }
+  .hint { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .c-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .c-row button[type=submit] { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  .c-row button[disabled] { opacity: .6; cursor: default; }
+  .c-msg { font-size: 14px; color: var(--muted); } .c-msg.err { color: #d0453a; } .c-msg.ok { color: var(--accent); }
+  .linklike, .c-reply { font: inherit; font-size: 13px; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+  .small { font-size: 12.5px; margin: 0; }
+</style>
+<script is:inline>
+  (() => {
+    const box = [...document.querySelectorAll('section.comments')].find((b) => !b.dataset.ready); if (!box) return; box.dataset.ready = '1';
+    const { endpoint, sitekey, page } = box.dataset;
+    const list = box.querySelector('.c-list'), form = box.querySelector('.c-form'), msg = box.querySelector('.c-msg');
+    const replying = box.querySelector('.c-replying');
+    let parent = null, widget = null;
+    const day = (s) => new Date(s * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    function item(c, kids) {
+      const d = el('div', 'c-item'); d.id = 'comment-' + c.id;
+      const meta = el('div', 'c-meta'); meta.append(el('b', null, c.name || 'Anonymous'), ' · ' + day(c.created)); d.append(meta);
+      d.append(el('div', 'c-body', c.body));
+      if (!c.parent) {
+        const r = el('button', 'c-reply', 'Reply'); r.type = 'button';
+        r.onclick = () => { parent = c.id; replying.hidden = false; replying.querySelector('b').textContent = c.name || 'Anonymous'; form.querySelector('textarea').focus(); };
+        d.append(r);
+        if (kids.length) { const k = el('div', 'c-kids'); kids.forEach((x) => k.append(item(x, []))); d.append(k); }
+      }
+      return d;
+    }
+    async function load() {
+      try {
+        const r = await fetch(`${endpoint}/comments?page=${encodeURIComponent(page)}`);
+        const { comments = [] } = await r.json();
+        list.replaceChildren();
+        const tops = comments.filter((c) => !c.parent || !comments.some((p) => p.id === c.parent));
+        if (!tops.length) list.append(el('p', 'muted', 'No comments yet.'));
+        tops.forEach((c) => list.append(item(c, comments.filter((x) => x.parent === c.id))));
+        if (location.hash.startsWith('#comment-')) document.querySelector(location.hash)?.scrollIntoView();
+      } catch { list.replaceChildren(el('p', 'muted', 'Comments could not be loaded.')); }
+    }
+    replying.querySelector('.c-cancel').onclick = () => { parent = null; replying.hidden = true; };
+
+    // Turnstile: Cloudflare's free spam check, usually invisible to people.
+    window.hbTurnstile = () => { widget = turnstile.render(box.querySelector('.c-turnstile'), { sitekey, size: 'flexible',
+      theme: document.documentElement.dataset.theme || 'auto' }); };
+    const ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hbTurnstile'; ts.async = true;
+    document.head.append(ts);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      if (!f.body.trim()) { msg.className = 'c-msg err'; msg.textContent = 'Write a comment first.'; return; }
+      const btn = form.querySelector('button[type=submit]'); btn.disabled = true; msg.className = 'c-msg'; msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(`${endpoint}/submit`, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...f, page, parent, 'cf-turnstile-response': widget != null ? turnstile.getResponse(widget) : '' }) });
+        const out = await r.json();
+        if (!r.ok) throw new Error(out.error || 'Could not send.');
+        form.reset(); parent = null; replying.hidden = true;
+        msg.className = 'c-msg ok'; msg.textContent = 'Thanks. Your comment will appear once it is approved.';
+      } catch (err) { msg.className = 'c-msg err'; msg.textContent = err.message; }
+      finally { btn.disabled = false; if (widget != null) turnstile.reset(widget); }
+    });
+    load();
+  })();
+</script>
