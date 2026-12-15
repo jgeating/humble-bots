@@ -7,7 +7,7 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **An extrude cut hits every body it passes through, in other components too.** Always set `ExtrudeFeatureInput.participantBodies = [own body]`, for joins as well. Fixing it afterwards needs `timelineObject.rollTo(True)`, and `feature.parentComponent` may then name the wrong owner.
 - **Inferred constraints.** A rectangle whose corner lands on another corner or a dimensioned point gets a constraint Fusion inferred, and the next dimension then fails as over-constrained. Draw a little off and let the dimensions pull it true.
 - **Diameter to a centre line:** `sketchDimensions.addLinearDiameterDimension(centerLine, line, textPoint)`. It reads as the full diameter, not the radius.
-- **Circular-pattern copies can read as loose**, so `isFullyConstrained` comes back false. Add an angle dimension per hole.
+- **Circular-pattern copies read as loose** (`isFullyConstrained` false) although the pattern fixes them: an angle dimension then over-constrains. Add a construction ray from the centre to each copy; the sketch then reads fully constrained (2707.1.23).
 - **`isFixed` on a point, then `SketchPoint.move`, silently does nothing.** Unfix, move, then fix again.
 - **`e` is not a valid parameter name** (it is Euler's constant). Renaming a parameter to a name that already exists fails silently.
 - **Male threads by boolean are unreliable** in script kernels: long helical grooves cut into a cylinder fail without an error. Check the volume, or model the thread as a fused ridge trimmed with a box.
@@ -30,6 +30,9 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **Derived sketch geometry arrives unconstrained.** Set curves and points `isFixed`. Updates from the source still flow.
 - **`documentReference.version` jumps as soon as the source saves**, even though the geometry is still old. Trust `isOutOfDate`.
 - **Order matters.** Derive reads the saved source: save the source, Get Latest in the consumer, then save the consumer. Saving a top level saves every part whose Derive updated.
+- **Derive goes into the active component**, whichever component's `deriveFeatures` you call. To derive into a holder, `occ.activate()` first, then `design.activateRootComponent()`.
+- **Derive into a placed holder needs `isPlaceObjectsAtOrigin = True`.** Otherwise the derived sketches keep their source position and ignore the holder's transform.
+- **`sourceEntities` takes occurrences, not components** ("invalid argument entities"). The holders then come across as components with their placement.
 - **Links:** `SketchEntity.isLinked` / `isReference` and `referencedEntity` return the exact source edge. They return null when the reference is not parametric. The MCP has no query type for links; read them through a script.
 
 ## Scripts and the MCP
@@ -41,7 +44,9 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **Per-face appearance edits are very slow.** Thousands of them can hang Fusion. Recolour by editing the shared appearance's `opaque_albedo` once.
 - **Section analysis is not in the API.** For a section picture, copy the bodies with `TemporaryBRepManager`, take a box difference into a scratch direct-modelling document, then screenshot.
 - **`fireCustomEvent` returns False** when its event was registered by an MCP-run script. Main-thread events need a real add-in started from Utilities › Add-Ins.
-- **After `saveAs`, `dataFile.id` is a local path until the upload lands**, and `latestVersionNumber` lags too.
+- **After `saveAs`, `dataFile.id` is a local path until the upload lands**, and `latestVersionNumber` lags too. Opening the file in the same script fails ("Missing key for PIMOpenWorkflowTracker"), and so does inserting it ("InternalValidationError : group"). Do it in the next call.
+- **A design made by script has no material**, so `body.appearance` is None. Set `body.material` (or an appearance) on every body.
+- **Shaded screenshots can come back as a black silhouette** while sketch lines render fine (seen 2026-12-15 with the owner away from the Mac). The wireframe-with-hidden-edges style still exports a readable picture through `viewport.saveAsImageFile`.
 - **Mass properties:** `getXYZMomentsOfInertia` is about the world origin, and its products come back as tensor elements (xy = −∫xy dm).
 - **Configurations work through the API:** `design.createConfiguredDesign()`, `columns.addVisibilityColumn(occ)`, then a cell `.value` per row.
 - **Never call `purchase` or the AI image operations** without the owner's yes. They can spend Flex tokens.
