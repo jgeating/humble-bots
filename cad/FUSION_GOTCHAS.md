@@ -29,6 +29,8 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **`DeriveFeatures.createInput(sourceDesign)`** takes a Design, not a DataFile. `sourceEntities` needs assembly-context proxies (a native body fails with "invalid argument"). `setSourceEntities(entities, excluded)` needs both arguments.
 - **Derived sketch geometry arrives unconstrained.** Set curves and points `isFixed`. Updates from the source still flow.
 - **`documentReference.version` jumps as soon as the source saves**, even though the geometry is still old. Trust `isOutOfDate`.
+- **Anything placed by number stays put.** A frame marker or a component placed by transform does not follow a later sketch edit, even though Derive and Get Latest pass the sketch itself through. Attach it to the sketch geometry (constraints, or a joint to a sketch point).
+- **`documentReferences` can be empty until the design computes**: read them after `computeAll()`.
 - **Order matters.** Derive reads the saved source: save the source, Get Latest in the consumer, then save the consumer. Saving a top level saves every part whose Derive updated.
 - **Derive goes into the active component**, whichever component's `deriveFeatures` you call. To derive into a holder, `occ.activate()` first, then `design.activateRootComponent()`.
 - **Derive into a placed holder needs `isPlaceObjectsAtOrigin = True`.** Otherwise the derived sketches keep their source position and ignore the holder's transform.
