@@ -27,3 +27,23 @@ Traps found while driving Onshape through its web UI from an agent, with no REST
 - **Sketch circular pattern leaves its centre point free.** The pattern guesses the sketch origin as its centre but adds no constraint, so the copies stay blue and the sketch reads "not fully defined". Click the point at the origin (that picks the pattern centre), shift-click Origin in the feature list, press `i` (coincident); everything turns black. Small entities are hard to pick: make the seed big for the pattern, then dimension it back (2026-12-15).
 - **Accepting a sketch pattern:** set the count by double-clicking the `3x` label, typing, Return, then click empty canvas to accept. Escape drops the whole pattern (2026-12-15).
 - **Check "fully defined" from the feature list:** hover the sketch; its tooltip says "is not fully defined" when it is not, and the icon carries a small badge (2026-12-15).
+
+## Skeleton → link → assembly (robot scale, 2026-12-15)
+
+The pattern that worked, all in one document (an in-document Derived follows the live workspace; a Derived from another document needs a version, so it stops being live):
+
+1. **Top skeleton Part Studio:** a fully constrained layout sketch (the joint chain) and one mate connector per joint frame, placed on the sketch's vertices.
+2. **One Part Studio per link:** a Derived of the skeleton's layout sketch with **Placement: Base mate connector**, picking the link's proximal joint connector. The derived sketch and every joint connector then arrive in the link's own frame, with the proximal joint at the origin. This is the global-to-local transform.
+3. **Link body** from the derived geometry (Use/project the derived layout line, slot, extrude), then **part-owned connectors** made "On entity" of each derived connector, owner = the link part. Name them `<J> proximal` / `<J> distal`.
+4. **Assembly:** insert each link Part Studio (no canvas click, so it lands at the origin), fix the base, then one Revolute per joint between `<J> proximal` and the parent's `<J> distal`, picked from the instance tree.
+
+Traps on the way:
+- **Unowned connectors do not derive.** A Part Studio connector with "Owner entity" off is skipped by Derived even with "Include mate connectors" ticked. Make the skeleton's connectors owned by the layout sketch (tick Owner entity; it fills in "Curve of Layout").
+- **Sketch-owned connectors do not travel with a part into an assembly.** Only connectors owned by the part appear under the instance, so each link needs its own part-owned copies (step 3).
+- **Base mate connector has no field in the dialog.** After choosing it, the included source connectors show as pickable points in the view; click one. Picking the source item in the picker list is separate (the sketch).
+- **Mate connector Move:** X/Y/Z offsets plus one rotation about the connector's own X, Y or Z, right-handed (rotate about X by −90° turns z from +Z to +Y). A second rotation needs the 90° clocking button, which turns the base frame *before* Move, so the X/Y/Z offsets then act in the turned frame.
+- **A Revolute can align the two z axes anti-parallel** even when both connectors are copies of the same skeleton frame. Check every joint by selecting its connectors in the instance tree and reading the world point in the status bar (bottom right); flip the mate's primary axis where it disagrees, then right-click › Reset to return to the mate's zero.
+- **Zoom to fit:** the `f` key does nothing inside a sketch; use the view cube menu › Zoom to fit. Mouse-wheel zoom through a browser driver moves only a few percent per tick.
+- **Canvas drags do not register** through the browser driver (window selection, dragging parts). Use the instance tree and dialogs; to show motion use a mate's right-click › Animate.
+- **The assembly's Search tools box sits further left** than a Part Studio's; typing into the canvas fires shortcuts.
+- **Slot (sketch):** select the line first, then the toolbar's Offset/Slot dropdown › Slot, move the pointer to get the preview, click. The search result for Slot does not start the tool.
