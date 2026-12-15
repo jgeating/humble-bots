@@ -96,3 +96,10 @@ Traps on the way:
 - **Mouse-wheel zoom moves about 1 % per tick and pans toward the pointer;** `ctrl+arrow` rotates the view rather than panning. Use view cube menu › Zoom to fit, then zoom out about a point to move the picture.
 - **Archive:** Onshape (free plan) has no archive state. Move the document to an archive folder (right-click › Move to…).
 - **Tab manager (bottom-left):** dragging rows does work there (unlike the canvas). A new tab lands right after the active one, so reorder before foldering. A folder made from selected tabs takes the first tab's place. In the bottom bar a folder opens into its own contents, with a home button back.
+
+## Splitting a patterned sketch (2026-12-15)
+
+- **A patterned seed will not delete** (Delete key and the context menu both do nothing). Select the pattern's `Nx` label and delete it first: the copies stay as free circles, then select seed, copies and ray and delete them together.
+- **Clicking a small circle near its edge often picks the centre point;** Delete on a centre point does nothing. Zoom in (`shift+z`, about the view centre) until the circle is about 30 px across, then click just inside the edge, away from construction lines through the centre.
+- **One source for a shared PCD:** in the second sketch, Use (`u`) the PCD circle and the 0° line from the first sketch, make them construction, and dimension from them. Click the circle where it really is; a miss projects whatever is under the pointer (a line's midpoint point).
+- **Feature-list folders:** a click in the list keeps an earlier folder selected; click empty canvas first, then click the first row and shift-click the last before Add selection to folder.
