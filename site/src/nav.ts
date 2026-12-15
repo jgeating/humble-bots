@@ -84,9 +84,17 @@ const ALL: Section[] = [
   },
 ];
 
-// A library page is listed only if its explorer is in this checkout (builds run from site/).
-const present = (t: Tab) => !t.embed?.startsWith('libraries/') || existsSync(`../${t.embed}index.html`);
-export const SECTIONS: Section[] = ALL.map((s) => ({ ...s, pages: s.pages.filter((p) => p.tabs.every(present)) }));
+// A tab is listed only if its source file is in this checkout (builds run from site/), and a page
+// only if it keeps a tab, so work not yet pushed never shows up as an empty page.
+const present = (t: Tab) =>
+  t.doc ? existsSync(`../${t.doc}`) : t.from ? existsSync(`../${t.from}`)
+  : t.embed?.startsWith('libraries/') ? existsSync(`../${t.embed}index.html`) : true;
+export const SECTIONS: Section[] = ALL.map((s) => ({
+  ...s,
+  pages: s.pages.map((p) => ({ ...p, tabs: p.tabs.filter(present) }))
+    .filter((p) => p.tabs.length > 0)
+    .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
+}));
 
 export const SITE_TITLE = 'Humble Bots';
 export const SITE_DESCRIPTION = 'Robot hardware built by one person and a few AI agents: open part libraries, methods, tools and notes.';

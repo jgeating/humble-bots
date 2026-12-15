@@ -16,7 +16,10 @@ cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex 
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
 const EMBEDS = { 'cad/workflows.html': 'cad-workflows.html' };
-for (const [from, to] of Object.entries(EMBEDS)) cpSync(resolve(here, '../..', from), resolve(here, '../dist/embed', to));
+for (const [from, to] of Object.entries(EMBEDS)) {
+  const f = resolve(here, '../..', from);
+  if (existsSync(f)) cpSync(f, resolve(here, '../dist/embed', to)); else console.log(`skip ${from}: not in this checkout`);
+}
 
 // theme.js must run before first paint, so it goes straight after <head>.
 const tag = `<script src="${base}/theme.js"></script>`;
@@ -33,5 +36,5 @@ const walk = (dir) => {
     }
   }
 };
-walk(dst); walk(resolve(here, '../dist/embed'));
+walk(dst); if (existsSync(resolve(here, '../dist/embed'))) walk(resolve(here, '../dist/embed'));
 console.log(`copied libraries and embeds; theme switch added to ${n} page(s)`);
