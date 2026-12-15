@@ -146,3 +146,13 @@ Traps on the way:
 - **To turn a pattern seed from 0° to another angle:** add a construction line from the centre to the PCD, delete the seed ray's horizontal, dimension seed ray then construction line (pause between), type the angle, then make the construction line vertical (`v`). The angle applies to whichever line is free, so constrain the reference last.
 - **Dragging in the canvas makes a box selection** in this setup; it never moves geometry. Move geometry by dimensions only.
 - **Mouse-wheel zoom is very slow** (about 5 % per 10 ticks); use Zoom to fit or Zoom to selection.
+
+## Placeholder link parts on derived actuator patterns (2026-12-15)
+
+- **Holes from a derived pattern:** select the derived pattern sketch in the feature list, then use Extrude › Remove. Selecting the whole sketch takes all its regions. Derived sketch normals do not always point where you expect, so check the arrow and flip if needed. If "Selected tools and targets do not intersect" appears, the cut is going the wrong way.
+- **A Derived placed at several Locations lists each instance's sketches and connectors as separate rows** (in Locations order). Pick the instance you want from those rows. Clicking a connector glyph in the view did not set a sketch plane.
+- **When one Derived carries several instances,** cut with Blind depth, not Through all, so each pattern only reaches the part it belongs to.
+- **Tie a part outline to another part's face:** in the sketch, Use (`u`) the far circular edge. Seen edge-on, it projects as a line that the outline can be coincident with.
+- **A dimension's placing click can fail** with "A dimension cannot be created between these items" when it lands on derived geometry. Also check the circle edge you pick is not on top of a derived circle of nearly the same size.
+- **Don't name features with `shift+n` plus typing:** if the name box does not open, the letters run as shortcuts (planes, high-quality view, visibility). Use right-click › Rename. In this list the Rename item sits about 19 px below the click point.
+- **Assembly mates on part-owned connectors:** expand each instance in the list and click the connector rows. Insert puts each Part Studio at its own origin. A revolute between two copies of the same skeleton frame can still solve with the axis reversed. Measure a known distance (face to face) and use the flip button in the mate if it is wrong.
