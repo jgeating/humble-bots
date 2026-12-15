@@ -74,7 +74,8 @@ Traps on the way:
 - **Mate connector on a sketch vertex** comes in world-aligned (z = +Z). From there one Move rotation sets the axis: about X −90° gives +Y, about Y +90° gives +X.
 - **Picking a sketch vertex that already has a connector on it picks the connector.** Hide that connector (eye icon) while the dialog is open.
 - **A connector placed on another connector** (On entity, origin = a connector from the feature list) has Owner entity unticked by default. Tick it and pick a sketch curve, or the connector will not derive.
-- **Base mate connector between coincident connectors:** the view pick takes either one, and Select other (backtick) lists only the vertex, not the connectors. Check which one was picked by reading the next joint's local position after accepting. Avoid the problem by giving coincident frames distinct owners, or by picking in a zoomed view on an axis arrow.
+- **Base mate connector between coincident connectors:** the view pick always takes the same one, and Select other (backtick) lists only the vertex, not the connectors. Reliable route: in the source Part Studio, suppress the connectors you do not want (right-click › Suppress), build the Derived features that need the others, then swap the suppression and build the rest; unsuppress at the end and the Derived features follow. Check each one by reading the next joint's local position.
+- **Zoom while a feature dialog is open:** use the view cube menu › Zoom to fit. Keys go into the dialog's fields (`z` typed into the Placement box).
 - **Context-menu Rename sits about 21 px below the right-click point,** so a run of renames can be clicked by coordinate.
 
 ## Actuator skeleton traps (2026-12-15, RP90L interfaces and bolt patterns)
@@ -94,3 +95,4 @@ Traps on the way:
 - **Tab rename:** double-clicking a tab does not open the name for editing, and the typed letters fire shortcuts (`s` started a sketch). Right-click the tab › Rename.
 - **Mouse-wheel zoom moves about 1 % per tick and pans toward the pointer;** `ctrl+arrow` rotates the view rather than panning. Use view cube menu › Zoom to fit, then zoom out about a point to move the picture.
 - **Archive:** Onshape (free plan) has no archive state. Move the document to an archive folder (right-click › Move to…).
+- **Tab manager (bottom-left):** dragging rows does work there (unlike the canvas). A new tab lands right after the active one, so reorder before foldering. A folder made from selected tabs takes the first tab's place. In the bottom bar a folder opens into its own contents, with a home button back.
