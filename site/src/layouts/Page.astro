@@ -18,7 +18,7 @@ const nav: Nav = {
     kids: s.slug === 'blog'
       ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
          ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
-      : s.pages.map((p) => ({ href: pageUrl(s.slug, p.slug), title: p.title, on: section === s.slug && page === p.slug })),
+      : s.pages.map((p) => ({ href: pageUrl(s.slug, p.slug), title: p.title, group: p.group, on: section === s.slug && page === p.slug })),
   })),
 };
 ---
