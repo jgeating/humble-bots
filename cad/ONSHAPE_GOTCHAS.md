@@ -76,3 +76,21 @@ Traps on the way:
 - **A connector placed on another connector** (On entity, origin = a connector from the feature list) has Owner entity unticked by default. Tick it and pick a sketch curve, or the connector will not derive.
 - **Base mate connector between coincident connectors:** the view pick takes either one, and Select other (backtick) lists only the vertex, not the connectors. Check which one was picked by reading the next joint's local position after accepting. Avoid the problem by giving coincident frames distinct owners, or by picking in a zoomed view on an axis arrow.
 - **Context-menu Rename sits about 21 px below the right-click point,** so a run of renames can be clicked by coordinate.
+
+## Actuator skeleton traps (2026-12-15, RP90L interfaces and bolt patterns)
+
+- **A constraint key starts the tool when the selection is gone.** `h`, `v`, `i` and `q` apply to a live selection; when the last click picked nothing, the key opens that constraint tool instead. With the tool open, click the entities one by one (two points for horizontal or vertical between points). The coincident tool with a sketch point and Origin from the feature list is the dependable way to pin a point to the origin.
+- **Dimension extension lines lie on top of the edges they measure from** and take the click. Add horizontal or vertical to such an edge by picking its two end points with the tool, not the edge.
+- **A line can show black while its end points still slide along it:** the colour follows the line's own position and direction. Judge "fully defined" by the points and by the feature-list tooltip, not by line colour.
+- **A face line that is not tied to the origin lets the whole sketch float in one direction** while every dimension measured from it looks fine. Tie the reference line to the origin before measuring from it.
+- **Reliable value entry for an existing dimension:** double-click its text, `cmd+a`, type the value with units, Return. After placing a new one, the value box usually opens about 28 px left of the placing click; it can also open elsewhere (top-left), and a hover tooltip on the tolerance button can cover it. Typed keys that miss the box fire shortcuts.
+- **Clicking the dimension tool icon while the tool is active turns it off.** Press Escape first, then click the icon.
+- **Place a circle's diameter dimension outside the sketch-plane square** (below it); a placing click on the plane picks the plane as a second entity.
+- **Fast click sequences can turn into drags** that move geometry (a ray swung to horizontal). Give each pick about one second.
+- **A mate connector glyph at the origin takes clicks meant for the origin.** Hide the connectors before sketching on them; lines started there stopped at the glyph's edge.
+- **A line end clicked on a seed circle's centre, where the centre sits on a construction circle, may snap only to the construction circle.** Add point-on-circle for the seed centre explicitly; a temporary angle change shows whether the centre follows the line.
+- **Sketch on a mate connector:** pick the connector in the feature list as the sketch plane (works while it is hidden); `n` views normal to it. The sketch x axis is the connector's x axis.
+- **Sketch circular pattern:** select the seed, pattern dropdown › Circular pattern, double-click the `3x` label, `cmd+a`, count, Return, then click truly empty canvas to accept. A click on a dimension label selects it instead and leaves the pattern open. Each pattern brings its own free centre point: pin it with the coincident tool (point at the origin, then Origin in the list) after every pattern.
+- **Tab rename:** double-clicking a tab does not open the name for editing, and the typed letters fire shortcuts (`s` started a sketch). Right-click the tab › Rename.
+- **Mouse-wheel zoom moves about 1 % per tick and pans toward the pointer;** `ctrl+arrow` rotates the view rather than panning. Use view cube menu › Zoom to fit, then zoom out about a point to move the picture.
+- **Archive:** Onshape (free plan) has no archive state. Move the document to an archive folder (right-click › Move to…).
