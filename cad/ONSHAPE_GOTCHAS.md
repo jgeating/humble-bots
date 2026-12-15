@@ -194,3 +194,4 @@ Traps on the way:
 - **Assembly › Insert from the current document places each Part Studio at the origin** with no placement click. For parts built in one skeleton frame, insert them all, select all instances, right-click › Fix.
 - **View cube curved arrows turn the view 15° per click** (six clicks for 90°).
 - **The right-hand panel icons toggle side panels** (for example Configurations). A stray click there opens a panel that shifts the view; click the same icon again.
+- **Check every skeleton connector's origin entity.** "On entity" with a sketch vertex can land on a nearby axis point instead of the origin; a connector 0.2 mm off is invisible on screen. Measure connector to connector (select both rows, then the Measure readout at the bottom right) and compare with the spec. Point the main frame at the Part Studio Origin.
