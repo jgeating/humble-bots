@@ -8,7 +8,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 
 export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean }; // from: repo file an embed is copied from; soon: placeholder
-export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string }; // group: sidebar subheading (Libraries)
+export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string; bare?: boolean };
+// group: sidebar subheading (Libraries). bare: the embedded app fills the page, with no title, tabs or comments.
 export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[] };
 
 const ALL: Section[] = [
@@ -21,9 +22,8 @@ const ALL: Section[] = [
       { slug: 'components', title: 'Components', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts, by category.', tabs: [
         { slug: '', title: 'Explorer', embed: 'libraries/vendors/' },
         { slug: 'notes', title: 'Notes', doc: 'libraries/vendors/README.md' } ] },
-      { slug: 'actuators', title: 'Actuators', group: 'Libraries', blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/explorer/' },
-        { slug: 'schema', title: 'Schema', doc: 'libraries/actuators/SCHEMA.md' } ] },
+      { slug: 'actuators', title: 'Actuators', group: 'Libraries', bare: true, blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [
+        { slug: '', title: 'Explorer', embed: 'libraries/explorer/' } ] }, // owner 12-15: no title, Schema or Comments tabs
       { slug: 'motors', title: 'Motors', group: 'Libraries', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [
         { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' },
         { slug: 'notes', title: 'Notes', doc: 'libraries/motors/README.md' } ] },

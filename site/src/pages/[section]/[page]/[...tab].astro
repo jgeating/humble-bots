@@ -7,17 +7,17 @@ import Comments from '../../../../shell/Comments.astro';
 import { COMMENTS, withComments } from '../../../comments';
 
 export function getStaticPaths() {
-  return SECTIONS.flatMap((s) => s.pages.flatMap((p) => withComments(p.tabs).map((t) => ({
+  return SECTIONS.flatMap((s) => s.pages.flatMap((p) => withComments(p.tabs, p.bare).map((t) => ({
     params: { section: s.slug, page: p.slug, tab: t.slug || undefined }, props: { s, p, t } }))));
 
 }
 const { s, p, t } = Astro.props;
-const tabs = withComments(p.tabs).map((x) => ({ href: pageUrl(s.slug, p.slug, x.slug), title: x.title, on: x.slug === t.slug }));
+const tabs = withComments(p.tabs, p.bare).map((x) => ({ href: pageUrl(s.slug, p.slug, x.slug), title: x.title, on: x.slug === t.slug }));
 const entry = t.comments ? undefined : t.doc ? await getEntry('docs', t.doc) : t.md ? await getEntry('projects', t.md) : undefined;
 const Content = entry ? (await render(entry)).Content : null;
 ---
 <Shell title={`${t.slug ? t.title + ' · ' : ''}${p.title}`} description={p.blurb} section={s.slug} page={p.slug}
-  heading={p.title} crumb={[{ href: url(s.slug + '/'), title: s.title }]} tabs={tabs} embed={t.embed ? url(t.embed) : undefined}>
+  heading={p.bare ? undefined : p.title} crumb={[{ href: url(s.slug + '/'), title: s.title }]} tabs={p.bare ? [] : tabs} embed={t.embed ? url(t.embed) : undefined}>
   {t.comments ? <Comments endpoint={COMMENTS.endpoint} sitekey={COMMENTS.sitekey} page={pageUrl(s.slug, p.slug).replace(/^.*?(\/[^/]+\/[^/]+\/)$/, '$1')} />
   : t.soon ? <p class="placeholder">Coming soon.</p> : <>
   {t.md && entry?.data.status && <p class="placeholder">{entry.data.status}</p>}
