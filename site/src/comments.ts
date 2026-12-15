@@ -2,7 +2,7 @@
 // Shown under blog posts and as a "Comments" tab on released pages, once `enabled` is true.
 // COMMENTS_ENDPOINT / COMMENTS_SITEKEY override for local testing (wrangler dev + Turnstile test key).
 export const COMMENTS = {
-  enabled: false || !!process.env.COMMENTS_ENDPOINT,
+  enabled: true || !!process.env.COMMENTS_ENDPOINT,
   endpoint: process.env.COMMENTS_ENDPOINT || 'https://comments.humble-bots.com',
   sitekey: process.env.COMMENTS_SITEKEY || '0x4AAAAAAGxclIW4y1hSnsE4', // public site key of the Turnstile widget "humble-bots comments"
 };
