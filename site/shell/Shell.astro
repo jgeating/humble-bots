@@ -1,45 +1,43 @@
 ---
-// Every page: sidebar, then a page head (where you are, title, tabs) and the content.
-// embed = the content is a full-height app (library explorer, interactive figure) in a frame.
-import 'katex/dist/katex.min.css';
-import '../styles/global.css';
-import Sidebar from '../components/Sidebar.astro';
-import Tabs from '../components/Tabs.astro';
-import Icon from '../components/Icon.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, SECTIONS, url } from '../nav';
+// Shared page shell of humble-bots.com and the lab: sidebar, page head (where you are, title, tabs),
+// then the content, or a full-height frame when `embed` is set. Sites pass their nav model in.
+import './shell.css';
+import Sidebar from './Sidebar.astro';
+import Tabs from './Tabs.astro';
+import Icon from './Icon.astro';
+import type { Nav, TabLink } from './types';
 
 interface Props {
-  title?: string; description?: string; section?: string; page?: string; heading?: string;
-  crumb?: { href: string; title: string }[]; tabs?: { href: string; title: string; on: boolean }[]; embed?: string;
+  nav: Nav; siteTitle: string; title?: string; description?: string; topTitle?: string; heading?: string;
+  crumb?: { href: string; title: string }[]; tabs?: TabLink[]; embed?: string; robots?: string;
 }
-const { title, description = SITE_DESCRIPTION, section, page, heading, crumb = [], tabs = [], embed } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const sec = SECTIONS.find((s) => s.slug === section);
+const { nav, siteTitle, title, description = '', topTitle, heading, crumb = [], tabs = [], embed, robots } = Astro.props;
+const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script is:inline src={url('theme.js')}></script>
+  <script is:inline src={nav.themeJs}></script>
   <script is:inline>try { if (localStorage.getItem('hb-rail') === '1') document.documentElement.dataset.rail = ''; } catch {}</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-  <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  {robots && <meta name="robots" content={robots} />}
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
+  <slot name="head" />
 </head>
 <body class={embed ? 'is-embed' : undefined}>
   <header class="topbar">
     <button class="icon-btn" data-drawer-open aria-label="Open menu" aria-controls="sidebar"><Icon name="menu" /></button>
-    <a class="brand" href={url('/')}><img src={url('mark.svg')} alt="" width="24" height="24" /><span>{sec ? sec.title : SITE_TITLE}</span></a>
+    <a class="brand" href={nav.brand.href}><img src={nav.brand.mark} alt="" width="24" height="24" /><span>{topTitle ?? nav.sections.find((s) => s.on)?.title ?? siteTitle}</span></a>
     <button class="icon-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode"><Icon name="theme" /></button>
   </header>
   <div class="scrim" data-drawer-close></div>
-  <Sidebar section={section} page={page} />
+  <Sidebar nav={nav} />
   <main class="main">
     {(heading || tabs.length > 1) && (
       <div class="page-head">
@@ -61,6 +59,7 @@ const sec = SECTIONS.find((s) => s.slug === section);
       const saved = get();
       document.querySelectorAll('.sec').forEach((li) => {
         const s = li.dataset.sec, btn = li.querySelector('[data-sec-toggle]');
+        if (!btn) return;
         const set = (open) => { li.toggleAttribute('data-open', open); btn.setAttribute('aria-expanded', String(open)); };
         if (s in saved && !li.querySelector('.sec-row.on')) set(saved[s]);
         btn.addEventListener('click', () => {

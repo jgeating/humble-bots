@@ -1,0 +1,28 @@
+---
+// humble-bots.com's page: builds the sidebar model from nav.ts and the posts, then uses the shared shell.
+import 'katex/dist/katex.min.css';
+import Shell from '../../shell/Shell.astro';
+import type { Nav } from '../../shell/types';
+import { SECTIONS, SITE_TITLE, SITE_DESCRIPTION, REPO, url, pageUrl } from '../nav';
+import { posts } from '../lib/posts';
+
+const { section = '', page = '', description = SITE_DESCRIPTION, ...rest } = Astro.props;
+const recent = (await posts()).slice(0, 3);
+const nav: Nav = {
+  brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
+  themeJs: url('theme.js'),
+  footer: [{ href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  sections: SECTIONS.map((s) => ({
+    slug: s.slug, title: s.title, icon: s.icon, href: url(s.slug + '/'), on: s.slug === section,
+    kids: s.slug === 'blog'
+      ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
+         ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
+      : s.pages.map((p) => ({ href: pageUrl(s.slug, p.slug), title: p.title, on: section === s.slug && page === p.slug })),
+  })),
+};
+---
+<Shell nav={nav} siteTitle={SITE_TITLE} description={description} {...rest}>
+  <link slot="head" rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
+  <slot />
+</Shell>

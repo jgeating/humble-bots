@@ -1,0 +1,11 @@
+// The data a site hands the shell. Footer order (owner, 2026-12-15): theme, support, lab, GitHub, RSS;
+// support and lab appear once they exist.
+export type NavKid = { href: string; title: string; on: boolean };
+export type NavSection = { slug: string; title: string; icon: string; href: string; on: boolean; kids: NavKid[] };
+export type Nav = {
+  brand: { title: string; href: string; mark: string };
+  sections: NavSection[];
+  footer: { href: string; title: string; icon?: string }[];
+  themeJs: string;
+};
+export type TabLink = { href: string; title: string; on: boolean };

@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import Shell from '../../layouts/Shell.astro';
+import Shell from '../../layouts/Page.astro';
 import { posts, day } from '../../lib/posts';
 import { url } from '../../nav';
 export async function getStaticPaths() { return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } })); }
