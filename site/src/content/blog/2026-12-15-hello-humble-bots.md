@@ -3,6 +3,7 @@ title: "Hello, Humble Bots"
 description: "What this site is for: robot hardware built with a small team of AI agents, open part libraries, and engineering notes."
 date: 2026-12-15
 tags: [meta]
+draft: true
 ---
 
 This is the home for the Humble Bots project: robot actuators and the tools around them, built by one person working with several AI agents through a single git repository.

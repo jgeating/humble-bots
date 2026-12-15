@@ -7,7 +7,7 @@
 //   md:    a Markdown file in site/src/content/projects/
 import { existsSync, readdirSync } from 'node:fs';
 
-export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string }; // from: repo file an embed is copied from
+export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean }; // from: repo file an embed is copied from; soon: placeholder
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[] };
 export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[] };
 
@@ -89,6 +89,14 @@ const ALL: Section[] = [
   },
 ];
 
+// RELEASED: the pages the public may read (owner, 2026-12-15: "The libraries are fine and the PCBA
+// design process ... Everything else should be placeholders I let out one by one when I say so").
+// Any other page keeps its name in the sidebar but shows only a placeholder, and none of its files
+// are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
+export const RELEASED = new Set(['libraries/*', 'workflows/pcba']);
+const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
+const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
+
 // A tab is listed only if its source file is in this checkout (builds run from site/), and a page
 // only if it keeps a tab, so work not yet pushed never shows up as an empty page.
 const present = (t: Tab) =>
@@ -96,7 +104,7 @@ const present = (t: Tab) =>
   : t.embed?.startsWith('libraries/') ? existsSync(`../${t.embed}index.html`) : true;
 export const SECTIONS: Section[] = ALL.map((s) => ({
   ...s,
-  pages: s.pages.map((p) => ({ ...p, tabs: p.tabs.filter(present) }))
+  pages: s.pages.map((p) => (released(s.slug, p.slug) ? { ...p, tabs: p.tabs.filter(present) } : { ...p, blurb: 'Coming soon.', tabs: SOON }))
     .filter((p) => p.tabs.length > 0)
     .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
 }));

@@ -24,7 +24,6 @@ export default defineConfig({
     '/extrusions/explorer': at('/libraries/extrusions/'),
     '/categories': at('/blog/'),
     '/categories/[tag]': at('/blog/category/[tag]'),
-    '/about': at('/'),
   },
   integrations: [mdx(), sitemap()],
   markdown: {

@@ -27,6 +27,14 @@ const { nav } = Astro.props as { nav: Nav };
       ))}
     </ul>
   </nav>
+  {nav.about && (
+    <div class={`about-row${nav.about.on ? ' on' : ''}`}>
+      <a class="sec-link" href={nav.about.href} title="About me" aria-current={nav.about.on ? 'page' : undefined}><Icon name="user" /><span class="label">About me</span></a>
+      {nav.about.support && (nav.about.support.href
+        ? <a class="icon-btn heart" href={nav.about.support.href} title={nav.about.support.title} aria-label={nav.about.support.title}><Icon name="heart" /></a>
+        : <button class="icon-btn heart" disabled title={nav.about.support.title} aria-label={nav.about.support.title}><Icon name="heart" /></button>)}
+    </div>
+  )}
   <div class="sb-foot">
     <button class="icon-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"><Icon name="theme" /></button>
     {nav.footer.map((f) => f.icon

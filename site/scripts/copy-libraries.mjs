@@ -15,7 +15,7 @@ const ownIndex = resolve(src, 'index.html'); // the site's own /libraries/ page 
 cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !/\.(py|pyc)$/.test(p) });
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
-const EMBEDS = { 'cad/workflows.html': 'cad-workflows.html' };
+const EMBEDS = {}; // 'cad/workflows.html': 'cad-workflows.html' returns when Workflows → Agentic CAD is released (nav.ts RELEASED)
 for (const [from, to] of Object.entries(EMBEDS)) {
   const f = resolve(here, '../..', from);
   if (existsSync(f)) cpSync(f, resolve(here, '../dist/embed', to)); else console.log(`skip ${from}: not in this checkout`);
