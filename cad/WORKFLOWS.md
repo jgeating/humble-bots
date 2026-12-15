@@ -2,7 +2,7 @@
 
 The method in [`METHOD.md`](METHOD.md), drawn as workflows. The interactive companion is [`workflows.html`](workflows.html) (dark, hover tooltips, an approval checklist for the open questions).
 
-Status: **exploration, waiting for the owner's approval** before real work starts on it.
+Status: **exploration**. The owner answered the ten open questions on 2026-12-15 ([`METHOD.md` §10](METHOD.md#10-owner-decisions-and-open-questions)); test assemblies in Fusion come next.
 
 ## The shared surface
 
@@ -69,7 +69,7 @@ flowchart LR
 
 - Derive reads the **saved** source. Always save the source first.
 - Edit in place. Never delete and redraw a sketch that something derives from.
-- **Known gap (tested 2026-12-15):** derived *geometry* follows the source, but derived *parameter values* freeze when the Derive is made. Until that is settled, the agent writes shared values into each design itself.
+- **Known gap (tested 2026-12-15):** derived *geometry* follows the source, but derived *parameter values* freeze when the Derive is made. The agent writes shared values into each design for now, as an interim crutch; the goal is Derive carrying everything.
 - **Robot scale, three-way compare per value:** the YAML, the value last pushed, and what Fusion holds now. The agent writes a value only where Fusion still holds the last pushed one. Anything else is a hand edit, and it is flagged as a conflict.
 
 ## 4. Ownership
@@ -121,4 +121,4 @@ flowchart LR
 
 ## 8. For approval
 
-The ten open questions are in [`METHOD.md` §10](METHOD.md#10-open-questions-for-the-owner). The HTML page lets you mark each one approve or discuss and copy your answers back.
+Answered 2026-12-15: seven defaults approved, and three set as directions with details open (Derive carries everything eventually; Fusion and YAML both truths with sync both ways; actuators as two standard component skeletons, coincident and only clocked). See [`METHOD.md` §10](METHOD.md#10-owner-decisions-and-open-questions).

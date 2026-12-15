@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic CAD workflows</title>
-<meta name="claude:search" content="An interactive dark-mode guide to a skeleton-first CAD method where an AI CAD agent and a human owner build parts in Autodesk Fusion. Hover diagrams for tooltips, click workflow steps for detail, and mark each open question approve or discuss. Like an engineering process handbook or a blueprint-style workflow map.">
+<meta name="claude:search" content="An interactive dark-mode guide to a skeleton-first CAD method where an AI CAD agent and a human owner build parts in Autodesk Fusion. Hover diagrams for tooltips, click workflow steps for detail, and read the owner's decisions on each open question. Like an engineering process handbook or a blueprint-style workflow map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,8 @@ section{border-top:1px solid var(--line)}
 @media(max-width:640px){.q{grid-template-columns:minmax(0,1fr)}}
 .q p{margin:4px 0 0;font-size:15px}
 .q .def{color:var(--mute);font-size:14px}
+.q .ans{font-weight:600}
+.tag{font-size:13px;padding:4px 10px;border:1px solid;border-radius:99px;white-space:nowrap}
 .seg{display:flex;gap:6px}
 .seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
 .seg button:focus-visible{outline:2px solid var(--z);outline-offset:2px}
@@ -85,10 +87,10 @@ footer{color:var(--mute);font-size:14px}
 <header class="band">
  <div class="wrap hero">
   <div>
-   <span class="chip">Exploration · waiting for approval</span>
+   <span class="chip">Exploration · owner decisions in · test assemblies next</span>
    <h1>One skeleton, every part derived, one owner each</h1>
    <p>How a CAD agent and a human owner build hardware together in Autodesk Fusion. The agent writes and maintains the skeleton and takes parts to about 80 %. The owner reviews in Fusion and takes any part the rest of the way.</p>
-   <p class="mute">Hover any box for what it is. Click any step for detail. Mark the open questions at the end.</p>
+   <p class="mute">Hover any box for what it is. Click any step for detail. The owner's decisions are at the end.</p>
    <div class="keys">
     <span style="--c:var(--y)">skeleton</span><span style="--c:var(--z)">agent</span><span style="--c:var(--own)">owner</span><span style="--c:var(--rev)">reviewer</span><span style="--c:var(--cam)">CAM</span>
    </div>
@@ -147,7 +149,7 @@ footer{color:var(--mute);font-size:14px}
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#loop">Build loop</a><a href="#scales">Two scales</a><a href="#update">Updates</a><a href="#own">Ownership</a><a href="#review">Review</a><a href="#cam">CAM</a><a href="#start">Session start</a><a href="#approve">For approval</a>
+ <a href="#loop">Build loop</a><a href="#scales">Two scales</a><a href="#update">Updates</a><a href="#own">Ownership</a><a href="#review">Review</a><a href="#cam">CAM</a><a href="#start">Session start</a><a href="#approve">Decisions</a>
 </nav>
 
 <section id="loop" class="band"><div class="wrap">
@@ -226,10 +228,9 @@ footer{color:var(--mute);font-size:14px}
 </div></section>
 
 <section id="approve" class="band"><div class="wrap">
- <h2>Ten open questions, none decided yet</h2>
- <p class="mute">Each one shows the default the agent works with until you decide. Mark each one approve (default accepted) or discuss, then copy your answers back to the agent. Your marks are kept in this browser only.</p>
+ <h2>Seven approved, three set as directions</h2>
+ <p class="mute">The owner's answers of 2026-12-15. A direction sets the goal; its details are still open and get settled in the test assemblies.</p>
  <div class="oq" id="oq"></div>
- <div class="bar"><button class="btn" id="copy" type="button">Copy answers</button><button class="btn ghost" id="reset" type="button">Clear</button><span class="tally" id="tally" aria-live="polite"></span></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -309,38 +310,19 @@ mount('loop','loopFlow','loopDetail');mount('robot','robotFlow','robotDetail');m
 mount('rev','revFlow','revDetail');mount('cam','camFlow','camDetail');mount('start','startFlow','startDetail');
 
 const Q=[
- ['Shared values across documents','Through the API, derived parameter values freeze when the Derive is made. Does the UI Get Latest button refresh them? If not: should the agent write shared values into each design, or recreate the Derive at each level?','The agent writes shared values into each design; Derive carries geometry only.'],
- ['Where a part’s truth lives','Robot scale: the YAML is the truth. Part scale: the Fusion skeleton sketch is the truth and the script model checks against it. Keep both, or move part layouts into the YAML too?','Both, each at its own scale.'],
- ['One layout sketch or two','One review asked for a single layout sketch; a later one asked for components plus interfaces. When should the split happen?','Components first; add interfaces once there are mounting faces, parting lines or screw axes.'],
- ['What a frame looks like in Fusion','Triad sketches (fixed 3D lines, read back by attribute) or offset planes with dimensioned sketches (edited by typing a number)?','Triads; dimensioned planes where a frame lies along a link axis.'],
- ['Skeleton elements at any frame','How should a part used in many places pick up skeleton geometry at its own location? Joint origins do not come through a Derive.','Derive into a holder component placed at the frame.'],
- ['Owner attribute values','Are agent-python, agent-fusion and human the right set? Is a state where the agent details and the owner approves needed?','The three values.'],
- ['Actuator offset scope','Slide, clocking and flip only, so the output always stays on the joint axis? Belts and linkages would need a transmission model.','Slide, clock, flip only.'],
- ['Add-in bridge or MCP only','The local add-in’s main-thread hand-off has not been proven yet.','The MCP only; the add-in waits for one live test.'],
- ['Live web viewer as well as screenshots','Earlier script-model streams kept a live viewer page. Fusion work uses screenshots and your own look in Fusion.','Fusion screenshots; a viewer page only on request.'],
- ['Smaller robot-spec items','Armature from rotor inertia × ratio²; flag hand edits and never overwrite them; allow an actuator housed in its child link.','As built: proposed, not yet confirmed.']
+ ['Shared values across documents','Through the API, derived parameter values freeze when the Derive is made. Does the UI Get Latest button refresh them? If not: should the agent write shared values into each design, or recreate the Derive at each level?','The agent writes shared values into each design; Derive carries geometry only.','Direction: Derive should eventually carry everything. The agent writing parameters is an interim crutch. Open: how Derive will carry changed values.'],
+ ['Where a part’s truth lives','Robot scale: the YAML is the truth. Part scale: the Fusion skeleton sketch is the truth and the script model checks against it. Keep both, or move part layouts into the YAML too?','Both, each at its own scale.','Direction: both can be the truth. Fusion edits are pulled into the YAML, and agent YAML edits are pushed to Fusion. Skeletons are edited in the sketch, never in a parameter table. Open: the pull tool, and the rule when both sides changed.'],
+ ['One layout sketch or two','One review asked for a single layout sketch; a later one asked for components plus interfaces. When should the split happen?','Components first; add interfaces once there are mounting faces, parting lines or screw axes.','Approved: components first; interfaces once there are mounting faces, parting lines or screw axes.'],
+ ['What a frame looks like in Fusion','Triad sketches (fixed 3D lines, read back by attribute) or offset planes with dimensioned sketches (edited by typing a number)?','Triads; dimensioned planes where a frame lies along a link axis.','Approved: triads; dimensioned planes where a frame lies along a link axis.'],
+ ['Skeleton elements at any frame','How should a part used in many places pick up skeleton geometry at its own location? Joint origins do not come through a Derive.','Derive into a holder component placed at the frame.','Approved: Derive into a holder component placed at the frame.'],
+ ['Owner attribute values','Are agent-python, agent-fusion and human the right set? Is a state where the agent details and the owner approves needed?','The three values.','Approved: agent-python, agent-fusion, human.'],
+ ['Actuator offset scope','Slide, clocking and flip only, so the output always stays on the joint axis? Belts and linkages would need a transmission model.','Slide, clock, flip only.','Direction: actuators are not a special case. Each brings two standard component skeletons, mount side and output side, coincident and only clocked. Open: where the z slide and the flip go.'],
+ ['Add-in bridge or MCP only','The local add-in’s main-thread hand-off has not been proven yet.','The MCP only; the add-in waits for one live test.','Approved: the MCP only; the add-in waits for one live test.'],
+ ['Live web viewer as well as screenshots','Earlier script-model streams kept a live viewer page. Fusion work uses screenshots and your own look in Fusion.','Fusion screenshots; a viewer page only on request.','Approved: Fusion screenshots; a viewer page only on request.'],
+ ['Smaller robot-spec items','Armature from rotor inertia × ratio²; flag hand edits and never overwrite them; allow an actuator housed in its child link.','As built: proposed, not yet confirmed.','Approved: as built, still marked proposed in the spec.']
 ];
-const KEY='cadwf-approve-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const oq=document.getElementById('oq'),tally=document.getElementById('tally');
-oq.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i+1}"><div><h3>${i+1}. ${esc(q[0])}</h3><p>${esc(q[1])}</p><p class="def">Default: ${esc(q[2])}</p></div>
-<div class="seg" role="group" aria-label="Answer for question ${i+1}"><button type="button" id="q${i+1}a" data-q="${i}" data-v="approve" aria-pressed="false">Approve</button><button type="button" id="q${i+1}d" data-q="${i}" data-v="discuss" aria-pressed="false">Discuss</button></div>
-<textarea id="q${i+1}n" data-q="${i}" placeholder="What you want instead, or what to discuss"></textarea></div>`).join('');
-function paint(){let a=0,d=0;Q.forEach((q,i)=>{const s=st[i]||{},el=document.getElementById('q'+(i+1));
- el.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',s.v===b.dataset.v));
- el.classList.toggle('discuss',s.v==='discuss');const t=el.querySelector('textarea');if(t.value!==(s.n||''))t.value=s.n||'';
- if(s.v==='approve')a++;if(s.v==='discuss')d++;});
- tally.textContent=`${a} approved · ${d} to discuss · ${Q.length-a-d} open`;}
-oq.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const i=+b.dataset.q;st[i]=st[i]||{};
- st[i].v=st[i].v===b.dataset.v?undefined:b.dataset.v;save();paint();});
-oq.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const i=+e.target.dataset.q;st[i]=st[i]||{};st[i].n=e.target.value;save();});
-document.getElementById('reset').addEventListener('click',()=>{st={};save();paint();});
-const copy=document.getElementById('copy');
-copy.addEventListener('click',async()=>{const lines=['CAD method, open questions (METHOD.md section 10):'];
- Q.forEach((q,i)=>{const s=st[i]||{};lines.push(`${i+1}. ${q[0]}: ${s.v==='approve'?'APPROVE default ('+q[2]+')':s.v==='discuss'?'DISCUSS'+(s.n?' - '+s.n:''):'open'}`);});
- const txt=lines.join('\n');try{await navigator.clipboard.writeText(txt);copy.textContent='Copied';}catch(e){copy.textContent='Copy blocked';}
- setTimeout(()=>copy.textContent='Copy answers',1600);});
-paint();
+const oq=document.getElementById('oq');
+oq.innerHTML=Q.map((q,i)=>{const dir=q[3].startsWith('Direction');return `<div class="q" id="q${i+1}"><div><h3>${i+1}. ${esc(q[0])}</h3><p>${esc(q[1])}</p><p class="def">Default offered: ${esc(q[2])}</p><p class="ans" style="color:${dir?'var(--warn)':'var(--y)'}">${esc(q[3])}</p></div><span class="tag" style="border-color:${dir?'var(--warn)':'var(--y)'};color:${dir?'var(--warn)':'var(--y)'}">${dir?'Direction':'Approved'}</span></div>`}).join('');
 
 const tip=document.getElementById('tip');
 function place(x,y){const r=tip.getBoundingClientRect();let L=x+14,T=y+16;if(L+r.width>innerWidth-8)L=x-r.width-14;if(T+r.height>innerHeight-8)T=y-r.height-12;

@@ -5,7 +5,7 @@ How a CAD agent and a human owner build parts and robots together in Autodesk Fu
 - **Part skeletons**: a skeleton document for one product (an actuator, a gearbox). Every part of it is modelled at one common origin.
 - **Robot skeletons**: one YAML file for a whole robot. It drives a skeleton per link, each in that link's own frame ([`fusion-skeleton/`](fusion-skeleton/)).
 
-Status: **exploration**. The rules below were agreed with the owner and tested on two actuator trials and one robot-arm demo. Where the two scales or the tests disagree, the point is in [Open questions](#10-open-questions-for-the-owner). None of those is decided here.
+Status: **exploration**. The rules below were agreed with the owner and tested on two actuator trials and one robot-arm demo. Where the two scales or the tests disagreed, the owner's answers are in [section 10](#10-owner-decisions-and-open-questions), together with the details still open.
 
 Read with [`AGENT.md`](AGENT.md) (the agent's role and setup), [`FUSION_GOTCHAS.md`](FUSION_GOTCHAS.md) (API traps) and [`WORKFLOWS.md`](WORKFLOWS.md) (the same method as pictures).
 
@@ -76,7 +76,7 @@ edit skeleton → save skeleton → open top assembly → Get Latest → save to
 - **Derive reads the saved version.** Save the source first, then update the consumers, then save the consumers.
 - **Edit in place.** Once anything derives from a sketch, never delete and redraw it, or every Derive downstream loses its source. Move a frame by unfixing its points, moving them and fixing them again.
 - **Through the API**, call `getLatestVersion()` or `updateAllReferences()`, then `computeAll()`. After a skeleton change, check every part document and fix its derived sketches.
-- **Derived parameter values do not update** (tested 2026-12-15). Geometry follows the master, but a parameter keeps the value it had when the Derive was made. Until the open question on this is settled, the agent writes shared values into each design itself and uses Derive for geometry.
+- **Derived parameter values do not update** (tested 2026-12-15). Geometry follows the master, but a parameter keeps the value it had when the Derive was made. For now the agent writes shared values into each design itself; that is an interim crutch, and the goal is Derive carrying everything (§10, item 1).
 - **Robot scale:** the agent plans every push three ways: the YAML, what it last pushed, and what Fusion holds now. It writes only values nobody has changed by hand. A hand edit is flagged as a conflict and never overwritten.
 
 ## 6. Ownership
@@ -126,19 +126,19 @@ Every part document carries an **owner attribute** on its root component (attrib
 - The CAM document derives from the approved assembly. Nothing is posted until the owner approves the CAD.
 - Every post is checked in a scratch post before the owner runs it.
 
-## 10. Open questions for the owner
+## 10. Owner decisions and open questions
 
-Each one is undecided. The agent keeps working with the default shown and does not settle any of them alone.
+Answered by the owner on 2026-12-15. "Approved" means the default became the rule. "Direction" means the owner set the goal and the details are still open.
 
-| # | Question | Where it comes from | Default until decided |
-|---|---|---|---|
-| 1 | **Shared values across documents.** Through the API, derived parameter values freeze when the Derive is made. Does the Get Latest button in the UI refresh them? If not: should the agent write shared values into each design, or should each level recreate its Derive? | Robot spec decision 6; Derive test 2026-12-15 | The agent writes shared values into each design; Derive carries geometry only |
-| 2 | **Where a part's truth lives.** Robot scale: the YAML is the truth and Fusion is written from it. Part scale: the Fusion skeleton sketch is the truth and the script model checks against it. Keep both rules, or move part layouts into the YAML too? | Robot spec decision 1 vs part-skeleton practice | Both, each at its own scale |
-| 3 | **One layout sketch or two.** One trial asked for a single layout sketch; a later review asked for "components" plus "interfaces". When should the split happen? | Two owner reviews | Components first; add interfaces once there are mounting faces, parting lines or screw axes |
-| 4 | **What a frame looks like in Fusion.** Triad sketches (fixed 3D lines, read back by attribute) suit the agent but are edited by dragging. Offset planes with dimensioned sketches are edited by typing a number. | Robot spec, open question 2 | Triads; dimensioned planes where a frame lies along a link axis |
-| 5 | **Placing skeleton elements at any frame.** How should a part used in many places pick up skeleton geometry at its own location? Joint origins do not come through a Derive. | Owner wish; Derive test 7 | Derive into a holder component placed at the frame |
-| 6 | **Owner attribute values** (§6): are `agent-python`, `agent-fusion` and `human` the right set, and should an "agent may detail, owner approves" state exist? | Earlier practice used one project-scoped attribute | The three values in §6 |
-| 7 | **Actuator offset scope.** Slide, clocking and flip only, so the output always stays on the joint axis? Belts and linkages would need a transmission model. | Robot spec, open question 3 | Slide, clock, flip only |
-| 8 | **Add-in bridge or MCP only.** The local add-in's event hand-off has not been proven yet. | Derive test 2026-12-15 | Drive Fusion through the MCP; the add-in waits for one live test |
-| 9 | **Live web viewer as well as Fusion screenshots?** Earlier script-model streams kept a live viewer page. Fusion work uses screenshots and the owner's own look in Fusion. | Two owner requests from different eras | Fusion screenshots; a viewer page only on request |
-| 10 | **Smaller robot-spec items:** armature from rotor inertia × ratio² (9a); flag-and-never-overwrite for hand edits (11); allowing an actuator housed in its child link. | Robot spec | As built: proposed, not yet confirmed |
+| # | Question | Answer |
+|---|---|---|
+| 1 | **Shared values across documents.** Through the API, derived parameter values freeze when the Derive is made. | **Direction:** Derive should eventually carry everything. The agent writing parameters into each design is an interim crutch only. *Open:* how Derive will carry changed values (UI Get Latest, re-creating Derives, or a Fusion fix). |
+| 2 | **Where a part's truth lives.** | **Direction:** both the skeleton in Fusion and the YAML can be the truth. Edits flow both ways: edits made in Fusion get pulled into the YAML, and the agent's YAML edits get pushed to Fusion. A skeleton is edited in its sketches, never through a parameter table. *Open:* the pull tool (Fusion sketch → YAML) and the rule when both sides changed. |
+| 3 | **One layout sketch or two.** | **Approved:** components first; add interfaces once there are mounting faces, parting lines or screw axes. |
+| 4 | **What a frame looks like in Fusion.** | **Approved:** triads, and dimensioned planes where a frame lies along a link axis. |
+| 5 | **Placing skeleton elements at any frame.** | **Approved:** Derive into a holder component placed at the frame. |
+| 6 | **Owner attribute values.** | **Approved:** `agent-python`, `agent-fusion`, `human`. |
+| 7 | **Actuator offset scope.** | **Direction:** actuator skeletons stop being a special case. An actuator brings two more standard component skeletons: one on the housing (mount) side and one on the output side. They are coincident with each other and differ only by clocking about the axis. *Open:* where the z slide and the flip of today's offset go (into the link's own sketch, or dropped). |
+| 8 | **Add-in bridge or MCP only.** | **Approved:** the MCP only; the add-in waits for one live test. |
+| 9 | **Live web viewer as well as Fusion screenshots?** | **Approved:** Fusion screenshots; a viewer page only on request. |
+| 10 | **Smaller robot-spec items:** armature (9a), flag-and-never-overwrite (11), actuator housed in its child link. | **Approved:** as built; still marked proposed in the spec. |
