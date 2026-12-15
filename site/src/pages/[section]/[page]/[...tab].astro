@@ -15,7 +15,8 @@ const Content = entry ? (await render(entry)).Content : null;
 ---
 <Shell title={`${t.slug ? t.title + ' · ' : ''}${p.title}`} description={p.blurb} section={s.slug} page={p.slug}
   heading={p.title} crumb={[{ href: url(s.slug + '/'), title: s.title }]} tabs={tabs} embed={t.embed ? url(t.embed) : undefined}>
+  {t.soon ? <p class="placeholder">Coming soon.</p> : <>
   {t.md && entry?.data.status && <p class="placeholder">{entry.data.status}</p>}
-  {Content ? <article class="prose"><Content /></article> : <p class="muted">This page has no content yet.</p>}
+  {Content ? <article class="prose"><Content /></article> : <p class="muted">This page has no content yet.</p>}</>}
   {t.doc && <p class="source">Source: <a href={`${REPO}/blob/main/${t.doc}`}>{t.doc}</a> in the repository.</p>}
 </Shell>

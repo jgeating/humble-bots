@@ -61,12 +61,20 @@ button { font: inherit; color: inherit; }
 .sb-foot { display: flex; align-items: center; gap: 12px; padding: 10px 14px 14px; border-top: 1px solid var(--line); font-size: 13px; }
 .foot-link { color: var(--muted); } .foot-link:hover { color: var(--ink); }
 
+/* About me, with the support heart beside it */
+.about-row { display: flex; align-items: center; gap: 4px; margin: 0 8px 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.about-row .sec-link { border-radius: 9px; } .about-row .sec-link:hover { background: var(--soft); }
+.about-row.on .sec-link, .about-row.on .sec-link .icon { color: var(--accent); }
+.heart:hover:not(:disabled) { color: #d0453a; }
+.heart:disabled { opacity: .45; cursor: default; } .heart:disabled:hover { background: none; color: var(--muted); }
+
 /* rail: icons only; a section's chevron is hidden and its pages open on the section page */
 :root[data-rail] .sidebar .label, :root[data-rail] .sidebar .chev, :root[data-rail] .sidebar .kids { display: none; }
 :root[data-rail] .sb-head { flex-direction: column; padding: 14px 0 8px; }
 :root[data-rail] .sec-row { justify-content: center; }
 :root[data-rail] .sec-link { flex: none; padding: 9px; }
 :root[data-rail] .sb-foot { flex-direction: column; padding: 10px 0 14px; }
+:root[data-rail] .about-row { flex-direction: column; margin: 0 0 6px; } :root[data-rail] .about-row .sec-link { flex: none; padding: 9px; }
 :root[data-rail] .rail-btn .icon { transform: scaleX(-1); }
 
 /* ── main column ───────────────────────────────────── */
@@ -103,6 +111,7 @@ button { font: inherit; color: inherit; }
   :root[data-rail] .sidebar .sec[data-open] .kids { display: block; }
   :root[data-rail] .sb-head, :root[data-rail] .sb-foot { flex-direction: row; padding: 14px 12px 10px 14px; }
   :root[data-rail] .sec-row { justify-content: flex-start; } :root[data-rail] .sec-link { flex: 1; padding: 7px 8px; }
+  :root[data-rail] .about-row { flex-direction: row; margin: 0 8px 6px; } :root[data-rail] .about-row .sec-link { flex: 1; padding: 7px 8px; }
   .page-head { top: var(--top-h); padding: 14px 16px 0; }
   .page-head h1 { font-size: 21px; }
   .content { padding: 20px 16px 48px; }

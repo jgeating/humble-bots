@@ -12,6 +12,5 @@ const recent = (await posts()).slice(0, 3);
   <ul class="cards">
     {SECTIONS.map((s) => <li><a class="card" href={url(s.slug + '/')}><span class="t"><Icon name={s.icon} />{s.title}</span><span class="d">{s.blurb}</span></a></li>)}
   </ul>
-  <h2 class="h-label">Latest posts</h2>
-  <PostList items={recent} />
+  {recent.length > 0 && <><h2 class="h-label">Latest posts</h2><PostList items={recent} /></>}
 </Shell>

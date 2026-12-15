@@ -5,5 +5,5 @@ import { posts } from '../../lib/posts';
 import { blogTabs } from '../../lib/blogTabs';
 ---
 <Shell title="Blog" section="blog" heading="Blog" tabs={await blogTabs('')}>
-  <PostList items={await posts()} />
+  {(await posts()).length ? <PostList items={await posts()} /> : <p class="placeholder">Coming soon.</p>}
 </Shell>

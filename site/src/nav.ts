@@ -5,9 +5,9 @@
 //   doc:   a Markdown file of this repository, path from the repo root (rendered in the site)
 //   embed: a static page copied into the site (library explorers, interactive figures), shown full-height
 //   md:    a Markdown file in site/src/content/projects/
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
-export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string }; // from: repo file an embed is copied from
+export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean }; // from: repo file an embed is copied from; soon: placeholder
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[] };
 export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[] };
 
@@ -40,6 +40,11 @@ const ALL: Section[] = [
         { slug: 'method', title: 'Method', doc: 'cad/METHOD.md' },
         { slug: 'fusion-gotchas', title: 'Fusion gotchas', doc: 'cad/FUSION_GOTCHAS.md' },
         { slug: 'onshape-gotchas', title: 'Onshape gotchas', doc: 'cad/ONSHAPE_GOTCHAS.md' } ] },
+      { slug: 'pcba', title: 'PCBAs', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [
+        { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' },
+        { slug: 'process', title: 'Process', doc: 'pcba/PROCESS.md' },
+        { slug: 'starter', title: 'Starter kit', doc: 'pcba/starter/README.md' },
+        { slug: 'agent-guide', title: 'Agent guide', doc: 'pcba/starter/AGENT.md' } ] },
       { slug: 'agent-protocol', title: 'Agent protocol', blurb: 'Several agents, one git repository: worktrees, tiers, claims, inbox.', tabs: [
         { slug: '', title: 'Protocol', doc: 'protocol/PROTOCOL.md' },
         { slug: 'tiers', title: 'Evidence tiers', doc: 'protocol/TIERS.md' },
@@ -84,6 +89,14 @@ const ALL: Section[] = [
   },
 ];
 
+// RELEASED: the pages the public may read (owner, 2026-12-15: "The libraries are fine and the PCBA
+// design process ... Everything else should be placeholders I let out one by one when I say so").
+// Any other page keeps its name in the sidebar but shows only a placeholder, and none of its files
+// are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
+export const RELEASED = new Set(['libraries/*', 'workflows/pcba']);
+const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
+const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
+
 // A tab is listed only if its source file is in this checkout (builds run from site/), and a page
 // only if it keeps a tab, so work not yet pushed never shows up as an empty page.
 const present = (t: Tab) =>
@@ -91,7 +104,7 @@ const present = (t: Tab) =>
   : t.embed?.startsWith('libraries/') ? existsSync(`../${t.embed}index.html`) : true;
 export const SECTIONS: Section[] = ALL.map((s) => ({
   ...s,
-  pages: s.pages.map((p) => ({ ...p, tabs: p.tabs.filter(present) }))
+  pages: s.pages.map((p) => (released(s.slug, p.slug) ? { ...p, tabs: p.tabs.filter(present) } : { ...p, blurb: 'Coming soon.', tabs: SOON }))
     .filter((p) => p.tabs.length > 0)
     .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
 }));
@@ -111,5 +124,7 @@ export function docRoutes(base: string) {
   const map: Record<string, string> = {};
   for (const s of SECTIONS) for (const p of s.pages) for (const t of p.tabs)
     for (const f of [t.doc, t.from]) if (f) map[f] = `${b}/${[s.slug, p.slug, t.slug].filter(Boolean).join('/')}/`;
+  // pages copied into the site as they are (copy-libraries.mjs EMBED_DIRS)
+  if (existsSync('../pcba/hubs')) for (const f of readdirSync('../pcba/hubs')) if (f.endsWith('.html')) map[`pcba/hubs/${f}`] = `${b}/embed/pcba/hubs/${f}`;
   return map;
 }

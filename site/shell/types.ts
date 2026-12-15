@@ -6,6 +6,8 @@ export type Nav = {
   brand: { title: string; href: string; mark: string };
   sections: NavSection[];
   footer: { href: string; title: string; icon?: string }[];
+  /** "About me" row above the footer; the support heart sits on it (inactive until it has a link). */
+  about?: { href: string; on: boolean; support?: { href?: string; title: string } };
   themeJs: string;
 };
 export type TabLink = { href: string; title: string; on: boolean };

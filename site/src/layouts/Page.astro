@@ -11,7 +11,8 @@ const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
   themeJs: url('theme.js'),
-  footer: [{ href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  footer: [{ href: 'https://lab.humble-bots.com', title: 'Lab (private)', icon: 'lock' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({
     slug: s.slug, title: s.title, icon: s.icon, href: url(s.slug + '/'), on: s.slug === section,
     kids: s.slug === 'blog'
