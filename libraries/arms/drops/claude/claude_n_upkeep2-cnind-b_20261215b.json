@@ -1,0 +1,2609 @@
+{
+ "drop": "claude_n_upkeep2-cnind-b_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "chaifuglobal.com series pages: lotic, prentic, press, mimetic, pa, biotic, alphtic, alphtic-pa (Data Overview tables + per-model images with Referer)",
+  "en.siasun.com product pages, post-sitemap1.xml, GCR-Series-Cobot.pdf, Industrial Robot Products Comprehensive Catalog PDF, SA20A-EN.pdf, SR270A-220-3.21 parameter PDF, SCARA catalogue PDF",
+  "stepelectric.com 21 product pages, Product_list_pro/18,33,42, SA series list Product_cp/1399399031659433984",
+  "borunte.com ProductDetails for BRTIRUS0707A, US0805A, XZ0805A, PZ1865X, PZ2465X, US1820A, US18020A, PH1920A; sitemap 'XZ'",
+  "en.hsrobotics.cn products_xq/85.html",
+  "inovance.com sitemap; Inovance Robot Selection Guide EN 20260603 (no IR-R35)"
+ ],
+ "blocked": [
+  "https://omo-oss-file110.thefastfile.com/ (STEP Electric datasheet PDFs, e.g. sa12-2000h焊接机器人单页.pdf): 403 'Forbidden Access' without Referer; not retried. These one-page PDFs likely hold 本体重量 for all 21 STEP records",
+  "https://omo-oss-image.thefastimg.com/ (STEP/HSR page images incl. spec pictures): HTTP 567 body 'http 403.' without Referer; not retried"
+ ],
+ "leads": [
+  {
+   "name": "Borunte BRTIRXZ0805A",
+   "url": "https://www.borunte.com/ProductDetails?model=BRTIRXZ0805A",
+   "why_not_ingested": "maker page redirects to the home page; sitemap lists only XZ1005A and XZ1515A; model appears discontinued (only the DirectIndustry summary)"
+  },
+  {
+   "name": "Siasun GCR20-1100",
+   "url": "https://en.siasun.com/post-sitemap1.xml",
+   "why_not_ingested": "no maker page or catalogue entry (GCR brochure lists GCR20-1400 only); robodk-only"
+  },
+  {
+   "name": "Siasun SR20A",
+   "url": "https://en.siasun.com/post-sitemap1.xml",
+   "why_not_ingested": "not on en.siasun.com nor in the 2026 industrial catalogue; legacy model, robodk-only"
+  },
+  {
+   "name": "Inovance IR-R35-170S10",
+   "url": "https://portal-file.inovance.com/owfile/ProdDoc/CY/19120306-CY/A04/19120306-CY_A04_Inovance%20Robot%20Selection%20Guide_EN%2020260603_Web.pdf",
+   "why_not_ingested": "not in Inovance's 2026 selection guide nor the inovance.com sitemap; robodk-only"
+  },
+  {
+   "name": "STEP Electric SA6-1400",
+   "url": "https://www.stepelectric.com/Product_cp/1399399031659433984.html",
+   "why_not_ingested": "SA welding series list shows only SA12/1490H and SA12/2000H; SA6-1400 no longer on the maker site"
+  },
+  {
+   "name": "Siasun SR500A-360/2.83 mass",
+   "url": "https://en.siasun.com/sr500a-360-2-83.html",
+   "why_not_ingested": "page and 2026 catalogue give no body weight for this variant"
+  },
+  {
+   "name": "STEP Electric arm masses (21 records)",
+   "url": "https://www.stepelectric.com/Product_detail/93.html",
+   "why_not_ingested": "product pages print only reach/payload/repeatability; masses sit in the one-page PDFs on omo-oss-file110.thefastfile.com (403 without Referer)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-cn",
+   "queries": [
+    "chaifuglobal series pages",
+    "siasun catalogue PDFs",
+    "stepelectric product pages",
+    "borunte ProductDetails"
+   ],
+   "pages_read": 52,
+   "new_records": 6,
+   "new_fields": 137,
+   "saturated": false,
+   "notes": "Chaifu fully filled (mass, dof, images). Siasun mass filled for 38/39 from maker PDFs. STEP mass blocked by the PDF CDN. New: 3 Chaifu, 3 Siasun catalogue models."
+  }
+ ],
+ "records": [
+  {
+   "id": "chaifu_sf6_c1200",
+   "vendor": "Chaifu",
+   "name": "SF6-C1200",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/lotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF6-C1200xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/lotic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'lotic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. Data Overview prints Radius 1492 mm for SF6-C1200 while its spec card says 1200 mm (library has 1200; not changed). "
+  },
+  {
+   "id": "chaifu_sf7_k759",
+   "vendor": "Chaifu",
+   "name": "SF7-K759",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/prentic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF7-K759xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/prentic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'prentic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. Data Overview prints Radius 737.5 mm vs spec card 759 mm (library has 759; not changed). ",
+   "mass_kg": 48
+  },
+  {
+   "id": "chaifu_sf8_k950",
+   "vendor": "Chaifu",
+   "name": "SF8-K950",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/prentic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF8-K950xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/prentic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'prentic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 66
+  },
+  {
+   "id": "chaifu_sf10_c1650",
+   "vendor": "Chaifu",
+   "name": "SF10-C1650",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/lotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF10-C1650xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/lotic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'lotic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 196,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf10_k2032",
+   "vendor": "Chaifu",
+   "name": "SF10-K2032",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/lotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF10-K2032xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/lotic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'lotic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 208,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf10_k3100",
+   "vendor": "Chaifu",
+   "name": "SF10-K3100",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/lotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20221209/SF10-K3100xiangqingye.png",
+     "page": "https://www.chaifuglobal.com/lotic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'lotic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 596,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf15_c1538pa",
+   "vendor": "Chaifu",
+   "name": "SF15-C1538PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/press",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF15-C1538PA.png",
+     "page": "https://www.chaifuglobal.com/press",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'press' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 181,
+   "dof": 4
+  },
+  {
+   "id": "chaifu_sf20_k1735",
+   "vendor": "Chaifu",
+   "name": "SF20-K1735",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF20-K1735.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 206,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf20_c2150",
+   "vendor": "Chaifu",
+   "name": "SF20-C2150",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF20-C2150.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 246,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf25_c1900pa",
+   "vendor": "Chaifu",
+   "name": "SF25-C1900PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/press",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF25-C1900PA.png",
+     "page": "https://www.chaifuglobal.com/press",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture byte-identical to SF40-C1900PA's on the same page. Chaifu series page 'press' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 262.5,
+   "dof": 4
+  },
+  {
+   "id": "chaifu_sf25_c1760pa",
+   "vendor": "Chaifu",
+   "name": "SF25-C1760PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/press",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF25-C1760PA.png",
+     "page": "https://www.chaifuglobal.com/press",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'press' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 260,
+   "dof": 4
+  },
+  {
+   "id": "chaifu_sf25_c1887",
+   "vendor": "Chaifu",
+   "name": "SF25-C1887",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF25-C1887.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 293,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf30_c1850",
+   "vendor": "Chaifu",
+   "name": "SF30-C1850",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF30-C1850.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 228,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf40_c1900pa",
+   "vendor": "Chaifu",
+   "name": "SF40-C1900PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/press",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF40-C1900PA.png",
+     "page": "https://www.chaifuglobal.com/press",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture byte-identical to SF25-C1900PA's on the same page. Chaifu series page 'press' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 262.5,
+   "dof": 4
+  },
+  {
+   "id": "chaifu_sf50_c2220pa",
+   "vendor": "Chaifu",
+   "name": "SF50-C2220PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF50-C2220PA.png",
+     "page": "https://www.chaifuglobal.com/pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 616
+  },
+  {
+   "id": "chaifu_sf50_c2185",
+   "vendor": "Chaifu",
+   "name": "SF50-C2185",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF50-C2185.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 550,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf80_c2600",
+   "vendor": "Chaifu",
+   "name": "SF80-C2600",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF80-C2600.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 726,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf120_c2269",
+   "vendor": "Chaifu",
+   "name": "SF120-C2269",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF120-C2269.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 720,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf125_c3100",
+   "vendor": "Chaifu",
+   "name": "SF125-C3100",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF125-C3100.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1476,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf125_c3100d",
+   "vendor": "Chaifu",
+   "name": "SF125-C3100D",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF125-C3100D.png",
+     "page": "https://www.chaifuglobal.com/mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'mimetic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1109,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf130_k2700pa",
+   "vendor": "Chaifu",
+   "name": "SF130-K2700PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF130-C2700PA.png",
+     "page": "https://www.chaifuglobal.com/pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1160
+  },
+  {
+   "id": "chaifu_sf180_c3200pa",
+   "vendor": "Chaifu",
+   "name": "SF180-C3200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF180-C3200PA.png",
+     "page": "https://www.chaifuglobal.com/pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1380
+  },
+  {
+   "id": "chaifu_sf210_k3200pa",
+   "vendor": "Chaifu",
+   "name": "SF210-K3200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF210-K3200PA.png",
+     "page": "https://www.chaifuglobal.com/pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1950
+  },
+  {
+   "id": "chaifu_sf210_k2650",
+   "vendor": "Chaifu",
+   "name": "SF210-K2650",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/biotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/436768ce-5d4c-510b-ac79-8ca6ad396c96.png",
+     "page": "https://www.chaifuglobal.com/biotic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'biotic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 1460,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf300_k3200pa",
+   "vendor": "Chaifu",
+   "name": "SF300-K3200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20261209/SF300-C3200PA.png",
+     "page": "https://www.chaifuglobal.com/pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. Weight 1950 kg is printed for both SF210-K3200 and SF300-K3200PA. ",
+   "mass_kg": 1950
+  },
+  {
+   "id": "chaifu_sf500_c3100",
+   "vendor": "Chaifu",
+   "name": "SF500-C3100",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF500-C3100(2).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 2780,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf500_c3200pa",
+   "vendor": "Chaifu",
+   "name": "SF500-C3200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF500-C3200PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 2960
+  },
+  {
+   "id": "chaifu_sf600_c3500pa",
+   "vendor": "Chaifu",
+   "name": "SF600-C3500PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF600-C3500PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 3006
+  },
+  {
+   "id": "chaifu_sf800_c2850",
+   "vendor": "Chaifu",
+   "name": "SF800-C2850",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF800-C2850(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 2965,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf800_c4000pa",
+   "vendor": "Chaifu",
+   "name": "SF800-C4000PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF800-C4000PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture byte-identical to SF800-C3200PA's on the same page. Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 3096
+  },
+  {
+   "id": "chaifu_sf800_c3200pa",
+   "vendor": "Chaifu",
+   "name": "SF800-C3200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF800-C3200PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture byte-identical to SF800-C4000PA's on the same page. Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 2968
+  },
+  {
+   "id": "chaifu_sf1200_c3765",
+   "vendor": "Chaifu",
+   "name": "SF1200-C3765",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1200-C3765(2).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 8160,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf1200_c4600pa",
+   "vendor": "Chaifu",
+   "name": "SF1200-C4600PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1200-C4600PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 7192
+  },
+  {
+   "id": "chaifu_sf1200_c4360pa",
+   "vendor": "Chaifu",
+   "name": "SF1200-C4360PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1200-C4360PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 6302
+  },
+  {
+   "id": "chaifu_sf1500_c3870",
+   "vendor": "Chaifu",
+   "name": "SF1500-C3870",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1500-C3870(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 11200,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf1600_c4000pa",
+   "vendor": "Chaifu",
+   "name": "SF1600-C4000PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1600-C4000PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 6116
+  },
+  {
+   "id": "chaifu_sf1800_c4600",
+   "vendor": "Chaifu",
+   "name": "SF1800-C4600",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF1800-C4600(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17880,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf2000_c4000",
+   "vendor": "Chaifu",
+   "name": "SF2000-C4000",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF2000-C4000(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17820,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf2000_c4090pa",
+   "vendor": "Chaifu",
+   "name": "SF2000-C4090PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF2000-C4090PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 10460
+  },
+  {
+   "id": "chaifu_sf2400_c3760",
+   "vendor": "Chaifu",
+   "name": "SF2400-C3760",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF2400-C3760(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17600,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf2400_c4200pa",
+   "vendor": "Chaifu",
+   "name": "SF2400-C4200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF2400-C4200PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 12590
+  },
+  {
+   "id": "chaifu_sf3000_c3760",
+   "vendor": "Chaifu",
+   "name": "SF3000-C3760",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF3000-C3760(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17660,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf3000_c4200pa",
+   "vendor": "Chaifu",
+   "name": "SF3000-C4200PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF3000-C4200PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 12600
+  },
+  {
+   "id": "chaifu_sf4000_c4200",
+   "vendor": "Chaifu",
+   "name": "SF4000-C4200",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF4000-C4200(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 19182,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf4000_c4600pa",
+   "vendor": "Chaifu",
+   "name": "SF4000-C4600PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF4000-C4600PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17220
+  },
+  {
+   "id": "chaifu_sf5000_c3700",
+   "vendor": "Chaifu",
+   "name": "SF5000-C3700",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF5000-C3700(1).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 18966,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf5000_c4000pa",
+   "vendor": "Chaifu",
+   "name": "SF5000-C4000PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF5000-C4000PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 17120
+  },
+  {
+   "id": "chaifu_sf6000_c3285",
+   "vendor": "Chaifu",
+   "name": "SF6000-C3285",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF6000-C3285(2).png",
+     "page": "https://www.chaifuglobal.com/alphtic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 26700,
+   "dof": 6
+  },
+  {
+   "id": "chaifu_sf6000_c3700pa",
+   "vendor": "Chaifu",
+   "name": "SF6000-C3700PA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.chaifuglobal.com/Public/Uploads/uploadfile2/images/20260923/SF6000-C3700PA.png",
+     "page": "https://www.chaifuglobal.com/alphtic-pa",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Chaifu series page 'alphtic-pa' (Data Overview table: Number of Axis, Weight = robot body). Image is hot-link protected: GET it with the series page as Referer. ",
+   "mass_kg": 16690
+  },
+  {
+   "id": "siasun_gcr3_618",
+   "vendor": "Siasun",
+   "name": "GCR3-618",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 13
+  },
+  {
+   "id": "siasun_gcr5_910",
+   "vendor": "Siasun",
+   "name": "GCR5-910",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 22
+  },
+  {
+   "id": "siasun_gcr7_910",
+   "vendor": "Siasun",
+   "name": "GCR7-910",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 22
+  },
+  {
+   "id": "siasun_gcr10_1300",
+   "vendor": "Siasun",
+   "name": "GCR10-1300",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 37.8
+  },
+  {
+   "id": "siasun_gcr12_1300",
+   "vendor": "Siasun",
+   "name": "GCR12-1300",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 37.8
+  },
+  {
+   "id": "siasun_gcr16_960",
+   "vendor": "Siasun",
+   "name": "GCR16-960",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 37
+  },
+  {
+   "id": "siasun_gcr16_2000",
+   "vendor": "Siasun",
+   "name": "GCR16-2000",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 60
+  },
+  {
+   "id": "siasun_gcr20_1400",
+   "vendor": "Siasun",
+   "name": "GCR20-1400",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 66
+  },
+  {
+   "id": "siasun_gcr25_1800",
+   "vendor": "Siasun",
+   "name": "GCR25-1800",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 61.6
+  },
+  {
+   "id": "siasun_gcr30_1100",
+   "vendor": "Siasun",
+   "name": "GCR30-1100",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/03/GCR-Series-Cobot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "GCR Series Cobot brochure (Siasun-hosted DUCO GCR datasheet, image-only PDF) p.5, row 'Net/Gross Weight': net weight taken as arm mass (gross = packed). ",
+   "mass_kg": 64
+  },
+  {
+   "id": "siasun_sn4a_4_0_58",
+   "vendor": "Siasun",
+   "name": "SN4A-4/0.58",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 22
+  },
+  {
+   "id": "siasun_sa4a_4_0_40",
+   "vendor": "Siasun",
+   "name": "SA4A-4/0.40",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 2 kg / Max. 4 kg; library had the max as payload_kg. ",
+   "mass_kg": 13,
+   "payload_kg": 2,
+   "payload_max_kg": 4
+  },
+  {
+   "id": "siasun_sn7b_7_0_90",
+   "vendor": "Siasun",
+   "name": "SN7B-7/0.90",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 52
+  },
+  {
+   "id": "siasun_sa7a_7_0_50",
+   "vendor": "Siasun",
+   "name": "SA7A-7/0.50",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 3 kg / Max. 7 kg; library had the max as payload_kg. ",
+   "mass_kg": 19,
+   "payload_kg": 3,
+   "payload_max_kg": 7
+  },
+  {
+   "id": "siasun_sa7a_7_0_60",
+   "vendor": "Siasun",
+   "name": "SA7A-7/0.60",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 3 kg / Max. 7 kg; library had the max as payload_kg. ",
+   "mass_kg": 20,
+   "payload_kg": 3,
+   "payload_max_kg": 7
+  },
+  {
+   "id": "siasun_sa7a_7_0_70",
+   "vendor": "Siasun",
+   "name": "SA7A-7/0.70",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 3 kg / Max. 7 kg; library had the max as payload_kg. ",
+   "mass_kg": 21,
+   "payload_kg": 3,
+   "payload_max_kg": 7
+  },
+  {
+   "id": "siasun_sn10a_10_1_15",
+   "vendor": "Siasun",
+   "name": "SN10A-10/1.15",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 80
+  },
+  {
+   "id": "siasun_sa10a_10_0_60",
+   "vendor": "Siasun",
+   "name": "SA10A-10/0.60",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 5 kg / Max. 10 kg; library had the max as payload_kg. ",
+   "mass_kg": 22,
+   "payload_kg": 5,
+   "payload_max_kg": 10
+  },
+  {
+   "id": "siasun_sa10a_10_0_70",
+   "vendor": "Siasun",
+   "name": "SA10A-10/0.70",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 5 kg / Max. 10 kg; library had the max as payload_kg. ",
+   "mass_kg": 23,
+   "payload_kg": 5,
+   "payload_max_kg": 10
+  },
+  {
+   "id": "siasun_sa10a_10_0_80",
+   "vendor": "Siasun",
+   "name": "SA10A-10/0.80",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Payload rows print Rated 5 kg / Max. 10 kg; library had the max as payload_kg. ",
+   "mass_kg": 24,
+   "payload_kg": 5,
+   "payload_max_kg": 10
+  },
+  {
+   "id": "siasun_sr12a_12_1_46",
+   "vendor": "Siasun",
+   "name": "SR12A-12/1.46",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 130
+  },
+  {
+   "id": "siasun_sr25a_12_2_01",
+   "vendor": "Siasun",
+   "name": "SR25A-12/2.01",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 250
+  },
+  {
+   "id": "siasun_sn10a_12_0_90",
+   "vendor": "Siasun",
+   "name": "SN10A-12/0.90",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 80
+  },
+  {
+   "id": "siasun_sa20a_20_0_80",
+   "vendor": "Siasun",
+   "name": "SA20A-20/0.80",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2024/01/SA20A-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "SA20A series datasheet, row 'Weight of robot(kg)' (text layer garbled, read visually). Payload rows print Rated 10 kg / Max. 20 kg; library had the max as payload_kg. ",
+   "mass_kg": 54,
+   "payload_kg": 10,
+   "payload_max_kg": 20
+  },
+  {
+   "id": "siasun_sa20a_20_1_00",
+   "vendor": "Siasun",
+   "name": "SA20A-20/1.00",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2024/01/SA20A-EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "SA20A series datasheet, row 'Weight of robot(kg)' (text layer garbled, read visually). Payload rows print Rated 10 kg / Max. 20 kg; library had the max as payload_kg. ",
+   "mass_kg": 57,
+   "payload_kg": 10,
+   "payload_max_kg": 20
+  },
+  {
+   "id": "siasun_sr25a_25_1_80",
+   "vendor": "Siasun",
+   "name": "SR25A-25/1.80",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "image:series_level"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Spot-check fix: the stored picture is the SR25A family render (near-identical to SR25A-35/1.80's); Siasun shows no distinct picture per variant. ",
+   "mass_kg": 250
+  },
+  {
+   "id": "siasun_sr25a_35_1_80",
+   "vendor": "Siasun",
+   "name": "SR25A-35/1.80",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 260
+  },
+  {
+   "id": "siasun_sr50a_50_2_15",
+   "vendor": "Siasun",
+   "name": "SR50A-50/2.15",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 530
+  },
+  {
+   "id": "siasun_sr50a_70_2_15",
+   "vendor": "Siasun",
+   "name": "SR50A-70/2.15",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 530
+  },
+  {
+   "id": "siasun_sr220a_125_3_10",
+   "vendor": "Siasun",
+   "name": "SR220A-125/3.10",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 1170
+  },
+  {
+   "id": "siasun_sr210a_210_3_05_dw",
+   "vendor": "Siasun",
+   "name": "SR210A-210/3.05-DW",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 1500
+  },
+  {
+   "id": "siasun_sr210a_210_2_65",
+   "vendor": "Siasun",
+   "name": "SR210A-210/2.65",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 1400
+  },
+  {
+   "id": "siasun_sr220a_220_2_66",
+   "vendor": "Siasun",
+   "name": "SR220A-220/2.66",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "reach_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Catalogue Max.reach 2660 mm; library had 2600. ",
+   "mass_kg": 1150,
+   "reach_mm": 2660
+  },
+  {
+   "id": "siasun_sr270a_220_3_21",
+   "vendor": "Siasun",
+   "name": "SR270A-220/3.21",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2024/01/SR270A-220-3.21-Industrial-robot-parameters.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SR270A-220/3.21 parameter sheet, 'Body Weight 1380kg'. ",
+   "mass_kg": 1380
+  },
+  {
+   "id": "siasun_sr270a_270_2_70",
+   "vendor": "Siasun",
+   "name": "SR270A-270/2.70",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 1382
+  },
+  {
+   "id": "siasun_sr360a_280_3_20",
+   "vendor": "Siasun",
+   "name": "SR360A-280/3.20",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:repeatability_mm"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Catalogue prints ±0.1 mm; library had 0.01. ",
+   "mass_kg": 2100,
+   "repeatability_mm": 0.1
+  },
+  {
+   "id": "siasun_sr360a_360_2_83",
+   "vendor": "Siasun",
+   "name": "SR360A-360/2.83",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg",
+    "differs_from_earlier:repeatability_mm"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. Catalogue prints ±0.1 mm; library had 0.01. ",
+   "mass_kg": 2110,
+   "repeatability_mm": 0.1
+  },
+  {
+   "id": "siasun_sr500a_500_2_52",
+   "vendor": "Siasun",
+   "name": "SR500A-500/2.52",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (VER SX023001-B/2, image-only PDF), row 'Body Weight' / 'Weight'. ",
+   "mass_kg": 2450
+  },
+  {
+   "id": "borunte_brtirus0707a",
+   "vendor": "Borunte",
+   "name": "BRTIRUS0707A",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.borunte.com/ProductDetails?model=BRTIRUS0707A",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Maker page parameter table: 臂展 883 mm (spec sheet BRT-PB-US0707A, 2026-11-18). Spot-check fix: earlier value came from an aggregator.",
+   "reach_mm": 883
+  },
+  {
+   "id": "borunte_brtirus0805a",
+   "vendor": "Borunte",
+   "name": "BRTIRUS0805A",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.borunte.com/ProductDetails?model=BRTIRUS0805A",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Maker page parameter table: 臂展 990 mm (spec sheet BRT-PB-US0805A, 2026-11-18). Spot-check fix: earlier value came from an aggregator.",
+   "reach_mm": 990
+  },
+  {
+   "id": "hsr_huashu_jr615_2000",
+   "vendor": "HSR (Huashu)",
+   "name": "JR615-2000",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.hsrobotics.cn/products_xq/85.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: the stored picture is shared by JR615/JR620/JR630 on the maker's pages; no model-specific picture."
+  },
+  {
+   "id": "borunte_brtirpz1865x",
+   "vendor": "Borunte",
+   "name": "BRTIRPZ1865X",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://www.borunte.com/ProductDetails?model=BRTIRPZ1865X",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: maker's picture for PZ1865X is visually identical to PZ2465X's (different files, same render)."
+  },
+  {
+   "id": "borunte_brtirus1820a",
+   "vendor": "Borunte",
+   "name": "BRTIRUS1820A",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.borunte.com/ProductDetails?model=BRTIRUS1820A",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: maker's picture for US1820A is byte-identical to BRTIRPH1920A's (md5 match)."
+  },
+  {
+   "id": "chaifu_sf300_k3100",
+   "vendor": "Chaifu",
+   "name": "SF300-K3100",
+   "family": "BIOTIC",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 3100,
+   "payload_kg": 310,
+   "repeatability_mm": 0.06,
+   "mass_kg": 1970,
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/biotic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "BIOTIC Data Overview column SF300-K3100 (download list names it SF300-C3100). No picture of this model on the page."
+  },
+  {
+   "id": "chaifu_arc25_183_6",
+   "vendor": "Chaifu",
+   "name": "ARC25-183-6",
+   "family": "MIMETIC",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1830,
+   "payload_kg": 25,
+   "repeatability_mm": 0.06,
+   "mass_kg": 227,
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MIMETIC Data Overview column ARC25-183-6 (arc-welding variant). Payload = 'Maximum Wrist Payload'. No picture of this model on the page."
+  },
+  {
+   "id": "chaifu_cf120_c1900_pm",
+   "vendor": "Chaifu",
+   "name": "CF120-C1900 PM",
+   "family": "MIMETIC",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "other",
+   "reach_mm": 1900,
+   "payload_kg": 120,
+   "repeatability_mm": 0.06,
+   "mass_kg": 1536,
+   "sources": [
+    {
+     "url": "https://www.chaifuglobal.com/mimetic",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:kinematics"
+   ],
+   "notes": "MIMETIC Data Overview: 'Column-Mounted Vertical Articulated Type', 4 axis, J3 is a 1.5 m/s vertical stroke (+695/-1095 mm). Payload = 'Maximum Wrist Payload'. No picture."
+  },
+  {
+   "id": "siasun_sr210_120_3_05",
+   "vendor": "Siasun",
+   "name": "SR210-120/3.05",
+   "family": "SR",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 3053,
+   "payload_kg": 120,
+   "repeatability_mm": 0.08,
+   "mass_kg": 1300,
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:reach_mm",
+    "read_from_image:payload_kg",
+    "read_from_image:repeatability_mm",
+    "read_from_image:mass_kg",
+    "read_from_image:dof"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (image-only PDF) technical-parameters table; payload = 'Max.load capacity'. No product page or picture of its own on en.siasun.com (sr210-120-3-05.html shows SR270A-220/3.21 content)."
+  },
+  {
+   "id": "siasun_sp120a_120_2_50",
+   "vendor": "Siasun",
+   "name": "SP120A-120/2.50",
+   "family": "SP",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 2500,
+   "payload_kg": 120,
+   "repeatability_mm": 0.1,
+   "mass_kg": 1000,
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:reach_mm",
+    "read_from_image:payload_kg",
+    "read_from_image:repeatability_mm",
+    "read_from_image:mass_kg",
+    "read_from_image:dof"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (image-only PDF) technical-parameters table; payload = 'Max.load capacity'. No product page or picture of its own on en.siasun.com (sr210-120-3-05.html shows SR270A-220/3.21 content)."
+  },
+  {
+   "id": "siasun_sp180a_180_3_15",
+   "vendor": "Siasun",
+   "name": "SP180A-180/3.15",
+   "family": "SP",
+   "category": "industrial",
+   "country": "CN",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 3150,
+   "payload_kg": 180,
+   "repeatability_mm": 0.08,
+   "mass_kg": 1070,
+   "sources": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "read_from_image:reach_mm",
+    "read_from_image:payload_kg",
+    "read_from_image:repeatability_mm",
+    "read_from_image:mass_kg",
+    "read_from_image:dof"
+   ],
+   "notes": "Siasun Industrial Robot Products Comprehensive Catalog (image-only PDF) technical-parameters table; payload = 'Max.load capacity'. No product page or picture of its own on en.siasun.com (sr210-120-3-05.html shows SR270A-220/3.21 content)."
+  }
+ ]
+}

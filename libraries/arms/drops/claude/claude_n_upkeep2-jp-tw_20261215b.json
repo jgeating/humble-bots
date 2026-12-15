@@ -1,0 +1,2559 @@
+{
+ "drop": "claude_n_upkeep2-jp-tw_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "global.yamaha-motor.com: robots.txt, sitemap (ykxg), tiny/proof/hang_inverse series + spec pages, ykxg index; YK150XG and YK180X spec PDFs; yamaha-motor.co.jp tiny page",
+  "shibaura-machine.co.jp: EN and JP lineup pages small_thl_series, thl, large_thl_series, tvm, THE800_1000",
+  "hiwin.com: robots.txt (crawl-delay 10 respected), sitemap, RA610-GC, RA605-GC, RA610-1355-GC pages, HIWIN-Robots-Catalog-1.pdf",
+  "deltaww.com: sitemap, articulated-robot 3817, drv70l7r65, drv90l7r65, drva4lcs61, drva4l7 (404), drva1l7, drva1lc",
+  "neuromeka.com: robots.txt, sitemap, /indy page",
+  "tm-robot.com: S-series page, tm30sc/tm30s-c (404)",
+  "mitsubishielectric.com: robots.txt, FA robot, horizontal, vertical pages; MELFA FR catalogue L(NA)09091ENG-Q and L09094 (mitsubishielectric.co.jp); se/de/es/gb FA sitemaps; 9 gb-fa/se-fa product pages (product JSON in page)",
+  "denso-wave.com: VP, HS-A1, VS-S2, VM pages; densorobotics.com HSR and VP series pages",
+  "epson.com: GX4C, C8LC, GX8C, GX10C, GX20C, GX4B-300, C8LB, GX8-550 pages",
+  "fanucamerica.com (one request at a time, 3 s apart, no 429): SR-3iA/U, R-2000/180F-27E, LR Mate 200iD/7L, CRX-10iA, R-2000iD/165FH pages; 2 data-sheet PDFs; 2 images",
+  "fanuc.eu: r-2000id-165fh (404)",
+  "motoman.com: NHC10 page; yaskawa.eu.com sitemap and NHC12 page",
+  "e-mechatronics.com: sitemap, MPP3H, GP165R, SP150R spec pages",
+  "hd-hyundairobotics.com: product detail 8, 15, 103",
+  "rainbow-robotics.com: RB3-1200N page"
+ ],
+ "blocked": [
+  "https://www.hiwin.tw/: robots.txt disallows ClaudeBot (Content-Signal ai-train=no); not fetched beyond robots.txt and sitemap",
+  "https://www.deltathailand.com/en/products/...: HTTP 500 'Your request was blocked by security policy' (WAF); host stopped",
+  "https://www.motoman.com/getmedia/*.pdf: robots.txt disallows the datasheet PDFs and the download area is behind a contact form; NHC10 left",
+  "https://www.e-mechatronics.com/product/robot/assembly/lineup/gp165r/ (directory URL): 403 Apache 'Forbidden' (no index page; the sitemap-listed spec.html pages answer 200 and were used)",
+  "https://hiwin.com/wp-content/uploads/Multi-Axis-Robots-Industrial-Robotics.pdf and HIWIN-Product-Directory-2023W.pdf: 404 (removed)",
+  "https://motioncontrolsystems.hiwin.com/: no response (connection failed)"
+ ],
+ "leads": [
+  {
+   "name": "Hiwin RA610-1355-GA, RA610-1672-GA, RA610-1869-GA (search-summary records)",
+   "url": "https://hiwin.com/products/robots/ra610-gc/",
+   "why_not_ingested": "GA generation no longer on hiwin.com (only RA610-GC); old HIWIN PDFs 404; hiwin.tw disallows ClaudeBot. Only robodk/third-party values exist; nothing filed."
+  },
+  {
+   "name": "Hiwin RA605-710-GB picture",
+   "url": "https://hiwin.com/products/robots/ra605-gc/",
+   "why_not_ingested": "hiwin.com shows only the RA605-909-GC photo"
+  },
+  {
+   "name": "Yaskawa NHC10 repeatability, mass, dof",
+   "url": "https://www.motoman.com/en-us/products/robots/industrial/assembly/nhc-series/nhc10",
+   "why_not_ingested": "page shows payload/reach only; datasheet PDF is robots-disallowed and form-gated; not on e-mechatronics or yaskawa.eu.com"
+  },
+  {
+   "name": "Delta DRVA4L7 picture",
+   "url": "https://www.deltaww.com/en-US/products/articulated-robot",
+   "why_not_ingested": "no DRVA4L7 model page on deltaww.com (drva4l7 404; sitemap lists DRVA1L7, DRVA1LC, DRVA4LCS61, DRVA8LN/LP)"
+  },
+  {
+   "name": "Neuromeka Indy-RP2 picture",
+   "url": "https://www.neuromeka.com/indy",
+   "why_not_ingested": "Indy page mentions Indy-RP2 in text only; no RP2 photo"
+  },
+  {
+   "name": "Mitsubishi RH-1FRHR5515 arm mass",
+   "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/ceiling_mounted/rhfrhr-series/rh-1frhr5515-d.html",
+   "why_not_ingested": "filed 49 kg with doubt:mass_kg; not in FR catalogue L09091-Q; a RH-FRHR catalogue would settle it"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-jp-kr-tw",
+   "queries": [
+    "worklist jp-tw (84) + spot_jp-tw (16): maker pages, sitemaps, spec PDFs"
+   ],
+   "pages_read": 75,
+   "new_records": 0,
+   "new_fields": 130,
+   "saturated": false,
+   "notes": "Fill pass only; no new models added. Yamaha and Shibaura publish series photos only."
+  }
+ ],
+ "records": [
+  {
+   "id": "yamaha_yk120xg",
+   "vendor": "Yamaha Motor",
+   "name": "YK120XG",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/img/index/img01_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the tiny series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk150xg",
+   "vendor": "Yamaha Motor",
+   "name": "YK150XG",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/pdf/index/YK150XG_E_0707.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/img/index/img01_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the tiny series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites). Mass from the maker spec sheet: 'Weight (Excluding robot cable) 4.0 kg' (text layer present, not image-only).",
+   "mass_kg": 4.0
+  },
+  {
+   "id": "yamaha_yk180xg",
+   "vendor": "Yamaha Motor",
+   "name": "YK180XG",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/img/index/img01_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the tiny series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk180x",
+   "vendor": "Yamaha Motor",
+   "name": "YK180X",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/pdf/index/YK180X_E_0707.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/img/index/img01_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the tiny series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites). Mass from the maker spec sheet: 'Weight (Excluding robot cable) 5.5 kg' (text layer present, not image-only).",
+   "mass_kg": 5.5
+  },
+  {
+   "id": "yamaha_yk220x",
+   "vendor": "Yamaha Motor",
+   "name": "YK220X",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/img/index/img01_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/tiny/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the tiny series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk250xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK250XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk350xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK350XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk400xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK400XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk500xglp",
+   "vendor": "Yamaha Motor",
+   "name": "YK500XGLP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk600xglp",
+   "vendor": "Yamaha Motor",
+   "name": "YK600XGLP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk500xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK500XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk600xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK600XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk1000xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK1000XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk600xghp",
+   "vendor": "Yamaha Motor",
+   "name": "YK600XGHP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk700xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK700XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk800xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK800XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk900xgp",
+   "vendor": "Yamaha Motor",
+   "name": "YK900XGP",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/proof/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the proof series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk300xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK300XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk400xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK400XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk500xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK500XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk600xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK600XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk1000xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK1000XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk700xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK700XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk800xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK800XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "yamaha_yk900xgs",
+   "vendor": "Yamaha Motor",
+   "name": "YK900XGS",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/img/index/img_l.jpg",
+     "page": "https://global.yamaha-motor.com/business/robot/lineup/ykxg/hang_inverse/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the hang_inverse series photo on Yamaha's series page; it shows two arms of the series side by side and Yamaha publishes no per-model photo (series and spec pages checked, global and JP sites)."
+  },
+  {
+   "id": "shibaura_thl300",
+   "vendor": "Shibaura Machine",
+   "name": "THL300",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/small_thl_series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/en/product/robot/gazou/thl_small.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/small_thl_series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (2 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl400",
+   "vendor": "Shibaura Machine",
+   "name": "THL400",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/small_thl_series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/en/product/robot/gazou/thl_small.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/small_thl_series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (2 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl500",
+   "vendor": "Shibaura Machine",
+   "name": "THL500",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/c-312-01.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl600",
+   "vendor": "Shibaura Machine",
+   "name": "THL600",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/c-312-01.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl700",
+   "vendor": "Shibaura Machine",
+   "name": "THL700",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/c-312-01.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/thl.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl800",
+   "vendor": "Shibaura Machine",
+   "name": "THL800",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/thl_high_payload.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl900",
+   "vendor": "Shibaura Machine",
+   "name": "THL900",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/thl_high_payload.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_thl1000",
+   "vendor": "Shibaura Machine",
+   "name": "THL1000",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/thl_high_payload.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/large_thl_series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_tvm900",
+   "vendor": "Shibaura Machine",
+   "name": "TVM900",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/tv/TVMs240.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_tvm1200",
+   "vendor": "Shibaura Machine",
+   "name": "TVM1200",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/tv/TVMs240.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_tvm1500",
+   "vendor": "Shibaura Machine",
+   "name": "TVM1500",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/tv/TVMs240.jpg",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/tv/tvm.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:three_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (3 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_the800",
+   "vendor": "Shibaura Machine",
+   "name": "THE800",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/THE800_1000.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/THE800_1000_en_t.png",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/THE800_1000.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (2 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "shibaura_the1000",
+   "vendor": "Shibaura Machine",
+   "name": "THE1000",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/THE800_1000.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.shibaura-machine.co.jp/images/smjp/jp/product/robot/lineup/th/THE800_1000_en_t.png",
+     "page": "https://www.shibaura-machine.co.jp/en/product/robot/lineup/th/THE800_1000.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: the series lineup photo on Shibaura's page (2 arms of the series together, small, about 180-250 px); Shibaura shows no per-model photo on the EN or JP pages."
+  },
+  {
+   "id": "hiwin_ra610_1476_gc",
+   "vendor": "Hiwin",
+   "name": "RA610-1476-GC",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Robots-Catalog-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/robots-ra610-1151-gc.png",
+     "page": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "Mass from the HIWIN Robots catalogue RA610-GC table (Weight[kg] 136/143/147/150/152 for the 1151/1355/1476/1672/1869 arms). Picture: the RA610-1151-GC photo (file name) is the only picture on the RA610-GC page; it serves all five arms.",
+   "mass_kg": 147
+  },
+  {
+   "id": "hiwin_ra610_1672_gc",
+   "vendor": "Hiwin",
+   "name": "RA610-1672-GC",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Robots-Catalog-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/robots-ra610-1151-gc.png",
+     "page": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "Mass from the HIWIN Robots catalogue RA610-GC table (Weight[kg] 136/143/147/150/152 for the 1151/1355/1476/1672/1869 arms). Picture: the RA610-1151-GC photo (file name) is the only picture on the RA610-GC page; it serves all five arms.",
+   "mass_kg": 150
+  },
+  {
+   "id": "hiwin_ra610_1869_gc",
+   "vendor": "Hiwin",
+   "name": "RA610-1869-GC",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Robots-Catalog-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/robots-ra610-1151-gc.png",
+     "page": "https://hiwin.com/products/robots/ra610-gc/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "Mass from the HIWIN Robots catalogue RA610-GC table (Weight[kg] 136/143/147/150/152 for the 1151/1355/1476/1672/1869 arms). Picture: the RA610-1151-GC photo (file name) is the only picture on the RA610-GC page; it serves all five arms.",
+   "mass_kg": 152
+  },
+  {
+   "id": "hiwin_ra605_909",
+   "vendor": "Hiwin",
+   "name": "RA605-909",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Robots-Catalog-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://hiwin.com/products/robots/ra605-gc/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/robots-ra605-909-gc.png",
+     "page": "https://hiwin.com/products/robots/ra605-gc/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Real maker sources read: HIWIN Robots catalogue (RA605-GB / RA605-GC table: 909 arm rated 5 kg, max 7 kg, reach 909, ±0.03, 45 kg, 6 DOF; same for GB and GC) and the RA605-GC page. The record's suffix-less name fits both GB and GC; the picture is the RA605-909-GC.",
+   "reach_mm": 909,
+   "payload_kg": 5,
+   "payload_max_kg": 7,
+   "repeatability_mm": 0.03,
+   "mass_kg": 45,
+   "dof": 6
+  },
+  {
+   "id": "hiwin_ra605_710_gb",
+   "vendor": "Hiwin",
+   "name": "RA605-710-GB",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Robots-Catalog-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Real maker datasheet read: HIWIN Robots catalogue RA605-GB column, 710 arm: rated 5 kg, max 7 kg, reach 710, ±0.02 mm, 40 kg, 6 DOF, IP32. No picture: hiwin.com shows only the RA605-909-GC photo; hiwin.tw robots.txt disallows ClaudeBot (not used).",
+   "reach_mm": 710,
+   "payload_kg": 5,
+   "payload_max_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 40,
+   "dof": 6
+  },
+  {
+   "id": "delta_electronics_drv70l7",
+   "vendor": "Delta Electronics",
+   "name": "DRV70L7",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.deltaww.com/en-US/products/articulated-robot/drv70l7r65",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://filecenter.deltaww.com/products/images/2603/202603251346151215001.jpg",
+     "page": "https://www.deltaww.com/en-US/products/articulated-robot/drv70l7r65",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture from Delta's model page for DRV70L7R65 (the only page Delta has for this arm; suffix variant of the same arm). Image URL is in the page's server-rendered HTML (no /api/ call used)."
+  },
+  {
+   "id": "delta_electronics_drv90l7",
+   "vendor": "Delta Electronics",
+   "name": "DRV90L7",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.deltaww.com/en-US/products/articulated-robot/drv90l7r65",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://filecenter.deltaww.com/products/images/2603/202603251348353928001.jpg",
+     "page": "https://www.deltaww.com/en-US/products/articulated-robot/drv90l7r65",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture from Delta's model page for DRV90L7R65 (the only page Delta has for this arm; suffix variant of the same arm). Image URL is in the page's server-rendered HTML (no /api/ call used)."
+  },
+  {
+   "id": "delta_electronics_drva4lc",
+   "vendor": "Delta Electronics",
+   "name": "DRVA4LC",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.deltaww.com/en-US/products/articulated-robot/drva4lcs61",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://filecenter.deltaww.com/products/images/2609/202609011532237775001.jpg",
+     "page": "https://www.deltaww.com/en-US/products/articulated-robot/drva4lcs61",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture from Delta's model page for DRVA4LCS61 (the only page Delta has for this arm; suffix variant of the same arm). Image URL is in the page's server-rendered HTML (no /api/ call used)."
+  },
+  {
+   "id": "neuromeka_indy7",
+   "vendor": "Neuromeka",
+   "name": "Indy7",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.neuromeka.com/indy",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/a83c47_2ea2e7bded0840318272552604899d17~mv2.webp",
+     "page": "https://www.neuromeka.com/indy",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:reach_mm",
+    "differs_from_earlier:repeatability_mm",
+    "differs_from_earlier:mass_kg",
+    "read_from_image:reach_mm",
+    "read_from_image:repeatability_mm",
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Neuromeka's Indy page shows the current Indy7 (v3) with its spec table as a picture: Reach (Maximum) 1206 mm, Workspace 800 mm, ±0.05 mm, Weight 34 kg, payload 7 kg, 6 DOF. Earlier record values (1300 / ±0.1 / 28 kg) come from an older datasheet; likely an earlier generation. Picture: 'indy7v3' photo on the same page.",
+   "reach_mm": 1206,
+   "repeatability_mm": 0.05,
+   "mass_kg": 34
+  },
+  {
+   "id": "neuromeka_indy12",
+   "vendor": "Neuromeka",
+   "name": "Indy12",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.neuromeka.com/indy",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/a83c47_beb1c51e2d0740feb6889854f77d2377~mv2.webp",
+     "page": "https://www.neuromeka.com/indy",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:reach_mm",
+    "differs_from_earlier:repeatability_mm",
+    "differs_from_earlier:mass_kg",
+    "read_from_image:reach_mm",
+    "read_from_image:repeatability_mm",
+    "read_from_image:mass_kg"
+   ],
+   "notes": "Neuromeka's Indy page shows the current Indy12 (v3) spec table as a picture: Reach (Maximum) 1703 mm, Workspace 1200 mm, ±0.05 mm, Weight 57 kg, payload 12 kg. Earlier values (1800 / ±0.1 / 55 kg) are from an older catalogue. Picture: 'INDY12 v3' photo.",
+   "reach_mm": 1703,
+   "repeatability_mm": 0.05,
+   "mass_kg": 57
+  },
+  {
+   "id": "techman_robot_tm30sc",
+   "vendor": "Techman Robot",
+   "name": "TM30SC",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.tm-robot.com/en/product/tm-ai-cobot-s-series",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://tmwebtest.blob.core.windows.net/triwebtest/images/fb33c2babd46283a/Product-TM30S_img.png",
+     "page": "https://www.tm-robot.com/en/product/tm-ai-cobot-s-series",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Techman has no TM30SC page (tm30sc and tm30s-c URLs 404); picture is the TM30S product image on the S-series page."
+  },
+  {
+   "id": "mitsubishi_electric_rv_2fr",
+   "vendor": "Mitsubishi Electric",
+   "name": "RV-2FR",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://se-fa.mitsubishielectric.com/fa/products/rbt/robot/vertical/rvfr-series/rv-2fr-d-s25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltf15d1b9cd2ea0c8e/6b2042a5488bd623fa55bf16/313052.jpg",
+     "page": "https://se-fa.mitsubishielectric.com/fa/products/rbt/robot/vertical/rvfr-series/rv-2fr-d-s25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.40 RV-2FR(B) column: 19 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RV-2FR-D-S25 page (controller suffix variant of the same arm).",
+   "mass_kg": 19
+  },
+  {
+   "id": "mitsubishi_electric_rv_2frlb",
+   "vendor": "Mitsubishi Electric",
+   "name": "RV-2FRLB",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://se-fa.mitsubishielectric.com/fa/products/rbt/robot/vertical/rvfr-series/rv-2frlb-d-s25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt25cd6dc6023dcb69/6b2187eb2e475fd13b2d4ab2/313085.jpg",
+     "page": "https://se-fa.mitsubishielectric.com/fa/products/rbt/robot/vertical/rvfr-series/rv-2frlb-d-s25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.40 RV-2FRL(B) column: 21 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RV-2FRLB-D-S25 page (controller suffix variant of the same arm).",
+   "mass_kg": 21
+  },
+  {
+   "id": "mitsubishi_electric_rh_3frhr3515",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-3FRHR3515",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/ceiling_mounted/rhfrhr-series/rh-3frhr3515-d-s25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt75fa5a94e8f4a288/6b2042a50a58513932e2f1e6/312998.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/ceiling_mounted/rhfrhr-series/rh-3frhr3515-d-s25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.58 RH-3FRHR3515 (standard) column: 24 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-3FRHR3515-D-S25 page (controller suffix variant of the same arm). The EU product page's 'Weight' field says 29 kg; the catalogue's 24 kg is kept.",
+   "mass_kg": 24
+  },
+  {
+   "id": "mitsubishi_electric_rh_3frh3515",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-3FRH3515",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh3515-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltbf90874db6fd71c7/6b2187dbb0eb05e65e66f445/312928.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh3515-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.52 RH-3FRH3515/12C column: 29 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-3FRH3515-D page (controller suffix variant of the same arm).",
+   "mass_kg": 29
+  },
+  {
+   "id": "mitsubishi_electric_rh_3frh4515",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-3FRH4515",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh3515-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltbf90874db6fd71c7/6b2187dbb0eb05e65e66f445/312928.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh3515-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.52 RH-3FRH4515/12C column: 29 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-3FRH3515-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 29
+  },
+  {
+   "id": "mitsubishi_electric_rh_3frh5515",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-3FRH5515",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh5515-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt59d6debaba528ae0/6b2187dca3d8847c2da283c2/312930.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-3frh5515-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.52 RH-3FRH5515/12C column: 32 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-3FRH5515-D page (controller suffix variant of the same arm).",
+   "mass_kg": 32
+  },
+  {
+   "id": "mitsubishi_electric_rh_6frh3520",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-6FRH3520",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blteb806fd0665babd1/6b2042a2d122a22d7e9c3c85/312985.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.54 RH-6FRH35XX column: 36 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-6FRH5520N-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 36
+  },
+  {
+   "id": "mitsubishi_electric_rh_6frh4520",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-6FRH4520",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blteb806fd0665babd1/6b2042a2d122a22d7e9c3c85/312985.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.54 RH-6FRH45XX column: 36 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-6FRH5520N-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 36
+  },
+  {
+   "id": "mitsubishi_electric_rh_6frh5520",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-6FRH5520",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blteb806fd0665babd1/6b2042a2d122a22d7e9c3c85/312985.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-6frh5520n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.54 RH-6FRH55XX column: 37 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-6FRH5520N-D page (controller suffix variant of the same arm).",
+   "mass_kg": 37
+  },
+  {
+   "id": "mitsubishi_electric_rh_12frh5535",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-12FRH5535",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltde03fdb45047f061/6b2042a33601c405aeb68ba1/312991.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.56 RH-12FRH55XX column: 65 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-12FRH8535N-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 65
+  },
+  {
+   "id": "mitsubishi_electric_rh_12frh7035",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-12FRH7035",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltde03fdb45047f061/6b2042a33601c405aeb68ba1/312991.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.56 RH-12FRH70XX column: 67 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-12FRH8535N-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 67
+  },
+  {
+   "id": "mitsubishi_electric_rh_12frh8535",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-12FRH8535",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/bltde03fdb45047f061/6b2042a33601c405aeb68ba1/312991.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-12frh8535n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.56 RH-12FRH85XX column: 69 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-12FRH8535N-D page (controller suffix variant of the same arm).",
+   "mass_kg": 69
+  },
+  {
+   "id": "mitsubishi_electric_rh_20frh8535",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-20FRH8535",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-20frh10035n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt8a2b857383a401e2/6b2187e5d6f42624126085be/312995.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-20frh10035n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image:series_level"
+   ],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.56 RH-20FRH85XX column: 75 kg (robot arm). Picture: Mitsubishi Electric's own product photo of the sibling RH-20FRH10035N-D (no page for this stroke/reach variant on the EU sites).",
+   "mass_kg": 75
+  },
+  {
+   "id": "mitsubishi_electric_rh_20frh10035",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-20FRH10035",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.mitsubishielectric.co.jp/fa/document/catalog/robot/l-09091eng/l09091q.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-20frh10035n-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt8a2b857383a401e2/6b2187e5d6f42624126085be/312995.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/horizontal/rhfr-series/rh-20frh10035n-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass from MELFA FR series catalogue L(NA)09091ENG-Q (Aug 2026), p.56 RH-20FRH100XX column: 77 kg (robot arm). Picture: Mitsubishi Electric's own product photo on the RH-20FRH10035N-D page (controller suffix variant of the same arm).",
+   "mass_kg": 77
+  },
+  {
+   "id": "mitsubishi_electric_rh_1frhr5515",
+   "vendor": "Mitsubishi Electric",
+   "name": "RH-1FRHR5515",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/ceiling_mounted/rhfrhr-series/rh-1frhr5515-d.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://eu-images.contentstack.com/v3/assets/blt5412ff9af9aef77f/blt145b1f7cc457c597/6b2187e7b0eb05513c66f447/312997.jpg",
+     "page": "https://gb-fa.mitsubishielectric.com/fa/products/rbt/robot/ceiling_mounted/rhfrhr-series/rh-1frhr5515-d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "Mass is the 'Weight (kg) 49' field of the RH-1FRHR5515-D product data on Mitsubishi Electric's EU site; the RH-1FRHR is not in the FR catalogue L09091-Q. The same EU field matches the catalogue arm mass for 7 of 8 models checked but reads 29 vs 24 kg for RH-3FRHR3515, so it may include packing or another item. Picture: Mitsubishi's own product photo on that page.",
+   "mass_kg": 49
+  },
+  {
+   "id": "denso_vs050s2",
+   "vendor": "Denso",
+   "name": "VS050S2",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/iryou/VS-S2.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Spec table: Weight approx. 34 kg.",
+   "mass_kg": 34
+  },
+  {
+   "id": "denso_hs035a1",
+   "vendor": "Denso",
+   "name": "HS035A1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/four/hs-a1.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "HS-A1 spec table: Weight approx. 25 kg (one value for all three arms).",
+   "mass_kg": 25
+  },
+  {
+   "id": "denso_hs045a1",
+   "vendor": "Denso",
+   "name": "HS045A1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/four/hs-a1.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "HS-A1 spec table: Weight approx. 25 kg (one value for all three arms); position repeatability J1+J2 ±0.02 mm (045 and 055 share the cell; 035 is ±0.015).",
+   "mass_kg": 25,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "denso_hs055a1",
+   "vendor": "Denso",
+   "name": "HS055A1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/four/hs-a1.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "HS-A1 spec table: Weight approx. 25 kg (one value for all three arms); position repeatability J1+J2 ±0.02 mm (045 and 055 share the cell; 035 is ±0.015).",
+   "mass_kg": 25,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "denso_vm_60b1",
+   "vendor": "Denso",
+   "name": "VM-60B1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/five-six/vm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "VM spec table: Weight approx. 82 kg (one cell for VM-6083 and VM-60B1).",
+   "mass_kg": 82
+  },
+  {
+   "id": "denso_hsr065a1",
+   "vendor": "Denso",
+   "name": "HSR065A1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.densorobotics.com/products/4-axis/hsr-series/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "DENSO Robotics HSR spec table: position repeatability J1+J2 ±0.012 mm (HSR055A1 and HSR065A1 share the cell).",
+   "repeatability_mm": 0.012
+  },
+  {
+   "id": "denso_vp_6242",
+   "vendor": "Denso",
+   "name": "VP-6242",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.densorobotics.com/products/5-6-axis/vp-series/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.denso-wave.com/en/robot/product/five-six/vp.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "DENSO Robotics VP-series summary table: 6-Axis ±0.020 mm. The detailed spec tables on densorobotics.com and denso-wave.com print '-' for VP-6242 repeatability.",
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "epson_gx4_c251s",
+   "vendor": "Epson",
+   "name": "GX4-C251S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/GX4C-SCARA-Robot/p/RGX4-C251SSTS8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Epson spec 'Weight': GX4-C251x: 15 kg.",
+   "mass_kg": 15
+  },
+  {
+   "id": "epson_c8_c901s",
+   "vendor": "Epson",
+   "name": "C8-C901S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/6-Axis/C8LC-6-Axis-Robot/p/RC8-C901ST83SL",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Epson spec 'Weight': 53 kg (IP: 57 kg) - cables not included.",
+   "mass_kg": 53
+  },
+  {
+   "id": "epson_gx8_c452s",
+   "vendor": "Epson",
+   "name": "GX8-C452S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/GX8C-SCARA-Robot/p/RGX8-C452SST8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Epson spec 'Weight': GX8-C45x Tabletop & Ceiling: 33 kg.",
+   "mass_kg": 33
+  },
+  {
+   "id": "epson_gx10_c651s",
+   "vendor": "Epson",
+   "name": "GX10-C651S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/GX10C-SCARA-Robot/p/RGX10-C651SST8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Epson spec 'Weight': GX10-C65x Tabletop & Ceiling: 46 kg.",
+   "mass_kg": 46
+  },
+  {
+   "id": "epson_gx20_c851s",
+   "vendor": "Epson",
+   "name": "GX20-C851S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/GX20C-SCARA-Robot/p/RGX20-C851SST8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Epson spec 'Weight': GX20-C85x Tabletop & Ceiling: 49 kg.",
+   "mass_kg": 49
+  },
+  {
+   "id": "epson_gx4_b301s",
+   "vendor": "Epson",
+   "name": "GX4-B301S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/Epson-GX4B-SCARA-Robot---300mm/p/RGX4-B301SSTSE",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=df967297b44ce05212241617c9c49ac060003e0f&vid=df967297b44ce05212241617c9c49ac060003e0f&prid=300Wx300H&clid=SAPDAM&prclid=productpictures&assetDescr=GX4B-A301S_Product_03_690x460",
+     "page": "https://epson.com/For-Work/Robots/SCARA/Epson-GX4B-SCARA-Robot---300mm/p/RGX4-B301SSTSE",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: Epson's own GX4B-300mm page shows pictures named GX4B-A301S, i.e. one picture for the A and B generations; no B-only picture exists."
+  },
+  {
+   "id": "epson_c8_b901s",
+   "vendor": "Epson",
+   "name": "C8-B901S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/6-Axis/Epson-C8LB-6-Axis-Robot/p/RC8-B901STE3SS",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=e9531329abf5c1badea27b691ff5999a8810e3e8&vid=e9531329abf5c1badea27b691ff5999a8810e3e8&prid=300Wx300H&clid=SAPDAM&prclid=productpictures&assetDescr=C8L-B_6-Axis_Robot_hero_Product_01_690x460%402x",
+     "page": "https://epson.com/For-Work/Robots/6-Axis/Epson-C8LB-6-Axis-Robot/p/RC8-B901STE3SS",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "SPOTCHECK_FIX: re-checked; the picture is named 'C8L-B_6-Axis_Robot_hero' on Epson's C8LB page, i.e. this model's own picture. The C8-A901S record carries a different picture (c8l_011)."
+  },
+  {
+   "id": "epson_gx8_a552s",
+   "vendor": "Epson",
+   "name": "GX8-A552S",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://epson.com/For-Work/Robots/SCARA/GX8-SCARA-Robot---550mm/p/RGX8-A552SSTD",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://mediaserver.goepson.com/adaptivemedia/rendition?id=1acd79bc09fb020c396b72bb5e731700411e52df&vid=1acd79bc09fb020c396b72bb5e731700411e52df&prid=300Wx300H&clid=SAPDAM&prclid=productpictures&assetDescr=SCARA_GX8-550_A552S_04_690x460",
+     "page": "https://epson.com/For-Work/Robots/SCARA/GX8-SCARA-Robot---550mm/p/RGX8-A552SSTD",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "SPOTCHECK_FIX: re-checked; the picture is named 'SCARA_GX8-550_A552S' on Epson's GX8-550 page, i.e. this model's own picture. The GX8-B552S record carries 'GX8B-A552S', a picture Epson names for both generations."
+  },
+  {
+   "id": "fanuc_sr_3ia_u",
+   "vendor": "FANUC",
+   "name": "SR-3iA/U",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/files/data-sheets/sr-3ia-u-datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.fanucamerica.com/products/robot/sr-3ia-u",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "FANUC data sheet: repeatability ±0.01 (J1, J2), ±0.01 (J3), ±0.004° (J4).",
+   "repeatability_mm": 0.01
+  },
+  {
+   "id": "fanuc_r_2000_180f_27e",
+   "vendor": "FANUC",
+   "name": "R-2000/180F-27E",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/files/data-sheets/r-2000-180f-27e-datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.fanucamerica.com/products/robot/r-2000-180f-27e",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "FANUC data sheet: mechanical weight 1105 kg (** without controller).",
+   "mass_kg": 1105
+  },
+  {
+   "id": "fanuc_lr_mate_200id_7l",
+   "vendor": "FANUC",
+   "name": "LR Mate 200iD/7L",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/products/robot/lr-mate-200id-7l",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:reach_mm",
+    "differs_from_earlier:mass_kg"
+   ],
+   "notes": "SPOTCHECK_FIX: fanucamerica.com /7L page: Reach 911 mm, Mechanical Weight 27 kg (the stored 717 / 25 were the base LR Mate 200iD).",
+   "reach_mm": 911,
+   "mass_kg": 27,
+   "supersedes": {
+    "reach_mm": "reviews/20261215_spotcheck.md",
+    "mass_kg": "reviews/20261215_spotcheck.md"
+   }
+  },
+  {
+   "id": "fanuc_crx_10ia",
+   "vendor": "FANUC",
+   "name": "CRX-10iA",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/products/robot/crx-10ia",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:repeatability_mm"
+   ],
+   "notes": "SPOTCHECK_FIX: fanucamerica.com CRX-10iA page: Repeatability ±0.05 mm.",
+   "repeatability_mm": 0.05,
+   "supersedes": {
+    "repeatability_mm": "reviews/20261215_spotcheck.md"
+   }
+  },
+  {
+   "id": "fanuc_r_2000id_165fh",
+   "vendor": "FANUC",
+   "name": "R-2000iD/165FH",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/products/robot/r-2000id-165fh",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/r-2000id-165fh/r-2000id-165fh.png",
+     "page": "https://www.fanucamerica.com/products/robot/r-2000id-165fh",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: the only product picture on FANUC America's 165FH page (the other is a text banner, not used); the R-2000iD/165FH and /210FH share one arm, so the series flag is added. fanuc.eu has no 165FH page (404)."
+  },
+  {
+   "id": "yaskawa_mpp3h",
+   "vendor": "Yaskawa",
+   "name": "MPP3H",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://www.e-mechatronics.com/product/robot/picking_packing/lineup/mpp3h/spec.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:reach_mm",
+    "differs_from_earlier:reach_mm",
+    "out_of_scope:delta"
+   ],
+   "notes": "SPOTCHECK_FIX: e-mechatronics spec table prints 最大リーチ φ1300 mm and 動作範囲 φ1300 mm × H300 mm (a workspace diameter); reach = 1300/2 = 650 mm (derived). Parallel-link (4 DOF) robot.",
+   "reach_mm": 650,
+   "supersedes": {
+    "reach_mm": "reviews/20261215_spotcheck.md"
+   }
+  },
+  {
+   "id": "yaskawa_gp165r",
+   "vendor": "Yaskawa",
+   "name": "GP165R",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.e-mechatronics.com/product/robot/assembly/lineup/gp165r/spec.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.e-mechatronics.com/product/robot/include/gp165r/image/gp165r.png",
+     "page": "https://www.e-mechatronics.com/product/robot/assembly/lineup/gp165r/spec.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: gp165r.png is the GP165R's own file on its e-mechatronics spec page, but Yaskawa renders the GP165R and SP150R shelf-mount arms alike; series flag added."
+  },
+  {
+   "id": "hyundai_robotics_hdr80_22",
+   "vendor": "Hyundai Robotics",
+   "name": "HDR80-22",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hd-hyundairobotics.com/en/biz/product/detail/15",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://hd-hyundairobotics.com/api/v1/file/ck/view/3914",
+     "page": "https://hd-hyundairobotics.com/en/biz/product/detail/15",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: the single picture on Hyundai's product page (HDR80-22 / YS080 (one page for the family)); Hyundai uses one render per family. URL is the page-facing one (it 302s to a signed S3 URL)."
+  },
+  {
+   "id": "hyundai_robotics_hdt350_30",
+   "vendor": "Hyundai Robotics",
+   "name": "HDT350-30",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hd-hyundairobotics.com/en/biz/product/detail/103",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://hd-hyundairobotics.com/api/v1/file/ck/view/12671",
+     "page": "https://hd-hyundairobotics.com/en/biz/product/detail/103",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: the single picture on Hyundai's product page (HDT series page); Hyundai uses one render per family. URL is the page-facing one (it 302s to a signed S3 URL)."
+  },
+  {
+   "id": "hyundai_robotics_ha006l",
+   "vendor": "Hyundai Robotics",
+   "name": "HA006L",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://hd-hyundairobotics.com/en/biz/product/detail/8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://hd-hyundairobotics.com/api/v1/file/ck/view/3907",
+     "page": "https://hd-hyundairobotics.com/en/biz/product/detail/8",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: the single picture on Hyundai's product page (HA006L / HH010L family); Hyundai uses one render per family. URL is the page-facing one (it 302s to a signed S3 URL)."
+  },
+  {
+   "id": "rainbow_robotics_rb3_1200n",
+   "vendor": "Rainbow Robotics",
+   "name": "RB3-1200N",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://rainbow-robotics.com/products/rb3-1200n/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://rainbow-robotics.com/wp-content/uploads/2026/06/Pose-A-RB3-1200N.png",
+     "page": "https://rainbow-robotics.com/products/rb3-1200n/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "SPOTCHECK_FIX: the picture is named Pose-A-RB3-1200N on the RB3-1200N page (own file); the RB10-1300N has its own Pose-A-RB10-1300N file but Rainbow renders the arms alike, so the series flag is added."
+  }
+ ]
+}

@@ -1,0 +1,1125 @@
+{
+ "drop": "claude_n_vendor-list_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "https://www.schierle.de/downloads/",
+  "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+  "https://www.yeeyoung.com.tw/en/e-catalog.html",
+  "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+  "http://www.honestprosper.com/",
+  "https://zc-aluminum.com/",
+  "https://www.alusic.com/alusic-catalogs-all-product-lines",
+  "https://www.minitec.de/en/service/downloads-catalog-ordering"
+ ],
+ "blocked": [
+  "www.airhydraulic.com: HTTP 406 to curl (Golden Asia), not retried",
+  "www.szgylc.com: no connection (HTTP 000), not retried"
+ ],
+ "leads": [
+  {
+   "name": "MiniTec profile cross-section PDF",
+   "url": "https://www.minitec.de/fileadmin/user_upload/aluprofile/MiniTec_Profilquerschnitte.pdf",
+   "why_not_ingested": "T-slot, out of scope today"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "vendor-list",
+   "queries": [
+    "B:inometa-gmbh",
+    "B:hoberg-driesch-schierle-gmbh",
+    "B:yee-young-industrial-co-ltd",
+    "B:hinsheng-industrial-co-ltd",
+    "B:golden-asia-industrial-co-ltd",
+    "B:foshan-zhongchang-aluminum-co-ltd",
+    "B:dongguan-guoyao-aluminium-co-ltd-gylc",
+    "B:alusic",
+    "B:minitec",
+    "B:igus",
+    "B:siddhi-engineers",
+    "B:foshan-weiyingjia-technology"
+   ],
+   "pages_read": 14,
+   "new_records": 15,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Tier B zero-record rows visited (INOMETA records in claude_n_inometa_20261215). In scope with data: INOMETA, Yee Young, Honest Prosper. Out: Schierle (round), Alusic/MiniTec/igus (T-slot/open), Zhongchang (custom). Blocked: Golden Asia 406, GYLC no connect. Not opened: Siddhi, Weiyingjia (marketplace-only)."
+  }
+ ],
+ "makers": [
+  {
+   "name": "INOMETA GmbH",
+   "vendor_id": "inometa-gmbh",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://tubesandprofiles.inometa.de/produkte/zylinderrohre"
+    ],
+    "got": "23 profiles with kg/m (MM, compact, short stroke); 8 sections built and checked",
+    "notes": "tier B -> A candidate: public dimension tables with kg/m. Drop claude_n_inometa_20261215. Online shop behind login."
+   }
+  },
+  {
+   "name": "Hoberg & Driesch Schierle GmbH",
+   "vendor_id": "hoberg-driesch-schierle-gmbh",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.schierle.de/downloads/"
+    ],
+    "got": "Lieferprogramm 2026 p.30-31: 'Aluminium-Pneumatikrohre (PNA)' are ROUND tubes only (ID x OD x wall, kg/m, AlMgSi0.5, H11)",
+    "notes": "tier T (plain round tube, no corner features): out of scope. Stockholder, maker not stated."
+   }
+  },
+  {
+   "name": "Yee Young Industrial Co., Ltd.",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html"
+    ],
+    "got": "6 mickey-mouse profile sizes (OD, wall, envelope, pitch, hole); no drawing, no kg/m",
+    "notes": "tier B confirmed; inquiry cart (rfq)."
+   }
+  },
+  {
+   "name": "Hinsheng Industrial / Honest Prosper",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html"
+    ],
+    "got": "9 mickey-mouse sizes (ID x OD, pitch, ear width, hole); photo only",
+    "notes": "tier B confirmed; the vendor master's note 'round tubes only' is incomplete: page AL-P lists ISO 6431 profile tubes. Site is http only (SSL error on https)."
+   }
+  },
+  {
+   "name": "Golden Asia Industrial Co., Ltd.",
+   "vendor_id": "golden-asia-industrial-co-ltd",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "blocked",
+    "sites": [
+     "https://www.airhydraulic.com/"
+    ],
+    "got": "nothing",
+    "notes": "HTTP 406 to curl (bot filter); vendor master already says round tube only. Workstation-browser candidate, low value."
+   }
+  },
+  {
+   "name": "Foshan Zhongchang Aluminum Co., Ltd.",
+   "vendor_id": "foshan-zhongchang-aluminum-co-ltd",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://zc-aluminum.com/"
+    ],
+    "got": "architectural and custom OEM profiles; no cylinder or corner-hole range",
+    "notes": "tier D (custom die) or T; die cost/MOQ not on the home page."
+   }
+  },
+  {
+   "name": "Dongguan Guoyao (GYLC)",
+   "vendor_id": "dongguan-guoyao-aluminium-co-ltd-gylc",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "blocked",
+    "sites": [
+     "https://www.szgylc.com/"
+    ],
+    "got": "nothing",
+    "notes": "no connection (HTTP 000) from the cloud; workstation-browser candidate. Linear-module profiles per the vendor master."
+   }
+  },
+  {
+   "name": "Alusic S.p.A.",
+   "vendor_id": "alusic",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.alusic.com/alusic-catalogs-all-product-lines"
+    ],
+    "got": "public PDF catalogues per line incl. FC linear axes; 3D/STEP configurator",
+    "notes": "tier T for this exploration (T-slot and slotted linear-axis profiles). Note for later: publishes catalogues and STEP."
+   }
+  },
+  {
+   "name": "MiniTec",
+   "vendor_id": "minitec",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.minitec.de/en/service/downloads-catalog-ordering"
+    ],
+    "got": "public MiniTec_Profilquerschnitte.pdf (profile cross sections)",
+    "notes": "tier T (T-slot). Vector cross-section PDF: good L2 source if T-slot ever comes in scope."
+   }
+  },
+  {
+   "name": "igus",
+   "vendor_id": "igus",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "pending",
+    "sites": [],
+    "got": "not opened",
+    "notes": "drylin rails are open guide profiles, not closed corner-bore sections: suggest tier T for this library."
+   }
+  },
+  {
+   "name": "Siddhi Engineers",
+   "vendor_id": "siddhi-engineers",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "no_site",
+    "sites": [],
+    "got": "nothing",
+    "notes": "IndiaMART only (per vendor master); not opened this run."
+   }
+  },
+  {
+   "name": "Foshan Weiyingjia Technology",
+   "vendor_id": "foshan-weiyingjia-technology",
+   "found_via": "vendor-list",
+   "stage2": {
+    "status": "no_site",
+    "sites": [],
+    "got": "nothing",
+    "notes": "Alibaba storefront only (Alibaba blocked from cloud)."
+   }
+  }
+ ],
+ "records": [
+  {
+   "id": "yeeyoung_ytt6aprofile_32",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 32",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 32",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 57.06,
+   "outer_h_mm": 57.06,
+   "bore_mm": 32,
+   "bore_shape": "round",
+   "wall_mm": 2.8,
+   "corner_hole_d_mm": 5.4,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 32.5,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 32, OD 36, thickness 2.8, A 57.06, B 45.96, C 32.5, D 5.4. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "yeeyoung_ytt6aprofile_40",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 40",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 40",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 64.84,
+   "outer_h_mm": 64.84,
+   "bore_mm": 40,
+   "bore_shape": "round",
+   "wall_mm": 2.8,
+   "corner_hole_d_mm": 5.4,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 38,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 40, OD 45, thickness 2.8, A 64.84, B 53.74, C 38, D 5.4. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "yeeyoung_ytt6aprofile_50",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 50",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 50",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 78.76,
+   "outer_h_mm": 78.76,
+   "bore_mm": 50,
+   "bore_shape": "round",
+   "wall_mm": 3,
+   "corner_hole_d_mm": 7.3,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 46.5,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 50, OD 55, thickness 3, A 78.76, B 65.76, C 46.5, D 7.3. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "yeeyoung_ytt6aprofile_63",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 63",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 63",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 92.9,
+   "outer_h_mm": 92.9,
+   "bore_mm": 63,
+   "bore_shape": "round",
+   "wall_mm": 3,
+   "corner_hole_d_mm": 7.3,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 56.6,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 63, OD 68, thickness 3, A 92.9, B 79.9, C 56.6, D 7.3. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "yeeyoung_ytt6aprofile_80",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 80",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 80",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 116.52,
+   "outer_h_mm": 116.52,
+   "bore_mm": 80,
+   "bore_shape": "round",
+   "wall_mm": 3.5,
+   "corner_hole_d_mm": 9,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 72,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 80, OD 86, thickness 3.5, A 116.52, B 101.82, C 72, D 9. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "yeeyoung_ytt6aprofile_100",
+   "supplier": "Yee Young Industrial Co., Ltd.",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "yee-young-industrial-co-ltd",
+   "part_number": "YT T6A profile 100",
+   "name": "Aluminium alloy profile tube for pneumatic cylinders (mickey-mouse, 4 lugs), bore 100",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": null,
+   "outer_w_mm": 140.56,
+   "outer_h_mm": 140.56,
+   "bore_mm": 100,
+   "bore_shape": "round",
+   "wall_mm": 3.5,
+   "corner_hole_d_mm": 9,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 89,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "anodized 20-30 um, up to HV400, Rz 3.2-5, ID H11, straightness 1 mm/m",
+   "lengths_mm": null,
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "https://www.yeeyoung.com.tw/comm/upimage/p-130423-02548.jpg",
+     "page": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.yeeyoung.com.tw/en/product-273470/Aluminum-Alloy-Round-Profile-Tube-AA6063-T5-YT-T6A.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:A",
+    "letters_inferred:A=tip-to-tip,B=hole diagonal (=C*sqrt2),C=pitch,D=hole",
+    "no_drawing:photo_only"
+   ],
+   "notes": "Yee Young (Changhua, TW) product YT T6A, 'Aluminum Alloy Profile Tube' table: ID 100, OD 106, thickness 3.5, A 140.56, B 125.8, C 89, D 9. No drawing; B = C x sqrt2 exactly, so B is the hole-to-hole diagonal and A the lug tip-to-tip span across opposite lugs (the envelope with the lugs on the axes). Inquiry cart only."
+  },
+  {
+   "id": "honestprosper_alp_32",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 32x37",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 32",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 42.5,
+   "outer_h_mm": 42.5,
+   "bore_mm": 32,
+   "bore_shape": "round",
+   "wall_mm": 2.5,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 32.5,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 37, T+E 42.5) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 32 x 37, T 32.5 x 32.5, E 10, 4-d d1 5.2. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_40",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 40x45",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 40",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 48,
+   "outer_h_mm": 48,
+   "bore_mm": 40,
+   "bore_shape": "round",
+   "wall_mm": 2.5,
+   "corner_hole_d_mm": 5.2,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 38,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 45, T+E 48) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 40 x 45, T 38 x 38, E 10, 4-d d1 5.2. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_50",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 50x55",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 50",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 58.5,
+   "outer_h_mm": 58.5,
+   "bore_mm": 50,
+   "bore_shape": "round",
+   "wall_mm": 2.5,
+   "corner_hole_d_mm": 6.8,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 46.5,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 55, T+E 58.5) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 50 x 55, T 46.5 x 46.5, E 12, 4-d d1 6.8. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_63",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 63x68",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 63",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 68.5,
+   "outer_h_mm": 68.5,
+   "bore_mm": 63,
+   "bore_shape": "round",
+   "wall_mm": 2.5,
+   "corner_hole_d_mm": 6.8,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 56.5,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 68, T+E 68.5) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 63 x 68, T 56.5 x 56.5, E 12, 4-d d1 6.8. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_80",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 80x87",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 80",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 87,
+   "outer_h_mm": 87,
+   "bore_mm": 80,
+   "bore_shape": "round",
+   "wall_mm": 3.5,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 72,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 87, T+E 86) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 80 x 87, T 72 x 72, E 14, 4-d d1 8.7. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_100",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 100x107",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 100",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 107,
+   "outer_h_mm": 107,
+   "bore_mm": 100,
+   "bore_shape": "round",
+   "wall_mm": 3.5,
+   "corner_hole_d_mm": 8.7,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 89,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 107, T+E 104) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 100 x 107, T 89 x 89, E 15, 4-d d1 8.7. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_125",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 125x132.5",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 125",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 132.5,
+   "outer_h_mm": 132.5,
+   "bore_mm": 125,
+   "bore_shape": "round",
+   "wall_mm": 3.75,
+   "corner_hole_d_mm": 13.5,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 110,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 132.5, T+E 130.5) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 125 x 132.5, T 110 x 110, E 20.5, 4-d d1 13.5. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_160",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 160x168.5",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 160",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 168.5,
+   "outer_h_mm": 168.5,
+   "bore_mm": 160,
+   "bore_shape": "round",
+   "wall_mm": 4.25,
+   "corner_hole_d_mm": 17.5,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 140,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 168.5, T+E 165.5) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 160 x 168.5, T 140 x 140, E 25.5, 4-d d1 17.5. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  },
+  {
+   "id": "honestprosper_alp_200",
+   "supplier": "Hinsheng Industrial Co., Ltd. (Honest Prosper)",
+   "maker": null,
+   "seller_role": "maker",
+   "vendor_id": "hinsheng-industrial-co-ltd",
+   "part_number": "AL-P 200x212",
+   "name": "AL-P ISO 6431 aluminium pneumatic cylinder profile tube (mickey-mouse), bore 200",
+   "country": "TW",
+   "kind": "cylinder_barrel",
+   "standard": "ISO 6431 (page)",
+   "outer_w_mm": 212,
+   "outer_h_mm": 212,
+   "bore_mm": 200,
+   "bore_shape": "round",
+   "wall_mm": 6.0,
+   "corner_hole_d_mm": 17.5,
+   "corner_holes": 4,
+   "corner_hole_type": "unknown",
+   "corner_hole_pitch_mm": 175,
+   "alloy": "6063",
+   "temper": "T5",
+   "bore_finish": "ID H9-H10, Ra <= 0.4 um, plating up to 20 um, HV400, straightness 0.8 mm/m",
+   "lengths_mm": [
+    2000,
+    3000
+   ],
+   "purchase_route": "rfq",
+   "ship_region": [
+    "global"
+   ],
+   "price_date": "2026-12-15",
+   "images": [
+    {
+     "url": "http://www.honestprosper.com/images/aluminum-alloy-profile-tube.jpg",
+     "page": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "section_photo"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.honestprosper.com/pneumatic-(air)-cylinder-tubing/pneumatic-cylinder-tube.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_w_mm": 0,
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "wall_mm": 0,
+    "corner_hole_d_mm": 0,
+    "corner_hole_pitch_mm": 0,
+    "corner_holes": 0
+   },
+   "flags": [
+    "derived:outer_w_mm=max(OD 212, T+E 208) (ear envelope with ears on the diagonals, assumes ear end concentric with the hole; no envelope published)",
+    "derived:wall_mm=(OD-ID)/2",
+    "letters_inferred:T=pitch,E=ear width,d1=hole",
+    "no_drawing:photo_only (small product photo)"
+   ],
+   "notes": "Honest Prosper / Hinsheng (Changhua, TW) AL-P table: ID x OD 200 x 212, T 175 x 175, E 33, 4-d d1 17.5. Same T/E/hole as INOMETA ID58 and Omar serie 80 for d32-50. Material A6063-T5, standard length 2-3 m."
+  }
+ ]
+}

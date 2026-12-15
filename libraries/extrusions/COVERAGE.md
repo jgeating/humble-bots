@@ -18,6 +18,7 @@ Same rule as the actuator library (`../actuators/COVERAGE.md`). `build_extrusion
 | aliexpress | stage 1: AliExpress search results for cylinder barrel tube and closed corner-hole profile, sold by length with card checkout; the maker or store behind each (owner 2026-12-13; common/prompts/aliexpress_two_stage.md) |
 | aliexpress-makers | stage 2: each maker or store found on AliExpress looked up directly (own site, Alibaba, Made-in-China, 1688) for section drawings, CAD, alloy (owner 2026-12-14) |
 | marketplaces | Amazon, eBay, Alibaba, Made-in-China, IndiaMART listings of barrel profile by the metre |
+| vendor-list | the vendor master's extrusion vendors, one by one by tier ([VENDORS.md](VENDORS.md), brief [prompts/vendor_sweep.md](prompts/vendor_sweep.md)); added 2026-12-15. Exhausted when every A/B/C/D row is visited once |
 
 ## Unsearchable spaces
 

@@ -1,0 +1,1924 @@
+{
+ "drop": "claude_n_vendors2-new-research_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "docs.hebi.us hardware.html kit datasheets + X-Series manuals",
+  "hebirobotics.com/robot-arms",
+  "github.com/HighTorque-Robotics/Panthera-HT_Main (README, parameter manual, parameter_v3.jpg)",
+  "hightorque.cn/Panthera-HT_Hub",
+  "discover-robotics.com products (sitemap) airbot-play, airbot-p7",
+  "docs.airbots.online (moved, 404)",
+  "i2rt.com",
+  "github.com/i2rt-robotics/i2rt model docs",
+  "roboticscenter.ai sitemaps: i2RT YAM, TRLC DK1, TianJi MARVIN",
+  "github.com/robot-learning-co/trlc-dk1 + docs.robot-learning.co",
+  "quanser.com/products/qarm",
+  "limxdynamics.com tron2 + spec",
+  "dorna.ai (once), github.com/dorna-robotics",
+  "makerfabs.com robots.txt",
+  "WebSearch: HEBI A-2085-06; Panthera-HT; AIRBOT Play; i2RT YAM; TianJi MARVIN (CN+EN); Dorna TA; makerfabs robot arm"
+ ],
+ "blocked": [
+  "https://i2rt.com/: Cloudflare 403 'Verifying your connection' (unblock: workstation browser)",
+  "https://www.makerfabs.com/ and wiki.makerfabs.com: robots.txt disallows ClaudeBot / anthropic-ai / Claude-Web, so not read (unblock: owner decision or a human read)",
+  "https://dorna.ai/products-and-services/robots-and-accessories/dorna-ta: 200 but Next.js client-side render, no specs in HTML (tried once; unblock: workstation browser)",
+  "https://docs.airbots.online: redirects to docs.discover-robotics.com which serves 404 for the old paths"
+ ],
+ "leads": [
+  {
+   "name": "WowRobo OpenArm",
+   "url": "https://shop.wowrobo.com",
+   "why_not_ingested": "wowrobo.com is a manufacturing/fulfilment partner; its store is shop.wowrobo.com (shopify, owner of Shopify family today was another agent; retry another day). OpenArm itself is already in the registry as Enactic OpenArm 2.0."
+  },
+  {
+   "name": "TRLC DK1 (The Robot Learning Company)",
+   "url": "https://github.com/robot-learning-co/trlc-dk1",
+   "why_not_ingested": "no reach/payload published anywhere (repo, docs.robot-learning.co, robot-learning.co is JS-only); distributor lists only $8,500 bimanual kit, 20 kg, 14 DoF (7+1 per arm), DM4340/DM4310 follower. Apache-2.0, Germany (UG)."
+  },
+  {
+   "name": "Dorna Robotics (Dorna TA, Dorna 2, Dorna 2S)",
+   "url": "https://dorna.ai/products-and-services/robots-and-accessories/dorna-ta",
+   "why_not_ingested": "specs rendered client-side only; GitHub dorna README gives the original 5-axis Dorna as 'about 1.1 kg, about 500 mm' (approximate, no picture); aggregator qviro values not used"
+  },
+  {
+   "name": "Makerfabs 6 DOF Robot Arm with Raspberry Pi Pico ($99)",
+   "url": "https://www.makerfabs.com/raspberry-pi-pico-6-dof-robot-arm.html",
+   "why_not_ingested": "makerfabs robots.txt disallows Claude agents"
+  },
+  {
+   "name": "TianJi MARVIN M6S / M6S Lite / M3S Long configurations",
+   "url": "https://www.roboticscenter.ai/store/product/tianji-marvin-series",
+   "why_not_ingested": "distributor lists M6S SRS-686, CCS-696, CCS-809, M3S Long CCS-920, M6S Lite CCS-615/680/750 without per-model specs; no TianJi maker site found"
+  },
+  {
+   "name": "HEBI A-2590-01 T-Series 4-DoF SCARA",
+   "url": "https://docs.hebi.us/hardware.html",
+   "why_not_ingested": "no datasheet of its own (docs link the X-Series A-2084-01 manual as 'similar to')"
+  },
+  {
+   "name": "HighTorque Panthera-HT_S (mini)",
+   "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Main/blob/main/README_en.md",
+   "why_not_ingested": "only in a commented-out README section (641 mm span, 3 kg, 2.85 kg payload); not released"
+  },
+  {
+   "name": "Fictionlab Panthera-HT",
+   "url": "https://www.mybotshop.de/Fictionlab-Panthera-HT",
+   "why_not_ingested": "Fictionlab is a reseller; filed under the maker HighTorque Robotics"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "research",
+   "queries": [
+    "HEBI arm kit datasheets",
+    "Panthera-HT",
+    "AIRBOT Play/P7",
+    "i2RT YAM family",
+    "TianJi MARVIN",
+    "Quanser QArm",
+    "LimX TRON 2",
+    "Dorna",
+    "TRLC DK1",
+    "Makerfabs"
+   ],
+   "pages_read": 38,
+   "new_records": 28,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "new makers HEBI (15), HighTorque (1), Discover Robotics (2), i2RT (6), TianJi (2), Quanser (1), LimX (1); i2RT and TianJi values via a US distributor (maker sites refuse or none found)"
+  }
+ ],
+ "records": [
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:mass_kg_includes_gripper",
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach 325 mm). Payload without gas spring. Mass is the datasheet 'Weight (w/ Gripper Assembly)' 4.0 kg. Default config 3x R8-16 + 1x R8-3, IP67. Datasheet is an image PDF; values read from the rendered page.",
+   "id": "hebi_a_2240_04",
+   "name": "A-2240-04 R-Series 4-DoF Arm",
+   "family": "R-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 650,
+   "payload_kg": 1.0,
+   "payload_max_kg": 3.0,
+   "mass_kg": 4.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/r-series/A-2240-04_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2240-04.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:mass_kg_includes_gripper",
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach 350 mm). Payload with gas spring. Mass 5.25 kg is 'Weight (w/ Gripper Assembly)'. Default 3x R8-16 + 2x R8-3, IP67. Image PDF read visually.",
+   "id": "hebi_a_2240_05",
+   "name": "A-2240-05 R-Series 5-DoF Arm",
+   "family": "R-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 700,
+   "payload_kg": 2.0,
+   "payload_max_kg": 4.5,
+   "mass_kg": 5.25,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/r-series/A-2240-05_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2240-05.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:mass_kg_includes_gripper",
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach 375 mm). Payload with gas spring. Mass 6.00 kg is 'Weight (w/ Gripper Assembly)'. Default 3x R8-16 + 3x R8-3, IP67. Image PDF read visually.",
+   "id": "hebi_a_2240_06",
+   "name": "A-2240-06 R-Series 6-DoF Arm",
+   "family": "R-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 0.5,
+   "payload_max_kg": 3.0,
+   "mass_kg": 6.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/r-series/A-2240-06_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2240-06.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach 325 mm). Without gas spring. Mass 3.5 kg 'Weight (w/o T-Slot Frame)'. 1x R8-16, 1x R8-9, 2x R8-3. Image PDF read visually.",
+   "id": "hebi_a_2302_01",
+   "name": "A-2302-01 R-Series 4-DoF SCARA Arm",
+   "family": "R-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 650,
+   "payload_kg": 1.0,
+   "payload_max_kg": 4.0,
+   "mass_kg": 3.5,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/r-series/A-2302-01_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2302-01.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:mass_kg_includes_gripper",
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach 500 mm). Max reach printed as 1.00 m. Mass 8.25 kg is 'Weight (w/ Gripper Assembly)'. Image PDF read visually.",
+   "id": "hebi_a_2303_01",
+   "name": "A-2303-01 R-Series 7-DoF Double Shoulder Arm",
+   "family": "R-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 1000,
+   "payload_kg": 1.0,
+   "payload_max_kg": 3.0,
+   "mass_kg": 8.25,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/r-series/A-2303-01_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2303-01.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach half mm). Calculated with default configuration with gas spring (T5-4/T5-9/T5-4/T5-1). Image PDF read visually.",
+   "id": "hebi_a_2580_04",
+   "name": "A-2580-04 T-Series 4-DoF Arm",
+   "family": "T-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 650,
+   "payload_kg": 1.0,
+   "payload_max_kg": 5.0,
+   "mass_kg": 3.5,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/t-series/A-2580-04_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2580-04.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "speed_dps": 540
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach half mm). Default config with gas spring (T8-9/T8-16/T8-9/T5-1/T5-1). Image PDF read visually.",
+   "id": "hebi_a_2580_05",
+   "name": "A-2580-05 T-Series 5-DoF Arm",
+   "family": "T-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 650,
+   "payload_kg": 1.0,
+   "payload_max_kg": 5.0,
+   "mass_kg": 5.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/t-series/A-2580-05_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2580-05.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "speed_dps": 540
+    },
+    {
+     "j": 5,
+     "speed_dps": 540
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach half mm). Default config with gas spring. Image PDF read visually.",
+   "id": "hebi_a_2580_06",
+   "name": "A-2580-06 T-Series 6-DoF Arm",
+   "family": "T-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 0.6,
+   "payload_max_kg": 3.5,
+   "mass_kg": 5.6,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/t-series/A-2580-06_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2580-06.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "speed_dps": 190
+    },
+    {
+     "j": 5,
+     "speed_dps": 190
+    },
+    {
+     "j": 6,
+     "speed_dps": 190
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = datasheet 'Payload @ Max Reach'; payload_max_kg = 'Payload @ Half Reach' (half reach half mm). Default configuration. Image PDF read visually.",
+   "id": "hebi_a_2582_07",
+   "name": "A-2582-07 T-Series 7-DoF Double Shoulder Arm",
+   "family": "T-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 900,
+   "payload_kg": 1.0,
+   "payload_max_kg": 3.0,
+   "mass_kg": 9.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/t-series/A-2582-07_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2582-07.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "speed_dps": 90
+    },
+    {
+     "j": 4,
+     "speed_dps": 90
+    },
+    {
+     "j": 5,
+     "speed_dps": 540
+    },
+    {
+     "j": 6,
+     "speed_dps": 540
+    },
+    {
+     "j": 7,
+     "speed_dps": 540
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "from_spec_image:datasheet"
+   ],
+   "notes": "payload_kg = 'Payload at Max Reach, Continuous' 0.5 kg (peak 2.5 kg); payload_max_kg = continuous payload at 700 mm reach 1.5 kg (peak 9.0 kg). Weight 12 kg. Max speed at full extension 2.5 m/s sweep / 5 m/s lift. Default 3x T8-9+, 2x T25-20, 2x T25-40. Datasheet updated 9/21/2026. L and R variants (A-2753-07L/R).",
+   "id": "hebi_a_2753_07",
+   "name": "A-2753-07 T25-T8 7-DoF Arm",
+   "family": "T-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 1100,
+   "payload_kg": 0.5,
+   "payload_max_kg": 1.5,
+   "mass_kg": 12.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/datasheets/t-series/A-2753-07_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0,
+    "tcp_speed_max_mps": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2753-07.png",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "tcp_speed_max_mps": 2.5,
+   "specs_extra": [
+    {
+     "key": "payload_peak_at_max_reach",
+     "value": 2.5,
+     "unit": "kg",
+     "basis": "datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_peak_at_700mm",
+     "value": 9.0,
+     "unit": "kg",
+     "basis": "datasheet",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "no_image"
+   ],
+   "notes": "payload_kg = 'Max Continuous Payload' 1.00 kg, payload_max_kg = 'Max Peak Payload' 1.50 kg. Weight 2.5 kg excludes T-slot frame. X-Series kit, listed on docs.hebi.us as the predecessor of the T-Series kits; no picture on the docs page.",
+   "id": "hebi_a_2084_01",
+   "name": "A-2084-01 X-Series 4-DoF SCARA Arm",
+   "family": "X-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 650,
+   "payload_kg": 1.0,
+   "payload_max_kg": 1.5,
+   "mass_kg": 2.5,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/assyInstructions/A-2084-01_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "no_image"
+   ],
+   "notes": "payload_kg = 'Max Continuous Payload' 1.25 kg, payload_max_kg = 'Max Peak Payload' 1.75 kg. X-Series kit, listed on docs.hebi.us as the predecessor of the T-Series kits; no picture on the docs page.",
+   "id": "hebi_a_2085_04",
+   "name": "A-2085-04 X-Series 4-DoF Arm",
+   "family": "X-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 650,
+   "payload_kg": 1.25,
+   "payload_max_kg": 1.75,
+   "mass_kg": 3.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/assyInstructions/A-2085-04_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:payload_kg",
+    "no_image"
+   ],
+   "notes": "payload_kg = 'Max Continuous Payload' 3.50 kg, payload_max_kg = 'Max Peak Payload' 9.00 kg (manual does not say at which reach). X-Series kit, listed on docs.hebi.us as the predecessor of the T-Series kits; no picture on the docs page.",
+   "id": "hebi_a_2085_05",
+   "name": "A-2085-05 X-Series 5-DoF Arm",
+   "family": "X-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 650,
+   "payload_kg": 3.5,
+   "payload_max_kg": 9.0,
+   "mass_kg": 3.5,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/assyInstructions/A-2085-05_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:mass_kg_includes_gripper",
+    "no_image"
+   ],
+   "notes": "payload_kg = 'Payload @ Max Reach' 0.60 kg, payload_max_kg = 'Payload @ Half Reach' 3.5 kg (half reach printed '375 m', a typo for 375 mm). Weight 4.75 kg with gripper assembly. X-Series kit, listed on docs.hebi.us as the predecessor of the T-Series kits; no picture on the docs page.",
+   "id": "hebi_a_2085_06",
+   "name": "A-2085-06 X-Series 6-DoF Arm",
+   "family": "X-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 0.6,
+   "payload_max_kg": 3.5,
+   "mass_kg": 4.75,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/assyInstructions/A-2085-06_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "no_image"
+   ],
+   "notes": "payload_kg = 'Payload @ Max Reach' 1.5 kg, payload_max_kg = 'Payload @ Half Reach' 3 kg (half reach printed '450 m'). Weight 9 kg. Joint speeds 15 RPM. X-Series kit, listed on docs.hebi.us as the predecessor of the T-Series kits; no picture on the docs page.",
+   "id": "hebi_a_2099_07",
+   "name": "A-2099-07 X-Series 7-DoF Double Shoulder Arm",
+   "family": "X-Series",
+   "vendor": "HEBI Robotics",
+   "country": "US",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 900,
+   "payload_kg": 1.5,
+   "payload_max_kg": 3.0,
+   "mass_kg": 9.0,
+   "interfaces": [
+    "ROS",
+    "Python",
+    "MATLAB",
+    "C++",
+    "Ethernet"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/resources/kits/assyInstructions/A-2099-07_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": "高擎动力",
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "payload_is_maximum"
+   ],
+   "notes": "Maker HighTorque (Shenzhen); Fictionlab (PL) and MYBOTSHOP resell it. reach_mm = the maker's '臂展 860mm' (arm span) on the Hub page; the parameter manual calls the same 860 mm 'standing dimensions', so it may be the stretched length incl. gripper, not a reach radius. Payload 'Maximum Load 3.5kg' (only value). Repeatability 0.1 mm from the manual's intro text ('repeat positioning accuracy reaches 0.1 mm'); the manual's <0.15 mm is the gripper's. Peak joint torque 36 Nm (manual) / 45 Nm (parameter image v3). Joint ranges from parameter_v3.jpg: J1 -180..180, J2 0..200, J3 0..230, J4 -90..90, J5 -90..90, J6 -180..180. Derived from Ragtime_Panthera (open source). A smaller Panthera-HT_S (641 mm span, 2.85 kg, 3 kg) is in a commented-out README section, not released.",
+   "id": "hightorque_panthera_ht",
+   "name": "Panthera-HT",
+   "family": "Panthera",
+   "vendor": "HighTorque Robotics",
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 860,
+   "payload_kg": 3.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.35,
+   "voltage_V": 24,
+   "tcp_speed_max_mps": 0.8,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360
+    },
+    {
+     "j": 2,
+     "range_deg": 200
+    },
+    {
+     "j": 3,
+     "range_deg": 230
+    },
+    {
+     "j": 4,
+     "range_deg": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 360
+    }
+   ],
+   "interfaces": [
+    "CAN FD",
+    "ROS 2",
+    "Python SDK",
+    "C++ SDK",
+    "LeRobot"
+   ],
+   "open_source": "open_hw_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Main",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/HighTorque-Robotics/Panthera-HT_Main/main/documents/Panthera-HT_Parameter_Manual_A5.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://hightorque.cn/Panthera-HT_Hub/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 2,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1,
+    "voltage_V": 1,
+    "tcp_speed_max_mps": 1
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/HighTorque-Robotics/Panthera-HT_Main/main/images/7.jpg",
+     "page": "https://github.com/HighTorque-Robotics/Panthera-HT_Main",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": "求之科技",
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "derived:joints.range_deg"
+   ],
+   "notes": "Chinese product page 核心参数: 额定负载 1.5 kg (持续运行), 工作范围 647 mm, 重复定位精度 ±0.1 mm, 重量 3.78 kg, 24 V ±5% 9.2 A, 最大功耗 240 W. Joint ranges given as intervals (J1 -180..+120, J2 -170..+10, J3 -5..+180, J4 ±172.5, J5 ±105, J6 ±172); range_deg is the interval width. J1-J3 brakes. AIRBOT brand of Discover Robotics (Beijing). English page at /en/products/airbot-play.",
+   "id": "discover_robotics_airbot_play",
+   "name": "AIRBOT Play",
+   "family": "AIRBOT",
+   "vendor": "Discover Robotics",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 647,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 3.78,
+   "voltage_V": 24,
+   "power_max_W": 240,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 180,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 185,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 345,
+     "speed_dps": 360
+    },
+    {
+     "j": 5,
+     "range_deg": 210,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 344,
+     "speed_dps": 360
+    }
+   ],
+   "interfaces": [
+    "USB 2.0",
+    "RS485",
+    "ROS 2",
+    "Python",
+    "C++"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.discover-robotics.com/products/airbot-play",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "power_max_W": 0
+   },
+   "images": [
+    {
+     "url": "https://www.discover-robotics.com/robotics/airbot-play/devKit.png",
+     "page": "https://www.discover-robotics.com/products/airbot-play",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": "求之科技",
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "derived:joints.range_deg"
+   ],
+   "notes": "Page: 额定负载 3 kg, 最大臂展 640 mm, 重复定位精度 ±0.1 mm, 重量 5 kg, 48 V 5 A, 综合功耗 60 W, IP54, -10..55 °C, 10 TOPS onboard compute. Joint intervals J1 ±170, J2 -148..48, J3 ±170, J4 -145..5, J5 ±170, J6 ±45, J7 -90..70; range_deg is the width. Reach is the maker's '最大臂展/工作半径 640 mm'.",
+   "id": "discover_robotics_airbot_p7",
+   "name": "AIRBOT P7",
+   "family": "AIRBOT",
+   "vendor": "Discover Robotics",
+   "country": "CN",
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 640,
+   "payload_kg": 3,
+   "repeatability_mm": 0.1,
+   "mass_kg": 5,
+   "voltage_V": 48,
+   "power_W": 60,
+   "ip_rating": "IP54",
+   "temp_ambient_max_C": 55,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 196,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 340,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 150,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 340,
+     "speed_dps": 360
+    },
+    {
+     "j": 6,
+     "range_deg": 90,
+     "speed_dps": 360
+    },
+    {
+     "j": 7,
+     "range_deg": 160,
+     "speed_dps": 360
+    }
+   ],
+   "interfaces": [
+    "CAN FD",
+    "Ethernet",
+    "RS-485",
+    "USB-C",
+    "Python",
+    "C++",
+    "ROS 2"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.discover-robotics.com/products/airbot-p7",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "power_W": 0,
+    "temp_ambient_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.discover-robotics.com/robotics/airbot-p7/hero.png",
+     "page": "https://www.discover-robotics.com/products/airbot-p7",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor",
+    "image:series_level"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Distributor lists 5.02 kg with gripper; its compare table also says reach 780 mm (not used).",
+   "id": "i2rt_yam",
+   "name": "YAM",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 2,
+   "mass_kg": 4.29,
+   "price_usd": 2999,
+   "price_orig": 2999,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robot_models/arm/yam/v1/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/804b3e3bd261eb1562aaef98/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-yam-6dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor",
+    "image:series_level"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Distributor lists 5.06 kg with gripper.",
+   "id": "i2rt_yam_pro",
+   "name": "YAM Pro",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 3,
+   "mass_kg": 4.35,
+   "price_usd": 3499,
+   "price_orig": 3499,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-pro-6dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robot_models/arm/yam_pro/v1/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/433b076fcaf5149d00e72754/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-yam-pro-6dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor",
+    "image:series_level"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Distributor lists 4.76 kg with gripper.",
+   "id": "i2rt_yam_ultra",
+   "name": "YAM Ultra",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 4,
+   "mass_kg": 4.52,
+   "price_usd": 4399,
+   "price_orig": 4399,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-6dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robot_models/arm/yam_ultra/v1/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/6a76e24ec3e77b0e7d2d25c6/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-6dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Revision 2 of YAM Ultra (same kinematics, DM4340 on J4). Mass from the GitHub README arm table (4.597 kg). Distributor lists 5.3 kg net.",
+   "id": "i2rt_yam_ultra_2",
+   "name": "YAM Ultra 2",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 750,
+   "payload_kg": 4,
+   "mass_kg": 4.597,
+   "price_usd": 4399,
+   "price_orig": 4399,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-2-6dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/i2rt/products/i2rt-yam-ultra-2-6dof/yam-ultra2-gp-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-2-6dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Distributor lists 5.5 kg net.",
+   "id": "i2rt_big_yam",
+   "name": "BIG YAM",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1100,
+   "payload_kg": 4,
+   "mass_kg": 5.31,
+   "price_usd": 4999,
+   "price_orig": 4999,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-big-yam-6dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt/blob/main/i2rt/robot_models/arm/big_yam/v1/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/2409779d2f3ca3ef63294a33/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-big-yam-6dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:reach_mm",
+    "image:distributor"
+   ],
+   "notes": "i2rt.com answers a Cloudflare 403, so payload, workspace and price come from the US distributor Robotics Center (Silicon Valley Robotics Center), which quotes i2RT's own text ('Nominal Payload', 'Max. workspace range'). reach_mm = 'Max. workspace range' (radius or extent not stated; the maker's kinematic chain length is ~0.8 m, so it reads as a radius). mass_kg = 'Physical arm mass, excluding gripper and tips' from i2RT's MIT-licensed model docs on GitHub (CAD-derived). Price 'From $4,999' (single arm). Mass is the GitHub README's 7-DOF arm mass (base to link6, no gripper); its reach origin to TCP at home is 0.808 m. Actuators J1/J2 GF62X48-10, J3/J4 GF43X40-16, J5 GF43X40-10, J6/J7 GF43X10-10. Distributor lists 6 kg with gripper.",
+   "id": "i2rt_yam_7",
+   "name": "YAM 7",
+   "family": "YAM",
+   "vendor": "i2RT Robotics",
+   "country": null,
+   "category": "research",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 792,
+   "payload_kg": 4,
+   "mass_kg": 5.844,
+   "price_usd": 4999,
+   "price_orig": 4999,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "interfaces": [
+    "CAN",
+    "Python",
+    "ROS 2",
+    "MuJoCo"
+   ],
+   "open_source": "open_sw",
+   "license": "MIT",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-7dof",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/i2rt-robotics/i2rt",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.roboticscenter.ai/assets/redesign/dl/i2rt-yam-7.webp",
+     "page": "https://www.roboticscenter.ai/store/product/i2rt-yam-7dof",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": "天机智能",
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "image:series_level",
+    "image:distributor",
+    "source:distributor_only"
+   ],
+   "notes": "Force-controlled humanoid arm (torque sensors on all axes) sold as a dual-arm set (14 DoF, 7 per arm) with a dual-arm controller. No maker web page found; all values from the US distributor's spec table. Reach = 'Working Reach (J2 Axis To End Flange)'. Weight per arm 30 kg; rated payload per arm 20 kg; max TCP speed 2 m/s. Other configurations listed without specs: M6S SRS-686, M6S CCS-696, M6S CCS-809, M3S Long CCS-920, M6S Lite CCS-615/680/750 (the number appears to be the reach in mm).",
+   "id": "tianji_marvin_m20s_ccs_1050",
+   "name": "MARVIN M20S CCS-1050",
+   "family": "MARVIN",
+   "vendor": "TianJi",
+   "country": "CN",
+   "category": "humanoid",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 1050,
+   "payload_kg": 20,
+   "repeatability_mm": 0.1,
+   "mass_kg": 30,
+   "tcp_speed_max_mps": 2,
+   "ip_rating": "IP65",
+   "interfaces": [
+    "EtherCAT",
+    "RS485",
+    "CAN FD"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/tianji-marvin-series",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "tcp_speed_max_mps": 0
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/74a231e0a42226f4ed1001f9/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/tianji-marvin-series",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": "天机智能",
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "source:distributor_only",
+    "no_image"
+   ],
+   "notes": "Dual-arm humanoid upper body on a fixed stand (system ~80 kg, 14 DoF excl. hands) with M6 Lite arms; values per arm from the distributor: working radius 615 mm, rated payload 5 kg, repeatability ±0.03 mm, J1-J7 180°/s, force repeatability 0.15 N. Arm-only mass not given. Distributor's picture shows three robots, not used.",
+   "id": "tianji_marvin_pro_m6_lite",
+   "name": "Marvin Pro (M6 Lite arms)",
+   "family": "MARVIN",
+   "vendor": "TianJi",
+   "country": "CN",
+   "category": "humanoid",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 615,
+   "payload_kg": 5,
+   "repeatability_mm": 0.03,
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "speed_dps": 180
+    },
+    {
+     "j": 7,
+     "speed_dps": 180
+    }
+   ],
+   "interfaces": [
+    "EtherCAT",
+    "RS485",
+    "CAN",
+    "ROS 2"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/tianji-marvin-pro",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": []
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "doubt:payload_kg"
+   ],
+   "notes": "Maker page specs: Manipulator Weight 8.25 kg, Payload 350-750 g (range filed as payload_kg 0.35 / payload_max_kg 0.75; the page does not say what sets it), Reach 750 mm, Repeatability ±0.05 mm, Intel RealSense D415. 4 DOF roll-pitch-pitch-roll with tendon-driven two-stage gripper; education/research arm.",
+   "id": "quanser_qarm",
+   "name": "QArm",
+   "family": "QArm",
+   "vendor": "Quanser",
+   "country": "CA",
+   "category": "research",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 750,
+   "payload_kg": 0.35,
+   "payload_max_kg": 0.75,
+   "repeatability_mm": 0.05,
+   "mass_kg": 8.25,
+   "interfaces": [
+    "USB (QFLEX 2)",
+    "Simulink",
+    "Python",
+    "ROS"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.quanser.com/products/qarm/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.quanser.com/wp-content/uploads/2020/06/QArm-07-700x766.jpg",
+     "page": "https://www.quanser.com/products/qarm/",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "vendor_local": null,
+   "maker": null,
+   "seller_role": "maker",
+   "flags": [
+    "no_image",
+    "doubt:payload_max_kg"
+   ],
+   "notes": "Arm of the TRON 2 multi-form robot (dual-arm on biped/wheeled legs), not sold alone. Spec page: 'Maximum End Effector Load: 3 kg (per arm, rated) / 5 kg (per arm, fully extended)' (labels copied; 5 kg 'fully extended' is the maker's wording), end-effector speed 5 m/s, acceleration 36 m/s², repeatability ±0.5 mm. Overview page: '7-DoF robotic arm offering a 73cm reach'. Arm mass not published. Only picture is the whole multi-form platform (not used).",
+   "id": "limx_dynamics_tron_2_arm",
+   "name": "TRON 2 arm (7-DoF)",
+   "family": "TRON 2",
+   "vendor": "LimX Dynamics",
+   "country": "CN",
+   "category": "mobile_manip",
+   "dof": 7,
+   "kinematics": "7R",
+   "reach_mm": 730,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "repeatability_mm": 0.5,
+   "tcp_speed_max_mps": 5,
+   "interfaces": [
+    "EtherCAT",
+    "Ethernet",
+    "RS485",
+    "Python",
+    "C++",
+    "ROS 1",
+    "ROS 2"
+   ],
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2/spec",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "tcp_speed_max_mps": 0,
+    "reach_mm": 1
+   },
+   "images": []
+  }
+ ]
+}

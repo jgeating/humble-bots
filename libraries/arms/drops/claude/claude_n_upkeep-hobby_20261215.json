@@ -1,0 +1,2016 @@
+{
+ "drop": "claude_n_upkeep-hobby_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "waveshare.com sitemap (robot-arm category) and RoArm/SO-ARM product pages + wiki",
+  "hiwonder.com sitemap; wiki.hiwonder.com project docs (MaxArm, ArmPi FPV/Pro/mini, miniArm, xArm AI, LeArm AI, NexArm, JetMax, AiArm, LeRobot)",
+  "yahboom.store sitemap; yahboom.net/study pages; yahboom.com tbdetails titles (first ~90)",
+  "wiki.dfrobot.com ROB0036; dfrobot.com product-192/2596/2597/2598",
+  "Braccio++ product text PDF (media.digikey.com); sparkfun.com/arduino-braccio",
+  "adeept.com sitemap + Robotic Arm category",
+  "manual.rotrics.com product profile; rotrics.com home",
+  "PAROL6 README (raw.githubusercontent); source-robotics.com home",
+  "TheRobotStudio SO-ARM100 README; seeedstudio.com SO-ARM101/SO-ARM100 Pro pages; Seeed SO-101 datasheet PDF",
+  "Koch v1.1 and low_cost_robot READMEs",
+  "docs.openarm.dev; openarm.dev",
+  "AngelLM Thor README",
+  "poppy-ergo-jr README (poppy-project.org lapsed)",
+  "vassarrobotics.com",
+  "wlkata.com sitemaps, pages/compare, pages/product-mirobot-robotic-arm, pages/mt4-robotic-arm",
+  "robodk.com/robot/Wlkata/Haro380; cnx-software Haro380",
+  "reBot-DevArm README; seeedstudio reBot B601-DM/RS pages; reBot RS datasheet PDF",
+  "arctosrobotics.com; fashionstar.com.hk Star Arm 102",
+  "query: ARM-21N2 6DOF robot arm",
+  "query: Annin AR4 MK5 specifications",
+  "query: WLKATA Haro380 specifications",
+  "query: seeedstudio robotic arm reBot"
+ ],
+ "blocked": [
+  "www.hiwonder.com/products/* and /collections/*: HTTP 429 all session (Shopify rate limit); home page and sitemap answered 200",
+  "www.yahboom.store/products/*: HTTP 429 (Shopify) except dofbot-ultra once",
+  "store.arduino.cc/products/arduino-braccio-plus-plus: HTTP 429 (Shopify)",
+  "www.rotrics.com/products/dexarm: HTTP 429 (Shopify)",
+  "source-robotics.com/products/parol6-robotic-arm: HTTP 429 (Shopify)",
+  "www.wlkata.com/products/*: HTTP 429 (Shopify); /pages/* answered 200",
+  "www.anninrobotics.com and anninrobotics.com: Vercel Security Checkpoint (429 bot wall)",
+  "uk.robotshop.com: 403 Cloudflare 'Just a moment'",
+  "www.ebay.co.uk/itm/175239920656: 403",
+  "www.alibaba.com product-detail: captcha/punish page",
+  "aliexpress.us/.com: login-walled (recorded 2026-12-13, not retried); unbranded AliExpress records not filled",
+  "poppy-project.org: domain lapsed (DropCatch sale page)"
+ ],
+ "leads": [
+  {
+   "name": "Hiwonder JetArm / JetArm Pro / ArmPi Ultra / NexArm (6-axis, ROS, VLA, dual) / JetMax / AiArm / xArm 2.0",
+   "url": "https://www.hiwonder.com/sitemap_products_1.xml?from=1923993206835&to=7905556103255",
+   "why_not_ingested": "product pages 429; docs have no specs and no clean arm picture for these"
+  },
+  {
+   "name": "Yahboom JetCobot, DOFBOT (Raspberry Pi version), myCobot 320 resale",
+   "url": "https://www.yahboom.store/products/jetcobot",
+   "why_not_ingested": "store 429; JetCobot appears to be a myCobot 280-based resale, check maker before filing"
+  },
+  {
+   "name": "DFRobot ROB0182 Raspberry Pi Six-axis Robotic Arm (280 mm radius, 250 g, ±0.5 mm, 850 g, $918)",
+   "url": "https://www.dfrobot.com/product-2596.html",
+   "why_not_ingested": "reseller listing of what looks like Elephant Robotics myCobot 280 Pi; maker not named on page, belongs to the Elephant group"
+  },
+  {
+   "name": "WLKATA MiroMAX Core/Expert kits (reach missing)",
+   "url": "https://www.wlkata.com/products/wlkata-miromax-expert-kit-6-axis-industrial-grade-robotic-arm-plc-ros2-matlab-voice-control",
+   "why_not_ingested": "products 429"
+  },
+  {
+   "name": "Waveshare RoArm-M3-S Orin Nano AI Kit",
+   "url": "https://www.waveshare.com/roarm-m3-s-orin-nano-ai-kit.htm",
+   "why_not_ingested": "same arm as RoArm-M3-S AI Kit (kit variant)"
+  },
+  {
+   "name": "Fashion Star Star Arm 102-LD / 102-HD leader arms",
+   "url": "https://fashionstar.com.hk/robot-arm/star-arm-102/",
+   "why_not_ingested": "teleoperation leaders with no payload"
+  },
+  {
+   "name": "Seeed reBot Arm T701 bimanual",
+   "url": "https://github.com/Seeed-Projects/reBot-Arm-T701",
+   "why_not_ingested": "beta, not read"
+  },
+  {
+   "name": "Annin AR4 MK5 picture",
+   "url": "https://anninrobotics.com/product-page/ar4-mk5-robot-combo-kit/",
+   "why_not_ingested": "maker site bot-walled; no maker photo on GitHub"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-hobby",
+   "queries": [
+    "Waveshare/Hiwonder/Yahboom/WLKATA/Adeept/DFRobot/Seeed lineups via sitemaps",
+    "SO-101/Koch/PAROL6/Thor/OpenArm/Poppy READMEs",
+    "Arctos, Star Arm 102, reBot B601"
+   ],
+   "pages_read": 70,
+   "new_records": 20,
+   "new_fields": 60,
+   "saturated": false,
+   "notes": "Shopify stores (Hiwonder, Yahboom, WLKATA, Rotrics, Arduino, Source Robotics) rate-limited product pages all session; re-run from a workstation browser to fill Hiwonder/Yahboom specs."
+  },
+  {
+   "space": "marketplaces",
+   "queries": [
+    "ARM-21N2 6DOF robot arm"
+   ],
+   "pages_read": 3,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "AliExpress login wall, eBay 403, Alibaba captcha; unbranded records not filled."
+  }
+ ],
+ "records": [
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M3",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 560,
+   "payload_kg": 0.2,
+   "repeatability_mm": 5,
+   "mass_kg": 0.9735,
+   "voltage_V": 12,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.waveshare.com/wiki/RoArm-M3",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m3-s-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m3.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter"
+   ],
+   "notes": "Page title RoArm-M3-S (S = standard servos). Spec table: work space horizontal diameter 1120 mm max (360 deg), vertical 798 mm; load 0.2kg@0.5m; repeatability ≈±5 mm unidirectional; 7 ST-series bus servos 30 kg·cm @12 V (EoAT 20 kg·cm), 12-bit magnetic encoders; weight excludes 290 g table clamp. reach_mm = half the published 1120 mm horizontal workspace diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M3-S AI Kit",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 560,
+   "payload_kg": 0.2,
+   "repeatability_mm": 5,
+   "mass_kg": 0.9735,
+   "voltage_V": 12,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m3-s-2_2.jpg",
+     "page": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter",
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Dual-arm (leader + follower) kit of the RoArm-M3-S. Earlier record had reach 316.15 mm; the kit page's spec table gives workspace horizontal diameter 1120 mm (reach filed as 560). Spec table: work space horizontal diameter 1120 mm max (360 deg), vertical 798 mm; load 0.2kg@0.5m; repeatability ≈±5 mm unidirectional; 7 ST-series bus servos 30 kg·cm @12 V (EoAT 20 kg·cm), 12-bit magnetic encoders; weight excludes 290 g table clamp. reach_mm = half the published 1120 mm horizontal workspace diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M3-Pro AI Kit",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 560,
+   "payload_kg": 0.2,
+   "repeatability_mm": 5,
+   "mass_kg": 1.0208,
+   "voltage_V": 12,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm?sku=31269",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m3-s-2_2.jpg",
+     "page": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter",
+    "differs_from_earlier:reach_mm",
+    "image_shared_with_variants"
+   ],
+   "notes": "Pro = all-metal servo version, same page as the S kit (version option); mass RoArm-M3-Pro 1020.8±15 g. Picture is the M3-S arm (same geometry). Spec table: work space horizontal diameter 1120 mm max (360 deg), vertical 798 mm; load 0.2kg@0.5m; repeatability ≈±5 mm unidirectional; 7 ST-series bus servos 30 kg·cm @12 V (EoAT 20 kg·cm), 12-bit magnetic encoders; weight excludes 290 g table clamp. reach_mm = half the published 1120 mm horizontal workspace diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M3-Pro",
+   "dof": 5,
+   "kinematics": "5R",
+   "reach_mm": 560,
+   "payload_kg": 0.2,
+   "repeatability_mm": 5,
+   "mass_kg": 1.0208,
+   "voltage_V": 12,
+   "price_usd": null,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m3-s-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m3.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter",
+    "image_shared_with_variants"
+   ],
+   "notes": "Version option on the RoArm-M3 page (all-metal bus servos). Picture is the M3-S (identical outline). Spec table: work space horizontal diameter 1120 mm max (360 deg), vertical 798 mm; load 0.2kg@0.5m; repeatability ≈±5 mm unidirectional; 7 ST-series bus servos 30 kg·cm @12 V (EoAT 20 kg·cm), 12-bit magnetic encoders; weight excludes 290 g table clamp. reach_mm = half the published 1120 mm horizontal workspace diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M2-S",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 545,
+   "payload_kg": 0.5,
+   "repeatability_mm": 4,
+   "mass_kg": 0.826,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "gear": "direct"
+    },
+    {
+     "j": 2,
+     "range_deg": 180,
+     "gear": "direct"
+    },
+    {
+     "j": 3,
+     "range_deg": 180,
+     "gear": "direct"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m2-s-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter"
+   ],
+   "notes": "Spec table: work space horizontal diameter 1090 mm max, vertical 798 mm; load 0.5kg@0.5m; repeatability ≈±4 mm unidirectional; ST3215 servos 30 kg·cm @12 V; ranges BASE 360, SHOULDER 180, ELBOW 180, HAND 135/270 deg. reach_mm = half the 1090 mm diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M2-Pro",
+   "dof": 4,
+   "kinematics": "4R",
+   "reach_mm": 545,
+   "payload_kg": 0.5,
+   "repeatability_mm": 4,
+   "mass_kg": 0.8733,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360,
+     "gear": "direct"
+    },
+    {
+     "j": 2,
+     "range_deg": 180,
+     "gear": "direct"
+    },
+    {
+     "j": 3,
+     "range_deg": 180,
+     "gear": "direct"
+    }
+   ],
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m2-s-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter",
+    "image_shared_with_variants"
+   ],
+   "notes": "Version option on the RoArm-M2-S page: all-metal ST3235 bus servos; mass 873.3±15 g. Picture is the M2-S (same outline). Spec table: work space horizontal diameter 1090 mm max, vertical 798 mm; load 0.5kg@0.5m; repeatability ≈±4 mm unidirectional; ST3215 servos 30 kg·cm @12 V; ranges BASE 360, SHOULDER 180, ELBOW 180, HAND 135/270 deg. reach_mm = half the 1090 mm diameter."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M2-GA",
+   "dof": 4,
+   "kinematics": "other",
+   "reach_mm": 508.5,
+   "payload_kg": 0.5,
+   "repeatability_mm": 4,
+   "mass_kg": 0.93,
+   "voltage_V": 12,
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-ga.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m2-ga-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m2-ga.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_from_workspace_diameter"
+   ],
+   "notes": "3+1 DOF (3 arm joints + gripper). Spec table: horizontal diameter 1017 mm max, vertical 778 mm; load 0.5 kg at 0.5 m; repeatability ≈±4 mm; 930±15 g without clamp; ranges BASE 360, SHOULDER 180, ELBOW 180, HAND 180 deg. reach_mm = half of 1017 mm."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "RoArm",
+   "open_source": "open_sw",
+   "interfaces": [
+    "ESP32 WiFi/ESP-NOW",
+    "UART/USB JSON",
+    "ROS 2",
+    "LeRobot"
+   ],
+   "name": "RoArm-M1",
+   "dof": 5,
+   "kinematics": "other",
+   "reach_mm": null,
+   "payload_kg": null,
+   "price_usd": 299.99,
+   "price_orig": 299.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m1.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.waveshare.com/wiki/RoArm-M1",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/roarm-m1-1.jpg",
+     "page": "https://www.waveshare.com/roarm-m1.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "5 DOF including gripper, ST3215 30 kg·cm bus servos, upper arm with 1:3 timing-belt reduction (wiki). No reach or payload published on product page or wiki."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "Robot Arm Kit",
+   "open_source": "open_sw",
+   "interfaces": [
+    "Bluetooth"
+   ],
+   "name": "4-DOF Metal Robot Arm Kit for Raspberry Pi",
+   "dof": 4,
+   "kinematics": "other",
+   "reach_mm": null,
+   "payload_kg": null,
+   "controller": "Raspberry Pi driver HAT",
+   "price_usd": 49.99,
+   "price_orig": 49.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/robot-arm-for-pi.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/robot-arm-for-pi-7_3.jpg",
+     "page": "https://www.waveshare.com/robot-arm-for-pi.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Acrylic/metal 4-servo (metal-gear hobby servos) desktop arm kit; no reach/payload published."
+  },
+  {
+   "country": "CN",
+   "category": "open_hobby",
+   "seller_role": "maker",
+   "vendor_id": "waveshare",
+   "vendor": "Waveshare",
+   "family": "Robot Arm Kit",
+   "open_source": "open_sw",
+   "interfaces": [
+    "Bluetooth"
+   ],
+   "name": "4-DOF Metal Robot Arm Kit for micro:bit",
+   "dof": 4,
+   "kinematics": "other",
+   "reach_mm": null,
+   "payload_kg": null,
+   "controller": "micro:bit driver board",
+   "price_usd": 49.99,
+   "price_orig": 49.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/robot-arm-for-micro-bit.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/r/o/robot-arm-for-micro-bit-4_2.jpg",
+     "page": "https://www.waveshare.com/robot-arm-for-micro-bit.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Acrylic/metal 4-servo (metal-gear hobby servos) desktop arm kit; no reach/payload published."
+  },
+  {
+   "vendor": "Waveshare",
+   "name": "SO-ARM101 6-Axis Robotic Arm Kit",
+   "category": "open_hobby",
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/so-arm100-3dp-parts-kit.htm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/s/o/so-arm100-1.jpg",
+     "page": "https://www.waveshare.com/so-arm100-3dp-parts-kit.htm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "seller_role": "reseller",
+   "maker": "TheRobotStudio / Hugging Face LeRobot",
+   "vendor_id": "waveshare",
+   "notes": "Waveshare's SO-ARM100/101 page (one page, several kit options): SO-ARM101 servos 30 kg·cm @12 V, SO-ARM100 19.5 kg·cm @7.4 V, 12-bit magnetic encoders. No reach or payload stated on the page. Worklist AliExpress sources are login-walled."
+  },
+  {
+   "vendor": "Yahboom",
+   "name": "DOFBOT Ultra",
+   "family": "DOFBOT",
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "other",
+   "reach_mm": null,
+   "payload_kg": null,
+   "controller": "Raspberry Pi 5 or RDK X5",
+   "seller_role": "maker",
+   "vendor_id": "yahboom",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "sources": [
+    {
+     "url": "https://www.yahboom.store/products/dofbot-ultra",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.yahboom.store/cdn/shop/files/DOFBOTUltra_1.jpg?v=1784272002",
+     "page": "https://www.yahboom.store/products/dofbot-ultra",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Spec table lists DOF 6, product weight 3250 g (whole kit with base, screen and controller, so not filed as arm mass), packing 440x330x250 mm. No reach or payload published on the store page."
+  },
+  {
+   "vendor": "DFRobot",
+   "name": "6 DOF 25KG Digital Servo Desktop Arm V2 (ROB0036)",
+   "category": "open_hobby",
+   "dof": 6,
+   "mass_kg": 0.95,
+   "voltage_V": 5,
+   "price_usd": 259.0,
+   "price_orig": 259.0,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://wiki.dfrobot.com/ROB0036",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.dfrobot.com/product-192.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://dfimg.dfrobot.com/enshop/ROB0036/ROB0036_Main_01.jpg",
+     "page": "https://www.dfrobot.com/product-192.html",
+     "kind": "product"
+    }
+   ],
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 270,
+     "gear": "servo",
+     "actuator": "TD-8125MG",
+     "torque_Nm": null
+    }
+   ],
+   "flags": [],
+   "notes": "Wiki spec table: 6 DOF, weight 950 g (±100 g), DC 4.4-8.4 V (rated 5 V), base servo TD-8125MG stall torque typ. 23.5 kg·cm. Store page: dimensions approx. 37 x 11 x 12 cm with the arm extended to the farthest end (overall length, not filed as reach). No payload published."
+  },
+  {
+   "vendor": "Arduino",
+   "name": "Braccio++",
+   "category": "open_hobby",
+   "dof": 5,
+   "sources": [
+    {
+     "url": "https://media.digikey.com/pdf/Data%20Sheets/Arduino%20PDFs/Braccio_++_Product_Text.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.sparkfun.com/arduino-braccio.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.sparkfun.com/media/catalog/product/1/9/19726_-_Arduino_Braccio___8_.jpeg",
+     "page": "https://www.sparkfun.com/arduino-braccio.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:dof"
+   ],
+   "notes": "Arduino's product text (hosted by Digi-Key) calls it a robotic arm with five degrees of freedom (six RS485 smart servos including the gripper), Nano RP2040 Connect carrier. Neither the product text nor SparkFun gives reach or payload (SparkFun's 54 g / 78.5 mm are the carrier board). store.arduino.cc answered 429."
+  },
+  {
+   "vendor": "Adeept",
+   "name": "5-DOF Programmable Robotic Arm Kit for Raspberry Pi",
+   "category": "open_hobby",
+   "dof": 5,
+   "sources": [
+    {
+     "url": "https://adeept.com/robotic-arm-kit-rpi-black_p0368.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "http://www.adeept.com/u_file/2209/products/25/4bc51d05d9.jpg",
+     "page": "https://adeept.com/robotic-arm-kit-rpi-black_p0368.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page (item ADR029-Black; orange variant p0369) re-read: 5-DOF hobby-servo acrylic kit; no reach, payload or mass published."
+  },
+  {
+   "vendor": "Adeept",
+   "name": "5-DOF Robotic Arm Kit, WiFi App & IR Remote (ADA031 V5.0)",
+   "family": "ADA031",
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 5,
+   "kinematics": "other",
+   "reach_mm": null,
+   "payload_kg": null,
+   "controller": "Adeept Arduino-compatible board with OLED, WiFi app and IR remote",
+   "seller_role": "maker",
+   "vendor_id": "adeept",
+   "price_usd": 69.99,
+   "price_orig": 69.99,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "sources": [
+    {
+     "url": "https://adeept.com/robotic-arm_p0453.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "http://www.adeept.com/u_file/2608/products/28/a72c316299.jpg",
+     "page": "https://adeept.com/robotic-arm_p0453.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Current Adeept arm (the only arm in the maker's Robotic Arm category on 2026-12-15); colour variants Black/Wooden/Orange/Blue (p0453-p0456), same arm. Replaces ADA031-V4.0 (robotic-arm-uno_p0118). No reach, payload or mass published."
+  },
+  {
+   "vendor": "Rotrics",
+   "name": "DexArm",
+   "category": "open_hobby",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://manual.rotrics.com/product-overview/product-profile",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://rotrics.com/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://rotrics.com/cdn/shop/files/Home_modular_design00_2048x.png?v=1615536079",
+     "page": "https://rotrics.com/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker manual: 0.05 mm repeatability; home position X0 Y300 Z0. Picture from the maker's home page (DexArm with pen module); replaces an all3dp Hexbot press image. rotrics.com/products/dexarm answered 429 and robotshop 403, so reach/payload were not re-read."
+  },
+  {
+   "vendor": "Source Robotics",
+   "name": "PAROL6",
+   "category": "open_hobby",
+   "dof": 6,
+   "reach_mm": 408,
+   "payload_kg": 0.5,
+   "payload_max_kg": 1.0,
+   "repeatability_mm": 0.1,
+   "mass_kg": 5.5,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/PCrnjak/PAROL6-Desktop-robot-arm/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://source-robotics.com/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.source-robotics.com/PAROL-docs/",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/PCrnjak/PAROL6-Desktop-robot-arm/main/Images/img3.png",
+     "page": "https://github.com/PCrnjak/PAROL6-Desktop-robot-arm",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker's repo README headline table: 6 axes (stepper), reach 408 mm, payload 0.5 to 1 kg, repeatability 0.1 mm, weight 5.5 kg. Docs moved from source-robotics.github.io/PAROL-docs (dead) to docs.source-robotics.com/PAROL-docs. source-robotics.com/products/parol6-robotic-arm answered 429 (Shopify)."
+  },
+  {
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "name": "SO-ARM101 follower (BOM)",
+   "category": "open_hobby",
+   "dof": 6,
+   "price_usd": 121.94,
+   "price_orig": 121.94,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "price_date": "2026-12-15",
+   "buy": "diy_bom",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/media/SO101_Follower.webp",
+     "page": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker README: follower uses 6x STS3215 7.4 V 1/345 (stall 16.5 kg·cm at 6 V; optional 12 V version 30 kg·cm). BOM total for one follower arm $121.94 (US column, README). No reach or payload stated in the repo."
+  },
+  {
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "name": "SO-101",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/media/SO101_Follower.webp",
+     "page": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fill:images_only_specs_not_reread_summary_only"
+   ],
+   "notes": "Picture: the maker's own SO-101 follower photo (replaces a roboticscenter.ai site banner). The maker README gives no reach, payload, repeatability or mass; Seeed's kit page lists payload 500 g (filed on the Seeed record)."
+  },
+  {
+   "vendor": "Seeed Studio",
+   "name": "SO-ARM101 Pro Kit (pre-assembled)",
+   "category": "open_hobby",
+   "dof": 6,
+   "payload_kg": 0.5,
+   "voltage_V": 12,
+   "price_usd": 249.9,
+   "price_orig": 249.9,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://media-cdn.seeedstudio.com/media/catalog/product/2/-/2-114993667-so-arm101-low-cost-ai-arm-servo-motor-kit-pro-for-lerobot.jpg",
+     "page": "https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Seeed spec table: DoF 5+1, payload 500 g, follower 12x 12 V STS3215 1:345 (30 kg·cm), DC 12 V 2 A, 12-bit magnetic encoders, 0-40 C. Page offers servo pack, unassembled bundle and pre-assembled kits; the price shown ($249.90) is the default option (servo and control pack), not necessarily the pre-assembled kit. No reach published."
+  },
+  {
+   "vendor": "Seeed Studio",
+   "name": "SO-ARM100 Pro",
+   "category": "open_hobby",
+   "dof": 6,
+   "price_usd": 220.0,
+   "price_orig": 220.0,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "discontinued",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/SO-ARM100-Low-Cost-AI-Arm-Kit-Pro-p-6343.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://media-cdn.seeedstudio.com/media/catalog/product/2/-/2-114993609-so-arm100-low-cost-ai-arm-servo-motor-kit-pro-for-lerobot_1.jpg",
+     "page": "https://www.seeedstudio.com/SO-ARM100-Low-Cost-AI-Arm-Kit-Pro-p-6343.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "discontinued"
+   ],
+   "notes": "Replacement for the dead openelab source: Seeed's own page (SKU 114993609), marked Discontinued, last price USD 220.00 (servo motor kit; 3D-printed body not included). Pro = 12 V 1:345 STS3215 servos (30 kg·cm). No reach or payload in the spec table."
+  },
+  {
+   "vendor": "Alexander Koch / Jess Moss",
+   "name": "Koch v1.1 follower (BOM)",
+   "category": "open_hobby",
+   "dof": 6,
+   "price_usd": 278,
+   "price_orig": 278,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "price_date": "2026-12-15",
+   "buy": "diy_bom",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/jess-moss/koch-v1-1/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/AlexanderKoch-Koch/low_cost_robot/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "price_usd": 0
+   },
+   "joints": [
+    {
+     "j": 1,
+     "actuator": "Dynamixel XL430-W250-T",
+     "actuator_vendor": "ROBOTIS",
+     "gear": "servo"
+    },
+    {
+     "j": 2,
+     "actuator": "Dynamixel XL430-W250-T",
+     "actuator_vendor": "ROBOTIS",
+     "gear": "servo"
+    },
+    {
+     "j": 3,
+     "actuator": "Dynamixel XL330-M288-T",
+     "actuator_vendor": "ROBOTIS",
+     "gear": "servo"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/jess-moss/koch-v1-1/main/pictures/Follower_And_Leader_Arm.jpg",
+     "page": "https://github.com/jess-moss/koch-v1-1",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Koch v1.1 README: follower BOM 2x Dynamixel XL430-W250-T + 4x XL330-M288-T, total $278 (US column); leader $199. Picture shows the follower (left) with its leader arm. No reach or payload in either README."
+  },
+  {
+   "vendor": "Enactic",
+   "name": "OpenArm 2.0",
+   "category": "open_hobby",
+   "dof": 7,
+   "payload_kg": 4.1,
+   "payload_max_kg": 6.0,
+   "sources": [
+    {
+     "url": "https://docs.openarm.dev/hardware/openarm-2.0/general/",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.openarm.dev/",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://openarm.dev/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "dof": 1
+   },
+   "images": [
+    {
+     "url": "https://openarm.dev/images/ogp.webp",
+     "page": "https://openarm.dev/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker docs: 7 DOF per arm, QDD backdrivable joints, CAN-FD; nominal payload 4.1 kg (held 1 min in worst posture, arms extended, includes end effector), peak 6.0 kg (3 s move + 1 s hold). openarm.dev's reach/weight counters are JS-rendered (show 0 in HTML), so reach and mass were not re-read. Picture: maker's bimanual OpenArm 2.0 render."
+  },
+  {
+   "vendor": "Angel Larrañaga (AngelLM)",
+   "name": "Thor",
+   "category": "open_hobby",
+   "dof": 6,
+   "payload_kg": 0.75,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/AngelLM/Thor/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/AngelLM/Thor/main/doc/banner.png",
+     "page": "https://github.com/AngelLM/Thor",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker README: 6 DOF yaw-roll-roll-yaw-roll-yaw, height stretched 625 mm without end effector (a height, not filed as reach), payload 750 g max including end effector. Picture: the README banner (left half is a photo of the current printed arm, right half its FreeCAD model)."
+  },
+  {
+   "vendor": "Poppy Project",
+   "name": "Poppy Ergo Jr",
+   "category": "open_hobby",
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/poppy-project/poppy-ergo-jr/master/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "joints": [
+    {
+     "j": 1,
+     "actuator": "Dynamixel XL-320",
+     "actuator_vendor": "ROBOTIS",
+     "gear": "servo"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://media.githubusercontent.com/media/poppy-project/poppy-ergo-jr/master/doc/img/poppy_ergo_jr.jpg",
+     "page": "https://github.com/poppy-project/poppy-ergo-jr",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker repo README: 6 DOF, Dynamixel XL-320 servos, Raspberry Pi. No reach or payload stated. poppy-project.org has lapsed (redirects to a domain-drop sale page); the gitee source in the worklist is a mirror. Picture is Git LFS, served from media.githubusercontent.com."
+  },
+  {
+   "vendor": "Vassar Robotics",
+   "name": "Navrim arm kit",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://vassarrobotics.com/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "possibly_discontinued"
+   ],
+   "notes": "2026-12-15: the maker's site now presents gearbox-free direct-drive arms for robot learning and no longer lists the Navrim kit (vassarrobotics.com/navrim 404). No maker picture or specs available; keep the earlier press picture."
+  },
+  {
+   "vendor": "WLKATA",
+   "name": "Mirobot",
+   "category": "open_hobby",
+   "dof": 6,
+   "reach_mm": 315,
+   "payload_kg": 0.25,
+   "payload_max_kg": 0.4,
+   "repeatability_mm": 0.2,
+   "mass_kg": 1.5,
+   "voltage_V": 12,
+   "power_max_W": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 270,
+     "speed_dps": 85,
+     "gear": "other"
+    },
+    {
+     "j": 2,
+     "range_deg": 105,
+     "speed_dps": 60,
+     "gear": "other"
+    },
+    {
+     "j": 3,
+     "range_deg": 180,
+     "speed_dps": 65,
+     "gear": "other"
+    },
+    {
+     "j": 4,
+     "range_deg": 360,
+     "speed_dps": 200,
+     "gear": "other"
+    },
+    {
+     "j": 5,
+     "range_deg": 230,
+     "speed_dps": 200,
+     "gear": "other"
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 450,
+     "gear": "other"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/pages/product-mirobot-robotic-arm",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "power_max_W": 0
+   },
+   "images": [
+    {
+     "url": "https://www.wlkata.com/cdn/shop/files/Mirobot_Advanced_Kit_b.webp",
+     "page": "https://www.wlkata.com/pages/product-mirobot-robotic-arm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Maker parameter page: 6+1 axes, standard payload 250 g, max 400 g (movement near desktop), workspace 315 mm, repeatability 0.2 mm, stepper + reducer joints, net arm weight 1.5 kg, 12 V/4 A, 50 W max. Joint ranges (deg) J1 -110..+160, J2 -35..+70, J3 -120..+60, J4 ±180, J5 -200..+30, J6 ±360 (range_deg = span), speeds at 160 g load. Picture: Mirobot Advanced Kit (arm with its accessories)."
+  },
+  {
+   "vendor": "WLKATA",
+   "name": "MT4",
+   "category": "open_hobby",
+   "dof": 4,
+   "payload_kg": 0.6,
+   "repeatability_mm": 0.1,
+   "mass_kg": 3.0,
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/pages/mt4-robotic-arm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://i.shgcdn.com/40ef6ba7-1700-498b-8060-5046f8308dee/-/format/auto/-/quality/best/",
+     "page": "https://www.wlkata.com/pages/mt4-robotic-arm",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Maker page: 4+1 DoF, 0.1 mm precision, 600 g payload, 3.0 kg, stepper motors. Page gives no reach (earlier record 359 mm kept). Picture: MT4 with its end effectors on the maker page."
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "MaxArm",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/MaxArm/en/latest/assets/01.DTl2IoPD.webp",
+     "page": "https://wiki.hiwonder.com/projects/MaxArm/en/latest/docs/1.Getting_Ready_checked.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/MaxArm/en/latest/docs/1.Getting_Ready_checked.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "fill:images_only_specs_not_reread_summary_only"
+   ],
+   "notes": "ESP32 (MicroPython) desktop arm with suction cup. Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site."
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "ArmPi FPV",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_FPV/en/latest/assets/image0.Ba72j771.webp",
+     "page": "https://wiki.hiwonder.com/projects/ArmPi_FPV/en/latest/docs/1.getting_ready.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_FPV/en/latest/docs/1.getting_ready.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "fill:images_only_specs_not_reread_summary_only"
+   ],
+   "notes": "Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site."
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "ArmPi Pro",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_Pro/en/latest/assets/image1.MH88dqu9.webp",
+     "page": "https://wiki.hiwonder.com/projects/ArmPi_Pro/en/latest/docs/1_read_before_studying.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_Pro/en/latest/docs/1_read_before_studying.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "notes": "Arm on a 4WD mecanum chassis. Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site."
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "xArm AI",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/xArm_AI/en/latest/assets/image2.CrgYskQ4.webp",
+     "page": "https://wiki.hiwonder.com/projects/xArm_AI/en/latest/docs/1.Get_Started.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/xArm_AI/en/latest/docs/1.Get_Started.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Maker docs: 6DOF arm with six bus servos (temperature/voltage feedback), Python/Scratch/Arduino. No reach or payload in the docs. Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site.",
+   "dof": 6,
+   "kinematics": "other",
+   "family": "xArm",
+   "country": "CN",
+   "seller_role": "maker",
+   "vendor_id": "hiwonder",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "reach_mm": null,
+   "payload_kg": null
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "LeArm AI",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/LeArm_AI/en/latest/assets/1.DS6OXtj6.webp",
+     "page": "https://wiki.hiwonder.com/projects/LeArm_AI/en/latest/docs/1.Geting_Ready.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/LeArm_AI/en/latest/docs/1.Geting_Ready.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Maker docs: 6-DOF arm, modular controller (ESP32/STM32/51 modules), high-torque bus servos. No reach or payload in the docs. Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site.",
+   "dof": 6,
+   "kinematics": "other",
+   "family": "LeArm",
+   "country": "CN",
+   "seller_role": "maker",
+   "vendor_id": "hiwonder",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "reach_mm": null,
+   "payload_kg": null
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "ArmPi mini",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_mini/en/latest/assets/image1.DR2a4QwU.webp",
+     "page": "https://wiki.hiwonder.com/projects/ArmPi_mini/en/latest/docs/1_read_before_studying.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/ArmPi_mini/en/latest/docs/1_read_before_studying.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "notes": "Raspberry Pi vision arm with PWM servos; docs give a dimension drawing only (no reach/payload). Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site.",
+   "kinematics": "other",
+   "family": "ArmPi",
+   "country": "CN",
+   "seller_role": "maker",
+   "vendor_id": "hiwonder",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "reach_mm": null,
+   "payload_kg": null
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "miniArm",
+   "category": "open_hobby",
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/miniArm/en/latest/assets/image2.BHoHl3wA.webp",
+     "page": "https://wiki.hiwonder.com/projects/miniArm/en/latest/docs/1.getting_ready.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/miniArm/en/latest/docs/1.getting_ready.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "notes": "Small servo desktop arm (Arduino). No reach/payload in docs. Product pages on hiwonder.com answered HTTP 429 (Shopify rate limit) all day, so specs were not re-read; picture from the maker's own documentation site.",
+   "kinematics": "other",
+   "country": "CN",
+   "seller_role": "maker",
+   "vendor_id": "hiwonder",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "reach_mm": null,
+   "payload_kg": null
+  },
+  {
+   "vendor": "Seeed Studio",
+   "name": "reBot Arm B601-DM",
+   "family": "reBot Arm B601",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 767,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.2,
+   "mass_kg": 4.7,
+   "voltage_V": 24,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300,
+     "actuator": "DM-J4340P-2EC",
+     "actuator_vendor": "Damiao"
+    },
+    {
+     "j": 2,
+     "range_deg": 220,
+     "actuator": "DM-J4340P-2EC",
+     "actuator_vendor": "Damiao"
+    },
+    {
+     "j": 3,
+     "range_deg": 220,
+     "actuator": "DM-J4340P-2EC",
+     "actuator_vendor": "Damiao"
+    },
+    {
+     "j": 4,
+     "range_deg": 180,
+     "actuator": "DM-J4310-2EC",
+     "actuator_vendor": "Damiao"
+    },
+    {
+     "j": 5,
+     "range_deg": 180,
+     "actuator": "DM-J4310-2EC",
+     "actuator_vendor": "Damiao"
+    },
+    {
+     "j": 6,
+     "range_deg": 180,
+     "actuator": "DM-J4310-2EC",
+     "actuator_vendor": "Damiao"
+    }
+   ],
+   "interfaces": [
+    "ROS 1",
+    "ROS 2",
+    "LeRobot",
+    "Isaac Sim",
+    "Python SDK"
+   ],
+   "open_source": "open_hw_sw",
+   "license": "CERN-OHL-W-2.0",
+   "price_usd": 1658.0,
+   "price_orig": 1658.0,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "seller_role": "maker",
+   "vendor_id": "seeed-studio",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 1,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://media-cdn.seeedstudio.com/media/catalog/product/i/m/img_v3_0210p_aea42523-221d-4fb4-8730-9cb074a081ag_2.jpg",
+     "page": "https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Seeed product page: 6+1 DoF, reach 767 mm (607 mm without gripper), payload 1.5 kg (without gripper, 70% reach recommended), repeatability 0.2 mm, about 4.7 kg (repo README says ≈4.5 kg), servos 3x DM-J4340P-2EC + 4x DM-J4310-2EC (incl. gripper); J1 ±150, J2 -220..0, J3 -220..0, J4-J6 ±90 deg. DC 24 V (README). Price: pre-assembled kit with power supply bundle, USD 1658.00."
+  },
+  {
+   "vendor": "Seeed Studio",
+   "name": "reBot Arm B601-RS",
+   "family": "reBot Arm B601",
+   "country": "CN",
+   "category": "research",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 754.7,
+   "payload_kg": 2.5,
+   "payload_max_kg": 5.0,
+   "repeatability_mm": 0.1,
+   "mass_kg": 6.7,
+   "voltage_V": 48,
+   "joints": [
+    {
+     "j": 2,
+     "range_deg": 220,
+     "actuator": "ROBSTRIDE 06",
+     "actuator_vendor": "RobStride"
+    },
+    {
+     "j": 3,
+     "range_deg": 220,
+     "actuator": "ROBSTRIDE 06",
+     "actuator_vendor": "RobStride"
+    },
+    {
+     "j": 4,
+     "range_deg": 180,
+     "actuator": "ROBSTRIDE 00",
+     "actuator_vendor": "RobStride"
+    },
+    {
+     "j": 5,
+     "range_deg": 180,
+     "actuator": "ROBSTRIDE 00",
+     "actuator_vendor": "RobStride"
+    },
+    {
+     "j": 6,
+     "range_deg": 360,
+     "actuator": "ROBSTRIDE 00",
+     "actuator_vendor": "RobStride"
+    }
+   ],
+   "interfaces": [
+    "ROS 1",
+    "ROS 2",
+    "LeRobot",
+    "Isaac Sim",
+    "Python SDK"
+   ],
+   "open_source": "open_hw_sw",
+   "license": "CERN-OHL-W-2.0",
+   "price_usd": 1892.7,
+   "price_orig": 1892.7,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "seller_role": "maker",
+   "vendor_id": "seeed-studio",
+   "sources": [
+    {
+     "url": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://files.seeedstudio.com/Bazaar/product_pdf/E2026062401.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 1,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://media-cdn.seeedstudio.com/media/catalog/product/e/2/e26062401-gallery-2.jpg",
+     "page": "https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Seeed product page: 6+1 DoF, reach 754.7 mm (587.5 mm without gripper), payload 2.5 kg rated / 5 kg max, repeatability 0.1 mm, 6.7 kg, servos 3x ROBSTRIDE 06 + 4x ROBSTRIDE 00 (incl. gripper); J2/J3 220 deg, J4/J5 ±90, J6 ±180. DC 48 V (README). Price shown: pre-assembled bundle USD 1892.70."
+  },
+  {
+   "vendor": "Arctos Robotics",
+   "name": "Arctos",
+   "family": "Arctos",
+   "country": null,
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 600,
+   "payload_kg": 2.0,
+   "mass_kg": 10.0,
+   "controller": "Arduino/ESP32/CAN bus electronics",
+   "open_source": "open_hw",
+   "price_route": "kit_bom",
+   "buy": "diy_bom",
+   "seller_role": "maker",
+   "sources": [
+    {
+     "url": "https://arctosrobotics.com/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arctosrobotics.com/wp-content/uploads/2023/03/6.1666.jpg",
+     "page": "https://arctosrobotics.com/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Open-source 3D-printed 6-axis stepper arm (CAD files sold; kits 'starting at $231', partial kits, so no price filed). Maker home page: 6 DOF, maximum reach 600 mm, payload 2 kg, weight 10 kg. No repeatability published. Not in the registry before (searched 'arctos')."
+  },
+  {
+   "vendor": "Fashion Star",
+   "name": "Star Arm 102-FL",
+   "family": "Star Arm 102",
+   "country": "HK",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "other",
+   "payload_kg": 0.5,
+   "repeatability_mm": 5,
+   "mass_kg": 0.791,
+   "voltage_V": 12,
+   "joints": [
+    {
+     "j": 1,
+     "actuator": "RA8-U35H-M / RX8-U50H-M serial bus servos",
+     "actuator_vendor": "Fashion Star",
+     "gear": "servo"
+    }
+   ],
+   "interfaces": [
+    "Python SDK",
+    "ROS 2",
+    "MoveIt 2",
+    "LeRobot"
+   ],
+   "open_source": "open_hw_sw",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "seller_role": "maker",
+   "sources": [
+    {
+     "url": "https://fashionstar.com.hk/robot-arm/star-arm-102/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://fashionstar.com.hk/store/wp-content/uploads/2026/07/102-fl-main-image-01-800x800.webp",
+     "page": "https://fashionstar.com.hk/robot-arm/star-arm-102/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "repeatability_range_5_to_8mm"
+   ],
+   "notes": "Follower arm of the open-source Star Arm 102 series (SO-101-class, LeRobot listed). Maker comparison table: 6+1 DoF, 791 g, payload 500 g, repeatability 5-8 mm (filed 5), 12 V 10 A, reach 'Standard' (no number; the product picture overlay reads 300g / 420mm, which conflicts with the 500 g table value, so neither reach nor that payload is filed from it). Leader arms 102-LD / 102-HD carry no load and are not filed."
+  },
+  {
+   "vendor": "WLKATA",
+   "name": "Haro380",
+   "family": "Haro",
+   "country": "CN",
+   "category": "open_hobby",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 380,
+   "payload_kg": 0.5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 4.0,
+   "joints": [
+    {
+     "j": 1,
+     "gear": "strain_wave"
+    },
+    {
+     "j": 2,
+     "gear": "strain_wave"
+    },
+    {
+     "j": 3,
+     "gear": "strain_wave"
+    },
+    {
+     "j": 4,
+     "gear": "strain_wave"
+    },
+    {
+     "j": 5,
+     "gear": "strain_wave"
+    },
+    {
+     "j": 6,
+     "gear": "strain_wave"
+    }
+   ],
+   "seller_role": "maker",
+   "vendor_id": "wlkata",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "sources": [
+    {
+     "url": "https://robodk.com/robot/Wlkata/Haro380",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cnx-software.com/2023/06/21/wlkata-robotics-haro380-high-precision-industrial-6-axis-mini-robotic-arm/",
+     "kind": "news",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wlkata.com/pages/compare",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.wlkata.com/cdn/shop/files/Haro380_Advanced_Kit_b.webp",
+     "page": "https://www.wlkata.com/pages/compare",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_maker_page:specs"
+   ],
+   "notes": "Current WLKATA arm (maker's product menu: MiroMAX, Mirobot, Haro380, MT4). wlkata.com/products/* answered 429, so specs are from RoboDK's robot page (6 axes, 0.5 kg, 380 mm, 0.05 mm, 4 kg); CNX Software (2023 launch) gives 380 mm, 500 g, ±0.05 mm, 3.5 kg and 6-axis harmonic reducers. A search summary quoted the maker page as 434 mm reach (flange) and up to 1000 g max; not read, not filed. Picture: Haro380 Advanced Kit from the maker's menu."
+  },
+  {
+   "vendor": "Yahboom",
+   "name": "DOFBOT SE",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.yahboom.net/study/DOFBOT_SE",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://img.yahboom.net/images/newsimg/676954ced531c.jpg",
+     "page": "https://www.yahboom.net/study/DOFBOT_SE",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fill:images_only_specs_not_reread_summary_only"
+   ],
+   "notes": "Picture: the maker's DOFBOT SE banner on its tutorial page (arm on the left, text on the right). yahboom.store/products/dofbot-se answered 429 (Shopify), so specs were not re-read."
+  },
+  {
+   "vendor": "Yahboom",
+   "name": "DOFBOT Pro",
+   "family": "DOFBOT",
+   "country": "CN",
+   "category": "open_hobby",
+   "reach_mm": null,
+   "payload_kg": null,
+   "seller_role": "maker",
+   "vendor_id": "yahboom",
+   "price_route": "official_store",
+   "buy": "cc_direct",
+   "open_source": "open_sw",
+   "sources": [
+    {
+     "url": "https://www.yahboom.net/study/DOFBOT-Pro",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://img.yahboom.net/images/newsimg/694e74c5953b1.jpg",
+     "page": "https://www.yahboom.net/study/DOFBOT-Pro",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Current Yahboom arm ('DOFBOT Pro AI Large Model 3D Depth Vision Robotic Arm', Jetson-based). Store page yahboom.store/products/dofbot-pro answered 429; no specs read. Picture: maker banner with the arm."
+  },
+  {
+   "vendor": "Hiwonder",
+   "name": "LeRobot SO-ARM101 (assembled, AI vision)",
+   "category": "open_hobby",
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "actuator": "HX-30HM",
+     "actuator_vendor": "Hiwonder",
+     "gear": "servo",
+     "ratio": 345
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/LeRobot/en/latest/docs/1_SO_ARM101_Open_Source_6_Axis_Robotic_Arm_User_Manual.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://wiki.hiwonder.com/projects/LeRobot/en/latest/assets/image_1.C1vLsPSO.webp",
+     "page": "https://wiki.hiwonder.com/projects/LeRobot/en/latest/docs/1_SO_ARM101_Open_Source_6_Axis_Robotic_Arm_User_Manual.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fill:images_only_specs_not_reread_summary_only"
+   ],
+   "notes": "Maker manual: follower arm uses Hiwonder HX-30HM bus servos (30 kg·cm @ 11.1 V, 1:345) at every joint; leader uses HX-10HM (10 kg·cm, 1:147). No reach or payload in the manual; hiwonder.com/products/lerobot-so-101 answered 429. Picture: maker render of the follower (white) and leader (black) pair."
+  }
+ ]
+}

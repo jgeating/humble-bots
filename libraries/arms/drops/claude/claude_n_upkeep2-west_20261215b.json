@@ -1,0 +1,1691 @@
+{
+ "drop": "claude_n_upkeep2-west_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "one.robotics.abb.com robot pages IRB-1200/580/2600/5500/5510/5710/5720/6650S/460/660/6700/6710/6720/6730/6740/6750S/760/YuMi + 19 ABB datasheets and product specifications via search.abb.com",
+  "neura-robotics.com/products/lara, /maira + LARA and MAiRA datasheets (neurarobotics.px.media)",
+  "kassowrobots.com /products/new-models, /products/7-axis-collaborative-robot-arm-kr-series, /downloads/product-manuals, KR Series brochure 2025",
+  "kinovarobotics.com /product/gen3-robots, gen3-lite-robots, link-6, jaco; technical sheets; Gen2 spec sheets (6, 6 spherical, 7 DoF)",
+  "productiverobotics.com ob7, ob7-stretch, ob7-max-8, ob7-max-16",
+  "comau.com s-13, s-30-arm-version, n-170-robot, S-Family brochure",
+  "manuals.brooks.com PreciseFlex c3/3400/c5/c8A/c10",
+  "hello-robot.com/stretch-4, docs-arch.hello-robot.com Stretch 3 hardware guide",
+  "barrett.com/wam",
+  "pal-robotics.com tiago + TIAGo datasheet",
+  "niryo.com Ned3 Pro",
+  "unchainedrobotics.de MCS500",
+  "arctosrobotics.com",
+  "openarm.dev, github enactic/openarm",
+  "vassarrobotics.com",
+  "pollen-robotics.com/reachy-2",
+  "bcn3d.com Moveo + github README",
+  "addverb.com sitemap"
+ ],
+ "blocked": [
+  "https://www.anninrobotics.com/: 429 'Vercel Security Checkpoint' on first request; host stopped for the run",
+  "https://www.staubli.com/global/en/robotics/products/industrial-robots/tx2-60.html: 403 Cloudflare 'Attention Required' (tried once); no Stäubli pictures",
+  "https://search.abb.com/library/Download.aspx?DocumentID=3HAC081417-005: 404 (IRB 1200 product specification link on the product page)",
+  "https://pollen-robotics.com/wp-content/uploads/2025/02/Reachy2-Single-Arm-mobile-Datasheet.pdf: 404 (datasheet removed)",
+  "https://docs.poppy-project.org/: domain lapsed (redirects to a domain-sale page)",
+  "https://www.kassowrobots.com/products/7-axis-collaborative-robot-arm-kr-series: per-model 'Product specifications' behind a contact form (not submitted)"
+ ],
+ "leads": [
+  {
+   "name": "ABB IRB 2600-20/1.85",
+   "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085909-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+   "why_not_ingested": "not an ABB variant: the IRB 2600 product specification lists 20/1.65, 12/1.65, 12/1.85, ID-15/1.85, ID-8/2.00 only; summary record likely merges 20 kg and 1.85 m from two variants. Suggest retiring it."
+  },
+  {
+   "name": "ABB IRB 6730S-150/4.0, -210/3.5, -270/3.1 pictures",
+   "url": "https://one.robotics.abb.com/en/robots/p/IRB-6750S",
+   "why_not_ingested": "the shelf page shows only IRB 6750S photos; no 6730S picture"
+  },
+  {
+   "name": "Rethink Sawyer",
+   "url": "https://www.rethinkrobotics.com/sawyer",
+   "why_not_ingested": "maker domains do not resolve; no real maker page left (existing values come from a university-hosted copy of the spec sheet)"
+  },
+  {
+   "name": "Comau e.DO",
+   "url": "https://www.comau.com/en/e-do-experience-learning-innovation-through-robotics/",
+   "why_not_ingested": "no product page with specs or picture (also round 1); existing values from robodk (reserved host)"
+  },
+  {
+   "name": "Addverb Syncro",
+   "url": "https://addverb.com/",
+   "why_not_ingested": "no Syncro page in addverb.com sitemap; only press releases on cobots"
+  },
+  {
+   "name": "Comau S-30 repeatability",
+   "url": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/s-30-arm-version/",
+   "why_not_ingested": "spec table has no repeatability row; no S-30 PDF linked"
+  },
+  {
+   "name": "Kinova Gen3 lite / Jaco repeatability",
+   "url": "https://www.kinovarobotics.com/product/gen3-lite-robots",
+   "why_not_ingested": "not in page, FAQ or technical sheet"
+  },
+  {
+   "name": "Neura MAiRA repeatability",
+   "url": "https://neurarobotics.px.media/plk/cr/MAiRA_NEURA_Robotics_Datasheet_Web.pdf",
+   "why_not_ingested": "datasheet gives only 'Accuracy >= 0.01 mm (ISO 9283)'"
+  },
+  {
+   "name": "Hello Robot Stretch 3/4 arm repeatability, dof, arm mass, Stretch 3 picture",
+   "url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+   "why_not_ingested": "not published; Stretch 3 has no product page left, docs show only diagrams"
+  },
+  {
+   "name": "Barrett WAM 4-DOF picture",
+   "url": "https://barrett.com/wam",
+   "why_not_ingested": "page pictures show the 7-DOF arm with BarrettHand; 4-DOF only as CAD zip"
+  },
+  {
+   "name": "Brooks PreciseFlex 3400 and c10 pictures",
+   "url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c10-robot/",
+   "why_not_ingested": "only callout diagrams with text on the product pages"
+  },
+  {
+   "name": "PAL TIAGo arm repeatability / arm mass",
+   "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+   "why_not_ingested": "datasheet gives robot weight only"
+  },
+  {
+   "name": "BCN3D Moveo, Poppy Ergo Jr, Vassar Navrim, Arctos, Enactic OpenArm, Pollen Reachy 2 arm",
+   "url": "https://bcn3d.com/bcn3d-moveo-the-future-of-learning-robotic-arm/",
+   "why_not_ingested": "maker pages publish no reach/payload/repeatability/mass beyond what is in the records (Poppy domain lapsed, Reachy datasheet 404)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-west",
+   "queries": [
+    "one.robotics.abb.com product pages + search.abb.com datasheets/product specifications (19 PDFs)",
+    "comau.com robot-team pages",
+    "staubli.com (403)"
+   ],
+   "pages_read": 45,
+   "new_records": 0,
+   "new_fields": 33,
+   "saturated": false,
+   "notes": "Gap fill only. ABB LID repeatability from product-specification footnote; Stäubli still blocked (no pictures)."
+  },
+  {
+   "space": "cobots-west",
+   "queries": [
+    "neura-robotics.com LARA/MAiRA datasheets",
+    "kassowrobots.com",
+    "kinovarobotics.com",
+    "productiverobotics.com",
+    "manuals.brooks.com",
+    "hello-robot.com",
+    "barrett.com",
+    "pal-robotics.com",
+    "niryo.com"
+   ],
+   "pages_read": 40,
+   "new_records": 0,
+   "new_fields": 39,
+   "saturated": false,
+   "notes": "Gap fill only; new_fields counted per record in the records list."
+  }
+ ],
+ "records": [
+  {
+   "id": "abb_irb_5710_70_2_7_lid",
+   "vendor": "ABB",
+   "name": "IRB 5710-70/2.7 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC075188-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 5710-90/2.7 (same reach) in the IRB 5710 Product specification 3HAC075188-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_5710_90_2_3_lid",
+   "vendor": "ABB",
+   "name": "IRB 5710-90/2.3 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC075188-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 5710-110/2.3 (same reach) in the IRB 5710 Product specification 3HAC075188-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_5720_90_3_0_lid",
+   "vendor": "ABB",
+   "name": "IRB 5720-90/3.0 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC079197-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 5720-125/3.0 (same reach) in the IRB 5720 Product specification 3HAC079197-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_5720_155_2_6_lid",
+   "vendor": "ABB",
+   "name": "IRB 5720-155/2.6 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC079197-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 5720-180/2.6 (same reach) in the IRB 5720 Product specification 3HAC079197-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6710_175_2_65_lid",
+   "vendor": "ABB",
+   "name": "IRB 6710-175/2.65 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085703-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6710-210/2.65 (same reach) in the IRB 6710 Product specification 3HAC085703-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6710_175_2_95_lid",
+   "vendor": "ABB",
+   "name": "IRB 6710-175/2.95 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085703-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6710-200/2.95 (same reach) in the IRB 6710 Product specification 3HAC085703-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6720_215_2_65_lid",
+   "vendor": "ABB",
+   "name": "IRB 6720-215/2.65 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085704-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6720-240/2.65 (same reach) in the IRB 6720 Product specification 3HAC085704-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6720_200_2_8_lid",
+   "vendor": "ABB",
+   "name": "IRB 6720-200/2.8 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085704-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6720-210/2.8 (same reach) in the IRB 6720 Product specification 3HAC085704-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6720_140_3_2_lid",
+   "vendor": "ABB",
+   "name": "IRB 6720-140/3.2 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085704-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6720-160/3.2 (same reach) in the IRB 6720 Product specification 3HAC085704-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6730_220_2_9_lid",
+   "vendor": "ABB",
+   "name": "IRB 6730-220/2.9 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085705-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/300Wx300H-IRB-6730-5-environmental.jpeg?context=bWFzdGVyfHJvYm90c3w0MjA1MXxpbWFnZS9qcGVnfGFEbGtMMmhoTVM4NE56azVPRGszT0RRMU56a3dMek13TUZkNE16QXdTRjlKVWtJZ05qY3pNRjgxWDJWdWRtbHliMjV0Wlc1MFlXd3VhbkJsWnd8YjgzNjVjMzY2NzhlZmMwNjNjMmRiNDc0OTNkZDZlOTBjYjQ1ZDE2OGFlMTYyNTUzOGFmOTNjYmY4MzBlYmViMw",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:repeatability_mm",
+    "image_shared_with_variants"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6730-240/2.9 (same reach) in the IRB 6730 Product specification 3HAC085705-001, section 'Performance according to ISO 9283'. Picture: the IRB 6730 product page's own photo (single robot in a plant, 300x300 rendition); the page's main image is an IRB 6740 and its front shot is a family line-up, both rejected."
+  },
+  {
+   "id": "abb_irb_6730_190_3_1_lid",
+   "vendor": "ABB",
+   "name": "IRB 6730-190/3.1 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085705-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/300Wx300H-IRB-6730-5-environmental.jpeg?context=bWFzdGVyfHJvYm90c3w0MjA1MXxpbWFnZS9qcGVnfGFEbGtMMmhoTVM4NE56azVPRGszT0RRMU56a3dMek13TUZkNE16QXdTRjlKVWtJZ05qY3pNRjgxWDJWdWRtbHliMjV0Wlc1MFlXd3VhbkJsWnd8YjgzNjVjMzY2NzhlZmMwNjNjMmRiNDc0OTNkZDZlOTBjYjQ1ZDE2OGFlMTYyNTUzOGFmOTNjYmY4MzBlYmViMw",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:repeatability_mm",
+    "image_shared_with_variants"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6730-210/3.1 (same reach) in the IRB 6730 Product specification 3HAC085705-001, section 'Performance according to ISO 9283'. Picture: the IRB 6730 product page's own photo (single robot in a plant, 300x300 rendition); the page's main image is an IRB 6740 and its front shot is a family line-up, both rejected."
+  },
+  {
+   "id": "abb_irb_6740_270_2_8_lid",
+   "vendor": "ABB",
+   "name": "IRB 6740-270/2.8 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085706-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6740-310/2.8 (same reach) in the IRB 6740 Product specification 3HAC085706-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6740_230_3_0_lid",
+   "vendor": "ABB",
+   "name": "IRB 6740-230/3.0 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085706-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6740-260/3.0 (same reach) in the IRB 6740 Product specification 3HAC085706-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6740_220_3_2_lid",
+   "vendor": "ABB",
+   "name": "IRB 6740-220/3.2 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085706-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "ABB Product specification footnote i under 'Pose data and path accuracy': LID manipulator variants are considered to have the same data as specified variants with the same reach. Value is the pose repeatability RP (ISO 9283) of IRB 6740-240/3.2 (same reach) in the IRB 6740 Product specification 3HAC085706-001, section 'Performance according to ISO 9283'."
+  },
+  {
+   "id": "abb_irb_6720_150_3_1_lid",
+   "vendor": "ABB",
+   "name": "IRB 6720-150/3.1 LID",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108468A2787&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085704-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "Datasheet 9AKK108468A2787 (IRB 6710/6720/6730/6740, rev D) gives position repeatability 0.06 mm for IRB 6720-170/3.1 (same reach); IRB 6720 Product specification 3HAC085704-001 footnote i: LID variants have the same data as the variant with the same reach. Datasheet says 6720-150/3.1 LID is to be phased out (replaced by 140/3.2 LID) by end of 2026."
+  },
+  {
+   "id": "abb_irb_1200_7_0_9",
+   "vendor": "ABB",
+   "name": "IRB 1200-7/0.9",
+   "category": "industrial",
+   "repeatability_mm": 0.013,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK106103A6066&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 1200 datasheet 9AKK106103A6066, 'Performance (according to ISO 9283)': position repeatability 7/0.7 0.02, 5/0.9 0.025, 7/0.9 0.013 mm (7/0.9 is OmniCore only)."
+  },
+  {
+   "id": "abb_irb_580",
+   "vendor": "ABB",
+   "name": "IRB 580",
+   "category": "industrial",
+   "repeatability_mm": 0.3,
+   "mass_kg": 630,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://library.e.abb.com/public/bfaa0e99ec01456a8a656bc953407399/IRB580_PR10178EN_RevF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 580 paint robot datasheet PR10178EN Rev F (linked from one.robotics.abb.com/en/robots/p/IRB-580): 'Number of axes: 6 axes. 7 when rail-mounted'; static repeatability 0.3 mm; robot unit weight 630 kg (controller 180 kg separate). The product page JSON lists AXES_7 (rail-mounted)."
+  },
+  {
+   "id": "abb_irb_5500",
+   "vendor": "ABB",
+   "name": "IRB 5500",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=RP50010EN&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 5500 FlexPainter datasheet RP50010EN Rev G: number of axes 6; static repeatability 0.15 mm; robot unit 600 kg. Product page JSON says AXES_7 (with the 7th rail/process axis)."
+  },
+  {
+   "id": "abb_irb_5510",
+   "vendor": "ABB",
+   "name": "IRB 5510",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK107046A7462&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 5510 FlexPainter datasheet 9AKK107046A7462 Rev D: static repeatability 0.15 mm, 6 axes, robot unit 587 kg."
+  },
+  {
+   "id": "abb_irb_6650s_90_3_9",
+   "vendor": "ABB",
+   "name": "IRB 6650S-90/3.9",
+   "category": "industrial",
+   "repeatability_mm": 0.13,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC081956-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 6650S Product specification 3HAC081956-001, performance table: pose repeatability RP 125/3.5 0.13, 200/3.0 0.14, 90/3.9 0.13 mm."
+  },
+  {
+   "id": "abb_irb_2600_12_1_85",
+   "vendor": "ABB",
+   "name": "IRB 2600-12/1.85",
+   "category": "industrial",
+   "mass_kg": 284,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC085909-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 2600 Product specification 3HAC085909-001 rev K, 'Weight, robot': IRB 2600 284 kg (one value for the family; excludes DressPack)."
+  },
+  {
+   "id": "abb_irb_6700_300_2_70",
+   "vendor": "ABB",
+   "name": "IRB 6700-300/2.70",
+   "category": "industrial",
+   "mass_kg": 1300,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=3HAC080365-001&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "IRB 6700 Product specification 3HAC080365-001 rev M, 'Weight, robot': IRB 6700 1300 kg (one value for the family; excludes DressPack)."
+  },
+  {
+   "id": "abb_yumi_irb_14000",
+   "vendor": "ABB",
+   "name": "YuMi IRB 14000",
+   "category": "cobot",
+   "dof": 14,
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-14000-YuMi-Dual-Arm",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page lists 14 axes for the dual-arm YuMi (7 axes per arm)."
+  },
+  {
+   "id": "abb_irb_460_110_2_4",
+   "vendor": "ABB",
+   "name": "IRB 460-110/2.4",
+   "category": "industrial",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-460",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page: '4-axis palletizing robot'; page data numberOfAxes AXES_4."
+  },
+  {
+   "id": "abb_irb_660_180_3_15",
+   "vendor": "ABB",
+   "name": "IRB 660-180/3.15",
+   "category": "industrial",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-660",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page: '4-axis palletizing robot'; page data numberOfAxes AXES_4."
+  },
+  {
+   "id": "abb_irb_660_250_3_15",
+   "vendor": "ABB",
+   "name": "IRB 660-250/3.15",
+   "category": "industrial",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-660",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page: '4-axis palletizing robot'; page data numberOfAxes AXES_4."
+  },
+  {
+   "id": "abb_irb_760",
+   "vendor": "ABB",
+   "name": "IRB 760",
+   "category": "industrial",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-760",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page: '4-axis palletizing robot'; page data numberOfAxes AXES_4."
+  },
+  {
+   "id": "abb_irb_6730_210_3_1",
+   "vendor": "ABB",
+   "name": "IRB 6730-210/3.1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/300Wx300H-IRB-6730-5-environmental.jpeg?context=bWFzdGVyfHJvYm90c3w0MjA1MXxpbWFnZS9qcGVnfGFEbGtMMmhoTVM4NE56azVPRGszT0RRMU56a3dMek13TUZkNE16QXdTRjlKVWtJZ05qY3pNRjgxWDJWdWRtbHliMjV0Wlc1MFlXd3VhbkJsWnd8YjgzNjVjMzY2NzhlZmMwNjNjMmRiNDc0OTNkZDZlOTBjYjQ1ZDE2OGFlMTYyNTUzOGFmOTNjYmY4MzBlYmViMw",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture: the IRB 6730 product page's own photo (single robot in a plant, 300x300 rendition); the page's main image is an IRB 6740 and its front shot is a family line-up, both rejected."
+  },
+  {
+   "id": "abb_irb_6730_240_2_9",
+   "vendor": "ABB",
+   "name": "IRB 6730-240/2.9",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/300Wx300H-IRB-6730-5-environmental.jpeg?context=bWFzdGVyfHJvYm90c3w0MjA1MXxpbWFnZS9qcGVnfGFEbGtMMmhoTVM4NE56azVPRGszT0RRMU56a3dMek13TUZkNE16QXdTRjlKVWtJZ05qY3pNRjgxWDJWdWRtbHliMjV0Wlc1MFlXd3VhbkJsWnd8YjgzNjVjMzY2NzhlZmMwNjNjMmRiNDc0OTNkZDZlOTBjYjQ1ZDE2OGFlMTYyNTUzOGFmOTNjYmY4MzBlYmViMw",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture: the IRB 6730 product page's own photo (single robot in a plant, 300x300 rendition); the page's main image is an IRB 6740 and its front shot is a family line-up, both rejected."
+  },
+  {
+   "id": "abb_irb_6730_270_2_7",
+   "vendor": "ABB",
+   "name": "IRB 6730-270/2.7",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/300Wx300H-IRB-6730-5-environmental.jpeg?context=bWFzdGVyfHJvYm90c3w0MjA1MXxpbWFnZS9qcGVnfGFEbGtMMmhoTVM4NE56azVPRGszT0RRMU56a3dMek13TUZkNE16QXdTRjlKVWtJZ05qY3pNRjgxWDJWdWRtbHliMjV0Wlc1MFlXd3VhbkJsWnd8YjgzNjVjMzY2NzhlZmMwNjNjMmRiNDc0OTNkZDZlOTBjYjQ1ZDE2OGFlMTYyNTUzOGFmOTNjYmY4MzBlYmViMw",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture: the IRB 6730 product page's own photo (single robot in a plant, 300x300 rendition); the page's main image is an IRB 6740 and its front shot is a family line-up, both rejected."
+  },
+  {
+   "id": "neura_robotics_lara_3",
+   "vendor": "Neura Robotics",
+   "name": "LARA 3",
+   "category": "cobot",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_5",
+   "vendor": "Neura Robotics",
+   "name": "LARA 5",
+   "category": "cobot",
+   "repeatability_mm": 0.02,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_8",
+   "vendor": "Neura Robotics",
+   "name": "LARA 8",
+   "category": "cobot",
+   "repeatability_mm": 0.02,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_15",
+   "vendor": "Neura Robotics",
+   "name": "LARA 15",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_20",
+   "vendor": "Neura Robotics",
+   "name": "LARA 20",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_25",
+   "vendor": "Neura Robotics",
+   "name": "LARA 25",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_30",
+   "vendor": "Neura Robotics",
+   "name": "LARA 30",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_lara_30l",
+   "vendor": "Neura Robotics",
+   "name": "LARA 30L",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/xW/LARA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "LARA datasheet V7 01.11.2026 (linked 'Download Datasheet' on neura-robotics.com/products/lara/): 'Repeatability (mm) ± 0.02 ± 0.05' printed as two merged cells; by x-position ±0.02 spans LARA 3/5/8/10 and ±0.05 spans LARA 15/20/25/30/30L (same split as the IP66/IP54 row, power and joint tables). 'Degree of Freedom: 6 rotary joints'. Product page says 'Best-in-Class ±0.02 mm precision' for the series."
+  },
+  {
+   "id": "neura_robotics_maira_s",
+   "vendor": "Neura Robotics",
+   "name": "MAiRA S",
+   "category": "cobot",
+   "payload_max_kg": 18,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/cr/MAiRA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://neura-robotics.com/products/maira/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://neura-robotics.com/wp-content/uploads/2026/02/maira-trans-e1771167116478-1.webp",
+     "page": "https://neura-robotics.com/products/maira/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "MAiRA datasheet V7: payload S 15-18, M 12-14, L 9-11 kg; footnote: lower number for full workspace, higher for application-specific smaller workspace and reduced speed (higher number filed as payload_max_kg). No repeatability published: the datasheet gives only 'Accuracy (mm) >= 0.01, in reference to ISO 9283', left out. One MAiRA picture serves S/M/L."
+  },
+  {
+   "id": "neura_robotics_maira_m",
+   "vendor": "Neura Robotics",
+   "name": "MAiRA M",
+   "category": "cobot",
+   "payload_max_kg": 14,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/cr/MAiRA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://neura-robotics.com/products/maira/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://neura-robotics.com/wp-content/uploads/2026/02/maira-trans-e1771167116478-1.webp",
+     "page": "https://neura-robotics.com/products/maira/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "MAiRA datasheet V7: payload S 15-18, M 12-14, L 9-11 kg; footnote: lower number for full workspace, higher for application-specific smaller workspace and reduced speed (higher number filed as payload_max_kg). No repeatability published: the datasheet gives only 'Accuracy (mm) >= 0.01, in reference to ISO 9283', left out. One MAiRA picture serves S/M/L."
+  },
+  {
+   "id": "neura_robotics_maira_l",
+   "vendor": "Neura Robotics",
+   "name": "MAiRA L",
+   "category": "cobot",
+   "payload_max_kg": 11,
+   "sources": [
+    {
+     "url": "https://neurarobotics.px.media/plk/cr/MAiRA_NEURA_Robotics_Datasheet_Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://neura-robotics.com/products/maira/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://neura-robotics.com/wp-content/uploads/2026/02/maira-trans-e1771167116478-1.webp",
+     "page": "https://neura-robotics.com/products/maira/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "MAiRA datasheet V7: payload S 15-18, M 12-14, L 9-11 kg; footnote: lower number for full workspace, higher for application-specific smaller workspace and reduced speed (higher number filed as payload_max_kg). No repeatability published: the datasheet gives only 'Accuracy (mm) >= 0.01, in reference to ISO 9283', left out. One MAiRA picture serves S/M/L."
+  },
+  {
+   "id": "kassow_robots_kr1805",
+   "vendor": "Kassow Robots",
+   "name": "KR1805",
+   "category": "cobot",
+   "repeatability_mm": 0.04,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/63d54839f7e09bd5bf27f6c2/6a96bfbd376525e3e5afa656_EN_KRSeries_brochure_2025_kassowrobots.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "KR Series brochure 2025, technical specifications: repeatability +/- 0.04 mm for KR1805 (KR810/1018/1205/1410: +/- 0.03). Brochure weight 40 kg vs website 38 kg (mass not re-filed)."
+  },
+  {
+   "id": "kassow_robots_kr1824",
+   "vendor": "Kassow Robots",
+   "name": "KR1824",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.kassowrobots.com/products/new-models",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://cdn.prod.website-files.com/63d54839f7e09bd5bf27f6c2/69fa11cfce3d9c29f8964464_Kassow%20Robotic%20Arm%201824%20-%20darker.webp",
+     "page": "https://www.kassowrobots.com/products/new-models",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture from Kassow's new-models page (KR1824 render). Repeatability for KR1240/KR1824 not published: the brochure table covers only the five older models and the per-model 'Product specifications' is behind a contact form."
+  },
+  {
+   "id": "kassow_robots_kr1240",
+   "vendor": "Kassow Robots",
+   "name": "KR1240",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.kassowrobots.com/products/new-models",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://cdn.prod.website-files.com/63d54839f7e09bd5bf27f6c2/69fa11cfacd7d248b4133986_Kassow%20Robotic%20Arm%201240%20-%20darker.webp",
+     "page": "https://www.kassowrobots.com/products/new-models",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture from Kassow's new-models page (KR1240 render). Repeatability not published (see KR1824 note)."
+  },
+  {
+   "id": "kinova_gen3_6dof",
+   "vendor": "Kinova",
+   "name": "Gen3 6DoF",
+   "category": "research",
+   "repeatability_mm": 0.1,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Gen3 product page FAQ 'What is the repeatability of Gen3?': 'respectively 0.1 mm and 1.0 mm @ 2 sigma' for the 6 and 7 DoF configurations, valid for calibrated fixed-base robots."
+  },
+  {
+   "id": "kinova_gen3_7dof",
+   "vendor": "Kinova",
+   "name": "Gen3 7DoF",
+   "category": "research",
+   "repeatability_mm": 1.0,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://www.kinovarobotics.com/uploads/_1000xAUTO_crop_center-center_none/421393/gen3-specs_1600-x-1100-px_2025-01-29-204108_vkug.webp",
+     "page": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:repeatability_mm",
+    "image_shared_with_variants"
+   ],
+   "notes": "Gen3 product page FAQ 'What is the repeatability of Gen3?': 'respectively 0.1 mm and 1.0 mm @ 2 sigma' for the 6 and 7 DoF configurations, valid for calibrated fixed-base robots. 1.0 mm (10x the 6 DoF value) copied as published; may be a typo for 0.1. Picture: the Gen3 spec image on the Gen3 page (one picture for the 6/7 DoF page)."
+  },
+  {
+   "id": "kinova_gen3",
+   "vendor": "Kinova",
+   "name": "Gen3",
+   "category": "research",
+   "repeatability_mm": 1.0,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-robots",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "Gen3 product page FAQ 'What is the repeatability of Gen3?': 'respectively 0.1 mm and 1.0 mm @ 2 sigma' for the 6 and 7 DoF configurations, valid for calibrated fixed-base robots. This record has the 7 DoF reach (902 mm), so the 7 DoF value is filed; copied as published, may be a typo for 0.1."
+  },
+  {
+   "id": "kinova_link_6",
+   "vendor": "Kinova",
+   "name": "Link 6",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Link-6_EN_2024.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Link 6 technical sheet (one-pager 2024): 'Repeatability: Within 0.1 mm'."
+  },
+  {
+   "id": "kinova_gen2_7dof",
+   "vendor": "Kinova",
+   "name": "Gen2 7DoF",
+   "category": "research",
+   "reach_mm": 985,
+   "payload_kg": 2.4,
+   "mass_kg": 5.5,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/resource/gen2-specifications-sheet-7-dof",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1dLrVzGWCo6As8I7aRHXPfoGUiZXqYgBL/view?usp=sharing",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Kinova Gen2 Specifications Sheet (7 DoF spherical) r2.0, linked from kinovarobotics.com (file on Google Drive): maximum reach 98.5 cm, mid-range continuous payload 2.4 kg (full-reach peak 2.1 kg), total weight 5.5 kg without gripper. No repeatability published. Gen2 is discontinued."
+  },
+  {
+   "id": "kinova_gen2_6dof",
+   "vendor": "Kinova",
+   "name": "Gen2 6DoF",
+   "category": "research",
+   "reach_mm": 985,
+   "payload_kg": 2.6,
+   "mass_kg": 4.4,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/resource/gen2-specifications-sheet-6-dof-spherical",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://drive.google.com/file/d/1S-I39lyA7OljafBV_XSHYFrqcB9FAfox/view?usp=sharing",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Kinova Gen2 Specifications Sheet (6 DoF spherical) r2.0 via kinovarobotics.com (Google Drive): reach 98.5 cm, mid-range continuous payload 2.6 kg, weight 4.4 kg without gripper. The non-spherical Gen2 6 DoF sheet gives the same payload and weight but 90 cm reach; this record's 985 mm reach matches the spherical arm. No repeatability published."
+  },
+  {
+   "id": "productive_robotics_ob7",
+   "vendor": "Productive Robotics",
+   "name": "OB7",
+   "category": "cobot",
+   "repeatability_mm": 0.1,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.productiverobotics.com/ob7",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page structured data (JSON-LD additionalProperty): 'Number of axes: 7', 'Repeatability: ±0.1 mm'; page text '7-axis joints'."
+  },
+  {
+   "id": "productive_robotics_ob7_stretch",
+   "vendor": "Productive Robotics",
+   "name": "OB7 Stretch",
+   "category": "cobot",
+   "repeatability_mm": 0.1,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.productiverobotics.com/ob7-stretch",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page structured data (JSON-LD additionalProperty): 'Number of axes: 7', 'Repeatability: ±0.1 mm'; page text '7-axis joints'."
+  },
+  {
+   "id": "productive_robotics_ob7_max_8",
+   "vendor": "Productive Robotics",
+   "name": "OB7 Max 8",
+   "category": "cobot",
+   "repeatability_mm": 0.1,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.productiverobotics.com/ob7-max-8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page structured data (JSON-LD additionalProperty): 'Number of axes: 7', 'Repeatability: ±0.1 mm'; page text '7-axis joints'."
+  },
+  {
+   "id": "productive_robotics_ob7_max_16",
+   "vendor": "Productive Robotics",
+   "name": "OB7 Max 16",
+   "category": "cobot",
+   "repeatability_mm": 0.1,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.productiverobotics.com/ob7-max-16",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page structured data (JSON-LD additionalProperty): 'Number of axes: 7', 'Repeatability: ±0.1 mm'; page text '7-axis joints'."
+  },
+  {
+   "id": "comau_s_13",
+   "vendor": "Comau",
+   "name": "S-13",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "sources": [
+    {
+     "url": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/s-13/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page spec table: Repeatability +/- 0.03 mm. The 2024 S-Family brochure prints +/- 0.05 mm for S-18/S-13; the current page value is filed."
+  },
+  {
+   "id": "comau_n_170",
+   "vendor": "Comau",
+   "name": "N-170",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "sources": [
+    {
+     "url": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/n-170-robot/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page spec table: Repeatability +/- 0.05 mm."
+  },
+  {
+   "id": "niryo_ned3_pro",
+   "vendor": "Niryo",
+   "name": "Ned3 Pro",
+   "category": "cobot",
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://niryo.com/product/ned3-pro-professional-collaborative-robotic-arm/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Product page: 'Ned3 Pro is a compact and intuitive 6-axis robotic arm'."
+  },
+  {
+   "id": "mecademic_mcs500",
+   "vendor": "Mecademic",
+   "name": "MCS500",
+   "category": "industrial",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/industrial-robot/mecademic-mcs500",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [],
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Distributor page (mecademic.com is Cloudflare-blocked): 'ultra-compact SCARA robot', joint table lists J1-J4 only; dof 4 counted from that table."
+  },
+  {
+   "id": "brooks_preciseflex_c3",
+   "vendor": "Brooks Automation",
+   "name": "PreciseFlex c3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c3-robot/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://manuals.brooks.com/getmedia/cf6d2b93-a170-4b8c-94ba-0ea56260a039/PreciseFlex-c3-with-IntelliGuide-NEW.png",
+     "page": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c3-robot/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image_shows_stroke_variants"
+   ],
+   "notes": "Picture from the maker's product page: the same model shown in its three Z-stroke heights side by side (no other model in the picture); review if a single-arm shot is required."
+  },
+  {
+   "id": "brooks_preciseflex_c5",
+   "vendor": "Brooks Automation",
+   "name": "PreciseFlex c5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c5-robot/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://manuals.brooks.com/getmedia/dca6a335-2a67-43f7-a436-1d956e8616b0/PreciseFlex-c5-with-IntelliGuide-NEW.png",
+     "page": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c5-robot/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image_shows_stroke_variants"
+   ],
+   "notes": "Picture from the maker's product page: the same model shown in its three Z-stroke heights side by side (no other model in the picture); review if a single-arm shot is required."
+  },
+  {
+   "id": "brooks_preciseflex_c8a",
+   "vendor": "Brooks Automation",
+   "name": "PreciseFlex c8A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c8a-robot/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://manuals.brooks.com/getmedia/cf664e8a-00b6-4a85-b2c7-4edb322d2f96/PreciseFlex-c8A-Family-(1).png",
+     "page": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c8a-robot/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants",
+    "image_shows_stroke_variants"
+   ],
+   "notes": "Picture from the maker's product page: the same model shown in its three Z-stroke heights side by side (no other model in the picture); review if a single-arm shot is required."
+  },
+  {
+   "id": "niryo_ned2",
+   "vendor": "Niryo",
+   "name": "Ned2",
+   "category": "cobot",
+   "reach_mm": 490,
+   "sources": [
+    {
+     "url": "https://niryo.com/product/educational-desktop-robotic-arm/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Spot-check fix: maker product page prints 'Reach 490mm / 19.29In' (and 'Reach 49cm/Ø1m'); earlier 440 mm was wrong."
+  },
+  {
+   "id": "niryo_nr2_l",
+   "vendor": "Niryo",
+   "name": "NR2 L",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://niryo.com/product/robots-nr-series/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://niryo.com/wp-content/uploads/2026/03/NR2-L-1024x1024.png",
+     "page": "https://niryo.com/product/robots-nr-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Spot-check fix: the NR2 L's own single-arm picture from the NR series page (replaces the NR2 M + L side-by-side image)."
+  },
+  {
+   "id": "niryo_nr2_m",
+   "vendor": "Niryo",
+   "name": "NR2 M",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://niryo.com/product/robots-nr-series/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check: the maker shows the NR2 M only beside the NR2 L (NR2-M-L-1.png); no single NR2 M picture exists on niryo.com. Reject that pair picture for NR2 M or keep it marked series_level."
+  },
+  {
+   "id": "comau_myco_3_0_59",
+   "vendor": "Comau",
+   "name": "MyCo-3-0.59",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.comau.com/en/our-offer/products-and-solutions/robot-team/myco_3_590/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check: the MyCo-3 page shows only the shared MyCo header banner (header-comau-cobot-myco.jpg, alt 'MyCo-3.5-0.95'); no own picture."
+  },
+  {
+   "id": "flexiv_rizon_4_f_t_sensor",
+   "vendor": "Flexiv",
+   "name": "Rizon 4 + F/T Sensor",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/rizon",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check: picture is shared with Rizon 4; Flexiv shows no separate F/T-sensor variant picture (flexiv.com not re-fetched)."
+  },
+  {
+   "id": "qjar_qjr15_1500",
+   "vendor": "QJAR",
+   "name": "QJR15-1500",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.evsint.com/robots-by-brand/qjar/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check: distributor render near-identical to other models; no own picture found (not re-fetched)."
+  }
+ ]
+}

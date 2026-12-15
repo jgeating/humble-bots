@@ -1,0 +1,6201 @@
+{
+ "drop": "claude_n_upkeep-cncobot_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "jaka.com sitemap productDetails (en, en_eu)",
+  "dobot-robots.com /products index + de.dobot-robots.com CR pages",
+  "rokae.com en product/show pages (CR, SR, ZR, AR, XB, NB)",
+  "lebai.ltd en products",
+  "frcobot.com FR series (sitemap)",
+  "flexiv.com/product/rizon",
+  "ufactory.cc products (sitemap)",
+  "mybotshop.de uArm Swift Pro",
+  "elephantrobotics.com en product pages + /en/specifications/",
+  "realman-robotics.com en products",
+  "unitree.com z1, D1-T, D2, R1-7a, g1, G1-D, h1",
+  "roboticscenter.ai ARX X5/R5",
+  "arx-x.com (app.js)",
+  "userguide-galaxea.github.io A1 hardware guide",
+  "docs.trossenrobotics.com interbotix_xsarms specifications + trossen_arm arms",
+  "WebSearch: Rokae xMate ER7 Pro specs; uArm Swift Pro specs; myCobot 320 M5 specs"
+ ],
+ "blocked": [
+  "https://www.robotshop.com/products/uarm-swift-pro-standard-4-dof-metal-robotic-arm-bluetooth-wifi: 403 Cloudflare 'Just a moment' bot wall",
+  "https://shop.elephantrobotics.com/products.json: 'local_rate_limited' (Shopify rate limit for this IP)",
+  "https://global.agilex.ai/products/piper: 429 (Shopify rate limit; products.json also 'local_rate_limited')",
+  "https://galaxea-dynamics.com/products/galaxea-a1z-lightweight-force-controlled-6-dof-robot-arm: 429 (Shopify rate limit)",
+  "https://openelab.com/products/elephant-6-dof-robotics-1kg: 429 (Shopify rate limit; openelab.io .json also 429)",
+  "https://www.elektor.com/products/ufactory-uarm-swift-pro: 429",
+  "https://shop.pandaily.com/products/commercial-and-economic-six-axis-collaborative-robot.json: non-JSON (bot page)",
+  "https://www.rokae.com/cn/product/show/140/xMateER.html: specs JS-rendered; downloads need MyROKAE login",
+  "https://unchainedrobotics.de/en/products/robot/cobot/rokae-er7-pro: 404",
+  "https://www.arx-x.com/: JS single-page app with no specs (store arx-global.us not tried)",
+  "https://robodk.com/robot/Rokae/xMate-ER7-Pro: 404"
+ ],
+ "leads": [
+  {
+   "name": "Rokae xMate ER3 / ER3 Pro / ER7 Pro",
+   "url": "https://www.rokae.com/cn/product/show/140/xMateER.html",
+   "why_not_ingested": "ER series only on the cn site; specs JS-rendered and spec sheet behind MyROKAE login; no picture found"
+  },
+  {
+   "name": "Realman GEN72-B",
+   "url": "https://www.realman-robotics.com/en/main/core-products.html",
+   "why_not_ingested": "no GEN72 page in current lineup (only GEN62); earlier record left as is"
+  },
+  {
+   "name": "Dobot CR7HT / CR12HT reach",
+   "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+   "why_not_ingested": "page gives payload/mass/repeatability but no reach; filed without reach and picture"
+  },
+  {
+   "name": "Elephant consumer arms (myCobot 280/320, mechArm, myArm C650/M750, myPalletizer, ultraArm, Mercury A1, myCobot Pro 450)",
+   "url": "https://shop.elephantrobotics.com/",
+   "why_not_ingested": "maker pages are Elementor with specs/pictures in CSS backgrounds; Shopify store rate-limited this session"
+  },
+  {
+   "name": "AgileX PiPER-X / PiPER-L / PiPER-H pictures",
+   "url": "https://global.agilex.ai/",
+   "why_not_ingested": "Shopify store returned 429 this session"
+  },
+  {
+   "name": "ARX R5, ARX A5/L5 specs",
+   "url": "https://arx-global.us",
+   "why_not_ingested": "maker site has no specs; store not tried"
+  },
+  {
+   "name": "Galaxea A1Z / A1X pictures+specs",
+   "url": "https://galaxea-dynamics.com/products/galaxea-a1z-lightweight-force-controlled-6-dof-robot-arm",
+   "why_not_ingested": "Shopify 429"
+  },
+  {
+   "name": "JAKA Pro/Zu repeatability on the CR (JAKA AL series)",
+   "url": "https://www.jaka.com/en/",
+   "why_not_ingested": "AL series in the nav but no AL productDetails page in the sitemap"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "cobots-asia",
+   "queries": [
+    "jaka.com sitemap",
+    "dobot-robots.com/products",
+    "rokae.com en products",
+    "lebai.ltd",
+    "frcobot.com FR series",
+    "flexiv.com/product/rizon",
+    "ufactory.cc",
+    "elephantrobotics.com/en/specifications/"
+   ],
+   "pages_read": 95,
+   "new_records": 76,
+   "new_fields": 193,
+   "saturated": false,
+   "notes": "35 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only."
+  },
+  {
+   "space": "research",
+   "queries": [
+    "docs.trossenrobotics.com specs",
+    "roboticscenter.ai ARX",
+    "userguide-galaxea A1",
+    "unitree.com R1-7a, z1",
+    "dobot VEGA 7"
+   ],
+   "pages_read": 22,
+   "new_records": 11,
+   "new_fields": 67,
+   "saturated": false,
+   "notes": "13 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only."
+  },
+  {
+   "space": "humanoid-mobile",
+   "queries": [
+    "realman-robotics.com en products",
+    "unitree.com D1-T, D2, g1, G1-D, h1",
+    "rokae AR arms",
+    "jaka K1"
+   ],
+   "pages_read": 18,
+   "new_records": 17,
+   "new_fields": 37,
+   "saturated": false,
+   "notes": "9 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "JAKA",
+   "name": "Zu 3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu3",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/08/20250208100845A182.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu3",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 626,
+   "payload_kg": 3,
+   "repeatability_mm": 0.02,
+   "mass_kg": 12,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu5",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/07/20250207152746A039.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 954,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 23,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 7",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu7",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/07/20250207153917A075.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu7",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 819,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 22,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 12",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu12",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/07/20250207154738A111.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu12",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 1327,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 41,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 18",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu18",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/07/20250207155736A140.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu18",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 1073,
+   "payload_kg": 18,
+   "repeatability_mm": 0.03,
+   "mass_kg": 35,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "MiniCobo",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20MiniCobo",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2023/10/26/%E8%92%99%E7%89%88%E7%BB%84%2016400_20231026163145A069.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20MiniCobo",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)' on the maker page.",
+   "reach_mm": 580,
+   "payload_kg": 1,
+   "repeatability_mm": 0.1,
+   "mass_kg": 9.4,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 20",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu20",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/02/07/20250207160202A168.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu20",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "Zu",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1780,
+   "payload_kg": 20,
+   "repeatability_mm": 0.05,
+   "mass_kg": 68,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 30",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu30",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/04/01/20250401200112A010.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu30",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. Page shows lb conversions copied from Zu 20 (44.1 lb, 149.9 lb, 70.1 in); metric values filed.",
+   "family": "Zu",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1350,
+   "payload_kg": 30,
+   "repeatability_mm": 0.05,
+   "mass_kg": 65,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 35",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu35",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2026/09/01/20260901161525A056.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu35",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "Zu",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 2000,
+   "payload_kg": 35,
+   "repeatability_mm": 0.05,
+   "mass_kg": 105,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Zu 50",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu50",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2026/10/08/20261008093605A025.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Zu50",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "Zu",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 2100,
+   "payload_kg": 50,
+   "repeatability_mm": 0.05,
+   "mass_kg": 160,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "A5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20A5",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/09/12/20250912121156A004.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20A5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "A",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 954,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 23,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "A12",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20A12",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/09/12/20250912121211A006.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20A12",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "A",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1425,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 41,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "A12L",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20A12L",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/05/07/20250507190232A029.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20A12L",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. A12L = A12 arm with the compact CAB L cabinet.",
+   "family": "A",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1425,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 41,
+   "ip_rating": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "A20",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20A%2020",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/09/12/20250912121223A008.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20A%2020",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'.",
+   "family": "A",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1780,
+   "payload_kg": 20,
+   "repeatability_mm": 0.05,
+   "mass_kg": 68,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "S5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20S5",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2024/05/10/S5-540x604_20240510134625A082.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20S5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. S series has a built-in 6-axis F/T sensor.",
+   "family": "S",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 954,
+   "payload_kg": 5,
+   "repeatability_mm": null,
+   "mass_kg": 23,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "S12",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20S12",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2024/08/01/20240801135824A045.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20S12",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. S series has a built-in 6-axis F/T sensor.",
+   "family": "S",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1327,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 41,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Pro 5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro5",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2023/12/12/p5_20231212173352A069.png",
+     "page": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. Pro page labels repeatability 'Accuracy' (+/-); same value as the Zu twin's repeatability.",
+   "family": "Pro",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 954,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 23,
+   "ip_rating": "IP68",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Pro 12",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro12",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2023/12/12/p12_20231212173414A072.png",
+     "page": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro12",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. Pro page labels repeatability 'Accuracy' (+/-); same value as the Zu twin's repeatability.",
+   "family": "Pro",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1327,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 41,
+   "ip_rating": "IP68",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Pro 16",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro16",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2023/12/12/p16_20231212173435A075.png",
+     "page": "https://www.jaka.com/en_eu/productDetails/JAKA%20Pro16",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "mass = 'Weight (including cables)'. Pro page labels repeatability 'Accuracy' (+/-); same value as the Zu twin's repeatability.",
+   "family": "Pro",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 1713,
+   "payload_kg": 16,
+   "repeatability_mm": 0.03,
+   "mass_kg": 79.7,
+   "ip_rating": "IP68",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "Mini 2",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Mini2",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2023/12/14/%E6%9C%AA%E6%A0%87%E9%A2%98-1_20231214164141A018.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20Mini2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "page's only 'Weight' (approx. 1.1 kg) is the MiniCab controller, arm mass not published there.",
+   "family": "Mini",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 580,
+   "payload_kg": 2,
+   "repeatability_mm": 0.05,
+   "mass_kg": null,
+   "ip_rating": "IP40",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "JAKA",
+   "name": "K1",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20K1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/09/08/20250908124027A007.png",
+     "page": "https://www.jaka.com/en/productDetails/JAKA%20K1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "dual_arm_unit"
+   ],
+   "notes": "Dual-arm embodied-AI torso; values per arm as listed ('Arm span' 766 mm filed as reach, 'Rated Load' 5 kg, weight incl. cables 13.5 kg).",
+   "family": "K",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "jaka",
+   "reach_mm": 766,
+   "payload_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 13.5,
+   "voltage_V": 48,
+   "power_W": 200,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "power_W": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr3.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://de.dobot-robots.com/media/upload/cr-list/lists/cr3-ys(1).png",
+     "page": "https://de.dobot-robots.com/products/cr-series/cr3.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Maximum Reach'; page also gives working radius 620 mm. CR (non-A) series still has a page on de.dobot-robots.com; current lineup is CRA.",
+   "reach_mm": 795,
+   "payload_kg": 3,
+   "repeatability_mm": 0.02,
+   "mass_kg": 16.5,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr5.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://de.dobot-robots.com/media/upload/cr-list/lists/cr5-ys(1).png",
+     "page": "https://de.dobot-robots.com/products/cr-series/cr5.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Maximum Reach'; page also gives working radius 900 mm. CR (non-A) series still has a page on de.dobot-robots.com; current lineup is CRA.",
+   "reach_mm": 1096,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 25,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR10",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr10.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://de.dobot-robots.com/media/upload/cr-list/lists/cr10-ys(1).png",
+     "page": "https://de.dobot-robots.com/products/cr-series/cr10.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Maximum Reach'; page also gives working radius 1300 mm. CR (non-A) series still has a page on de.dobot-robots.com; current lineup is CRA.",
+   "reach_mm": 1525,
+   "payload_kg": 10,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR16",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://de.dobot-robots.com/media/upload/cr-list/lists/cr16-ys(1).png",
+     "page": "https://de.dobot-robots.com/products/cr-series/cr16.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Maximum Reach'; page also gives working radius 1000 mm. CR (non-A) series still has a page on de.dobot-robots.com; current lineup is CRA.",
+   "reach_mm": 1223,
+   "payload_kg": 16,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "Nova 2",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/nova-series/nova2.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/nova/list/nova2-x.png",
+     "page": "https://www.dobot-robots.com/products/nova-series/nova2.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Working Radius'.",
+   "reach_mm": 625,
+   "payload_kg": 2,
+   "repeatability_mm": 0.05,
+   "mass_kg": 11,
+   "dof": 6,
+   "ip_rating": "IP54",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "Nova 5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/nova-series/nova5.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/nova/list/nova5-x.png",
+     "page": "https://www.dobot-robots.com/products/nova-series/nova5.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "reach = 'Working Radius'.",
+   "reach_mm": 850,
+   "payload_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 14,
+   "dof": 6,
+   "ip_rating": "IP54",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR3A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR3A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 620,
+   "payload_kg": 3,
+   "repeatability_mm": 0.02,
+   "mass_kg": 16.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR5A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR5A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 900,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 25,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR7A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR7A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 800,
+   "payload_kg": 7,
+   "repeatability_mm": 0.05,
+   "mass_kg": 24.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR6AL",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2026/CR6AL.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1800,
+   "payload_kg": 6,
+   "repeatability_mm": 0.02,
+   "mass_kg": 41.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR10A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR10A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1300,
+   "payload_kg": 10,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR12A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR12A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1200,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 39.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR16A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.scan.co.uk/shop/robotics/robotic-arms/dobot-cra-series-robotic-arms",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR16A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "reach_mm": 1000,
+   "payload_kg": 16,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR16AL",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2026/CR16AL.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1300,
+   "payload_kg": 16,
+   "repeatability_mm": 0.04,
+   "mass_kg": 40,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR20A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/cr20a.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/CRA/CR20A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm. CR20A own page agrees (1,700 mm working radius, 20 kg, 73 kg, +/-0.05).",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1700,
+   "payload_kg": 20,
+   "repeatability_mm": 0.05,
+   "mass_kg": 73,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR30A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2026/CR30A.png",
+     "page": "https://www.dobot-robots.com/products/cra-series/dobot-cra-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "reach_is_working_radius"
+   ],
+   "notes": "CRA comparison table on the series page; reach = 'Working Radius(mm)' (the older CR pages list a larger 'Maximum Reach' as well, so this is likely the wrist-centre radius). CRS (SafeSkin), CRAF (torque sensor) and CRA-IP68 variants share the arm.",
+   "family": "CRA",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1305,
+   "payload_kg": 30,
+   "repeatability_mm": 0.05,
+   "mass_kg": 70,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR 30H",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cr-30h/cr-30h-collaborative-robots.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2025/06/cr30h/itme1.png",
+     "page": "https://www.dobot-robots.com/products/cr-30h/cr-30h-collaborative-robots.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "CR 30H standard 100 kg; CR 30HT (joint torque sensors) 102 kg; CR 30H-Food IP67 100 kg. reach = 'Max. Reach'.",
+   "family": "CRH",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 1800,
+   "payload_kg": 30,
+   "repeatability_mm": 0.05,
+   "mass_kg": 100,
+   "ip_rating": "IP65",
+   "tcp_speed_max_mps": 6,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR7HT",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "CRH high-speed series (J6 450 deg/s, 7 m/s instantaneous TCP); page gives no reach. No clean single-arm picture on the page (banners only).",
+   "family": "CRH",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "payload_kg": 7.5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 22.4,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "CR12HT",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "CRH high-speed series (J6 450 deg/s, 7 m/s instantaneous TCP); page gives no reach. No clean single-arm picture on the page (banners only).",
+   "family": "CRH",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 34.6,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "M1 Pro",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/dobot-series/m1-pro.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/cr-list/lists/m1pro-ys(1).png",
+     "page": "https://www.dobot-robots.com/products/dobot-series/m1-pro.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "SCARA; reach = 'Working Radius'.",
+   "family": "M1",
+   "country": "CN",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 400,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 15.7,
+   "ip_rating": "IP20",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "MG400",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/cr-list/lists/mg400-(1).png",
+     "page": "https://www.dobot-robots.com/products/desktop-four-axis/mg400.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Payload 500 g (max 750 g); reach = 'Working Radius'.",
+   "reach_mm": 440,
+   "payload_kg": 0.5,
+   "payload_max_kg": 0.75,
+   "repeatability_mm": 0.05,
+   "mass_kg": 8,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "Magician E6",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/education/magician-e6.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/e6/3.png",
+     "page": "https://www.dobot-robots.com/products/education/magician-e6.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Weight '<=7.2 kg'; reach = 'Working Radius'.",
+   "reach_mm": 450,
+   "payload_kg": 0.75,
+   "repeatability_mm": 0.1,
+   "mass_kg": 7.2,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "Magician Lite",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/education/magician-lite.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Specs re-read on maker page; picture kept from earlier drop (maker page has no clean product image).",
+   "reach_mm": 340,
+   "payload_kg": 0.25,
+   "repeatability_mm": 0.2,
+   "mass_kg": 2.4,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "Magician",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/education/magician.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "mass = 'Net Weight' 3.4 kg. Picture kept from earlier drop.",
+   "reach_mm": 320,
+   "payload_kg": 0.5,
+   "repeatability_mm": 0.2,
+   "mass_kg": 3.4,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Dobot",
+   "name": "VEGA 7",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/humanoid-robots/vega7.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/themes/en/default/upload/vega7/assets/hero-robot-hd.webp",
+     "page": "https://www.dobot-robots.com/products/humanoid-robots/vega7.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "7-axis force-controlled arm for embodied AI (EtherCAT); picture shows a pair of VEGA 7 arms on a column.",
+   "family": "VEGA",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "dobot",
+   "reach_mm": 725,
+   "payload_kg": 7,
+   "repeatability_mm": 0.03,
+   "mass_kg": 12,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR5-5/1.4C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261028/c5a1f230d009347f5754beca2b3d0e75.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1406,
+   "payload_kg": 5,
+   "mass_kg": 36,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR7-7/0.98C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/7ee6bc415e2a727e516185fe41d5cad7.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 988,
+   "payload_kg": 7,
+   "mass_kg": 25,
+   "repeatability_mm": 0.02,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR12-12/1.4C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/3a03bc61096c795d469040791deab297.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1434,
+   "payload_kg": 12,
+   "mass_kg": 41,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR18-18/1.0C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/bdabb87311ff5222877d37665d5a58dc.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1062,
+   "payload_kg": 18,
+   "mass_kg": 38,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR20-20/1.8C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/de0ee6a578c845abe4065a8aa3a841f1.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1798,
+   "payload_kg": 20,
+   "mass_kg": 71,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR20-25/1.8C-5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/94c8bff6b8f940e749357f3ce8e41296.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page. Same picture file as CR20-20/1.8C (page reuses it for the 5-axis variant).",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1798,
+   "payload_kg": 25,
+   "mass_kg": 69,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR20-17/2.0C-5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240307/717fa8a5aa1868932de82034c567ad71.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2047,
+   "payload_kg": 17,
+   "mass_kg": 71,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR35-35/2.2C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20250210/a2de1ce0ca7f5ec71ea0b519b3aa39c0.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2246,
+   "payload_kg": 35,
+   "mass_kg": 180,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate CR35-45/1.9C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20250210/af8c5858538a82c776424db3cdfcf815.png",
+     "page": "https://www.rokae.com/en/product/show/545/xMateCR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Pictures sit one per spec tab on the page.",
+   "family": "xMate CR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1947,
+   "payload_kg": 45,
+   "mass_kg": 175,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate SR3-3/0.7C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/349/SR-Cobots.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240129/0c8c1820ad6762bfa159b2dc221afc0f.png",
+     "page": "https://www.rokae.com/en/product/show/349/SR-Cobots.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). ",
+   "family": "xMate SR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 705,
+   "payload_kg": 3,
+   "mass_kg": 13.8,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate SR5-5/0.9C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/349/SR-Cobots.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20240129/8c28d2fa9bfa92b9b3938392717696ae.png",
+     "page": "https://www.rokae.com/en/product/show/349/SR-Cobots.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). ",
+   "family": "xMate SR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 919,
+   "payload_kg": 5,
+   "mass_kg": 16.5,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "xMate ZR6-6/0.98C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/626/xMate-ZR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261029/6e60b9a730b4f1738155069441687bed.png",
+     "page": "https://www.rokae.com/en/product/show/626/xMate-ZR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). ",
+   "family": "xMate ZR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 980,
+   "payload_kg": 6,
+   "mass_kg": 20,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "AR3",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261111/55c251fec1a1de7d8c9ef5649eeb5325.png",
+     "page": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Humanoid force-controlled 7-axis arm (joint torque sensors, 48 V, EtherCAT); reach = 'Operating radius'; mass exact as listed. Picture shows a dual-arm pair on a column.",
+   "family": "AR",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 650,
+   "payload_kg": 3,
+   "mass_kg": 8,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "AR5",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261111/759fd8f8f0c305fbca33660646f821cf.png",
+     "page": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Humanoid force-controlled 7-axis arm (joint torque sensors, 48 V, EtherCAT); reach = 'Operating radius'; mass exact as listed. Picture shows a dual-arm pair on a column.",
+   "family": "AR",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 683,
+   "payload_kg": 5,
+   "mass_kg": 10,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "AR10",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261111/a50084c1502ed3cb389225ff68d1e39e.png",
+     "page": "https://www.rokae.com/en/product/show/595/Humanoid-Force-Controlled-Arm-AR.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Humanoid force-controlled 7-axis arm (joint torque sensors, 48 V, EtherCAT); reach = 'Operating radius'; mass exact as listed. Picture shows a dual-arm pair on a column.",
+   "family": "AR",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 815,
+   "payload_kg": 10,
+   "mass_kg": 19.5,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "XB7L",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/239/XB7.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20221202/885923e836990cbfb96589819fe815e1.png",
+     "page": "https://www.rokae.com/en/product/show/239/XB7.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "XB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 906,
+   "payload_kg": 7,
+   "mass_kg": 52,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB4h-4/0.58",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/241/NB4.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20241126/51acd25cd055516fa8df7e97704049a6.png",
+     "page": "https://www.rokae.com/en/product/show/241/NB4.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 580,
+   "payload_kg": 4,
+   "mass_kg": 22,
+   "repeatability_mm": 0.02,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12-10/1.6",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20220705/2854046d0b7029f095a44a20e2c74b15.png",
+     "page": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1602,
+   "payload_kg": 10,
+   "mass_kg": 117,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12-12/1.4",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20220705/2161abf89b1a7bb81fea2c92b500c7af.png",
+     "page": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1442,
+   "payload_kg": 12,
+   "mass_kg": 115,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12-16/1.1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20220622/d86402d2cbeb8b18a2925ca37000027b.png",
+     "page": "https://www.rokae.com/en/product/show/255/NB12.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1102,
+   "payload_kg": 16,
+   "mass_kg": 112,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP67",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25-20/2.0",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230214/a6b2200ed1a159020e1b2e2641fe9305.png",
+     "page": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2013,
+   "payload_kg": 20,
+   "mass_kg": 264,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25-25/1.8",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230214/f49d1dda1d3b6fd83d6a563800fd155e.png",
+     "page": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1813,
+   "payload_kg": 25,
+   "mass_kg": 256,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25-30/1.6",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230214/86ae0268a0eb167be214e3b24644d6ca.png",
+     "page": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1617,
+   "payload_kg": 30,
+   "mass_kg": 252,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25-35/1.8",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230214/b4a136479aeece3af24fb6503b54f5b4.png",
+     "page": "https://www.rokae.com/en/product/show/515/NB25.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1813,
+   "payload_kg": 35,
+   "mass_kg": 256,
+   "repeatability_mm": 0.05,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB80-80/2.2",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/516/NB80.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230214/151d94499c33626b9179f801a90ca681.png",
+     "page": "https://www.rokae.com/en/product/show/516/NB80.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2200,
+   "payload_kg": 80,
+   "mass_kg": 635,
+   "repeatability_mm": 0.06,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB80-50/2.6",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/516/NB80.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20230706/03abdb871936cdf8dea0f7806bc1f08d.png",
+     "page": "https://www.rokae.com/en/product/show/516/NB80.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2598,
+   "payload_kg": 50,
+   "mass_kg": 645,
+   "repeatability_mm": 0.08,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB220R-150/3.1",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261029/7b8d778f4e332ad905b00a196d6dd3cd.png",
+     "page": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 3100,
+   "payload_kg": 150,
+   "mass_kg": 1672,
+   "repeatability_mm": 0.08,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB220-150/3.2",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261123/538d8a3a1e3b8e0e9de3dd465a7f39a1.png",
+     "page": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 3201,
+   "payload_kg": 150,
+   "mass_kg": 1488,
+   "repeatability_mm": 0.08,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB220-170/2.7",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261123/64f69876c41fb5a2b0927e1c39f608d5.png",
+     "page": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2705,
+   "payload_kg": 170,
+   "mass_kg": 1445,
+   "repeatability_mm": 0.07,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB220-220/2.7",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20261123/b8fe89d419642a1556f7d8caddcca9f4.png",
+     "page": "https://www.rokae.com/en/product/show/534/NB220.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2705,
+   "payload_kg": 220,
+   "mass_kg": 1445,
+   "repeatability_mm": 0.07,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25h-12/2.2",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20241210/7a6fb13f150c686dffea0b23093ee499.png",
+     "page": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 2258,
+   "payload_kg": 12,
+   "mass_kg": 287,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25h-25/1.8",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20241210/4cb3e19865530e4d79dae9b1c18eb6f7.png",
+     "page": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1836,
+   "payload_kg": 25,
+   "mass_kg": 275,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB25h-35/1.8",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20241210/0b227455358f59509fde84c3e1020472.png",
+     "page": "https://www.rokae.com/en/product/show/560/NB25h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1836,
+   "payload_kg": 35,
+   "mass_kg": 275,
+   "repeatability_mm": 0.03,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12h-10/1.6",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20250916/e20fc92c150bd142a0871e476c523759.png",
+     "page": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1648,
+   "payload_kg": 10,
+   "mass_kg": 200,
+   "repeatability_mm": 0.02,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12h-12/1.4",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20250916/efdc45db5773d3818991867c59597f92.png",
+     "page": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1473,
+   "payload_kg": 12,
+   "mass_kg": 199,
+   "repeatability_mm": 0.02,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Rokae",
+   "name": "NB12h-15/1.4",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rokae.com/public/uploads/20260430/cc8e814d2a52363216f68829c17ad0f9.png",
+     "page": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Mass given as 'About'. Name is the maker's spec-tab code (series-payload/reach). Industrial arm (AC servo). IP = body (wrist IP67 where noted). Pictures sit one per spec tab, in tab order.",
+   "family": "NB",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "rokae",
+   "reach_mm": 1473,
+   "payload_kg": 15,
+   "mass_kg": 199,
+   "repeatability_mm": 0.02,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Lebai",
+   "name": "LM3-L1",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://lebai.ltd/en/products/lm3-l1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://lebai.ltd/_astro/bg_lebai.DQppwNJr.jpg",
+     "page": "https://lebai.ltd/en/products/lm3-l1/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page (replaces grabarobot reseller). reach = 'Working Radius'; arm 10 kg, control box 3.8 kg. Hero picture alt text 'LM3-L1 Collaborative Robot' (same hero file is used on the LM3 page).",
+   "reach_mm": 833,
+   "payload_kg": 1,
+   "repeatability_mm": 0.5,
+   "mass_kg": 10,
+   "dof": 6,
+   "ip_rating": "IP54",
+   "tcp_speed_max_mps": 2.5,
+   "controller_mass_kg": 3.8,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "controller_mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Lebai",
+   "name": "LM3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://lebai.ltd/en/products/lm3/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://lebai.ltd/en/products/up-series/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://lebai.ltd/_astro/product_chuanbo.DBjndltk.png",
+     "page": "https://lebai.ltd/en/products/lm3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "mass_conflict_on_page"
+   ],
+   "notes": "reach = 'Work Radius'. Page banner gives arm weight 9.5 kg (UP-series page agrees) but the table says 'Self Weight 10kg'; 9.5 filed. Lebai's other current products are grippers (LMG-40/90) and the LM3 UP mobile composite robot.",
+   "reach_mm": 638,
+   "payload_kg": 3,
+   "repeatability_mm": 0.5,
+   "mass_kg": 9.5,
+   "dof": 6,
+   "ip_rating": "IP54",
+   "tcp_speed_max_mps": 2.5,
+   "controller_mass_kg": 3.8,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "controller_mass_kg": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2024/03/frcobot-img17.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 622,
+   "payload_kg": 3,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.02,
+   "mass_kg": 15,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR3C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3c/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2025/08/FR3C_IMG-B.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3c/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com. Payload 3 kg (peak 5 kg). Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 622,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 10,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR3(WML)",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3wml/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2025/08/FR3WML_IMG-B.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3wml/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 622,
+   "payload_kg": 3,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.05,
+   "mass_kg": 11.25,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR3(WMS)",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3wms/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2025/08/FR3WMS_B.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr3wms/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 622,
+   "payload_kg": 3,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.02,
+   "mass_kg": 10.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2024/03/frcobot-img23.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com. Spec table also lists pose repeatability per ISO 9283 +/-0.03 mm; headline +/-0.02 filed. Weight '≈' as listed (without wire).",
+   "dof": 6,
+   "reach_mm": 922,
+   "payload_kg": 5,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.02,
+   "mass_kg": 22,
+   "ip_rating": "IP54",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR5-C",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5-c/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2026/04/frcobot-fr5-c-2.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5-c/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com. Payload 4 kg (max 5 kg); arm mass not given.",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 922,
+   "payload_kg": 4,
+   "payload_max_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": null,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR5-WML",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5-wml/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2026/03/fr5wml-b1.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr5-wml/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com. Weight '<=45kg'. Long-reach arm; spec table lists only five joint rows though it says 6 rotating joints. Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 1900,
+   "payload_kg": 5,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.1,
+   "mass_kg": 45,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR10",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr10/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2024/03/frcobot-img24.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr10/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 1400,
+   "payload_kg": 10,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.05,
+   "mass_kg": 40,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR16",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr16/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2024/03/frcobot-img28.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr16/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 1034,
+   "payload_kg": 16,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR20",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr20/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2024/03/frcobot-img30.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr20/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com.  Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 1854,
+   "payload_kg": 20,
+   "payload_max_kg": null,
+   "repeatability_mm": 0.1,
+   "mass_kg": 75,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "FAIRINO",
+   "name": "FR30",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr30/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://frcobot.com/wp-content/uploads/2025/08/FR30-IMG1508.png",
+     "page": "https://www.frcobot.com/cobots/fr-series-cobots/fairino-fr30/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker site frcobot.com. Payload 30 kg (max 35 kg). Weight '≈' as listed (without wire).",
+   "family": "FR",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "fairino",
+   "reach_mm": 1403,
+   "payload_kg": 30,
+   "payload_max_kg": 35,
+   "repeatability_mm": 0.1,
+   "mass_kg": 85,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Flexiv",
+   "name": "Rizon 4",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/rizon",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/uploaded/en/ProductParameter/cover/2023/09/11/64pbnm2oda2.png",
+     "page": "https://www.flexiv.com/product/rizon",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Rizon comparison table (4 columns: Rizon 4, Rizon 4 + F/T Sensor, Rizon 10, Rizon 10 + F/T Sensor); repeatability = pose repeatability ISO 9283; picture = the column's cover image.",
+   "reach_mm": 876,
+   "payload_kg": 4,
+   "repeatability_mm": 0.05,
+   "mass_kg": 20,
+   "dof": 7,
+   "ip_rating": "IP65",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Flexiv",
+   "name": "Rizon 10",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/rizon",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/uploaded/en/ProductParameter/cover/2023/09/11/223v2a7t10z.png",
+     "page": "https://www.flexiv.com/product/rizon",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Rizon comparison table (4 columns: Rizon 4, Rizon 4 + F/T Sensor, Rizon 10, Rizon 10 + F/T Sensor); repeatability = pose repeatability ISO 9283; picture = the column's cover image.",
+   "reach_mm": 941,
+   "payload_kg": 10,
+   "repeatability_mm": 0.05,
+   "mass_kg": 38,
+   "dof": 7,
+   "ip_rating": "IP65",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Flexiv",
+   "name": "Rizon 4 + F/T Sensor",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/rizon",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/uploaded/en/ProductParameter/cover/2023/09/11/kx08laz0jsc.png",
+     "page": "https://www.flexiv.com/product/rizon",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Rizon comparison table (4 columns: Rizon 4, Rizon 4 + F/T Sensor, Rizon 10, Rizon 10 + F/T Sensor); repeatability = pose repeatability ISO 9283; picture = the column's cover image. Often sold as Rizon 4s.",
+   "family": "Rizon",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "flexiv",
+   "reach_mm": 919,
+   "payload_kg": 4,
+   "repeatability_mm": 0.05,
+   "mass_kg": 21,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Flexiv",
+   "name": "Rizon 10 + F/T Sensor",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/rizon",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/uploaded/en/ProductParameter/cover/2026/03/25/8lxf2jipw8b.png",
+     "page": "https://www.flexiv.com/product/rizon",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Rizon comparison table (4 columns: Rizon 4, Rizon 4 + F/T Sensor, Rizon 10, Rizon 10 + F/T Sensor); repeatability = pose repeatability ISO 9283; picture = the column's cover image. Often sold as Rizon 10s. Picture is small (200x311) as served.",
+   "family": "Rizon",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "flexiv",
+   "reach_mm": 984,
+   "payload_kg": 10,
+   "repeatability_mm": 0.05,
+   "mass_kg": 39,
+   "ip_rating": "IP65",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "xArm 5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/products/0928fc4b890f27a6.webp",
+     "page": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Comparison table on the xArm series page (price 'from US$ 5,299' is for the series, not filed per model). Picture: the model's render on the page (has joint-number callouts).",
+   "reach_mm": 700,
+   "payload_kg": 3,
+   "repeatability_mm": 0.1,
+   "mass_kg": 11.3,
+   "dof": 5,
+   "tcp_speed_max_mps": 1,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "xArm 6",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/products/a64c78ac59ae9bae.webp",
+     "page": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Comparison table on the xArm series page (price 'from US$ 5,299' is for the series, not filed per model). Picture: the model's render on the page (has joint-number callouts).",
+   "reach_mm": 700,
+   "payload_kg": 5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 12.5,
+   "dof": 6,
+   "tcp_speed_max_mps": 1,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "xArm 7",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/products/1eaf7a10ae6216ab.png",
+     "page": "https://www.ufactory.cc/products/ufactory-xarm-series",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Comparison table on the xArm series page (price 'from US$ 5,299' is for the series, not filed per model). Picture: the model's render on the page (has joint-number callouts).",
+   "reach_mm": 700,
+   "payload_kg": 3.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 14.3,
+   "dof": 7,
+   "tcp_speed_max_mps": 1,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "UFACTORY 850",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-850",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/products/202605/135V7VEDC4Y3.webp",
+     "page": "https://www.ufactory.cc/products/ufactory-850",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Price 'from US$ 8,999' on maker page. Picture small (240x286) as served.",
+   "reach_mm": 850,
+   "payload_kg": 5,
+   "repeatability_mm": 0.02,
+   "mass_kg": 20,
+   "dof": 6,
+   "tcp_speed_max_mps": 1,
+   "price_usd": 8999,
+   "price_orig": 8999,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "Lite 6",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/ufactory-lite-6",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/products/202607/6TKPAVNDCFQM.png",
+     "page": "https://www.ufactory.cc/products/ufactory-lite-6",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:mass_kg"
+   ],
+   "notes": "Maker page now gives Weight 8 kg (earlier drop had 7.2 kg). Price 'from US$ 2,999'. Picture small (240x286) as served.",
+   "reach_mm": 440,
+   "payload_kg": 0.6,
+   "repeatability_mm": 0.5,
+   "mass_kg": 8,
+   "dof": 6,
+   "tcp_speed_max_mps": 0.5,
+   "price_usd": 2999,
+   "price_orig": 2999,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "vendor": "UFactory",
+   "name": "uArm Swift Pro",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/UFactory-uArm-Swift-Pro_1",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.mybotshop.de/media/image/product/201/lg/ufactory-uarm-swift-pro.jpg",
+     "page": "https://www.mybotshop.de/UFactory-uArm-Swift-Pro_1",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Discontinued at UFactory (no maker page). Reseller MYBOTSHOP.DE (EUR 941.95 incl. VAT, not filed). reach = upper end of 'Working Range 50-320mm'. Replaces dead sparkfun source; robotshop blocked by Cloudflare.",
+   "reach_mm": 320,
+   "payload_kg": 0.5,
+   "repeatability_mm": 0.2,
+   "mass_kg": 2.2,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "ECO65-B",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco65.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/ECO%E7%B3%BB%E5%88%97/ECO65/ECO65-%E6%A0%87%E5%87%86%E7%89%88/%E6%AD%A3%E8%A7%86%E5%9B%BE-%E6%A0%87%E5%87%86%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/eco65.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "reach_mm": 610,
+   "payload_kg": 5,
+   "mass_kg": 7.8,
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "ECO65-6F",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco65.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/ECO%E7%B3%BB%E5%88%97/ECO65/ECO65-%E5%85%AD%E7%BB%B4%E5%8A%9B%E7%89%88/%E6%AD%A3%E8%A7%86%E5%9B%BE-6%E7%BB%B4%E5%8A%9B%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/eco65.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "reach_mm": 627,
+   "payload_kg": 5,
+   "mass_kg": 7.9,
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RM65-B",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rm65.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RM%E7%B3%BB%E5%88%97/RM65/RM65-%E6%A0%87%E5%87%86%E7%89%88/65-.209.png",
+     "page": "https://www.realman-robotics.com/en/products/rm65.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "reach_mm": 610,
+   "payload_kg": 5,
+   "mass_kg": 7.2,
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RM75-B",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rm75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "differs_from_earlier:mass_kg"
+   ],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). Page's RM75 render files are byte-identical to the RM65 renders, so no picture filed. Maker page net weight 7.8 kg (earlier drop 7.2 kg).",
+   "reach_mm": 610,
+   "payload_kg": 5,
+   "mass_kg": 7.8,
+   "repeatability_mm": 0.05,
+   "dof": 7,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "ECO62",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco62.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/ECO%E7%B3%BB%E5%88%97/ECO62/ECO62-%E6%A0%87%E5%87%86%E7%89%88/20240918-%E7%BB%93%E6%9E%84%E6%B8%B2%E6%9F%93.bip.599.png",
+     "page": "https://www.realman-robotics.com/en/products/eco62.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). Controller integrated in base.",
+   "family": "ECO",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 425,
+   "payload_kg": 2,
+   "mass_kg": 3.6,
+   "repeatability_mm": 0.1,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "ECO63-B",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco63.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/ECO%E7%B3%BB%E5%88%97/ECO63/ECO63-%E6%A0%87%E5%87%86%E7%89%88/%E5%89%8D%E8%A7%86%E5%9B%BE-%E6%A0%87%E5%87%86%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/eco63.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "family": "ECO",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 900,
+   "payload_kg": 3,
+   "mass_kg": 9.5,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "ECO63-6F",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco63.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/ECO%E7%B3%BB%E5%88%97/ECO63/ECO63-%E5%85%AD%E7%BB%B4%E5%8A%9B%E7%89%88/%E5%89%8D%E8%A7%86%E5%9B%BE-6%E7%BB%B4%E5%8A%9B%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/eco63.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "family": "ECO",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 917,
+   "payload_kg": 3,
+   "mass_kg": 9.6,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "GEN62",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/gen62.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/GEN%E7%B3%BB%E5%88%97/GEN62/2.614.jpg",
+     "page": "https://www.realman-robotics.com/en/products/gen62.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). 'Effective rated payload' 2 kg.",
+   "family": "GEN",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 660,
+   "payload_kg": 2,
+   "mass_kg": 3.5,
+   "repeatability_mm": 0.1,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RM65-6F",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rm65.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RM%E7%B3%BB%E5%88%97/RM65/RM65-%E5%85%AD%E7%BB%B4%E5%8A%9B%E7%89%88/65-.922.png",
+     "page": "https://www.realman-robotics.com/en/products/rm65.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "family": "RM",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 627,
+   "payload_kg": 5,
+   "mass_kg": 7.3,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RM75-6F",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rm75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). Page's RM75 force-version render is byte-identical to the RM65 one, so no picture filed.",
+   "family": "RM",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 627,
+   "payload_kg": 5,
+   "mass_kg": 7.9,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RML63-B",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rml63.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RML%E7%B3%BB%E5%88%97/RML63/RML63-%E6%A0%87%E5%87%86%E7%89%88/63.109.png",
+     "page": "https://www.realman-robotics.com/en/products/rml63.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "family": "RML",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 900,
+   "payload_kg": 3,
+   "mass_kg": 10,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RML63-6F",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rml63.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RML%E7%B3%BB%E5%88%97/RML63/RML63-%E5%85%AD%E7%BB%B4%E5%8A%9B%E7%89%88/63.910.png",
+     "page": "https://www.realman-robotics.com/en/products/rml63.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). ",
+   "family": "RML",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 917,
+   "payload_kg": 3,
+   "mass_kg": 10.1,
+   "repeatability_mm": 0.05,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RX71",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rx71.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RX%E7%B3%BB%E5%88%97/RX71-%E6%A0%87%E5%87%86%E7%89%88/RX71-%E6%A0%87%E5%87%86%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/rx71.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). Humanoid 7-DoF arm, built-in F/T sensor; reach incl. force sensor; mass '~3.8 kg' excl. controller.",
+   "family": "RX",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 474,
+   "payload_kg": 1,
+   "mass_kg": 3.8,
+   "repeatability_mm": 0.2,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RX75",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RX%E7%B3%BB%E5%88%97/RX75-%E6%A0%87%E5%87%86%E7%89%88/2.185.png",
+     "page": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). Humanoid 7-DoF arm with built-in F/T sensor, TCP <=2.2 m/s.",
+   "family": "RX",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 709,
+   "payload_kg": 5,
+   "mass_kg": 8.2,
+   "repeatability_mm": 0.2,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RX75 Vision",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RX%E7%B3%BB%E5%88%97/RX75-%E8%A7%86%E8%A7%89%E7%89%88/%E5%B8%A6%E8%A7%86%E8%A7%89.png",
+     "page": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). RX75 with Intel RealSense D405 on the end; reach includes it.",
+   "family": "RX",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 732,
+   "payload_kg": 5,
+   "mass_kg": 8.4,
+   "repeatability_mm": 0.2,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Realman",
+   "name": "RX75S",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.realman-robotics.com/prop/products-images/%E6%9C%BA%E6%A2%B0%E8%87%82/RX%E7%B3%BB%E5%88%97/RX75S-%E6%A0%87%E5%87%86%E7%89%88/RX75S-%E6%A0%87%E5%87%86%E7%89%88.png",
+     "page": "https://www.realman-robotics.com/en/products/rx75.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Maker page; reach = 'Working Radius'; mass = 'Net Weight'/'Arm Weight'. -B = Standard Version, -6F = Six-Axis Force Version (built-in 200 N / 7 N·m F/T sensor). RX75S standard, TCP <=1.8 m/s.",
+   "family": "RX",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "realman",
+   "reach_mm": 691,
+   "payload_kg": 5,
+   "mass_kg": 8.2,
+   "repeatability_mm": 0.2,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Z1 Air",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker page re-read (repeatability '~0.1mm'). Picture kept from earlier drop.",
+   "reach_mm": 740,
+   "payload_kg": 2,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.3,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "Z1 Pro",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Payload '>=3kg'; repeatability '~0.1mm'. Picture kept from earlier drop.",
+   "reach_mm": 740,
+   "payload_kg": 3,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.5,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "D1",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/D1-T/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "D1-T page: 550 mm without gripper (670 mm with), 500 g, about 2.37 kg, 6 axis + 1 gripper, 24 V bus servos; no repeatability published. Page prices US$8,500 / US$16,000 are D1-T teleoperation bundles, not filed. Picture kept from earlier drop.",
+   "reach_mm": 550,
+   "payload_kg": 0.5,
+   "mass_kg": 2.37,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "G1 standard arm (5 DOF)",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/g1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "reach_is_arm_span"
+   ],
+   "notes": "G1 page: single-arm DOF 5, 'Arm Maximum Payload Approx. 2kg', 'Arm Span Approx. 0.45m' filed as reach. No arm-only picture (page shows the whole humanoid).",
+   "reach_mm": 450,
+   "payload_kg": 2,
+   "dof": 5,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "G1-D arm",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/G1-D/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "G1-D page: arm DOF 7 (excl. end-effector), 'Maximum Arm Payload Approx. 4kg'; reach not published. No arm-only picture.",
+   "payload_kg": 4,
+   "dof": 7,
+   "field_src": {
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "H1-2 arm",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "H1 page, H1-2 column: 7 DOF per arm (shoulder 3, elbow 1, wrist 3), max arm joint torque 120 N·m; no reach or payload published.",
+   "dof": 7,
+   "field_src": {
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "D2",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/D2/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/a85803a187b74c3bbf7da77f866f35bd_1570x986.png",
+     "page": "https://www.unitree.com/D2/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms",
+    "reach_is_arm_length"
+   ],
+   "notes": "All-metal outdoor arm for A2/As2 quadrupeds; 'Arm Length 612mm' filed as reach (gripper working radius 760 mm); 3 kg end-effector payload, max load 5 kg; 7-DOF + gripper; 36-58 V.",
+   "family": "D",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "unitree-robotics",
+   "reach_mm": 612,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "mass_kg": 5.9,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Unitree",
+   "name": "R1-7a",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/R1-7a/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/721bd4135e0f4070962ce2a6e0fa51c3_1467x803.png",
+     "page": "https://www.unitree.com/R1-7a/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Bionic 7-axis desktop arm; payload '3~5kg' (3 filed as rated, 5 as max); 'Max Reach 650 mm (with dexterous hand)'; weighs 5.5 kg; 'Price from $1650'.",
+   "family": "R1",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "unitree-robotics",
+   "reach_mm": 650,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "mass_kg": 5.5,
+   "price_usd": 1650,
+   "price_orig": 1650,
+   "price_currency_orig": "USD",
+   "price_route": "official_store",
+   "price_date": "2026-12-15",
+   "buy": "cc_direct",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "PincherX 100",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/px100.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 8mm.",
+   "reach_mm": 300,
+   "payload_kg": 0.05,
+   "repeatability_mm": 5,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "PincherX 150",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px150.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/px150.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px150.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 8mm. Page lists 'Reach 150mm' next to 'Total Span 900mm' (likely a typo for 450); reach not re-filed.",
+   "reach_mm": null,
+   "payload_kg": 0.05,
+   "repeatability_mm": 5,
+   "dof": 5,
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ReactorX 150",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/rx150.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm.",
+   "reach_mm": 450,
+   "payload_kg": 0.1,
+   "repeatability_mm": 2.5,
+   "dof": 5,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 250 6DOF",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/wx250s.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm.",
+   "reach_mm": 650,
+   "payload_kg": 0.25,
+   "repeatability_mm": 1,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ViperX 300 6DOF",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/vx300s.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm.",
+   "reach_mm": 750,
+   "payload_kg": 0.75,
+   "repeatability_mm": 1,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ReactorX 200",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx200.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/rx200.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx200.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm. DYNAMIXEL servo arm.",
+   "family": "Interbotix X-Series ReactorX",
+   "country": "US",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 550,
+   "payload_kg": 0.15,
+   "repeatability_mm": 2.5,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 200",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx200.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/wx200.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx200.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm. DYNAMIXEL servo arm.",
+   "family": "Interbotix X-Series WidowX",
+   "country": "US",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 550,
+   "payload_kg": 0.2,
+   "repeatability_mm": 1,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 250",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/wx250.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm. DYNAMIXEL servo arm.",
+   "family": "Interbotix X-Series WidowX",
+   "country": "US",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 650,
+   "payload_kg": 0.25,
+   "repeatability_mm": 1,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ViperX 250",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx250.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/vx250.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx250.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm. DYNAMIXEL servo arm.",
+   "family": "Interbotix X-Series ViperX",
+   "country": "US",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 650,
+   "payload_kg": 0.45,
+   "repeatability_mm": 1,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ViperX 300",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/vx300.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Interbotix X-Series in-depth spec page (maker docs). 'Reach' = half of 'Total Span'; payload = 'Working Payload' (recommended max inside ~50% extension). Accuracy 5-8mm. DYNAMIXEL servo arm.",
+   "family": "Interbotix X-Series ViperX",
+   "country": "US",
+   "dof": 5,
+   "kinematics": "5R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 750,
+   "payload_kg": 0.75,
+   "repeatability_mm": 1,
+   "open_source": "open_sw",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX Core",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/_images/wxcore_hero.webp",
+     "page": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "preliminary_specs"
+   ],
+   "notes": "Trossen Arm docs: 'Specifications on this page are preliminary and subject to change.' 6 DOF + gripper; reach measured horizontally from joint 0 axis to gripper fingertips; Ethernet; successor to WidowX AI.",
+   "family": "WidowX (Trossen Arm)",
+   "country": "US",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 790,
+   "payload_kg": 2,
+   "mass_kg": 5.5,
+   "voltage_V": 24,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX Pro",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/_images/wxpro_hero.webp",
+     "page": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "preliminary_specs"
+   ],
+   "notes": "Trossen Arm docs: 'Specifications on this page are preliminary and subject to change.' 6 DOF + gripper; reach measured horizontally from joint 0 axis to gripper fingertips; Ethernet; successor to WidowX AI.",
+   "family": "WidowX (Trossen Arm)",
+   "country": "US",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 800,
+   "payload_kg": 4,
+   "mass_kg": 6,
+   "voltage_V": 24,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "WidowX Heavy",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/_images/wxheavy_hero.webp",
+     "page": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "preliminary_specs"
+   ],
+   "notes": "Trossen Arm docs: 'Specifications on this page are preliminary and subject to change.' 6 DOF + gripper; reach measured horizontally from joint 0 axis to gripper fingertips; Ethernet; successor to WidowX AI.",
+   "family": "WidowX (Trossen Arm)",
+   "country": "US",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "trossen-robotics",
+   "reach_mm": 1130,
+   "payload_kg": 6,
+   "mass_kg": 8,
+   "voltage_V": 24,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "ARX Robotics",
+   "name": "X5",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/arx-arm-x5",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "reach_includes_gripper",
+    "reseller_specs"
+   ],
+   "notes": "Reseller (Robotics Center) quoting ARX: about 3.4 kg incl. gripper, about 500 g payload, spans about 780 mm base to gripper tip, repeats to about +/-1 mm, 200 Hz CAN. Maker site arx-x.com is a JS page with no specs. Picture kept from earlier drop.",
+   "reach_mm": 780,
+   "payload_kg": 0.5,
+   "repeatability_mm": 1,
+   "mass_kg": 3.4,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Galaxea Dynamics",
+   "name": "A1",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker user guide (hardware guide). Repeatability '1 mm'. No product photo on the guide (drawings only); store galaxea-dynamics.com returned 429.",
+   "reach_mm": 700,
+   "payload_kg": 2,
+   "payload_max_kg": 5,
+   "repeatability_mm": 1,
+   "mass_kg": 6,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "E5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/specifications/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "'Elephant Robotics®E5 Specifications' table on the maker's specifications page (industrial ER line). No product picture on the maker site (series pages are nav-only).",
+   "family": "E",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "elephant-robotics",
+   "reach_mm": 810,
+   "payload_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 23,
+   "ip_rating": "IP42",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "C3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/specifications/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "'Elephant Robotics®C3 Specifications' table on the maker's specifications page (industrial ER line). No product picture on the maker site (series pages are nav-only).",
+   "family": "C",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "elephant-robotics",
+   "reach_mm": 600,
+   "payload_kg": 3,
+   "repeatability_mm": 0.05,
+   "mass_kg": 18,
+   "ip_rating": "IP42",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "P3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/specifications/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "'Elephant Robotics®P3 Specifications' table on the maker's specifications page (industrial ER line). No product picture on the maker site (series pages are nav-only).",
+   "family": "P",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "elephant-robotics",
+   "reach_mm": 550,
+   "payload_kg": 3,
+   "repeatability_mm": 0.05,
+   "mass_kg": 17,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "P5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/specifications/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "'Elephant Robotics®P5 Specifications' table on the maker's specifications page (industrial ER line). No product picture on the maker site (series pages are nav-only).",
+   "family": "P",
+   "country": "CN",
+   "dof": 6,
+   "kinematics": "6R",
+   "seller_role": "maker",
+   "vendor_id": "elephant-robotics",
+   "reach_mm": 850,
+   "payload_kg": 5,
+   "repeatability_mm": 0.05,
+   "mass_kg": 24.5,
+   "ip_rating": "IP54",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "AgileX Robotics",
+   "name": "PiPER-X",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-piper-x",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/8ab52b97af1809de62c977d8/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/agilex-piper-x",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center, 'All Specifications'); maker store global.agilex.ai returned 429 this session. Spherical-wrist PiPER.",
+   "reach_mm": 669.59,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.5,
+   "dof": 6,
+   "voltage_V": 24,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "AgileX Robotics",
+   "name": "PiPER-L",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-piper-l",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/agilex/products/agilex-piper-l/agilex-piper-l-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/agilex-piper-l",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center, 'All Specifications'); maker store global.agilex.ai returned 429 this session. Long-reach PiPER; picture is a lab scene where the arm fills the frame.",
+   "reach_mm": 750,
+   "payload_kg": 1.5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.5,
+   "dof": 6,
+   "voltage_V": 24,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "AgileX Robotics",
+   "name": "PiPER-H",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-piper-h",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/agilex/products/agilex-piper-h/agilex-piper-h-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/agilex-piper-h",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center, 'All Specifications'); maker store global.agilex.ai returned 429 this session. Higher-payload PiPER. Replaces the dead openelab source.",
+   "reach_mm": 636.65,
+   "payload_kg": 2,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.5,
+   "dof": 6,
+   "voltage_V": 24,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Galaxea Dynamics",
+   "name": "A1Z",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/galaxea-a1z",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center): reach 'radius 90-626.5 mm; height 722 mm'; rated 3 kg, max 5 kg; 5 kg arm without gripper. Picture kept from earlier drop (aifitlab). Maker store galaxea-dynamics.com returned 429.",
+   "reach_mm": 626.5,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "repeatability_mm": 0.1,
+   "mass_kg": 5,
+   "dof": 6,
+   "tcp_speed_max_mps": 7,
+   "voltage_V": 24,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "mechArm 270 M5",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/elephant-robotics-elephant-robotics-mecharm-270-m5",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/d38eaae0443d46889bdf52c5/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/elephant-robotics-elephant-robotics-mecharm-270-m5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center) spec table: load 250 g, weight 1 kg, effective working radius 270 mm, repeatability +/-0.5 mm. Maker pages show specs only as images.",
+   "reach_mm": 270,
+   "payload_kg": 0.25,
+   "repeatability_mm": 0.5,
+   "mass_kg": 1,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myCobot 320 M5",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/elephant-robotics-elephant-robotics-mycobot-320-m5",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-320-m5-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/f99ddd3782ef447c2c0c984f/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/elephant-robotics-elephant-robotics-mycobot-320-m5",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:reach_mm",
+    "differs_from_earlier:mass_kg",
+    "differs_from_earlier:repeatability_mm"
+   ],
+   "notes": "Reseller table: working radius 350 mm, weight 3360 g. Maker page: '350mm working radius, up to 1000g payload, 1MM Repeatability'. Earlier drop had 320 mm / 3 kg / 0.5 mm.",
+   "reach_mm": 350,
+   "payload_kg": 1,
+   "repeatability_mm": 1,
+   "mass_kg": 3.36,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "AgileX Robotics",
+   "name": "NERO",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-agilex-nero",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/493ca19bf86e4daca7e86b69/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/agilex-agilex-nero",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Reseller page (Robotics Center; US$4,500 there, not filed); maker store global.agilex.ai returned 429. 7-DOF, CAN/HTTP/TCP, max 150 W.",
+   "family": "NERO",
+   "country": "CN",
+   "dof": 7,
+   "kinematics": "7R",
+   "seller_role": "maker",
+   "vendor_id": "agilex-robotics",
+   "reach_mm": 580,
+   "payload_kg": 3,
+   "repeatability_mm": 0.1,
+   "mass_kg": 4.8,
+   "voltage_V": 24,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myCobot 280",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker product page 'Working Radius' / 'Payload' re-read (other specs on the page are images only). Picture kept from earlier drop. Read on the myCobot 280 Pi page (same arm as M5/Arduino/Jetson versions). Replaces review-site source.",
+   "reach_mm": 280,
+   "payload_kg": 0.25,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myCobot 280 M5",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker product page 'Working Radius' / 'Payload' re-read (other specs on the page are images only). Picture kept from earlier drop. ",
+   "reach_mm": 280,
+   "payload_kg": 0.25,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro 600",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-600-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker product page 'Working Radius' / 'Payload' re-read (other specs on the page are images only). Picture kept from earlier drop. ",
+   "reach_mm": 600,
+   "payload_kg": 2,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro 630",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-pro-630-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker product page 'Working Radius' / 'Payload' re-read (other specs on the page are images only). Picture kept from earlier drop. ",
+   "reach_mm": 630,
+   "payload_kg": 2,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Elephant Robotics",
+   "name": "myPalletizer 260 M5",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mypalletizer-260-m5-en/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "Maker product page 'Working Radius' / 'Payload' re-read (other specs on the page are images only). Picture kept from earlier drop. ",
+   "reach_mm": 260,
+   "payload_kg": 0.25,
+   "dof": 4,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0
+   }
+  },
+  {
+   "vendor": "Galaxea",
+   "name": "A1X (R1 Lite arm)",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "reach_is_arm_length"
+   ],
+   "notes": "Reseller page for the R1 Lite (2026): 'Arms: 2 x Galaxea A1X, 6 DoF each, 4.2 kg, 600 mm fully extended'; 'Payload per arm 3 kg rated / 5 kg peak, at 0.6 m'. No arm-only picture (page shows the whole robot).",
+   "reach_mm": 600,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "mass_kg": 4.2,
+   "dof": 6,
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 0,
+    "dof": 0
+   }
+  }
+ ]
+}

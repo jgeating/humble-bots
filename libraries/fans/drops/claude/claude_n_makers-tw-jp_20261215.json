@@ -1,0 +1,5356 @@
+{
+ "drop": "claude_n_makers-tw-jp_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "Delta Electronics DC axial fan datasheet AFB0812 specification table CFM dBA",
+  "Sunon MagLev fan series specification table 40x40x10 MF40100V CFM dB(A) site:sunon.com",
+  "Sunon DC brushless fan catalog PDF MagLev Vapo 40x40x10 60x60x25 80x80x25 performance table",
+  "Delta Electronics DC fan catalogue PDF AFB EFB FFB series 40x40 60x60 80x80 120x120 CFM dB-A",
+  "https://www.sunon.com/ (home; no catalogue or series pages linked)",
+  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf (Sunon DC Fan & Blower catalogue 255-E, 124 pp; pages 12-13, 19, 32, 37, 52, 60, 73, 88, 100 read)",
+  "https://www.delta-fan.com/products/dc-axial-fans.html (listing loads by ajax; no model rows in HTML)",
+  "https://www.delta-fan.com/<model>.html product pages: 66 model URLs probed, 35 found (AFB04/05/08/09/12, EFB04), 31 returned 404 (e.g. afb0612l/m/h/vh, afb0412lb/mb, afb0512lb/hb, efb0412la/ma/ha, asb02505sha, afb02505hhb, afb03012hb)",
+  "https://www.delta-fan.com/Download/Spec/<model>.pdf for the 35 models (scanned images; page 1 of 8 read visually)"
+ ],
+ "blocked": [
+  "https://www.mouser.com/datasheet/2/632/AFB80x80x20mm-515827.pdf: no response within 30 s (timeout; our network or the host, not a refusal)",
+  "https://www.mouser.com/datasheet/2/632/AFB07XX-A-515793.pdf: no response within 30 s (timeout)"
+ ],
+ "leads": [
+  {
+   "name": "Sunon DC Fan & Blower catalogue, rest of the range",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+   "why_not_ingested": "455 table rows parse cleanly (17-140 mm axial, 50-120 mm blowers pp.112-120); only 37 rows from 8 frame tables filed in this trial to stay inside the 40-80 brief. Vector P-Q charts on every page can be read exactly the same way."
+  },
+  {
+   "name": "Delta DC axial fans, other series and frames (FFB, PFB, QFR, GFB, AFB06xx, ASB/AFB 25-35 mm)",
+   "url": "https://www.delta-fan.com/products/dc-axial-fans.html",
+   "why_not_ingested": "model list is behind the site's ajax product finder; guessed 60 mm and 25-35 mm model URLs returned 404. Needs the finder's ajax endpoint or a distributor list of Delta part numbers."
+  },
+  {
+   "name": "Delta spec PDFs: P-Q curves",
+   "url": "https://www.delta-fan.com/Download/Spec/AFB1212H.pdf",
+   "why_not_ingested": "scanned raster PDFs; curve page not read in this trial. L2 for the 35 Delta records can come from these."
+  },
+  {
+   "name": "Delta product page error: AFB0812VH",
+   "url": "https://www.delta-fan.com/afb0812vh.html",
+   "why_not_ingested": "filed from the spec PDF instead; page lists 72.76 CFM vs spec 42.02 CFM. Other Delta page values spot-checked against 7 spec PDFs agreed."
+  },
+  {
+   "name": "AVC, Adda, Yate Loon (TW); Nidec, Sanyo Denki San Ace, Minebea (JP)",
+   "url": "https://www.sanyodenki.com/",
+   "why_not_ingested": "not in this trial's maker scope (Sunon, Delta only)."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-tw-jp",
+   "queries": [
+    "Delta Electronics DC axial fan datasheet AFB0812 specification table CFM dBA",
+    "Sunon MagLev fan series specification table 40x40x10 MF40100V CFM dB(A) site:sunon.com",
+    "Sunon DC brushless fan catalog PDF MagLev Vapo 40x40x10 60x60x25 80x80x25 performance table",
+    "Delta Electronics DC fan catalogue PDF AFB EFB FFB series 40x40 60x60 80x80 120x120 CFM dB-A"
+   ],
+   "pages_read": 48,
+   "new_records": 72,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Trial: Sunon (one 124-page maker catalogue, 8 frame tables) and Delta (35 product pages + spec PDFs). Far from saturated: Sunon has ~420 more catalogue rows, Delta's finder hides most series, and AVC/Adda/Yate Loon/Nidec/San Ace/Minebea are untouched."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "sunon_mf25100v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25100V1-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.105,
+   "power_W": 0.53,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 13000.0,
+   "airflow_max_cfm": 3.5,
+   "pressure_max_inH2O": 0.25,
+   "noise_dBA": 23.0,
+   "pq_curve": [
+    [
+     0.0,
+     62.2
+    ],
+    [
+     1.2,
+     38.5
+    ],
+    [
+     2.4,
+     18.9
+    ],
+    [
+     3.6,
+     13.8
+    ],
+    [
+     4.8,
+     6.7
+    ],
+    [
+     6.0,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0069,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 2. Current published 105 mA, weight 6.9 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.250 inH2O shut-off, 3.51 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf25100v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25100V2-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.065,
+   "power_W": 0.33,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 9800.0,
+   "airflow_max_cfm": 3.0,
+   "pressure_max_inH2O": 0.18,
+   "noise_dBA": 16.0,
+   "pq_curve": [
+    [
+     0.0,
+     44.6
+    ],
+    [
+     1.0,
+     17.6
+    ],
+    [
+     2.1,
+     8.9
+    ],
+    [
+     3.1,
+     5.2
+    ],
+    [
+     4.1,
+     2.7
+    ],
+    [
+     5.1,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0069,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 3. Current published 65 mA, weight 6.9 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.179 inH2O shut-off, 3.02 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf25100v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25100V3-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.04,
+   "power_W": 0.2,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 6800.0,
+   "airflow_max_cfm": 1.3,
+   "pressure_max_inH2O": 0.07,
+   "noise_dBA": 8.8,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0069,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 4. Current published 40 mA, weight 6.9 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_mf25101v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25101V1-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.05,
+   "power_W": 0.6,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 14000.0,
+   "airflow_max_cfm": 3.8,
+   "pressure_max_inH2O": 0.27,
+   "noise_dBA": 26.0,
+   "pq_curve": [
+    [
+     0.0,
+     66.1
+    ],
+    [
+     1.3,
+     43.9
+    ],
+    [
+     2.6,
+     21.9
+    ],
+    [
+     3.9,
+     17.0
+    ],
+    [
+     5.2,
+     9.9
+    ],
+    [
+     6.5,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0068,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 1. Current published 50 mA, weight 6.8 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.265 inH2O shut-off, 3.80 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf25101v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25101V2-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.03,
+   "power_W": 0.36,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 9600.0,
+   "airflow_max_cfm": 3.0,
+   "pressure_max_inH2O": 0.18,
+   "noise_dBA": 16.0,
+   "pq_curve": [
+    [
+     0.0,
+     44.6
+    ],
+    [
+     1.0,
+     17.6
+    ],
+    [
+     2.1,
+     8.9
+    ],
+    [
+     3.1,
+     5.2
+    ],
+    [
+     4.1,
+     2.7
+    ],
+    [
+     5.1,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0068,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 3. Current published 30 mA, weight 6.8 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.179 inH2O shut-off, 3.02 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf25101v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF25101V3-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 25,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.017,
+   "power_W": 0.21,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 6000.0,
+   "airflow_max_cfm": 1.2,
+   "pressure_max_inH2O": 0.05,
+   "noise_dBA": 4.8,
+   "pq_curve": [
+    [
+     0.0,
+     12.5
+    ],
+    [
+     0.4,
+     9.3
+    ],
+    [
+     0.8,
+     5.4
+    ],
+    [
+     1.2,
+     3.7
+    ],
+    [
+     1.6,
+     2.5
+    ],
+    [
+     2.0,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0068,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve",
+    "doubt:noise_dBA"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 19, 25x25x10 mm table row, curve no. 5. Current published 17 mA, weight 6.8 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 5 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.050 inH2O shut-off, 1.20 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa). Noise 4.8 dB(A) is copied as printed; it sits far below the 5 V sibling MF25100V3 (8.8 dB(A)) and may be a catalogue typo."
+  },
+  {
+   "id": "sunon_mf40100v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF40100V1-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.136,
+   "power_W": 0.68,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 7000.0,
+   "airflow_max_cfm": 8.0,
+   "pressure_max_inH2O": 0.19,
+   "noise_dBA": 27.3,
+   "pq_curve": [
+    [
+     0.0,
+     47.3
+    ],
+    [
+     2.7,
+     32.0
+    ],
+    [
+     5.4,
+     20.2
+    ],
+    [
+     8.1,
+     14.2
+    ],
+    [
+     10.9,
+     7.5
+    ],
+    [
+     13.6,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0156,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 32, 40x40x10 mm table row, curve no. 2. Current published 136 mA, weight 15.6 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.190 inH2O shut-off, 7.99 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf40100v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF40100V2-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.094,
+   "power_W": 0.47,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 5800.0,
+   "airflow_max_cfm": 7.0,
+   "pressure_max_inH2O": 0.12,
+   "noise_dBA": 20.6,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0156,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 32, 40x40x10 mm table row, curve no. 3. Current published 94 mA, weight 15.6 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_mf40101vx_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF40101VX-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.087,
+   "power_W": 1.05,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 8500.0,
+   "airflow_max_cfm": 9.9,
+   "pressure_max_inH2O": 0.25,
+   "noise_dBA": 31.4,
+   "pq_curve": [
+    [
+     0.0,
+     62.2
+    ],
+    [
+     3.4,
+     46.2
+    ],
+    [
+     6.7,
+     29.0
+    ],
+    [
+     10.1,
+     20.4
+    ],
+    [
+     13.4,
+     10.8
+    ],
+    [
+     16.8,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0156,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 32, 40x40x10 mm table row, curve no. 1. Current published 87 mA, weight 15.6 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.250 inH2O shut-off, 9.89 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf40101v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF40101V1-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.051,
+   "power_W": 0.62,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 7000.0,
+   "airflow_max_cfm": 8.0,
+   "pressure_max_inH2O": 0.19,
+   "noise_dBA": 27.3,
+   "pq_curve": [
+    [
+     0.0,
+     47.3
+    ],
+    [
+     2.7,
+     32.0
+    ],
+    [
+     5.4,
+     20.2
+    ],
+    [
+     8.1,
+     14.2
+    ],
+    [
+     10.9,
+     7.5
+    ],
+    [
+     13.6,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0156,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 32, 40x40x10 mm table row, curve no. 2. Current published 51 mA, weight 15.6 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.190 inH2O shut-off, 7.99 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf40101v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF40101V2-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.04,
+   "power_W": 0.48,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 5800.0,
+   "airflow_max_cfm": 7.0,
+   "pressure_max_inH2O": 0.12,
+   "noise_dBA": 20.6,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0156,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 32, 40x40x10 mm table row, curve no. 3. Current published 40 mA, weight 15.6 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_af40200vx_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "AF40200VX-1000U-A99",
+   "family": "AF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 20,
+   "voltage_V": 5.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.18,
+   "power_W": 0.9,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 8600.0,
+   "airflow_max_cfm": 11.0,
+   "pressure_max_inH2O": 0.31,
+   "noise_dBA": 30.5,
+   "pq_curve": [
+    [
+     0.0,
+     77.4
+    ],
+    [
+     3.8,
+     56.7
+    ],
+    [
+     7.6,
+     38.3
+    ],
+    [
+     11.3,
+     32.4
+    ],
+    [
+     15.1,
+     21.2
+    ],
+    [
+     18.9,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.027,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 37, 40x40x20 mm table row, curve no. 1. Current published 180 mA, weight 27.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.311 inH2O shut-off, 11.13 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_af40201vx_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "AF40201VX-1000U-A99",
+   "family": "AF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 20,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.076,
+   "power_W": 0.92,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 8600.0,
+   "airflow_max_cfm": 11.0,
+   "pressure_max_inH2O": 0.31,
+   "noise_dBA": 30.5,
+   "pq_curve": [
+    [
+     0.0,
+     77.4
+    ],
+    [
+     3.8,
+     56.7
+    ],
+    [
+     7.6,
+     38.3
+    ],
+    [
+     11.3,
+     32.4
+    ],
+    [
+     15.1,
+     21.2
+    ],
+    [
+     18.9,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.027,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 37, 40x40x20 mm table row, curve no. 1. Current published 76 mA, weight 27.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.311 inH2O shut-off, 11.13 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf60101v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF60101V1-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.108,
+   "power_W": 1.3,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4000.0,
+   "airflow_max_cfm": 16.3,
+   "pressure_max_inH2O": 0.12,
+   "noise_dBA": 28.5,
+   "pq_curve": [
+    [
+     0.0,
+     29.9
+    ],
+    [
+     5.5,
+     20.3
+    ],
+    [
+     11.1,
+     14.7
+    ],
+    [
+     16.6,
+     12.0
+    ],
+    [
+     22.1,
+     7.0
+    ],
+    [
+     27.6,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.023,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 52, 60x60x10 mm table row, curve no. 1. Current published 108 mA, weight 23.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.120 inH2O shut-off, 16.26 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf60101v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF60101V2-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.075,
+   "power_W": 0.9,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3500.0,
+   "airflow_max_cfm": 14.3,
+   "pressure_max_inH2O": 0.1,
+   "noise_dBA": 25.0,
+   "pq_curve": [
+    [
+     0.0,
+     24.9
+    ],
+    [
+     4.9,
+     16.3
+    ],
+    [
+     9.7,
+     11.5
+    ],
+    [
+     14.6,
+     9.5
+    ],
+    [
+     19.4,
+     5.4
+    ],
+    [
+     24.3,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.023,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 52, 60x60x10 mm table row, curve no. 2. Current published 75 mA, weight 23.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.100 inH2O shut-off, 14.29 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_mf60101v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "MF60101V3-1000U-A99",
+   "family": "MF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 10,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.046,
+   "power_W": 0.56,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3000.0,
+   "airflow_max_cfm": 12.2,
+   "pressure_max_inH2O": 0.08,
+   "noise_dBA": 20.5,
+   "pq_curve": [
+    [
+     0.0,
+     19.9
+    ],
+    [
+     4.1,
+     11.6
+    ],
+    [
+     8.3,
+     8.2
+    ],
+    [
+     12.4,
+     6.7
+    ],
+    [
+     16.6,
+     3.8
+    ],
+    [
+     20.7,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.023,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 52, 60x60x10 mm table row, curve no. 3. Current published 46 mA, weight 23.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.080 inH2O shut-off, 12.19 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_ef60251b1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "EF60251B1-1000U-A99",
+   "family": "EF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.082,
+   "power_W": 0.99,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 5200.0,
+   "airflow_max_cfm": 23.5,
+   "pressure_max_inH2O": 0.22,
+   "noise_dBA": 31.5,
+   "pq_curve": [
+    [
+     0.0,
+     55.5
+    ],
+    [
+     8.0,
+     40.0
+    ],
+    [
+     16.0,
+     25.8
+    ],
+    [
+     24.0,
+     19.7
+    ],
+    [
+     31.9,
+     10.5
+    ],
+    [
+     39.9,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0544,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 60, 60x60x25 mm table row, curve no. 1. Current published 82 mA, weight 54.4 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.223 inH2O shut-off, 23.50 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_ef60251b2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "EF60251B2-1000U-A99",
+   "family": "EF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.058,
+   "power_W": 0.7,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 19.3,
+   "pressure_max_inH2O": 0.17,
+   "noise_dBA": 27.0,
+   "pq_curve": [
+    [
+     0.0,
+     42.2
+    ],
+    [
+     6.6,
+     32.2
+    ],
+    [
+     13.1,
+     21.5
+    ],
+    [
+     19.7,
+     16.0
+    ],
+    [
+     26.2,
+     9.4
+    ],
+    [
+     32.8,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0546,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 60, 60x60x25 mm table row, curve no. 2. Current published 58 mA, weight 54.6 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.170 inH2O shut-off, 19.29 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_ef60251b3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "EF60251B3-1000U-A99",
+   "family": "EF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.038,
+   "power_W": 0.46,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3400.0,
+   "airflow_max_cfm": 13.9,
+   "pressure_max_inH2O": 0.1,
+   "noise_dBA": 20.0,
+   "pq_curve": [
+    [
+     0.0,
+     25.4
+    ],
+    [
+     4.7,
+     18.9
+    ],
+    [
+     9.4,
+     13.1
+    ],
+    [
+     14.2,
+     9.3
+    ],
+    [
+     18.9,
+     6.5
+    ],
+    [
+     23.6,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.054,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 60, 60x60x25 mm table row, curve no. 3. Current published 38 mA, weight 54.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.102 inH2O shut-off, 13.89 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_ef60252b1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "EF60252B1-1000U-A99",
+   "family": "EF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 60,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.045,
+   "power_W": 1.08,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 5200.0,
+   "airflow_max_cfm": 23.5,
+   "pressure_max_inH2O": 0.22,
+   "noise_dBA": 31.5,
+   "pq_curve": [
+    [
+     0.0,
+     55.5
+    ],
+    [
+     8.0,
+     40.0
+    ],
+    [
+     16.0,
+     25.8
+    ],
+    [
+     24.0,
+     19.7
+    ],
+    [
+     31.9,
+     10.5
+    ],
+    [
+     39.9,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.0544,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 60, 60x60x25 mm table row, curve no. 1. Current published 45 mA, weight 54.4 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.223 inH2O shut-off, 23.50 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf80251v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80251V1-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.31,
+   "power_W": 3.72,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4800.0,
+   "airflow_max_cfm": 60.0,
+   "pressure_max_inH2O": 0.41,
+   "noise_dBA": 44.7,
+   "pq_curve": [
+    [
+     0.0,
+     102.3
+    ],
+    [
+     20.4,
+     74.1
+    ],
+    [
+     40.8,
+     47.9
+    ],
+    [
+     61.2,
+     35.7
+    ],
+    [
+     81.6,
+     26.3
+    ],
+    [
+     101.9,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 1. Current published 310 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.411 inH2O shut-off, 60.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf80251v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80251V2-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.24,
+   "power_W": 2.88,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 57.0,
+   "pressure_max_inH2O": 0.35,
+   "noise_dBA": 43.1,
+   "pq_curve": [
+    [
+     0.0,
+     87.3
+    ],
+    [
+     19.4,
+     65.4
+    ],
+    [
+     38.7,
+     42.2
+    ],
+    [
+     58.1,
+     31.2
+    ],
+    [
+     77.5,
+     22.3
+    ],
+    [
+     96.8,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 2. Current published 240 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.350 inH2O shut-off, 57.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf80251v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80251V3-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.2,
+   "power_W": 2.4,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4200.0,
+   "airflow_max_cfm": 53.0,
+   "pressure_max_inH2O": 0.3,
+   "noise_dBA": 41.5,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 3. Current published 200 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_pf80252v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80252V1-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.18,
+   "power_W": 4.32,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4800.0,
+   "airflow_max_cfm": 60.0,
+   "pressure_max_inH2O": 0.41,
+   "noise_dBA": 44.7,
+   "pq_curve": [
+    [
+     0.0,
+     102.3
+    ],
+    [
+     20.4,
+     74.1
+    ],
+    [
+     40.8,
+     47.9
+    ],
+    [
+     61.2,
+     35.7
+    ],
+    [
+     81.6,
+     26.3
+    ],
+    [
+     101.9,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 1. Current published 180 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.411 inH2O shut-off, 60.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf80252v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80252V2-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.126,
+   "power_W": 3.03,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 57.0,
+   "pressure_max_inH2O": 0.35,
+   "noise_dBA": 43.1,
+   "pq_curve": [
+    [
+     0.0,
+     87.3
+    ],
+    [
+     19.4,
+     65.4
+    ],
+    [
+     38.7,
+     42.2
+    ],
+    [
+     58.1,
+     31.2
+    ],
+    [
+     77.5,
+     22.3
+    ],
+    [
+     96.8,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 2. Current published 126 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.350 inH2O shut-off, 57.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf80252v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF80252V3-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.11,
+   "power_W": 2.64,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4200.0,
+   "airflow_max_cfm": 53.0,
+   "pressure_max_inH2O": 0.3,
+   "noise_dBA": 41.5,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.091,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 73, 80x80x25 mm table row, curve no. 3. Current published 110 mA, weight 91.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_pf92251v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92251V1-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.37,
+   "power_W": 4.44,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 75.0,
+   "pressure_max_inH2O": 0.35,
+   "noise_dBA": 45.5,
+   "pq_curve": [
+    [
+     0.0,
+     87.0
+    ],
+    [
+     25.5,
+     67.4
+    ],
+    [
+     51.0,
+     43.8
+    ],
+    [
+     76.5,
+     31.1
+    ],
+    [
+     101.9,
+     22.4
+    ],
+    [
+     127.4,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 1. Current published 370 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.349 inH2O shut-off, 75.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf92251v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92251V2-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.28,
+   "power_W": 3.36,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4200.0,
+   "airflow_max_cfm": 70.0,
+   "pressure_max_inH2O": 0.3,
+   "noise_dBA": 43.7,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 2. Current published 280 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_pf92251v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92251V3-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.23,
+   "power_W": 2.76,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3900.0,
+   "airflow_max_cfm": 65.0,
+   "pressure_max_inH2O": 0.25,
+   "noise_dBA": 41.6,
+   "pq_curve": [
+    [
+     0.0,
+     62.1
+    ],
+    [
+     22.1,
+     48.1
+    ],
+    [
+     44.3,
+     33.1
+    ],
+    [
+     66.4,
+     25.1
+    ],
+    [
+     88.5,
+     19.0
+    ],
+    [
+     110.7,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 3. Current published 230 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.249 inH2O shut-off, 65.13 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf92252v1_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92252V1-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.21,
+   "power_W": 5.04,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 75.0,
+   "pressure_max_inH2O": 0.35,
+   "noise_dBA": 45.5,
+   "pq_curve": [
+    [
+     0.0,
+     87.0
+    ],
+    [
+     25.5,
+     67.4
+    ],
+    [
+     51.0,
+     43.8
+    ],
+    [
+     76.5,
+     31.1
+    ],
+    [
+     101.9,
+     22.4
+    ],
+    [
+     127.4,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 1. Current published 210 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.349 inH2O shut-off, 75.00 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pf92252v2_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92252V2-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.145,
+   "power_W": 3.48,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4200.0,
+   "airflow_max_cfm": 70.0,
+   "pressure_max_inH2O": 0.3,
+   "noise_dBA": 43.7,
+   "pq_curve": null,
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 2. Current published 145 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue."
+  },
+  {
+   "id": "sunon_pf92252v3_1000u_a99",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PF92252V3-1000U-A99",
+   "family": "PF",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.126,
+   "power_W": 3.03,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3900.0,
+   "airflow_max_cfm": 65.0,
+   "pressure_max_inH2O": 0.25,
+   "noise_dBA": 41.6,
+   "pq_curve": [
+    [
+     0.0,
+     62.1
+    ],
+    [
+     22.1,
+     48.1
+    ],
+    [
+     44.3,
+     33.1
+    ],
+    [
+     66.4,
+     25.1
+    ],
+    [
+     88.5,
+     19.0
+    ],
+    [
+     110.7,
+     0.0
+    ]
+   ],
+   "bearing": "vapo",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.106,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 88, 92x92x25 mm table row, curve no. 3. Current published 126 mA, weight 106.0 g. Bearing letter 'V' = Vapo (Sunon's hydrodynamic Vapo bearing) per Sunon model numbering system (catalogue p.12); control 2-wire from function code A99 = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.249 inH2O shut-off, 65.13 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pmd1212ptb1_a_gn",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PMD1212PTB1-A (2).GN",
+   "family": "PMD",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 1.0,
+   "power_W": 12.0,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 150.0,
+   "pressure_max_inH2O": 0.62,
+   "noise_dBA": 54.0,
+   "pq_curve": [
+    [
+     0.0,
+     154.6
+    ],
+    [
+     50.8,
+     119.5
+    ],
+    [
+     101.7,
+     92.3
+    ],
+    [
+     152.5,
+     71.6
+    ],
+    [
+     203.4,
+     46.6
+    ],
+    [
+     254.2,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.22,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 100, 120x120x25 mm table row, curve no. 1. Current published 1000 mA, weight 220.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.13); control 2-wire from function code -A = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.621 inH2O shut-off, 149.63 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pmd1212ptb2_a_gn",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PMD1212PTB2-A (2).GN",
+   "family": "PMD",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.72,
+   "power_W": 8.6,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4000.0,
+   "airflow_max_cfm": 133.0,
+   "pressure_max_inH2O": 0.5,
+   "noise_dBA": 51.0,
+   "pq_curve": [
+    [
+     0.0,
+     124.3
+    ],
+    [
+     45.1,
+     94.8
+    ],
+    [
+     90.1,
+     71.3
+    ],
+    [
+     135.2,
+     55.0
+    ],
+    [
+     180.3,
+     36.1
+    ],
+    [
+     225.3,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.22,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 100, 120x120x25 mm table row, curve no. 2. Current published 720 mA, weight 220.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.13); control 2-wire from function code -A = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 2 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.499 inH2O shut-off, 132.62 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pmd1212ptb3_a_gn",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PMD1212PTB3-A (2).GN",
+   "family": "PMD",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.54,
+   "power_W": 6.5,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3600.0,
+   "airflow_max_cfm": 120.0,
+   "pressure_max_inH2O": 0.41,
+   "noise_dBA": 48.0,
+   "pq_curve": [
+    [
+     0.0,
+     101.9
+    ],
+    [
+     40.7,
+     78.1
+    ],
+    [
+     81.5,
+     58.2
+    ],
+    [
+     122.2,
+     44.9
+    ],
+    [
+     162.9,
+     28.8
+    ],
+    [
+     203.6,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.22,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 100, 120x120x25 mm table row, curve no. 3. Current published 540 mA, weight 220.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.13); control 2-wire from function code -A = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.409 inH2O shut-off, 119.86 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pmd2412ptb1_a_gn",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PMD2412PTB1-A (2).GN",
+   "family": "PMD",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.49,
+   "power_W": 11.8,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4500.0,
+   "airflow_max_cfm": 150.0,
+   "pressure_max_inH2O": 0.62,
+   "noise_dBA": 54.0,
+   "pq_curve": [
+    [
+     0.0,
+     154.6
+    ],
+    [
+     50.8,
+     119.5
+    ],
+    [
+     101.7,
+     92.3
+    ],
+    [
+     152.5,
+     71.6
+    ],
+    [
+     203.4,
+     46.6
+    ],
+    [
+     254.2,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.22,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 100, 120x120x25 mm table row, curve no. 1. Current published 490 mA, weight 220.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.13); control 2-wire from function code -A = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 1 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.621 inH2O shut-off, 149.63 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "sunon_pmd2412ptb3_a_gn",
+   "vendor": "Sunon",
+   "maker": null,
+   "vendor_id": "sunon",
+   "seller_role": "maker",
+   "name": "PMD2412PTB3-A (2).GN",
+   "family": "PMD",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.28,
+   "power_W": 6.7,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3600.0,
+   "airflow_max_cfm": 120.0,
+   "pressure_max_inH2O": 0.41,
+   "noise_dBA": 48.0,
+   "pq_curve": [
+    [
+     0.0,
+     101.9
+    ],
+    [
+     40.7,
+     78.1
+    ],
+    [
+     81.5,
+     58.2
+    ],
+    [
+     122.2,
+     44.9
+    ],
+    [
+     162.9,
+     28.8
+    ],
+    [
+     203.6,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.22,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7466/DC_20240630%28255-E%29_web.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "images": [],
+   "flags": [
+    "from_drawing:pq_curve",
+    "converted_units:pq_curve"
+   ],
+   "notes": "Sunon 'DC Brushless Fan & Blower' catalogue (255-E, 2024-06-30; maker's PDF, hosted on Digi-Key), page 100, 120x120x25 mm table row, curve no. 3. Current published 280 mA, weight 220.0 g. Bearing letter 'B' = two ball per Sunon model numbering system (catalogue p.13); control 2-wire from function code -A = auto-restart, no 3rd wire (same page). Noise measurement distance not stated in the catalogue. P-Q curve no. 3 read off the catalogue's vector chart (axes CFM vs inch-H2O; chart ends 0.409 inH2O shut-off, 119.86 CFM free air), sampled at 0/20/40/60/80/100 % of free air and converted to [m3/h, Pa] (1 CFM = 1.699 m3/h, 1 inH2O = 249.09 Pa)."
+  },
+  {
+   "id": "delta_electronics_afb0412hb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0412HB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.1,
+   "power_W": 1.2,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 7000.0,
+   "airflow_max_cfm": 9.46,
+   "pressure_max_inH2O": 0.272,
+   "noise_dBA": 28.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.025,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0412hb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0412HB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0412_AFB40x15mm_16.jpg",
+     "page": "https://www.delta-fan.com/afb0412hb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 9.46 CFM (0.268 m3/min), pressure 0.272 inchH2O (6.92 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0412hhb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0412HHB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.13,
+   "power_W": 1.56,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 8300.0,
+   "airflow_max_cfm": 11.48,
+   "pressure_max_inH2O": 0.359,
+   "noise_dBA": 32.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.025,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0412hhb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0412HHB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0412_AFB40x15mm_19.jpg",
+     "page": "https://www.delta-fan.com/afb0412hhb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 11.48 CFM (0.325 m3/min), pressure 0.359 inchH2O (9.13 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0412shb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0412SHB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.25,
+   "power_W": 3.0,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 11000.0,
+   "airflow_max_cfm": 14.83,
+   "pressure_max_inH2O": 0.601,
+   "noise_dBA": 41.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.025,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0412shb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0412SHB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0412_AFB40x15mm_24.jpg",
+     "page": "https://www.delta-fan.com/afb0412shb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 14.83 CFM (0.420 m3/min), pressure 0.601 inchH2O (15.26 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0412vhb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0412VHB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.16,
+   "power_W": 1.92,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 9500.0,
+   "airflow_max_cfm": 13.0,
+   "pressure_max_inH2O": 0.459,
+   "noise_dBA": 36.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.025,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0412vhb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0412VHB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0412_AFB40x15mm_32.jpg",
+     "page": "https://www.delta-fan.com/afb0412vhb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 13.00 CFM (0.368 m3/min), pressure 0.459 inchH2O (11.66 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0512hhb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0512HHB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 50,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.12,
+   "power_W": 1.56,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 6400.0,
+   "airflow_max_cfm": 16.24,
+   "pressure_max_inH2O": 0.315,
+   "noise_dBA": 36.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.032,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0512hhb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0512HHB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0512HHB.jpg",
+     "page": "https://www.delta-fan.com/afb0512hhb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 16.24 CFM (0.460 m3/min), pressure 0.315 inchH2O (8.00 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0512mb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0512MB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 50,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.08,
+   "power_W": 0.96,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4800.0,
+   "airflow_max_cfm": 12.36,
+   "pressure_max_inH2O": 0.181,
+   "noise_dBA": 28.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.032,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0512mb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0512MB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0512MB.jpg",
+     "page": "https://www.delta-fan.com/afb0512mb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 12.36 CFM (0.350 m3/min), pressure 0.181 inchH2O (4.60 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.16,
+   "power_W": 1.92,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3000.0,
+   "airflow_max_cfm": 35.31,
+   "pressure_max_inH2O": 0.159,
+   "noise_dBA": 31.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm.jpg",
+     "page": "https://www.delta-fan.com/afb0812h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 35.31 CFM (1.000 m3/min), pressure 0.159 inchH2O (4.04 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812hhb",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812HHB",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 15.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.18,
+   "power_W": 1.92,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3400.0,
+   "airflow_max_cfm": 35.67,
+   "pressure_max_inH2O": 0.159,
+   "noise_dBA": 37.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.058,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812hhb.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812HHB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812HHB.jpg",
+     "page": "https://www.delta-fan.com/afb0812hhb.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 35.67CFM (1.010 m3/min), pressure 0.159 inchH2O (4.03 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812l",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812L",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.09,
+   "power_W": 1.08,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2400.0,
+   "airflow_max_cfm": 27.9,
+   "pressure_max_inH2O": 0.102,
+   "noise_dBA": 25.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812l.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812L.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_7.jpg",
+     "page": "https://www.delta-fan.com/afb0812l.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 27.90 CFM (0.790 m3/min), pressure 0.102 inH2O (2.59 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812m",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812M",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.12,
+   "power_W": 1.44,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2700.0,
+   "airflow_max_cfm": 31.43,
+   "pressure_max_inH2O": 0.129,
+   "noise_dBA": 28.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812m.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812M.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_9.jpg",
+     "page": "https://www.delta-fan.com/afb0812m.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 31.43 CFM (0.890 m3/min), pressure 0.129 inchH2O (3.28 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812sh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812SH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.34,
+   "power_W": 4.08,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4000.0,
+   "airflow_max_cfm": 46.62,
+   "pressure_max_inH2O": 0.267,
+   "noise_dBA": 40.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812sh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812SH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_12.jpg",
+     "page": "https://www.delta-fan.com/afb0812sh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 46.62 CFM (1.320 m3/min), pressure 0.267 inchH2O (6.78 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0812vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0812VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 13.8,
+   "current_A": 0.26,
+   "power_W": 3.12,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3600.0,
+   "airflow_max_cfm": 42.02,
+   "pressure_max_inH2O": 0.217,
+   "noise_dBA": 38.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0812vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0812VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 1,
+    "power_W": 1,
+    "speed_rpm": 1,
+    "airflow_max_cfm": 1,
+    "pressure_max_inH2O": 1,
+    "noise_dBA": 1,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_16.jpg",
+     "page": "https://www.delta-fan.com/afb0812vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "source_disagrees:airflow_max_cfm"
+   ],
+   "notes": "Delta product page 'Product Attributes' (airflow 72.76 CFM (2.060 m3/min), pressure 0.547 inchH2O (13.89 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Product page lists 72.76 CFM (2.060 m3/min) and 0.547 inH2O, but Delta's own spec PDF (Sample Rev 00, 2004-07-23, p.1) gives 42.02 CFM (1.190 m3/min) and 0.217 inH2O (5.51 mmH2O); filed the spec values (they match AFB0824VH's page and Arrow's 42.02 CFM). Operating voltage 7.0-13.8 VDC from the spec. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0824h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0824H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.07,
+   "power_W": 1.68,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3000.0,
+   "airflow_max_cfm": 35.31,
+   "pressure_max_inH2O": 0.159,
+   "noise_dBA": 31.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0824h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0824H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_22.jpg",
+     "page": "https://www.delta-fan.com/afb0824h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 35.31 CFM (1.000 m3/min), pressure 0.159 inchH2O (4.04 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0824sh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0824SH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.16,
+   "power_W": 3.84,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 4000.0,
+   "airflow_max_cfm": 46.62,
+   "pressure_max_inH2O": 0.267,
+   "noise_dBA": 40.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0824sh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0824SH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_20.jpg",
+     "page": "https://www.delta-fan.com/afb0824sh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 46.62 CFM (1.320 m3/min), pressure 0.267 inchH2O (6.78 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0824vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0824VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 80,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.14,
+   "power_W": 3.36,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3600.0,
+   "airflow_max_cfm": 42.02,
+   "pressure_max_inH2O": 0.217,
+   "noise_dBA": 38.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.08,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0824vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0824VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0812_AFB80x25.4mm_28.jpg",
+     "page": "https://www.delta-fan.com/afb0824vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 42.02 CFM (1.190 m3/min), pressure 0.217 inchH2O (5.51 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0912h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0912H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.16,
+   "power_W": 1.92,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2850.0,
+   "airflow_max_cfm": 51.21,
+   "pressure_max_inH2O": 0.177,
+   "noise_dBA": 34.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0912h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0912H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB92x25mm-A_20.jpg",
+     "page": "https://www.delta-fan.com/afb0912h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 51.21 CFM (1.450 m3/min), pressure 0.177 inchH2O (4.50 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0912l",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0912L",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.07,
+   "power_W": 0.84,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2100.0,
+   "airflow_max_cfm": 37.08,
+   "pressure_max_inH2O": 0.1,
+   "noise_dBA": 25.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0912l.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0912L.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0912_AFB92x25.4mm_4.jpg",
+     "page": "https://www.delta-fan.com/afb0912l.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 37.08 CFM (1.050 m3/min), pressure 0.100 inchH2O (2.53 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0912m",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0912M",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.11,
+   "power_W": 1.32,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2450.0,
+   "airflow_max_cfm": 43.79,
+   "pressure_max_inH2O": 0.13,
+   "noise_dBA": 30.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0912m.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0912M.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0912_AFB92x25.4mm_7.jpg",
+     "page": "https://www.delta-fan.com/afb0912m.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 43.79 CFM (1.240 m3/min), pressure 0.130 inchH2O (3.25 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0912vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0912VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.4,
+   "power_W": 4.8,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3800.0,
+   "airflow_max_cfm": 67.8,
+   "pressure_max_inH2O": 0.302,
+   "noise_dBA": 45.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0912vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0912VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0912_AFB92x25.4mm_10.jpg",
+     "page": "https://www.delta-fan.com/afb0912vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 67.80 CFM (1.920 m3/min), pressure 0.302 inchH2O (7.67 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0924h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0924H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.1,
+   "power_W": 2.4,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2850.0,
+   "airflow_max_cfm": 51.21,
+   "pressure_max_inH2O": 0.177,
+   "noise_dBA": 34.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0924h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0924H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB0912_AFB92x25.4mm_13.jpg",
+     "page": "https://www.delta-fan.com/afb0924h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 51.21 CFM (1.450 m3/min), pressure 0.177 inchH2O (4.50 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb0924vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB0924VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 92,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.22,
+   "power_W": 5.28,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3800.0,
+   "airflow_max_cfm": 67.8,
+   "pressure_max_inH2O": 0.302,
+   "noise_dBA": 45.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.099,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb0924vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB0924VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/a/f/afb92x92x25_1.jpg",
+     "page": "https://www.delta-fan.com/afb0924vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 67.80 CFM (1.920 m3/min), pressure 0.302 inchH2O (7.67 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.23,
+   "power_W": 2.76,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2500.0,
+   "airflow_max_cfm": 82.67,
+   "pressure_max_inH2O": 0.246,
+   "noise_dBA": 38.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_3.jpg",
+     "page": "https://www.delta-fan.com/afb1212h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 82.67 CFM (2.341 m3/min), pressure 0.246 inchH2O (6.25 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212hhe",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212HHE",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 38.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.46,
+   "power_W": 5.52,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2900.0,
+   "airflow_max_cfm": 120.07,
+   "pressure_max_inH2O": 0.354,
+   "noise_dBA": 44.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.256,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212hhe.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212HHE.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1248H_AFB120x38mm_21.jpg",
+     "page": "https://www.delta-fan.com/afb1212hhe.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 120.07 CFM (3.400 m3/min), pressure 0.354 inchH2O (9.00mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212l",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212L",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.14,
+   "power_W": 1.68,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 1900.0,
+   "airflow_max_cfm": 62.93,
+   "pressure_max_inH2O": 0.154,
+   "noise_dBA": 32.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212l.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212L.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_9.jpg",
+     "page": "https://www.delta-fan.com/afb1212l.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 62.93 CFM (1.782 m3/min), pressure 0.154 inchH2O (3.93 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212m",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212M",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.18,
+   "power_W": 2.16,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2200.0,
+   "airflow_max_cfm": 73.84,
+   "pressure_max_inH2O": 0.203,
+   "noise_dBA": 35.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212m.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212M.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_18.jpg",
+     "page": "https://www.delta-fan.com/afb1212m.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 73.84 CFM (2.091 m3/min), pressure 0.203 inchH2O (5.15 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212sh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212SH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.53,
+   "power_W": 6.36,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3400.0,
+   "airflow_max_cfm": 113.11,
+   "pressure_max_inH2O": 0.43,
+   "noise_dBA": 46.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212sh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212SH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_21.jpg",
+     "page": "https://www.delta-fan.com/afb1212sh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 113.11 CFM (3.203 m3/min), pressure 0.430 inchH2O (10.92 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1212vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1212VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.4,
+   "power_W": 4.8,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3100.0,
+   "airflow_max_cfm": 103.75,
+   "pressure_max_inH2O": 0.371,
+   "noise_dBA": 44.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1212vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1212VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_26.jpg",
+     "page": "https://www.delta-fan.com/afb1212vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 103.75 CFM (2.938 m3/min), pressure 0.371 inchH2O (9.43 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1224h",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1224H",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.14,
+   "power_W": 3.36,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2500.0,
+   "airflow_max_cfm": 82.67,
+   "pressure_max_inH2O": 0.246,
+   "noise_dBA": 38.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1224h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1224H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_28.jpg",
+     "page": "https://www.delta-fan.com/afb1224h.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 82.67 CFM (2.341 m3/min), pressure 0.246 inchH2O (6.25 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1224l",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1224L",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.09,
+   "power_W": 2.16,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 1900.0,
+   "airflow_max_cfm": 62.93,
+   "pressure_max_inH2O": 0.154,
+   "noise_dBA": 32.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1224l.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1224L.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_31.jpg",
+     "page": "https://www.delta-fan.com/afb1224l.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 62.93 CFM (1.782 m3/min), pressure 0.154 inchH2O (3.93 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1224m",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1224M",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.12,
+   "power_W": 2.88,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 2200.0,
+   "airflow_max_cfm": 73.84,
+   "pressure_max_inH2O": 0.203,
+   "noise_dBA": 35.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1224m.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1224M.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_32.jpg",
+     "page": "https://www.delta-fan.com/afb1224m.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 73.84 CFM (2.091 m3/min), pressure 0.203 inchH2O (5.15 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1224sh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1224SH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.28,
+   "power_W": 6.72,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3400.0,
+   "airflow_max_cfm": 113.11,
+   "pressure_max_inH2O": 0.43,
+   "noise_dBA": 46.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1224sh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1224SH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_34.jpg",
+     "page": "https://www.delta-fan.com/afb1224sh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 113.11 CFM (3.203 m3/min), pressure 0.430 inchH2O (10.92 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_afb1224vh",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "AFB1224VH",
+   "family": "AFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 120,
+   "size_h_mm": null,
+   "depth_mm": 25.4,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.23,
+   "power_W": 5.52,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 3100.0,
+   "airflow_max_cfm": 103.71,
+   "pressure_max_inH2O": 0.371,
+   "noise_dBA": 44.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 60,
+   "ip_rating": null,
+   "mass_kg": 0.198,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/afb1224vh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/AFB1224VH.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/A/F/AFB1212SH_AFB120x120x25_36.jpg",
+     "page": "https://www.delta-fan.com/afb1224vh.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 103.71 CFM (2.938 m3/min), pressure 0.371 inchH2O (9.43 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+60⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_efb0412hd",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "EFB0412HD",
+   "family": "EFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 20.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.08,
+   "power_W": 0.96,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 7600.0,
+   "airflow_max_cfm": 8.54,
+   "pressure_max_inH2O": 0.303,
+   "noise_dBA": 28.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.033,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/efb0412hd.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/EFB0412HD.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/E/F/EFB40x40x20.jpg",
+     "page": "https://www.delta-fan.com/efb0412hd.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 8.54 CFM (0.242 m3/min), pressure 0.303 inchH2O (7.69 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Airflow, pressure and noise checked against the spec PDF page 1: agree. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_efb0412md",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "EFB0412MD",
+   "family": "EFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 20.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.06,
+   "power_W": 0.72,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 6300.0,
+   "airflow_max_cfm": 7.17,
+   "pressure_max_inH2O": 0.218,
+   "noise_dBA": 24.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.033,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/efb0412md.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/EFB0412MD.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/E/F/EFB40x40x20_5.jpg",
+     "page": "https://www.delta-fan.com/efb0412md.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 7.17 CFM (0.203 m3/min), pressure 0.218 inchH2O (5.54 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  },
+  {
+   "id": "delta_electronics_efb0412vhd",
+   "vendor": "Delta Electronics",
+   "maker": null,
+   "vendor_id": "delta-electronics",
+   "seller_role": "maker",
+   "name": "EFB0412VHD",
+   "family": "EFB",
+   "country": "TW",
+   "category": "axial",
+   "size_mm": 40,
+   "size_h_mm": null,
+   "depth_mm": 20.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 0.12,
+   "power_W": 1.44,
+   "control": "2-wire",
+   "connector": null,
+   "speed_rpm": 9000.0,
+   "airflow_max_cfm": 10.1,
+   "pressure_max_inH2O": 0.416,
+   "noise_dBA": 32.5,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 70000,
+   "temp_max_C": 70,
+   "ip_rating": null,
+   "mass_kg": 0.033,
+   "price_usd": null,
+   "price_route": null,
+   "sources": [
+    {
+     "url": "https://www.delta-fan.com/efb0412vhd.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.delta-fan.com/Download/Spec/EFB0412VHD.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0,
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_cfm": 0,
+    "pressure_max_inH2O": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "life_h": 0,
+    "temp_max_C": 0
+   },
+   "images": [
+    {
+     "url": "https://www.delta-fan.com/pub/media/catalog/product/cache/3fba745dcec88e97bfe808bedc471260/E/F/EFB40x40x20_10.jpg",
+     "page": "https://www.delta-fan.com/efb0412vhd.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Delta product page 'Product Attributes' (airflow 10.10 CFM (0.286 m3/min), pressure 0.416 inchH2O (10.57 mmH2O), life 70000 Hrs@40⁰C, operating temp -10~+70⁰C, 2 lead wires). Delta spec PDF (scanned, 'Specification for approval') gives noise at 1 m from intake in an anechoic chamber. Life basis: 70000 h at 40 C (L10 not stated on page)."
+  }
+ ]
+}

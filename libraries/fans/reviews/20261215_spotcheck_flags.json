@@ -1,0 +1,211 @@
+{
+ "reviewer": "claude spot-checker (independent of the collector), 2026-12-15; sample seed 20261215, see 20261215_spotcheck.md",
+ "flags": {
+  "pelonis_jet_403535a24q_4b": [
+   "spotcheck:differs:current_A:0.0 vs 0.22 (page prints '0~0.22 A'; lower bound of the EC range filed)"
+  ],
+  "pelonis_jht_06060a24ql_3b": [
+   "spotcheck:differs:current_A:0.0 vs 0.47 (page prints '0~0.47 A'; lower bound filed)"
+  ],
+  "pelonis_jht_06030a24ql_3b": [
+   "spotcheck:differs:current_A:0.0 vs 0.23 (page prints '0~0.23 A'; lower bound filed)"
+  ],
+  "pelonis_jqt_06530a24q_3b": [
+   "spotcheck:differs:current_A:0.0 vs 0.51 (page prints '0~0.51 A'; lower bound filed)"
+  ],
+  "pelonis_jqt_453030_24q_4b": [
+   "spotcheck:differs:current_A:0.0 vs 0.30 (page prints '0~0.30 A'; lower bound filed)",
+   "spotcheck:differs:mass_kg:0.0015 vs '1.5 oz' (oz read as grams; 1.5 oz = 0.043 kg, and sibling rows suggest the maker meant 1.5 kg)"
+  ],
+  "pelonis_jet_04035a24q_3b": [
+   "spotcheck:differs:current_A:0.0 vs 0.18 (page prints '0~0.18 A'; lower bound filed)"
+  ],
+  "pelonis_jet_05042a12q_3b": [
+   "spotcheck:differs:current_A:0.0 vs 0.35 (page prints '0~0.35 A'; lower bound filed)"
+  ],
+  "pelonis_jhd_08142a24": [
+   "spotcheck:differs:mass_kg:0.0018 vs '1.80 oz' (oz read as grams; 1.80 oz = 0.051 kg, likely a maker typo for kg)"
+  ],
+  "pelonis_jfd_08170a24": [
+   "spotcheck:differs:mass_kg:0.0031 vs '3.1 oz' (oz read as grams; 3.1 oz = 0.088 kg, likely a maker typo for kg)"
+  ],
+  "sanyo_denki_9wl1448l1001": [
+   "spotcheck:note:pq_page:notes say catalogue p.409, the 9WL1448L1001 chart is on p.411; curve values match p.411"
+  ],
+  "pelonis_d7025l24bplp1b_7": [
+   "spotcheck:note:citation:row is on ?pagesize=25&pagenum=2 of the cited listing, not the cited URL itself"
+  ],
+  "pelonis_pta9725h24b_a": [
+   "spotcheck:note:maker_typo:page prints 1608 W (0.67 A x 24 V = 16 W) and '0.806 m3/h' for 0.806 m3/min; filed values copy the page"
+  ],
+  "wonsmart_ws4235f_24_240_x200": [
+   "spotcheck:note:name:page title says X200, its parameter table says WS4235F-24-240-X300"
+  ]
+ },
+ "patterns": {
+  "^(pelonis_jet_04029a24q_3b|pelonis_jet_04040a24q_3b|pelonis_jet_05029a12q_3b|pelonis_jet_05035a12q_3b|pelonis_jet_402929a24q_4b|pelonis_jft_06042a24q_3b|pelonis_jht_06042a24q_3b|pelonis_jht_06042a24ql_3b|pelonis_jqft_06024a24q_3b|pelonis_jqt_04524a24q_3b|pelonis_jqt_04536a24q_3b|pelonis_jqt_04542a24q_3b|pelonis_jqt_06524a24q_3b|pelonis_jqt_06536a24q_3b|pelonis_jqt_06542a24q_3b|pelonis_jqt_453636_24q_4b|pelonis_jqt_454242_24q_4b)$": [
+   "spotcheck:differs:current_A:0.0 vs '0~X A' (pattern: Pelonis EC crossflow ranges, lower bound filed; 7 of 7 sampled differ)"
+  ],
+  "^(pelonis_jet_404040a24q_4b|pelonis_jft_06030a24q_3b|pelonis_jft_06060a24q_3b|pelonis_jht_06030a24q_3b|pelonis_jqft_06030a24q_3b|pelonis_jqft_06036a24q_3b|pelonis_jqt_04530a24q_3b)$": [
+   "spotcheck:differs:airflow_max_m3h:0 vs '0~X m3/min' (pattern: Pelonis EC crossflow item pages, lower bound of every range filed)",
+   "spotcheck:differs:pressure_max_Pa:0 vs '0~X mmAq' (same pattern)",
+   "spotcheck:differs:noise_dBA:0 vs '0~X dBA' (same pattern)",
+   "spotcheck:differs:speed_rpm:0 vs '0~X rpm' (same pattern)",
+   "spotcheck:differs:current_A:0.0 vs '0~X A' (same pattern)"
+  ],
+  "^(pelonis_jed_06030b24|pelonis_jed_06030b48|pelonis_jfd_08142a24|pelonis_jfd_08150a24|pelonis_jfd_08160a24|pelonis_jft_06042a24q_3b|pelonis_jhd_08150a24|pelonis_jhd_08160a24|pelonis_jhd_08170a24|pelonis_jqt_453636_24q_4b|pelonis_jqt_454242_24q_4b)$": [
+   "spotcheck:differs:mass_kg:x oz filed as x g (pattern: Pelonis crossflow listings print weight in 'oz'; 3 of 3 sampled differ; likely a maker typo for kg)"
+  ]
+ },
+ "checked": [
+  "wonsmart_ws145110_48_150_x300",
+  "wonsmart_ws4235f_24_240_x200",
+  "wonsmart_ws7040_24_v200",
+  "wonsmart_ws9250_12_240_s200",
+  "wonsmart_ws9260b_24_250_x200",
+  "wonsmart_ws130120s2_12_220_s200",
+  "wonsmart_ws9290_48_240_x200",
+  "wonsmart_ws7040_12_x200",
+  "delta_electronics_afb0412vhb",
+  "sunon_pf80251v3_1000u_a99",
+  "delta_electronics_afb1212h",
+  "sunon_pmd1212ptb1_a_gn",
+  "delta_electronics_afb0512mb",
+  "sunon_pmd2412ptb1_a_gn",
+  "sunon_ef60252b1_1000u_a99",
+  "sunon_pf80251v2_1000u_a99",
+  "adda_ag04012ub157_00",
+  "adda_adn524lb_a9",
+  "adda_ag12724mb385_00",
+  "adda_ad12024ub257_01",
+  "adda_ag12024hb387_00",
+  "adda_ab06012lb250_00",
+  "adda_ag12748ub385_00",
+  "adda_ab1224hb_y0",
+  "delta_electronics_pfb0824dhe_r00",
+  "delta_electronics_ffb1224she",
+  "delta_electronics_aub0812vhb_af00",
+  "delta_electronics_afb0612hh_ar00",
+  "delta_electronics_efb0512ha",
+  "delta_electronics_bfb0512h_r00",
+  "delta_electronics_ffb0824ehe",
+  "delta_electronics_bfb0712m_a",
+  "nidec_g85g_m_az",
+  "nidec_g10d12bs8az_5",
+  "nidec_g75g_m_zz",
+  "nidec_g60t_m_cbz",
+  "nidec_v12c12bs1m3_0",
+  "nidec_g80s12ms1az_5",
+  "nidec_f412r_05lb",
+  "nidec_u40g12ms6a5_5",
+  "nmb_08025ss_24m_a_d0",
+  "nmb_08015ss_24n_aa_00",
+  "nmb_05115gs_12m_aad_0",
+  "nmb_12537js_12n_ba_f0",
+  "nmb_2810kl_04w_b50_e00",
+  "nmb_08015ss_12l_aa_00",
+  "nmb_12032ga_24m_aa_00",
+  "nmb_09225va_12n_a_00",
+  "sanyo_denki_9s0912l4011",
+  "sanyo_denki_9ra1248a40011",
+  "sanyo_denki_9ra0824m40011",
+  "sanyo_denki_9ga0412p3g01",
+  "sanyo_denki_9lg0824p1h001",
+  "sanyo_denki_9wl1448l1001",
+  "sanyo_denki_9lg1224p1g001",
+  "sanyo_denki_9ra0912p4g0011",
+  "sunon_ha80251v4_1000u_a99",
+  "sunon_gf80252b5_000u_ae9",
+  "sunon_pf80381bx_1000u_a9h",
+  "sunon_gf80251b5_000u_ac9",
+  "sunon_mf50101v3_1000u_a99",
+  "sunon_mf50151v3_1b00u_a99",
+  "sunon_mf35101v3_1000u_a99",
+  "sunon_mf30151v3_1000u_a99",
+  "comair_rotron_gld24b3_e3",
+  "comair_rotron_jqd48k3e",
+  "comair_rotron_mdd48k1e2x_e3",
+  "comair_rotron_md28b5x",
+  "comair_rotron_sd48b1",
+  "comair_rotron_jq24b7",
+  "comair_rotron_wd24h3",
+  "comair_rotron_cr1806dc48v",
+  "ebm_papst_8312_nn",
+  "ebm_papst_514_f",
+  "ebm_papst_8412_ng",
+  "ebm_papst_6318_2_hp",
+  "ebm_papst_4314_m",
+  "ebm_papst_714_f",
+  "ebm_papst_2214_2_tdho",
+  "ebm_papst_8318_hl",
+  "micronel_c9225h24bplb2a_7",
+  "micronel_u65mn_024ks_5",
+  "micronel_d801p_012km_4",
+  "micronel_u85hl_024kh_5",
+  "micronel_r1238y24bplb2a_7",
+  "micronel_d801p_024km_4",
+  "micronel_c6025h24bplb2a_7",
+  "micronel_u65hn_024ks_6",
+  "noctua_nf_a12x25_pwm",
+  "noctua_nf_a14_industrialppc_2000",
+  "noctua_nf_f12_industrialppc_2000_ip67",
+  "noctua_nf_s12a_pwm",
+  "noctua_nf_a14_industrialppc_2000_ip67",
+  "noctua_nf_a12x25_ls_pwm",
+  "noctua_nf_a12x25_g2_ls_pwm",
+  "noctua_nf_a8_flx",
+  "orion_od8025_12mbxe",
+  "orion_od1238_24h3tb",
+  "orion_od2510_12mb",
+  "orion_od6020_12mb",
+  "orion_od1238_48mbvxe",
+  "orion_od8032_12hhbip",
+  "orion_odb600an_12hb",
+  "orion_od6038_12hbvxe",
+  "pelonis_d4015y12bplb1b_5",
+  "pelonis_d6038x12bplb1b_5",
+  "pelonis_p1751y48balb1b_7",
+  "pelonis_d4020z12bplb1b_5",
+  "pelonis_d7025l24bplp1b_7",
+  "pelonis_r7025y24bplp1b_7",
+  "pelonis_d6038l48bplb1b_5",
+  "pelonis_rbh1881b2",
+  "pelonis_aga184",
+  "pelonis_jg3_06070a24h_3b",
+  "pelonis_jh3_08142a24_3b",
+  "pelonis_jg3_06060a24l_3b",
+  "pelonis_jed_06042a12q",
+  "pelonis_je3_06042a24_3b",
+  "pelonis_jm3_04040a24_3b",
+  "pelonis_jh3_06042a24_3b",
+  "pelonis_jh3_06052a24_3b",
+  "pelonis_jfd_06060a12q",
+  "pelonis_jm3_05060a24_3b",
+  "pelonis_aga154u",
+  "pelonis_jg3_06570a24_3b",
+  "pelonis_jf3_4530x2a24_3b",
+  "pelonis_jm3_05042a24_3b",
+  "pelonis_pta9725h24b_a",
+  "pelonis_jf3_05052a24_3b",
+  "pelonis_jg3_06542a12_3b",
+  "pelonis_je3_05042a24_3b",
+  "pelonis_jg3_4536x2a24_3b",
+  "pelonis_jm3_04040a12_3b",
+  "same_sky_cbm_7525c_135_416",
+  "same_sky_cbm_9330b_240_507_20",
+  "same_sky_cfm_5010v_143_260",
+  "same_sky_cfm_4020v_060_210_20",
+  "same_sky_cfm_6015bf_050_345",
+  "same_sky_cfm_9232s_140_461",
+  "same_sky_cfm_4010b_050_195_20",
+  "same_sky_cfm_6020s_130_257_20",
+  "wakefield_db0402012m2b",
+  "wakefield_db0751512m2b",
+  "wakefield_db0551212l2b",
+  "wakefield_db0511512h2b",
+  "wakefield_db0402012l2b",
+  "wakefield_db0973312l2b",
+  "wakefield_db0602512j2b",
+  "wakefield_db0973312m2b"
+ ]
+}

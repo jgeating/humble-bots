@@ -1,0 +1,2364 @@
+{
+ "drop": "claude_n_fill-outer_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "requires": "common/pipeline.ingest must fold records with the same id (proposal 1, extrusions/reviews/20261215_process_notes.md); without it every record here builds a duplicate",
+ "searched": [
+  "Omar drawings PNM80xx/PNM90xx (omar-alluminio.it/images)",
+  "aircylindertube.com drawings A10 A11 A15 A25 and tables"
+ ],
+ "blocked": [],
+ "leads": [],
+ "coverage": [
+  {
+   "space": "pneumatic-tube-eu",
+   "queries": [
+    "fill: outer envelope of Omar serie 80/90 from each size's drawing"
+   ],
+   "pages_read": 15,
+   "new_records": 0,
+   "new_fields": 10,
+   "saturated": false,
+   "notes": "10 of 15 Omar MM envelopes + sections (unchecked, no Omar kg/m). 5 left null: ear shape not fixed by the drawing."
+  },
+  {
+   "space": "pneumatic-tube-cn",
+   "queries": [
+    "fill: Autoair SI6431/SU6430/MMB envelope S, SAU width A"
+   ],
+   "pages_read": 6,
+   "new_records": 0,
+   "new_fields": 21,
+   "saturated": false,
+   "notes": "21 envelope fills from published S / A; 6430 Stripe (L along a diagonal) and ADVU (A printed '6o') left null."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM8020",
+   "name": "Serie 80 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 20",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_tradtap_pnm8020",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM8020.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE80.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 20.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM8020 prints barrel OD 23 (the top dimension, read in the earlier drop as not the envelope), pitch 22, ear width 7.4, hole 3.5; envelope = B + C = 29.4 with the ear ends drawn concentric with the holes.",
+   "outer_w_mm": 29.4,
+   "outer_h_mm": 29.4,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM8020.jpg",
+     "file": "PNM8020.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      10.315646,
+      5.083056
+     ],
+     [
+      13.616295,
+      8.383705,
+      1.0
+     ],
+     [
+      8.383705,
+      13.616295
+     ],
+     [
+      5.083056,
+      10.315646,
+      0.233000462
+     ],
+     [
+      -5.083056,
+      10.315646
+     ],
+     [
+      -8.383705,
+      13.616295,
+      1.0
+     ],
+     [
+      -13.616295,
+      8.383705
+     ],
+     [
+      -10.315646,
+      5.083056,
+      0.233000462
+     ],
+     [
+      -10.315646,
+      -5.083056
+     ],
+     [
+      -13.616295,
+      -8.383705,
+      1.0
+     ],
+     [
+      -8.383705,
+      -13.616295
+     ],
+     [
+      -5.083056,
+      -10.315646,
+      0.233000462
+     ],
+     [
+      5.083056,
+      -10.315646
+     ],
+     [
+      8.383705,
+      -13.616295,
+      1.0
+     ],
+     [
+      13.616295,
+      -8.383705
+     ],
+     [
+      10.315646,
+      -5.083056,
+      0.233000462
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       20
+      ]
+     },
+     {
+      "circle": [
+       11.0,
+       11.0,
+       3.5
+      ]
+     },
+     {
+      "circle": [
+       -11.0,
+       11.0,
+       3.5
+      ]
+     },
+     {
+      "circle": [
+       -11.0,
+       -11.0,
+       3.5
+      ]
+     },
+     {
+      "circle": [
+       11.0,
+       -11.0,
+       3.5
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM8020: bore 20, barrel OD 23, hole pitch 22 x 22, ear width 7.4, hole 3.5. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM8025",
+   "name": "Serie 80 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 25",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_tradtap_pnm8025",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM8025.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE80.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 25.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM8025 prints barrel OD 28 (the top dimension, read in the earlier drop as not the envelope), pitch 24.5, ear width 8, hole 4.6; envelope = B + C = 32.5 with the ear ends drawn concentric with the holes.",
+   "outer_w_mm": 32.5,
+   "outer_h_mm": 32.5,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM8025.jpg",
+     "file": "PNM8025.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      12.31526,
+      6.658406
+     ],
+     [
+      15.078427,
+      9.421573,
+      1.0
+     ],
+     [
+      9.421573,
+      15.078427
+     ],
+     [
+      6.658406,
+      12.31526,
+      0.253024512
+     ],
+     [
+      -6.658406,
+      12.31526
+     ],
+     [
+      -9.421573,
+      15.078427,
+      1.0
+     ],
+     [
+      -15.078427,
+      9.421573
+     ],
+     [
+      -12.31526,
+      6.658406,
+      0.253024512
+     ],
+     [
+      -12.31526,
+      -6.658406
+     ],
+     [
+      -15.078427,
+      -9.421573,
+      1.0
+     ],
+     [
+      -9.421573,
+      -15.078427
+     ],
+     [
+      -6.658406,
+      -12.31526,
+      0.253024512
+     ],
+     [
+      6.658406,
+      -12.31526
+     ],
+     [
+      9.421573,
+      -15.078427,
+      1.0
+     ],
+     [
+      15.078427,
+      -9.421573
+     ],
+     [
+      12.31526,
+      -6.658406,
+      0.253024512
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       25
+      ]
+     },
+     {
+      "circle": [
+       12.25,
+       12.25,
+       4.6
+      ]
+     },
+     {
+      "circle": [
+       -12.25,
+       12.25,
+       4.6
+      ]
+     },
+     {
+      "circle": [
+       -12.25,
+       -12.25,
+       4.6
+      ]
+     },
+     {
+      "circle": [
+       12.25,
+       -12.25,
+       4.6
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM8025: bore 25, barrel OD 28, hole pitch 24.5 x 24.5, ear width 8, hole 4.6. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM8032",
+   "name": "Serie 80 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 32",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_tradtap_pnm8032",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM8032.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE80.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 32.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM8032 prints barrel OD 36 (the top dimension, read in the earlier drop as not the envelope), pitch 32.5, ear width 10, hole 5.35; envelope = B + C = 42.5 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 42.5 and 1.32 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 42.5,
+   "outer_h_mm": 42.5,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM8032.jpg",
+     "file": "PNM8032.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      15.762553,
+      8.691485
+     ],
+     [
+      19.785534,
+      12.714466,
+      1.0
+     ],
+     [
+      12.714466,
+      19.785534
+     ],
+     [
+      8.691485,
+      15.762553,
+      0.257429742
+     ],
+     [
+      -8.691485,
+      15.762553
+     ],
+     [
+      -12.714466,
+      19.785534,
+      1.0
+     ],
+     [
+      -19.785534,
+      12.714466
+     ],
+     [
+      -15.762553,
+      8.691485,
+      0.257429742
+     ],
+     [
+      -15.762553,
+      -8.691485
+     ],
+     [
+      -19.785534,
+      -12.714466,
+      1.0
+     ],
+     [
+      -12.714466,
+      -19.785534
+     ],
+     [
+      -8.691485,
+      -15.762553,
+      0.257429742
+     ],
+     [
+      8.691485,
+      -15.762553
+     ],
+     [
+      12.714466,
+      -19.785534,
+      1.0
+     ],
+     [
+      19.785534,
+      -12.714466
+     ],
+     [
+      15.762553,
+      -8.691485,
+      0.257429742
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       32
+      ]
+     },
+     {
+      "circle": [
+       16.25,
+       16.25,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       -16.25,
+       16.25,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       -16.25,
+       -16.25,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       16.25,
+       -16.25,
+       5.35
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM8032: bore 32, barrel OD 36, hole pitch 32.5 x 32.5, ear width 10, hole 5.35. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM8040",
+   "name": "Serie 80 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 40",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_tradtap_pnm8040",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM8040.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE80.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 40.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM8040 prints barrel OD 45 (the top dimension, read in the earlier drop as not the envelope), pitch 38, ear width 10, hole 5.35; envelope = B + C = 48 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 48 and 1.58 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 48,
+   "outer_h_mm": 48,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM8040.jpg",
+     "file": "PNM8040.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      19.047626,
+      11.976558
+     ],
+     [
+      22.535534,
+      15.464466,
+      1.0
+     ],
+     [
+      15.464466,
+      22.535534
+     ],
+     [
+      11.976558,
+      19.047626,
+      0.288260951
+     ],
+     [
+      -11.976558,
+      19.047626
+     ],
+     [
+      -15.464466,
+      22.535534,
+      1.0
+     ],
+     [
+      -22.535534,
+      15.464466
+     ],
+     [
+      -19.047626,
+      11.976558,
+      0.288260951
+     ],
+     [
+      -19.047626,
+      -11.976558
+     ],
+     [
+      -22.535534,
+      -15.464466,
+      1.0
+     ],
+     [
+      -15.464466,
+      -22.535534
+     ],
+     [
+      -11.976558,
+      -19.047626,
+      0.288260951
+     ],
+     [
+      11.976558,
+      -19.047626
+     ],
+     [
+      15.464466,
+      -22.535534,
+      1.0
+     ],
+     [
+      22.535534,
+      -15.464466
+     ],
+     [
+      19.047626,
+      -11.976558,
+      0.288260951
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       40
+      ]
+     },
+     {
+      "circle": [
+       19.0,
+       19.0,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       -19.0,
+       19.0,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       -19.0,
+       -19.0,
+       5.35
+      ]
+     },
+     {
+      "circle": [
+       19.0,
+       -19.0,
+       5.35
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM8040: bore 40, barrel OD 45, hole pitch 38 x 38, ear width 10, hole 5.35. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM8050",
+   "name": "Serie 80 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 50",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_tradtap_pnm8050",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM8050.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE80.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 50.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM8050 prints barrel OD 55 (the top dimension, read in the earlier drop as not the envelope), pitch 46.5, ear width 12, hole 6.65; envelope = B + C = 58.5 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 58.5 and 2.08 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 58.5,
+   "outer_h_mm": 58.5,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM8050.jpg",
+     "file": "PNM8050.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      23.2196,
+      14.734319
+     ],
+     [
+      27.492641,
+      19.007359,
+      1.0
+     ],
+     [
+      19.007359,
+      27.492641
+     ],
+     [
+      14.734319,
+      23.2196,
+      0.290505424
+     ],
+     [
+      -14.734319,
+      23.2196
+     ],
+     [
+      -19.007359,
+      27.492641,
+      1.0
+     ],
+     [
+      -27.492641,
+      19.007359
+     ],
+     [
+      -23.2196,
+      14.734319,
+      0.290505424
+     ],
+     [
+      -23.2196,
+      -14.734319
+     ],
+     [
+      -27.492641,
+      -19.007359,
+      1.0
+     ],
+     [
+      -19.007359,
+      -27.492641
+     ],
+     [
+      -14.734319,
+      -23.2196,
+      0.290505424
+     ],
+     [
+      14.734319,
+      -23.2196
+     ],
+     [
+      19.007359,
+      -27.492641,
+      1.0
+     ],
+     [
+      27.492641,
+      -19.007359
+     ],
+     [
+      23.2196,
+      -14.734319,
+      0.290505424
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       50
+      ]
+     },
+     {
+      "circle": [
+       23.25,
+       23.25,
+       6.65
+      ]
+     },
+     {
+      "circle": [
+       -23.25,
+       23.25,
+       6.65
+      ]
+     },
+     {
+      "circle": [
+       -23.25,
+       -23.25,
+       6.65
+      ]
+     },
+     {
+      "circle": [
+       23.25,
+       -23.25,
+       6.65
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM8050: bore 50, barrel OD 55, hole pitch 46.5 x 46.5, ear width 12, hole 6.65. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM9032",
+   "name": "Serie 90 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 32",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_rolltap_pnm9032",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM9032.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE90.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 32.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM9032 prints barrel OD 36 (the top dimension, read in the earlier drop as not the envelope), pitch 32.5, ear width 10.4, hole 5.4; envelope = B + C = 42.9 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 42.9 and 1.38 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 42.9,
+   "outer_h_mm": 42.9,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM9032.jpg",
+     "file": "PNM9032.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      15.862192,
+      8.508282
+     ],
+     [
+      19.926955,
+      12.573045,
+      1.0
+     ],
+     [
+      12.573045,
+      19.926955
+     ],
+     [
+      8.508282,
+      15.862192,
+      0.251261987
+     ],
+     [
+      -8.508282,
+      15.862192
+     ],
+     [
+      -12.573045,
+      19.926955,
+      1.0
+     ],
+     [
+      -19.926955,
+      12.573045
+     ],
+     [
+      -15.862192,
+      8.508282,
+      0.251261987
+     ],
+     [
+      -15.862192,
+      -8.508282
+     ],
+     [
+      -19.926955,
+      -12.573045,
+      1.0
+     ],
+     [
+      -12.573045,
+      -19.926955
+     ],
+     [
+      -8.508282,
+      -15.862192,
+      0.251261987
+     ],
+     [
+      8.508282,
+      -15.862192
+     ],
+     [
+      12.573045,
+      -19.926955,
+      1.0
+     ],
+     [
+      19.926955,
+      -12.573045
+     ],
+     [
+      15.862192,
+      -8.508282,
+      0.251261987
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       32
+      ]
+     },
+     {
+      "circle": [
+       16.25,
+       16.25,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       -16.25,
+       16.25,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       -16.25,
+       -16.25,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       16.25,
+       -16.25,
+       5.4
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM9032: bore 32, barrel OD 36, hole pitch 32.5 x 32.5, ear width 10.4, hole 5.4. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM9040",
+   "name": "Serie 90 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 40",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_rolltap_pnm9040",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM9040.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE90.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 40.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM9040 prints barrel OD 45 (the top dimension, read in the earlier drop as not the envelope), pitch 38, ear width 10.4, hole 5.4; envelope = B + C = 48.4 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 48.4 and 1.63 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 48.4,
+   "outer_h_mm": 48.4,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM9040.jpg",
+     "file": "PNM9040.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      19.156135,
+      11.802224
+     ],
+     [
+      22.676955,
+      15.323045,
+      1.0
+     ],
+     [
+      15.323045,
+      22.676955
+     ],
+     [
+      11.802224,
+      19.156135,
+      0.283324998
+     ],
+     [
+      -11.802224,
+      19.156135
+     ],
+     [
+      -15.323045,
+      22.676955,
+      1.0
+     ],
+     [
+      -22.676955,
+      15.323045
+     ],
+     [
+      -19.156135,
+      11.802224,
+      0.283324998
+     ],
+     [
+      -19.156135,
+      -11.802224
+     ],
+     [
+      -22.676955,
+      -15.323045,
+      1.0
+     ],
+     [
+      -15.323045,
+      -22.676955
+     ],
+     [
+      -11.802224,
+      -19.156135,
+      0.283324998
+     ],
+     [
+      11.802224,
+      -19.156135
+     ],
+     [
+      15.323045,
+      -22.676955,
+      1.0
+     ],
+     [
+      22.676955,
+      -15.323045
+     ],
+     [
+      19.156135,
+      -11.802224,
+      0.283324998
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       40
+      ]
+     },
+     {
+      "circle": [
+       19.0,
+       19.0,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       -19.0,
+       19.0,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       -19.0,
+       -19.0,
+       5.4
+      ]
+     },
+     {
+      "circle": [
+       19.0,
+       -19.0,
+       5.4
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM9040: bore 40, barrel OD 45, hole pitch 38 x 38, ear width 10.4, hole 5.4. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM9050",
+   "name": "Serie 90 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 50",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_rolltap_pnm9050",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM9050.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE90.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 50.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM9050 prints barrel OD 55 (the top dimension, read in the earlier drop as not the envelope), pitch 46.5, ear width 13.5, hole 7.4; envelope = B + C = 60.0 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 60.0 and 2.25 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 60.0,
+   "outer_h_mm": 60.0,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM9050.jpg",
+     "file": "PNM9050.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      23.623534,
+      14.077593
+     ],
+     [
+      28.022971,
+      18.477029,
+      1.0
+     ],
+     [
+      18.477029,
+      28.022971
+     ],
+     [
+      14.077593,
+      23.623534,
+      0.275364234
+     ],
+     [
+      -14.077593,
+      23.623534
+     ],
+     [
+      -18.477029,
+      28.022971,
+      1.0
+     ],
+     [
+      -28.022971,
+      18.477029
+     ],
+     [
+      -23.623534,
+      14.077593,
+      0.275364234
+     ],
+     [
+      -23.623534,
+      -14.077593
+     ],
+     [
+      -28.022971,
+      -18.477029,
+      1.0
+     ],
+     [
+      -18.477029,
+      -28.022971
+     ],
+     [
+      -14.077593,
+      -23.623534,
+      0.275364234
+     ],
+     [
+      14.077593,
+      -23.623534
+     ],
+     [
+      18.477029,
+      -28.022971,
+      1.0
+     ],
+     [
+      28.022971,
+      -18.477029
+     ],
+     [
+      23.623534,
+      -14.077593,
+      0.275364234
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       50
+      ]
+     },
+     {
+      "circle": [
+       23.25,
+       23.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       -23.25,
+       23.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       -23.25,
+       -23.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       23.25,
+       -23.25,
+       7.4
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM9050: bore 50, barrel OD 55, hole pitch 46.5 x 46.5, ear width 13.5, hole 7.4. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM9063",
+   "name": "Serie 90 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 63",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_rolltap_pnm9063",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM9063.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE90.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 63.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM9063 prints barrel OD 68 (the top dimension, read in the earlier drop as not the envelope), pitch 56.5, ear width 13.5, hole 7.4; envelope = B + C = 70.0 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 70.0 and 2.6 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 70.0,
+   "outer_h_mm": 70.0,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM9063.jpg",
+     "file": "PNM9063.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      28.336051,
+      18.790109
+     ],
+     [
+      33.022971,
+      23.477029,
+      1.0
+     ],
+     [
+      23.477029,
+      33.022971
+     ],
+     [
+      18.790109,
+      28.336051,
+      0.301432464
+     ],
+     [
+      -18.790109,
+      28.336051
+     ],
+     [
+      -23.477029,
+      33.022971,
+      1.0
+     ],
+     [
+      -33.022971,
+      23.477029
+     ],
+     [
+      -28.336051,
+      18.790109,
+      0.301432464
+     ],
+     [
+      -28.336051,
+      -18.790109
+     ],
+     [
+      -33.022971,
+      -23.477029,
+      1.0
+     ],
+     [
+      -23.477029,
+      -33.022971
+     ],
+     [
+      -18.790109,
+      -28.336051,
+      0.301432464
+     ],
+     [
+      18.790109,
+      -28.336051
+     ],
+     [
+      23.477029,
+      -33.022971,
+      1.0
+     ],
+     [
+      33.022971,
+      -23.477029
+     ],
+     [
+      28.336051,
+      -18.790109,
+      0.301432464
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       63
+      ]
+     },
+     {
+      "circle": [
+       28.25,
+       28.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       -28.25,
+       28.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       -28.25,
+       -28.25,
+       7.4
+      ]
+     },
+     {
+      "circle": [
+       28.25,
+       -28.25,
+       7.4
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM9063: bore 63, barrel OD 68, hole pitch 56.5 x 56.5, ear width 13.5, hole 7.4. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Omar srl",
+   "maker": null,
+   "part_number": "PNM9080",
+   "name": "Serie 90 calibrated cylinder tube (mickey-mouse, 4 corner ears), bore 80",
+   "country": "IT",
+   "kind": "cylinder_barrel",
+   "id": "omar_rolltap_pnm9080",
+   "sources": [
+    {
+     "url": "https://www.omar-alluminio.it/images/PNM9080.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.omar-alluminio.it/pneumatica_cilindriSERIE90.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 80.0,
+   "flags": [
+    "derived:outer_w_mm=B+C (ear envelope, ears on the diagonals; the drawing dimensions pitch B and ear width C, not the envelope)",
+    "section_assumption:ear_semicircle_centred_on_hole_no_root_fillets",
+    "no_published_mass:section_unchecked"
+   ],
+   "notes": "Envelope fill: Omar's drawing PNM9080 prints barrel OD 86 (the top dimension, read in the earlier drop as not the envelope), pitch 72, ear width 15, hole 9.25; envelope = B + C = 87 with the ear ends drawn concentric with the holes. INOMETA's MM table prints the same B, C, hole and OD for this bore with envelope A = 87 and 3.66 kg/m (a different maker; not used to check this record).",
+   "outer_w_mm": 87,
+   "outer_h_mm": 87,
+   "seller_role": "maker",
+   "vendor_id": "omar-srl",
+   "section": {
+    "basis": "maker_dimensioned_drawing",
+    "source": {
+     "url": "https://www.omar-alluminio.it/images/PNM9080.jpg",
+     "file": "PNM9080.jpg",
+     "accessed": "2026-12-15"
+    },
+    "by": "claude",
+    "checked_by": null,
+    "outer": [
+     [
+      35.242823,
+      24.636222
+     ],
+     [
+      41.303301,
+      30.696699,
+      1.0
+     ],
+     [
+      30.696699,
+      41.303301
+     ],
+     [
+      24.636222,
+      35.242823,
+      0.31486877
+     ],
+     [
+      -24.636222,
+      35.242823
+     ],
+     [
+      -30.696699,
+      41.303301,
+      1.0
+     ],
+     [
+      -41.303301,
+      30.696699
+     ],
+     [
+      -35.242823,
+      24.636222,
+      0.31486877
+     ],
+     [
+      -35.242823,
+      -24.636222
+     ],
+     [
+      -41.303301,
+      -30.696699,
+      1.0
+     ],
+     [
+      -30.696699,
+      -41.303301
+     ],
+     [
+      -24.636222,
+      -35.242823,
+      0.31486877
+     ],
+     [
+      24.636222,
+      -35.242823
+     ],
+     [
+      30.696699,
+      -41.303301,
+      1.0
+     ],
+     [
+      41.303301,
+      -30.696699
+     ],
+     [
+      35.242823,
+      -24.636222,
+      0.31486877
+     ]
+    ],
+    "holes": [
+     {
+      "circle": [
+       0,
+       0,
+       80
+      ]
+     },
+     {
+      "circle": [
+       36.0,
+       36.0,
+       9.25
+      ]
+     },
+     {
+      "circle": [
+       -36.0,
+       36.0,
+       9.25
+      ]
+     },
+     {
+      "circle": [
+       -36.0,
+       -36.0,
+       9.25
+      ]
+     },
+     {
+      "circle": [
+       36.0,
+       -36.0,
+       9.25
+      ]
+     }
+    ],
+    "notes": "From Omar's dimensioned drawing PNM9080: bore 80, barrel OD 86, hole pitch 72 x 72, ear width 15, hole 9.25. Ears drawn as lugs of width C on the diagonals with a semicircular end concentric with the hole; root fillets not dimensioned, left sharp."
+   }
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "MMB d125",
+   "name": "Mickey Mouse-B large-bore cylinder tube (slotted lugs), bore 125",
+   "country": "CN",
+   "kind": "tie_rod_profile",
+   "id": "fangyuan_mmb_125",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A15.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 125.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 180 x 180 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A15.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 180.0,
+   "outer_h_mm": 180.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "MMB d160",
+   "name": "Mickey Mouse-B large-bore cylinder tube (slotted lugs), bore 160",
+   "country": "CN",
+   "kind": "tie_rod_profile",
+   "id": "fangyuan_mmb_160",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A15.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 160.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 232 x 232 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A15.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 232.0,
+   "outer_h_mm": 232.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "MMB d200",
+   "name": "Mickey Mouse-B large-bore cylinder tube (slotted lugs), bore 200",
+   "country": "CN",
+   "kind": "tie_rod_profile",
+   "id": "fangyuan_mmb_200",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A15.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 200.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 291 x 291 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A15.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 291.0,
+   "outer_h_mm": 291.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d100",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_100",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 105.4,
+   "bore_mm": 100.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 105.4 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 105.4
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d32",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_32",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 46.5,
+   "bore_mm": 32.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 46.5 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 46.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d40",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_40",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 52.5,
+   "bore_mm": 40.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 52.5 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 52.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d50",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_50",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 61,
+   "bore_mm": 50.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 61 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 61
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d63",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_63",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 72.5,
+   "bore_mm": 63.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 72.5 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 72.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SAU d80",
+   "name": "SAU profile cylinder tube (round barrel, 4 corner lugs), bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_sau_80",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/sau-series-aluminum-profile-pneumatic-cylinder-tube-aluminum-extruded-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A25.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "outer_h_mm": 0,
+    "bore_mm": 0,
+    "outer_w_mm": 0
+   },
+   "outer_h_mm": 88,
+   "bore_mm": 80.0,
+   "flags": [
+    "from_drawing:outer_w_mm=A (drawing A25 is 4-fold symmetric about the bore: four identical corner lugs, so the width over the lugs equals the published height A)"
+   ],
+   "notes": "Envelope fill: table A 88 is the height over the corner lugs on drawing A25; the section is symmetric, so width = A.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 88
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d100",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_100",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 100.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 145 x 145 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 145.0,
+   "outer_h_mm": 145.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d32",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_32",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 32.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 56.5 x 56.5 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 56.5,
+   "outer_h_mm": 56.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d40",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_40",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 40.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 64 x 64 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 64.0,
+   "outer_h_mm": 64.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d50",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_50",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 50.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 78.5 x 78.5 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 78.5,
+   "outer_h_mm": 78.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d63",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_63",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 63.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 94 x 94 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 94.0,
+   "outer_h_mm": 94.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SI6431 d80",
+   "name": "SI ISO 6431 mickey-mouse cylinder tube, bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_si6431_80",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A10.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 80.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 118 x 118 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A10.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 118.0,
+   "outer_h_mm": 118.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d100",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 100",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_100",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 100.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 135 x 135 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 135.0,
+   "outer_h_mm": 135.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d32",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 32",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_32",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 32.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 56.5 x 56.5 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 56.5,
+   "outer_h_mm": 56.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d40",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 40",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_40",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 40.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 64 x 64 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 64.0,
+   "outer_h_mm": 64.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d50",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 50",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_50",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 50.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 78.5 x 78.5 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 78.5,
+   "outer_h_mm": 78.5
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d63",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 63",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_63",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 63.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 91 x 91 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 91.0,
+   "outer_h_mm": 91.0
+  },
+  {
+   "supplier": "Yueqing Fangyuan Pneumatic Component Co., Ltd. (Autoair)",
+   "maker": "Yueqing Fangyuan Pneumatic Component Co., Ltd.",
+   "part_number": "SU6430 d80",
+   "name": "SU ISO 6430 mickey-mouse cylinder tube, bore 80",
+   "country": "CN",
+   "kind": "cylinder_barrel",
+   "id": "fangyuan_su6430_80",
+   "sources": [
+    {
+     "url": "https://www.aircylindertube.com/mickey-mouse-pneumatic-cylinder-tube-product/",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.aircylindertube.com/uploads/A11.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "outer_w_mm": 0,
+    "outer_h_mm": 0
+   },
+   "bore_mm": 80.0,
+   "flags": [
+    "outer_is_ear_envelope_ears_on_axes:S (the series drawing puts the lugs at 0/90/180/270 deg and dimensions S as the overall height and width; with the lugs on the diagonals the envelope would be smaller)"
+   ],
+   "notes": "Envelope fill: table S 117 x 117 is the overall extent over the lugs in the drawn orientation (lugs on the axes, drawing A11.jpg), the same convention as HTS 't2' and Yee Young 'A'. The earlier drop left it null as a diagonal measure; it is the bounding box as drawn.",
+   "seller_role": "maker",
+   "vendor_id": "yueqing-fangyuan-pneumatic-component-co-ltd",
+   "outer_w_mm": 117.0,
+   "outer_h_mm": 117.0
+  }
+ ]
+}

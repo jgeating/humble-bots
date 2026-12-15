@@ -21,7 +21,7 @@ Out: open T-slot / 80/20-style profiles (keep a borderline closed-face slotted t
   "country": "DE",
   "kind": "cylinder_barrel",                 // cylinder_barrel | tie_rod_profile | corner_hole_structural | other
   "standard": "ISO 15552",                   // or null
-  "outer_w_mm": 52, "outer_h_mm": 52,        // outer envelope (square: both equal)
+  "outer_w_mm": 52, "outer_h_mm": 52,        // outer envelope (square: both equal); lugged barrels: A, across the lugs on the diagonals (2026-12-15)
   "bore_mm": 40, "bore_shape": "round",      // main longitudinal bore (cylinder barrels) or null; round | rect | other
   "inner_w_mm": null, "inner_h_mm": null,    // rectangular inner cavity, when that is the main hollow
   "wall_mm": 3.0,                            // thinnest published wall; say where in notes
@@ -57,26 +57,38 @@ smallest stock length, normalised per metre in `price_usd_m`, with the listed pr
 `price_orig` / `price_currency_orig` and `price_unit` (`per_m`, `per_piece_<L>mm`). FX: CNY ÷ 7.2, EUR × 1.08,
 GBP × 1.27, JPY ÷ 150, INR ÷ 84 unless the drop says otherwise.
 
-## Exact sections only (owner rule, 2026-12-13)
+## Envelope convention (library agent, 2026-12-15, from the spot check)
 
-Josh: "only draw exact profiles. Nothing approximate or made up." A section is drawn, and area, mass and stiffness
-computed, only from a `section` block that passes `section.gate()`; nothing is idealised, traced from a photo or
-estimated. With no such block a record plots on its published dimensions only.
+For barrels with corner lugs ("mickey-mouse"), `outer_w_mm` is **A**: the envelope with the lugs on the diagonals, the
+number that says whether the barrel fits inside the ISO head. Makers that print **S** (lugs on the axes, drawing turned
+45°) give `S` in notes and A = S − T(√2 − 1) filed with flag `envelope_from_S`. For profiles that are not 4-fold
+symmetric, `outer_w_mm` is the width and `outer_h_mm` the height over any top lugs or flats, as drawn.
+
+## Sections (owner 2026-12-15, replaces the 2026-12-13 "exact sections only" rule)
+
+The cross section is the core of this library; wall thickness is dropped as a target (file it only when published).
+
+| Level | Needs |
+|---|---|
+| L1 | `outer_w_mm` and the maker's section image (`drawing` or `images`) |
+| L2 | a vector outline in `section`: the maker's CAD, else traced from the maker's datasheet drawing. The builder computes area, kg/m and stiffness from it |
 
 ```jsonc
 "section": {
-  "basis": "maker_cad",               // or "maker_dimensioned_drawing": every coordinate read off a fully dimensioned maker drawing
+  "basis": "maker_cad",          // maker's DXF/STEP; or "maker_dimensioned_drawing" (every coordinate read off a dimensioned drawing);
+                                 // or "traced_drawing" (outline traced from the maker's drawing, scaled to the published outer size)
   "source": {"url": "...", "file": "DNC-50_profile.dxf", "accessed": "2026-12-13"},
-  "by": "gemini", "checked_by": "chatgpt",   // transcribed by one agent, re-derived from the same source by another
+  "by": "claude", "checked_by": null,        // who transcribed it; a different agent that re-derived it, if any
   "outer": [[x, y], [x, y, bulge], ...],     // mm, closed loop; bulge = tan(arc angle / 4) of the segment starting there (DXF convention)
   "holes": [[[x, y], ...], {"circle": [cx, cy, d]}]
 }
 ```
 
-The gate refuses any other basis, a missing source URL, a missing or self check, and an outer loop whose extent
-differs from `outer_w_mm` x `outer_h_mm` by more than 0.05 mm. A published area, mass or Ix is checked against
-the exact section (`check:<field>` beyond 10 %). A supplier drawing with no transcription goes in `drawing` and is
-linked, not drawn.
+`section.gate()` refuses any other basis, a missing source URL or transcriber, and an outer loop whose extent differs
+from `outer_w_mm` x `outer_h_mm` by more than 0.05 mm. A section counts as **checked** when a second agent re-derived
+it, or its computed kg/m is within 3 % of the maker's published `mass_kg_m` (`section.checked`). Unchecked sections
+are drawn and plotted, ringed red. A published area, mass or Ix more than 10 % from the section is flagged
+`check:<field>`. The raw drawing or CAD file stays in the private repository under Git LFS; only the outline lands here.
 
 ## Derived (computed by `build_extrusions.py`, never entered)
 

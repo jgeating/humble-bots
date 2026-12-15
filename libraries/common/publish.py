@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 LIBS = Path(__file__).resolve().parents[1]  # libraries/
-BUILDERS = {"actuators": "actuators/build_actuators.py", "arms": "arms/build_arms.py",
-            "extrusions": "extrusions/build_extrusions.py"}
+BUILDERS = {"actuators": "actuators/build_actuators.py", "motors": "motors/build_motors.py",
+            "arms": "arms/build_arms.py", "extrusions": "extrusions/build_extrusions.py", "fans": "fans/build_fans.py"}
 
 
 def main(argv):

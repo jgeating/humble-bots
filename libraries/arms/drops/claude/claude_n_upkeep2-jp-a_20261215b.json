@@ -1,0 +1,2225 @@
+{
+ "drop": "claude_n_upkeep2-jp-a_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "nachirobotics.com product pages (56) + linked spec PDFs/brochures (51)",
+  "nachirobotics.com wp-sitemap (product list)",
+  "nachi-fujikoshi.co.jp robots.txt, sitemap.xml, /product/rob/rob-01..09 lists, 8 series pages, 10 catalogue PDFs",
+  "kawasakirobotics.com product pages (all 403)",
+  "kawasakirobotics.cn (robots.txt only)",
+  "robotics.kawasaki.com (timeout)"
+ ],
+ "blocked": [
+  "https://kawasakirobotics.com/products-robots/*: 403 CloudFront 'Request blocked' on every product page this run (a single pg.py read of /ba006n/ returned 200 just before); host stopped",
+  "http://robotics.kawasaki.com/: connection timeout",
+  "https://kawasakirobotics.cn/products-robots/: not tried (same-maker mirror of a blocking host; left alone)"
+ ],
+ "leads": [
+  {
+   "name": "Kawasaki CL103N/105N/108N/110N, MC004N, BA006L/N, BA013L/N, RS013N, KJ264, KJ314, RS025N/S, BXP110L/S, BXP135X, BTP210L, BXP210L, CP300L, MXP410X, MXP710L",
+   "url": "https://kawasakirobotics.com/products-robots/",
+   "why_not_ingested": "repeatability/mass/dof are in each page's Specifications PDF; kawasakirobotics.com returned CloudFront 403 for all pages this run"
+  },
+  {
+   "name": "Kawasaki RS010N (search-summary record)",
+   "url": "https://kawasakirobotics.com/products-robots/rs010n/",
+   "why_not_ingested": "real page not readable (403); no image"
+  },
+  {
+   "name": "Nachi SRA100HS",
+   "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA100HS-SRA100HB.pdf",
+   "why_not_ingested": "new model: 6 axes, 100 kg, ±0.1 mm, 690 kg, but reach is only on the drawing"
+  },
+  {
+   "name": "Nachi ST210TP-01",
+   "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7417-2.pdf",
+   "why_not_ingested": "new model (press transfer, 7 axes, 80 kg, ±0.3 mm, 1,650 kg); no published reach"
+  },
+  {
+   "name": "Nachi MK200-11",
+   "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7207_MK200.pdf",
+   "why_not_ingested": "new model (6 DOF, 200 kg, ±0.06 mm, 1,005 kg); reach only on drawing"
+  },
+  {
+   "name": "Nachi ST133CF/166CF/210CF-01",
+   "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7912-3_ST133CF_166CF_210CF-01.pdf",
+   "why_not_ingested": "glass-substrate clean robots; no published reach in text, mass columns ambiguous"
+  },
+  {
+   "name": "Nachi MC700-01, MC10L-01, MC12S-01",
+   "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC-400L-600-700-StandardSpecification.pdf",
+   "why_not_ingested": "in 2018 US spec sheets but not on current US or JP lineups; not added"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-jp-kr-tw",
+   "queries": [
+    "nachirobotics.com product pages + spec PDFs",
+    "nachi-fujikoshi.co.jp robot lineup + catalogues",
+    "kawasakirobotics.com (blocked)"
+   ],
+   "pages_read": 142,
+   "new_records": 13,
+   "new_fields": 116,
+   "saturated": false,
+   "notes": "Nachi: every worklist record filled from maker PDFs; JP lineup diffed against registry. Kawasaki: blocked; 23 of 25 worklist records left."
+  }
+ ],
+ "records": [
+  {
+   "id": "nachi_cmz05",
+   "vendor": "Nachi",
+   "name": "CMZ05",
+   "category": "cobot",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/cmz05/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/CMZ05.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "CMZ05 brochure spec table: Axis 6, position repeatability ±0.020 mm."
+  },
+  {
+   "id": "nachi_cmz12",
+   "vendor": "Nachi",
+   "name": "CMZ12",
+   "category": "cobot",
+   "repeatability_mm": 0.025,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/cmz12/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2025/03/CMZ12-eng-0802-2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "CMZ12 brochure spec table: Axis 6, ±0.025 mm."
+  },
+  {
+   "id": "nachi_ez03",
+   "vendor": "Nachi",
+   "name": "EZ03",
+   "category": "industrial",
+   "repeatability_mm": 0.014,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ez03-2/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-EZ0302-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "EZ03 standard spec: 4-axis version ±0.014 mm (6-axis wrist option is ±0.02 mm)."
+  },
+  {
+   "id": "nachi_lp130f",
+   "vendor": "Nachi",
+   "name": "LP130F",
+   "category": "industrial",
+   "repeatability_mm": 0.3,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/lp130f/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/LP130-LP180_7414-4-brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Page LP130F links the LP130/180/210-01 brochure; repeatability column LP130 ±0.3 mm (LP180/LP210 share ±0.4 mm). Number of axes 4 (2023 LP brochure)."
+  },
+  {
+   "id": "nachi_lp180",
+   "vendor": "Nachi",
+   "name": "LP180",
+   "category": "industrial",
+   "repeatability_mm": 0.4,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/lp180/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/LP130-180-210.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "LP brochure 2023: Number of axes 4; repeatability ±0.3 (LP130) / ±0.4 mm merged across LP180 and LP210 (column read by x-position; 2017 LP spec agrees)."
+  },
+  {
+   "id": "nachi_lp210",
+   "vendor": "Nachi",
+   "name": "LP210",
+   "category": "industrial",
+   "repeatability_mm": 0.4,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/lp210/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/LP130-180-210.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "LP brochure 2023: Number of axes 4; ±0.4 mm merged cell over LP180/LP210 (x-position; 2017 spec agrees)."
+  },
+  {
+   "id": "nachi_mc1000dl",
+   "vendor": "Nachi",
+   "name": "MC1000DL",
+   "category": "industrial",
+   "repeatability_mm": 0.3,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc1000dl/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/MC1000DL-Brochure-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC1000DL brochure spec: Axis 6, ±0.3 mm."
+  },
+  {
+   "id": "nachi_mc20",
+   "vendor": "Nachi",
+   "name": "MC20",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc20/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC-20-10L-12S-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC20/MC10L/MC12S standard spec: Number of axis 6, ±0.06 mm (one value for the table)."
+  },
+  {
+   "id": "nachi_mc280l",
+   "vendor": "Nachi",
+   "name": "MC280L",
+   "category": "industrial",
+   "repeatability_mm": 0.2,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc280l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC280L-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC280L standard spec: Number of axis 6, ±0.2 mm."
+  },
+  {
+   "id": "nachi_mc350",
+   "vendor": "Nachi",
+   "name": "MC350",
+   "category": "industrial",
+   "repeatability_mm": 0.2,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc350/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/MC350_spec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC350 spec: Number of axis 6, ±0.2 mm."
+  },
+  {
+   "id": "nachi_mc400l",
+   "vendor": "Nachi",
+   "name": "MC400L",
+   "category": "industrial",
+   "repeatability_mm": 0.3,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc400l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC-400L-600-700-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC400L/600/700 standard spec: Number of axis 6, ±0.3 mm (one value)."
+  },
+  {
+   "id": "nachi_mc470p",
+   "vendor": "Nachi",
+   "name": "MC470P",
+   "category": "industrial",
+   "repeatability_mm": 0.2,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc470p/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC-470P-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC470P standard spec: Number of axis 6, ±0.2 mm."
+  },
+  {
+   "id": "nachi_mc500p",
+   "vendor": "Nachi",
+   "name": "MC500P",
+   "category": "industrial",
+   "repeatability_mm": 0.09,
+   "dof": 5,
+   "mass_kg": 3350.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc500p/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2025/09/SMCEN-092-004_MC500P-01-FD11.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1,
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:mass_kg"
+   ],
+   "notes": "MC500P-01 standard spec (SMCEN-092-004): Degree of Freedom 5, ±0.09 mm, robot weight 3,350 kg. Registry mass 1620 kg (product page field, same as MC470P) disagrees with this spec sheet."
+  },
+  {
+   "id": "nachi_mc600",
+   "vendor": "Nachi",
+   "name": "MC600",
+   "category": "industrial",
+   "repeatability_mm": 0.3,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mc600/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MC-400L-600-700-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MC400L/600/700 standard spec: Number of axis 6, ±0.3 mm."
+  },
+  {
+   "id": "nachi_mr20",
+   "vendor": "Nachi",
+   "name": "MR20",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mr20/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/MR20_20L_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MR20/MR20L spec: Number of axis 7, position repeatability ±0.06 mm (one value for both)."
+  },
+  {
+   "id": "nachi_mr20l",
+   "vendor": "Nachi",
+   "name": "MR20L",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mr20l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/MR20_20L_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MR20/MR20L spec: Number of axis 7, ±0.06 mm."
+  },
+  {
+   "id": "nachi_mr35",
+   "vendor": "Nachi",
+   "name": "MR35",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mr35/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MR-35-50-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MR35/MR50 standard spec: Number of axis 7, ±0.07 mm."
+  },
+  {
+   "id": "nachi_mr50",
+   "vendor": "Nachi",
+   "name": "MR50",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mr50/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MR-35-50-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MR35/MR50 standard spec: Number of axis 7, ±0.07 mm."
+  },
+  {
+   "id": "nachi_mz01",
+   "vendor": "Nachi",
+   "name": "MZ01",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz01/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2019/05/SMZEN-114-003_MZ01-01-CFD.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ01-01 spec: Number of axis 6, ±0.02 mm."
+  },
+  {
+   "id": "nachi_mz03el",
+   "vendor": "Nachi",
+   "name": "MZ03EL",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz03el/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/MZ03EL_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ03EL-02 spec: Number of axis 6, ±0.03 mm."
+  },
+  {
+   "id": "nachi_mz04",
+   "vendor": "Nachi",
+   "name": "MZ04",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz04/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/MZ04_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ04-01 spec: Number of axis 6, ±0.02 mm."
+  },
+  {
+   "id": "nachi_mz10lf",
+   "vendor": "Nachi",
+   "name": "MZ10LF",
+   "category": "industrial",
+   "repeatability_mm": 0.025,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz10lf/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/05/MZ10LF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ10LF brochure: Degree of Freedom 6, ±0.025 mm."
+  },
+  {
+   "id": "nachi_mz12",
+   "vendor": "Nachi",
+   "name": "MZ12",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz12/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-MZ12-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ12-01 standard spec: Number of axis 6, ±0.04 mm."
+  },
+  {
+   "id": "nachi_mz12w",
+   "vendor": "Nachi",
+   "name": "MZ12W",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz12w/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2025/07/MZ12W.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ12W brochure: Degree of Freedom 6, ±0.04 mm."
+  },
+  {
+   "id": "nachi_mz25",
+   "vendor": "Nachi",
+   "name": "MZ25",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz25/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2020/08/R7708E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ25 brochure R7708E: Degree of Freedom 6, ±0.05 mm."
+  },
+  {
+   "id": "nachi_mz35f",
+   "vendor": "Nachi",
+   "name": "MZ35F",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz35f/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/MZ50F.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ35F/50F/70F brochure: Axis 6, ±0.06 mm (one value)."
+  },
+  {
+   "id": "nachi_mz35s",
+   "vendor": "Nachi",
+   "name": "MZ35S",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz35s/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2026/05/MZ25-35S.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ25-02/MZ35S-02 brochure: Degree of Freedom 6, ±0.05 mm."
+  },
+  {
+   "id": "nachi_mz50f",
+   "vendor": "Nachi",
+   "name": "MZ50F",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz50f/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/MZ50F.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ35F/50F/70F brochure: Axis 6, ±0.06 mm."
+  },
+  {
+   "id": "nachi_mz50lf",
+   "vendor": "Nachi",
+   "name": "MZ50LF",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz50lf/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2024/08/MZ355070F50LF-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ35F/50F/70F/50LF brochure: Axis 6, ±0.06 mm (one value)."
+  },
+  {
+   "id": "nachi_mz70f",
+   "vendor": "Nachi",
+   "name": "MZ70F",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mz70f/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/MZ50F.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZ35F/50F/70F brochure: Axis 6, ±0.06 mm."
+  },
+  {
+   "id": "nachi_mzs05",
+   "vendor": "Nachi",
+   "name": "MZS05",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "mass_kg": 60.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/mzs05/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2025/05/MZS05.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1,
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "MZS05 brochure is image-only; read its Basic robot specifications table visually (rendered at 300 dpi): Axes 6, position repeatability ±0.020 mm, robot mass 60 kg, max reach 927 mm (matches registry)."
+  },
+  {
+   "id": "nachi_nb04l",
+   "vendor": "Nachi",
+   "name": "NB04L",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/nb04l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/NB04L-02-FD11_spec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "NB04L-02 spec: Number of axes 6, ±0.08 mm (ISO 9283)."
+  },
+  {
+   "id": "nachi_nh5",
+   "vendor": "Nachi",
+   "name": "NH5",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/nh5/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/NH5_specs.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "NH5 page shows its General Specifications as an image (NH5_specs.jpg), read visually: Number of axes 6, positional repeatability +/- 0.05 mm (ISO 9283), mass 58 kg arc / 59 kg handling."
+  },
+  {
+   "id": "nachi_nv06",
+   "vendor": "Nachi",
+   "name": "NV06",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "mass_kg": 160.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/nv06/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/06/NRS-NV-06-06L-Brochure-15.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1,
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [
+    "differs_from_earlier:mass_kg"
+   ],
+   "notes": "NV06/NV06L brochure: Number of Axes 6, position repeat accuracy ±0.08 mm (shared), robot mass NV06 160 kg; the NV06 product page field says 144 kg."
+  },
+  {
+   "id": "nachi_nv06l",
+   "vendor": "Nachi",
+   "name": "NV06L",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/nv06l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/NV06L-02-FD11_spec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "NV06L-02 spec: Number of axes 6, ±0.08 mm (ISO 9283)."
+  },
+  {
+   "id": "nachi_sc700dl",
+   "vendor": "Nachi",
+   "name": "SC700DL",
+   "category": "industrial",
+   "repeatability_mm": 0.5,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sc700dl/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/SC700DL-Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SC700 brochure (linked from SC700DL page; table titled Robot Type SC700): Axis 6, position repeat accuracy +/-0.5 mm, mass 7000 kg."
+  },
+  {
+   "id": "nachi_sra100",
+   "vendor": "Nachi",
+   "name": "SRA100",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra100/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA series standard spec SSRAEN-041-019 (2023): Degree of Freedom 6, ±0.06 mm for SRA100/166/210/240/250 standard type (A-Trac4 table lists only differences)."
+  },
+  {
+   "id": "nachi_sra100b",
+   "vendor": "Nachi",
+   "name": "SRA100B",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra100-b/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-SRA100B-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA100B-01 standard spec: Number of axis 6, ±0.1 mm."
+  },
+  {
+   "id": "nachi_sra100h",
+   "vendor": "Nachi",
+   "name": "SRA100H",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra100h/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA100H-SRA133HL.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA100H/SRA133HL brochure (columns headed SRA100H, SRA100HL; payload 100/133 kg): Number of axes 6, ±0.1 / ±0.15 mm."
+  },
+  {
+   "id": "nachi_sra100hb",
+   "vendor": "Nachi",
+   "name": "SRA100HB",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra100hb/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/SRA100HB_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA100HB-01 spec: Number of axis 6, ±0.1 mm."
+  },
+  {
+   "id": "nachi_sra100j",
+   "vendor": "Nachi",
+   "name": "SRA100J",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra100j/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2018/07/NRS-SRA100J-StandardSpecification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA100J-01 standard spec: Number of axis 6, ±0.1 mm."
+  },
+  {
+   "id": "nachi_sra120el",
+   "vendor": "Nachi",
+   "name": "SRA120EL",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra120el/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023, long arm type table (SRA120EL/133L/166L): Degree of Freedom 6, ±0.06 mm."
+  },
+  {
+   "id": "nachi_sra133h",
+   "vendor": "Nachi",
+   "name": "SRA133H",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra133h/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA133H_SRA166H_SRA210H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA133H/166H/210H brochure: Number of axes 6; repeatability ±0.1 mm merged over SRA133H+SRA166H, ±0.15 mm SRA210H (columns read by x-position)."
+  },
+  {
+   "id": "nachi_sra133hl",
+   "vendor": "Nachi",
+   "name": "SRA133HL",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra133hl/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA100H-SRA133HL.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA100H/SRA133HL brochure: second column (headed SRA100HL, payload 133 kg, reach 2,951 mm, 1070 kg) ±0.15 mm; Number of axes 6."
+  },
+  {
+   "id": "nachi_sra133l",
+   "vendor": "Nachi",
+   "name": "SRA133L",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra133l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023, long arm type: Degree of Freedom 6, ±0.06 mm."
+  },
+  {
+   "id": "nachi_sra166",
+   "vendor": "Nachi",
+   "name": "SRA166",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra166/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023: ±0.06 mm, 6 DOF. The older 2018 SRA166/210 brochure on the same page gives ±0.1 mm for SRA166-01A."
+  },
+  {
+   "id": "nachi_sra166h",
+   "vendor": "Nachi",
+   "name": "SRA166H",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra166h/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA133H_SRA166H_SRA210H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA133H/166H/210H brochure: ±0.1 mm merged over SRA133H+SRA166H (x-position), 6 axes."
+  },
+  {
+   "id": "nachi_sra166l",
+   "vendor": "Nachi",
+   "name": "SRA166L",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra166l/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023, long arm type: Degree of Freedom 6, ±0.06 mm."
+  },
+  {
+   "id": "nachi_sra166t",
+   "vendor": "Nachi",
+   "name": "SRA166T",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra166t/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/SRA_Tspec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA166T/210T/166TL spec: Number of axis 6, ±0.1 / ±0.15 / ±0.15 mm."
+  },
+  {
+   "id": "nachi_sra166tl",
+   "vendor": "Nachi",
+   "name": "SRA166TL",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra166tl/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/SRA_Tspec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA166T/210T/166TL spec: SRA166TL-01 ±0.15 mm, 6 axes."
+  },
+  {
+   "id": "nachi_sra210",
+   "vendor": "Nachi",
+   "name": "SRA210",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra210/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023: ±0.06 mm, 6 DOF. The 2018 SRA166/210 brochure gives ±0.15 mm for SRA210-01A."
+  },
+  {
+   "id": "nachi_sra210h",
+   "vendor": "Nachi",
+   "name": "SRA210H",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra210h/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/08/SRA133H_SRA166H_SRA210H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA133H/166H/210H brochure: SRA210H ±0.15 mm, 6 axes."
+  },
+  {
+   "id": "nachi_sra210t",
+   "vendor": "Nachi",
+   "name": "SRA210T",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra210t/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/SRA_Tspec.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA166T/210T/166TL spec: SRA210T-01 ±0.15 mm, 6 axes."
+  },
+  {
+   "id": "nachi_sra210v",
+   "vendor": "Nachi",
+   "name": "SRA210V",
+   "category": "industrial",
+   "repeatability_mm": 0.15,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra210v/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2017/05/SRA210V_Specification.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA210V-01 spec: Number of axis 6, ±0.15 mm."
+  },
+  {
+   "id": "nachi_sra240",
+   "vendor": "Nachi",
+   "name": "SRA240",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra240/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023 standard type: 6 DOF, ±0.06 mm."
+  },
+  {
+   "id": "nachi_sra250",
+   "vendor": "Nachi",
+   "name": "SRA250",
+   "category": "industrial",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/sra250/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/12/SSRAEN-041-019-SRA-01-FD11FD18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 1,
+    "dof": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "SRA spec 2023 standard type: 6 DOF, ±0.06 mm."
+  },
+  {
+   "id": "kawasaki_kj194",
+   "vendor": "Kawasaki",
+   "name": "KJ194",
+   "category": "industrial",
+   "mass_kg": 530.0,
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/products-robots/kj194/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://kawasakirobotics.com/uploads/sites/2/2022/01/specifications_robots_painting-robots_k_kj194_us-en_01_2021.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "KJ194 standard spec: 11. Mass KJ194U-B (floor) 530 kg without options; wall/shelf types 520 kg. Read from the text of the maker's spec PDF fetched in round 1 (kawasakirobotics.com blocked this round; no new request)."
+  },
+  {
+   "id": "kawasaki_kj244",
+   "vendor": "Kawasaki",
+   "name": "KJ244",
+   "category": "industrial",
+   "mass_kg": 540.0,
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/products-robots/kj244/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://kawasakirobotics.com/uploads/sites/2/2022/01/specifications_robots_painting-robots_k_kj244_en_01_2021.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "KJ244 standard spec: 11. Mass KJ244E-B (floor) 540 kg without options; wall/shelf types 530 kg. Read from the text of the maker's spec PDF fetched in round 1 (kawasakirobotics.com blocked this round; no new request)."
+  },
+  {
+   "id": "nachi_ec06_5020_01",
+   "vendor": "Nachi",
+   "name": "EC06-5020-01",
+   "family": "EC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 500.0,
+   "payload_kg": 3.0,
+   "repeatability_mm": 0.02,
+   "mass_kg": 17.0,
+   "payload_max_kg": 6.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/EC06-Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_max_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/robotproductspage.ai_.png",
+     "page": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "EC06 brochure: SCARA, Degree of Freedom 4, rated 3 kg (max 6 kg), X-Y composite repeatability ±0.02 mm, J3 stroke 200 mm."
+  },
+  {
+   "id": "nachi_ec06_6020_01",
+   "vendor": "Nachi",
+   "name": "EC06-6020-01",
+   "family": "EC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 600.0,
+   "payload_kg": 3.0,
+   "repeatability_mm": 0.02,
+   "mass_kg": 17.0,
+   "payload_max_kg": 6.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/EC06-Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_max_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/robotproductspage.ai_.png",
+     "page": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "EC06 brochure: SCARA, Degree of Freedom 4, rated 3 kg (max 6 kg), X-Y composite repeatability ±0.02 mm, J3 stroke 200 mm."
+  },
+  {
+   "id": "nachi_ec06_7020_01",
+   "vendor": "Nachi",
+   "name": "EC06-7020-01",
+   "family": "EC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 700.0,
+   "payload_kg": 3.0,
+   "repeatability_mm": 0.02,
+   "mass_kg": 18.0,
+   "payload_max_kg": 6.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/EC06-Brochure.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_max_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/03/robotproductspage.ai_.png",
+     "page": "https://www.nachirobotics.com/product/ec06/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "EC06 brochure: SCARA, Degree of Freedom 4, rated 3 kg (max 6 kg), X-Y composite repeatability ±0.02 mm, J3 stroke 200 mm."
+  },
+  {
+   "id": "nachi_ec10_8020_01",
+   "vendor": "Nachi",
+   "name": "EC10-8020-01",
+   "family": "EC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 800.0,
+   "payload_kg": 5.0,
+   "repeatability_mm": 0.025,
+   "mass_kg": 41.0,
+   "payload_max_kg": 12.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ec10/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/EC10.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_max_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/robotproductspage.ai-4.png",
+     "page": "https://www.nachirobotics.com/product/ec10/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "EC10 brochure: SCARA, Axis 4, rated 5 kg, maximum 12 kg (conditional), X-Y repeatability ±0.025 mm; mass 41/44 kg aligned with reach 800/1000 mm by column x-position. 300 mm stroke variants (-8030/-A030) not filed separately."
+  },
+  {
+   "id": "nachi_ec10_a020_01",
+   "vendor": "Nachi",
+   "name": "EC10-A020-01",
+   "family": "EC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 4,
+   "kinematics": "SCARA",
+   "reach_mm": 1000.0,
+   "payload_kg": 5.0,
+   "repeatability_mm": 0.025,
+   "mass_kg": 44.0,
+   "payload_max_kg": 12.0,
+   "sources": [
+    {
+     "url": "https://www.nachirobotics.com/product/ec10/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/EC10.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_max_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachirobotics.com/wp-content/uploads/2023/07/robotproductspage.ai-4.png",
+     "page": "https://www.nachirobotics.com/product/ec10/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "EC10 brochure: SCARA, Axis 4, rated 5 kg, maximum 12 kg (conditional), X-Y repeatability ±0.025 mm; mass 41/44 kg aligned with reach 800/1000 mm by column x-position. 300 mm stroke variants (-8030/-A030) not filed separately."
+  },
+  {
+   "id": "nachi_mz10",
+   "vendor": "Nachi",
+   "name": "MZ10",
+   "family": "MZ Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 723.0,
+   "payload_kg": 10.0,
+   "repeatability_mm": 0.03,
+   "mass_kg": 36.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-158",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7707-2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Nachi-Fujikoshi JP catalogue 7707-2: MZ10-01, 自由度 6, 手首部 10 kg, ±0.03 mm, 最大リーチ 723 mm, 本体質量 36 kg. Page pictures show MZ07 only, so no image."
+  },
+  {
+   "id": "nachi_cz10",
+   "vendor": "Nachi",
+   "name": "CZ10",
+   "family": "CZ Series",
+   "category": "cobot",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1300.0,
+   "payload_kg": 10.0,
+   "repeatability_mm": 0.1,
+   "mass_kg": 61.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-154",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7770-5.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/CZ10_0002.png",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-154",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "JP catalogue 7770-5: CZ10-01 slim-arm collaborative robot, 自由度 6, 10 kg, ±0.1 mm, reach 1300 mm, 61 kg. Picture shows the same arm in two poses."
+  },
+  {
+   "id": "nachi_mz12h",
+   "vendor": "Nachi",
+   "name": "MZ12H",
+   "family": "MZ Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1454.0,
+   "payload_kg": 12.0,
+   "repeatability_mm": 0.04,
+   "mass_kg": 165.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-160",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/MZ12H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MZ12H_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-160",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "JP catalogue MZ12H: MZ12H-21 / MZ15H-21, 自由度 6, 手首部 12 / 15 kg, ±0.04 mm, reach 1454 mm, 本体質量 165 kg (one value)."
+  },
+  {
+   "id": "nachi_mz15h",
+   "vendor": "Nachi",
+   "name": "MZ15H",
+   "family": "MZ Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1454.0,
+   "payload_kg": 15.0,
+   "repeatability_mm": 0.04,
+   "mass_kg": 165.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-160",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/MZ12H.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MZ12H_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-160",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "JP catalogue MZ12H: MZ12H-21 / MZ15H-21, 自由度 6, 手首部 12 / 15 kg, ±0.04 mm, reach 1454 mm, 本体質量 165 kg (one value)."
+  },
+  {
+   "id": "nachi_mc35",
+   "vendor": "Nachi",
+   "name": "MC35",
+   "family": "MC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 2050.0,
+   "payload_kg": 35.0,
+   "repeatability_mm": 0.07,
+   "mass_kg": 640.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7308-3.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MC35_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "JP catalogue 7308-3 (MC35/50/70): wrist payload 35/50/70 kg, max reach 2,050 mm (feature text and R2050 in drawing), repeatability ±0.07 mm, robot mass 640 kg; DOF 6 (AC servo, 6 axes J1-J6)."
+  },
+  {
+   "id": "nachi_mc50",
+   "vendor": "Nachi",
+   "name": "MC50",
+   "family": "MC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 2050.0,
+   "payload_kg": 50.0,
+   "repeatability_mm": 0.07,
+   "mass_kg": 640.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7308-3.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MC35_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "JP catalogue 7308-3 (MC35/50/70): wrist payload 35/50/70 kg, max reach 2,050 mm (feature text and R2050 in drawing), repeatability ±0.07 mm, robot mass 640 kg; DOF 6 (AC servo, 6 axes J1-J6)."
+  },
+  {
+   "id": "nachi_mc70",
+   "vendor": "Nachi",
+   "name": "MC70",
+   "family": "MC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 2050.0,
+   "payload_kg": 70.0,
+   "repeatability_mm": 0.07,
+   "mass_kg": 640.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7308-3.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MC35_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-165",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "JP catalogue 7308-3 (MC35/50/70): wrist payload 35/50/70 kg, max reach 2,050 mm (feature text and R2050 in drawing), repeatability ±0.07 mm, robot mass 640 kg; DOF 6 (AC servo, 6 axes J1-J6)."
+  },
+  {
+   "id": "nachi_mc10s",
+   "vendor": "Nachi",
+   "name": "MC10S",
+   "family": "MC Series",
+   "category": "industrial",
+   "country": "JP",
+   "seller_role": "maker",
+   "dof": 6,
+   "kinematics": "6R",
+   "reach_mm": 1420.0,
+   "payload_kg": 10.0,
+   "repeatability_mm": 0.06,
+   "mass_kg": 198.0,
+   "sources": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-167",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/other/7303.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "repeatability_mm": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.nachi-fujikoshi.co.jp/dcms_media/image/prod_detail_robot_MC10S_tab1_pict1_l.jpg",
+     "page": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-167",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "JP catalogue 7303: MC10S-01, Number of axes 6, payload 10 kg, max reach 1420 mm, ±0.06 mm, robot mass 198 kg."
+  }
+ ]
+}

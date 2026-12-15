@@ -17,26 +17,38 @@ import math
 from urllib.parse import urlparse
 
 EXACT_BASES = ("maker_cad", "maker_dimensioned_drawing")
+TRACED_BASES = ("traced_drawing",)   # owner 2026-12-15: traced from the maker's datasheet drawing when no CAD exists
+BASES = EXACT_BASES + TRACED_BASES
 BBOX_TOL_MM = 0.05
 ARC_SAG_MM = 1e-4
 
 
 def gate(r):
-    """(section, None) when the record carries an exact, independently checked section; else (None, reason)."""
+    """(section, None) when the record carries a sourced section from maker CAD, a dimensioned drawing or a drawing
+    traced from the maker's datasheet; else (None, reason). Whether it is checked is checked(), not the gate."""
     s = r.get("section")
     if not isinstance(s, dict) or not s.get("outer"):
         return None, "no exact section on file"
-    if s.get("basis") not in EXACT_BASES:
-        return None, f"section basis {s.get('basis')!r} is not exact"
+    if s.get("basis") not in BASES:
+        return None, f"section basis {s.get('basis')!r} is not a maker CAD, dimensioned or traced drawing"
     if not (s.get("source") or {}).get("url"):
         return None, "section has no source document"
-    if not s.get("by") or not s.get("checked_by") or s["checked_by"] == s["by"]:
-        return None, "section not yet checked by a second agent"
+    if not s.get("by"):
+        return None, "section does not say who transcribed it"
     xs, ys = zip(*(p[:2] for p in densify(s["outer"])))
     w, h = r.get("outer_w_mm"), r.get("outer_h_mm") or r.get("outer_w_mm")
     if not w or abs(max(xs) - min(xs) - w) > BBOX_TOL_MM or abs(max(ys) - min(ys) - h) > BBOX_TOL_MM:
         return None, f"section extent {max(xs) - min(xs):.2f}x{max(ys) - min(ys):.2f} disagrees with outer {w}x{h}"
     return s, None
+
+
+def checked(s, mass_calc, mass_pub, tol=0.03):
+    """A section counts as checked when a second agent re-derived it, or its mass per metre is within tol of the
+    maker's published kg/m (owner 2026-12-15: "check vs datasheet kg/m within a few %"). Unchecked sections still
+    plot, marked red."""
+    if s.get("checked_by") and s["checked_by"] != s.get("by"):
+        return True
+    return bool(mass_pub and mass_calc and abs(mass_calc - mass_pub) <= tol * mass_pub)
 
 
 def _arc(p0, p1, bulge):

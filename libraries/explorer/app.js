@@ -8,15 +8,19 @@ const T = () => TAB[S.tab], FT = () => TAB[S.tab].F;
 async function load() {
   const [a, m] = await Promise.all([fetch("actuators.json", { cache: "no-store" }).then((r) => r.json()), fetch("motors_compact.json", { cache: "no-store" }).then((r) => r.json())]);
   S.A = a.actuators; S.meta = a.meta; S.M = m;
-  $("stamp").textContent = `${a.meta.n_actuators} actuators · ${a.meta.n_vendors} brands · ${a.meta.n_motors} motors · ${a.meta.built}`;
+  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
+  document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route); window.addEventListener("resize", () => draw());
   route();
   fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
 }
+// window.TABS: the tabs this page shows, first is the default ("actuators,link,sources" on the actuators page,
+// "motors,sources" on the motors page, which loads this code through <base>). A cross-link may still open a hidden tab.
+const ALL_TABS = ["actuators", "motors", "link", "sources"], SHOWN = (window.TABS || ALL_TABS.join(",")).split(",");
 function route() {
-  const t = (location.hash || "#actuators").slice(1);
-  S.tab = ["actuators", "motors", "link", "sources"].includes(t) ? t : "actuators";
-  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === S.tab));
+  const t = (location.hash || "#" + SHOWN[0]).slice(1);
+  S.tab = ALL_TABS.includes(t) ? t : SHOWN[0];
+  document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.t === S.tab); a.hidden = !SHOWN.includes(a.dataset.t); });
   S.sel = null; S.sort = null; render();
 }
 
@@ -231,4 +235,4 @@ function table(rs) {
 }
 function select(r) { S.sel = r; detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)
-function openOther(r) { if (!r) return; const t = tabOf(r); if (t !== S.tab) { history.replaceState(null, "", "#" + t); route(); } select(r); }
+function openOther(r) { if (!r) return; const t = tabOf(r); if (t !== S.tab) { history.replaceState(null, "", location.pathname + location.search + "#" + t); route(); } select(r); }

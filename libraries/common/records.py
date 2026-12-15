@@ -57,9 +57,27 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
     """Fold a duplicate record into base; agreement corroborates, disagreement flags. Every field is kept.
     basis_fields: text fields where a stated value replaces "unknown" and two stated values conflict."""
     off = len(base["sources"])  # new's field_src indices point into its own sources; shift them
+    nsrc0 = new.get("field_src") or {}
+    sup = {f: ref for f, ref in (new.get("supersedes") or {}).items() if isinstance(ref, str) and ref.startswith("reviews/")}
+    for f, ref in sup.items():  # a correction against a review finding replaces the value and clears its stale flags
+        base.setdefault("superseded", []).append({"field": f, "was": base.get(f), "by": new["drops"][0], "ref": ref})
+        base[f] = new.get(f)
+        if isinstance(nsrc0.get(f), int):
+            base.setdefault("field_src", {})[f] = nsrc0[f] + off
+        base["flags"] = [x for x in base["flags"] if not (x.startswith(f"conflict:{f}:") or x.split(":")[2:3] == [f])]
+    # order-independent: when the correction was loaded first (base), the older value arriving now is the superseded one
+    bsup = {f: ref for f, ref in (base.get("supersedes") or {}).items() if isinstance(ref, str) and ref.startswith("reviews/")}
+    for f, ref in bsup.items():
+        if f not in sup and new.get(f) is not None:
+            base.setdefault("superseded", []).append({"field": f, "was": new.get(f), "by": base["drops"][0], "ref": ref})
+    if sup:
+        base["supersedes"] = dict(base.get("supersedes") or {}, **sup)   # later merges must keep respecting it
+    done = set(sup) | set(bsup)
+    new = dict(new, **{f: None for f in done}, flags=[x for x in new.get("flags", [])
+                                                     if not any(x.startswith(f"conflict:{f}:") or x.split(":")[2:3] == [f] for f in done)])
     # independent = the new drop cites at least one website the row did not already cite (TIERS.md T4)
     indep = bool({_host(s.get("url")) for s in new["sources"]} - {_host(s.get("url")) for s in base["sources"]})
-    nsrc = new.get("field_src") or {}
+    nsrc = nsrc0
     for f in num_fields:
         a, b = base.get(f), new.get(f)
         if a is None and b is not None:

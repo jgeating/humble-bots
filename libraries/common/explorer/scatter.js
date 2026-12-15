@@ -69,7 +69,7 @@ function rail() {
         `<button data-r="${k}" class="${S.rt === k ? "on" : ""}">${ROUTES[k][0]} (${n[k]})</button>`).join("")}</div>`; })() : ""}
     ${GS().length > 1 ? `<h3>Colour by</h3><div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}">${esc(g.label)}</button>`).join("")}</div>` : ""}
     <h3>${esc(G().label)} <small>(tap to hide)</small></h3><div class="chips">${groups.map((g) => `<button data-g="${esc(g)}" class="chip${S.off.has(g) ? " off" : ""}"><i style="background:${col(g)}"></i>${esc(g)} (${cnt[g]})</button>`).join("")}</div>
-    <p class="legend">${CFG.legend || ""}</p>`;
+    <p class="legend">${CFG.legend || ""}${S.rows.some((r) => r.checked === false) ? ` <span style="color:#d61f2c">Red ring = not checked yet (${S.rows.filter((r) => r.checked === false).length}).</span>` : ""}</p>`;
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
   $("ys").onchange = (e) => { S.y = e.target.value; draw(); }; $("xs").onchange = (e) => { S.x = e.target.value; draw(); };
   $("lyb").onclick = () => { S.ly = !S.ly; rail(); draw(); }; $("lxb").onclick = () => { S.lx = !S.lx; rail(); draw(); };
@@ -117,6 +117,7 @@ function draw() {
     else g.arc(p.x, p.y, z, 0, 7);
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
+    if (p.r.checked === false) { g.beginPath(); g.arc(p.x, p.y, z + 3, 0, 7); g.lineWidth = 1.5; g.strokeStyle = "#d61f2c"; g.stroke(); }
   }
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };

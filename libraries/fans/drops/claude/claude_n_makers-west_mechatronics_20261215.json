@@ -1,0 +1,54 @@
+{
+ "drop": "claude_n_makers-west_mechatronics_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "https://www.mechatronics.com/robots.txt (read; disallows /IndividualModelWebPDFs/)",
+  "https://www.mechatronics.com/sitemap_index.xml -> product-sitemap1..6.xml (1044 product URLs: 678 DC axial, 67 DC blowers, 8 DC cross-flow, 63+9 EC axial, 49 motorized impellers)",
+  "web search: Mechatronics MR9225 datasheet (only maker-hosted PDFs and part aggregators found)"
+ ],
+ "blocked": [
+  "https://www.mechatronics.com/products/dc-fans/dc-axial-fans/mr9225/mr9225l12/: Cloudflare 'Sorry, you have been blocked' (403) to a scripted fetch; product pages and /pdf/ datasheets on the same host not used. Unblock: owner downloads the series PDFs (www.mechatronics.com/pdf/<series>.pdf) in a browser, or approves a slower fetch."
+ ],
+ "leads": [
+  {
+   "name": "Mechatronics product URL list (1044 models incl. DC cross-flow MXF30290H/MXF40290H/MXF50290H/MXF60180H)",
+   "url": "https://www.mechatronics.com/product-sitemap1.xml",
+   "why_not_ingested": "site blocks scripted fetches"
+  },
+  {
+   "name": "Mechatronics datasheets mirrored by onlinecomponents.com",
+   "url": "https://onlinecomponents.com/productfiles/mf-MEH/E9225X12B-FSR-Mechatronics-datasheet-8612868.pdf",
+   "why_not_ingested": "per-part URLs with opaque ids, not enumerable without the distributor's search"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-west",
+   "queries": [
+    "Mechatronics sitemap"
+   ],
+   "pages_read": 8,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "blocked; 0 records"
+  }
+ ],
+ "makers": [
+  {
+   "name": "Mechatronics Fan Group",
+   "vendor_id": "mechatronics-fan-group",
+   "found_via": "vendor-master",
+   "stage2": {
+    "status": "blocked",
+    "sites": [
+     "https://www.mechatronics.com/"
+    ],
+    "got": "product URL list only",
+    "notes": "maker of DC axial, blowers and DC cross-flow fans; site behind Cloudflare bot block"
+   }
+  }
+ ],
+ "records": []
+}
