@@ -1,0 +1,20 @@
+# Comments service for humble-bots.com: https://comments.humble-bots.com
+# Secrets (wrangler secret put): RESEND_API_KEY, TURNSTILE_SECRET, SIGNING_SECRET, OWNER_EMAIL
+name = "humble-bots-comments"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE = "https://humble-bots.com"
+SELF = "https://comments.humble-bots.com"
+ALLOWED_ORIGINS = "https://humble-bots.com"
+MAIL_FROM = "Humble Bots <comments@mail.humble-bots.com>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "humble-bots-comments"
+database_id = "TO_BE_SET_AFTER_CREATE"
+
+[[routes]]
+pattern = "comments.humble-bots.com"
+custom_domain = true

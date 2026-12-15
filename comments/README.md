@@ -1,0 +1,22 @@
+# comments
+
+Comments for humble-bots.com: anyone can write one without logging in (name and email optional), the
+owner approves each by email, and someone who left an email hears about replies. Free tiers only:
+a Cloudflare Worker at `comments.humble-bots.com`, a D1 database, Turnstile for spam, Resend for email.
+
+- [`src/worker.js`](src/worker.js): the whole service (submit, list, moderate, unsubscribe).
+- [`schema.sql`](schema.sql): the two tables. Emails are never returned by the API.
+- The comment box is [`../site/shell/Comments.astro`](../site/shell/Comments.astro); the site switches it on in
+  [`../site/src/comments.ts`](../site/src/comments.ts). It shows under blog posts and as a Comments tab on released pages.
+
+Links in emails open a page with a button, never act on their own (mail scanners follow links); every link
+is signed with `SIGNING_SECRET`.
+
+```bash
+npm install
+npm run db:local && npm run dev      # local Worker on :8787; put test values in .dev.vars (git-ignored)
+npm run deploy                       # needs `npx wrangler login` once
+```
+
+Secrets, set with `npx wrangler secret put <NAME>`: `RESEND_API_KEY`, `TURNSTILE_SECRET`, `SIGNING_SECRET`,
+`OWNER_EMAIL` (where moderation emails go; kept out of this public repo).
