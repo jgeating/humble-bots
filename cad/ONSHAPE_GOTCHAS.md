@@ -196,3 +196,19 @@ Traps on the way:
 - **The right-hand panel icons toggle side panels** (for example Configurations). A stray click there opens a panel that shifts the view; click the same icon again.
 - **Check every skeleton connector's origin entity.** "On entity" with a sketch vertex can land on a nearby axis point instead of the origin; a connector 0.2 mm off is invisible on screen. Measure connector to connector (select both rows, then the Measure readout at the bottom right) and compare with the spec. Point the main frame at the Part Studio Origin.
 - **Splitting a skeleton sketch:** roll back to just after the old sketch (right-click › Roll to here), add the new sketch there (it lands in the same folder), then Roll to end. A connector only travels through a Derive whose selected sketches include its *owner entity*, so moving a connector's owner to the new sketch removes it from every Derive that picked only the old one. Add the new sketch to each consumer's Derive; Onshape re-finds the connector by ID, and the features rebuild without reselecting.
+
+## Native part modelling: what tripped a careful agent (2026-12-15, two brackets in the browser)
+
+- **Dimensions:** press Escape before each new `d`. Otherwise the first click of the next dimension is swallowed and no dimension is made.
+- **The screen scale changes after every driving dimension.** Re-read positions from a fresh screenshot before the next pick. Old pixel positions land on the wrong entity, or inside a region instead of on its edge.
+- **Hole tool, "Start from selected plane":** this is the way to put the counterbore on the far face, with points picked from a derived pattern sketch on the near face.
+  - It clears the head path *through the whole part* behind the start face.
+  - Any material over a screw head is cut away silently. Check the volume, or look for unexpected slots.
+  - This is also a free check that every screw head can go in.
+- **Extrude "Add" between bodies that only touch face to face** reports "Boolean resulted in no geometry change" and does not merge. Overlap the new body by a millimetre or two.
+- **Feature mirror of an "Add" extrude can fail** ("could not create all instances", even with Reapply). A second extrude from the same sketch, with the direction and the starting offset flipped, works.
+- **Starting offset has its own direction arrow.** Flipping the main direction does not flip the offset. Check the preview against a reference part.
+- **A fillet on an edge that runs tangent into an arc fails.** An example is a straight upright side meeting a round top. The same fillet succeeds in OCC (build123d).
+- **Mass properties of a hidden part shows its old value** (the part name turns red). Show the part, then reselect it.
+- **Boolean with a Derived part as the target fails.** To compare two versions, roll the feature tree back ("Roll to here") and read the volumes stage by stage.
+- **Clicking a sketch's eye in the tree while a feature dialog is open selects the sketch instead.** Close the dialog, or use right-click › Show.
