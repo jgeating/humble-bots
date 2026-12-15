@@ -9,11 +9,16 @@ npm run new -- "Post title"    # new draft in src/content/blog/
 npm run build                  # dist/ = site + explorers and embeds copied in
 ```
 
-**Layout.** A collapsible sidebar is the one navigation: sections, each opening to its pages. It folds to an icon rail on desktop (remembered) and becomes a drawer on phones. A page splits into parts with **tabs across the top**; that is the default way to organise sub-pages.
+**Layout.** A collapsible sidebar is the one navigation: sections, each opening to its pages. It folds to an icon rail on desktop (remembered) and becomes a drawer on phones. A page made of several Markdown docs can split them into **tabs across the top**.
 
 **Adding pages.** Everything comes from [`src/nav.ts`](src/nav.ts): section → page → tabs. A tab shows one of:
 - `doc`: a Markdown file of this repository, rendered in the site. Links between rendered docs stay in the site; others go to GitHub.
-- `embed`: a full-height static page (library explorers, interactive figures), copied in by [`scripts/copy-libraries.mjs`](scripts/copy-libraries.mjs).
+- `embed`: a finished page (a library explorer, the PCBA site), copied in by [`scripts/copy-libraries.mjs`](scripts/copy-libraries.mjs).
+
+**An embedded page is the whole page.** It already has its own header and navigation, so the site adds no
+title, tab bar or Comments tab around it, and never tabs for the files behind it (process doc, schema,
+starter kit): the page links to those itself. A page with an `embed` has exactly one tab; `nav.ts` fails
+the build otherwise. (Owner, 2026-12-15, after the PCBA site was wrapped in five redundant tabs.)
 - `md`: a write-up in `src/content/projects/`.
 
 A library page is listed only when its explorer exists in the checkout.

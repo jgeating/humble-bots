@@ -1,15 +1,21 @@
 // The site map: sections (sidebar) → pages (sidebar children) → tabs (top of the page).
-// Every page on the site comes from here; add a page or tab by adding a line.
+// Every page on the site comes from here.
 //
 // A tab shows one of:
 //   doc:   a Markdown file of this repository, path from the repo root (rendered in the site)
-//   embed: a static page copied into the site (library explorers, interactive figures), shown full-height
+//   embed: a finished page copied into the site (a library explorer, the PCBA site), shown full-height
 //   md:    a Markdown file in site/src/content/projects/
+//
+// RULE (owner, 2026-12-15): an embedded page IS the page. It has its own header and navigation, so the
+// site adds nothing around it: no title, no tab bar, no Comments tab. A page with an embed has exactly
+// that one tab; the build fails otherwise. Do not wrap a finished page in tabs for the files behind it
+// (its process doc, starter kit, schema): the page already links to them. Add tabs only for a page made
+// of several Markdown docs, and only when the owner asks for them.
 import { existsSync, readdirSync } from 'node:fs';
 
 export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean }; // from: repo file an embed is copied from; soon: placeholder
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string; bare?: boolean };
-// group: sidebar subheading (Libraries). bare: the embedded app fills the page, with no title, tabs or comments.
+// group: sidebar subheading (Libraries). bare: set by the build for an embed page (see RULE above).
 export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[] };
 
 const ALL: Section[] = [
@@ -17,46 +23,21 @@ const ALL: Section[] = [
   {
     slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Vendor lists for making and buying parts, and open benchmark libraries of bought robot parts.',
     pages: [
-      { slug: 'manufacturing', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops and fabricators, local ones first.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
-      { slug: 'components', title: 'Components', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts, by category.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/vendors/' },
-        { slug: 'notes', title: 'Notes', doc: 'libraries/vendors/README.md' } ] },
-      { slug: 'actuators', title: 'Actuators', group: 'Libraries', bare: true, blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/explorer/' } ] }, // owner 12-15: no title, Schema or Comments tabs
-      { slug: 'motors', title: 'Motors', group: 'Libraries', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' },
-        { slug: 'notes', title: 'Notes', doc: 'libraries/motors/README.md' } ] },
-      { slug: 'arms', title: 'Robot arms', group: 'Libraries', blurb: 'Cobots, industrial, research and hobby arms.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/arms/explorer/' },
-        { slug: 'notes', title: 'Notes', doc: 'libraries/arms/README.md' },
-        { slug: 'schema', title: 'Schema', doc: 'libraries/arms/SCHEMA.md' } ] },
-      { slug: 'extrusions', title: 'Extrusions', group: 'Libraries', blurb: 'Closed aluminium profiles.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/extrusions/explorer/' },
-        { slug: 'notes', title: 'Notes', doc: 'libraries/extrusions/README.md' },
-        { slug: 'schema', title: 'Schema', doc: 'libraries/extrusions/SCHEMA.md' } ] },
-      { slug: 'fans', title: 'Fans', group: 'Libraries', blurb: 'Axial fans and blowers: airflow, pressure, noise and P-Q curves.', tabs: [
-        { slug: '', title: 'Explorer', embed: 'libraries/fans/explorer/' },
-        { slug: 'notes', title: 'Notes', doc: 'libraries/fans/README.md' },
-        { slug: 'schema', title: 'Schema', doc: 'libraries/fans/SCHEMA.md' } ] },
-      { slug: 'dashboard', title: 'Dashboard', group: 'Libraries', blurb: 'Records, coverage, fill rates and gaps for every library.', tabs: [
-        { slug: '', title: 'Dashboard', embed: 'libraries/dashboard/' } ] },
+      { slug: 'manufacturing', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops and fabricators, local ones first.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
+      { slug: 'components', title: 'Components', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts, by category.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/vendors/' } ] },
+      { slug: 'actuators', title: 'Actuators', group: 'Libraries', blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/explorer/' } ] },
+      { slug: 'motors', title: 'Motors', group: 'Libraries', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' } ] },
+      { slug: 'arms', title: 'Robot arms', group: 'Libraries', blurb: 'Cobots, industrial, research and hobby arms.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/arms/explorer/' } ] },
+      { slug: 'extrusions', title: 'Extrusions', group: 'Libraries', blurb: 'Closed aluminium profiles.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/extrusions/explorer/' } ] },
+      { slug: 'fans', title: 'Fans', group: 'Libraries', blurb: 'Axial fans and blowers: airflow, pressure, noise and P-Q curves.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/fans/explorer/' } ] },
+      { slug: 'dashboard', title: 'Dashboard', group: 'Libraries', blurb: 'Records, coverage, fill rates and gaps for every library.', tabs: [ { slug: '', title: 'Dashboard', embed: 'libraries/dashboard/' } ] },
     ],
   },
   {
     slug: 'workflows', title: 'Workflows', icon: 'workflows', blurb: 'How one person and a few AI agents build hardware together.',
     pages: [
-      { slug: 'mcad', title: 'Agentic MCAD', blurb: 'Skeleton-first mechanical CAD, drawn by an agent and finished by hand.', tabs: [
-        { slug: '', title: 'Overview', doc: 'cad/WORKFLOWS.md' },
-        { slug: 'interactive', title: 'Interactive', embed: 'embed/cad-workflows.html', from: 'cad/workflows.html' },
-        { slug: 'method', title: 'Method', doc: 'cad/METHOD.md' },
-        { slug: 'fusion-gotchas', title: 'Fusion gotchas', doc: 'cad/FUSION_GOTCHAS.md' },
-        { slug: 'onshape-gotchas', title: 'Onshape gotchas', doc: 'cad/ONSHAPE_GOTCHAS.md' } ] },
-      { slug: 'ecad', title: 'Agentic ECAD', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [
-        { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' },
-        { slug: 'process', title: 'Process', doc: 'pcba/PROCESS.md' },
-        { slug: 'starter', title: 'Starter kit', doc: 'pcba/starter/README.md' },
-        { slug: 'agent-guide', title: 'Agent guide', doc: 'pcba/starter/AGENT.md' } ] },
+      { slug: 'mcad', title: 'Agentic MCAD', blurb: 'Skeleton-first mechanical CAD, drawn by an agent and finished by hand.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/cad-workflows.html', from: 'cad/workflows.html' } ] },
+      { slug: 'ecad', title: 'Agentic ECAD', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' } ] },
     ],
   },
   {
@@ -88,8 +69,11 @@ const present = (t: Tab) =>
 export const SECTIONS: Section[] = ALL.map((s) => ({
   ...s,
   pages: s.pages.map((p) => {
+    if (p.tabs.some((t) => t.embed) && p.tabs.length > 1)
+      throw new Error(`nav.ts: ${s.slug}/${p.slug} wraps an embedded page in ${p.tabs.length} tabs. An embed is the whole page (see RULE at the top).`);
+    if (p.tabs[0]?.embed) p = { ...p, bare: true };
     const tabs = released(s.slug, p.slug) ? p.tabs.filter(present) : [];
-    return tabs.length ? { ...p, tabs } : { ...p, blurb: 'Coming soon.', tabs: SOON }; // unreleased, or released but not pushed yet
+    return tabs.length ? { ...p, tabs } : { ...p, bare: false, blurb: 'Coming soon.', tabs: SOON }; // unreleased, or released but not pushed yet
   })
     .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
 }));
