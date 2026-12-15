@@ -1,6 +1,6 @@
 ---
-// Comments under a page: anyone can write, no login; the owner approves each one by email before it
-// shows. Talks to the comments service (humble-bots/comments). Replies thread one level deep.
+// Comments under a page: anyone can write, no login. Most post at once; the service holds what its
+// filter flags for the owner (humble-bots/comments/src/filter.js). Talks to the comments service (humble-bots/comments). Replies thread one level deep.
 interface Props { endpoint: string; sitekey: string; page: string }
 const { endpoint, sitekey, page } = Astro.props;
 ---
@@ -17,7 +17,6 @@ const { endpoint, sitekey, page } = Astro.props;
     <label class="hp" aria-hidden="true">Leave this field empty<input name="hp_field" tabindex="-1" autocomplete="off" /></label>
     <div class="c-turnstile"></div>
     <div class="c-row"><button type="submit">Post comment</button><span class="c-msg" role="status"></span></div>
-    <p class="muted small">Comments are moderated and appear once approved.</p>
   </form>
 </section>
 <style is:global>
@@ -68,7 +67,7 @@ const { endpoint, sitekey, page } = Astro.props;
     }
     async function load() {
       try {
-        const r = await fetch(`${endpoint}/comments?page=${encodeURIComponent(page)}`);
+        const r = await fetch(`${endpoint}/comments?page=${encodeURIComponent(page)}`, { cache: 'no-store' });
         const { comments = [] } = await r.json();
         list.replaceChildren();
         const tops = comments.filter((c) => !c.parent || !comments.some((p) => p.id === c.parent));
@@ -97,7 +96,8 @@ const { endpoint, sitekey, page } = Astro.props;
         const out = await r.json();
         if (!r.ok) throw new Error(out.error || 'Could not send.');
         form.reset(); parent = null; replying.hidden = true;
-        msg.className = 'c-msg ok'; msg.textContent = 'Thanks. Your comment will appear once it is approved.';
+        msg.className = 'c-msg ok'; msg.textContent = out.shown ? 'Posted.' : 'Thanks. Your comment will appear shortly.';
+        if (out.shown) load();
       } catch (err) { msg.className = 'c-msg err'; msg.textContent = err.message; }
       finally { btn.disabled = false; if (widget != null) turnstile.reset(widget); }
     });
