@@ -262,8 +262,12 @@ def plate(root, lid, k, spec, body=None):
                                                           adsk.core.Point3D.create(guess.x + 1, guess.y + 1, 0))
             dd.parameter.value = ref[1] / CM
             dd.parameter.name = f"{lid}_p{k + 1}_reach"
-        c = sk.sketchCurves.sketchCircles.addByCenterRadius(centre, dia / 2 / CM)
         cg = centre.geometry
+        if centre.isReference:   # own centre point, constrained onto the projected one: a circle that SHARES a
+            own = sk.sketchPoints.add(adsk.core.Point3D.create(cg.x + 0.05, cg.y + 0.05, 0))  # projected point keeps
+            sk.geometricConstraints.addCoincident(own, centre)  # its old geometry after an update (2707.1.23)
+            centre = own
+        c = sk.sketchCurves.sketchCircles.addByCenterRadius(centre, dia / 2 / CM)
         dim_diameter(sk, c, f"{lid}_p{k + 1}_d{len(circles) + 1}", adsk.core.Point3D.create(cg.x + dia / 30, cg.y + dia / 30, 0))
         circles.append(c)
         prev = centre

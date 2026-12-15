@@ -65,3 +65,202 @@ def get_latest(name, save=True):
         doc.save("update test: Get Latest")
     print(json.dumps({"doc": name, "refs_before": refs, "refs_after": after, "bodies": bodies, "unhealthy": unhealthy}))
     doc.close(False)
+
+
+# ---------- minimal Derive refresh probe: which build order gives a Derive that Get Latest can refresh? ----------
+
+def _line_src(name, mm):
+    from fx import folder, new_doc
+    doc, des = new_doc(name)
+    root = des.rootComponent
+    sk = root.sketches.add(root.xYConstructionPlane)
+    sk.name = "S"
+    ln = sk.sketchCurves.sketchLines.addByTwoPoints(sk.originPoint, adsk.core.Point3D.create(mm / CM * 1.1, 0, 0))
+    sk.geometricConstraints.addHorizontal(ln)
+    d = sk.sketchDimensions.addDistanceDimension(sk.originPoint, ln.endSketchPoint,
+                                                 adsk.fusion.DimensionOrientations.HorizontalDimensionOrientation,
+                                                 adsk.core.Point3D.create(1, 1, 0))
+    d.parameter.value = mm / CM
+    d.parameter.name = "len"
+    doc.saveAs(name, folder(), "derive probe source", "")
+    return doc
+
+
+@keep_active
+def probe_build():
+    """Pair A: source closed before the target is saved. Pair B: source stays open until after."""
+    from fx import folder, new_doc
+    for tag in ("A", "B"):
+        src_doc = _line_src(f"zz probe src {tag}", 100.0)
+        sdes = adsk.fusion.Design.cast(src_doc.products.itemByProductType("DesignProductType"))
+        doc, des = new_doc(f"zz probe dst {tag}")
+        root = des.rootComponent
+        di = root.features.deriveFeatures.createInput(sdes)
+        di.sourceEntities = [sdes.rootComponent.sketches.item(0)]
+        root.features.deriveFeatures.add(di)
+        if tag == "A":
+            src_doc.close(False)
+        doc.saveAs(f"zz probe dst {tag}", folder(), "derive probe target", "")
+        print(tag, "refs after save", doc.documentReferences.count)
+        doc.close(False)
+        if tag == "B":
+            src_doc.close(False)
+
+
+@keep_active
+def probe_edit(mm=150.0):
+    for tag in ("A", "B"):
+        doc, des = _open(f"zz probe src {tag}")
+        des.allParameters.itemByName("len").expression = f"{mm} mm"
+        doc.save(f"len {mm}")
+        doc.close(False)
+    print("edited")
+
+
+@keep_active
+def probe_check(save=False):
+    out = {}
+    for tag in ("A", "B"):
+        doc, des = _open(f"zz probe dst {tag}")
+        r = {"refs": doc.documentReferences.count}
+        try:
+            dr = des.rootComponent.features.deriveFeatures.item(0).documentReference
+            r["out_of_date"] = dr.isOutOfDate
+            if dr.isOutOfDate:
+                r["get_latest"] = dr.getLatestVersion()
+        except Exception as e:
+            r["ref_error"] = str(e)[:60]
+        des.computeAll()
+        ln = des.rootComponent.sketches.item(0).sketchCurves.sketchLines.item(0)
+        r["line_mm"] = round(ln.length * CM, 2)
+        if save:
+            doc.save("probe get latest")
+        doc.close(False)
+        out[tag] = r
+    print(json.dumps(out))
+
+
+def _out_of_date(doc, des):
+    """True when any Derive or inserted occurrence of doc points at an older version than the latest.
+    documentReferences reads 0 on a script-opened document and getLatestVersion() throws, but the Derive's
+    documentReference.isOutOfDate and doc.updateAllReferences() work (2707.1.23)."""
+    flags = []
+    for f in des.rootComponent.features.deriveFeatures:
+        try:
+            flags.append(f.documentReference.isOutOfDate)
+        except Exception:
+            pass
+    for o in des.rootComponent.occurrences:
+        try:
+            if o.isReferencedComponent:
+                flags.append(o.documentReference.isOutOfDate)
+        except Exception:
+            pass
+    return any(flags), len(flags)
+
+
+@keep_active
+def get_latest_safe(name, wait_s=45, save=False):
+    """Poll until the document knows it is out of date, update, recompute, report; save only if it changed.
+    Saving a consumer before the source's new version has landed pins it as 'latest' with the old geometry."""
+    import time
+    doc, des = _open(name)
+    t0, ood, n = time.time(), False, 0
+    while time.time() - t0 < wait_s:
+        adsk.doEvents()
+        ood, n = _out_of_date(doc, des)
+        if ood:
+            break
+        time.sleep(1.0)
+    waited = round(time.time() - t0, 1)
+    updated = doc.updateAllReferences() if ood else False
+    des.computeAll()
+    root = des.rootComponent
+    bodies = {b.name: _bbox(b) for b in root.bRepBodies}
+    for o in root.allOccurrences:
+        for b in o.bRepBodies:
+            if b.isVisible:
+                bodies[o.fullPathName + "/" + b.name] = _bbox(b)
+    if ood and save:
+        doc.save("Get Latest")
+    print(json.dumps({"doc": name, "out_of_date": ood, "refs_checked": n, "waited_s": waited, "updated": updated,
+                      "saved": bool(ood and save), "bodies": bodies}))
+    doc.close(False)
+
+
+@keep_active
+def replate(lid="L2"):
+    """Rebuild a link part's plates in place (same file, so assemblies keep their reference)."""
+    import fx_arm as A
+    from fx import material
+    doc, des = _open(f"{lid} {A.LINKS[lid]}")
+    root = des.rootComponent
+    for e in list(root.features.extrudeFeatures):     # agent features first, so nothing hangs on the old geometry
+        e.deleteMe()
+    for s in [s for s in root.sketches if s.name.startswith(f"{lid} plate")]:
+        s.deleteMe()
+    for f in root.features.deriveFeatures:            # the one refresh that works every time through the API:
+        f.setSourceEntities(list(f.sourceEntities), [])  # re-set the same sources, and the Derive re-reads the
+    des.computeAll()                                   # latest saved skeleton
+    body, ok = None, []
+    for k, spec in enumerate(A.PLATES[lid]):
+        body, fc = A.plate(root, lid, k, spec, body)
+        ok.append(fc)
+    body.name = f"{A.LINKS[lid]} plate"
+    body.material = material("Aluminum 6061")
+    doc.save("plates rebuilt: own centre points constrained to the projected ones")
+    print(json.dumps({"doc": doc.name, "constrained": ok, "plate": _bbox(body)}))
+    doc.close(False)
+
+
+@keep_active
+def probe2_build():
+    """Source: a dimensioned circle. Target: Derive it and extrude the DERIVED profile directly (no own sketch)."""
+    from fx import folder, new_doc
+    doc, des = new_doc("zz probe2 src")
+    root = des.rootComponent
+    sk = root.sketches.add(root.xYConstructionPlane)
+    sk.name = "S"
+    c = sk.sketchCurves.sketchCircles.addByCenterRadius(sk.originPoint, 2.0)
+    d = sk.sketchDimensions.addDiameterDimension(c, adsk.core.Point3D.create(3, 3, 0))
+    d.parameter.name = "dia"
+    doc.saveAs("zz probe2 src", folder(), "probe2 source", "")
+    tdoc, tdes = new_doc("zz probe2 dst")
+    troot = tdes.rootComponent
+    di = troot.features.deriveFeatures.createInput(des)
+    di.sourceEntities = [root.sketches.item(0)]
+    troot.features.deriveFeatures.add(di)
+    prof = troot.sketches.item(0).profiles.item(0)
+    troot.features.extrudeFeatures.addSimple(prof, adsk.core.ValueInput.createByString("10 mm"),
+                                             adsk.fusion.FeatureOperations.NewBodyFeatureOperation)
+    tdoc.saveAs("zz probe2 dst", folder(), "probe2 target", "")
+    print("dst body width mm", round((troot.bRepBodies.item(0).boundingBox.maxPoint.x) * 2 * CM, 2))
+    tdoc.close(False)
+    doc.close(False)
+
+
+@keep_active
+def probe2_edit(mm=60.0):
+    doc, des = _open("zz probe2 src")
+    des.allParameters.itemByName("dia").expression = f"{mm} mm"
+    doc.save(f"dia {mm}")
+    doc.close(False)
+    print("edited")
+
+
+@keep_active
+def probe2_check():
+    import time
+    doc, des = _open("zz probe2 dst")
+    t0, ood = time.time(), False
+    while time.time() - t0 < 45 and not ood:
+        adsk.doEvents()
+        ood, _ = _out_of_date(doc, des)
+        time.sleep(1.0)
+    doc.updateAllReferences()
+    des.computeAll()
+    r = des.rootComponent
+    print(json.dumps({"out_of_date": ood,
+                      "derived_circle_d_mm": round(r.sketches.item(0).sketchCurves.sketchCircles.item(0).radius * 2 * CM, 2),
+                      "body_width_mm": round(r.bRepBodies.item(0).boundingBox.maxPoint.x * 2 * CM, 2)}))
+    doc.close(False)

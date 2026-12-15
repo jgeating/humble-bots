@@ -58,3 +58,29 @@ What the stuck part shows:
 Open: does the **Get Latest button in the Fusion UI** update it? If yes, this is an API gap and the agent needs another route. If no, the Derive itself is broken.
 
 Also found: **archiving by renaming and moving does not cut references.** A reference follows the file, not its name. L2 Asm and Arm Asm still point at the archived L2 part `L2 upper arm (try 8)`, so they need rebuilding once the part question is settled.
+
+## Getting updates through the API (2026-12-15, later)
+
+Tests with the jointed chain and two small probe pairs (`zz probe …` in the test folder; `fx_update.probe_*`):
+
+| Finding | Evidence |
+|---|---|
+| **Derived geometry updates** after `doc.updateAllReferences()` + `computeAll()`, as long as the Derive knows it is out of date | probe pair A: the derived line went from 100 to 150 |
+| `documentReferences` reads 0 on a document opened by script, and `getLatestVersion()` throws; `updateAllReferences()` still works | probe pairs A and B |
+| **Saving a consumer too early pins it.** Get Latest before the source's new version has landed, then save, and the consumer records the new version with the old geometry; afterwards it never shows as out of date | the L2 part, jointed run 1 |
+| **The part's own sketches don't re-solve.** After an update, circles projected from the derived interface move, but a circle constrained to them keeps its old place, and the extrude keeps the old plate. Re-setting the Derive's sources, rolling the timeline, and nudging dimensions didn't fix it | L2 plate: projected circle at 300, own circle at 350 |
+| Out-of-date detection is not reliable: probe 2's target never showed out of date although its source had a newer version | probe 2 |
+
+**Where that leaves the method:**
+- Derive is reliable for bringing geometry in at build time.
+- Through the API it is not yet reliable for pushing later skeleton edits into existing parts.
+- Untested: whether the Get Latest button in Fusion's UI regenerates parts properly. That's the route the owner uses in Fusion.
+
+**Options:**
+1. **Agent parts regenerate.** After a skeleton edit, the agent rebuilds its own parts' features from the fresh skeleton (a new Derive plus its recipe); Derive only brings geometry in. Owner parts update through the UI Get Latest. This works today: a part built after an edit always came out right.
+2. **Keep digging into the API** (Autodesk forum and docs) for a call that re-solves dependent sketches, and keep incremental updates.
+3. **Test the UI button** with full-screen control (computer use), to learn whether Fusion's own update is sound.
+
+State left behind:
+- The L2 skeleton is at 300 mm, matching `arm3_coincident.yaml`.
+- The L2 part was last saved holding the 350 mm geometry, so it is stale. The next step is to regenerate it.
