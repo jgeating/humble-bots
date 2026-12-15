@@ -5,7 +5,7 @@
 //   doc:   a Markdown file of this repository, path from the repo root (rendered in the site)
 //   embed: a static page copied into the site (library explorers, interactive figures), shown full-height
 //   md:    a Markdown file in site/src/content/projects/
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string }; // from: repo file an embed is copied from
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[] };
@@ -40,6 +40,11 @@ const ALL: Section[] = [
         { slug: 'method', title: 'Method', doc: 'cad/METHOD.md' },
         { slug: 'fusion-gotchas', title: 'Fusion gotchas', doc: 'cad/FUSION_GOTCHAS.md' },
         { slug: 'onshape-gotchas', title: 'Onshape gotchas', doc: 'cad/ONSHAPE_GOTCHAS.md' } ] },
+      { slug: 'pcba', title: 'PCBAs', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [
+        { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' },
+        { slug: 'process', title: 'Process', doc: 'pcba/PROCESS.md' },
+        { slug: 'starter', title: 'Starter kit', doc: 'pcba/starter/README.md' },
+        { slug: 'agent-guide', title: 'Agent guide', doc: 'pcba/starter/AGENT.md' } ] },
       { slug: 'agent-protocol', title: 'Agent protocol', blurb: 'Several agents, one git repository: worktrees, tiers, claims, inbox.', tabs: [
         { slug: '', title: 'Protocol', doc: 'protocol/PROTOCOL.md' },
         { slug: 'tiers', title: 'Evidence tiers', doc: 'protocol/TIERS.md' },
@@ -111,5 +116,7 @@ export function docRoutes(base: string) {
   const map: Record<string, string> = {};
   for (const s of SECTIONS) for (const p of s.pages) for (const t of p.tabs)
     for (const f of [t.doc, t.from]) if (f) map[f] = `${b}/${[s.slug, p.slug, t.slug].filter(Boolean).join('/')}/`;
+  // pages copied into the site as they are (copy-libraries.mjs EMBED_DIRS)
+  if (existsSync('../pcba/hubs')) for (const f of readdirSync('../pcba/hubs')) if (f.endsWith('.html')) map[`pcba/hubs/${f}`] = `${b}/embed/pcba/hubs/${f}`;
   return map;
 }
