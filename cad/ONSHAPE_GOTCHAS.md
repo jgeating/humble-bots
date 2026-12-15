@@ -233,3 +233,16 @@ Traps on the way:
   - With the seed on an edge inside the countersink, it finds nothing and shows no preview.
   - "Match faces in parts" with the part picked worked for plain counterbore-free holes (front ring).
 - **Selecting faces for Measure in a busy assembly picks whole parts or connector glyphs.** A silhouette check in an orthographic view was faster and more reliable.
+
+## Python → Onshape design loop (2026-12-15, build123d links + real screws)
+
+- **A 3-D OCC fillet on a full-revolution edge** (a turned part's collar root) imports into Onshape with the wrong volume. One test read +34.5 cm³ (+9.5 %); the plain revolve and the profile-drawn fillet both matched exactly.
+  - Draw such fillets as arcs in the 2-D profile before the revolve.
+  - Always read back Mass properties after an import or Update: it was the only thing that caught this.
+- **"Combine to a single Part Studio" can take over a minute** for a new STEP. Only the STEP element shows at first; the Part Studio appears later. Wait before importing again.
+- **Update keeps the part names from the first import.** Changed STEP labels do not rename existing parts. Get the labels right before the first import.
+- **The browser upload limit is about 10 MB per file.**
+  - Deep-copied threaded screws (36) made a 29 MB STEP.
+  - One labelled compound per screw instance keeps the geometry shared (2.5 MB) and every name.
+- **The Reference manager ("update to latest / selective update") acts on the open tab only.** Version-bump each Part Studio that derives a publication.
+- **A Derive's version can be chosen directly:** Part Studio field › version-graph icon › pick the version. This works even when no "newer version" badge shows yet.
