@@ -73,7 +73,7 @@ def build(check=False):
             "coverage": cov.summarize(drops, os.path.join(HERE, "COVERAGE.md")), "drops": pl.drops_meta(drops)}
     reg = pl.registry(rows, NUM_FIELDS, ("id", "vendor", "name", "category"),
                       "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.")
-    pl.write(HERE, "{{LIB}}", "{{ROWS}}", rows, meta, reg)
+    pl.write(HERE, "{{LIB}}", "{{ROWS}}", rows, meta, reg, lib="{{LIB}}")
     return pl.report(f"{len(rows)} {{ROWS}} from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in rows)} corroborated (T4); "
                      f"{sum(any(f.startswith('implausible') for f in r['flags']) for r in rows)} with implausible flags", problems, check)

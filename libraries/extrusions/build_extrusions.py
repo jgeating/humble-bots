@@ -8,6 +8,7 @@ Format in SCHEMA.md, spaces and stop rule in COVERAGE.md. The shared steps (drop
 plausibility, coverage, writing data and the page) are ../common/; this file holds the schema and the section maths.
 Published values are never changed; computed ones carry a `_calc` suffix and say their basis.
 """
+import math
 import os
 import re
 import shutil
@@ -71,7 +72,7 @@ def alloy_group(r):
 
 
 def compute(r):
-    """Section properties, mass and stiffness from an exact, checked section only (section.gate); nothing idealised.
+    """Section properties, mass and stiffness from a sourced section (section.gate): maker CAD, dimensioned or traced drawing.
     Published values are kept as filed and checked against the exact section (> 10 % apart: check:* flag)."""
     c = {}
     if r.get("drawing") and (r["drawing"] or {}).get("url"):
@@ -86,7 +87,9 @@ def compute(r):
         r["flags"].append(f"density_assumed:{DENSITY_DEFAULT}")
     c.update({k + "_calc": v for k, v in p.items()})
     c["mass_kg_m_calc"] = round(p["area_mm2"] * rho / 1000, 3)
-    c["geometry"] = f"exact ({s['basis']}), checked by {s['checked_by']}"
+    c["checked"] = section.checked(s, c["mass_kg_m_calc"], r.get("mass_kg_m"))
+    c["geometry"] = f"{s['basis']} by {s['by']}" + (f", checked by {s['checked_by']}" if s.get("checked_by") else "") + \
+        ("" if c["checked"] else ", not checked yet")
     c["density_g_cm3"] = rho
     for f in ("area_mm2", "mass_kg_m", "Ix_mm4", "Iy_mm4", "Wx_mm3", "Wy_mm3"):
         pub, calc = r.get(f), c.get(f + "_calc")
@@ -101,6 +104,17 @@ def compute(r):
     return c
 
 
+def envelope_check(r):
+    """Physical consistency (spot check 2026-12-15): the published kg/m must fit inside the envelope minus the bore."""
+    w, h, m, b = r.get("outer_w_mm"), r.get("outer_h_mm") or r.get("outer_w_mm"), r.get("mass_kg_m"), r.get("bore_mm") or 0
+    if not (w and m):
+        return []
+    rho = DENSITY.get(r["alloy_group"], DENSITY_DEFAULT)
+    room = w * h - (math.pi * b * b / 4 if r.get("bore_shape", "round") == "round" else 0)
+    area = m * 1000 / rho
+    return [f"implausible:mass_kg_m:{m:g} kg/m needs {area:.0f} mm2, envelope minus bore leaves {room:.0f}"] if area > 1.02 * room else []
+
+
 def sourceability(r):
     rt = r.get("purchase_route")
     if rt in ("credit_card", "both") and r.get("price_usd_m"):
@@ -112,7 +126,7 @@ def sourceability(r):
 
 def build(check=False):
     drops = rec.load_drops([os.path.join(HERE, "drops", a, "*.json") for a in ("claude", "gemini", "chatgpt")], REPO)  # other agents' drops are read, never edited
-    rows, problems = pl.ingest(drops, clean, dup_key, merge_dup)
+    rows, problems = pl.ingest(drops, clean, dup_key, merge_dup, fill_by_id=True)
     problems += pl.spotcheck(rows, os.path.join(HERE, "reviews"))
     shutil.rmtree(SVG, ignore_errors=True)
     os.makedirs(SVG, exist_ok=True)
@@ -120,6 +134,7 @@ def build(check=False):
     for r in rows:
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         r["alloy_group"] = alloy_group(r)
+        r["flags"] += envelope_check(r)
         r["calc"] = compute(r)
         r["calc"]["sourceability"] = sourceability(r)
         r["flags"] = sorted(set(r["flags"]))
@@ -133,7 +148,7 @@ def build(check=False):
     reg = pl.registry(rows, NUM_FIELDS, ("id", "supplier", "name", "part_number"),
                       "Already ingested; same supplier + dimensions merge. Fill 'missing' fields.")
     expl = [dict(r, svg_markup=open(os.path.join(HERE, r["calc"]["svg"])).read()) if r["calc"].get("svg") else r for r in rows]
-    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl)
+    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl, lib="extrusions")
     return pl.report(f"{len(rows)} profiles from {len(drops)} drops, {meta['n_suppliers']} suppliers; alloy {meta['by_alloy']}; "
                      f"route {meta['by_route']}; {meta['n_svg']} exact sections drawn; "
                      f"{sum(any(f.startswith(('implausible', 'check:', 'geometry:')) for f in r['flags']) for r in rows)} "

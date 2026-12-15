@@ -83,7 +83,12 @@ def clean(raw, drop):
 def merge_dup(base, new):
     base["summary_only"] = base["summary_only"] and new["summary_only"]  # one page read is enough
     merge_joints(base, new)
+    jsup = {f: v for f, v in (new.get("supersedes") or {}).items() if _jkey(f)}
+    if jsup:  # joint corrections are applied per joint above; records.merge would swap the whole list
+        new = dict(new, supersedes={f: v for f, v in new["supersedes"].items() if f not in jsup})
     rec.merge(base, new, NUM_FIELDS, TEXT_FIELDS, COMMERCIAL, AGREE)
+    if jsup:
+        base["supersedes"] = dict(base.get("supersedes") or {}, **jsup)
 
 def dup_key(r):
     """Vendor (first word) + model: 'Universal Robots' 'UR5e' and 'Universal Robots A/S' 'UR5e' merge."""
@@ -92,20 +97,50 @@ def dup_key(r):
     return v + ":" + n.replace("_", "")
 
 
+def _jkey(f):
+    """A supersedes key that names joint values: 'joints', 'joints.<key>' or 'J<n>.<key>'."""
+    return f == "joints" or f.startswith("joints.") or bool(re.match(r"J\d+\.", f))
+
+
+def _jsup(r):
+    return {f for f, ref in (r.get("supersedes") or {}).items() if _jkey(f) and str(ref).startswith("reviews/")}
+
+
+def _covers(sup, n, k):
+    return "joints" in sup or f"joints.{k}" in sup or f"J{n}.{k}" in sup
+
+
 def merge_joints(base, new):
+    """Fill joint values per joint. A reviewed correction (supersedes 'joints', 'joints.<key>' or 'J<n>.<key>')
+    replaces the value and closes its conflict, whichever drop loads first; otherwise a differing value is a conflict."""
     if not base.get("joints"):
         base["joints"] = new.get("joints") or []
         return
+    sup, bsup = _jsup(new), _jsup(base)
     by_j = {j.get("j"): j for j in base["joints"]}
     for j in new.get("joints") or []:
         b = by_j.get(j.get("j"))
-        if b is None:
+        if b is None:  # a joint the base never listed: add it
+            if j.get("j") is not None:
+                base["joints"].append(dict(j))
+                by_j[j["j"]] = base["joints"][-1]
+                base["joints"].sort(key=lambda x: x.get("j") or 0)
             continue
+        n = int(j["j"]) if j.get("j") else "?"
         for k, v in j.items():
-            if b.get(k) in (None, "") and v not in (None, ""):
+            if k == "j" or v in (None, ""):
+                continue
+            if _covers(sup, n, k):
+                if b.get(k) not in (None, "", v):
+                    base.setdefault("superseded", []).append({"field": f"J{n}.{k}", "value": b[k], "by": new["drops"][0]})
                 b[k] = v
+                base["flags"] = [f for f in base["flags"] if not str(f).startswith(f"conflict:J{n}.{k}:")]
+            elif b.get(k) in (None, ""):
+                b[k] = v
+            elif _covers(bsup, n, k):
+                continue  # the base already holds a reviewed correction
             elif isinstance(v, float) and isinstance(b.get(k), float) and abs(v - b[k]) > AGREE * max(abs(v), abs(b[k]), 1e-9):
-                base["flags"].append(f"conflict:J{int(j['j']) if j.get('j') else '?'}.{k}:{b[k]} vs {v} ({new['drops'][0]})")
+                base["flags"].append(f"conflict:J{n}.{k}:{b[k]} vs {v} ({new['drops'][0]})")
 
 
 def link_actuators(arms):
@@ -182,6 +217,15 @@ def build(check=False):
     pl.unique_ids(arms)
     problems += pl.spotcheck(arms, os.path.join(HERE, "reviews"))
     act = link_actuators(arms)
+    img_users = {}   # one picture used by several records: a series photo unless the record says so (spot check 2026-12-15)
+    for r in arms:
+        for u in {i.get("url") for i in r.get("images") or [] if isinstance(i, dict) and i.get("url")}:
+            img_users.setdefault(u, []).append(r)
+    for rs in img_users.values():
+        if len(rs) > 1:
+            for r in rs:
+                if "image:series_level" not in r["flags"]:
+                    r["flags"].append(f"image:shared:{len(rs)}")
     for r in arms:
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         for j in r["joints"]:
@@ -204,7 +248,7 @@ def build(check=False):
                       "Already ingested. Same vendor + name so a new record merges; fill every 'missing' field the maker publishes.",
                       extra=lambda r: {"sources": [x.get("url") for x in r["sources"][:4]]},
                       more_missing=lambda r: [] if r["joints"] else ["joints"])
-    pl.write(HERE, "arms", "arms", arms, meta, reg)
+    pl.write(HERE, "arms", "arms", arms, meta, reg, lib="arms")
     return pl.report(f"{len(arms)} arms from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in arms)} corroborated (T4); {meta['n_search_summary']} from search summaries only; "
                      f"actuator links {act}; {sum(any(f.startswith('implausible') for f in r['flags']) for r in arms)} with implausible flags",

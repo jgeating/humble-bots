@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Library dashboard: one page of health numbers for every benchmark library and the vendor master.
+
+Goal it measures (owner, 2026-12-15): records with a minimum set of plottable fields beat raw count; fill gaps
+before adding products. So the headline is records at L1 and L2 (common/levels.py), price is its own column, and
+unchecked records are counted, never hidden.
+
+Reads only what the builders already wrote (data/<lib>.json, explorer thumbs, reviews/, the vendor master) and writes
+libraries/dashboard/data.json, appends one line per day to dashboard/history.jsonl, and writes
+libraries/dashboard/index.html (template.html with the data inlined, so the page works as one file).
+
+    python3 libraries/common/dashboard.py            # rebuild
+    python3 libraries/common/dashboard.py --print    # also print the summary table
+
+A new library joins by adding one entry to LIBS and one to levels.LEVELS. Nothing here edits a library.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import levels  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]          # libraries/
+OUT = ROOT / "dashboard"
+AGENTS = ("claude", "gemini", "chatgpt")
+
+# Focus order (owner 2026-12-15): extrusions, fans, arms; actuators later.
+LIBS = [
+    {"id": "extrusions", "title": "Extrusions", "what": "closed aluminium profiles", "focus": True,
+     "data": "extrusions/data/extrusions.json", "rows": "profiles", "maker": "supplier",
+     "page": "extrusions/explorer/", "explorer": "extrusions/explorer", "vendor_cats": ["extrusion_profile"]},
+    {"id": "fans", "title": "Fans", "what": "axial fans, blowers and crossflow fans", "focus": True,
+     "data": "fans/data/fans.json", "rows": "fans", "maker": "vendor",
+     "page": "fans/explorer/", "explorer": "fans/explorer", "vendor_cats": ["fan"]},
+    {"id": "arms", "title": "Robot arms", "what": "cobots, industrial, research and hobby arms", "focus": True,
+     "data": "arms/data/arms.json", "rows": "arms", "maker": "vendor",
+     "page": "arms/explorer/", "explorer": "arms/explorer", "vendor_cats": ["arm"]},
+    {"id": "actuators", "title": "Actuators", "what": "geared robot joints and frameless motors (later)", "focus": False,
+     "data": "actuators/data/actuators.json", "rows": "actuators", "maker": "vendor",
+     "page": "explorer/", "explorer": "explorer", "vendor_cats": ["actuator"]},
+]
+
+LINK_RE = re.compile(r"Online:\s*(\d+) URLs:([^\n]*)")
+FLAG_KINDS = ("implausible", "conflict", "spotcheck", "cited_but_null", "check")
+
+
+def agent_of(path: str) -> str:
+    for a in AGENTS:
+        if f"drops/{a}/" in path:
+            return a
+    return "other"
+
+
+def linkcheck(lib_dir: Path) -> dict | None:
+    f = lib_dir / "reviews" / "linkcheck.md"
+    m = LINK_RE.search(f.read_text()) if f.exists() else None
+    if not m:
+        return None
+    out = {"checked": int(m.group(1))}
+    out.update({k: int(n) for k, n in re.findall(r"(\w+) (\d+)", m.group(2))})
+    return out
+
+
+def reviews(lib_dir: Path) -> dict:
+    d = lib_dir / "reviews"
+    files = sorted(p.name for p in d.glob("2*.md")) if d.exists() else []
+    last = max((n[:8] for n in files), default=None)
+    return {"n": len(files), "last": f"{last[:4]}-{last[4:6]}-{last[6:]}" if last else None}
+
+
+def vendors() -> dict:
+    """Vendor master funnel per category (stage 1 discovery -> 2 evaluate -> 3 deep), read-only."""
+    f = ROOT / "vendors" / "data" / "vendors.json"
+    if not f.exists():
+        return {}
+    vs = json.loads(f.read_text())["vendors"]
+    out = {}
+    for cfg in LIBS:
+        mine = [v for v in vs if set(v.get("categories") or []) & set(cfg["vendor_cats"])]
+        out[cfg["id"]] = {
+            "n": len(mine),
+            "makers": sum("maker" in (v.get("roles") or []) for v in mine),
+            "resellers": sum(bool(set(v.get("roles") or []) & {"distributor", "marketplace", "robot_reseller"}) and "maker" not in (v.get("roles") or []) for v in mine),
+            "role_unknown": sum(not v.get("roles") for v in mine),
+            "leads": sum(bool(v.get("lead")) for v in mine),
+            "status": dict(collections.Counter(v.get("status") or "listed" for v in mine)),
+        }
+    return out
+
+
+def library(cfg: dict) -> dict:
+    lib, lib_dir = cfg["id"], ROOT / cfg["id"]
+    f = ROOT / cfg["data"]
+    d = json.loads(f.read_text()) if f.exists() else {"meta": {}, cfg["rows"]: []}
+    rows, meta = d[cfg["rows"]], d["meta"]
+    n = len(rows)
+    th = levels.thumbs_of(str(ROOT / cfg["explorer"]))
+    rev = levels.reviewed_ids(str(lib_dir / "reviews"))
+    lv = [levels.level(lib, r, th) for r in rows]
+    chk = [levels.checked(r, rev) for r in rows]
+    L = levels.LEVELS[lib]
+    pct = lambda k: round(100 * k / n, 1) if n else 0.0  # noqa: E731
+
+    def fill(items):
+        return [{"label": lab, "pct": pct(sum(t(r, th) for r in rows))} for lab, t in items]
+
+    # Drops: who contributed what, when; and a scorecard from the merged records each agent's drops touched.
+    drop_agent = {dr.get("drop"): agent_of(dr.get("path", "")) for dr in meta.get("drops", [])}
+    by_agent = collections.defaultdict(lambda: {"drops": 0, "filed": 0, "records": 0, "l1": 0, "checked": 0, "only": 0})
+    timeline = collections.defaultdict(collections.Counter)
+    for dr in meta.get("drops", []):
+        a = agent_of(dr.get("path", ""))
+        by_agent[a]["drops"] += 1
+        by_agent[a]["filed"] += dr.get("n") or 0
+        if dr.get("date"):
+            timeline[dr["date"]][a] += dr.get("n") or 0
+    for r, l, c in zip(rows, lv, chk):
+        ags = {drop_agent.get(x, "other") for x in r.get("drops") or []}
+        for a in ags:
+            s = by_agent[a]
+            s["records"] += 1
+            s["l1"] += l >= 1
+            s["checked"] += c
+            s["only"] += len(ags) == 1
+    open_leads = sum(len(dr.get("leads") or []) for dr in meta.get("drops", []))
+
+    flags, flagged = collections.Counter(), 0
+    for r in rows:
+        kinds = {str(x).split(":")[0] for x in r.get("flags") or []} & set(FLAG_KINDS)
+        flagged += bool(kinds)
+        flags.update(kinds)
+
+    spaces = [{"space": s["space"], "status": s["status"], "nights": s.get("nights", 0), "last": s.get("last"),
+               "records": s.get("records", 0)} for s in meta.get("coverage", {}).get("spaces", [])]
+    searchable = [s for s in spaces if s["status"] != "unsearchable"]
+    missing = collections.Counter(m for r, l in zip(rows, lv) if l < 2 for m in levels.missing(lib, r, th))
+
+    return {
+        "id": lib, "title": cfg["title"], "what": cfg["what"], "page": cfg["page"], "focus": cfg["focus"],
+        "built": meta.get("built"), "records": n, "makers": len({r.get(cfg["maker"]) for r in rows}),
+        "levels": [lv.count(0), lv.count(1), lv.count(2)], "plottable": n - lv.count(0),
+        "checked": sum(chk), "checked_pct": pct(sum(chk)),
+        "l1_fields": fill(L["L1"]), "l2_fields": fill(L["L2"]),
+        "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
+        "missing": missing.most_common(6),
+        "flagged": flagged, "flags": dict(flags),
+        "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
+        "timeline": {k: dict(v) for k, v in sorted(timeline.items())},
+        "spaces": spaces, "searchable": len(searchable),
+        "exhausted": sum(s["status"] == "exhausted" for s in searchable),
+        "links": linkcheck(lib_dir), "reviews": reviews(lib_dir),
+    }
+
+
+def history(libs: list, today: str) -> list:
+    """One line per day: records, plottable, L2, checked per library. Rewrites today's line on a rebuild."""
+    f = OUT / "history.jsonl"
+    lines = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    lines = [x for x in lines if x["date"] != today]
+    lines.append({"date": today, "libs": {L["id"]: {"records": L["records"], "plottable": L["plottable"],
+                                                    "l2": L["levels"][2], "checked": L["checked"]} for L in libs}})
+    lines.sort(key=lambda x: x["date"])
+    f.write_text("".join(json.dumps(x) + "\n" for x in lines))
+    return lines
+
+
+def main() -> int:
+    OUT.mkdir(exist_ok=True)
+    today = date.today().isoformat()
+    libs = [library(c) for c in LIBS]
+    data = {"generated": today, "agents": list(AGENTS), "libraries": libs, "vendors": vendors(),
+            "history": history(libs, today)}
+    (OUT / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    (OUT / "index.html").write_text((OUT / "template.html").read_text().replace("/*DATA*/null", blob))
+    if "--print" in sys.argv:
+        for L in libs:
+            print(f"{L['id']:11} {L['records']:6} rec  L0/L1/L2 {L['levels']}  checked {L['checked_pct']:5}%  "
+                  f"price {L['price_pct']:5}%  drops {L['drops']:4}  missing {L['missing'][:3]}")
+    print(f"wrote {OUT.relative_to(ROOT.parent)}/index.html, data.json, history.jsonl")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

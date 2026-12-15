@@ -1,0 +1,563 @@
+{
+ "drop": "claude_n_upkeep2-shopify_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "www.hiwonder.com robots + sitemap_products_1 (arm handles listed), product pages (429 at first)",
+  "wiki.hiwonder.com: xArm_AI, LeArm_AI, LeRobot SO-ARM101, MaxArm, ArmPi_FPV, ArmPi_Pro, ArmPi_mini, miniArm getting-started pages (no reach/payload/mass/repeatability in text)",
+  "www.yahboom.net robots + sitemap; study/DOFBOT_SE, DOFBOT-Pro, DOFBOT-Ultra (tutorial pages only, no specs); www.yahboom.store (429)",
+  "www.elephantrobotics.com sitemap; en/specifications, mycobot-280-pi-2023-en, mycobot-pro-630-en, mycobot-pro-630-specifications-en, mycobot-pro-600-en, mypalletizer-260-m5-en, myarm-mc, myarm-c650, myarm-m750, catbot-en (C3), panda-en (P3/P5), support pages",
+  "docs.elephantrobotics.com gitbook: 280 Pi parameters, myPalletizer 260 M5 parameters, Pro 630 machine specification",
+  "www.agilex.ai sitemap; products piper-6-dof-robotic-arm, piper-x-6-dof-robotic-arm-spherical-wrist, nero-7-dof-humanoid-robot-arm; global.agilex.ai (429)",
+  "www.waveshare.com (robots.txt Crawl-delay 60 honoured): roarm-m3-s-ai-kit, roarm-m2-ga, roarm-m2-s, roarm-m1, robot-arm-for-pi, robot-arm-for-micro-bit, wiki/RoArm-M1",
+  "docs.trossenrobotics.com interbotix_xsarms specifications px100..vx300 (10 pages), trossen_arm arms + wxcore; www.trossenrobotics.com (Wix, Crawl-delay 10) pincherx100, widowx-250, viperx-300, widowx",
+  "seeedstudio.com SO-ARM100 Pro p-6343, SO-ARM101 Pro p-6427; files.seeedstudio.com SO-101 PDF 100046482 (no text layer readable here)",
+  "github raw READMEs: TheRobotStudio/SO-ARM100, jess-moss/koch-v1-1, AlexanderKoch-Koch/low_cost_robot, AngelLM/Thor",
+  "adeept.com p0368, p0453; wiki.dfrobot.com/ROB0036, dfrobot.com product-192; fashionstar.com.hk star-arm-102; userguide-galaxea.github.io A1 + R1 pages and sitemap; docs.arduino.cc braccio-plus (404)",
+  "www.wlkata.com (429)"
+ ],
+ "blocked": [
+  "https://www.hiwonder.com: 429 on https://www.hiwonder.com/products/xarm-1s",
+  "https://www.hiwonder.com.cn: redirects to www.hiwonder.com (Shopify, 429 local_rate_limited)",
+  "https://www.yahboom.store: 429 on https://www.yahboom.store/products/dofbot-ultra",
+  "https://global.agilex.ai: 429 on https://global.agilex.ai/products/piper",
+  "https://www.wlkata.com: 429 on https://www.wlkata.com/products/wlkata-miromax-core-kit-6-axis-industrial-grade-robotic-arm-plc-ros2-matlab-voice-control-copy",
+  "AliExpress-only records (unbranded ABXY clamp kit, SCARA UNO kit, AR3 6-axis, 6DOF 20/25KG servo arm, AR4-style 2KG, eBay ARM-21N2): login wall / not attempted per brief"
+ ],
+ "leads": [
+  {
+   "name": "Hiwonder xArm 1S, MaxArm, ArmPi FPV/Pro/mini, xArm AI, LeArm AI, miniArm, LeRobot SO-101",
+   "url": "https://www.hiwonder.com/products/xarm-1s",
+   "why_not_ingested": "specs only on the Shopify store (429 local_rate_limited, IP-wide); wiki.hiwonder.com prints servo data but no arm specs. Store also lists arms not in the library: xarm2-0, jetarm, jetarm-pro, aiarm, armpi-ultra, nexarm, nexarm6-axis, nexarm-ros"
+  },
+  {
+   "name": "Yahboom DOFBOT / SE / Pro / Ultra specs",
+   "url": "https://www.yahboom.store/products/dofbot-ultra",
+   "why_not_ingested": "Shopify store 429; yahboom.net study pages are tutorials without a spec table"
+  },
+  {
+   "name": "Elephant E5 picture",
+   "url": "https://www.elephantrobotics.com/en/specifications/",
+   "why_not_ingested": "E5 appears only in the spec table; no E5 product page or picture on the maker site"
+  },
+  {
+   "name": "Elephant myCobot Pro 630 mass",
+   "url": "https://docs.elephantrobotics.com/docs/pro630-en/2-ProductFeature/2.1-MachineSpecification.html",
+   "why_not_ingested": "maker prints 'Weight <10kg' only"
+  },
+  {
+   "name": "Trossen Interbotix X-series masses, WidowX Core/Pro/Heavy repeatability",
+   "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html",
+   "why_not_ingested": "not printed on docs or www.trossenrobotics.com pages; docs PX150 page misprints reach 150mm (total span 900mm)"
+  },
+  {
+   "name": "WLKATA MiroMAX reach/mass",
+   "url": "https://www.wlkata.com/products/wlkata-miromax-core-kit-6-axis-industrial-grade-robotic-arm-plc-ros2-matlab-voice-control-copy",
+   "why_not_ingested": "Shopify 429"
+  },
+  {
+   "name": "Seeed SO-101 PDF",
+   "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100046482.pdf",
+   "why_not_ingested": "7-page PDF downloaded; no PDF text tool available in this run"
+  },
+  {
+   "name": "AgileX PiPER-L / PiPER-H maker pictures",
+   "url": "https://www.agilex.ai/products/piper-6-dof-robotic-arm",
+   "why_not_ingested": "no own pages on www.agilex.ai; only a 4-arm comparison graphic"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "open-hobby",
+   "queries": [
+    "maker docs/wikis first (Elephant gitbook, Hiwonder wiki, Yahboom study, Trossen docs, Galaxea guide), then one pass per Shopify store"
+   ],
+   "pages_read": 88,
+   "new_records": 0,
+   "new_fields": 15,
+   "saturated": false,
+   "notes": "Gap fill + spot-check fixes only. Every Shopify store hit 429 (local_rate_limited) on its first product request: the IP-wide limit from round 1 had not cleared."
+  }
+ ],
+ "records": [
+  {
+   "id": "elephant_robotics_mycobot_280",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot 280",
+   "category": "cobot",
+   "mass_kg": 0.86,
+   "sources": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/gitbook-en/2-serialproduct/2.1-280/2.1.2.1%20Introduction%20of%20product%20parameters.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2023/02/280_Pi-removebg-preview-拷贝-5.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-280-pi-2023-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Elephant gitbook, myCobot 280 Pi product parameters: Net Weight 860g (load 250g, radius 280mm, repeatability ±0.5mm agree with the record). The mass and picture are the 280 Pi version; the record does not name a controller variant (M5/Pi/Jetson/Arduino). Picture: the maker's cut-out of the 280 Pi from its own product page (replaces the Baidu group shot)."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_630",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro 630",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-pro-630-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/pro630-en/2-ProductFeature/2.1-MachineSpecification.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2024/02/产品图.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-pro-630-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: single-arm product render from the maker's Pro 630 page (replaces the Baidu group shot). Mass not filed: the maker's gitbook machine specification gives only 'Weight <10kg' (an upper bound); the spec page (mycobot-pro-630-specifications-en) gives no weight.",
+   "field_src": {}
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_600",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro 600",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-pro-600-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2021/07/Pro600_small_post_en2-.jpg",
+     "page": "https://www.elephantrobotics.com/en/mycobot-pro-600-en/",
+     "kind": "product"
+    }
+   ],
+   "notes": "Picture: one Pro 600 arm from the maker's Pro 600 page (small poster with the model name; replaces the Baidu group shot). Page also confirms dead weight 8.8 kg, payload 2 kg, radius 600 mm, repeatability ±0.5 mm.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "elephant_robotics_c3",
+   "vendor": "Elephant Robotics",
+   "name": "C3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/catbot-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2019/07/catbot_render.png",
+     "page": "https://www.elephantrobotics.com/en/catbot-en/",
+     "kind": "product"
+    }
+   ],
+   "notes": "Picture: single-arm render on the maker's 'Elephant Robotics C3' page (menu 'C Series', URL catbot-en); replaces the Baidu group shot. Page confirms 600 mm, ±0.05 mm, 3 kg, total weight 18 kg.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "elephant_robotics_p5",
+   "vendor": "Elephant Robotics",
+   "name": "P5",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/panda-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2019/07/Panda_5tran.png",
+     "page": "https://www.elephantrobotics.com/en/panda-en/",
+     "kind": "product"
+    }
+   ],
+   "notes": "Picture: single-arm render 'Panda_5tran' (P5) on the maker's P3/P5 page (URL panda-en); replaces the Baidu group shot.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "elephant_robotics_p3",
+   "vendor": "Elephant Robotics",
+   "name": "P3",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/panda-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2019/07/Panda2.jpg",
+     "page": "https://www.elephantrobotics.com/en/panda-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: one P-series arm (photo) from the maker's P3/P5 page; the page does not say whether it is the P3 or P5, so flagged series level. Replaces the Baidu group shot.",
+   "field_src": {}
+  },
+  {
+   "id": "elephant_mypalletizer_260_m5",
+   "vendor": "Elephant Robotics",
+   "name": "myPalletizer 260 M5",
+   "category": "open_hobby",
+   "mass_kg": 0.96,
+   "repeatability_mm": 2.0,
+   "sources": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/gitbook-en/2-serialproduct/2.4-myPalletizer260/2.4.1.1%20Introduction%20of%20product%20parameters.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.elephantrobotics.com/en/mypalletizer-260-m5-en/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2022/03/产品图-1.png",
+     "page": "https://www.elephantrobotics.com/en/mypalletizer-260-m5-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "differs_from_earlier:repeatability_mm"
+   ],
+   "notes": "Elephant gitbook 2.4.1.1 (myPalletizer 260 M5 product parameters): degrees of freedom 4, Repeatability ±2 mm, load 250g, dead weight 960g, working radius 260mm. The record holds repeatability 0.5 from a reseller; the maker's manual prints ±2 mm. Picture: maker product image."
+  },
+  {
+   "id": "elephant_myarm_c650",
+   "vendor": "Elephant Robotics",
+   "name": "myArm C650",
+   "category": "open_hobby",
+   "repeatability_mm": 1.0,
+   "mass_kg": 1.95,
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/myarm-c650/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "notes": "Maker page spec table: DOF 6+1, horizontal reach 650mm, total span 1300mm, weight 1.95kg, power 12V5A, repeatability ±1mm, accuracy 5-8mm. No payload printed (C650 is a teleoperation / motion-capture leader arm). Only picture on the page is a wide banner with text, not filed.",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "elephant_myarm_m750",
+   "vendor": "Elephant Robotics",
+   "name": "myArm M750",
+   "category": "open_hobby",
+   "repeatability_mm": 1.0,
+   "mass_kg": 4.5,
+   "payload_max_kg": 1.0,
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/myarm-m750/",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "payload_max_kg": 0
+   },
+   "notes": "Maker page: 'reach of 750mm, a rated payload of 500g (up to 1kg maximum)'; spec table: DOF 6+1, load 500g, horizontal reach 750mm, total span 1500mm, weight 4.5kg, 24V9.2A, repeatability ±1mm, accuracy 5-8mm, 'Workload: Rated 500g, peak 1Kg' (the table's product-name cell misprints 'myArm C750'). Only picture is a wide banner with text, not filed.",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "agilex_robotics_piper",
+   "vendor": "AgileX Robotics",
+   "name": "PiPER",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.agilex.ai/products/piper-6-dof-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.agilex.ai/raw/images/page-manage_690abe7b5e78cfa260412c92_1762311991958-190139057.jpg",
+     "page": "https://www.agilex.ai/products/piper-6-dof-robotic-arm",
+     "kind": "product"
+    }
+   ],
+   "notes": "Picture: maker hero render of one PiPER arm (name lettered behind it) from www.agilex.ai (not the Shopify store global.agilex.ai, which answered 429). Page also prints 1.5kg payload, 4.2kg, ±0.1mm, 626mm, matching the record.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "agilex_robotics_piper_x",
+   "vendor": "AgileX Robotics",
+   "name": "PiPER-X",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.agilex.ai/products/piper-x-6-dof-robotic-arm-spherical-wrist",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.agilex.ai/raw/images/page-manage_6979dfa6866efa631c991cff_1769652274694-111021929.jpg",
+     "page": "https://www.agilex.ai/products/piper-x-6-dof-robotic-arm-spherical-wrist",
+     "kind": "product"
+    }
+   ],
+   "notes": "Maker picture (one PiPER-X arm) to replace the third-party reseller image. Page values (1.5kg, 4.5kg, ±0.1mm, 669mm) match the record.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "agilex_robotics_nero",
+   "vendor": "AgileX Robotics",
+   "name": "NERO",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://www.agilex.ai/products/nero-7-dof-humanoid-robot-arm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.agilex.ai/raw/images/page-manage_69314a20866efa631c9812fa_1766369173408-476705878.jpg",
+     "page": "https://www.agilex.ai/products/nero-7-dof-humanoid-robot-arm",
+     "kind": "product"
+    }
+   ],
+   "notes": "Maker picture (one NERO arm render) to replace the third-party reseller image. Page values (3kg, 4.8kg, ±0.1mm, 580mm) match the record.",
+   "flags": [],
+   "field_src": {}
+  },
+  {
+   "id": "galaxea_a1",
+   "vendor": "Galaxea Dynamics",
+   "name": "A1",
+   "category": "research",
+   "payload_max_kg": 5.0,
+   "sources": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide/",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_max_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/assets/A1_joints.png",
+     "page": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide/",
+     "kind": "product"
+    }
+   ],
+   "notes": "Maker user guide, Performance table: Weight 6 kg, Rated Payload 2 kg, Maximum Payload 5 kg, Repeatability 1 mm. Picture: maker render of the A1 arm with joint labels (the only single-arm picture besides a title banner).",
+   "flags": []
+  },
+  {
+   "id": "waveshare_roarm_m2_ga",
+   "vendor": "Waveshare",
+   "name": "RoArm-M2-GA",
+   "category": "open_hobby",
+   "dof": 3,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-ga.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "differs_from_earlier:dof"
+   ],
+   "supersedes": {
+    "dof": "reviews/20261215_spotcheck.md"
+   },
+   "notes": "Maker page title and text: '3+1 DOF ... RoArm-M2-GA series is a 3+1 DOF smart robotic arm'; the +1 is the gripper, so arm joints = 3 (library rule). Page also: horizontal diameter 1017mm, vertical 778mm, 0.5kg at 0.5m.",
+   "images": []
+  },
+  {
+   "id": "waveshare_roarm_m3_s_ai_kit",
+   "vendor": "Waveshare",
+   "name": "RoArm-M3-S AI Kit",
+   "category": "open_hobby",
+   "dof": 5,
+   "reach_mm": 560.0,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "differs_from_earlier:dof",
+    "differs_from_earlier:reach_mm",
+    "derived:reach_mm",
+    "image_shared_with_variants"
+   ],
+   "supersedes": {
+    "dof": "reviews/20261215_spotcheck.md",
+    "reach_mm": "reviews/20261215_spotcheck.md"
+   },
+   "notes": "Maker page title: '5 + 1 DOF ... Dual Robotic Arm AI Kit'; 'RoArm-M3-S/Pro in the kit is a 5 + 1 DOF smart robotic arm' (+1 = gripper), so dof 5. Specifications table: 'Work space: Horizontal diameter: 1120mm (Max, 360° omnidirectional), Vertical: 798mm (Max)'; reach_mm = 1120/2 = 560 (derived; the old 316.15 is the elbow-to-gripper dimension on the size drawing RoArm-M3-S-details-size.jpg, not reach). The page's pictures (roarm-m3-s-2_2.jpg etc.) serve both the S and Pro kit SKUs: flagged shared.",
+   "images": []
+  },
+  {
+   "id": "waveshare_roarm_m3_pro_ai_kit",
+   "vendor": "Waveshare",
+   "name": "RoArm-M3-Pro AI Kit",
+   "category": "open_hobby",
+   "dof": 5,
+   "reach_mm": 560.0,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m3-s-ai-kit.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "differs_from_earlier:dof",
+    "differs_from_earlier:reach_mm",
+    "derived:reach_mm",
+    "image_shared_with_variants"
+   ],
+   "supersedes": {
+    "dof": "reviews/20261215_spotcheck.md",
+    "reach_mm": "reviews/20261215_spotcheck.md"
+   },
+   "notes": "Same maker page as the S kit (Pro is a SKU option): 'RoArm-M3-S/Pro in the kit is a 5 + 1 DOF smart robotic arm' (+1 = gripper), so dof 5. Same specifications table: horizontal workspace diameter 1120mm, reach_mm = 560 (derived; 316.15 was the elbow-to-gripper drawing dimension). No Pro-specific picture on the page.",
+   "images": []
+  },
+  {
+   "id": "waveshare_roarm_m2_s",
+   "vendor": "Waveshare",
+   "name": "RoArm-M2-S",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Spot-check fix: the record's picture (roarm-m2-s-1.jpg) is the M2-S's own, but the M2-Pro record uses the same file; Waveshare publishes no M2-Pro-specific picture on this page. Page title prints 4-DOF for the M2-S (kept).",
+   "images": [],
+   "field_src": {}
+  },
+  {
+   "id": "waveshare_roarm_m1",
+   "vendor": "Waveshare",
+   "name": "RoArm-M1",
+   "category": "open_hobby",
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m1.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof",
+    "differs_from_earlier:dof"
+   ],
+   "notes": "Maker page: 'RoArm-M1 is a serial robotic arm with 5-DOF in total, including the clamping freedom of the gripper'; arm joints = 5 - 1 = 4 (library counts arm joints only). Reach, payload and mass are not in the page text.",
+   "images": []
+  },
+  {
+   "id": "therobotstudio_hugging_face_lerobot_so_arm101_follower_bom",
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "name": "SO-ARM101 follower (BOM)",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/README.md",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Spot-check fix: the follower picture (SO101_Follower.webp) is shared with lerobot_so_101 (same design). DOF: the README prints no axis count, so no dof value is filed; Seeed's SO-ARM101 Pro page prints 'DoF 5+1' for the same arm (see seeed_so_arm101_pro_kit).",
+   "images": [],
+   "field_src": {}
+  }
+ ]
+}

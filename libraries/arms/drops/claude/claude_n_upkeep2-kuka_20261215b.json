@@ -1,0 +1,3304 @@
+{
+ "drop": "claude_n_upkeep2-kuka_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "https://www.kuka.com/robots.txt",
+  "https://www.kuka.com/sitemapindex.xml (42 sitemaps; no PDF or datasheet URLs)",
+  "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/* (31 family pages; variant tables give payload/reach only)",
+  "https://www.kuka.com/en-de/services/downloads and /en-de/api/downloadcentersearch/Results",
+  "https://my.kuka.com/robots.txt",
+  "https://my.kuka.com/s/sitemap-product-1..4.xml (67,733 product URLs; exact-slug match for all 99 worklist names)",
+  "https://my.kuka.com/s/product/<slug>/<id> (113 product pages rendered in the desktop browser pane; Basic Data read from the rendered page)"
+ ],
+ "blocked": [
+  "https://www.kuka.com/en-de/api/downloadcentersearch/Results: returns results only with a terms= parameter, which robots.txt disallows (Disallow: /*?*terms=*); without it totalResults=0. Old /-/media/kuka-downloads/... datasheet PDFs 301 to /services/downloads",
+  "https://xpert.kuka.com/: robots.txt Disallow: / (not fetched beyond robots.txt and the landing redirect)",
+  "https://assets.kuka.com/: robots.txt Disallow: / ; images were fetched only through the www.kuka.com/cdn-cgi/image proxy URLs the my.KUKA pages themselves use",
+  "https://my.kuka.com/s/product/... Downloads tab (data sheets, specification PDFs): every file has data-show-login=true (needs a my.KUKA login); robots.txt also disallows /*tab=. Arm weight is therefore missing for 96 records"
+ ],
+ "leads": [
+  {
+   "name": "KUKA arm masses (96 records)",
+   "url": "https://my.kuka.com/s/product/kr-6-r7002/01t58000004l6iIAAQ?language=en_US",
+   "why_not_ingested": "per-model Data sheet PDF sits behind the my.KUKA login (LOGIN_QUEUE candidate); public product pages carry no weight. Three bare-robot articles (article no. 2000xxxxxx) show a 'Weight' field and were used"
+  },
+  {
+   "name": "KR FORTEC ultra / KR TITAN ultra rounded masses",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-fortec-ultra-heavy-duty-robot",
+   "why_not_ingested": "family prose gives 2.4 t (800 kg payload), 2.2 t (640 kg) and 4.5 t (KR TITAN ultra 1500 kg); rounded marketing figures, not filed"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-west",
+   "queries": [
+    "kuka.com family pages",
+    "kuka.com download-center API",
+    "my.kuka.com product sitemaps + product pages"
+   ],
+   "pages_read": 152,
+   "new_records": 0,
+   "new_fields": 301,
+   "saturated": false,
+   "notes": "KUKA public data now complete for repeatability, dof, rated/max payload on every current worklist model via my.KUKA product pages; mass is login-gated except 3 records. KR 12 R750 Z600 and KR 20 Z450 / KR 60 SCARA pages give no repeatability."
+  }
+ ],
+ "records": [
+  {
+   "id": "kuka_lbr_iisy_6_r1300",
+   "vendor": "KUKA",
+   "name": "LBR iisy 6 R1300",
+   "category": "cobot",
+   "repeatability_mm": 0.05,
+   "payload_max_kg": 6.9,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/lbr-iisy-6-r1300/01t1i000003goSKAAY?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_lbr_iiwa_7_r800",
+   "vendor": "KUKA",
+   "name": "LBR iiwa 7 R800",
+   "category": "cobot",
+   "repeatability_mm": 0.1,
+   "dof": 7,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/9d488027-2418-419b-adac-83194ac81ce3/Marketplace_Image/lbr-iiwa-frontal-tif.png",
+     "page": "https://my.kuka.com/s/product/lbr-iiwa-7-r800/01t58000002hnkvAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/68c2fdcf-ba96-455d-9028-4bd184de7c59/Marketplace_Image/lbr-iiwa-motiv1-tif.png",
+     "page": "https://my.kuka.com/s/product/lbr-iiwa-7-r800/01t58000002hnkvAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/lbr-iiwa-7-r800/01t58000002hnkvAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_lbr_iiwa_14_r820",
+   "vendor": "KUKA",
+   "name": "LBR iiwa 14 R820",
+   "category": "cobot",
+   "repeatability_mm": 0.15,
+   "dof": 7,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/9d488027-2418-419b-adac-83194ac81ce3/Marketplace_Image/lbr-iiwa-frontal-tif.png",
+     "page": "https://my.kuka.com/s/product/lbr-iiwa-14-r820/01t58000002hnktAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/68c2fdcf-ba96-455d-9028-4bd184de7c59/Marketplace_Image/lbr-iiwa-motiv1-tif.png",
+     "page": "https://my.kuka.com/s/product/lbr-iiwa-14-r820/01t58000002hnktAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/lbr-iiwa-14-r820/01t58000002hnktAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_3_r540",
+   "vendor": "KUKA",
+   "name": "KR 3 R540",
+   "category": "industrial",
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/879b8b8c-a313-4045-b44b-3bc890078540/Marketplace_Image/kr-3-agilus-right-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-3-r540/01t58000002hniqAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "reach_mm": 541,
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "payload_max_kg": 3,
+   "payload_kg": 3,
+   "mass_kg": 26.5,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-3-r540/01t58000002hniqAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://my.kuka.com/s/product/kr-3-r540/01tc1000007MXRQAA4?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0,
+    "payload_kg": 0,
+    "mass_kg": 1
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "payload_kg from the page text 'Robot with payload of 3 kg at 541 mm reach'; Basic Data lists it as Maximum payload; mass from the 'Basic Data: Weight' field of my.KUKA article page 01tc1000007MXRQAA4 (the bare-robot article, article no. 2000xxxxxx); not labelled arm-only, so flagged; read the maker product page on my.KUKA (rendered in a browser; data load by script). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_4_r600",
+   "vendor": "KUKA",
+   "name": "KR 4 R600",
+   "category": "industrial",
+   "repeatability_mm": 0.015,
+   "dof": 6,
+   "payload_max_kg": 4.63,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/61c744eb-e190-4b6c-93c1-eb2a56ebd770/Marketplace_Image/KUKA_Rob_KR_4_AGILUS_5.png",
+     "page": "https://my.kuka.com/s/product/kr-4-r600/01t1i000001Vn3HAAS?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/94e45c52-a4e6-4828-bbef-46bcdecfcc7d/Marketplace_Image/KUKA_Rob_KR_4_AGILUS_2.png",
+     "page": "https://my.kuka.com/s/product/kr-4-r600/01t1i000001Vn3HAAS?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "mass_kg": 23,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-4-r600/01t1i000001Vn3HAAS?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://my.kuka.com/s/product/kr-4-r600/01tQF00000LidrwYAB?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0,
+    "mass_kg": 1
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "maker page lists only 'Maximum payload' 4.63 kg (no rated payload); payload_kg left as earlier 4.0; mass from the 'Basic Data: Weight' field of my.KUKA article page 01tQF00000LidrwYAB (the bare-robot article, article no. 2000xxxxxx); not labelled arm-only, so flagged. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r700_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "payload_max_kg": 6.8,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/fc931c0a-4b3c-4d04-916e-3dfbac89df7d/Marketplace_Image/KUKA_Rob_KR_6_R700-2_9.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r7002/01t58000004l6iIAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/60d3e267-dc3d-4b56-82bb-5c5d72bc5048/Marketplace_Image/KUKA_Rob_KR_6_R700-2_12.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r7002/01t58000004l6iIAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r7002/01t58000004l6iIAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "maker page lists only 'Maximum payload' 6.8 kg (no rated payload); payload_kg left as earlier 6.0. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r900_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R900-2",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "payload_max_kg": 6.7,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/fc931c0a-4b3c-4d04-916e-3dfbac89df7d/Marketplace_Image/KUKA_Rob_KR_6_R700-2_9.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r9002/01t58000004l6sKAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r9002/01t58000004l6sKAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page lists only 'Maximum payload' 6.7 kg (no rated payload); payload_kg left as earlier 6.0. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r900_sixx",
+   "vendor": "KUKA",
+   "name": "KR 6 R900 sixx",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "payload_kg": 3,
+   "payload_max_kg": 6,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/9de40f9c-22c2-43e9-8620-1192436d0a02/Marketplace_Image/kr-agilus_r-900sixx_-rechts-2907f-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r900-sixx/01t58000003eVQqAAM?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4855008a-dab7-4ffa-a75e-5449423a6fa7/Marketplace_Image/kr-agilus_r-900_sixx_links-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r900-sixx/01t58000003eVQqAAM?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "reach_mm": 901.5,
+   "dof": 6,
+   "mass_kg": 52,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r900-sixx/01t58000003eVQqAAM?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r900-sixx/01tc100000DEfduAAD?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0,
+    "dof": 0,
+    "mass_kg": 1
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "differs_from_earlier:reach_mm",
+    "doubt:mass_kg"
+   ],
+   "notes": "maker page: rated payload 3 kg, maximum payload 6 kg; earlier record had 6.0 kg (the maximum); maker page reach 901.5 mm, earlier 901.0; mass from the 'Basic Data: Weight' field of my.KUKA article page 01tc100000DEfduAAD (the bare-robot article, article no. 2000xxxxxx); not labelled arm-only, so flagged; read the maker product page on my.KUKA (rendered in a browser; data load by script). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r1840_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R1840-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 9,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8db732bd-3504-49ca-8469-c4848327de23/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r18402/01t1i000001VnNAAA0?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/29fb76d4-7609-4839-8aae-66d45410547f/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_07.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r18402/01t1i000001VnNAAA0?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r18402/01t1i000001VnNAAA0?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r1840_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 6 R1840-2 arc HW",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 12.6,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e087d37e-88ef-4b14-aa9f-3cc1a8699253/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_01.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r18402-arc-hw/01t1i000001VnNFAA0?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/c2b5af93-2146-495b-8219-cbd588e0e1dd/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r18402-arc-hw/01t1i000001VnNFAA0?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r18402-arc-hw/01t1i000001VnNFAA0?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r2010_2_arc_hw_e",
+   "vendor": "KUKA",
+   "name": "KR 6 R2010-2 arc HW E",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 6.56,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/f4cd391d-5f63-4d12-a1f9-d0c5f8149527/Marketplace_Image/Rob_KR-CYBERTECH-nano-ARC-HW-E-R2010_Edition-Robot_-4.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r20102-arc-hw-e/01t1i000000nzgMAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/0cb159d4-cdd0-4c05-9ea4-56afdf602691/Marketplace_Image/Rob_KR-CYBERTECH-nano-ARC-HW-E-R2010_Edition-Robot_-2.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r20102-arc-hw-e/01t1i000000nzgMAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r20102-arc-hw-e/01t1i000000nzgMAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r500_z200_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R500 Z200-2",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 4,
+   "payload_kg": 3,
+   "payload_max_kg": 6,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/6998cddb-4a7a-44e6-9714-cc16cca87af0/Marketplace_Image/Rob_KR_SCARA-2_KR_6_R700_Z200-2-5.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r500-z2002/01t1i0000025DCIAA2?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r500-z2002/01t1i0000025DCIAA2?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 3 kg, maximum payload 6 kg; earlier record had 6.0 kg (the maximum). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_6_r700_z200_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R700 Z200-2",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 4,
+   "payload_kg": 3,
+   "payload_max_kg": 6,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/b7f7bff5-4dfd-4ab6-9828-212e254c3a39/Marketplace_Image/Rob_KR_SCARA-2_KR_6_R700_Z200-2-1.png",
+     "page": "https://my.kuka.com/s/product/kr-6-r700-z2002/01t1i0000025DAYAA2?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-6-r700-z2002/01t1i0000025DAYAA2?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "maker page: rated payload 3 kg, maximum payload 6 kg; earlier record had 6.0 kg (the maximum). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_8_r2010_2",
+   "vendor": "KUKA",
+   "name": "KR 8 R2010-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 9.8,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r20102/01t58000005QGKCAA4?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r20102/01t58000005QGKCAA4?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-8-r20102/01t58000005QGKCAA4?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_8_r2100_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 8 R2100-2 arc HW",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 9.3,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-8-r21002-arc-hw/01t58000005QGJvAAO?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2",
+   "vendor": "KUKA",
+   "name": "KR 8 R1640-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 12,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8db732bd-3504-49ca-8469-c4848327de23/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r16402/01t1i000001VnNIAA0?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/29fb76d4-7609-4839-8aae-66d45410547f/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_07.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r16402/01t1i000001VnNIAA0?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-8-r16402/01t1i000001VnNIAA0?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_8_r1440_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 8 R1440-2 arc HW",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 14.5,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e087d37e-88ef-4b14-aa9f-3cc1a8699253/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_01.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r14402-arc-hw/01t1i000001VnN9AAK?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/c2b5af93-2146-495b-8219-cbd588e0e1dd/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r14402-arc-hw/01t1i000001VnN9AAK?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-8-r14402-arc-hw/01t1i000001VnN9AAK?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 8 R1640-2 arc HW",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 10.7,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e087d37e-88ef-4b14-aa9f-3cc1a8699253/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_01.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r16402-arc-hw/01t1i000001VnNCAA0?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/c2b5af93-2146-495b-8219-cbd588e0e1dd/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_arc_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-8-r16402-arc-hw/01t1i000001VnNCAA0?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-8-r16402-arc-hw/01t1i000001VnNCAA0?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_10_r1100_3",
+   "vendor": "KUKA",
+   "name": "KR 10 R1100-3",
+   "category": "industrial",
+   "repeatability_mm": 0.012,
+   "dof": 6,
+   "payload_max_kg": 12.4,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8aa8ad68-2e79-48ed-9207-fcf7c2ce86f2/Marketplace_Image/KR-AGILUS-KR10-R1100-3_Standard-02.png",
+     "page": "https://my.kuka.com/s/product/kr-10-r11003/01tc1000005ojaEAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a6f44f8e-4f96-4b68-8909-206cd4c722e5/Marketplace_Image/KR-AGILUS-KR10-R1100-3_Standard-03.png",
+     "page": "https://my.kuka.com/s/product/kr-10-r11003/01tc1000005ojaEAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-10-r11003/01tc1000005ojaEAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_10_r1440_2",
+   "vendor": "KUKA",
+   "name": "KR 10 R1440-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 14.3,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8db732bd-3504-49ca-8469-c4848327de23/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_02.png",
+     "page": "https://my.kuka.com/s/product/kr-10-r14402/01t1i000001VnNDAA0?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/29fb76d4-7609-4839-8aae-66d45410547f/Marketplace_Image/KUKA_Rob_KR_CYBERTECH_nano-2_07.png",
+     "page": "https://my.kuka.com/s/product/kr-10-r14402/01t1i000001VnNDAA0?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-10-r14402/01t1i000001VnNDAA0?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_10_r1100_2",
+   "vendor": "KUKA",
+   "name": "KR 10 R1100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "payload_max_kg": 11.1,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/fc931c0a-4b3c-4d04-916e-3dfbac89df7d/Marketplace_Image/KUKA_Rob_KR_6_R700-2_9.png",
+     "page": "https://my.kuka.com/s/product/kr-10-r11002/01t58000004l6jgAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-10-r11002/01t58000004l6jgAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page lists only 'Maximum payload' 11.1 kg (no rated payload); payload_kg left as earlier 11.0. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_12_r1810_2",
+   "vendor": "KUKA",
+   "name": "KR 12 R1810-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 14.5,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r18102/01t58000005QGKGAA4?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r18102/01t58000005QGKGAA4?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-12-r18102/01t58000005QGKGAA4?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_12_r650_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R650 Z400",
+   "category": "industrial",
+   "repeatability_mm": 0.025,
+   "dof": 4,
+   "payload_kg": 6,
+   "payload_max_kg": 12,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a3e02d66-dc8c-4cc7-a78b-fdfca3263e26/Marketplace_Image/Rob_KR-SCARA-12-R650_-02.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r650-z400/01t1i000000oULoAAM?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-12-r650-z400/01t1i000000oULoAAM?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "maker page: rated payload 6 kg, maximum payload 12 kg; earlier record had 12.0 kg (the maximum). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_12_r750_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R750 Z400",
+   "category": "industrial",
+   "repeatability_mm": 0.025,
+   "dof": 4,
+   "payload_kg": 6,
+   "payload_max_kg": 12,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8f8f293d-db1f-46d5-bb31-f0406fd535e5/Marketplace_Image/Rob_KR-SCARA-12-R750_-17.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r750-z400/01t1i000000oUL6AAM?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-12-r750-z400/01t1i000000oUL6AAM?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 6 kg, maximum payload 12 kg; earlier record had 12.0 kg (the maximum). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_12_r750_z600",
+   "vendor": "KUKA",
+   "name": "KR 12 R750 Z600",
+   "category": "industrial",
+   "dof": 4,
+   "payload_kg": 6,
+   "payload_max_kg": 12,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8f8f293d-db1f-46d5-bb31-f0406fd535e5/Marketplace_Image/Rob_KR-SCARA-12-R750_-17.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r750-z600/01t1i000000oUNvAAM?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-12-r750-z600/01t1i000000oUNvAAM?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 6 kg, maximum payload 12 kg; earlier record had 12.0 kg (the maximum); maker page gives no pose repeatability for this variant. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_12_r850_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R850 Z400",
+   "category": "industrial",
+   "repeatability_mm": 0.025,
+   "dof": 4,
+   "payload_kg": 6,
+   "payload_max_kg": 12,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/711cc96e-5035-4874-ad9a-074a42969c1e/Marketplace_Image/Rob_KR-SCARA-12-R850_-14.png",
+     "page": "https://my.kuka.com/s/product/kr-12-r850-z400/01t1i000000oUJjAAM?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-12-r850-z400/01t1i000000oUJjAAM?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "maker page: rated payload 6 kg, maximum payload 12 kg; earlier record had 12.0 kg (the maximum). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_13_r900_3",
+   "vendor": "KUKA",
+   "name": "KR 13 R900-3",
+   "category": "industrial",
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "payload_max_kg": 16.2,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-13-r9003/01tc1000005ojaJAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_16_r1610",
+   "vendor": "KUKA",
+   "name": "KR 16 R1610",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "payload_max_kg": 20,
+   "reach_mm": 1612,
+   "dof": 6,
+   "payload_kg": 16,
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-cybertech.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-16-r1610/01t58000002hnhnAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0,
+    "dof": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "my.KUKA page shows no picture (model discontinued); picture is the KR CYBERTECH family shot of a single arm from kuka.com; read the maker product page on my.KUKA (rendered in a browser; data load by script). Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_16_r1100_3",
+   "vendor": "KUKA",
+   "name": "KR 16 R1100-3",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "payload_max_kg": 19.3,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-16-r11003/01tc1000005ojaKAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_16_r1610_2",
+   "vendor": "KUKA",
+   "name": "KR 16 R1610-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 20,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-16-r16102/01t58000005QGKBAA4?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-16-r16102/01t58000005QGKBAA4?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-16-r16102/01t58000005QGKBAA4?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_16_r2010_2",
+   "vendor": "KUKA",
+   "name": "KR 16 R2010-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 19.2,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-16-r20102/01t58000005QGJtAAO?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-16-r20102/01t58000005QGJtAAO?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-16-r20102/01t58000005QGJtAAO?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_20_r1810_2",
+   "vendor": "KUKA",
+   "name": "KR 20 R1810-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 23.9,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r18102/01t58000005QGK4AAO?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r18102/01t58000005QGK4AAO?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-20-r18102/01t58000005QGK4AAO?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_20_r3100",
+   "vendor": "KUKA",
+   "name": "KR 20 R3100",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 24,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/11f09ad0-4d55-47ec-a270-9ca4ec6b5837/Marketplace_Image/Rob_KR-IONTEC_KR20-R3100-5.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r3100/01t1i000001VWttAAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e89c7188-d0f8-4c79-9632-eed5873a9a81/Marketplace_Image/Rob_KR-IONTEC_KR20-R3100-2.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r3100/01t1i000001VWttAAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-20-r3100/01t1i000001VWttAAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_20_r1000_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R1000 Z450",
+   "category": "industrial",
+   "dof": 4,
+   "payload_kg": 10,
+   "payload_max_kg": 20,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/243ac85f-a505-43c5-838e-be462bfaac4d/Marketplace_Image/KR-SCARA-20kg.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r1000-z450/01t1i000003hdhXAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-20-r1000-z450/01t1i000003hdhXAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 10 kg, maximum payload 20 kg; earlier record had 20.0 kg (the maximum); maker page gives no pose repeatability for this variant. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_20_r1200_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R1200 Z450",
+   "category": "industrial",
+   "dof": 4,
+   "payload_kg": 10,
+   "payload_max_kg": 20,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/243ac85f-a505-43c5-838e-be462bfaac4d/Marketplace_Image/KR-SCARA-20kg.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r1200-z450/01t1i000003hdhVAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-20-r1200-z450/01t1i000003hdhVAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 10 kg, maximum payload 20 kg; earlier record had 20.0 kg (the maximum); maker page gives no pose repeatability for this variant. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_20_r800_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R800 Z450",
+   "category": "industrial",
+   "dof": 4,
+   "payload_kg": 10,
+   "payload_max_kg": 20,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/243ac85f-a505-43c5-838e-be462bfaac4d/Marketplace_Image/KR-SCARA-20kg.png",
+     "page": "https://my.kuka.com/s/product/kr-20-r800-z450/01t1i000003hdhUAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-20-r800-z450/01t1i000003hdhUAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "image_shared_with_variants"
+   ],
+   "notes": "maker page: rated payload 10 kg, maximum payload 20 kg; earlier record had 20.0 kg (the maximum); maker page gives no pose repeatability for this variant. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_22_r1610_2",
+   "vendor": "KUKA",
+   "name": "KR 22 R1610-2",
+   "category": "industrial",
+   "repeatability_mm": 0.04,
+   "dof": 6,
+   "payload_max_kg": 27.3,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4fb97918-0287-48ea-92be-a4d4b54b99c1/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_4.png",
+     "page": "https://my.kuka.com/s/product/kr-22-r16102/01t58000005QGK0AAO?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/e9e7eb93-1abf-438b-974f-6f3c3cc25fb3/Marketplace_Image/KUKA_Rob_KR_CYBERTECH-2_6.png",
+     "page": "https://my.kuka.com/s/product/kr-22-r16102/01t58000005QGK0AAO?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-22-r16102/01t58000005QGK0AAO?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_25_r1840_3",
+   "vendor": "KUKA",
+   "name": "KR 25 R1840-3",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "payload_max_kg": 38,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/2c626d9b-7efd-4838-b692-c206f377e79a/Marketplace_Image/Cybertech-KR-35_hero.png",
+     "page": "https://my.kuka.com/s/product/kr-25-r18403/01tc100000DEqdfAAD?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4ec3ced8-e15e-4e82-81d7-99076bcd7dc7/Marketplace_Image/Cybertech-KR-35_side.png",
+     "page": "https://my.kuka.com/s/product/kr-25-r18403/01tc100000DEqdfAAD?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-25-r18403/01tc100000DEqdfAAD?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_30_r2100",
+   "vendor": "KUKA",
+   "name": "KR 30 R2100",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 37,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4bfc52f6-cdee-4525-8b99-97619335e7f5/Marketplace_Image/KUKA_Rob_KR_IONTEC_6.png",
+     "page": "https://my.kuka.com/s/product/kr-30-r2100/01t1i000000AQpfAAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/16555075-9ca5-4169-8e3a-27c357540216/Marketplace_Image/KUKA_Rob_KR_IONTEC_3.png",
+     "page": "https://my.kuka.com/s/product/kr-30-r2100/01t1i000000AQpfAAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-30-r2100/01t1i000000AQpfAAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_35_r1840_3",
+   "vendor": "KUKA",
+   "name": "KR 35 R1840-3",
+   "category": "industrial",
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "payload_max_kg": 49,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/2c626d9b-7efd-4838-b692-c206f377e79a/Marketplace_Image/Cybertech-KR-35_hero.png",
+     "page": "https://my.kuka.com/s/product/kr-35-r18403/01tc100000DEqdgAAD?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4ec3ced8-e15e-4e82-81d7-99076bcd7dc7/Marketplace_Image/Cybertech-KR-35_side.png",
+     "page": "https://my.kuka.com/s/product/kr-35-r18403/01tc100000DEqdgAAD?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-35-r18403/01tc100000DEqdgAAD?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_40_pa",
+   "vendor": "KUKA",
+   "name": "KR 40 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 4,
+   "payload_max_kg": 60,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-40-pa/01t58000002hnjEAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_50_r2100",
+   "vendor": "KUKA",
+   "name": "KR 50 R2100",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 62,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4bfc52f6-cdee-4525-8b99-97619335e7f5/Marketplace_Image/KUKA_Rob_KR_IONTEC_6.png",
+     "page": "https://my.kuka.com/s/product/kr-50-r2100/01tQF00000ORFGTYA5?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/16555075-9ca5-4169-8e3a-27c357540216/Marketplace_Image/KUKA_Rob_KR_IONTEC_3.png",
+     "page": "https://my.kuka.com/s/product/kr-50-r2100/01tQF00000ORFGTYA5?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-50-r2100/01tQF00000ORFGTYA5?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_50_r2500",
+   "vendor": "KUKA",
+   "name": "KR 50 R2500",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 62,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4bfc52f6-cdee-4525-8b99-97619335e7f5/Marketplace_Image/KUKA_Rob_KR_IONTEC_6.png",
+     "page": "https://my.kuka.com/s/product/kr-50-r2500/01t1i000001VWtqAAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/16555075-9ca5-4169-8e3a-27c357540216/Marketplace_Image/KUKA_Rob_KR_IONTEC_3.png",
+     "page": "https://my.kuka.com/s/product/kr-50-r2500/01t1i000001VWtqAAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-50-r2500/01t1i000001VWtqAAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_60_r1200_z400",
+   "vendor": "KUKA",
+   "name": "KR 60 R1200 Z400",
+   "category": "industrial",
+   "dof": 4,
+   "payload_kg": 20,
+   "payload_max_kg": 60,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/9a906c19-f19b-4c32-9dbd-4c9cf0df3e58/Marketplace_Image/Rob_KR-SCARA-60_-2.png",
+     "page": "https://my.kuka.com/s/product/kr-60-r1200-z400/01tc1000000bI61AAE?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/5707fb79-9195-46c5-8b91-e7381b2828ab/Marketplace_Image/Rob_KR-SCARA-60_-5.png",
+     "page": "https://my.kuka.com/s/product/kr-60-r1200-z400/01tc1000000bI61AAE?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-60-r1200-z400/01tc1000000bI61AAE?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "maker page: rated payload 20 kg, maximum payload 60 kg; earlier record had 60.0 kg (the maximum); maker page gives no pose repeatability for this variant. Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_70_r2100",
+   "vendor": "KUKA",
+   "name": "KR 70 R2100",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 85,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4bfc52f6-cdee-4525-8b99-97619335e7f5/Marketplace_Image/KUKA_Rob_KR_IONTEC_6.png",
+     "page": "https://my.kuka.com/s/product/kr-70-r2100/01t1i000000AQtSAAW?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/16555075-9ca5-4169-8e3a-27c357540216/Marketplace_Image/KUKA_Rob_KR_IONTEC_3.png",
+     "page": "https://my.kuka.com/s/product/kr-70-r2100/01t1i000000AQtSAAW?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-70-r2100/01t1i000000AQtSAAW?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_90_r2300",
+   "vendor": "KUKA",
+   "name": "KR 90 R2300",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 127,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/856cacfb-7e6d-4ebc-9333-c8b9c872a165/Marketplace_Image/KR-IONTEC-ultra-KR-90-R2300-04.png",
+     "page": "https://my.kuka.com/s/product/kr-90-r2300/01t1i000003yf5iAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/eadb6478-f840-477e-965d-0270b504bef8/Marketplace_Image/KR-IONTEC-ultra-KR-90-R2300-03.png",
+     "page": "https://my.kuka.com/s/product/kr-90-r2300/01t1i000003yf5iAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-90-r2300/01t1i000003yf5iAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_90_r2700",
+   "vendor": "KUKA",
+   "name": "KR 90 R2700",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 116,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/0630687a-7f48-4c03-b077-12a1dc649d90/Marketplace_Image/KR-120-R2700_02.png",
+     "page": "https://my.kuka.com/s/product/kr-90-r2700/01t1i000003yf5lAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/6e069bb9-3c1c-4bfc-b055-0d916b1e7104/Marketplace_Image/KR-120-R2700_01.png",
+     "page": "https://my.kuka.com/s/product/kr-90-r2700/01t1i000003yf5lAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-90-r2700/01t1i000003yf5lAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_120_r2300",
+   "vendor": "KUKA",
+   "name": "KR 120 R2300",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 162,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/856cacfb-7e6d-4ebc-9333-c8b9c872a165/Marketplace_Image/KR-IONTEC-ultra-KR-90-R2300-04.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r2300/01t1i000003yf5kAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/eadb6478-f840-477e-965d-0270b504bef8/Marketplace_Image/KR-IONTEC-ultra-KR-90-R2300-03.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r2300/01t1i000003yf5kAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-120-r2300/01t1i000003yf5kAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_120_r2700",
+   "vendor": "KUKA",
+   "name": "KR 120 R2700",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 155,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/0630687a-7f48-4c03-b077-12a1dc649d90/Marketplace_Image/KR-120-R2700_02.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r2700/01t1i000003yf5jAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/6e069bb9-3c1c-4bfc-b055-0d916b1e7104/Marketplace_Image/KR-120-R2700_01.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r2700/01t1i000003yf5jAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-120-r2700/01t1i000003yf5jAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_120_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 120 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 210,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-120-r31002/01t58000005qcINAAY?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_120_r3900_2_k",
+   "vendor": "KUKA",
+   "name": "KR 120 R3900-2 K",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 146,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4c6595fd-9c91-411b-aba1-4127cdfbf18a/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_9.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r39002-k/01t1i000001VYnRAAW?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/94afeedd-c245-4b31-a3aa-6c7523cba0f3/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_8.png",
+     "page": "https://my.kuka.com/s/product/kr-120-r39002-k/01t1i000001VYnRAAW?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-120-r39002-k/01t1i000001VYnRAAW?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_140_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 140 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "dof": 5,
+   "payload_max_kg": 180,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3fd8fcf6-ed13-48f8-8eb7-e558c34ac43b/Marketplace_Image/KUKA_Rob_Quantec_PA_-3.png",
+     "page": "https://my.kuka.com/s/product/kr-140-r32002-pa/01t1i000001X35jAAC?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/637e4006-d543-4599-ae8c-be615b03f106/Marketplace_Image/KUKA_Rob_Quantec_PA_-7.png",
+     "page": "https://my.kuka.com/s/product/kr-140-r32002-pa/01t1i000001X35jAAC?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-140-r32002-pa/01t1i000001X35jAAC?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_150_r2700_2",
+   "vendor": "KUKA",
+   "name": "KR 150 R2700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 218,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-150-r27002/01t58000005qcHzAAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_150_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 150 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 220,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-150-r31002/01t58000005qcI2AAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_180_r2900_2",
+   "vendor": "KUKA",
+   "name": "KR 180 R2900-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 253,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-180-r29002/01t58000005qcIMAAY?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_180_r3500_2_k",
+   "vendor": "KUKA",
+   "name": "KR 180 R3500-2 K",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 228,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4c6595fd-9c91-411b-aba1-4127cdfbf18a/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_9.png",
+     "page": "https://my.kuka.com/s/product/kr-180-r35002-k/01t1i000001VYnQAAW?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/94afeedd-c245-4b31-a3aa-6c7523cba0f3/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_8.png",
+     "page": "https://my.kuka.com/s/product/kr-180-r35002-k/01t1i000001VYnQAAW?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-180-r35002-k/01t1i000001VYnQAAW?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_180_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 180 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "dof": 5,
+   "payload_max_kg": 230,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3fd8fcf6-ed13-48f8-8eb7-e558c34ac43b/Marketplace_Image/KUKA_Rob_Quantec_PA_-3.png",
+     "page": "https://my.kuka.com/s/product/kr-180-r32002-pa/01t1i000001X39ZAAS?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/637e4006-d543-4599-ae8c-be615b03f106/Marketplace_Image/KUKA_Rob_Quantec_PA_-7.png",
+     "page": "https://my.kuka.com/s/product/kr-180-r32002-pa/01t1i000001X39ZAAS?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-180-r32002-pa/01t1i000001X39ZAAS?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_210_r2700_2",
+   "vendor": "KUKA",
+   "name": "KR 210 R2700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 275,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/1899f8fb-d10b-4a71-944f-aa5258258cdf/Marketplace_Image/KR-QUANTEC-2.png",
+     "page": "https://my.kuka.com/s/product/kr-210-r27002/01t58000005qcI1AAI?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-210-r27002/01t58000005qcI1AAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_210_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 210 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 281,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-210-r31002/01t58000005qcI8AAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_210_r3100_2_c",
+   "vendor": "KUKA",
+   "name": "KR 210 R3100-2 C",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 255,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/09056157-125a-4665-b763-6e888080ecff/Marketplace_Image/KUKA-quantec-2019mod-poserechts-02-cmyk-190409-1-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-210-r31002-c/01t1i000001VGy8AAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3a97c480-1455-4b5d-984d-c3784ced161d/Marketplace_Image/KUKA-quantec-2019mod-poselinks-01-cmyk-190409-08-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-210-r31002-c/01t1i000001VGy8AAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-210-r31002-c/01t1i000001VGy8AAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_210_r3300_2_k",
+   "vendor": "KUKA",
+   "name": "KR 210 R3300-2 K",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 273,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4c6595fd-9c91-411b-aba1-4127cdfbf18a/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_9.png",
+     "page": "https://my.kuka.com/s/product/kr-210-r33002-k/01t1i000001VYnUAAW?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/94afeedd-c245-4b31-a3aa-6c7523cba0f3/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_8.png",
+     "page": "https://my.kuka.com/s/product/kr-210-r33002-k/01t1i000001VYnUAAW?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-210-r33002-k/01t1i000001VYnUAAW?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r3330",
+   "vendor": "KUKA",
+   "name": "KR 240 R3330",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 297,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r3330/01t58000002hnidAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r3400_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R3400-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 310,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/55716d9a-06f8-4b4a-b337-bd5303b28833/Marketplace_Image/KR240-R3400_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r34002/01t1i000000oxuhAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/d032cd2d-d4b0-4539-8656-2c892ce03b00/Marketplace_Image/KR240-R3400_2_Ansicht3_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r34002/01t1i000000oxuhAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r34002/01t1i000000oxuhAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r3700_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R3700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 300,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/03684336-d5d3-4a08-b822-125864bcd47f/Marketplace_Image/KR240-R3700_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r37002/01t1i000000oxuiAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/03948a5d-a5ee-43f0-9acd-72905d2058ea/Marketplace_Image/KR240-R3700_2_Ansicht6_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r37002/01t1i000000oxuiAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r37002/01t1i000000oxuiAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r2900_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R2900-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 319,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r29002/01t58000005qcI7AAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r2900_2_c",
+   "vendor": "KUKA",
+   "name": "KR 240 R2900-2 C",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 292,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/09056157-125a-4665-b763-6e888080ecff/Marketplace_Image/KUKA-quantec-2019mod-poserechts-02-cmyk-190409-1-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r29002-c/01t1i000001VGy7AAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3a97c480-1455-4b5d-984d-c3784ced161d/Marketplace_Image/KUKA-quantec-2019mod-poselinks-01-cmyk-190409-08-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r29002-c/01t1i000001VGy7AAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r29002-c/01t1i000001VGy7AAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_240_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 240 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.07,
+   "dof": 5,
+   "payload_max_kg": 292,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3fd8fcf6-ed13-48f8-8eb7-e558c34ac43b/Marketplace_Image/KUKA_Rob_Quantec_PA_-3.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r32002-pa/01t1i000001PKQnAAO?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/637e4006-d543-4599-ae8c-be615b03f106/Marketplace_Image/KUKA_Rob_Quantec_PA_-7.png",
+     "page": "https://my.kuka.com/s/product/kr-240-r32002-pa/01t1i000001PKQnAAO?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-240-r32002-pa/01t1i000001PKQnAAO?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_250_r2700_2",
+   "vendor": "KUKA",
+   "name": "KR 250 R2700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 315,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-250-r27002/01t58000005qcIJAAY?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_250_r2700_2_c",
+   "vendor": "KUKA",
+   "name": "KR 250 R2700-2 C",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 305,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/09056157-125a-4665-b763-6e888080ecff/Marketplace_Image/KUKA-quantec-2019mod-poserechts-02-cmyk-190409-1-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-250-r27002-c/01t1i000001VGxyAAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3a97c480-1455-4b5d-984d-c3784ced161d/Marketplace_Image/KUKA-quantec-2019mod-poselinks-01-cmyk-190409-08-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-250-r27002-c/01t1i000001VGxyAAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-250-r27002-c/01t1i000001VGxyAAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_270_r3100_2_k",
+   "vendor": "KUKA",
+   "name": "KR 270 R3100-2 K",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 344,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/4c6595fd-9c91-411b-aba1-4127cdfbf18a/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_9.png",
+     "page": "https://my.kuka.com/s/product/kr-270-r31002-k/01t1i000001VYnTAAW?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/94afeedd-c245-4b31-a3aa-6c7523cba0f3/Marketplace_Image/KUKA_Rob_KR_QUANTEC-K_8.png",
+     "page": "https://my.kuka.com/s/product/kr-270-r31002-k/01t1i000001VYnTAAW?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-270-r31002-k/01t1i000001VYnTAAW?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_280_r3080",
+   "vendor": "KUKA",
+   "name": "KR 280 R3080",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 356,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-280-r3080/01t58000002hnioAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_280_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 280 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 360,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/32009561-a22e-4721-a83f-c4c4b446cfe1/Marketplace_Image/KR340-R3400_2_Ansicht3_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-280-r31002/01t1i000000oy2dAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8c8ff13d-f2cb-4911-803f-5fe0264b809e/Marketplace_Image/KR340-R3400_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-280-r31002/01t1i000000oy2dAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-280-r31002/01t1i000000oy2dAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_300_r2800_2_mt",
+   "vendor": "KUKA",
+   "name": "KR 300 R2800-2 MT",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 394,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a6403b21-b26a-46c6-85db-812917bf2469/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_11_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r28002-mt/01t1i0000049wcNAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/ed798de5-72a4-452b-9eb7-f07dde531912/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_01_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r28002-mt/01t1i0000049wcNAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-300-r28002-mt/01t1i0000049wcNAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_300_r3400_2_mt",
+   "vendor": "KUKA",
+   "name": "KR 300 R3400-2 MT",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 383,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a6403b21-b26a-46c6-85db-812917bf2469/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_11_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r34002-mt/01t1i0000049wcLAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/ed798de5-72a4-452b-9eb7-f07dde531912/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_01_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r34002-mt/01t1i0000049wcLAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-300-r34002-mt/01t1i0000049wcLAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_300_r2700_2",
+   "vendor": "KUKA",
+   "name": "KR 300 R2700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 370,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-300-r27002/01t58000005qcI0AAI?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_300_r2700_2_c",
+   "vendor": "KUKA",
+   "name": "KR 300 R2700-2 C",
+   "category": "industrial",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "payload_max_kg": 366,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/09056157-125a-4665-b763-6e888080ecff/Marketplace_Image/KUKA-quantec-2019mod-poserechts-02-cmyk-190409-1-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r27002-c/01t1i000001VGxzAAG?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/3a97c480-1455-4b5d-984d-c3784ced161d/Marketplace_Image/KUKA-quantec-2019mod-poselinks-01-cmyk-190409-08-1ebene-tif.png",
+     "page": "https://my.kuka.com/s/product/kr-300-r27002-c/01t1i000001VGxzAAG?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-300-r27002-c/01t1i000001VGxzAAG?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_340_r3330",
+   "vendor": "KUKA",
+   "name": "KR 340 R3330",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 418,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-340-r3330/01t58000002hnj8AAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_340_r3400_2",
+   "vendor": "KUKA",
+   "name": "KR 340 R3400-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 426,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/32009561-a22e-4721-a83f-c4c4b446cfe1/Marketplace_Image/KR340-R3400_2_Ansicht3_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-340-r34002/01t1i000000oxujAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8c8ff13d-f2cb-4911-803f-5fe0264b809e/Marketplace_Image/KR340-R3400_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-340-r34002/01t1i000000oxujAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-340-r34002/01t1i000000oxujAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_340_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 340 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 5,
+   "payload_max_kg": 413,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/74949200-b38b-4da7-af13-3c2c4f212a6f/Marketplace_Image/Rob_KR-FORTEC-PA_-4.png",
+     "page": "https://my.kuka.com/s/product/kr-340-r32002-pa/01t1i0000049wcKAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/2fabdd19-d97a-440d-a312-28e35832d069/Marketplace_Image/Rob_KR-FORTEC-PA_-1.png",
+     "page": "https://my.kuka.com/s/product/kr-340-r32002-pa/01t1i0000049wcKAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-340-r32002-pa/01t1i0000049wcKAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_360_r2830",
+   "vendor": "KUKA",
+   "name": "KR 360 R2830",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 472,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-360-r2830/01t58000002hnjAAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_360_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 360 R2800-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 474,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/32009561-a22e-4721-a83f-c4c4b446cfe1/Marketplace_Image/KR340-R3400_2_Ansicht3_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-360-r28002/01t1i000000oxulAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8c8ff13d-f2cb-4911-803f-5fe0264b809e/Marketplace_Image/KR340-R3400_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-360-r28002/01t1i000000oxulAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-360-r28002/01t1i000000oxulAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_420_r3080",
+   "vendor": "KUKA",
+   "name": "KR 420 R3080",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 526,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-420-r3080/01t58000002hnjFAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_420_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 420 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 527,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/32009561-a22e-4721-a83f-c4c4b446cfe1/Marketplace_Image/KR340-R3400_2_Ansicht3_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-420-r31002/01t1i000000oxukAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8c8ff13d-f2cb-4911-803f-5fe0264b809e/Marketplace_Image/KR340-R3400_2_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-420-r31002/01t1i000000oxukAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-420-r31002/01t1i000000oxukAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_470_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 470 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 5,
+   "payload_max_kg": 506,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/74949200-b38b-4da7-af13-3c2c4f212a6f/Marketplace_Image/Rob_KR-FORTEC-PA_-4.png",
+     "page": "https://my.kuka.com/s/product/kr-470-r32002-pa/01t1i0000049Uj9AAE?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/2fabdd19-d97a-440d-a312-28e35832d069/Marketplace_Image/Rob_KR-FORTEC-PA_-1.png",
+     "page": "https://my.kuka.com/s/product/kr-470-r32002-pa/01t1i0000049Uj9AAE?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-470-r32002-pa/01t1i0000049Uj9AAE?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_480_r3400_2",
+   "vendor": "KUKA",
+   "name": "KR 480 R3400-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 591,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/ed798de5-72a4-452b-9eb7-f07dde531912/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_01_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-480-r34002/01t1i000000oFkTAAU?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a6403b21-b26a-46c6-85db-812917bf2469/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_11_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-480-r34002/01t1i000000oFkTAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-480-r34002/01t1i000000oFkTAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_480_r3700_2",
+   "vendor": "KUKA",
+   "name": "KR 480 R3700-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 580,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/f536c754-cbb5-48c2-bfc8-02c4d6167e20/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-800_08_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-480-r37002/01t1i000000oFkRAAU?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/772347df-7c0f-4a2e-bcb7-d00705cc2386/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-800_09_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-480-r37002/01t1i000000oFkRAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-480-r37002/01t1i000000oFkRAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_500_r2830",
+   "vendor": "KUKA",
+   "name": "KR 500 R2830",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 611,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-500-r2830/01t58000002hnjOAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_500_r2830_c",
+   "vendor": "KUKA",
+   "name": "KR 500 R2830 C",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 611,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-500-r2830-c/01t58000002hnjPAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_500_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 500 R2800-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 611,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/388e0a4a-a49e-40af-a223-9789d410e809/Marketplace_Image/KR500-R2800_2_Ansicht6_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-500-r28002/01t1i000000oxumAAA?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/63511668-1eab-4937-83a4-298cd366cca2/Marketplace_Image/KR500-R2800_2_EZ_Ansicht5_R01.png",
+     "page": "https://my.kuka.com/s/product/kr-500-r28002/01t1i000000oxumAAA?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-500-r28002/01t1i000000oxumAAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_550_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 550 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 5,
+   "payload_max_kg": 687,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/8608af77-3574-462d-a12f-dd14ad37f9ab/Marketplace_Image/Rob_KR-FORTEC-ultra-PA_-05.png",
+     "page": "https://my.kuka.com/s/product/kr-550-r32002-pa/01t1i0000049Uj8AAE?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/9bbf050a-b11b-4b38-bbb0-6f17223c49fe/Marketplace_Image/Rob_KR-FORTEC-ultra-PA_-03.png",
+     "page": "https://my.kuka.com/s/product/kr-550-r32002-pa/01t1i0000049Uj8AAE?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-550-r32002-pa/01t1i0000049Uj8AAE?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_560_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 560 R3100-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 681,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/ed798de5-72a4-452b-9eb7-f07dde531912/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_01_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-560-r31002/01t1i000000oFkQAAU?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/a6403b21-b26a-46c6-85db-812917bf2469/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_11_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-560-r31002/01t1i000000oFkQAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-560-r31002/01t1i000000oFkQAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_640_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 640 R2800-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 835,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/ed798de5-72a4-452b-9eb7-f07dde531912/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-640_01_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-640-r28002/01t1i000000oFkSAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-640-r28002/01t1i000000oFkSAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_1000_l750_titan",
+   "vendor": "KUKA",
+   "name": "KR 1000 L750 titan",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-1000-l750-titan/01t58000002hnhAAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_800_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 800 R2800-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 972,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/f536c754-cbb5-48c2-bfc8-02c4d6167e20/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-800_08_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-800-r28002/01t1i000000oFkPAAU?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/772347df-7c0f-4a2e-bcb7-d00705cc2386/Marketplace_Image/Rob_KR-FORTEC-ultra_KR-800_09_MP.png",
+     "page": "https://my.kuka.com/s/product/kr-800-r28002/01t1i000000oFkPAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-800-r28002/01t1i000000oFkPAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_800_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 800 R3200-2 PA",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 5,
+   "payload_max_kg": 946,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/15cf0073-b2b9-49ee-a141-bef155bea6a8/Marketplace_Image/Rob_KR-FORTEC-ultra-PA_-13.png",
+     "page": "https://my.kuka.com/s/product/kr-800-r32002-pa/01t1i0000049UjAAAU?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/f6bb7730-22c5-4f30-bb2e-8aad6733c4f9/Marketplace_Image/Rob_KR-FORTEC-ultra-PA_-12.png",
+     "page": "https://my.kuka.com/s/product/kr-800-r32002-pa/01t1i0000049UjAAAU?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-800-r32002-pa/01t1i0000049UjAAAU?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image_shared_with_variants"
+   ],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_1000_l950_titan_pa",
+   "vendor": "KUKA",
+   "name": "KR 1000 L950 titan PA",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-1000-l950-titan-pa/01t58000002hnhCAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_1000_titan",
+   "vendor": "KUKA",
+   "name": "KR 1000 titan",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-1000-titan/01t58000002hnhEAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_1000_1300_titan_pa",
+   "vendor": "KUKA",
+   "name": "KR 1000 1300 titan PA",
+   "category": "industrial",
+   "repeatability_mm": 0.1,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-1000-1300-titan-pa/01t58000002hnh8AAA?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  },
+  {
+   "id": "kuka_kr_1500_r3200_2",
+   "vendor": "KUKA",
+   "name": "KR 1500 R3200-2",
+   "category": "industrial",
+   "repeatability_mm": 0.08,
+   "dof": 6,
+   "payload_max_kg": 1858,
+   "images": [
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/931ed6dc-d808-4f55-91ce-d3fbb2763644/Marketplace_Image/KR-TITAN-2-ultra-KR-1500-R3200-5.png",
+     "page": "https://my.kuka.com/s/product/kr-1500-r32002/01tc1000006kxjCAAQ?language=en_US",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/cdn-cgi/image/fit=scale-down,width=1000,height=1000/https://assets.kuka.com/asset/6fcd42ae-924b-42a1-9029-e24036cf6310/Marketplace_Image/KR-TITAN-2-ultra-KR-1500-R3200-2.png",
+     "page": "https://my.kuka.com/s/product/kr-1500-r32002/01tc1000006kxjCAAQ?language=en_US",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://my.kuka.com/s/product/kr-1500-r32002/01tc1000006kxjCAAQ?language=en_US",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Values from the my.KUKA product page Basic Data (Pose repeatability (ISO 9283), Number of axes, Rated/Maximum payload, Maximum reach)."
+  }
+ ]
+}

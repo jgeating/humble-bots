@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 
-from . import records as rec
+from . import records as rec, levels
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
 VIEWER = ("scatter.js", "scatter.css", "mobile.css", "mobile.js")  # copied beside every library page; common/explorer/ is the truth
@@ -68,9 +68,13 @@ def enum(r, field, allowed, default, aliases=None):
     return []
 
 
-def ingest(drops, clean, dup_key, merge_dup, label=lambda raw: raw.get("id") or raw.get("name") or "?"):
-    """Clean every record of every drop and fold duplicates (same dup_key) into the first one seen."""
-    rows, problems, by_key = [], [], {}
+def ingest(drops, clean, dup_key, merge_dup, label=lambda raw: raw.get("id") or raw.get("name") or "?", fill_by_id=False):
+    """Clean every record of every drop and fold duplicates (same dup_key) into the first one seen.
+    fill_by_id: a drop record that names an explicit "id" already seen folds into that record even when it adds a
+    field of the dup_key (a fill drop adding outer_w_mm would otherwise make a second record).
+    Two records of one drop with the same dup_key but different explicit ids stay apart (variants a maker prints
+    under one name); a later drop naming that name merges into the first."""
+    rows, problems, by_key, by_id, origin = [], [], {}, {}, {}
     for d in drops:
         if "error" in d:
             problems.append(f"{d['path']}: {d['error']}")
@@ -81,11 +85,19 @@ def ingest(drops, clean, dup_key, merge_dup, label=lambda raw: raw.get("id") or 
             if r is None:
                 continue
             k = dup_key(r)
-            if k in by_key:
-                merge_dup(by_key[k], r)
+            o = origin.get(k)  # one drop filing two explicit ids under one key means two products (maker variants)
+            if raw.get("id") and o and o[0] == d["drop"] and o[1] and o[1] != raw["id"]:
+                k = k + "#" + str(raw["id"])
+            tgt = by_key.get(k)
+            if tgt is None and fill_by_id and raw.get("id"):
+                tgt = by_id.get(r["id"])
+            if tgt is not None:
+                merge_dup(tgt, r)
             else:
                 by_key[k] = r
+                origin.setdefault(k, (d["drop"], raw.get("id")))
                 rows.append(r)
+                by_id.setdefault(r["id"], r)
     return rows, problems
 
 
@@ -109,6 +121,9 @@ def spotcheck(rows, reviews_dir, ids=lambda r: r.get("ids") or [r["id"]]):
             pats.setdefault(rx, []).extend(fl)
     for r in rows:
         r["flags"] += [f for i in ids(r) for f in spot.pop(i, [])] + [f for rx, fl in pats.items() if re.search(rx, r["id"]) for f in fl]
+        fixed = {s["field"] for s in r.get("superseded") or []}   # a review finding a later drop corrected is closed
+        if fixed:
+            r["flags"] = [f for f in r["flags"] if not (f.startswith("spotcheck:") and f.split(":")[2:3] and f.split(":")[2] in fixed)]
     return [f"spot-check flag for unknown id {rid}" for rid in spot]
 
 
@@ -143,9 +158,16 @@ def copy_viewer(explorer_dir, files=VIEWER):
         shutil.copy(os.path.join(COMMON, "explorer", f), os.path.join(explorer_dir, f))
 
 
-def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None):
-    """data/<name>.json (indented, diffable), data/registry.json, explorer/<name>.json (compact) and the viewer."""
+def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None):
+    """data/<name>.json (indented, diffable), data/registry.json, explorer/<name>.json (compact) and the viewer.
+    lib: a key of levels.LEVELS; stamps level, missing and checked on every row first (explorer rows too)."""
     out, expl = os.path.join(lib_dir, "data"), os.path.join(lib_dir, "explorer")
+    if lib in levels.LEVELS:
+        th = levels.thumbs_of(expl)
+        for rs in (rows, explorer_rows or []):
+            levels.stamp(lib, rs, os.path.join(lib_dir, "reviews"), th)
+        meta["levels"] = {k: sum(r["level"] == k for r in rows) for k in (0, 1, 2)}
+        meta["checked"] = sum(r["checked"] for r in rows)
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)

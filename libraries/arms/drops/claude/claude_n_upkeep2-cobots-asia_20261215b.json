@@ -1,0 +1,936 @@
+{
+ "drop": "claude_n_upkeep2-cobots-asia_20261215b",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "ducorobots.cn product pages (prodetail/1,22,49,50), download.html; docs.ducorobots.cn hardware manual per GCR model (spec tables)",
+  "ducorobots.com prodetail/1 (EN, readable; robots.txt behind Cloudflare challenge)",
+  "aubo.co.th sitemap + product/aubo-i5, aubo-i16",
+  "aubo-robotics.cn home, download/45/166 (i-series selection brochure PDF)",
+  "dobot-robots.com products/cr-30h/crh.html, products/education/magician-lite.html; dobot.cc (301 to dobot-robots.com)",
+  "elibot.com product/collaborative/es/89, cs/146, csa/142",
+  "fairino.com FRSeriesProducts, FR/12.html (FR5-C); frcobot.com fairino-fr5-c (Korean)",
+  "jaka.com en/productDetails JAKA Mini2, JAKA S5",
+  "robotanno.com sitemap; en/commercial-robotic-arm150 EA63, SJ602-A, SJ603-A, SJ605-A; en/educational-robotic-arm j601-a; SJ602-A EN manual PDF",
+  "realman-robotics.com en/products/rm75.html, gen62.html, developer-center; develop.realman-robotics.com/en/",
+  "rokae.com en/product/show/615/NB12h.html, sitemap.xml, cn/product/show/140/xMateER.html (Crawl-delay 300 respected: 3 requests, 5 min apart)",
+  "unitree.com z1, D1-T, D2, R1-7a, h1, G1-D",
+  "ai.robotis.com omx/hardware_omx.html, omy/hardware_omy.html",
+  "arx-x.com index + app.js (timeline only)"
+ ],
+ "blocked": [
+  "https://www.ducorobots.cn/uploads/ (images and PDF datasheets): robots.txt Disallow: /uploads/ for all agents; BR-series one-arm pictures and GCR/SCR PDFs not fetched. Unblock: owner decision that image/PDF fetches may ignore robots.txt for this host, or a human download",
+  "https://www.ducorobots.com/robots.txt: Cloudflare managed challenge (product HTML pages did load)",
+  "https://www.realman-robotics.com/prop/ (all product images and the realman-robotics-specs-en_V1.6.pdf): robots.txt Disallow: /prop/. Unblock: owner decision or human download",
+  "https://www.rokae.com: robots.txt Crawl-delay: 300 (one request per 5 min); only NB12h page and the sitemap read",
+  "https://robotis.us: Shopify store, skipped per brief (its robots.txt also carries agent-directed shopping instructions, ignored)"
+ ],
+ "leads": [
+  {
+   "name": "DUCO BR-R73P / BR-R73S / BR-R76S / BR-R712S one-arm pictures",
+   "url": "https://www.ducorobots.cn/prodetail/49.html",
+   "why_not_ingested": "Spec table header has one picture per model: /uploads/image/20260827/20260827185558_49023.png (R73P), ..._185612_63600.png (R73S), ..._185623_29796.png (R76S), ..._185633_61712.png (R712S); /uploads/ is robots-disallowed so not fetched or checked"
+  },
+  {
+   "name": "DUCO BR-R63 / BR-R63R one-arm pictures",
+   "url": "https://www.ducorobots.cn/prodetail/50.html",
+   "why_not_ingested": "Spec table pictures /uploads/image/20260827/20260827190629_46026.png (R63), ..._190634_61862.png (R63R); robots-disallowed /uploads/"
+  },
+  {
+   "name": "DUCO SCR3 mass",
+   "url": "https://www.ducorobots.cn/prodetail/22.html",
+   "why_not_ingested": "Product page has no arm weight; the online hardware manual covers GCR models only; brochure PDFs are under robots-disallowed /uploads/"
+  },
+  {
+   "name": "Realman GEN72-B",
+   "url": "https://www.realman-robotics.com/en/products/gen62.html",
+   "why_not_ingested": "GEN72 no longer on the maker site (GEN series lists only GEN62); maker spec PDF is under robots-disallowed /prop/"
+  },
+  {
+   "name": "Realman RM75-B / RM75-6F pictures",
+   "url": "https://www.realman-robotics.com/en/products/rm75.html",
+   "why_not_ingested": "Per-variant pictures exist under /prop/products-images/.../RM75-标准版/ and RM75-六维力版/ but /prop/ is robots-disallowed"
+  },
+  {
+   "name": "ARX R5 specs and picture",
+   "url": "https://arx-x.com/",
+   "why_not_ingested": "Maker site is a release timeline only (no specs); its R5 poster is a teleoperation scene with two arms and a person"
+  },
+  {
+   "name": "Unitree Z1 Pro own picture",
+   "url": "https://www.unitree.com/z1/",
+   "why_not_ingested": "Z1 page images are grippers, a joint motor and video; no arm-only still found"
+  },
+  {
+   "name": "Dobot CR7HT / CR12HT reach",
+   "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+   "why_not_ingested": "Reach not printed on the maker page (EN and regional variants share the table)"
+  },
+  {
+   "name": "JAKA Mini 2 mass, JAKA S5 repeatability",
+   "url": "https://www.jaka.com/en/productDetails/JAKA%20Mini2",
+   "why_not_ingested": "Not printed on the maker pages (Mini 2 lists only the MiniCab weight 1.1 kg; S5 lists no repeatability)"
+  },
+  {
+   "name": "RobotAnno EA63 / EA66 / EA612 repeatability and pictures",
+   "url": "http://www.robotanno.com/en/commercial-robotic-arm150/ea63-six-axis-collaborative-robot.html",
+   "why_not_ingested": "Spec table image has payload, radius, weight, IP only; every EA picture shows all three models together"
+  },
+  {
+   "name": "RobotAnno J601-B",
+   "url": "http://www.robotanno.com/en/educational-robotic-arm/j601-b.html",
+   "why_not_ingested": "New model met (J601-A page carries J601-B description images); not added, fills first"
+  },
+  {
+   "name": "Rokae xMate ER3 / xMate ER7 Pro",
+   "url": "https://www.rokae.com/cn/product/show/140/xMateER.html",
+   "why_not_ingested": "xMate ER is only on the CN site; its HTML has no spec table, specs sit in the download list (xMate ER系列产品单页 PDF 2025-02-21, ER3/ER7 Pro hardware manuals); downloads reported behind MyROKAE login in round 1 and each further request costs a 300 s crawl delay. LOGIN_QUEUE: MyROKAE"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "cobots-asia",
+   "queries": [
+    "maker product pages and manuals for the round-2 cobots-asia worklist (42 records) and 12 spot-check fixes"
+   ],
+   "pages_read": 57,
+   "new_records": 0,
+   "new_fields": 51,
+   "saturated": false,
+   "notes": "Fill pass only, no new records. DUCO masses from the online hardware manual; AUBO i7/i12 from the HQ i-series brochure; RobotAnno from spec images on maker pages. Realman and DUCO images blocked by robots.txt; Rokae by a 300 s crawl delay."
+  }
+ ],
+ "records": [
+  {
+   "id": "duco_gcr3_618",
+   "mass_kg": 13,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/02GCR3-618%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR3-618",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr5_910",
+   "mass_kg": 22,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/03GCR5-910%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR5-910",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr7_910",
+   "mass_kg": 22,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/04GCR7-910%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR7-910",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr12_1300",
+   "mass_kg": 37.8,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/06GCR12-1300%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR12-1300",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr16_960",
+   "mass_kg": 37,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/07GCR16-960%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR16-960",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr16_2000",
+   "mass_kg": 60,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/08GCR16-2000%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR16-2000",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr20_1400",
+   "mass_kg": 65,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/09GCR20-1400%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR20-1400",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr25_1800",
+   "mass_kg": 61.6,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/10GCR25-1800%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR25-1800",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "duco_gcr30_1100",
+   "mass_kg": 65,
+   "sources": [
+    {
+     "url": "http://docs.ducorobots.cn/zh/hardware/latest/%E6%9C%BA%E6%A2%B0%E8%87%82%E7%A1%AC%E4%BB%B6%E8%AF%B4%E6%98%8E/11GCR30-1100%E6%9C%BA%E5%99%A8%E4%BA%BA/index.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "mass_kg = 重量 in the 基本参数 table of DUCO's online hardware user manual (docs.ducorobots.cn); the table is published as an image, read by eye. Product pages on ducorobots.cn/.com print only the controller weight.",
+   "vendor": "DUCO",
+   "name": "GCR30-1100",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "aubo_aubo_i5",
+   "repeatability_mm": 0.02,
+   "mass_kg": 23.3,
+   "sources": [
+    {
+     "url": "https://www.aubo-robotics.cn/pdfdownfile/128.html",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://aubo.co.th/product/aubo-i5/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm",
+    "doubt:mass_kg"
+   ],
+   "notes": "Spot-check item: AUBO HQ i-series selection brochure (aubo-robotics.cn download center, ZH i Series PDF, p.4) prints 重复定位精度 ±0.02 mm and 重量 23.3 kg, the same as the stored values. AUBO Thailand (regional site) prints ±0.05 mm and 24 kg. The two maker sources disagree; the HQ datasheet is filed (not superseded); the coordinator may choose.",
+   "vendor": "AUBO",
+   "name": "AUBO i5",
+   "category": "cobot",
+   "images": []
+  },
+  {
+   "id": "aubo_aubo_i16",
+   "repeatability_mm": 0.03,
+   "mass_kg": 38.9,
+   "sources": [
+    {
+     "url": "https://www.aubo-robotics.cn/pdfdownfile/128.html",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://aubo.co.th/product/aubo-i16/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm",
+    "doubt:mass_kg"
+   ],
+   "notes": "Spot-check item: AUBO HQ i-series selection brochure (aubo-robotics.cn, ZH i Series PDF, p.12) prints ±0.03 mm and 38.9 kg, the same as the stored values. AUBO Thailand prints ±0.1 mm and 38 kg. Maker sources disagree; HQ datasheet filed, not superseded.",
+   "vendor": "AUBO",
+   "name": "AUBO i16",
+   "category": "cobot",
+   "images": []
+  },
+  {
+   "id": "aubo_aubo_i7",
+   "reach_mm": 786.5,
+   "payload_kg": 7,
+   "repeatability_mm": 0.02,
+   "mass_kg": 23.2,
+   "dof": 6,
+   "tcp_speed_max_mps": 3.0,
+   "power_W": 200,
+   "power_max_W": 2000,
+   "ip_rating": "IP54",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 720,
+     "speed_dps": 223
+    },
+    {
+     "j": 2,
+     "range_deg": 720,
+     "speed_dps": 223
+    },
+    {
+     "j": 3,
+     "range_deg": 316,
+     "speed_dps": 223
+    },
+    {
+     "j": 4,
+     "range_deg": 720,
+     "speed_dps": 237
+    },
+    {
+     "j": 5,
+     "range_deg": 720,
+     "speed_dps": 237
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 237
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.aubo-robotics.cn/pdfdownfile/128.html",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "power_W": 0,
+    "power_max_W": 0
+   },
+   "flags": [
+    "derived:joints.range_deg"
+   ],
+   "notes": "Read from AUBO HQ i-series selection brochure p.6 (AUBO i7 TECHNICAL SPECIFICATIONS): reach 786.5 mm, 7 kg, 23.2 kg, ±0.02 mm, tool speed ≤3.0 m/s, 200 W avg / 2000 W peak. Joint ranges printed as ±360/±158 (range_deg = total span). No i7 product page on any AUBO maker site (legacy series), so no picture.",
+   "vendor": "AUBO",
+   "name": "AUBO i7",
+   "category": "cobot",
+   "images": []
+  },
+  {
+   "id": "aubo_aubo_i12",
+   "reach_mm": 1250,
+   "payload_kg": 12,
+   "repeatability_mm": 0.03,
+   "mass_kg": 40.6,
+   "dof": 6,
+   "tcp_speed_max_mps": 3.8,
+   "power_W": 500,
+   "power_max_W": 2000,
+   "ip_rating": "IP54",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 720,
+     "speed_dps": 178
+    },
+    {
+     "j": 2,
+     "range_deg": 720,
+     "speed_dps": 178
+    },
+    {
+     "j": 3,
+     "range_deg": 332,
+     "speed_dps": 267
+    },
+    {
+     "j": 4,
+     "range_deg": 720,
+     "speed_dps": 237
+    },
+    {
+     "j": 5,
+     "range_deg": 720,
+     "speed_dps": 237
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 237
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.aubo-robotics.cn/pdfdownfile/128.html",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "tcp_speed_max_mps": 0,
+    "power_W": 0,
+    "power_max_W": 0
+   },
+   "flags": [
+    "derived:joints.range_deg"
+   ],
+   "notes": "Read from AUBO HQ i-series selection brochure p.10 (AUBO i12 TECHNICAL SPECIFICATIONS): reach 1250 mm, 12 kg, 40.6 kg, ±0.03 mm, tool speed ≤3.8 m/s, 500 W avg / 2000 W peak. Joint ranges printed ±360/±166 (range_deg = total span). No i12 product page on any AUBO maker site, so no picture.",
+   "vendor": "AUBO",
+   "name": "AUBO i12",
+   "category": "cobot",
+   "images": []
+  },
+  {
+   "id": "dobot_cr7ht",
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2026/11/crh/1794443715531697120.webp",
+     "page": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture: the single-arm CRH hero image on the maker page (alt CRH high-performance collaborative robot); the page does not say whether it is CR7HT or CR12HT. reach_mm: not printed on dobot-robots.com (EN spec table lists payload, weight, repeatability, J6 speed only); left null.",
+   "vendor": "Dobot",
+   "name": "CR7HT",
+   "category": "cobot"
+  },
+  {
+   "id": "dobot_cr12ht",
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2026/11/crh/1794443715531697120.webp",
+     "page": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level",
+    "image_shared_with_variants"
+   ],
+   "notes": "Picture: the single-arm CRH hero image on the maker page; model not named. reach_mm not printed on the maker page; left null.",
+   "vendor": "Dobot",
+   "name": "CR12HT",
+   "category": "cobot"
+  },
+  {
+   "id": "elite_robots_es64_13",
+   "images": [
+    {
+     "url": "https://www.elibot.com/Public/Uploads/uploadfile/images/20260629/ESxilie612-923.png",
+     "page": "https://www.elibot.com/product/collaborative/es/89",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.elibot.com/product/collaborative/es/89",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: the arm image beside the spec table on the maker ES64-13 page; its file name says ES series 612 (ESxilie612), so it is a series picture shared with ES612.",
+   "vendor": "Elite Robots",
+   "name": "ES64-13",
+   "category": "cobot"
+  },
+  {
+   "id": "elite_robots_cs66_18",
+   "images": [
+    {
+     "url": "https://www.elibot.com/Public/Uploads/uploadfile/images/20261118/CS66183kaobei-476.png",
+     "page": "https://www.elibot.com/product/collaborative/cs/146",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.elibot.com/product/collaborative/cs/146",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "notes": "Picture: arm image beside the spec table on the maker CS66-18 page (file named CS66-18).",
+   "vendor": "Elite Robots",
+   "name": "CS66-18",
+   "category": "cobot",
+   "flags": []
+  },
+  {
+   "id": "elite_robots_cs610a",
+   "images": [
+    {
+     "url": "https://www.elibot.com/Public/Uploads/uploadfile/images/20240228/CS612A.png",
+     "page": "https://www.elibot.com/product/collaborative/csa/142",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.elibot.com/product/collaborative/csa/142",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: arm image beside the spec table on the maker CS610A page; file is named CS612A.png (alt CS610A.png), so likely shared with CS612A.",
+   "vendor": "Elite Robots",
+   "name": "CS610A",
+   "category": "cobot"
+  },
+  {
+   "id": "fairino_fr5_c",
+   "mass_kg": 11.8,
+   "sources": [
+    {
+     "url": "https://www.fairino.com/FR/12.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "fairino.com FR5-C page, ROBOT ARM tab, Physical: Weight ≈11.8kg (printed with ≈). The frcobot.com (Korean) page omits the arm weight.",
+   "vendor": "FAIRINO",
+   "name": "FR5-C",
+   "category": "cobot",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "robotanno_sj602_a",
+   "repeatability_mm": 0.05,
+   "payload_kg": 2,
+   "payload_max_kg": 3,
+   "sources": [
+    {
+     "url": "https://www.robotanno.com/web/userfiles/product/SJ602A/SJ602-A-EN_01_4LNUb.jpg",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "http://www.robotanno.com/en/commercial-robotic-arm150/sj602-a-robotic-arm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg"
+   ],
+   "notes": "Values read from the SPECIFICATION block of the maker description image on the SJ602-A page: Payload 2kg Max 3kg, Reach 690mm, DOF 6, Repeatability ±0.05MM, IP54, Total Weight 34.5KG. The page text says Load 3kg, running radius 700mm (stored). Total Weight 34.5 kg is not filed as mass_kg: it very likely includes the control box (arm only not stated).",
+   "vendor": "RobotAnno",
+   "name": "SJ602-A",
+   "category": "industrial",
+   "images": []
+  },
+  {
+   "id": "robotanno_sj603_a",
+   "repeatability_mm": 0.05,
+   "payload_max_kg": 5,
+   "sources": [
+    {
+     "url": "https://www.robotanno.com/web/userfiles/product/SJ603A/SJ603-A-EN_01.jpg",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "http://www.robotanno.com/en/commercial-robotic-arm150/sj603-a-robotic-arm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_max_kg": 0
+   },
+   "notes": "Read from the SPECIFICATION block of the maker description image on the SJ603-A page: Payload 3kg Max 5kg, Reach 540mm, DOF 6, Repeatability ±0.05MM, IP54, Total Weight 22KG. Total Weight not filed as mass_kg (arm-only not stated; likely includes the control box).",
+   "vendor": "RobotAnno",
+   "name": "SJ603-A",
+   "category": "industrial",
+   "images": [],
+   "flags": []
+  },
+  {
+   "id": "robotanno_sj605_a",
+   "repeatability_mm": 0.05,
+   "payload_kg": 3,
+   "payload_max_kg": 5,
+   "reach_mm": 690,
+   "sources": [
+    {
+     "url": "https://www.robotanno.com/web/userfiles/product/SJ605A/SJ605-A-EN_01.jpg",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "http://www.robotanno.com/en/commercial-robotic-arm150/sj605-a-robot-arm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "differs_from_earlier:payload_kg",
+    "differs_from_earlier:reach_mm"
+   ],
+   "notes": "Read from the SPECIFICATION block of the maker description image on the SJ605-A page: Payload 3kg Max 5kg, Reach 690mm, DOF 6, Repeatability ±0.05MM, IP54, Total Weight 22.5KG. Stored 5 kg / 540 mm differ (5 kg is the printed max). Total Weight not filed as mass_kg (likely includes the control box).",
+   "vendor": "RobotAnno",
+   "name": "SJ605-A",
+   "category": "industrial",
+   "images": []
+  },
+  {
+   "id": "robotanno_j601_a",
+   "images": [
+    {
+     "url": "https://www.robotanno.com/web/userfiles/product/EducationRobotArm/11.jpg",
+     "page": "http://www.robotanno.com/en/educational-robotic-arm/j601-a-robotic-arm.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.robotanno.com/en/educational-robotic-arm/j601-a-robotic-arm.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "notes": "Picture: main gallery image of the maker J601-A page. Repeatability and mass not printed: the page description images are for J601-B (a different model).",
+   "vendor": "RobotAnno",
+   "name": "J601-A",
+   "category": "open_hobby",
+   "flags": []
+  },
+  {
+   "id": "realman_rm75_b",
+   "mass_kg": 7.8,
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/rm75.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "differs_from_earlier:mass_kg"
+   ],
+   "supersedes": {
+    "mass_kg": "reviews/20261215_spotcheck.md"
+   },
+   "notes": "Spot-check fix: maker RM75 Series page prints RM75 Standard 7-DoF · 610 mm · 7.8 kg (net weight); 7.2 kg came from robotomated. No picture filed: realman-robotics.com robots.txt disallows /prop/, where every product image lives.",
+   "vendor": "Realman",
+   "name": "RM75-B",
+   "category": "mobile_manip",
+   "images": []
+  },
+  {
+   "id": "realman_eco63_b",
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/eco63.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: the stored picture (ECO63 standard-version front view) is shared with ECO63-6F; flagged series level. No replacement fetched: realman-robotics.com robots.txt disallows /prop/ (all product images).",
+   "vendor": "Realman",
+   "name": "ECO63-B",
+   "category": "mobile_manip",
+   "images": []
+  },
+  {
+   "id": "rokae_nb12h_12_1_4",
+   "sources": [
+    {
+     "url": "https://www.rokae.com/en/product/show/615/NB12h.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: the NB12h page shows one series picture for NB12h-10/1.6, -12/1.4 and -15/1.4; the stored image is shared with NB12h-15/1.4. Flagged series level; no model-specific picture exists on the maker page.",
+   "vendor": "Rokae",
+   "name": "NB12h-12/1.4",
+   "category": "industrial",
+   "images": []
+  },
+  {
+   "id": "jaka_zu_20",
+   "sources": [
+    {
+     "url": "https://www.jaka.com/en/productDetails/JAKA%20Zu20",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Spot-check fix: the stored JAKA picture is shared with A20 (same file on both maker pages); flagged series level.",
+   "vendor": "JAKA",
+   "name": "Zu 20",
+   "category": "cobot",
+   "images": []
+  },
+  {
+   "id": "unitree_d1",
+   "images": [
+    {
+     "url": "https://oss-global-cdn.unitree.com/static/ef65f92be2674b4996dbad757c8d24d5_1904x1802.png",
+     "page": "https://www.unitree.com/D1-T/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/D1-T/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "notes": "Picture: single D1 arm render with joint-range callouts on the maker D1-T page. Repeatability is not printed on the maker page (Model D1: weight about 2.37 kg, 6 axis + gripper, 500 g, reach 550 mm).",
+   "vendor": "Unitree",
+   "name": "D1",
+   "category": "mobile_manip",
+   "flags": []
+  },
+  {
+   "id": "unitree_h1_2_arm",
+   "payload_kg": 7,
+   "payload_max_kg": 21,
+   "reach_mm": 685,
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "payload_max_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm"
+   ],
+   "notes": "Maker H1 page, H1-2 Parameter column: DOF of each arm 7 (shoulder 3 + elbow 1 + wrist 3); Arm normal load Peak about 21 kg, Rated about 7 kg; Total Arm Length 685 mm (taken as reach, which is the arm length, not a published reach envelope). Arm joint peak torque: shoulder ~120 N·m, elbow ~120 N·m, wrist ~30 N·m. No arm mass, repeatability or arm-only picture on the maker page.",
+   "vendor": "Unitree",
+   "name": "H1-2 arm",
+   "category": "humanoid",
+   "images": []
+  },
+  {
+   "id": "dobot_magician_lite",
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2023/education/Lite.jpg",
+     "page": "https://www.dobot-robots.com/products/education/magician-lite.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/education/magician-lite.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "notes": "Picture: Magician Lite product shot on the maker page.",
+   "vendor": "Dobot",
+   "name": "Magician Lite",
+   "category": "open_hobby",
+   "flags": []
+  },
+  {
+   "id": "robotis_omy_3m",
+   "reach_mm": 580,
+   "payload_kg": 3,
+   "repeatability_mm": 0.05,
+   "mass_kg": 13.5,
+   "dof": 6,
+   "voltage_V": 24,
+   "images": [
+    {
+     "url": "https://ai.robotis.com/specifications/omy/omy_f3m.png",
+     "page": "https://ai.robotis.com/omy/hardware_omy.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ai.robotis.com/omy/hardware_omy.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:name"
+   ],
+   "notes": "Maker e-manual (ai.robotis.com) OMY hardware page, [Follower] Hardware Overview for OMY-F3M (the follower arm of the OMY kit): DOF 6, payload 3 kg, reach 580 mm, weight 13.5 kg, 24 VDC, repeatability ±0.05 mm, TCP speed < 900 mm/s, DYNAMIXEL-Y actuators (J1-2 YM080-230-A099-RH, J3-6 YM070-210-A099-RH). The record name OMY-3M (robotis.us AI3M) is taken to be this arm. Picture: labelled F3M render from the same page.",
+   "vendor": "ROBOTIS",
+   "name": "OMY-3M",
+   "category": "research"
+  }
+ ]
+}

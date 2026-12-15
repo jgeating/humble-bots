@@ -16,9 +16,12 @@ const ALL: Section[] = [
   {
     slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Open benchmark libraries of bought robot parts, each with an explorer.',
     pages: [
-      { slug: 'actuators', title: 'Actuators', blurb: 'Geared joints and frameless motors, with figures of merit.', tabs: [
+      { slug: 'actuators', title: 'Actuators', blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [
         { slug: '', title: 'Explorer', embed: 'libraries/explorer/' },
         { slug: 'schema', title: 'Schema', doc: 'libraries/actuators/SCHEMA.md' } ] },
+      { slug: 'motors', title: 'Motors', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [
+        { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' },
+        { slug: 'notes', title: 'Notes', doc: 'libraries/motors/README.md' } ] },
       { slug: 'arms', title: 'Robot arms', blurb: 'Cobots, industrial, research and hobby arms.', tabs: [
         { slug: '', title: 'Explorer', embed: 'libraries/arms/explorer/' },
         { slug: 'notes', title: 'Notes', doc: 'libraries/arms/README.md' },
@@ -27,6 +30,10 @@ const ALL: Section[] = [
         { slug: '', title: 'Explorer', embed: 'libraries/extrusions/explorer/' },
         { slug: 'notes', title: 'Notes', doc: 'libraries/extrusions/README.md' },
         { slug: 'schema', title: 'Schema', doc: 'libraries/extrusions/SCHEMA.md' } ] },
+      { slug: 'fans', title: 'Fans', blurb: 'Axial fans and blowers: airflow, pressure, noise and P-Q curves.', tabs: [
+        { slug: '', title: 'Explorer', embed: 'libraries/fans/explorer/' },
+        { slug: 'notes', title: 'Notes', doc: 'libraries/fans/README.md' },
+        { slug: 'schema', title: 'Schema', doc: 'libraries/fans/SCHEMA.md' } ] },
       { slug: 'dashboard', title: 'Dashboard', blurb: 'Records, coverage, fill rates and gaps for every library.', tabs: [
         { slug: '', title: 'Dashboard', embed: 'libraries/dashboard/' } ] },
     ],

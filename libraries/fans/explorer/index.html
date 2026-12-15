@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Bots cooling fans</title>
+<meta name="claude:search" content="An interactive explorer of cooling fans and blowers: max airflow against frame size coloured by noise, pressure and power charts, a table and a sources tab listing where every value came from.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Humble Bots <span>cooling fans and blowers</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Every value cites its source; flags mark doubts.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+window.CFG = {
+  data: "fans.json", rows: "fans",
+  stamp: (m) => `${m.n} fans · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { size_mm: ["Frame size", "mm", (r) => r.size_mm], airflow_max_m3h: ["Max airflow", "m³/h", (r) => r.airflow_max_m3h],
+            pressure_max_Pa: ["Max static pressure", "Pa", (r) => r.pressure_max_Pa], noise_dBA: ["Noise", "dB(A)", (r) => r.noise_dBA],
+            power_W: ["Power", "W", (r) => r.power_W], speed_rpm: ["Speed", "rpm", (r) => r.speed_rpm], voltage_V: ["Voltage", "V", (r) => r.voltage_V],
+            depth_mm: ["Depth", "mm", (r) => r.depth_mm], mass_kg: ["Mass", "kg", (r) => r.mass_kg], price_usd: ["Price", "USD", (r) => r.price_usd],
+            m3h_per_W: ["Airflow / power", "m³/h per W", D("m3h_per_W")], airflow_per_area: ["Face velocity", "m/s", D("airflow_per_area")],
+            usd_per_m3h: ["Price / airflow", "USD per m³/h", D("usd_per_m3h")] },
+  presets: [["Airflow vs size", "size_mm", "airflow_max_m3h", true, true], ["Pressure vs airflow", "airflow_max_m3h", "pressure_max_Pa", true, true],
+            ["Noise vs airflow", "airflow_max_m3h", "noise_dBA", true, false], ["Airflow per watt", "size_mm", "m3h_per_W", true, true]],
+  group: { label: "Noise", get: (r) => r.noise_dBA == null ? "noise unknown" : r.noise_dBA < 20 ? "under 20 dB(A)" : r.noise_dBA < 30 ? "20–30 dB(A)" : r.noise_dBA < 40 ? "30–40 dB(A)" : r.noise_dBA < 50 ? "40–50 dB(A)" : "50 dB(A) and over",
+           colors: { "under 20 dB(A)": "#9ecae1", "20–30 dB(A)": "#6baed6", "30–40 dB(A)": "#3182bd", "40–50 dB(A)": "#08519c", "50 dB(A) and over": "#08306b", "noise unknown": "#b8bec7" } },
+  colorBy: [{ label: "Kind", get: (r) => r.category }, { label: "Bearing", get: (r) => r.bearing || "unknown" }, { label: "Seller", get: (r) => r.seller_role || "unknown" }, { label: "Level", get: (r) => "L" + r.level }],
+  noun: "fans",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `<div class="ph">${E(r.category)} ${n(r.size_mm, "mm")}</div><b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.airflow_max_m3h, "m³/h")} · ${n(r.noise_dBA, "dB(A)")}</span>`,
+  family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,
+  hollow: (r) => r.level < 2,
+  legend: "Filled = P-Q curve on file (L2) · hollow = L1 numbers only.",
+  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(r.category)} ${n(r.size_mm, "mm")} · ${n(r.voltage_V, "V")} · ${n(r.airflow_max_m3h, "m³/h")} · ${n(r.pressure_max_Pa, "Pa")} · ${n(r.noise_dBA, "dB(A)")}${r.missing && r.missing.length ? `<br>missing: ${r.missing.map(E).join(", ")}` : ""}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(r.category)} · ${E(r.country || "")} · tier ${E(r.tier)}</p>
+      <details open><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
+  },
+  table: ["size_mm", "voltage_V", "airflow_max_m3h", "pressure_max_Pa", "noise_dBA", "power_W", "price_usd"],
+  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
+    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
+    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Open leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.length}</td></tr>`).join("")}</table>`,
+};
+</script>
+<script src="scatter.js"></script>
+<script src="mobile.js"></script>

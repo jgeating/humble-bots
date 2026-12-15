@@ -1,0 +1,2998 @@
+{
+ "drop": "claude_n_makers-cn_wonsmart_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "https://www.wonsmart.com.cn/robots.txt -> sitemap.xml (144 URLs; 63 product pages, all read at the 2 s crawl delay)",
+  "http://www.wonsmart.com/ (Chinese site): download centre, product sample book PDF; cpapfengji/300-345.html product pages",
+  "https://www.wonsmart-motor.com/ (vendor-master hint): does not resolve"
+ ],
+ "blocked": [
+  "https://us.media.yidingyi.com.cn/site_res/388/*.pdf (per-product 'Download PDF' datasheets linked from www.wonsmart.com.cn): HTTP 403 'Sorry, you have been blocked' (CDN WAF) to a scripted fetch"
+ ],
+ "leads": [
+  {
+   "name": "Wonsmart Chinese product sample book (28 pp, 2026-03)",
+   "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+   "why_not_ingested": "scanned/raster pages (no text, no vector charts); may list more models (WS4515, WS5015, WS7530 etc.) than the English site; needs reading by eye or OCR"
+  },
+  {
+   "name": "Wonsmart per-model PDF datasheets (drawing + P-Q chart)",
+   "url": "https://us.media.yidingyi.com.cn/site_res/388/20261124120533_LHLzmeiv.pdf",
+   "why_not_ingested": "CDN returns 403 to scripted fetches; would give housing dimensions for the 13 records without size and full P-Q curves"
+  },
+  {
+   "name": "Wonsmart Made-in-China showroom",
+   "url": "https://wonsmart-motor.en.made-in-china.com/",
+   "why_not_ingested": "marketplace; the maker's own site was used; may list older models not on the English site"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-cn",
+   "queries": [
+    "Wonsmart English site sitemap, all product pages",
+    "Wonsmart Chinese site download centre"
+   ],
+   "pages_read": 112,
+   "new_fields": 0,
+   "saturated": true,
+   "notes": "Wonsmart (Ningbo) English-site DC blower range finished: 44 DC brushless centrifugal blowers 12-48 V (220 VAC versions and driver boards skipped). Pages are template-copied in places (identical tables across models, part numbers in blocks that differ from the title); values filed as printed with notes and flags. 30 records carry the page's printed 3-point P-Q table (free air, working point, shut-off); 7 tables did not match the headline values and were not used. Housing size printed for 31 of 44.",
+   "new_records": 44
+  }
+ ],
+ "makers": [
+  {
+   "name": "Ningbo Wonsmart Motor Fan",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "found_via": "vendor-master",
+   "stage2": {
+    "status": "partial",
+    "sites": [
+     "https://www.wonsmart.com.cn/",
+     "http://www.wonsmart.com/"
+    ],
+    "got": "44 blower records (L1 complete 24), 30 printed P-Q tables",
+    "notes": "vendor-master website null and its source points at wonsmart-motor.com, which does not resolve; the maker's sites are www.wonsmart.com.cn (English) and www.wonsmart.com (Chinese, 宁波东莱机电). Datasheet PDFs on a CDN that blocks scripts."
+   }
+  }
+ ],
+ "records": [
+  {
+   "id": "wonsmart_ws10690_48_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS10690-48-240-X200",
+   "family": "WS10690 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 6.0,
+   "power_W": 188.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 120.0,
+   "pressure_max_Pa": 10000.0,
+   "noise_dBA": 86.0,
+   "pq_curve": [
+    [
+     0.0,
+     10000.0
+    ],
+    [
+     67.0,
+     7000.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.365,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27300.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 6.0 A, 188W, air flow '120m3/h 70.6CFM', noise 86[dba]; 'At Max Air Pressure': 29,000rpm, 2.75A, 132W, air pressure 10Kpa, block noise 90[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 120.0), working point (7.0, 67.0), shut-off (10.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws130120s2_12_220_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS130120S2-12-220-S200",
+   "family": "WS130120S2 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 130.0,
+   "size_h_mm": null,
+   "depth_mm": 120.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 34.0,
+   "power_W": 408.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 21000.0,
+   "airflow_max_m3h": 110.0,
+   "pressure_max_Pa": 12000.0,
+   "noise_dBA": 91.0,
+   "pq_curve": [
+    [
+     0.0,
+     12000.0
+    ],
+    [
+     55.0,
+     7000.0
+    ],
+    [
+     110.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.886,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27303.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27302.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 21,000 rpm, 34.0 A, 408W, air flow '110m3/h        65CFM', noise 91[dba]; 'At Max Air Pressure': 26,000rpm, 20.0A, 240W, air pressure 12.0Kpa, block noise 97[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS130120S2 series sibling page 27302 ('D130mm*H120mm'). Unit size printed as 'D130mm*H120mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 110.0), working point (7.0, 55.0), shut-off (12.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws4235f_24_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS4235F-24-240-X200",
+   "family": "WS4235F series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 6.6,
+   "power_W": 158.4,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 70.0,
+   "pressure_max_Pa": 7000.0,
+   "noise_dBA": 90.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.365,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27305.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 6.6A, 158.4W, air flow '70m3/h       41CFM', noise 90[dba]; 'At Max Air Pressure': 28,000rpm, 3.1A, 74.4W, air pressure 7Kpa, block noise 66[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS4235F-24-240-X300' (page title WS4235F-24-240-X200). No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. Page performance table not used for pq_curve: its rows [(0.0, 30.0, 17500.0, 312.0), (6.0, 30.0, 16850.0, 840.0), (40.0, 0.0, 15200.0, 74.4)] do not agree with the headline flow/pressure. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws8570_24_s300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS8570-24-S300",
+   "family": "WS8570 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 8.8,
+   "power_W": 211.2,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 41500.0,
+   "airflow_max_m3h": 49.0,
+   "pressure_max_Pa": 15000.0,
+   "noise_dBA": 81.0,
+   "pq_curve": [
+    [
+     0.0,
+     15000.0
+    ],
+    [
+     22.0,
+     12000.0
+    ],
+    [
+     49.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.27,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27312.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 41,500 rpm, 8.8A, 211.2W, air flow '49m3/h  (28CFM)', noise 81[dba]; 'At Max Air Pressure': 48,000rpm, 3.0A, 72W, air pressure 15Kpa, block noise 66[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 49.0), working point (12.0, 22.0), shut-off (15.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9070_24_s300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9070-24-S300",
+   "family": "WS9070 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 90.0,
+   "size_h_mm": null,
+   "depth_mm": 70.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 1.7,
+   "power_W": 40.8,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 28500.0,
+   "airflow_max_m3h": 7.2,
+   "pressure_max_Pa": 15000.0,
+   "noise_dBA": 67.0,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27313.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 28,500 rpm, 1.7A, 40.8W, air flow '7.2m3/h    4.23CFM      120LPM', noise 67[dba]; 'At Max Air Pressure': 26,500rpm, 3A, 72W, air pressure 15Kpa, block noise 47[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as 'D90mm*H70mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 120.0, 28500.0, 40.8), (7.0, 75.0, 27500.0, 52.8), (15.0, 0.0, 26500.0, 72.0)] do not agree with the headline flow/pressure. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9070a_24_s400",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9070A-24-S400",
+   "family": "WS9070A series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 90.0,
+   "size_h_mm": null,
+   "depth_mm": 70.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 3.7,
+   "power_W": 88.8,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 41000.0,
+   "airflow_max_m3h": 9.9,
+   "pressure_max_Pa": 28000.0,
+   "noise_dBA": 67.0,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27314.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 41,000 rpm, 3.7A, 88.8W, air flow '9.9m3/h      165LPM', noise 67[dba]; 'At Max Air Pressure': 36,500rpm, 7.2A, 172.8W, air pressure 28Kpa, block noise 47[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS9070-24-S300' (page title WS9070A-24-S400). Unit size printed as 'D90mm*H70mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 120.0, 41000.0, 88.8), (12.0, 104.0, 39500.0, 122.4), (28.0, 0.0, 36500.0, 172.8)] do not agree with the headline flow/pressure. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws4540_12_nz03",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS4540-12-NZ03",
+   "family": "WS4540 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 45.0,
+   "size_h_mm": null,
+   "depth_mm": 40.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 7.2,
+   "pressure_max_Pa": 5000.0,
+   "noise_dBA": 65.0,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.085,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27315.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: flow from the page's WS4540 series table (7.2 m3/h; its own performance table is headed L/min with 120 at free air); 'Noise Level:65dba' key-value. Unit size printed as 'D45mm*H40mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws7040_12_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS7040-12-X200",
+   "family": "WS7040 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 25.0,
+   "pressure_max_Pa": 6000.0,
+   "noise_dBA": null,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27316.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0
+   },
+   "notes": "WS7040 page model table: 12 VDC, air flow 25.0 m3/h, air pressure 6.0 kPa, speed 35000-43000 rpm, current 1.5-4.5 a, external driver, noise level printed as a range '50-73 dba' (not filed). No housing size printed (drawing is an image)."
+  },
+  {
+   "id": "wonsmart_ws7040_24_v200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS7040-24-V200",
+   "family": "WS7040 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 25.5,
+   "pressure_max_Pa": 6500.0,
+   "noise_dBA": null,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27316.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0
+   },
+   "notes": "WS7040 page model table: 24 VDC, air flow 25.5 m3/h, air pressure 6.5 kPa, speed 37000-45000 rpm, current 0.8-2.7 a, external driver, noise level printed as a range '50-73 dba' (not filed). No housing size printed (drawing is an image)."
+  },
+  {
+   "id": "wonsmart_ws7040al_12_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS7040AL-12-X200",
+   "family": "WS7040AL series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 70.0,
+   "size_h_mm": null,
+   "depth_mm": 40.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 19.0,
+   "pressure_max_Pa": 5500.0,
+   "noise_dBA": 70.0,
+   "pq_curve": [
+    [
+     0.0,
+     5500.0
+    ],
+    [
+     11.0,
+     4000.0
+    ],
+    [
+     19.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.085,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27317.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: 'Static airflow: 19m3/h 11 CFM', 'Static pressure: 5.5kPa', 'Noise Level:70dba' (page series table: noise 56-68 dBA). Unit size printed as 'D70mm*H40mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 19.0), working point (4.0, 11.0), shut-off (5.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws7040al_24_v200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS7040AL-24-V200",
+   "family": "WS7040AL series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 70.0,
+   "size_h_mm": null,
+   "depth_mm": 40.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 21.0,
+   "pressure_max_Pa": 6000.0,
+   "noise_dBA": 70.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.085,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27318.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: page series table 21 m3/h / 6.0 kPa ('Static airflow' line repeats the 12 V value 19 m3/h; performance table first row 25 m3/h); 'Noise Level:70dba'. Unit size printed as 'D70mm*H40mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 25.0, 35000.0, 54.0), (5.0, 8.5, 42000.0, 48.0), (6.0, 0.0, 43000.0, 40.8)] do not agree with the headline flow/pressure. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws8045_24_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS8045-24-X200",
+   "family": "WS8045 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 80.0,
+   "size_h_mm": null,
+   "depth_mm": 45.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.7,
+   "power_W": 184.8,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 39500.0,
+   "airflow_max_m3h": 49.0,
+   "pressure_max_Pa": 15000.0,
+   "noise_dBA": 81.0,
+   "pq_curve": [
+    [
+     0.0,
+     15000.0
+    ],
+    [
+     24.0,
+     12000.0
+    ],
+    [
+     48.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.27,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27319.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 39,500 rpm, 7.7A, 184.8W, air flow '49m3/h  (28CFM)', noise 81[dba]; 'At Max Air Pressure': 50,000rpm, 3.3A, 84W, air pressure 15Kpa, block noise 66[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS8570-24-S300' (page title WS8045-24-X200). Unit size printed as '80*45MM': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 48.0), working point (12.0, 24.0), shut-off (15.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws4540_24_v200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS4540-24-V200",
+   "family": "WS4540 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 45.0,
+   "size_h_mm": null,
+   "depth_mm": 40.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 1.0,
+   "power_W": 24.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 42000.0,
+   "airflow_max_m3h": 7.0,
+   "pressure_max_Pa": 4500.0,
+   "noise_dBA": 62.0,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.085,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27324.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 42,000 rpm, 1.0A, 24.0W, air flow '7.0m3/h 4CFM 116LPM', noise 62[dba]; 'At Max Air Pressure': 45,000rpm, 0.5A, 12.0W, air pressure 4.5Kpa, block noise 49[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as 'D45mm*H40mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 7.0, 42.0, 0.0), (24.0, 3.5, 3.5, 44000.0), (19.2, 4.5, 0.0, 45000.0)] do not agree with the headline flow/pressure. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9250_12_240_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9250-12-240-S200",
+   "family": "WS9250 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 50.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.2,
+   "power_W": 180.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 40.0,
+   "pressure_max_Pa": 7000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     7000.0
+    ],
+    [
+     20.0,
+     4500.0
+    ],
+    [
+     40.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.27,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27325.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 7.2A, 180.0W, air flow '40m3/h      23CFM      8666LPM', noise 83[dba]; 'At Max Air Pressure': 28,500rpm, 8.0A, 96.0W, air pressure 7.0Kpa, block noise 67[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as 'D92mm*H50mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 40.0), working point (4.5, 20.0), shut-off (7.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9250c_12_240_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9250C-12-240-S200",
+   "family": "WS9250C series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 50.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.2,
+   "power_W": 180.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 40.0,
+   "pressure_max_Pa": 7000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     7000.0
+    ],
+    [
+     20.0,
+     4500.0
+    ],
+    [
+     40.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.27,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27326.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 7.2A, 180.0W, air flow '40m3/h      23CFM      8666LPM', noise 83[dba]; 'At Max Air Pressure': 28,500rpm, 8.0A, 96.0W, air pressure 7.0Kpa, block noise 673[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as 'D92mm*H50mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 40.0), working point (4.5, 20.0), shut-off (7.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9250c_24_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9250C-24-240-X200",
+   "family": "WS9250C series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 50.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 57.0,
+   "pressure_max_Pa": 8500.0,
+   "noise_dBA": 73.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27327.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: 'Static pressure: 8.5kPa', series table 57 m3/h, 'Noise Level:73dba'. Unit size printed as 'D92mm*H50mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 57.0, 24000.0, 163.2), (6.0, 30.0, 27000.0, 132.0), (8.0, 0.0, 30000.0, 84.0)] do not agree with the headline flow/pressure. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9260_12_250_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9260-12-250-S200",
+   "family": "WS9260 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 16.0,
+   "power_W": 192.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 23000.0,
+   "airflow_max_m3h": 80.0,
+   "pressure_max_Pa": 7500.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     7500.0
+    ],
+    [
+     42.0,
+     5000.0
+    ],
+    [
+     82.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27328.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 23,000 rpm, 16 A, 192W, air flow '80m3/h    47CFM    1333LPM', noise 83[dba]; 'At Max Air Pressure': 29,500rpm, 9.5A, 114W, air pressure 7.5Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 82.0), working point (5.0, 42.0), shut-off (7.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9260_48_250_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9260-48-250-X200",
+   "family": "WS9260 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 4.0,
+   "power_W": 192.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 23000.0,
+   "airflow_max_m3h": 80.0,
+   "pressure_max_Pa": 5000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27329.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0
+   },
+   "notes": "Page block 'At Max Air flow': 23,000 rpm, 4 A, 192W, air flow '80m3/h', noise 83[dba]; 'At Max Air Pressure': 24,000rpm, 2.5A, 120.0W, air pressure 5Kpa, block noise 62[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. Page performance table not used for pq_curve: its rows [(0.0, 80.0, 23000.0, 192.0), (5.0, 40.0, 24000.0, 192.0), (7.5, 0.0, 28000.0, 120.0)] do not agree with the headline flow/pressure. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9260b_12_250_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9260B-12-250-S200",
+   "family": "WS9260B series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 15.0,
+   "power_W": 180.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 23000.0,
+   "airflow_max_m3h": 120.0,
+   "pressure_max_Pa": 7000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     7000.0
+    ],
+    [
+     55.0,
+     5000.0
+    ],
+    [
+     120.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27330.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 23,000 rpm, 15 A, 180W, air flow '70cfm     120m3/h', noise 83[dba]; 'At Max Air Pressure': 28,000rpm, 8.0A, 96W, air pressure 7.0Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 120.0), working point (5.0, 55.0), shut-off (7.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9260b_24_250_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9260B-24-250-X200",
+   "family": "WS9260B series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 8.0,
+   "power_W": 192.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 25000.0,
+   "airflow_max_m3h": 130.0,
+   "pressure_max_Pa": 7500.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     7500.0
+    ],
+    [
+     65.0,
+     5000.0
+    ],
+    [
+     130.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27331.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 25,000 rpm, 8 A, 192W, air flow '130m3/h    76CFM     2166LPM', noise 83[dba]; 'At Max Air Pressure': 29,000rpm, 4.3A, 103.2W, air pressure 7.5Kpa, block noise 62[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 130.0), working point (5.0, 65.0), shut-off (7.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290_12_220_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290-12-220-S200",
+   "family": "WS9290 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 16.0,
+   "power_W": 192.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 21000.0,
+   "airflow_max_m3h": 32.0,
+   "pressure_max_Pa": 9000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     9000.0
+    ],
+    [
+     18.0,
+     5500.0
+    ],
+    [
+     32.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27332.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27333.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 21,000 rpm, 16.0 A, 192W, air flow '32m3/h     18CFM      533LPM', noise 83[dba]; 'At Max Air Pressure': 24,000rpm, 10.0A, 120.0W, air pressure 9Kpa, block noise 58[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS9290 series sibling page 27333 ('D92mm*H90mm'). Unit size printed as 'D92mm*H90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 32.0), working point (5.5, 18.0), shut-off (9.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290_24_220_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290-24-220-X200",
+   "family": "WS9290 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 47.0,
+   "pressure_max_Pa": 12500.0,
+   "noise_dBA": 66.0,
+   "pq_curve": [
+    [
+     0.0,
+     12500.0
+    ],
+    [
+     25.0,
+     8000.0
+    ],
+    [
+     47.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27333.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: 'Static pressure: 12.5kPa', performance table free air 47 m3/h, 'Noise Level:66dba'. Unit size printed as 'D92mm*H90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 47.0), working point (8.0, 25.0), shut-off (12.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290_48_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290-48-240-X200",
+   "family": "WS9290 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 5.5,
+   "power_W": 264.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 26000.0,
+   "airflow_max_m3h": 55.0,
+   "pressure_max_Pa": 14000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     14000.0
+    ],
+    [
+     28.0,
+     9000.0
+    ],
+    [
+     55.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27334.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27333.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 26,000 rpm, 5.5 A, 264W, air flow '55m3/h     32CFM      916LPM', noise 83[dba]; 'At Max Air Pressure': 30,000rpm, 2.9A, 139.2W, air pressure 14Kpa, block noise 58[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS9290 series sibling page 27333 ('D92mm*H90mm'). Unit size printed as 'D92mm*H90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 55.0), working point (9.0, 28.0), shut-off (14.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290b_12_220_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290B-12-220-S200",
+   "family": "WS9290B series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 16.0,
+   "power_W": 192.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 21000.0,
+   "airflow_max_m3h": 32.0,
+   "pressure_max_Pa": 9000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27336.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 21,000 rpm, 16.0 A, 192W, air flow '32m3/h 18CFM 533LPM', noise 83[dba]; 'At Max Air Pressure': 24,000rpm, 10.0A, 120.0W, air pressure 9Kpa, block noise 58[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as '92*90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 50.0, 22000.0, 180.0), (7.0, 40.0, 24000.0, 150.0), (10.5, 0.0, 25000.0, 252.0)] do not agree with the headline flow/pressure. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290b_24_220_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290B-24-220-X300",
+   "family": "WS9290B series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.8,
+   "power_W": 187.2,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 22500.0,
+   "airflow_max_m3h": 47.0,
+   "pressure_max_Pa": 12500.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     12500.0
+    ],
+    [
+     25.0,
+     8000.0
+    ],
+    [
+     47.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27337.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 22,500 rpm, 7.8A, 187.2W, air flow '47m3/h 27CFM 483LPM', noise 83[dba]; 'At Max Air Pressure': 28,500rpm, 5.2A, 124.8W, air pressure 12.5Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS9290B-24-220-X200' (page title WS9290B-24-220-X300). Unit size printed as '92*90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 47.0), working point (8.0, 25.0), shut-off (12.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9290b_48_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9290B-48-240-X200",
+   "family": "WS9290B series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 5.5,
+   "power_W": 264.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 26000.0,
+   "airflow_max_m3h": 55.0,
+   "pressure_max_Pa": 14000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     14000.0
+    ],
+    [
+     28.0,
+     9000.0
+    ],
+    [
+     55.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27338.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27336.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 26,000 rpm, 5.5 A, 264W, air flow '55m3/h 32CFM 916LPM', noise 83[dba]; 'At Max Air Pressure': 30,000rpm, 2.9A, 139.2W, air pressure 14Kpa, block noise 58[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS9290B series sibling page 27336 ('92*90mm'). Unit size printed as '92*90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 55.0), working point (9.0, 28.0), shut-off (14.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws10690_12_240_s250",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS10690-12-240-S250",
+   "family": "WS10690 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 30.0,
+   "power_W": 360.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 23000.0,
+   "airflow_max_m3h": 75.0,
+   "pressure_max_Pa": 9500.0,
+   "noise_dBA": 86.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.365,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27339.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0
+   },
+   "notes": "Page block 'At Max Air flow': 23,000 rpm, 30.0 A, 360W, air flow '75m3/h   44CFM', noise 86[dba]; 'At Max Air Pressure': 26,500rpm, 16.0A, 192W, air pressure 9.5Kpa, block noise 90[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws10690_24_200_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS10690-24-200-X300",
+   "family": "WS10690 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 6.0,
+   "power_W": 180.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 100.0,
+   "pressure_max_Pa": 7000.0,
+   "noise_dBA": 86.0,
+   "pq_curve": [
+    [
+     0.0,
+     7000.0
+    ],
+    [
+     50.0,
+     5000.0
+    ],
+    [
+     100.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.365,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27340.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 6.0 A, 180W, air flow '100m3/h     58.8CFM', noise 86[dba]; 'At Max Air Pressure': 25,000rpm, 3.5A, 84W, air pressure 7Kpa, block noise 90[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS10690-24-200-X200' (page title WS10690-24-200-X300). No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 100.0), working point (5.0, 50.0), shut-off (7.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws130120s2_24_220_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS130120S2-24-220-S200",
+   "family": "WS130120S2 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 130.0,
+   "size_h_mm": null,
+   "depth_mm": 120.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 14.0,
+   "power_W": 336.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 21000.0,
+   "airflow_max_m3h": 140.0,
+   "pressure_max_Pa": 12000.0,
+   "noise_dBA": 91.0,
+   "pq_curve": [
+    [
+     0.0,
+     12000.0
+    ],
+    [
+     80.0,
+     7000.0
+    ],
+    [
+     140.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.886,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27342.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27302.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 21,000 rpm, 14.0 A, 336W, air flow '140m3/h    81.8CFM', noise 91[dba]; 'At Max Air Pressure': 25,000rpm, 8.5A, 204W, air pressure 12.0Kpa, block noise 97[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS130120S2 series sibling page 27302 ('D130mm*H120mm'). Unit size printed as 'D130mm*H120mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 140.0), working point (7.0, 80.0), shut-off (12.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws130120s2_48_220_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS130120S2-48-220-X300",
+   "family": "WS130120S2 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 130.0,
+   "size_h_mm": null,
+   "depth_mm": 120.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 140.0,
+   "pressure_max_Pa": 13000.0,
+   "noise_dBA": 90.0,
+   "pq_curve": [
+    [
+     0.0,
+     13000.0
+    ],
+    [
+     80.0,
+     8000.0
+    ],
+    [
+     140.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 1.1,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27343.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: 'Static pressure: 13kPa', performance table free air 140 m3/h, 'Noise Level:90dba'. Unit size printed as 'D130mm*H120mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 140.0), working point (8.0, 80.0), shut-off (13.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws140120s_12_130_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS140120S-12-130-S200",
+   "family": "WS140120S series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 12.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 28.0,
+   "power_W": 336.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 11500.0,
+   "airflow_max_m3h": 73.0,
+   "pressure_max_Pa": 9000.0,
+   "noise_dBA": 85.0,
+   "pq_curve": [
+    [
+     0.0,
+     9000.0
+    ],
+    [
+     40.0,
+     4500.0
+    ],
+    [
+     73.0,
+     0.0
+    ]
+   ],
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27345.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 11,500 rpm, 28A, 336W, air flow '73m3/h 42CFM 1216LPM', noise 85[dba]; 'At Max Air Pressure': 13,500rpm, 22A, 264W, air pressure 9.0Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. The block's part number reads 'WS140120S-12-130-S300' (page title WS140120S-12-130-S200). No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 73.0), working point (4.5, 40.0), shut-off (9.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws140120s_48_130_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS140120S-48-130-X300",
+   "family": "WS140120S series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 6.2,
+   "power_W": 297.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 13000.0,
+   "airflow_max_m3h": 130.0,
+   "pressure_max_Pa": 12000.0,
+   "noise_dBA": 85.0,
+   "pq_curve": [
+    [
+     0.0,
+     12000.0
+    ],
+    [
+     69.0,
+     6000.0
+    ],
+    [
+     130.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 1.5,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27346.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 13,000 rpm, 6.2A, 297W, air flow '130m3/h     76CFM     2166LPM', noise 85[dba]; 'At Max Air Pressure': 15,500rpm, 3.5A, 168W, air pressure 12Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 130.0), working point (6.0, 69.0), shut-off (12.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145110_24_150_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145110-24-150-X300",
+   "family": "WS145110 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 145.0,
+   "size_h_mm": null,
+   "depth_mm": 110.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.6,
+   "power_W": 182.4,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 15000.0,
+   "airflow_max_m3h": 25.0,
+   "pressure_max_Pa": 28000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": null,
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 1.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27348.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.wonsmart.com.cn/products/27349.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "pq_table_inconsistent"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "size_mm": 1,
+    "depth_mm": 1
+   },
+   "notes": "Page block 'At Max Air flow': 15,000 rpm, 7.6A, 182.4W, air flow '25m3/h     14CFM    416LPM', noise 83[dba]; 'At Max Air Pressure': 11,500rpm, 19A, 456W, air pressure 28Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Housing size from the WS145110 series sibling page 27349 ('145*110MM'). Unit size printed as '145*110MM': filed as size_mm = housing diameter / width, depth_mm = axial height. Page performance table not used for pq_curve: its rows [(0.0, 25.0, 15.0, 0.0), (182.4, 18.0, 10.0, 12500.0), (336.0, 28.0, 0.0, 11500.0)] do not agree with the headline flow/pressure. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145110_48_150_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145110-48-150-X300",
+   "family": "WS145110 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 145.0,
+   "size_h_mm": null,
+   "depth_mm": 110.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 3.0,
+   "power_W": 144.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 15000.0,
+   "airflow_max_m3h": 33.0,
+   "pressure_max_Pa": 32000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     32000.0
+    ],
+    [
+     22.0,
+     16000.0
+    ],
+    [
+     33.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 1.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27349.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 15,000 rpm, 3A, 144W, air flow '33m3/h         119CFM         550LPM', noise 83[dba]; 'At Max Air Pressure': 13,000rpm, 8.8A, 422.4W, air pressure 32Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as '145*110MM': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 33.0), working point (16.0, 22.0), shut-off (32.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145110a_48_140_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145110A-48-140-X300",
+   "family": "WS145110A series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 3.0,
+   "power_W": 144.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 14500.0,
+   "airflow_max_m3h": 31.0,
+   "pressure_max_Pa": 40000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     40000.0
+    ],
+    [
+     21.0,
+     14000.0
+    ],
+    [
+     31.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 1.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27350.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 14,500 rpm, 3.0A, 144.0W, air flow '31m3/h     18.34CFM', noise 83[dba]; 'At Max Air Pressure': 12,000rpm, 10.5A, 504W, air pressure 40.0Kpa, block noise 69[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 31.0), working point (14.0, 21.0), shut-off (40.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws155150_48_150_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS155150-48-150-S200",
+   "family": "WS155150 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 460.0,
+   "pressure_max_Pa": 8500.0,
+   "noise_dBA": null,
+   "pq_curve": [
+    [
+     0.0,
+     8500.0
+    ],
+    [
+     230.0,
+     7000.0
+    ],
+    [
+     460.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 2.5,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27352.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Values: block: 460 m3/h, 8.5 kPa at max pressure (key-value list says 6.0 kPa); block noise 85 dB(A) only (at blocked outlet). No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 460.0), working point (7.0, 230.0), shut-off (8.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws155150_48_110_x300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS155150-48-110-X300",
+   "family": "WS155150 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 380.0,
+   "pressure_max_Pa": 6000.0,
+   "noise_dBA": null,
+   "pq_curve": [
+    [
+     0.0,
+     6000.0
+    ],
+    [
+     190.0,
+     4000.0
+    ],
+    [
+     380.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 2.5,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27353.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Values: block: 380 m3/h, 6.0 kPa; no noise published. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 380.0), working point (4.0, 190.0), shut-off (6.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws140120s_24_130_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS140120S-24-130-S200",
+   "family": "WS140120S series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 14.5,
+   "power_W": 348.0,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 13000.0,
+   "airflow_max_m3h": 130.0,
+   "pressure_max_Pa": 14000.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     14000.0
+    ],
+    [
+     65.0,
+     7000.0
+    ],
+    [
+     130.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 1.8,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27358.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Page block 'At Max Air flow': 13,000 rpm, 14.5A, 348W, air flow '130m3/h    76CFM     2166LPM', noise 83[dba]; 'At Max Air Pressure': 16,500rpm, 9A, 216.0W, air pressure 14Kpa, block noise 65[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 130.0), working point (7.0, 65.0), shut-off (14.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws11080a_24_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS11080A-24-S200",
+   "family": "WS11080A series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 90.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 9.7,
+   "power_W": 232.8,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 34300.0,
+   "airflow_max_m3h": 104.0,
+   "pressure_max_Pa": 11700.0,
+   "noise_dBA": 83.0,
+   "pq_curve": [
+    [
+     0.0,
+     11700.0
+    ],
+    [
+     51.0,
+     9000.0
+    ],
+    [
+     104.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 0.49,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27365.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 34,300 rpm, 9.7 A, 232.8W, air flow '104m3/h 61CFM 1733LPM', noise 83[dba]; 'At Max Air Pressure': 36,500rpm, 4.9A, 117.6W, air pressure 11.7Kpa, block noise 58[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as '92*90mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 104.0), working point (9.0, 51.0), shut-off (11.7, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145120_24_170_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145120-24-170-S200",
+   "family": "WS145120 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 173.0,
+   "size_h_mm": null,
+   "depth_mm": 135.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 93.5,
+   "pressure_max_Pa": 40000.0,
+   "noise_dBA": 100.0,
+   "pq_curve": [
+    [
+     0.0,
+     40000.0
+    ],
+    [
+     62.0,
+     19000.0
+    ],
+    [
+     93.5,
+     0.0
+    ]
+   ],
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 2.4,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27366.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: block: 93.5 m3/h at max flow, 40 kPa at max pressure (key-value list says 'Static pressure: 5kPa'); 'Noise Level:100dba'. Unit size printed as 'D173mm*H135mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 93.5), working point (19.0, 62.0), shut-off (40.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145120_48_170_s200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145120-48-170-S200",
+   "family": "WS145120 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 145.0,
+   "size_h_mm": null,
+   "depth_mm": 120.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 90.0,
+   "pressure_max_Pa": 40000.0,
+   "noise_dBA": null,
+   "pq_curve": null,
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27368.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: key-value list only: 'Air flow:90m3/h', 'Static pressure: 40kPa'; no noise. Unit size printed as 'D145mm*H120mm': filed as size_mm = housing diameter / width, depth_mm = axial height. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws145140_48_170_s300",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS145140-48-170-S300",
+   "family": "WS145140 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 145.0,
+   "size_h_mm": null,
+   "depth_mm": 140.0,
+   "voltage_V": 48.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 95.0,
+   "pressure_max_Pa": 88000.0,
+   "noise_dBA": null,
+   "pq_curve": [
+    [
+     0.0,
+     86000.0
+    ],
+    [
+     57.0,
+     42000.0
+    ],
+    [
+     95.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 15000,
+   "temp_max_C": 60.0,
+   "ip_rating": null,
+   "mass_kg": 6.5,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27369.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Values: block: 95 m3/h, 88 kPa (key-value 86 kPa); noise given only as a range 69-90 dB(A). Unit size printed as '145*140MM': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 95.0), working point (42.0, 57.0), shut-off (86.0, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '15000 hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws7070_24_nz01",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS7070-24-NZ01",
+   "family": "WS7070 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": null,
+   "size_h_mm": null,
+   "depth_mm": null,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": null,
+   "power_W": null,
+   "control": null,
+   "connector": null,
+   "speed_rpm": null,
+   "airflow_max_m3h": 27.7,
+   "pressure_max_Pa": 6700.0,
+   "noise_dBA": 65.0,
+   "pq_curve": [
+    [
+     0.0,
+     6700.0
+    ],
+    [
+     14.0,
+     5000.0
+    ],
+    [
+     27.7,
+     0.0
+    ]
+   ],
+   "bearing": null,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": 0.1,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27376.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "mass_kg": 0,
+    "pq_curve": 0
+   },
+   "notes": "Values: performance table free air 27.7 m3/h, 'Static pressure: 6.7kPa', 'Noise Level:65dba'; internal driver, PWM / 0-5 V. No housing size printed on the page (drawing is an image); the model number suggests it but is not filed. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 27.7), working point (5.0, 14.0), shut-off (6.7, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  },
+  {
+   "id": "wonsmart_ws9250_24_240_x200",
+   "vendor": "Wonsmart",
+   "maker": null,
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "seller_role": "maker",
+   "name": "WS9250-24-240-X200",
+   "family": "WS9250 series",
+   "country": "CN",
+   "category": "blower",
+   "size_mm": 92.0,
+   "size_h_mm": null,
+   "depth_mm": 50.0,
+   "voltage_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
+   "current_A": 7.2,
+   "power_W": 172.8,
+   "control": null,
+   "connector": null,
+   "speed_rpm": 24000.0,
+   "airflow_max_m3h": 57.0,
+   "pressure_max_Pa": 8500.0,
+   "noise_dBA": 84.0,
+   "pq_curve": [
+    [
+     0.0,
+     8500.0
+    ],
+    [
+     30.0,
+     6000.0
+    ],
+    [
+     57.0,
+     0.0
+    ]
+   ],
+   "bearing": "ball",
+   "life_h": 20000,
+   "temp_max_C": 60.0,
+   "ip_rating": "IP54",
+   "mass_kg": 0.42,
+   "price_usd": null,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.wonsmart.com.cn/products/27439.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units:pq_curve"
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "current_A": 0,
+    "power_W": 0,
+    "speed_rpm": 0,
+    "airflow_max_m3h": 0,
+    "pressure_max_Pa": 0,
+    "noise_dBA": 0,
+    "life_h": 0,
+    "temp_max_C": 0,
+    "mass_kg": 0,
+    "pq_curve": 0,
+    "ip_rating": 0,
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "notes": "Page block 'At Max Air flow': 24,000 rpm, 7.2A, 172.8W, air flow '57m3/h     33CFM      950LPM', noise 84[dba]; 'At Max Air Pressure': 31,000rpm, 3.5A, 84.0W, air pressure 8.5Kpa, block noise 59[dba]. noise_dBA = the noise at max airflow (distance not stated); speed/current/power filed at max airflow. Unit size printed as 'D92mm*H50mm': filed as size_mm = housing diameter / width, depth_mm = axial height. pq_curve from the page's printed performance table (kPa, m3/h): free air (0.0, 57.0), working point (6.0, 30.0), shut-off (8.5, 0.0); kPa x 1000 -> Pa. Three published points, not read off a chart. Life: '20,000hours' (service life at 25 C rated operating point / MTTF as printed). Page data are copied between sibling pages in places (identical tables on different models); doubts flagged."
+  }
+ ]
+}

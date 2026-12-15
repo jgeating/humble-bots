@@ -49,8 +49,12 @@ and exoskeletons are out of scope (keep a delta if found, `category: "other"`, f
 |---|---|
 | Size, mass | `reach_mm` (maker's max reach, usually wrist-centre or flange; say which in `notes`), `mass_kg` (arm only, no controller), `controller_mass_kg`, `footprint_mm` |
 | Load, accuracy | `payload_kg` (rated, full reach), `payload_max_kg` (reduced reach or wrist-down), `repeatability_mm` (ISO 9283 ±), `accuracy_mm` |
+
+Payload rule (library agent, 2026-12-15, from the spot check): `payload_kg` is the rated payload when the maker prints one, the maximum goes in `payload_max_kg`. When only one number is printed, keep the maker's label. Flag `payload_is_maximum` only for SCARA, desktop and hobby arms, where the maximum runs 2–5 × the rated value. A picture shared by several models carries `image:series_level` (the builder flags any other shared picture `image:shared:<n>`).
 | Speed | `tcp_speed_max_mps`, `joints[].speed_dps` (deg/s), `cycle_time_s` (Adept/standard cycle, if published) |
 | Joints | `joints[]`: `j`, `range_deg`, `speed_dps`, `torque_Nm` (rated or peak, say which in `torque_basis`), `gear`, `ratio`, `actuator`, `actuator_vendor`, `actuator_id` |
+
+Joint ranges (library agent, 2026-12-15, from the conflict review): `range_deg` is the joint's total travel: a maker's ±180° is filed as 360, ±360° as 720; a total printed by the maker (e.g. 340°) is copied as is. To correct joint values a review found wrong, `supersedes` takes `"joints"` (every value given), `"joints.<key>"` (that key on every joint given) or `"J<n>.<key>"`; the builder replaces per joint and keeps the rest.
 | Electrical | `voltage_V`, `power_W` (typical), `power_max_W` |
 | Environment | `ip_rating`, `temp_ambient_max_C`, `noise_dB` |
 | Commercial | `price_usd`, `price_breaks`, `moq`, `lead_time_wk`, `warranty_months` |

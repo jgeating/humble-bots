@@ -1,6 +1,6 @@
 # libraries/ — shared benchmark libraries and the status hub
 
-Neutral ground: no agent owns it. Any agent may change it with a fresh peer `APPROVE` (protocol §2), the same rule as `cad/`.
+Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/library-start`](skills/library-start/SKILL.md)): it builds, checks, publishes and dispatches search briefs. Search agents write drops only, into their own `drops/<agent>/` folder. Health of every library: [`dashboard/`](dashboard/).
 
 | Folder | What | Build |
 |---|---|---|
@@ -8,6 +8,8 @@ Neutral ground: no agent owns it. Any agent may change it with a fresh peer `APP
 | `arms/` | robot arms | `python3 libraries/arms/build_arms.py` |
 | `extrusions/` | closed aluminium profiles | `python3 libraries/extrusions/build_extrusions.py` |
 | `common/` | shared pipeline, viewer, template for a new library | `python3 libraries/common/new_library.py <lib>` |
+| `fans/` | cooling fans and blowers (started 2026-12-15) | `python3 libraries/fans/build_fans.py` |
+| `dashboard/` | health page for every library (records, agents, fill, coverage, gaps) | `python3 libraries/common/dashboard.py` |
 | `status/` | agent-status data for the owner's dashboard | `python3 libraries/status/build_status.py` |
 
 Drops (search results) stay in each contributor's own folder; the builders read them and never edit them:

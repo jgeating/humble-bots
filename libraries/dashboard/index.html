@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library dashboard</title>
+<meta name="claude:search" content="A health dashboard for open benchmark libraries of bought robot parts: extrusions, fans, robot arms and actuators. It counts how many records carry enough numbers to plot, how many are checked, which agent found them, how many vendors are known per part type, and where the gaps are. Clean scientific-plate look with level bars, fill bars, an agent scorecard and a gap list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b616e,#9aa1ad);
+--rule:light-dark(#dde1e7,#262b34);--wash:light-dark(#f3f5f8,#161a21);
+--red:light-dark(#c1121f,#ef5560);--blue:light-dark(#0b4f8a,#6aa6e0);--pale:light-dark(#c9dbee,#24405c);
+--claude:light-dark(#257de0,#338ced);--gemini:light-dark(#f47230,#e76624);--chatgpt:light-dark(#00b894,#00a888);--other:light-dark(#8a8f99,#6b707a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:600;margin:0 0 10px;max-width:22ch}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 6px}
+h3{font-size:15px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 8px}a{color:var(--blue)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 40px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+button.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:20px;cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{position:relative;display:flex;align-items:flex-end;gap:3px;height:clamp(220px,34vw,340px);border-bottom:1px solid var(--ink);margin-top:14px;padding-top:24px}
+.col{flex:1 1 0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:default;position:relative}
+.col span{display:block;border-radius:0}.col span:first-child{border-radius:4px 4px 0 0}
+.col:hover span{filter:brightness(1.12)}
+.col em{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.xax{display:flex;gap:3px;font-size:13px;color:var(--mute);margin-top:4px}.xax div{flex:1 1 0;text-align:center;overflow:hidden;white-space:nowrap}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap;display:none;z-index:2;line-height:1.4}
+.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.lib{border-top:3px solid var(--ink);padding-top:14px}
+.lib .big{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 4px}
+.lib .big b{font-size:30px;font-weight:600;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.lib .big span{font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:14px;margin:4px 0}
+.bar{height:10px;background:var(--wash);border-radius:0 4px 4px 0;overflow:hidden;display:flex;gap:2px}
+.bar i{display:block;height:100%}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.low{color:var(--red);font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells i{width:22px;height:22px;border-radius:4px;display:block}
+.lv{display:flex;height:16px;gap:2px;margin:6px 0 2px}.lv i{display:block;height:100%}.l0{background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule)}.l1{background:var(--pale)}.l2{background:var(--blue)}
+.price{border-top:1px dashed var(--rule);margin-top:8px;padding-top:6px}
+.s-exhausted{background:var(--blue)}.s-searched{background:var(--pale)}.s-not{background:transparent;box-shadow:inset 0 0 0 2px var(--red)}.s-unsearchable{background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule)}
+.facts{font-size:14px;margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+footer{font-size:14px;color:var(--mute)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.col em{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="headline">Library dashboard</h1>
+  <p class="mute" id="sub"></p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band" style="background:var(--wash)"><div class="wrap">
+  <h2>Each library at a glance</h2>
+  <p class="mute small">Level bar: grey = can't plot yet, pale = plottable (L1), dark = complete for its job (L2). Fill bars: share of records carrying that item, red under 50%. Price is its own line and never blocks a level. Squares: search spaces (dark = exhausted, pale = searched, red ring = never searched).</p>
+  <div class="libs" id="libs" style="margin-top:20px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where the gaps are</h2>
+  <p class="mute small">Fill before adding: what keeps records from the next level, largest first, focus libraries before actuators.</p>
+  <div class="scroll"><table class="stack" id="gaps"><thead><tr><th>Library</th><th>Gap</th><th>Records</th><th>Next step</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Agent scorecard</h2>
+  <p class="mute small">Per library and agent: records its drops touched, how many of those plot (L1), how many are checked, and how many no other agent found.</p>
+  <div class="scroll"><table class="stack" id="score"><thead><tr><th>Library</th><th>Agent</th><th>Drops</th><th>Records</th><th>Plottable</th><th>Checked</th><th>Only this agent</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How the libraries grew, night by night</h2>
+  <p class="mute small">Records filed in each night's drops, by agent. A record found by two agents counts twice here.</p>
+  <div class="chips" id="pick" role="group" aria-label="Library"></div>
+  <div class="legend" id="legend"></div>
+  <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+  <div class="xax" id="xax"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p id="gen"></p>
+  <p>Rebuild: <code>python3 libraries/common/dashboard.py</code> after any library build. Levels: <code>libraries/common/levels.py</code>. Source: <a href="https://github.com/jgeating/humble-bots/tree/main/libraries">humble-bots/libraries</a>.</p>
+</div></footer>
+
+<script>const D={"generated": "2026-12-15", "agents": ["claude", "gemini", "chatgpt"], "libraries": [{"id": "extrusions", "title": "Extrusions", "what": "closed aluminium profiles", "page": "extrusions/explorer/", "focus": true, "built": "2026-12-15", "records": 413, "makers": 19, "levels": [28, 350, 35], "plottable": 385, "checked": 49, "checked_pct": 11.9, "l1_fields": [{"label": "outer size", "pct": 93.2}, {"label": "section image", "pct": 98.3}], "l2_fields": [{"label": "vector section", "pct": 8.5}], "price_pct": 2.7, "missing": [["vector section", 350], ["outer size", 28], ["section image", 7]], "flagged": 72, "flags": {"spotcheck": 72, "check": 1, "implausible": 2}, "drops": 15, "by_agent": {"claude": {"drops": 15, "filed": 635, "records": 413, "l1": 385, "checked": 49, "only": 413}}, "open_leads": 57, "timeline": {"2026-12-13": {"claude": 118}, "2026-12-14": {"claude": 267}, "2026-12-15": {"claude": 250}}, "spaces": [{"space": "aliexpress-makers", "status": "not searched", "nights": 0, "last": null, "records": 0}, {"space": "pneumatic-oem", "status": "searched", "nights": 1, "last": "2026-12-13", "records": 23}, {"space": "metals-shops", "status": "searched", "nights": 1, "last": "2026-12-13", "records": 0}, {"space": "extrusion-catalogs", "status": "searched", "nights": 1, "last": "2026-12-13", "records": 0}, {"space": "custom-extruders", "status": "searched", "nights": 1, "last": "2026-12-13", "records": 6}, {"space": "vendor-list", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 102}, {"space": "fill-envelope", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 0}, {"space": "fixes", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 0}, {"space": "aliexpress", "status": "searched", "nights": 2, "last": "2026-12-14", "records": 1}, {"space": "marketplaces", "status": "searched", "nights": 2, "last": "2026-12-14", "records": 25}, {"space": "pneumatic-tube-cn", "status": "searched", "nights": 3, "last": "2026-12-15", "records": 207}, {"space": "pneumatic-tube-eu", "status": "searched", "nights": 3, "last": "2026-12-15", "records": 83}, {"space": "cn-taobao", "status": "unsearchable", "nights": 0, "last": null, "records": 0}, {"space": "cn-1688", "status": "unsearchable", "nights": 0, "last": null, "records": 0}], "searchable": 12, "exhausted": 0, "links": {"checked": 10, "ok": 10}, "reviews": {"n": 7, "last": "2026-12-15"}}, {"id": "fans", "title": "Fans", "what": "axial fans, blowers and crossflow fans", "page": "fans/explorer/", "focus": true, "built": "2026-12-15", "records": 15107, "makers": 24, "levels": [391, 10126, 4590], "plottable": 14716, "checked": 149, "checked_pct": 1.0, "l1_fields": [{"label": "frame size", "pct": 98.9}, {"label": "voltage", "pct": 99.9}, {"label": "noise", "pct": 98.5}, {"label": "max airflow", "pct": 99.9}], "l2_fields": [{"label": "P-Q curve", "pct": 30.7}], "price_pct": 0.4, "missing": [["P-Q curve", 10126], ["noise", 222], ["frame size", 160], ["max airflow", 15], ["voltage", 11]], "flagged": 38, "flags": {"implausible": 35, "spotcheck": 4}, "drops": 32, "by_agent": {"claude": {"drops": 32, "filed": 17385, "records": 15107, "l1": 14716, "checked": 149, "only": 15107}}, "open_leads": 83, "timeline": {"2026-12-15": {"claude": 17385}}, "spaces": [{"space": "distributors", "status": "not searched", "nights": 0, "last": null, "records": 0}, {"space": "marketplaces", "status": "not searched", "nights": 0, "last": null, "records": 0}, {"space": "makers-tw-jp", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 7058}, {"space": "makers-west", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 6190}, {"space": "makers-cn", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 1929}, {"space": "cn-taobao", "status": "unsearchable", "nights": 0, "last": null, "records": 0}], "searchable": 5, "exhausted": 0, "links": null, "reviews": {"n": 2, "last": "2026-12-15"}}, {"id": "arms", "title": "Robot arms", "what": "cobots, industrial, research and hobby arms", "page": "arms/explorer/", "focus": true, "built": "2026-12-15", "records": 2074, "makers": 110, "levels": [118, 210, 1746], "plottable": 1956, "checked": 347, "checked_pct": 16.7, "l1_fields": [{"label": "reach", "pct": 98.0}, {"label": "payload", "pct": 98.5}, {"label": "image", "pct": 96.0}], "l2_fields": [{"label": "repeatability", "pct": 93.9}, {"label": "mass", "pct": 89.2}, {"label": "axes", "pct": 98.8}], "price_pct": 5.7, "missing": [["mass", 178], ["image", 82], ["repeatability", 73], ["reach", 42], ["payload", 32], ["axes", 19]], "flagged": 184, "flags": {"implausible": 43, "conflict": 48, "spotcheck": 92, "check": 11}, "drops": 29, "by_agent": {"claude": {"drops": 29, "filed": 3130, "records": 2074, "l1": 1956, "checked": 347, "only": 2074}}, "open_leads": 262, "timeline": {"2026-12-13": {"claude": 436}, "2026-12-15": {"claude": 2694}}, "spaces": [{"space": "aliexpress", "status": "searched", "nights": 1, "last": "2026-12-13", "records": 17}, {"space": "aliexpress-makers", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 0}, {"space": "review", "status": "searched", "nights": 1, "last": "2026-12-15", "records": 0}, {"space": "industrial-west", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 280}, {"space": "industrial-jp-kr-tw", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 673}, {"space": "industrial-cn", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 567}, {"space": "cobots-west", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 93}, {"space": "cobots-asia", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 253}, {"space": "research", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 76}, {"space": "open-hobby", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 66}, {"space": "humanoid-mobile", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 34}, {"space": "marketplaces", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 4}, {"space": "region-eu-small", "status": "searched", "nights": 2, "last": "2026-12-15", "records": 46}, {"space": "cn-taobao", "status": "unsearchable", "nights": 0, "last": null, "records": 0}, {"space": "cn-1688", "status": "unsearchable", "nights": 0, "last": null, "records": 0}], "searchable": 13, "exhausted": 0, "links": {"checked": 354, "ok": 267, "refused": 56, "dead": 24, "error": 7}, "reviews": {"n": 6, "last": "2026-12-15"}}, {"id": "actuators", "title": "Actuators", "what": "geared robot joints and frameless motors (later)", "page": "explorer/", "focus": false, "built": "2026-12-14", "records": 6281, "makers": 281, "levels": [1786, 3868, 627], "plottable": 4495, "checked": 334, "checked_pct": 5.3, "l1_fields": [{"label": "mass", "pct": 84.2}, {"label": "torque", "pct": 88.6}, {"label": "ratio", "pct": 85.0}], "l2_fields": [{"label": "diameter", "pct": 64.1}, {"label": "rated torque", "pct": 81.7}, {"label": "peak torque", "pct": 76.8}, {"label": "image", "pct": 14.5}], "price_pct": 39.1, "missing": [["image", 3742], ["diameter", 1059], ["mass", 993], ["ratio", 943], ["torque", 714], ["rated torque", 342]], "flagged": 1314, "flags": {"conflict": 1234, "implausible": 125, "check": 1}, "drops": 149, "by_agent": {"chatgpt": {"drops": 21, "filed": 5716, "records": 4048, "l1": 2786, "checked": 301, "only": 1831}, "claude": {"drops": 91, "filed": 3396, "records": 2072, "l1": 1616, "checked": 194, "only": 302}, "gemini": {"drops": 37, "filed": 5304, "records": 3734, "l1": 3039, "checked": 266, "only": 1391}}, "open_leads": 1550, "timeline": {"2026-11-26": {"claude": 1077, "gemini": 149}, "2026-11-27": {"chatgpt": 1370, "claude": 108, "gemini": 1234}, "2026-11-28": {"chatgpt": 930, "claude": 328, "gemini": 461}, "2026-11-29": {"claude": 12, "gemini": 345}, "2026-11-30": {"claude": 153, "gemini": 1084}, "2026-12-01": {"claude": 119, "gemini": 165}, "2026-12-02": {"chatgpt": 1421, "claude": 13, "gemini": 237}, "2026-12-03": {"chatgpt": 834, "claude": 29, "gemini": 596}, "2026-12-04": {"chatgpt": 427, "claude": 3, "gemini": 85}, "2026-12-05": {"claude": 13, "gemini": 57}, "2026-12-06": {"chatgpt": 381, "claude": 36, "gemini": 75}, "2026-12-07": {"chatgpt": 303, "claude": 17, "gemini": 153}, "2026-12-08": {"claude": 24, "gemini": 86}, "2026-12-09": {"claude": 8, "gemini": 577}, "2026-12-10": {"claude": 528}, "2026-12-11": {"claude": 187}, "2026-12-12": {"chatgpt": 50, "claude": 128}, "2026-12-13": {"claude": 98}, "2026-12-14": {"claude": 515}}, "spaces": [{"space": "aliexpress-makers", "status": "searched", "nights": 1, "last": "2026-12-14", "records": 46}, {"space": "cn-forums", "status": "searched", "nights": 10, "last": "2026-12-10", "records": 42}, {"space": "west-forums", "status": "searched", "nights": 10, "last": "2026-12-12", "records": 105}, {"space": "region-eu-us-other", "status": "searched", "nights": 10, "last": "2026-12-12", "records": 552}, {"space": "alibaba-mic", "status": "searched", "nights": 11, "last": "2026-12-13", "records": 1063}, {"space": "trade-shows", "status": "searched", "nights": 11, "last": "2026-12-09", "records": 489}, {"space": "registries", "status": "searched", "nights": 11, "last": "2026-12-14", "records": 73}, {"space": "region-jp-kr-tw", "status": "searched", "nights": 11, "last": "2026-12-12", "records": 319}, {"space": "cn-makers", "status": "searched", "nights": 11, "last": "2026-12-14", "records": 915}, {"space": "aliexpress", "status": "searched", "nights": 12, "last": "2026-12-14", "records": 46}, {"space": "distributors", "status": "searched", "nights": 12, "last": "2026-12-08", "records": 418}, {"space": "open-boms", "status": "searched", "nights": 12, "last": "2026-12-13", "records": 492}, {"space": "servo-class", "status": "searched", "nights": 12, "last": "2026-12-13", "records": 609}, {"space": "completeness", "status": "searched", "nights": 17, "last": "2026-12-14", "records": 819}, {"space": "cn-b2b-portals", "status": "exhausted", "nights": 9, "last": "2026-12-09", "records": 28}, {"space": "public-procurement", "status": "exhausted", "nights": 10, "last": "2026-12-08", "records": 14}, {"space": "cn-taobao", "status": "unsearchable", "nights": 4, "last": "2026-12-02", "records": 0}, {"space": "cn-jd-xianyu", "status": "unsearchable", "nights": 4, "last": "2026-12-02", "records": 0}, {"space": "cn-1688", "status": "unsearchable", "nights": 6, "last": "2026-12-05", "records": 16}], "searchable": 16, "exhausted": 2, "links": null, "reviews": {"n": 24, "last": "2026-12-14"}}], "vendors": {"extrusions": {"n": 221, "makers": 146, "resellers": 41, "role_unknown": 34, "leads": 99, "status": {"ok": 179, "listed": 29, "unreachable": 12, "duplicate_of:east-ai-machinery": 1}}, "fans": {"n": 136, "makers": 98, "resellers": 38, "role_unknown": 0, "leads": 29, "status": {"listed": 129, "unreachable": 5, "ok": 2}}, "arms": {"n": 102, "makers": 35, "resellers": 12, "role_unknown": 55, "leads": 2, "status": {"listed": 100, "ok": 2}}, "actuators": {"n": 329, "makers": 154, "resellers": 26, "role_unknown": 149, "leads": 3, "status": {"ok": 9, "listed": 315, "unreachable": 4, "dead": 1}}}, "history": [{"date": "2026-12-15", "libs": {"extrusions": {"records": 413, "plottable": 385, "l2": 35, "checked": 49}, "fans": {"records": 15107, "plottable": 14716, "l2": 4590, "checked": 149}, "arms": {"records": 2074, "plottable": 1956, "l2": 1746, "checked": 347}, "actuators": {"records": 6281, "plottable": 4495, "l2": 627, "checked": 334}}}]};</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const L=D.libraries, V=D.vendors||{}, AG=[...D.agents,'other'];
+const NAME={claude:'Claude',gemini:'Gemini',chatgpt:'ChatGPT',other:'other'};
+const F=L.filter(l=>l.focus), sum=(a,k)=>a.reduce((s,l)=>s+(typeof k==='function'?k(l):l[k]||0),0);
+const fr=sum(F,'records'), fp=sum(F,'plottable'), f2=sum(F,l=>l.levels[2]), fc=sum(F,'checked');
+
+$('headline').textContent=`${fmt(fp)} of ${fmt(fr)} records in the focus libraries can be plotted; ${fmt(f2)} are complete`;
+$('sub').textContent=`Focus: ${F.map(l=>l.title.toLowerCase()).join(', ')}. Actuators come later (${fmt(L.find(l=>l.id==='actuators')?.plottable||0)} plottable of ${fmt(L.find(l=>l.id==='actuators')?.records||0)}). Built ${L.map(l=>l.built).filter(Boolean).sort().pop()||D.generated}.`;
+const k=[[fp,'plottable (L1+)'],[f2,'complete (L2)'],[fc,'checked'],[fr-fp,'can\'t plot yet'],[sum(F,l=>(V[l.id]||{}).n||0),'vendors known'],[sum(F,'open_leads'),'leads not followed']];
+$('kpis').innerHTML=k.map(([v,s])=>`<div class="kpi"><b>${fmt(v)}</b><span>${s}</span></div>`).join('');
+
+const row=(label,pct)=>`<div class="row"><span>${esc(label)}</span><div class="bar"><i style="width:${pct}%;background:${pct<50?'var(--red)':'var(--blue)'}"></i></div><span class="v ${pct<50?'low':''}">${Math.round(pct)}%</span></div>`;
+const pc=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+$('libs').innerHTML=L.map(l=>{
+  const n=l.records||1, v=V[l.id];
+  const lk=l.links, lkTxt=lk?`${fmt(lk.ok||0)} ok, ${fmt(lk.refused||0)} refused, <span class="${lk.dead?'low':''}">${fmt(lk.dead||0)} dead</span> of ${fmt(lk.checked)}`:'<span class="low">never checked</span>';
+  const fl=Object.entries(l.flags).sort((a,b)=>b[1]-a[1]).map(([f,c])=>`${fmt(c)} ${esc(f.replace(/_/g,' '))}`).join(', ')||'none';
+  return `<article class="lib">
+    <h2><a href="https://jgeating.github.io/humble-bots/${esc(l.page)}">${esc(l.title)}</a></h2><p class="mute small">${esc(l.what)}</p>
+    <div class="big"><div><b>${fmt(l.plottable)}</b><span>plottable of ${fmt(l.records)}</span></div><div><b>${fmt(l.levels[2])}</b><span>complete (L2)</span></div><div><b>${pc(l.checked,l.records)}</b><span>checked</span></div></div>
+    ${l.records?`<div class="lv">${l.levels.map((c,i)=>c?`<i class="l${i}" style="width:${100*c/n}%" title="L${i}: ${fmt(c)}"></i>`:'').join('')}</div>`:'<p class="mute small">No records yet: first drops tonight.</p>'}
+    <h3>L1: needed to plot</h3>${l.l1_fields.map(f=>row(f.label,f.pct)).join('')}
+    <h3>L2: complete</h3>${l.l2_fields.map(f=>row(f.label,f.pct)).join('')}
+    <div class="price">${row('price',l.price_pct)}</div>
+    ${v?`<h3>Vendor master: ${fmt(v.n)} vendors</h3><p class="small">${fmt(v.makers)} makers · ${fmt(v.resellers)} resellers · <span class="${v.role_unknown?'low':''}">${fmt(v.role_unknown)} role unknown</span> · ${fmt(v.leads)} leads · ${Object.entries(v.status).map(([s,c])=>`${fmt(c)} ${esc(s)}`).join(', ')}</p>`:''}
+    <h3>Search spaces: ${l.exhausted} of ${l.searchable} exhausted</h3>
+    <div class="cells">${l.spaces.map(s=>`<i class="s-${esc(s.status.split(' ')[0])}" title="${esc(s.space)}: ${esc(s.status)}${s.nights?`, ${s.nights} night${s.nights>1?'s':''}, last ${esc(s.last)}, ${fmt(s.records)} records`:''}"></i>`).join('')}</div>
+    <dl class="facts"><dt>Flags</dt><dd>${fl}</dd><dt>Links</dt><dd>${l.records?lkTxt:'—'}</dd><dt>Reviews</dt><dd>${l.reviews.n} files, last ${esc(l.reviews.last||'never')}</dd><dt>Drops</dt><dd>${fmt(l.drops)}, ${fmt(l.open_leads)} open leads</dd></dl>
+  </article>`;}).join('');
+
+const NEXT={image:'fetch_images.py from each record\'s pages, then photo review','vector section':'trace the section drawing (maker CAD first), check kg/m','section image':'find the maker\'s section drawing','P-Q curve':'read the maker\'s curve, 4 to 6 points'};
+const G=[];
+for(const l of L){
+  for(const [m,c] of l.missing) G.push([l,`${m} missing`,c,NEXT[m]||`fill brief for ${m}`]);
+  if(l.records&&l.records-l.checked>0) G.push([l,'not checked',l.records-l.checked,'second agent on a sample; spot-check with a checked list']);
+  if(l.records&&!l.links) G.push([l,'links never checked',l.records,'linkcheck.py --online']);
+  if(l.flags.conflict) G.push([l,'drops disagree',l.flags.conflict,'settle against the maker\'s datasheet']);
+  const v=V[l.id]; if(v&&v.role_unknown) G.push([l,'vendor role unknown',v.role_unknown,'stage 2: maker or reseller, trace to the maker']);
+  if(!l.records&&v) G.push([l,'no records yet',v.makers,'L1 sweep of the makers in the vendor master']);
+}
+G.sort((a,b)=>(b[0].focus-a[0].focus)||(b[2]-a[2]));
+$('gaps').tBodies[0].innerHTML=G.map(([l,g,c,next])=>`<tr><td>${esc(l.title)}</td><td>${esc(g)}</td><td>${fmt(c)}</td><td>${esc(next)}</td></tr>`).join('');
+
+$('score').tBodies[0].innerHTML=L.flatMap(l=>Object.entries(l.by_agent).sort((a,b)=>b[1].records-a[1].records).map(([a,s])=>
+  `<tr><td>${esc(l.title)}</td><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--${a in NAME?a:'other'});margin-right:6px"></i>${esc(NAME[a]||a)}</td><td>${fmt(s.drops)}</td><td>${fmt(s.records)}</td><td>${pc(s.l1,s.records)}</td><td>${pc(s.checked,s.records)}</td><td>${fmt(s.only)}</td></tr>`)).join('');
+
+let sel='all';
+$('pick').innerHTML=[['all','All libraries'],...L.filter(l=>l.records).map(l=>[l.id,l.title])].map(([id,t])=>`<button class="chip" id="pick-${id}" data-id="${id}" aria-pressed="${id===sel}">${esc(t)}</button>`).join('');
+$('legend').innerHTML=D.agents.map(a=>`<span><i style="background:var(--${a})"></i>${NAME[a]}</span>`).join('');
+function series(){
+  const m={};
+  for(const l of L){ if(sel!=='all'&&l.id!==sel) continue;
+    for(const [d,by] of Object.entries(l.timeline)){ m[d]=m[d]||{}; for(const [a,c] of Object.entries(by)) m[d][a]=(m[d][a]||0)+c; } }
+  return Object.keys(m).sort().map(d=>({d,by:m[d],n:Object.values(m[d]).reduce((a,b)=>a+b,0)}));
+}
+function draw(){
+  const s=series(), max=Math.max(1,...s.map(x=>x.n)), tip=$('tip');
+  $('chart').innerHTML=s.map((x,i)=>`<div class="col" data-i="${i}" style="--h:${100*x.n/max}%">${x.n===max?`<em>${fmt(x.n)}</em>`:''}${AG.filter(a=>x.by[a]).reverse().map(a=>`<span style="height:calc(${100*x.by[a]/max}% - 2px);background:var(--${a})"></span>`).join('')}</div>`).join('');
+  $('chart').appendChild(tip);
+  const every=Math.ceil(s.length/10);
+  $('xax').innerHTML=s.map((x,i)=>`<div>${i%every===0?esc(x.d.slice(5)):''}</div>`).join('');
+  $('chart').onmousemove=e=>{const c=e.target.closest('.col'); if(!c){tip.style.display='none';return}
+    const x=s[+c.dataset.i]; tip.innerHTML=`<b>${esc(x.d)}</b> · ${fmt(x.n)} records<br>`+AG.filter(a=>x.by[a]).map(a=>`${NAME[a]} ${fmt(x.by[a])}`).join(' · ');
+    tip.style.display='block'; const r=$('chart').getBoundingClientRect(), w=tip.offsetWidth;
+    tip.style.left=Math.min(r.width-w,Math.max(0,e.clientX-r.left-w/2))+'px'; tip.style.top='0px';};
+  $('chart').onmouseleave=()=>tip.style.display='none';
+}
+$('pick').onclick=e=>{const b=e.target.closest('button'); if(!b) return; sel=b.dataset.id;
+  for(const x of $('pick').children) x.setAttribute('aria-pressed',x.dataset.id===sel); draw();};
+draw();
+$('gen').textContent=`Generated ${D.generated} from libraries/<lib>/data, explorer thumbnails, reviews, drop metadata and the vendor master. Trend history: ${D.history.length} day${D.history.length>1?'s':''} so far.`;
+}
+</script>
+</body>
+</html>

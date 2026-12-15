@@ -1,0 +1,113 @@
+"""Record levels and the checked mark, the same for every page and the dashboard.
+
+Owner, 2026-12-15: "records with a minimum set of plottable fields beat raw count. Fill gaps before adding
+products." Each library names what a record needs to plot (L1) and to be complete for its job (L2). Price is its
+own category everywhere and never part of a level, so a missing price never blocks other work.
+
+    level(lib, r, thumbs=())  -> 0, 1 or 2
+    missing(lib, r, thumbs)   -> labels of what keeps r from the next level
+    checked(r, reviewed)      -> True when a second source, a reviewer or a section check confirmed it
+    stamp(lib, rows, reviews_dir, thumbs) writes r["level"], r["missing"], r["checked"] for the explorers
+
+"Plots show everything; unchecked points marked red, never hidden": the explorers draw every record that has the
+two plotted numbers, and ring the unchecked ones in red.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+
+
+def _get(r, path):
+    v = r
+    for k in path.split("."):
+        v = v.get(k) if isinstance(v, dict) else None
+    return v
+
+
+def _has(v):
+    return v not in (None, "", [], {})
+
+
+def _f(path):
+    return lambda r, th: _has(_get(r, path))
+
+
+def _image(r, th):
+    return _has(r.get("images")) or r.get("id") in th
+
+
+# lib -> {"L1": [(label, test)], "L2": [(label, test)], "price": field}
+LEVELS = {
+    "extrusions": {  # cross section is core; wall thickness dropped (owner 2026-12-15)
+        "L1": [("outer size", _f("outer_w_mm")),
+               ("section image", lambda r, th: _has(r.get("drawing")) or _has(r.get("images")))],
+        "L2": [("vector section", _f("calc.svg"))],   # maker CAD, else traced from the datasheet: area, kg/m, stiffness
+        "price": "price_usd_m"},
+    "fans": {        # plot max airflow vs frame size, coloured by noise
+        "L1": [("frame size", _f("size_mm")), ("voltage", _f("voltage_V")), ("noise", lambda r, th: _has(r.get("noise_dBA")) or _has(r.get("noise_LwA_dB"))),  # sound pressure or sound power
+               ("max airflow", _f("airflow_max_m3h"))],
+        "L2": [("P-Q curve", lambda r, th: len(r.get("pq_curve") or []) >= 3)],
+        "price": "price_usd"},
+    "arms": {        # grab everything; must-haves reach, payload, image
+        "L1": [("reach", _f("reach_mm")), ("payload", _f("payload_kg")), ("image", _image)],
+        "L2": [("repeatability", _f("repeatability_mm")), ("mass", _f("mass_kg")), ("axes", _f("dof"))],
+        "price": "price_usd"},
+    "actuators": {   # later (owner 2026-12-15); provisional
+        "L1": [("mass", _f("mass_g")), ("torque", lambda r, th: _has(r.get("T_peak_Nm")) or _has(r.get("T_rated_Nm"))),
+               ("ratio", _f("ratio"))],
+        "L2": [("diameter", _f("OD_mm")), ("rated torque", _f("T_rated_Nm")), ("peak torque", _f("T_peak_Nm")),
+               ("image", _image)],
+        "price": "price_usd"},
+}
+
+OPEN_FLAGS = ("conflict:", "implausible:", "spotcheck:differs", "spotcheck:wrong", "check:")
+
+
+def missing(lib, r, thumbs=()):
+    L = LEVELS[lib]
+    m1 = [lab for lab, t in L["L1"] if not t(r, thumbs)]
+    return m1 if m1 else [lab for lab, t in L["L2"] if not t(r, thumbs)]
+
+
+def level(lib, r, thumbs=()):
+    L = LEVELS[lib]
+    if not all(t(r, thumbs) for _, t in L["L1"]):
+        return 0
+    return 2 if all(t(r, thumbs) for _, t in L["L2"]) else 1
+
+
+def has_price(lib, r):
+    return _has(r.get(LEVELS[lib]["price"]))
+
+
+def reviewed_ids(reviews_dir):
+    """Ids a reviewer confirmed: the "checked" list of every reviews/*_spotcheck_flags.json."""
+    ids = set()
+    for f in glob.glob(os.path.join(reviews_dir, "*_spotcheck_flags.json")):
+        j = json.load(open(f, encoding="utf-8"))
+        ids.update(j.get("checked", []))
+        ids.update("resolved:" + i for i in j.get("resolved", []))
+    return ids
+
+
+def checked(r, reviewed=()):
+    """Confirmed by a second source (T4), a reviewer, or the section's own check; and no open problem flag."""
+    rev = r.get("id") in reviewed or any(i in reviewed for i in r.get("ids") or [])
+    ok = rev or r.get("tier") == "T4" or (r.get("calc") or {}).get("checked") is True
+    # a reviewer who compared the record with its source clears implausible: (true but unusual), never the other flags
+    res = rev and (("resolved:" + str(r.get("id"))) in reviewed)   # the reviewer settled the conflict against the maker's source
+    still = tuple(x for x in OPEN_FLAGS if not (rev and x == "implausible:") and not (res and x == "conflict:"))
+    return ok and not any(str(f).startswith(still) for f in r.get("flags") or [])
+
+
+def thumbs_of(explorer_dir):
+    f = os.path.join(explorer_dir, "thumbs.json")
+    return set(json.load(open(f)).get("by_id", {})) if os.path.exists(f) else set()
+
+
+def stamp(lib, rows, reviews_dir, thumbs=()):
+    rev = reviewed_ids(reviews_dir)
+    for r in rows:
+        r["level"], r["missing"], r["checked"] = level(lib, r, thumbs), missing(lib, r, thumbs), checked(r, rev)

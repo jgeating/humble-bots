@@ -48,12 +48,20 @@ def test_svg_draws_arcs_not_chords():
     assert out.count(" A") == 4 and "exact, maker CAD" in out
 
 
-def test_gate_refuses_anything_not_exact_and_checked():
+def test_checked_by_second_agent_or_mass():
+    s = {"by": "claude", "checked_by": None}
+    assert not section.checked(s, 1.00, None)
+    assert section.checked(s, 1.00, 1.02) and not section.checked(s, 1.00, 1.05)
+    assert section.checked(dict(s, checked_by="gemini"), 1.0, None)
+    assert section.gate({"outer_w_mm": 40, "section": {"outer": rounded_square(40, 4), "basis": "traced_drawing",
+                                                         "source": SRC, "by": "claude"}})[0] is not None
+
+
+def test_gate_refuses_anything_not_sourced():
     base = {"outer": rounded_square(40, 4), "basis": "maker_cad", "source": SRC, "by": "gemini", "checked_by": "chatgpt"}
     r = {"outer_w_mm": 40, "section": base}
     assert section.gate(r)[0] is base
-    for bad in ({"basis": "idealised"}, {"basis": "traced_image"}, {"source": {}}, {"checked_by": None},
-                {"checked_by": "gemini"}):
+    for bad in ({"basis": "idealised"}, {"basis": "traced_image"}, {"source": {}}, {"by": None}):
         assert section.gate({"outer_w_mm": 40, "section": dict(base, **bad)})[0] is None, bad
     assert section.gate({"outer_w_mm": 40.2, "section": base})[0] is None  # extent must match the record
     assert section.gate({"outer_w_mm": 40})[0] is None
