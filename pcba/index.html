@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we make PCBAs</title>
+<meta name="description" content="How one owner and three AI agents take circuit boards from requirements to a JLCPCB order: a persistent owner-facing hub and agent review that grows in rigor and cost, with the four boards built so far.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#121722;--panel2:#171d2a;--line:#263044;--ink:#e8ebf1;--mute:#9ba6b8;
+--x:#ff6b6b;--y:#4fd88a;--z:#5aa9ff;--own:#ff8fb6;--rev:#c3a6ff;--fab:#3fd0c9;--warn:#ffcf5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--z)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel2);padding:1px 5px;border-radius:4px}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;line-height:1.08;margin:0 0 10px}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.mute{color:var(--mute)}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+/* top bar */
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,14,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand{font:600 16px "Inter Tight",Inter,sans-serif;margin-right:14px;color:var(--ink);text-decoration:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs>a,.dd>button{color:var(--mute);text-decoration:none;font:15px Inter,sans-serif;padding:9px 13px;border-radius:9px;background:none;border:0;cursor:pointer;min-height:40px}
+.tabs>a:hover,.dd>button:hover,.dd:focus-within>button{color:var(--ink);background:var(--panel)}
+.tabs>a[aria-current=page],.dd.cur>button{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--z)}
+.dd{position:relative}
+.menu{position:absolute;left:0;top:100%;padding-top:6px;display:none;z-index:20}
+.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+.menu .in{background:#141a26;border:1px solid var(--line);border-radius:12px;padding:6px;width:340px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.menu a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.menu a:hover,.menu a:focus{background:var(--panel2);outline:none}
+.menu img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#000}
+.menu b{display:block;font-size:14.5px}
+.menu small{font-size:12.5px;color:var(--c)}
+@media(max-width:560px){.menu{position:fixed;left:8px;right:8px}.menu .in{width:auto}}
+/* views */
+.view{display:none}
+.view.on{display:block}
+.lede{font-size:17px;max-width:66ch}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+svg{display:block;width:100%;height:auto}
+svg text{font:13px Inter,sans-serif;fill:var(--ink)}
+svg .sub{font-size:11.5px;fill:var(--mute)}
+svg .hd{font:600 14px Inter,sans-serif}
+.lane{cursor:pointer;outline:none}
+.lane:hover rect,.lane:focus rect{stroke-width:2.8}
+.figwrap{overflow-x:auto;margin-top:14px}
+.figwrap svg{min-width:700px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:3px solid var(--c,var(--line))}
+.card>h3{color:var(--c,var(--ink))}
+ul.t{margin:4px 0 0;padding-left:18px}
+ul.t li{margin:3px 0}
+/* phases */
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.pill{background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:8px 14px;font:15px Inter,sans-serif;cursor:pointer;min-height:40px}
+.pill[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:var(--panel2)}
+.pv{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:600px){.pv{grid-template-columns:minmax(0,1fr)}}
+.mock{background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mock .mb{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mock .mb i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.mock div.bl{margin:5px 7px;border-radius:5px;padding:4px 7px;font-size:12px;color:var(--mute);border:1px solid var(--line)}
+.mock div.bl.new{border-color:var(--own);color:var(--ink);background:rgba(255,143,182,.1)}
+.tower{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;border:1px solid var(--z);border-radius:10px 10px 4px 4px;padding:8px;background:linear-gradient(180deg,rgba(90,169,255,.28),rgba(90,169,255,.05))}
+.tower span{font-size:12px;background:rgba(11,14,20,.7);border-radius:5px;padding:3px 7px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14.5px}
+.foot b{color:var(--warn)}
+/* board page */
+.bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:12px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.bgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;align-items:start}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.gal .main{background:#05070b;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.gal .main img{max-width:100%;max-height:100%;object-fit:contain}
+.gal figcaption{font-size:13.5px;color:var(--mute);margin:6px 2px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs button{padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#05070b;cursor:pointer;width:78px;height:58px}
+.thumbs button[aria-pressed=true]{border-color:var(--z)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;font-size:14.5px;margin:4px 0 0}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.stack{display:grid;gap:12px}
+.ph4{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px}
+.ph4 li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.ph4 li b{color:var(--mute);font-weight:600}
+.hub a{display:inline-block;margin:3px 8px 3px 0}
+.lock{font-size:12px;color:var(--mute)}
+.nextprev{display:flex;justify-content:space-between;margin-top:18px;font-size:14.5px}
+/* review + lessons */
+.cal{display:grid;gap:10px;margin-top:8px}
+.calrow{display:grid;grid-template-columns:13em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.pips{display:flex;gap:3px}
+.pip{width:13px;height:13px;border-radius:3px;background:var(--y)}
+.pip.miss{background:transparent;border:2px solid var(--x)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:3px solid var(--c)}
+.rule b{display:block;font-size:15px}
+.rule span{color:var(--mute);font-size:14px}
+/* examples + lightbox */
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.exs figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.exs img{width:100%;height:200px;object-fit:cover;object-position:top;border-radius:8px;display:block;background:#fff;cursor:zoom-in}
+.exs figcaption{font-size:13.5px;color:var(--mute);margin:6px 2px 0}
+.gal .main img{cursor:zoom-in}
+a.shot{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+a.shot img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+dialog#lb{max-width:min(1400px,96vw);max-height:96vh;background:#0f131b;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)}
+dialog#lb::backdrop{background:rgba(0,0,0,.8)}
+dialog#lb img{max-width:100%;max-height:84vh;display:block;margin:0 auto;background:#fff}
+dialog#lb p{margin:8px 2px 2px;font-size:14.5px}
+/* get started */
+.tabs>a.go{color:var(--y)}
+.cta{display:inline-block;background:var(--y);color:#06210f;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:10px}
+.need{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.tag{display:inline-block;font-size:12.5px;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 9px;margin-bottom:8px}
+ol.steps{padding-left:20px;margin:6px 0 0}
+ol.steps li{margin:8px 0}
+.code{position:relative;margin-top:6px}
+.code pre{background:#05070b;border:1px solid var(--line);border-radius:8px;padding:10px 74px 10px 12px;margin:0;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{position:absolute;top:6px;right:6px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:13px Inter,sans-serif;cursor:pointer;min-height:32px}
+button.copy:hover{border-color:var(--z)}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.kit div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kit b{display:block;font:600 14px ui-monospace,Menlo,monospace;color:var(--z)}
+.kit span{font-size:14px;color:var(--mute)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+label.gt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14.5px;padding:5px 0;cursor:pointer;align-items:start}
+label.gt input{width:18px;height:18px;margin-top:2px;accent-color:var(--y)}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 28px;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="bar">
+ <a class="brand" href="#overview">How we make PCBAs</a>
+ <nav class="tabs" aria-label="Sections">
+  <a href="#overview" data-v="overview">Overview</a>
+  <a href="#phase-2" data-v="phases">Phases</a>
+  <div class="dd" id="dd"><button type="button" aria-haspopup="true" id="ddb">Boards ▾</button><div class="menu"><div class="in" id="menu"></div></div></div>
+  <a href="#start" data-v="start" class="go">Get started</a>
+ </nav>
+</div></header>
+
+<main>
+
+<section class="view" id="v-overview">
+ <h1>Two loops, four phases</h1>
+ <p class="lede"><b style="color:var(--own)">The hub</b> is the owner's loop: one page per board, kept from day one and regenerated on every change. <b style="color:var(--z)">The process</b> is the agents' loop: checks and reviewers that get more rigorous, and more expensive, as the design settles.</p>
+ <div class="figwrap">
+ <svg viewBox="0 0 1000 380" role="img" aria-label="Four phases left to right. Top lane: the hub, one persistent owner page. Bottom lane: the agent process, growing in rigor. Bottom: a cost wedge rising from minutes to real money.">
+  <defs>
+   <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c6a84"/></marker>
+   <linearGradient id="wedge" x1="0" x2="1"><stop offset="0" stop-color="#3fd0c9" stop-opacity=".12"/><stop offset="1" stop-color="#3fd0c9" stop-opacity=".6"/></linearGradient>
+  </defs>
+  <text x="14" y="102" class="hd" style="fill:#ff8fb6">The hub</text><text x="14" y="120" class="sub">owner's loop</text><text x="14" y="136" class="sub">one page, kept</text>
+  <text x="14" y="248" class="hd" style="fill:#5aa9ff">The process</text><text x="14" y="266" class="sub">agents' loop</text>
+  <text x="14" y="346" class="hd" style="fill:#3fd0c9">Rigor + cost</text>
+  <path d="M140 50 L 988 50" stroke="#ff8fb6" stroke-width="1.4" stroke-dasharray="2 5"/>
+  <g id="cells"></g>
+  <path d="M140 372 L 988 324 L 988 372 Z" fill="url(#wedge)"/>
+  <text x="148" y="367" class="sub">minutes</text><text x="358" y="367" class="sub">minutes per change</text><text x="570" y="367" class="sub" style="fill:#e8ebf1">hours per round</text><text x="980" y="367" class="sub" text-anchor="end" style="fill:#0b0e14;font-weight:600">real money</text>
+ </svg>
+ </div>
+ <div class="keys"><span style="--c:var(--own)">owner + hub</span><span style="--c:var(--z)">agents</span><span style="--c:var(--warn)">gate</span><span style="--c:var(--fab)">rigor and cost</span><span style="--c:transparent">Click a phase.</span></div>
+ <p style="margin-top:16px"><a class="cta" href="#start">Use this process for your own board →</a></p>
+</section>
+
+<section class="view" id="v-phases">
+ <h1>The four phases</h1>
+ <div class="pills" id="pills"></div>
+ <div id="phase"></div>
+</section>
+
+<section class="view" id="v-board"></section>
+
+<section class="view" id="v-start">
+ <h1>Make it your own</h1>
+ <p class="lede">Two ways in. Both use the <b>starter kit</b>: a small, working copy of this process (design intent, checks proven by planted faults, blind review packages, a hub page) with an example board to replace with yours.</p>
+ <div class="need"><b>You need:</b> <a href="https://www.kicad.org/download/" target="_blank">KiCad</a> (free) · Python 3 · an AI coding agent such as <a href="https://claude.com/claude-code" target="_blank">Claude Code</a> · a <a href="https://jlcpcb.com" target="_blank">JLCPCB</a> account when you order.</div>
+ <div class="two" style="margin-top:14px">
+  <div class="card" style="--c:var(--own)">
+   <span class="tag">Easiest · no electronics background needed</span>
+   <h3>Method 1: hand it to an AI agent</h3>
+   <ol class="steps">
+    <li>Install KiCad and Claude Code.</li>
+    <li>Make an empty folder for your board and start the agent in it.</li>
+    <li>Paste this prompt:
+     <div class="code"><pre id="prompt">I want to design a circuit board (PCBA) using the humble-bots PCBA process.
+Set up the starter kit in this folder: run
+  git clone --depth 1 https://github.com/jgeating/humble-bots hb-tmp
+then copy hb-tmp/pcba/starter/* here and delete hb-tmp.
+Read AGENT.md and follow it exactly: work in its four phases,
+stop at each gate for my OK, never write a part number or pinout
+from memory, and rebuild the hub (python3 build_hub.py) after
+every change so I can follow along in hub/index.html.
+Start phase 1 by interviewing me for the brief.
+I am not an electrical engineer: explain choices in plain terms.</pre><button type="button" class="copy" data-copy="prompt">Copy</button></div></li>
+    <li>Answer its questions. Open <code>hub/index.html</code> whenever it says the hub changed, and tick the gates below as you pass them.</li>
+   </ol>
+  </div>
+  <div class="card" style="--c:var(--z)">
+   <span class="tag">For people who like to see the parts</span>
+   <h3>Method 2: run the kit yourself</h3>
+   <ol class="steps">
+    <li>Get it:<div class="code"><pre id="c1">git clone --depth 1 https://github.com/jgeating/humble-bots
+cd humble-bots/pcba/starter</pre><button type="button" class="copy" data-copy="c1">Copy</button></div></li>
+    <li>Try it on the example board:<div class="code"><pre id="c2">python3 check.py         # check the design intent
+python3 seed_faults.py   # 9 planted mistakes: all must be caught
+python3 make_review.py   # blind review packages A and B
+python3 build_hub.py     # the owner's page: hub/index.html</pre><button type="button" class="copy" data-copy="c2">Copy</button></div></li>
+    <li>Make it yours: write <code>BRIEF.md</code>, replace the parts in <code>design_spec.py</code>, and add a check (plus a planted fault) for every mistake you find. <code>AGENT.md</code> has the phase-by-phase steps.</li>
+   </ol>
+  </div>
+ </div>
+ <h2 style="margin-top:22px">What's in the kit</h2>
+ <div class="kit">
+  <div><b>BRIEF.md</b><span>What the board must do, its envelope, your dated decisions.</span></div>
+  <div><b>design_spec.py</b><span>The one truth: every part, every pin's net, ratings, datasheet page.</span></div>
+  <div><b>check.py</b><span>Polarity, voltage ratings, TVS, LED current, resistor power; KiCad netlist against the intent.</span></div>
+  <div><b>seed_faults.py</b><span>Plants a mistake for each check and proves it gets caught.</span></div>
+  <div><b>make_review.py</b><span>Package A (real) and B (planted faults) for blind reviewers, with the prompt.</span></div>
+  <div><b>build_hub.py</b><span>Your page: open items, pictures, brief, findings, checks, connection table.</span></div>
+  <div><b>AGENT.md</b><span>The four phases, gates and rules, written for the AI agent.</span></div>
+  <div><b>CHECKLIST.md</b><span>The gates, for you. Also below.</span></div>
+ </div>
+ <p class="mute" style="font-size:14px;margin-top:10px">Browse it: <a href="starter/README.md">pcba/starter</a>. For the order files, add the BOM/CPL lint from <code>knowledge/pcba/</code>.</p>
+ <h2 style="margin-top:22px">Your gates</h2>
+ <p class="mute" style="font-size:14px">Tick as you go. Saved in this browser only.</p>
+ <div class="gates" id="gates"></div>
+</section>
+
+</main>
+
+<footer>Detail: <code>pcba/PROCESS.md</code> · design traps <code>tools/pcba/</code> · BOM/CPL lint <code>knowledge/pcba/</code>. KiCad 9, Freerouting, ngspice, padne, JLCPCB. December 2026.</footer>
+
+<dialog id="lb" aria-label="Enlarged picture"><img id="lbi" alt=""><p id="lbc"></p><span class="mute" style="font-size:13px">Click anywhere to close.</span></dialog>
+<script>
+{
+const P=[
+ {n:'Intent',full:'Intent, constraints, requirements',hs:'Brief, envelope, owner decisions, open questions',as:'Datasheets archived, pin-map check, early quote',
+  hub:['Owner writes the brief and decisions, dated.','CAD hands over outline and keep-outs; never edited.'],
+  ag:['Datasheets archived; pinouts never from memory.','Pin map checked against the maker’s pin data.','Price layers, copper and drill early.'],
+  blocks:['Brief','Outline, keep-outs','Decisions','Open questions'],tower:['datasheets','pin-map check'],h:70,
+  gate:'Owner agrees the brief.',cost:'Minutes, one agent.',
+  lessons:[['Parse polarity, don\u2019t remember it','Our notes had XT30 pin 1 positive; the footprint says negative.'],['No part numbers from memory','Fake MPN suffixes, a TVS that doesn\u2019t exist, a 32 V fuse on 56 V.']],
+  ex:[['knob-bottom','A decision in the brief: the encoder side carries only the encoder, on the knob’s axis.'],['a0-v1','Board class priced before layout: the coil board went to 16 vendors as 7 stack-ups.']]},
+ {n:'Concept',full:'Concept development',hs:'Schematic, layers, 3D every check-in; owner comments',as:'Author + checker + planted faults + one critic',
+  hub:['Every check-in shows pictures, not a summary.','Owner comments; each becomes a decision or a change.'],
+  ag:['Intent as code: every pin’s net with its datasheet page.','Schematic and board generated, never hand-edited.','Checker on every change; planted faults prove it.'],
+  blocks:['Schematic PDF','Copper layers','3D renders','Costed choices'],tower:['generated KiCad','checker','planted faults','one critic'],h:120,
+  gate:'Owner happy with the architecture.',cost:'Minutes per change.',
+  lessons:[['Clean DRC \u2260 correct','The knob\u2019s rev D passed every check with a part/footprint mismatch.'],['Critics plant their own faults','Our BOM lint passed its own 14 tests and missed 5 fault classes a critic planted.']],
+  ex:[['hub-knob-review','The knob’s hub: zoomable schematic, 3D, copper layers, current flow, the BOM.'],['knob-overlay','Generated layout, every copper layer overlaid, for the owner to check.'],['knob-sch','Generated schematic, drawn from design_spec.py.']]},
+ {n:'Detailed design',full:'Detailed design',hs:'Findings, sim plots, open items for the owner',as:'4–8 blind reviewers, Gemini + ChatGPT, SPICE, copper FEM',
+  hub:['Every finding with its disposition.','Open items: each owner decision with its options and costs.'],
+  ag:['Calibrated blind review, split by discipline.','Gemini and ChatGPT on the same package.','SPICE, copper current density, DRC + parity at 0.'],
+  blocks:['Findings','Sim plots','Open items'],tower:['blind reviewers','package B','Gemini + ChatGPT','SPICE','copper FEM','DRC + parity'],h:190,
+  gate:'No open blocker or major.',cost:'Hours per round.',
+  lessons:[['Self-verified isn\u2019t verified','The PMB passed its author\u2019s checks; fresh eyes found 7 blockers.']],review:true,
+  ex:[['hub-rcb3-open-items','The hub in detailed design: what waits on the owner, and what each reviewer caught.'],['rcb-hotplug','SPICE: battery hot-plug spike for three TVS diodes. The board ships the one that stays off at the 56 V regen point.'],['pmb-padne-in2','Copper simulation: current density in the PMB’s 42 A bus plane. Yellow runs hottest.'],['hub-rcb3-owner-review','The owner’s own review page: the real Gerber layers, toggled one by one.']]},
+ {n:'Release + order',full:'Gerbers, BOM, CPL, quote',hs:'Release record, quote, pin-1 check, user guide',as:'BOM/CPL lint, hashes, quote tool, fab review',
+  hub:['Release record with the owner’s go, in writing.','Owner-fit list, firmware pin reference, user guide.'],
+  ag:['Export refuses unless every check is clean.','BOM/CPL lint against JLC’s data; pin-1 picture per part.','Files hashed, commit tagged, quote read live.'],
+  blocks:['Release + hashes','Quote','Pin-1 picture','User guide'],tower:['BOM/CPL lint','pin-1 check','hashes','quote tool','fab review'],h:230,
+  gate:'Owner’s go. Placement confirmed by hand.',cost:'Real money.',
+  lessons:[['The fab decides cost','0.2 mm vias added $39: JLC prices the drill, not the pad.'],['Mark polarity for the assembler','Both of JLC\u2019s questions so far were LED and diode polarity.'],['Scope waivers by severity','A \u201cno rating\u201d waiver hid a 30 V part on a 56 V rail.']],
+  ex:[['rcb-rotations','Pin-1 check: KiCad’s footprint (grey, red dot) against JLC’s at our CPL angle (blue). One picture per placed part.'],['rcb-legends','Silkscreen pin legends generated from the netlist, never typed.'],['hub-rcb3-overview','The hub at release: the board as ordered, its gates and the quote.']]}
+];
+
+const B=[
+ {id:'knob',name:'Lamp knob, rev E',st:'Ordered · shipped 17 Oct',c:'var(--y)',thumb:'knob-iso',
+  one:'Controller inside a lamp knob: an on-axis magnetic encoder reads the knob\u2019s position, and the board dims a 12 V bulb.',
+  imgs:[['knob-iso','3D render'],['knob-top','Component side'],['knob-bottom','Encoder side: the AS5047P alone, on the axis'],['knob-sch','The generated schematic'],['knob-overlay','All copper layers overlaid'],['knob-padne','Copper simulation: current density in the 12 V power loop'],['knob-l1','Copper: component side'],['knob-l3','Copper: inner 3.3 V layer'],['knob-l4','Copper: encoder side']],
+  facts:[['Board','4 layers, 1.6 mm, 49 × 47 mm round'],['Parts','49 placed, both sides; 28 BOM lines'],['Brains','STM32G431, AS5047P encoder'],['Power','12 V in, AP63203 buck, AO3400A bulb switch'],['Fab','JLCPCB turnkey, approved with no questions'],['Timeline','Outline 4 Oct, ordered 10 Oct, shipped 17 Oct']],
+  ph:['Onshape outline DXF; encoder side carries only the encoder.','Rev E schematic, checker and routed board in one day.','Reviews A, B (5/5 planted) and C; kicad-happy analyzers.','Turnkey order; no questions from JLC.'],
+  caught:['Debug UART TX/RX crossed (both reviewers).','Polyfuse holding ~0.6 A against a 0.62 A load.','Blue LED forward voltage above the 3.3 V rail.'],
+  shot:'hub-knob-review',hub:'One review viewer: zoomable schematic, 3D, copper layers, current flow, BOM.',links:[['Review viewer','hubs/knob-review.html']]},
+ {id:'rcb',name:'Penny RCB3-CR',st:'Ordered · shipped 27 Nov',c:'var(--y)',thumb:'rcb-top',
+  one:'Control board for Penny, a rideable swerve robot. Single-sided redesign of RCB3.',
+  imgs:[['rcb-top','Top: every placed part on one side'],['rcb-bottom','Bottom: through-hole pins and silk only'],['rcb-orig','RCB3 before the redesign: 224 parts on the bottom'],['rcb-layers','Copper layers'],['rcb-hotplug','SPICE: battery hot-plug with three TVS choices'],['rcb-buck','SPICE: 5 V buck load steps at 18, 48 and 58 V in'],['rcb-loadcell','SPICE: load-cell amplifier response, differential and common mode'],['rcb-coupling','Noise coupling scan between switching nodes and analog traces'],['rcb-rotations','Pin-1 check against JLC’s own footprints'],['rcb-pin1','Pin-1 picture: every placed part reads OK'],['rcb-legends','Silkscreen legends generated from the netlist']],
+  facts:[['Board','6 layers, 1.6 mm, ~115 × 108 mm, ENIG, black'],['Parts','283 placed by JLC, 20 hand-fit, 76 BOM lines'],['Brains','STM32H723, ESP32-C6, LSM6DSV16X IMU'],['I/O','8 load-cell amps, 3 CAN, USB-C, microSD'],['Cost','$518 for 5 assembled, before tariff'],['Timeline','Locked and ordered 15 Nov, shipped 27 Nov']],
+  ph:['RCB3 brief; owner asks for single-sided, 14 Nov.','Generated layout, three router passes, scripted touch-ups.','Six Claude critics (schematic, layout, power/SPICE, analog, EMI, firmware), Gemini, ChatGPT, owner.','Lint 0 fail, 283/283 pin-1 OK, hashed release; JLC asked about LED and diode polarity.'],
+  caught:['TVS breaking down at the 56 V regen point.','32 V fuse on a 50 V pack.','Wrong LCSC numbers on 13+ lines.'],
+  shot:'hub-rcb3-overview',hub:'Four pages, rebuilt at each named commit.',links:[['Overview','hubs/rcb3-overview.html'],['Open items','hubs/rcb3-open-items.html'],['Owner review','hubs/rcb3-owner-review.html'],['Full review','hubs/rcb3-full-review.html']]},
+ {id:'pmb',name:'Penny PMB',st:'Stopped by blind review',c:'var(--x)',thumb:'pmb-iso',
+  one:'Power board for Penny: 12S–14S battery in, precharge, 80 A out to eight motor drives.',
+  imgs:[['pmb-iso','3D render'],['pmb-overlay','All copper layers overlaid'],['pmb-padne-in2','Copper simulation: current density, inner bus plane, 42 A'],['pmb-volt-in2','Copper simulation: voltage across the same plane'],['pmb-top','Top'],['pmb-l3','Inner layer: high-current bus zones'],['pmb-bottom','Bottom']],
+  facts:[['Board','4 layers, 2 oz outer, 115 × 100 mm'],['Power','XT90 in, 80 A fuse, LM5069 hot-swap, 8× XT60 + 2× XT30 out'],['Safety','Two-stage precharge, E-stop, 140 W regen clamp'],['Sims','padne copper FEM'],['Status','Not ordered']],
+  ph:['12S–14S envelope, 80 A, E-stop.','Generated schematic and board, author’s checks.','Declared release candidate, then a fresh blind review, 27 Oct.','Stopped: no order.'],
+  caught:['E-stop and master switch defeated by a backfeed path.','Outputs wired with reversed polarity.','Braking resistors 9–12× over rating; precharge with no timeout.'],
+  shot:'hub-pmb',hub:'Snapshot of its review folder: the verdict, the seven blockers, copper sims.',links:[['Review hub','hubs/pmb.html']]},
+ {id:'a0',name:'A0 stator coil board',st:'Quoted only',c:'var(--fab)',thumb:'a0-v1',
+  one:'Copper-only coil board for an axial-flux motor. Four to six stack to make one stator.',
+  imgs:[['a0-v1','Variant V1: 12 coils on the teeth, bolt notches, stack pads'],['a0-zoom','Winding check: odd layers in, even layers out, same sense']],
+  facts:[['Board','Ø64 / Ø26 mm annulus, 12 internal cut-outs'],['Variants','V1–V7: 4–8 layers, 1–4 oz'],['Parts','None: generated copper only'],['Checks','DRC, winding sense per layer'],['Vendors','16-vendor capability matrix'],['Status','Quote requests; not ordered']],
+  ph:['Motor geometry sets the coil board.','Board generated from the motor model, all 7 variants at once.','Critic checks of winding sense and hole positions.','Quote request to vendors, one Gerber set per variant.'],
+  caught:['Inside corners drawn sharp; routers deliver 0.4–0.5 mm.','Tooth-hole fit (0.05 mm a side) tighter than routing tolerance.','V7’s inner via pad shorts the first turn.'],
+  shot:'hub-a0',hub:'Snapshot of its quote package: variants, who can build each, what the checks found.',links:[['Review hub','hubs/a0.html']]}
+];
+
+const $=s=>document.querySelector(s);
+const img=n=>'img/'+n+'.jpg';
+
+// overview swimlane
+const X0=140,W=212,G=8;let s='';
+P.forEach((p,i)=>{
+ const x=X0+i*W,w=W-G,ay=204-i*6,ah=94+i*12;
+ if(i<3){const gx=x+w+G/2;s+='<line x1="'+gx+'" y1="60" x2="'+gx+'" y2="316" stroke="#ffcf5a" stroke-width="1.3" stroke-dasharray="4 4"/><text x="'+gx+'" y="22" class="sub" text-anchor="middle" style="fill:#ffcf5a">gate</text>';}
+ const fo=(y,h,t)=>'<foreignObject x="'+(x+10)+'" y="'+y+'" width="'+(w-20)+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px/1.4 Inter,sans-serif;color:#e8ebf1">'+t+'</div></foreignObject>';
+ s+='<a href="#phase-'+(i+1)+'" class="lane"><text x="'+(x+4)+'" y="36" class="hd">'+(i+1)+'. '+p.n+'</text>'+
+  '<rect x="'+x+'" y="62" width="'+w+'" height="94" rx="10" fill="#2a1520" stroke="#ff8fb6" stroke-width="1.4"/>'+fo(70,82,p.hs)+
+  '<path d="M'+(x+w/2)+' 159 L'+(x+w/2)+' '+(ay-3)+'" stroke="#5c6a84" stroke-width="1.2" marker-start="url(#ag)" marker-end="url(#ag)"/>'+
+  '<rect x="'+x+'" y="'+ay+'" width="'+w+'" height="'+ah+'" rx="10" fill="#0f1f33" stroke="#5aa9ff" stroke-width="'+(1.2+i*.5)+'"/>'+fo(ay+8,ah-14,p.as)+'</a>';
+});
+$('#cells').innerHTML=s;
+
+// phases
+const CAL=[['Lamp knob',5,5],['Robot controller · power',6,6],['Robot controller · analog',7,7],['Robot controller · digital',7,6]];
+const reviewCard=()=>'<div class="two" style="margin-top:14px"><div class="card" style="--c:var(--rev)"><h3>How blind review works</h3><ul class="t">'+
+ '<li>Package <b>A</b> is the real design. Package <b>B</b> hides planted faults no automated check can see. Reviewers don’t know B exists.</li>'+
+ '<li>They get the connection table, design notes (no values) and datasheets. Not chat, logs, scripts or other reviews.</li>'+
+ '<li>They derive every threshold from the netlist <i>before</i> reading the notes; a gap over 2 % is a blocker.</li>'+
+ '<li>Each finding ends <b style="color:var(--y)">FIXED</b>, <b style="color:var(--x)">REJECTED</b> (with a datasheet page) or <b style="color:var(--own)">OWNER</b> (to the hub).</li></ul></div>'+
+ '<div class="card" style="--c:var(--y)"><h3>Planted faults found</h3><div class="cal">'+CAL.map(([n,p,f])=>'<div class="calrow"><span>'+n+'</span><span class="pips">'+Array.from({length:p},(_,k)=>'<i class="pip'+(k<f?'':' miss')+'"></i>').join('')+'</span><b>'+f+'/'+p+'</b></div>').join('')+
+ '</div><p class="mute" style="font-size:13.5px;margin-top:10px">The miss: two adjacent, similarly named Ethernet pins swapped. Below 80 % on B, a reviewer’s clean bill doesn’t count.</p></div></div>';
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='pill';b.type='button';b.textContent=(i+1)+'. '+p.full;b.onclick=()=>{location.hash='phase-'+(i+1)};$('#pills').appendChild(b)});
+function phase(i){
+ const p=P[i];
+ [...$('#pills').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ let bl='';P.slice(0,i+1).forEach((q,j)=>q.blocks.forEach(t=>bl+='<div class="bl'+(j===i?' new':'')+'">'+t+'</div>'));
+ $('#phase').innerHTML='<div class="two">'+
+  '<div class="card" style="--c:var(--own)"><h3>The hub</h3><div class="pv"><div class="mock"><div class="mb"><i></i><i></i><i></i></div>'+bl+'</div><ul class="t">'+p.hub.map(x=>'<li>'+x+'</li>').join('')+'<li class="mute">Pink = added this phase.</li></ul></div></div>'+
+  '<div class="card" style="--c:var(--z)"><h3>The process</h3><div class="pv"><div class="tower" style="min-height:'+p.h+'px">'+p.tower.map(x=>'<span>'+x+'</span>').join('')+'</div><ul class="t">'+p.ag.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+
+  '</div><div class="foot"><span><b>Gate:</b> '+p.gate+'</span><span style="color:var(--fab)"><b style="color:var(--fab)">Cost:</b> '+p.cost+'</span></div>'+
+  (p.review?reviewCard():'')+
+  '<h3 style="margin:16px 0 8px">Examples</h3><div class="exs">'+p.ex.map(e=>'<figure><img src="'+img(e[0])+'" alt="" data-zoom data-cap="'+e[1]+'"><figcaption>'+e[1]+'</figcaption></figure>').join('')+'</div>'+
+  '<h3 style="margin:16px 0 8px">Lessons learned here</h3><div class="rules">'+p.lessons.map(l=>'<div class="rule" style="--c:var(--warn)"><b>'+l[0]+'</b><span>'+l[1]+'</span></div>').join('')+'</div>';
+}
+
+// boards menu
+$('#menu').innerHTML=B.map(b=>'<a href="#board-'+b.id+'" style="--c:'+b.c+'"><img src="'+img(b.thumb)+'" alt=""><span><b>'+b.name+'</b><small>'+b.st+'</small></span></a>').join('');
+$('#ddb').onclick=()=>$('#dd').classList.toggle('open');
+document.addEventListener('click',e=>{if(!$('#dd').contains(e.target))$('#dd').classList.remove('open')});
+
+function board(id){
+ const i=B.findIndex(b=>b.id===id),b=B[i];if(!b)return false;
+ const pv=B[(i+B.length-1)%B.length],nx=B[(i+1)%B.length];
+ $('#v-board').innerHTML=
+  '<div class="bhead"><h1 style="margin:0">'+b.name+'</h1><span class="chip" style="--c:'+b.c+'">'+b.st+'</span></div><p class="lede">'+b.one+'</p>'+
+  '<div class="bgrid"><figure class="gal" style="margin:0"><div class="main"><img id="gm" data-zoom data-cap="'+b.imgs[0][1]+'" src="'+img(b.imgs[0][0])+'" alt="'+b.imgs[0][1]+'"></div><figcaption id="gc">'+b.imgs[0][1]+'</figcaption>'+
+  '<div class="thumbs" id="th">'+b.imgs.map((m,k)=>'<button type="button" aria-pressed="'+(k===0)+'" data-k="'+k+'" aria-label="'+m[1]+'"><img src="'+img(m[0])+'" alt=""></button>').join('')+'</div></figure>'+
+  '<div class="stack">'+
+   '<div class="card"><h3>Facts</h3><dl class="facts">'+b.facts.map(f=>'<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>').join('')+'</dl></div>'+
+   '<div class="card" style="--c:var(--own)"><h3>Its hub</h3><a class="shot" href="'+b.links[0][1]+'" target="_blank"><img src="'+img(b.shot)+'" alt="The hub page"></a><p style="font-size:14.5px;margin:8px 0 0">'+b.hub+'</p><div class="hub">'+b.links.map(l=>'<a href="'+l[1]+'" target="_blank">'+l[0]+' ↗</a>').join('')+'</div></div>'+
+   '<div class="card" style="--c:var(--z)"><h3>Through the four phases</h3><ol class="ph4">'+b.ph.map((t,k)=>'<li><b>'+(k+1)+'</b><span>'+t+'</span></li>').join('')+'</ol></div>'+
+   '<div class="card" style="--c:var(--rev)"><h3>What review found</h3><ul class="t" style="font-size:14.5px">'+b.caught.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
+  '</div></div>'+
+  '<div class="nextprev"><a href="#board-'+pv.id+'">← '+pv.name+'</a><a href="#board-'+nx.id+'">'+nx.name+' →</a></div>';
+ $('#th').onclick=e=>{const t=e.target.closest('button');if(!t)return;const m=b.imgs[+t.dataset.k];$('#gm').src=img(m[0]);$('#gm').alt=m[1];$('#gm').dataset.cap=m[1];$('#gc').textContent=m[1];[...$('#th').children].forEach(x=>x.setAttribute('aria-pressed',x===t))};
+ return true;
+}
+
+
+// router
+function route(){
+ const h=(location.hash||'#overview').slice(1);let v='overview';
+ if(h.startsWith('phase')){v='phases';phase(Math.max(0,Math.min(3,(+h.split('-')[1]||2)-1)))}
+ else if(h.startsWith('board-')&&board(h.slice(6)))v='board';
+ else if(['overview','start'].includes(h))v=h;
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('.tabs>a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#dd').classList.toggle('cur',v==='board');$('#dd').classList.remove('open');
+ window.scrollTo(0,0);
+}
+
+const GATES=[['1. Intent',['I’ve read BRIEF.md and it says what I want.','The outline and mounting holes come from my CAD, or I’ve given sizes.','I know roughly what the fab charges for this kind of board.']],
+ ['2. Concept',['The hub shows the schematic and I understand the main blocks.','Checks pass and every planted fault is caught (both on the hub).','My comments on the architecture are decisions in BRIEF.md.']],
+ ['3. Detailed design',['DRC: 0 errors, 0 unconnected, 0 parity, with the fab’s rules.','Two or more fresh reviewers, one on another AI model; each found 80 % of package B.','No open blocker or major; OPEN_ITEMS.md is empty.','Simulations for the risky parts are on the hub.']],
+ ['4. Release + order',['BOM and CPL checked against the schematic and the fab’s parts data.','The quote tool’s price, surcharges and placeable parts are what I expected.','I’ve checked the pin-1 picture against the fab’s placement preview.','I’ve said go in writing; the release files are hashed.','Placement confirmation is manual, and I’ll watch my inbox for a day.']]];
+const saved=JSON.parse(localStorage.getItem('pcba-gates')||'{}');
+$('#gates').innerHTML=GATES.map(([t,items],i)=>'<div class="card"><h3>'+t+'</h3>'+items.map((x,j)=>{const k=i+'-'+j;return '<label class="gt"><input type="checkbox" data-k="'+k+'"'+(saved[k]?' checked':'')+'> <span>'+x+'</span></label>'}).join('')+'</div>').join('');
+$('#gates').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;saved[k]=e.target.checked;localStorage.setItem('pcba-gates',JSON.stringify(saved))});
+document.querySelectorAll('button.copy').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected: press ⌘C'}setTimeout(()=>b.textContent='Copy',2000)});
+route();addEventListener('hashchange',route);
+const lb=$('#lb');
+document.addEventListener('click',e=>{const t=e.target.closest('img[data-zoom]');if(!t)return;$('#lbi').src=t.src;$('#lbc').textContent=t.dataset.cap||t.alt||'';lb.showModal()});
+lb.addEventListener('click',()=>lb.close());
+}
+</script>
+</body>
+</html>
