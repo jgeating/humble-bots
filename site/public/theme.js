@@ -20,6 +20,13 @@
     apply();
   };
   const s = saved(); if (s) root.dataset.theme = s; // before first paint: no flash
+  // Framed inside the site: the sidebar is the navigation, so a page's own links to other pages of the
+  // site (class "navl" and the nav after it) are hidden. Opened on its own, the page keeps them.
+  if (window.top !== window.self) {
+    root.classList.add('hb-framed');
+    const st = document.createElement('style'); st.textContent = '.hb-framed .navl,.hb-framed .navl+nav{display:none!important}';
+    (document.head || root).append(st);
+  }
   sys.addEventListener('change', apply);
   window.addEventListener('storage', (e) => e.key === KEY && apply()); // other tabs
   document.addEventListener('DOMContentLoaded', () => {
