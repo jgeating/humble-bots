@@ -136,3 +136,13 @@ Traps on the way:
 - **Placement Base mate connector + Locations:** after choosing Base mate connector, the Locations field is already active, so a click on a connector in the view adds a location, not the base. The base defaults to a source connector. Check the result by selecting derived connectors in the list and reading the bottom-right Point readout.
 - **The picker list jumps after the first click** (the other Part Studios collapse). Take a screenshot before cmd-clicking more rows.
 - **Telling apart connectors 0.2 mm apart:** draw a throwaway circle about 1 mm across at the spot (its centre snaps to the connector), accept, then right-click the sketch › Zoom to selection; delete the sketch afterwards. Mouse-wheel zoom is far too slow for this.
+
+## Follower variants by copying a pioneer document (2026-12-15, EYOU RP70H/RP50H from RP90L)
+
+- **Document menu › Copy workspace** makes a new public document in the same folder with every Part Studio and Derived reference re-pointed to the copy. Then change dimensions in place, largest geometry changes in an order that keeps lines from crossing (radii inner to outer when shrinking; deepest z first when lengthening).
+- **A line tool click on an existing point does not always make it coincident.** Check the sketch's tooltip ("is not fully defined") after drawing, then fix: click one point, shift-click the other, press `i`. For two points closer than a few pixels, use right-click › Select other… for each.
+- **Coincident with Origin from a face-connector sketch did nothing silently;** pin to the projected centre point instead.
+- **Dimension tool clicks need a pause between them** when the picked line is under-constrained: fast clicks drag it and the dimension lands on the wrong entities.
+- **To turn a pattern seed from 0° to another angle:** add a construction line from the centre to the PCD, delete the seed ray's horizontal, dimension seed ray then construction line (pause between), type the angle, then make the construction line vertical (`v`). The angle applies to whichever line is free, so constrain the reference last.
+- **Dragging in the canvas makes a box selection** in this setup; it never moves geometry. Move geometry by dimensions only.
+- **Mouse-wheel zoom is very slow** (about 5 % per 10 ticks); use Zoom to fit or Zoom to selection.
