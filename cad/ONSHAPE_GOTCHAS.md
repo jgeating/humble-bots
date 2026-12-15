@@ -47,3 +47,21 @@ Traps on the way:
 - **Canvas drags do not register** through the browser driver (window selection, dragging parts). Use the instance tree and dialogs; to show motion use a mate's right-click › Animate.
 - **The assembly's Search tools box sits further left** than a Part Studio's; typing into the canvas fires shortcuts.
 - **Slot (sketch):** select the line first, then the toolbar's Offset/Slot dropdown › Slot, move the pointer to get the preview, click. The search result for Slot does not start the tool.
+
+## Per-link skeletons, link assemblies, folders (2026-12-15)
+
+- **Link skeleton Part Studio:** a Part Studio holding only a Derived is not offered in another Derived's picker. Give it its own small sketch and connectors owned by that sketch; then parts and link assemblies can derive it. Chain: top skeleton → link skeleton (Derived by Base mate connector) → link part → link assembly → top assembly.
+- **Swapping a Derived source breaks the dependent sketch:** delete the red projection constraints, re-coincide the line ends to the derived connector (shift-click it in the feature list, press `i`), and re-pick any connector origin that shows "Missing".
+- **Replace instances (part → sub-assembly) breaks the mates that used the old part's connectors.** Edit each mate and re-pick the connector inside the sub-assembly. The mate dialog reorders its rows after an edit, so zoom on the dialog before removing one.
+- **Sub-assemblies have no Fix.** Their menu offers Lock/follow position instead. To ground one: a mate connector on the top assembly Origin, a mate connector at the sub-assembly's origin, then a Fastened mate between the two.
+- **Folders:** open the tab manager (bottom-left), cmd-click the tabs, right-click › Add selection to folder, type the name, Return. Dragging tabs into folders does not work through a browser driver.
+
+## Sketch traps found on a revolve profile (2026-12-15)
+
+- **Inference gives coincidents only.** A polyline drawn by clicks got no horizontal or vertical constraints, and the closing click did not join the last point to the first. Add `h`/`v` to every line and check the profile is closed before dimensioning.
+- **Default planes steal clicks.** In a Front-plane sketch, the Top and Right planes' edges lie on the sketch axes, and the Front plane fills the background: a click on a line along an axis picks the plane, and a length dimension's placing click lands on the plane ("cannot be created between these items"). Hide the planes (eye icon in the feature list) before sketching on the axes, or dimension point-to-point instead of a single line.
+- **Point-to-point dimensions go aligned easily.** For a near-vertical pair, the placing click usually gives an aligned distance. Useful for chamfers: an aligned length of `1.5 mm * sqrt(2)` makes a 45° 1.5 mm chamfer once the two ends' radii are dimensioned. Expressions are accepted in the value box.
+- **Tiny features (0.2 mm steps):** set the dimension to a large value (5 mm), add the missing constraints while the feature is clickable, then set it back.
+- **Escape on a fresh dimension's value box keeps the dimension** (with its drawn value); delete or undo it. Delete with the dimension's text selected, never a nearby constraint icon, or a constraint goes instead.
+- **A revolve needs no axis line in the sketch:** pick a mate connector (from the feature list) as the Revolve axis; its z axis is used.
+- **The browser window can change size mid-session;** re-take a screenshot before trusting stored coordinates.
