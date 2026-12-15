@@ -110,3 +110,12 @@ Traps on the way:
 - **Zoom keys (`shift+z` / `z`) zoom about the view centre, not the pointer.** To pick a vertex of a sub-millimetre feature, temporarily enlarge it in its own sketch (e.g. a 0.3 chamfer to 1.5), make the reference, then restore the value.
 - **Choosing which connectors a Derived brings:** the owner of a mate connector must be a body: a part, or sketch geometry ("Curve of …", "Point of …"). The Origin, planes, other connectors and a sketch's row in the feature list are refused. A sketch holding a single point (coincident to a layout vertex, so fully defined) works as an owner. In the Derived picker, select the owner sketches instead of the whole Part Studio (cmd-click to pick several); with Include mate connectors ticked, only the connectors those sketches own come through.
 - **An owner sketch must come before its connector in the feature list** (editing a feature rolls back to it). Feature-list rows can be dragged to reorder them.
+
+## Part Studios from a skeleton (2026-12-15, RP90L front ring)
+
+- **Derived picker lists each sketch of the source Part Studio:** click every sketch the part needs (they stay highlighted); connectors owned by those sketches come along.
+- **Close-up of a small region:** keyboard zoom anchors on the view centre and the canvas cannot be dragged. Draw a throwaway circle over the region in a new sketch, accept, right-click the sketch in the list › Zoom to selection, then edit the sketch and delete the circle.
+- **Part profile from derived geometry:** Use the derived edges (they stay as region boundaries), hide derived sketches that lie edge-on along the same lines, and draw only the part's own lines.
+- **Overlapping end points:** a line started on a projected end point can land 0.01 mm off it. Right-click the spot › Select other… picks one vertex; reopen Select other and shift-click the second, then `i`.
+- **A view shortcut typed while a dialog field has focus goes into the field** (`shift+7` put "7" into Extrude's end type). Click empty canvas first.
+- **Revolve axis:** pick the derived Output connector in the feature list (works while hidden).
