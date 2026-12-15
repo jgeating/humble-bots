@@ -15,3 +15,9 @@ Traps found while driving Onshape through its web UI from an agent, with no REST
 - **The keyring prompt blocks a headless start.** With an auto-login desktop the login keyring is locked, and Chrome waits on an unlock dialog nobody sees. Pass `--password-store=basic`.
 - **Keep background pages rendering:** `--disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-background-timer-throttling`, since nobody looks at the window.
 - **Headless Chrome works too** (`--headless=new`), but its user agent says `HeadlessChrome`, which sign-in pages may refuse. Prefer a real window on the Xwayland display.
+
+## Part Studio UI
+
+- **The name in a feature dialog's header is not a text box.** Clicking it and typing sends the keys to the page as shortcuts; Return closed the dialog and the feature lost its reference (it turned red). Name a feature after accepting it: right-click it in the feature list › Rename (2026-12-15).
+- **An offset plane goes along the reference's normal.** For a negative offset, click the arrow next to the distance; it does not take a minus sign. The flip resets if the reference is picked again (2026-12-15).
+- **Search tools** (the box at the top right of the toolbar) finds any feature by name: click it, type `Plane`, click the result. Steadier than toolbar icons by position.
