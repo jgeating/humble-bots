@@ -16,6 +16,9 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 
 - **The first `addNewComponent` in a design is grounded to its parent**, and a joint to it then fails with "conflicts with assembly relationships". Set `isGroundToParent = False` first.
 - **`transform2` on a child occurrence needs a root proxy** (`child.createForAssemblyContext(parentOcc)`). Otherwise give the transform when you create it: `addNewComponent(matrix)`.
+- **`transform2` set after insert does not last in a parametric design.** It reads back right at once, but the next `computeAll()` puts the occurrence back at its insert matrix (`snapshots.hasPendingSnapshot` turns True). Give the transform to `addByInsert` / `addNewComponent`, or capture the position with `design.snapshots.add()`, which adds a Position item to the timeline (2707.1.23).
+- **A rigid joint to an occurrence nested inside another inserted assembly** moved the moving occurrence's transform, but its children and bodies stayed put (2707.1.23). Read the nested occurrence's `transform2` after a `computeAll()` and insert at it instead.
+- **Opening an assembly by script opens its referenced documents too**, hidden, and they stay in `app.documents` after it closes. Close only your own folder's (`fx.close_mine()`).
 - **Grounding every occurrence adds a Pin item to the timeline for each one.** Ground one part and use a rigid group for the rest.
 - **The first occurrence of a KiCad STEP import may refuse to move.** Use `addExistingComponent` at the target transform, then delete the stuck one.
 
@@ -32,7 +35,8 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **A joint on a sketch point takes the sketch plane's axes**, not the model's. Put a construction point on the sketch point (`setByPoint`) and join to that to get model axes.
 - **References follow the file, not its name.** Renaming and moving a document into `archived/` leaves every assembly that inserted it still pointing at it. Rebuild or replace the reference.
 - **API Get Latest, what works:** poll the Derive's `documentReference.isOutOfDate` until it is True, then call `doc.updateAllReferences()` and `computeAll()`. `documentReferences` reads 0 and `getLatestVersion()` throws on a document opened by script. **Never save a consumer before checking its geometry:** saving too early pins it as latest with old geometry.
-- **Sketches drawn on derived geometry don't re-solve after an API update.** Projected curves move; the part's own constrained curves and the features built on them stay put. A part built fresh after the edit comes out right.
+- **Sketches drawn on derived geometry don't re-solve after an API update.** Projected curves move; the part's own constrained curves and the features built on them stay put. A part built fresh after the edit comes out right, so agent parts regenerate ([`METHOD.md`](METHOD.md) §5).
+- **Clearing a document for a regenerate:** `timeline.moveToEnd()`, then delete each item's `entity` from the last to the first (check it is still valid: deleting one can take later ones with it), then any occurrence left. The file, and every reference to it, stays.
 - **Through the API, Get Latest can silently do nothing.** A part whose Derive was made by script showed 0 `documentReferences`, and the Derive's `documentReference` threw "InternalValidationError : doc". `updateAllReferences()` returned True, but the geometry stayed old. (2707.1.23; the UI button was not tried.)
 - **Anything placed by number stays put.** A frame marker or a component placed by transform does not follow a later sketch edit, even though Derive and Get Latest pass the sketch itself through. Attach it to the sketch geometry (constraints, or a joint to a sketch point).
 - **`documentReferences` can be empty until the design computes**: read them after `computeAll()`.
@@ -53,6 +57,7 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **`fireCustomEvent` returns False** when its event was registered by an MCP-run script. Main-thread events need a real add-in started from Utilities › Add-Ins.
 - **After `saveAs`, `dataFile.id` is a local path until the upload lands**, and `latestVersionNumber` lags too. Opening the file in the same script fails ("Missing key for PIMOpenWorkflowTracker"), and so does inserting it ("InternalValidationError : group"). Do it in the next call.
 - **A design made by script has no material**, so `body.appearance` is None. Set `body.material` (or an appearance) on every body.
+- **`DataFile.versions.item(0)` is the newest version**, not the first.
 - **Shaded screenshots can come back as a black silhouette** while sketch lines render fine (seen 2026-12-15 with the owner away from the Mac). The wireframe-with-hidden-edges style still exports a readable picture through `viewport.saveAsImageFile`.
 - **Mass properties:** `getXYZMomentsOfInertia` is about the world origin, and its products come back as tensor elements (xy = −∫xy dm).
 - **Configurations work through the API:** `design.createConfiguredDesign()`, `columns.addVisibilityColumn(occ)`, then a cell `.value` per row.

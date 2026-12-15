@@ -3,7 +3,8 @@
 Units at this boundary: mm, deg, kg, kg*mm^2 (Fusion's internal units are cm and kg*cm^2; converted here).
 STATUS (2026-12-15, Fusion 2707.1.23, run inside Fusion through the local MCP): ping, set_params, get_params,
 write_frames (create and move), read_frames, mass_properties, export_step, export_stl and derive_probe all verified;
-derive() and place_occurrences() and the HTTP bridge itself not yet. See fusion/derive_test/README.md.
+place_occurrences and update_references failed their first test and were fixed (see each docstring), then passed;
+derive() and the HTTP bridge itself not yet. See fusion/derive_test/README.md.
 
 Frames are realised as triad sketches named "F_<name>": three fixed 3D sketch lines from the frame origin along its
 x (10 mm), y (10 mm) and z (20 mm) axes, each tagged with an attribute (group "fsk", name "axis"). Updates move the
@@ -88,17 +89,35 @@ def close(save_changes: bool = False) -> bool:
 
 
 def update_references() -> dict:
-    """Get Latest on every referenced document (derives and inserted designs) of the active document."""
+    """Get Latest on everything the active document references (Derives and inserted designs), then recompute.
+
+    Tested 2026-12-15 (2707.1.23): on a document opened by script, documentReferences reads 0 and
+    getLatestVersion() throws, so the old loop reported nothing and changed nothing. What works: read isOutOfDate
+    from each Derive's and each referenced occurrence's documentReference, then doc.updateAllReferences().
+    Derived geometry follows; a part's own sketches built on it do NOT re-solve, so agent parts regenerate instead
+    (METHOD.md section 5). Save the consumer only after checking its geometry: an early save pins old geometry."""
     doc = _app().activeDocument
-    out = []
-    for i in range(doc.documentReferences.count):
-        ref = doc.documentReferences.item(i)
-        before = ref.version if hasattr(ref, "version") else None
-        if ref.isOutOfDate if hasattr(ref, "isOutOfDate") else True:
-            ref.getLatestVersion()
-        out.append({"name": ref.dataFile.name, "before": before,
-                    "after": ref.version if hasattr(ref, "version") else None})
-    return {"references": out}
+    d = _design()
+    refs = []
+    for f in d.rootComponent.features.deriveFeatures:
+        try:
+            r = f.documentReference
+            refs.append({"kind": "derive", "feature": f.name, "file": r.dataFile.name, "out_of_date": r.isOutOfDate})
+        except Exception as e:  # noqa: BLE001 - a broken reference is reported, not hidden
+            refs.append({"kind": "derive", "feature": f.name, "error": str(e)[:80]})
+    for o in d.rootComponent.allOccurrences:
+        if o.isReferencedComponent:
+            try:
+                r = o.documentReference
+                refs.append({"kind": "insert", "occurrence": o.fullPathName, "file": r.dataFile.name,
+                             "out_of_date": r.isOutOfDate})
+            except Exception as e:  # noqa: BLE001
+                refs.append({"kind": "insert", "occurrence": o.fullPathName, "error": str(e)[:80]})
+    stale = any(r.get("out_of_date") for r in refs)
+    updated = doc.updateAllReferences() if stale else False
+    d.computeAll()
+    return {"references": refs, "out_of_date": stale, "updated": bool(updated),
+            "document_references_count": doc.documentReferences.count}
 
 
 # ---------- parameters ----------
@@ -359,8 +378,11 @@ def export_stl(path: str, include_actuators: bool = True) -> dict:
 def place_occurrences(placements: list) -> dict:
     """placements: [{"component", "xyz" (mm), "rpy" (deg), "visible"?}]. Sets the transform of every first-level
     occurrence whose component name equals `component` or starts with `component + " "`, then grounds it.
-    The agent does every transform (decision 5); a human can unground and take over."""
-    root = _design().rootComponent
+    The agent does every transform (decision 5); a human can unground and take over.
+    In a parametric design a transform set after insert lasts only once its position is captured: each move adds a
+    Position item to the timeline. Inserting at the transform (addByInsert(file, matrix)) avoids that."""
+    design = _design()
+    root = design.rootComponent
     out = {}
     for p in placements:
         ax = _rpy_to_axes(p["rpy"])
@@ -372,6 +394,8 @@ def place_occurrences(placements: list) -> dict:
             m.setWithCoordinateSystem(o, *(adsk.core.Vector3D.create(*ax[k]) for k in "xyz"))
             occ.isGrounded = False
             occ.transform2 = m
+            if design.snapshots.hasPendingSnapshot:   # without this the next compute moves it back (2707.1.23)
+                design.snapshots.add()
             occ.isGrounded = True
             if "visible" in p:
                 occ.isLightBulbOn = bool(p["visible"])

@@ -264,3 +264,95 @@ def probe2_check():
                       "derived_circle_d_mm": round(r.sketches.item(0).sketchCurves.sketchCircles.item(0).radius * 2 * CM, 2),
                       "body_width_mm": round(r.bRepBodies.item(0).boundingBox.maxPoint.x * 2 * CM, 2)}))
     doc.close(False)
+
+
+# ---------- option 1 (owner's choice, 2026-12-15): agent parts regenerate after a skeleton edit ----------
+
+@keep_active
+def regenerate_part(lid="L2"):
+    """Clear the part's own timeline, take a FRESH Derive of the saved skeleton (a new Derive always reads the latest
+    version), rerun the plate recipe, save. Same file, so every assembly keeps its reference."""
+    import fx_arm as A
+    from fx import material
+    doc, des = _open(f"{lid} {A.LINKS[lid]}")
+    root = des.rootComponent
+    tl = des.timeline
+    tl.moveToEnd()
+    for i in range(tl.count - 1, -1, -1):
+        tl.item(i).entity.deleteMe()
+    A.derive_link_skeleton(root, lid)
+    body, ok = None, []
+    for k, spec in enumerate(A.PLATES[lid]):
+        body, fc = A.plate(root, lid, k, spec, body)
+        ok.append(fc)
+    body.name = f"{A.LINKS[lid]} plate"
+    body.material = material("Aluminum 6061")
+    for s in root.sketches:
+        if not s.name.startswith(f"{lid} plate"):
+            s.isLightBulbOn = False
+    root.attributes.add("cad", "regenerated", "fresh Derive + recipe")
+    doc.save("regenerated from the latest skeleton")
+    print(json.dumps({"doc": doc.name, "timeline": tl.count, "constrained": ok, "plate": _bbox(body)}))
+    doc.close(False)
+
+
+# ---------- checks: extents from the saved file, a wireframe picture, interference ----------
+
+def extents(name, prefixes=("L2", "L3")):
+    """Visible body x extents (mm) of a saved assembly, read fresh from its file."""
+    doc, des = _open(name)
+    des.computeAll()
+    out = {}
+    for o in des.rootComponent.allOccurrences:
+        if o.fullPathName.startswith(prefixes) and o.isVisible:
+            for b in o.bRepBodies:
+                if b.isVisible:
+                    bb = b.boundingBox
+                    out[o.fullPathName + "/" + b.name] = [round(bb.minPoint.x * CM, 1), round(bb.maxPoint.x * CM, 1)]
+    doc.close(False)
+    return out
+
+
+@keep_active
+def picture(name, path, view="front", w=1600, h=900):
+    """Wireframe picture of a saved document (shaded captures can come back black). Opens the document visibly,
+    shoots it, closes it unsaved; the owner's active document comes back through keep_active."""
+    doc, des = _open(name)
+    doc.activate()
+    vp = app().activeViewport
+    vp.visualStyle = adsk.core.VisualStyles.WireframeWithHiddenEdgesVisualStyle
+    cam = vp.camera
+    cam.cameraType = adsk.core.CameraTypes.OrthographicCameraType
+    eye = {"front": (0, -1, 0), "top": (0, 0, 1), "iso": (1, -1, 1)}[view]
+    cam.target = adsk.core.Point3D.create(0, 0, 0)
+    cam.eye = adsk.core.Point3D.create(*[100 * v for v in eye])
+    cam.upVector = adsk.core.Vector3D.create(0, 1, 0) if view == "top" else adsk.core.Vector3D.create(0, 0, 1)
+    cam.isFitView = True
+    vp.camera = cam
+    vp.fit()
+    ok = vp.saveAsImageFile(path, w, h)
+    doc.close(False)
+    print(json.dumps({"doc": name, "picture": path, "ok": ok}))
+
+
+@keep_active
+def interference(name):
+    """Interference between the visible bodies of a saved assembly: pairs and overlap volume (cm3)."""
+    doc, des = _open(name)
+    des.computeAll()
+    bodies = adsk.core.ObjectCollection.create()
+    for o in des.rootComponent.allOccurrences:
+        if o.isVisible:
+            for b in o.bRepBodies:
+                if b.isVisible:
+                    bodies.add(b)
+    ii = des.createInterferenceInput(bodies)
+    ii.areCoincidentFacesIncluded = False
+    res = des.analyzeInterference(ii)
+    hits = []
+    for r in res:
+        hits.append({"a": r.entityOne.assemblyContext.fullPathName + "/" + r.entityOne.name,
+                     "b": r.entityTwo.assemblyContext.fullPathName + "/" + r.entityTwo.name,
+                     "cm3": round(r.interferenceBody.volume, 4)})
+    print(json.dumps({"doc": name, "bodies": bodies.count, "interferences": hits}))
+    doc.close(False)

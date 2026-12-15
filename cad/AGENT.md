@@ -6,6 +6,7 @@ The CAD agent builds and keeps the CAD and CAM for a small hardware team: one hu
 
 - **Architect and sole editor** of the CAD it owns. Other agents may ask for changes, and reviewers send findings. Only the CAD agent edits its models.
 - **Skeleton keeper.** It writes the skeletons the owner and the agent share, keeps them fully constrained and tidy, and runs the update cascade ([`METHOD.md`](METHOD.md) §5).
+- **Regenerates, never patches, its own documents.** After a skeleton edit it rebuilds each agent-owned part from a fresh Derive plus the part's recipe, then each assembly from the latest saved files, bottom up. It checks extents, interference and a picture before reporting. So every agent part needs a recipe: a script that builds it from the skeleton alone. Owner-owned parts update through Get Latest in the Fusion UI.
 - **Parts to about 80 %.** It builds agent-owned parts from the skeleton. The owner takes parts the rest of the way or redraws them. It never edits a part whose owner attribute is `human`.
 - **Triage.** It ranks every reviewer finding by impact and effort, fixes it, and closes it when the reviewer's rerun agrees.
 - **CAM.** It sets up and checks toolpaths for approved parts. The owner runs the machine.
@@ -38,7 +39,7 @@ The CAD agent builds and keeps the CAD and CAM for a small hardware team: one hu
    - `fusion_mcp_update`: undo and redo.
    - `fusion_mcp_electronics_read`.
 4. Scripts are Python against the Fusion API. Keep each project's scripts in its repository, next to the model they build.
-5. **Optional:** the fusion-skeleton add-in ([`fusion-skeleton/fusion/addin/`](fusion-skeleton/fusion/addin/)). Install it from Utilities › Add-Ins › +. It is a localhost HTTP bridge with a token in `~/.fusion-skeleton/token`. Its main-thread hand-off is not proven yet ([`METHOD.md`](METHOD.md) open question 8).
+5. **Optional:** the fusion-skeleton add-in ([`fusion-skeleton/fusion/addin/`](fusion-skeleton/fusion/addin/)). Install it from Utilities › Add-Ins › +. It is a localhost HTTP bridge with a token in `~/.fusion-skeleton/token`. Its main-thread hand-off is **still unproven**: starting it needs a click in Utilities › Add-Ins, which no script can do, and it has not been started there yet ([`METHOD.md`](METHOD.md) item 8). Its `ops.py` functions run fine through the MCP; `place_occurrences` and `update_references` were fixed and retested on 2026-12-15.
 
 ## 4. Fusion on the simulation workstation (Linux): cloud Fusion Compute MCP
 

@@ -114,13 +114,9 @@ def nested(root, *names):
     raise KeyError("/".join(names))
 
 
-@keep_active
-def link_asm_jointed(lid="L2"):
+def _fill_link_asm(root, lid):
     fr = {f["name"]: f for f in A.cframes()["links"][lid]["frames"]}
-    name = f"{lid} {A.LINKS[lid]} Asm"
-    doc, des = new_doc(name)
-    root = des.rootComponent
-    sk = A.insert(root, f"{lid} {A.LINKS[lid]} Skeleton", visible=False)
+    A.insert(root, f"{lid} {A.LINKS[lid]} Skeleton", visible=False)
     A.insert(root, f"{lid} {A.LINKS[lid]}")
     j = A.DISTAL[lid]
     t = A.ACT_OF[j]
@@ -136,28 +132,97 @@ def link_asm_jointed(lid="L2"):
     hold = nested(root, f"{lid} {A.LINKS[lid]} Skeleton", f"{j} mount")
     rigid(root, act.component.jointOrigins.itemByName("origin").createForAssemblyContext(act),
           hold.component.jointOrigins.itemByName(j).createForAssemblyContext(hold), name=f"{t} on {j}")
+
+
+@keep_active
+def link_asm_jointed(lid="L2"):
+    name = f"{lid} {A.LINKS[lid]} Asm"
+    doc, des = new_doc(name)
+    root = des.rootComponent
+    _fill_link_asm(root, lid)
     print(json.dumps({"doc": name, "occurrences": [o.name for o in root.occurrences], "joints": root.joints.count}))
     finish(doc, des, name, "agent-fusion", "link assembly, carried actuator jointed to the skeleton")
+
+
+def _clear(des):
+    """Delete everything an agent assembly holds (timeline items, then any occurrence left), keeping the file."""
+    tl = des.timeline
+    tl.moveToEnd()
+    for i in range(tl.count - 1, -1, -1):
+        if i < tl.count and tl.item(i).entity is not None and tl.item(i).entity.isValid:
+            tl.item(i).entity.deleteMe()
+    for o in list(des.rootComponent.occurrences):
+        o.deleteMe()
+
+
+def _x_extents(root, prefixes=None):
+    out = {}
+    for o in root.allOccurrences:
+        if prefixes and not o.fullPathName.startswith(prefixes):
+            continue
+        for b in o.bRepBodies:
+            if b.isVisible:
+                bb = b.boundingBox
+                out[o.fullPathName + "/" + b.name] = [round(bb.minPoint.x * CM, 1), round(bb.maxPoint.x * CM, 1)]
+    return out
+
+
+@keep_active
+def regenerate_link_asm(lid="L2"):
+    """Option 1 for a link assembly: clear it and fill it again from the latest saved documents (same file)."""
+    name = f"{lid} {A.LINKS[lid]} Asm"
+    doc = app().documents.open(find_file(name), True)
+    des = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
+    _clear(des)
+    _fill_link_asm(des.rootComponent, lid)
+    des.computeAll()
+    out = _x_extents(des.rootComponent)
+    doc.save("regenerated from the latest skeleton and part")
+    print(json.dumps({"doc": name, "joints": des.rootComponent.joints.count, "x_extents_mm": out}))
+    doc.close(False)
+
+
+def _fill_arm_asm(root):
+    top = {f["name"]: f for f in A.cframes()["top"]}
+    A.insert(root, "Arm Skeleton", visible=False)
+    occs = {}
+    for lid in A.LINKS:
+        if lid == "L3":
+            continue
+        f = top[A.PROXIMAL[lid]] if lid in A.PROXIMAL else {"xyz": [0, 0, 0], "rpy": [0, 0, 0]}
+        occs[lid] = A.insert(root, f"{lid} {A.LINKS[lid]} Asm", f["xyz"], f["rpy"])
+    # L3 goes where L2's J3 holder actually is, read at (re)generation time, and is INSERTED at that transform.
+    # Setting transform2 afterwards does not stick in a parametric design: the next computeAll() puts the
+    # occurrence back at its insert matrix unless a position is captured (design.snapshots.add()). A rigid joint to
+    # the nested holder did not carry the contents either (2707.1.23).
+    adsk.fusion.Design.cast(root.parentDesign).computeAll()   # a fresh insert reads stale until computed
+    hold = nested(root, "L2 upper arm Asm", "L2 upper arm Skeleton", "J3 mount")
+    occs["L3"] = root.occurrences.addByInsert(find_file("L3 forearm Asm"), hold.transform2, True)
+    for o in occs.values():
+        o.isGrounded = True
+    return occs
 
 
 @keep_active
 def arm_asm_jointed():
     """Arm assembly with L3 placed by a rigid joint to L2's J3 holder; the other links at their global frames."""
-    top = {f["name"]: f for f in A.cframes()["top"]}
     name = "Arm Asm"
     doc, des = new_doc(name)
-    root = des.rootComponent
-    A.insert(root, "Arm Skeleton", visible=False)
-    occs = {}
-    for lid in A.LINKS:
-        f = top[A.PROXIMAL[lid]] if lid in A.PROXIMAL else {"xyz": [0, 0, 0], "rpy": [0, 0, 0]}
-        occs[lid] = A.insert(root, f"{lid} {A.LINKS[lid]} Asm", f["xyz"], f["rpy"])
-    for lid, o in occs.items():
-        o.isGrounded = lid != "L3"
-    root.occurrences.item(0).isGrounded = True
-    hold = nested(root, "L2 upper arm Asm", "L2 upper arm Skeleton", "J3 mount")
-    l3 = occs["L3"]
-    rigid(root, l3.component.jointOrigins.itemByName("origin").createForAssemblyContext(l3),
-          hold.component.jointOrigins.itemByName("J3").createForAssemblyContext(hold), name="L3 on J3")
-    print(json.dumps({"doc": name, "joints": root.joints.count}))
+    _fill_arm_asm(des.rootComponent)
+    print(json.dumps({"doc": name, "joints": des.rootComponent.joints.count}))
     finish(doc, des, name, "agent-fusion", "demo arm top assembly, forearm jointed to the upper arm's J3")
+
+
+@keep_active
+def regenerate_arm_asm():
+    """Option 1 for an assembly: clear it and fill it again from the latest saved documents (same file)."""
+    doc = app().documents.open(find_file("Arm Asm"), True)
+    des = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
+    root = des.rootComponent
+    _clear(des)
+    _fill_arm_asm(root)
+    des.computeAll()        # measure and save only after a compute: anything that did not stick shows here
+    out = _x_extents(root, ("L2", "L3"))
+    doc.save("regenerated from the latest link assemblies")
+    print(json.dumps({"joints": root.joints.count, "x_extents_mm": out}))
+    doc.close(False)

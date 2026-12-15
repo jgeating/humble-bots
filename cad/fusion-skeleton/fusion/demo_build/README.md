@@ -81,6 +81,32 @@ Tests with the jointed chain and two small probe pairs (`zz probe …` in the te
 2. **Keep digging into the API** (Autodesk forum and docs) for a call that re-solves dependent sketches, and keep incremental updates.
 3. **Test the UI button** with full-screen control (computer use), to learn whether Fusion's own update is sound.
 
-State left behind:
-- The L2 skeleton is at 300 mm, matching `arm3_coincident.yaml`.
-- The L2 part was last saved holding the 350 mm geometry, so it is stale. The next step is to regenerate it.
+The owner chose option 1.
+
+## Regenerate (option 1), 2026-12-15
+
+After a skeleton edit, the agent rebuilds its own documents bottom up, one step per MCP call, each saved before the next reads it:
+
+| Step | Call | What it does |
+|---|---|---|
+| 1 | `fx_update.edit_skeleton(mm=…)` | sets `L2_x` in the layout sketch, saves |
+| 2 | `fx_update.regenerate_part("L2")` | clears the part's timeline, fresh Derive, plate recipe, saves (same file) |
+| 3 | `fx_joints.regenerate_link_asm("L2")` | clears L2 Asm, inserts skeleton, part and actuators again, joints the ACT40 to the J3 holder |
+| 4 | `fx_joints.regenerate_arm_asm()` | clears Arm Asm, inserts the links, inserts L3 at the J3 holder's transform |
+| 5 | `fx_update.extents`, `fx_update.interference`, `fx_update.picture` | checks from the saved files |
+
+| Upper arm 350 mm | Back to 300 mm |
+|---|---|
+| ![350](../../docs/arm3c_regen_350.png) | ![300](../../docs/arm3c_regen_300.png) |
+
+| Check | 350 mm | 300 mm |
+|---|---|---|
+| Upper-arm plate, x (mm) | −38 … 380 | −38 … 330 |
+| Elbow actuator housing, x | 327.5 … 372.5 | 277.5 … 322.5 |
+| Forearm plate, x | 324 … 622 | 274 … 572 |
+| Against the first build (10 visible bodies) | n/a | equal to 0.0 mm |
+| Interference (10 visible bodies) | n/a | none |
+
+**The forearm bug.** Arm Asm first kept the forearm at 300 after the edit to 350. The holder it reads was right (350), but the forearm was placed by setting `transform2` after inserting it. In a parametric design that does not last: the next `computeAll()` put it back at its insert matrix. Now the forearm is inserted at the holder's transform, and it lands right.
+
+State left behind: the L2 skeleton is at 300 mm, matching `arm3_coincident.yaml`. The L2 part, L2 Asm and Arm Asm were regenerated from it and saved.

@@ -69,13 +69,22 @@ archived/                   superseded documents, never deleted
 ## 5. Update workflow
 
 ```text
-edit skeleton → save skeleton → open top assembly → Get Latest → save top assembly
-                                                     (the one save cascades to every part whose Derive changed)
+owner, in the Fusion UI:  edit skeleton → save → open top assembly → Get Latest → save top assembly
+                                                  (the one save cascades to every part whose Derive changed)
+agent, through the API:   edit skeleton → save → regenerate each agent part → regenerate each assembly,
+                          bottom up, saving each → check extents, interference, picture
 ```
 
 - **Derive reads the saved version.** Save the source first, then update the consumers, then save the consumers.
 - **Edit in place.** Once anything derives from a sketch, never delete and redraw it, or every Derive downstream loses its source. Move a frame by unfixing its points, moving them and fixing them again.
-- **Through the API**, call `getLatestVersion()` or `updateAllReferences()`, then `computeAll()`. After a skeleton change, check every part document and fix its derived sketches.
+- **Agent-owned parts and assemblies regenerate** (owner decision, 2026-12-15). After a skeleton edit the agent does not use Get Latest on its own documents. It works down the chain, one document per step, and saves each before the next one reads it:
+  1. **Part:** delete the part's own timeline, make a *fresh* Derive of the saved skeleton, rerun the part's recipe, save. Same file, so every assembly keeps its reference.
+  2. **Link or product assembly:** clear it (timeline, then any occurrence left) and insert everything again from the latest saved files. Joints inside the assembly are made again too.
+  3. **Top assembly:** the same. A child placed at a frame inside another inserted assembly is *inserted at* that frame's transform, read after a `computeAll()`.
+  4. **Check:** body extents against what the edit should give, `analyzeInterference` on the visible bodies, and a real picture.
+  Why: through the API, Get Latest moves derived geometry but not the part's own sketches built on it, so an updated part keeps its old plate (§10, item 11). A fresh Derive always reads the latest saved version.
+- **Owner-owned parts update in the Fusion UI** with Get Latest. The agent never regenerates a `human` part.
+- **Place by insert, not by moving.** In a parametric design, setting an occurrence's transform after it is inserted does not last: the next compute puts it back unless a position is captured. Give the transform when inserting.
 - **Derived parameter values do not update** (tested 2026-12-15). Geometry follows the master, but a parameter keeps the value it had when the Derive was made. For now the agent writes shared values into each design itself; that is an interim crutch, and the goal is Derive carrying everything (§10, item 1).
 - **Robot scale:** the agent plans every push three ways: the YAML, what it last pushed, and what Fusion holds now. It writes only values nobody has changed by hand. A hand edit is flagged as a conflict and never overwritten.
 
@@ -142,3 +151,4 @@ Answered by the owner on 2026-12-15. "Approved" means the default became the rul
 | 8 | **Add-in bridge or MCP only.** | **Approved:** the MCP only; the add-in waits for one live test. |
 | 9 | **Live web viewer as well as Fusion screenshots?** | **Approved:** Fusion screenshots; a viewer page only on request. |
 | 10 | **Smaller robot-spec items:** armature (9a), flag-and-never-overwrite (11), actuator housed in its child link. | **Approved:** as built; still marked proposed in the spec. |
+| 11 | **How agent parts follow a skeleton edit.** API Get Latest does not re-solve a part's own sketches. | **Approved:** agent-owned parts and assemblies regenerate (fresh Derive plus recipe, §5); owner-owned parts update through the UI Get Latest. Tested on the demo arm 300 → 350 → 300 mm: every body landed where the edit puts it and back on the first build to 0.0 mm, with no interference. |
