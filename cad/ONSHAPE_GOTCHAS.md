@@ -171,3 +171,18 @@ Traps on the way:
 - **Sketches used by a feature hide themselves.** To extrude a second set of regions from the same sketch, show it first. Pick from a view where the sketch is in front of the part: a sketch on the base plane needs the Bottom view (`shift+6`), or the pick takes the part face.
 - **The sketch origin cannot be picked while the Origin is hidden.** The click goes through to whatever is behind it (a bore) and the dimension fails. Show the Origin while dimensioning to it.
 - **A Hole feature puts its counterbore on the start face,** the plane of the points. For a counterbore on the far side, sketch the counterbore and through-hole circles on the far face (snapped to the derived hole centres, then a sketch circular pattern), and cut them with two Extrude › Remove features.
+
+## Hole, pattern and sketch details from building split part studios (2026-12-15, EYOU RP90L parts)
+
+- **Hole only takes real sketch points.** Instances of a derived sketch pattern are not offered ("Vertices of …" gives the seed and the centre, then an error). Pick the seed vertex with right-click › Select other…, set the start plane to a derived connector, then repeat the hole with Circular pattern › Feature pattern about the axis connector.
+- **Each Hole tab (Simple, Counterbore, Countersink) remembers its own last settings,** so check Hole type and Size every time. Size is a filterable list: type `M3` and click the row.
+- **Pattern dialog:** after Feature pattern is chosen the features field stays active, so a click on a connector in the list adds that Derive as a feature. Click the Axis field first. After the axis is set the fields shift down about 15 px; read positions from a fresh screenshot or the angle field gets the count.
+- **A hidden derived connector is not taken as an axis or plane** by clicking its row. Show it (eye) first, then click the row; hide it again afterwards.
+- **Return in a dimension's value box does not always apply the value** and Return in a feature field can commit the feature. Click the green tick next to the value instead, and use Tab to leave feature fields.
+- **Starting a line on an existing point:** pressing `l` and clicking at once on the point selects it and draws nothing. Use the toolbar Line button, wait a second, then click the point. Ending a line on a point works either way.
+- **Lines drawn near visible derived sketches snap to them** (endpoints and lines), sometimes to the wrong item a few pixels away. Hide the derived sketches you do not want to snap to before drawing, or tie to them on purpose afterwards (select both points, `i`).
+- **Point-to-point dimensions are aligned (diagonal) unless placed outside both points:** place below or above both for a horizontal distance, left or right of both for a vertical one. Line-to-point dimensions are always perpendicular.
+- **Removing a selection chip is unreliable;** cancel the feature and start again.
+- **Thin-walled revolved parts:** a solid revolve, then Shell (faces to remove: the open face and the bore face), then a second revolve with Add and Merge scope for any flange thinner than the wall, is far fewer clicks than drawing inner offset lines.
+- **Extrude › Remove flips the default direction** to into the part; check the arrow.
+- **Clicking inside the sketch dialog can activate its Sketch plane field** (the view turns orange and clicks change the plane). Accept the sketch and reload the page.
