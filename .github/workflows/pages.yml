@@ -1,9 +1,11 @@
-# Publishes libraries/ (the explorer pages and their data) to GitHub Pages on every push to main.
+# Builds the site (site/: blog, pages) plus the library explorers (libraries/) and publishes it to
+# GitHub Pages on every push to main. configure-pages supplies the origin and base path, so the same
+# build serves jgeating.github.io/humble-bots/ and, once set in Settings → Pages, the custom domain.
 name: pages
 on:
   push:
     branches: [main]
-    paths: ["libraries/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "libraries/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,9 +22,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+        env:
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: libraries
+          path: site/dist
       - id: deployment
         uses: actions/deploy-pages@v4

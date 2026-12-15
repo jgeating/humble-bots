@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { categories } from '../../posts';
+import { url } from '../../site';
+const cats = await categories();
+---
+<Base title="Categories">
+  <h1>Categories</h1>
+  {cats.map(([name, items]) => (
+    <section>
+      <h2 id={name}><a href={url(`categories/${name}/`)}>{name}</a> <span class="muted">({items.length})</span></h2>
+      <PostList items={items} />
+    </section>
+  ))}
+</Base>

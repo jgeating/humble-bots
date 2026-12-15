@@ -1,0 +1,13 @@
+---
+import { url } from '../site';
+import { short } from '../posts';
+const { items } = Astro.props;
+---
+<ul class="posts">
+  {items.map((p: any) => (
+    <li>
+      <time datetime={p.data.date.toISOString()}>{short(p.data.date)}</time>
+      <span><a href={url(`blog/${p.id}/`)}>{p.data.title}</a>{p.data.draft && <span class="draft">draft</span>}</span>
+    </li>
+  ))}
+</ul>
