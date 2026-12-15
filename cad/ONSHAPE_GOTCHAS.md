@@ -186,3 +186,11 @@ Traps on the way:
 - **Thin-walled revolved parts:** a solid revolve, then Shell (faces to remove: the open face and the bore face), then a second revolve with Add and Merge scope for any flange thinner than the wall, is far fewer clicks than drawing inner offset lines.
 - **Extrude › Remove flips the default direction** to into the part; check the arrow.
 - **Clicking inside the sketch dialog can activate its Sketch plane field** (the view turns orange and clicks change the plane). Accept the sketch and reload the page.
+- **A Hole started on the output connector (z = 0, normal pointing out of the actuator) drills outward** and cuts nothing. Use the flip button next to Termination.
+- **Fastest simple revolved part:** duplicate a finished tab whose sketch is one rectangle, delete the extra features, then double-click each dimension and type the new value (the value is preselected; Return applies it). Change the dimensions in an order that never makes the rectangle cross itself.
+- **Rectangles dimensioned to the origin keep their width:** setting one side moves the whole rectangle until the second side is set. Draw extra rectangles snapped to existing corners and lines to save dimensions.
+- **Revolve › New with several touching regions makes one part per region.** Unite them with Boolean › Union. Regions that only touch at a corner stay separate.
+- **A 0.2 mm wide region could not be picked at the usual zoom.** Make thin steps part of a larger region or skip them.
+- **Assembly › Insert from the current document places each Part Studio at the origin** with no placement click. For parts built in one skeleton frame, insert them all, select all instances, right-click › Fix.
+- **View cube curved arrows turn the view 15° per click** (six clicks for 90°).
+- **The right-hand panel icons toggle side panels** (for example Configurations). A stray click there opens a panel that shifts the view; click the same icon again.
