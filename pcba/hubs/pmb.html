@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penny PMB: review hub snapshot</title>
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<main>
+ <p class="crumb"><a href="../index.html#board-pmb">← How we make PCBAs</a></p>
+ <h1>Penny PMB, rev A: review hub</h1>
+ <p class="lede">Power board for Penny: 12S–14S battery in, two-stage precharge, 80 A out to eight motor drives, 140 W regen clamp. Snapshot of its review folder, 27 Oct 2026.</p>
+ <div class="verdict"><b>Verdict: do not fabricate.</b> 7 blockers · 10 majors · 11 minors, from two blind reviewers who worked from the netlist and datasheets before seeing the designer's spec. Every blocker was re-checked against the netlist.</div>
+
+ <div class="grid">
+  <figure><img src="../img/pmb-iso.jpg" alt="3D render of the PMB"><figcaption>The board as designed.</figcaption></figure>
+  <figure><img src="../img/pmb-overlay.jpg" alt="Copper layers overlaid"><figcaption>All copper layers overlaid.</figcaption></figure>
+ </div>
+
+ <h2>The seven blockers</h2>
+ <ol class="find">
+  <li><b>The master switch and the e-stop cannot remove power.</b> A comparator's hysteresis resistor back-feeds the enable net to 4.2 V when the switch opens, so the FETs stay on.</li>
+  <li><b>All ten output connectors are wired with reversed polarity.</b> KiCad's XT footprints put negative on pad 1; the outputs put the bus there.</li>
+  <li><b>The main switch cannot close on a 12S pack below about 48 V.</b> The hot-swap turn-on threshold works out at 48.3 V (pin bias current included); a 12S pack runs 36–50.4 V.</li>
+  <li><b>The braking resistors run at 9–12× their rated power</b> and about 3× their rated voltage.</li>
+  <li><b>The precharge path has no timeout.</b> A shorted output puts 254–346 W into the precharge resistors indefinitely.</li>
+  <li><b>The 12S/14S jumper works backwards</b>, and following the spec overloads the braking resistors.</li>
+  <li><b>Most LCSC part numbers point to the wrong part.</b></li>
+ </ol>
+ <p class="mute">Each became a rule: nodal checks of safety nets in every switch state, polarity parsed from the footprint file, √(P·R) voltage limits on power resistors, a one-shot precharge, and part numbers only from JLC's API.</p>
+
+ <h2>Copper simulation (padne)</h2>
+ <div class="grid">
+  <figure><img src="../img/pmb-padne-in2.jpg" alt="Current density on the inner bus plane"><figcaption>Current density on the inner bus plane at a 42 A load. Yellow is densest: where the copper will run hottest.</figcaption></figure>
+  <figure><img src="../img/pmb-volt-in2.jpg" alt="Voltage on the inner bus plane"><figcaption>Voltage across the same plane: the drop from input to each output.</figcaption></figure>
+ </div>
+
+ <h2>Layers and sides</h2>
+ <div class="grid three">
+  <figure><img src="../img/pmb-top.jpg" alt="Top render"><figcaption>Top.</figcaption></figure>
+  <figure><img src="../img/pmb-l3.jpg" alt="Inner high-current layer"><figcaption>Inner layer 2: high-current bus zones.</figcaption></figure>
+  <figure><img src="../img/pmb-bottom.jpg" alt="Bottom render"><figcaption>Bottom.</figcaption></figure>
+ </div>
+ <p class="mute">The board was stopped here and never ordered.</p>
+</main>
+</body>
+</html>
