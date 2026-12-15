@@ -90,6 +90,8 @@ def close_mine():
         mine.add(arch.id)
     closed = []
     for d in list(app().documents):
+        if not d.isValid:
+            continue
         df = d.dataFile
         if df is not None and df.parentFolder.id in mine:
             closed.append(d.name)

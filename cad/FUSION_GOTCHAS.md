@@ -29,6 +29,9 @@ Traps found while scripting Autodesk Fusion through its API: the local Fusion MC
 - **`DeriveFeatures.createInput(sourceDesign)`** takes a Design, not a DataFile. `sourceEntities` needs assembly-context proxies (a native body fails with "invalid argument"). `setSourceEntities(entities, excluded)` needs both arguments.
 - **Derived sketch geometry arrives unconstrained.** Set curves and points `isFixed`. Updates from the source still flow.
 - **`documentReference.version` jumps as soon as the source saves**, even though the geometry is still old. Trust `isOutOfDate`.
+- **A joint on a sketch point takes the sketch plane's axes**, not the model's. Put a construction point on the sketch point (`setByPoint`) and join to that to get model axes.
+- **References follow the file, not its name.** Renaming and moving a document into `archived/` leaves every assembly that inserted it still pointing at it. Rebuild or replace the reference.
+- **Through the API, Get Latest can silently do nothing.** A part whose Derive was made by script showed 0 `documentReferences`, and the Derive's `documentReference` threw "InternalValidationError : doc". `updateAllReferences()` returned True, but the geometry stayed old. (2707.1.23; the UI button was not tried.)
 - **Anything placed by number stays put.** A frame marker or a component placed by transform does not follow a later sketch edit, even though Derive and Get Latest pass the sketch itself through. Attach it to the sketch geometry (constraints, or a joint to a sketch point).
 - **`documentReferences` can be empty until the design computes**: read them after `computeAll()`.
 - **Order matters.** Derive reads the saved source: save the source, Get Latest in the consumer, then save the consumer. Saving a top level saves every part whose Derive updated.

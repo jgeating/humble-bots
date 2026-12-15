@@ -144,7 +144,13 @@ def derive_link_skeleton(root, lid):
         sdes = adsk.fusion.Design.cast(src.products.itemByProductType("DesignProductType"))
         sroot = sdes.rootComponent
         ents = [sroot.sketches.item(i) for i in range(sroot.sketches.count)]
-        ents += [sroot.occurrences.item(i) for i in range(sroot.occurrences.count)]   # occurrences; components are refused
+        if FLAT:   # the holders' sketches and planes as proxies: they land in the part's root and keep updating
+            for i in range(sroot.occurrences.count):
+                o = sroot.occurrences.item(i)
+                ents += [s.createForAssemblyContext(o) for s in o.component.sketches]
+                ents += [pl.createForAssemblyContext(o) for pl in o.component.constructionPlanes]
+        else:      # the holder occurrences: their placement is copied once and then FREEZES (2026-12-15 test)
+            ents += [sroot.occurrences.item(i) for i in range(sroot.occurrences.count)]
         di = root.features.deriveFeatures.createInput(sdes)
         di.sourceEntities = ents
         f = root.features.deriveFeatures.add(di)
@@ -175,6 +181,21 @@ PLATES = {
             "centres": [(("iface", "J3 output (ACT40)", "Output interface"), 52), (("triad", "F_J4"), 44)],
             "holes": [("J3 output (ACT40)", "Output interface")]}],
 }
+
+
+FLAT = True
+
+
+def find_iface(root, holder, kind, name):
+    """(entity, occurrence or None): a holder's sketch or plane, inside the holder, or flat in root after a FLAT derive.
+    Flat names: Fusion keeps the source names; with two holders of the same kind the first one wins."""
+    try:
+        o = occ_named(root, holder)
+        coll = o.component.sketches if kind == "sketch" else o.component.constructionPlanes
+        return next(e for e in coll if e.name.startswith(name)), o
+    except (KeyError, StopIteration):
+        coll = root.sketches if kind == "sketch" else root.constructionPlanes
+        return next(e for e in coll if e.name.startswith(name)), None
 
 
 def occ_named(root, prefix):
@@ -210,17 +231,15 @@ def tangent_pair(sk, a, b):
 
 
 def plate(root, lid, k, spec, body=None):
-    hocc = occ_named(root, spec["plane"][0])
-    pl = next(p for p in hocc.component.constructionPlanes if p.name.startswith(spec["plane"][1]))
-    sk = root.sketches.add(proxy(pl, hocc))
+    pl, hocc = find_iface(root, spec["plane"][0], "plane", spec["plane"][1])
+    sk = root.sketches.add(proxy(pl, hocc) if hocc else pl)
     sk.name = f"{lid} plate {k + 1}"
     circles, prev = [], None
     for (kind, *ref), dia in spec["centres"]:
         if kind == "iface":
-            o = occ_named(root, ref[0])
-            src = next(s for s in o.component.sketches if s.name.startswith(ref[1]))
+            src, o = find_iface(root, ref[0], "sketch", ref[1])
             big = max((c for c in src.sketchCurves.sketchCircles if not c.isConstruction), key=lambda c: c.radius)
-            pc = sk.project(proxy(big, o)).item(0)
+            pc = sk.project(proxy(big, o) if o else big).item(0)
             pc.isConstruction = True
             centre = pc.centerSketchPoint
         elif kind == "triad":
@@ -251,11 +270,10 @@ def plate(root, lid, k, spec, body=None):
     for a, b in zip(circles, circles[1:]):
         tangent_pair(sk, a, b)
     for hname, sname in spec["holes"]:
-        o = occ_named(root, hname)
-        src = next(s for s in o.component.sketches if s.name.startswith(sname))
+        src, o = find_iface(root, hname, "sketch", sname)
         for c in src.sketchCurves.sketchCircles:
             if not c.isConstruction and c.radius * 2 * CM < 5:
-                sk.project(proxy(c, o))
+                sk.project(proxy(c, o) if o else c)
     profs = adsk.core.ObjectCollection.create()
     for p in sk.profiles:
         if p.areaProperties().area > 0.5:

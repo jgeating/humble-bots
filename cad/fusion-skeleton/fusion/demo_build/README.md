@@ -34,3 +34,27 @@ Changed the upper-arm length `L2_x` from 300 to 350 mm in the `L2 upper arm Skel
 - Place the actuator holders and the links with rigid joints to those points, instead of fixed transforms.
 
 The skeleton is left at 350 mm, so it now differs from `arm3_coincident.yaml`: a first case for pulling a Fusion edit back into the robot file.
+
+## Fix and rerun (2026-12-15)
+
+`fx_joints.py`:
+- The J3 holder in the L2 skeleton now carries its frame markers and a joint origin, and a rigid joint ties it to a construction point on the layout line's end.
+- The elbow actuator (in L2 Asm) and the forearm (in Arm Asm) are placed by rigid joints to that holder.
+- The L2 part now derives the holders' sketches and planes directly (as proxies) instead of the holder components.
+
+| Step | Result |
+|---|---|
+| Joint placement reproduces the original build | yes: every body matched the first build to 0.1 mm |
+| Skeleton edit 300 → 350 → 300 moves the J3 holder and its frames | **yes**, both ways |
+| A part derived after the edit picks it up | yes: built at 350, the plate grew from 240 to 274 cm³ |
+| An existing part follows a later skeleton edit (Get Latest through the API) | **no**: nothing in the part updated, not even the layout line that updated in the first test |
+
+What the stuck part shows:
+- `documentReferences.count` is 0.
+- The Derive feature's `documentReference` throws "InternalValidationError : doc".
+- `updateAllReferences()` returns True but changes nothing, even after waiting 40 s and reopening the part.
+- The file data says the part references the newest skeleton version, yet its geometry is the old one.
+
+Open: does the **Get Latest button in the Fusion UI** update it? If yes, this is an API gap and the agent needs another route. If no, the Derive itself is broken.
+
+Also found: **archiving by renaming and moving does not cut references.** A reference follows the file, not its name. L2 Asm and Arm Asm still point at the archived L2 part `L2 upper arm (try 8)`, so they need rebuilding once the part question is settled.
