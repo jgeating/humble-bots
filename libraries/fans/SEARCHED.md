@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-32 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+33 drops · 6 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -13,6 +13,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-tw-jp | searched | 14 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 4230 | 23 | 7058 | no |
 | makers-west | searched | 15 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 2615 | 26 | 6190 | yes |
 | makers-cn | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 737 | 7 | 1929 | no |
+| fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -155,4 +156,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (2): Wonsmart English site sitemap, all product pages · Wonsmart Chinese site download centre
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_xinruilian_20261215b**: 284 pages, 849 new records, saturated yes. Xinruilian (X-Fan) whole public DC range: 849 rows (702 axial 20-190 mm incl. 2 external-rotor fans, 147 blowers), 834 with L1 (15 frameless RD9025 rows lack airflow). 83 rows carry a P-Q curve read from the vector chart in the datasheet. Rows whose printed model name repeats across voltages get the voltage appended to the name.
   Queries (3): x-fan.com sitemap + product listings, DC fan / DC blower / external DC · x-fan.com renderItemTable data request, all items · x-fan.com series datasheet PDFs
+
+### fans-delta-pq (searched)
+
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-delta-pq_20261215b**: 0 pages, 0 new records, saturated no. Delta P-Q curves traced from chart images; only curves passing the 5% free-air end gate
+  Queries (1): delta catalogue P-Q charts (raster trace)
 
