@@ -1,0 +1,9 @@
+---
+// Sub-pages of a page, as tabs across the top. The default way a page splits into parts.
+const { tabs = [] } = Astro.props as { tabs: { href: string; title: string; on: boolean }[] };
+---
+{tabs.length > 1 && (
+  <nav class="tabs" aria-label="Page sections">
+    {tabs.map((t) => <a href={t.href} class={t.on ? 'on' : undefined} aria-current={t.on ? 'page' : undefined}>{t.title}</a>)}
+  </nav>
+)}

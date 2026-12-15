@@ -1,0 +1,41 @@
+---
+// The site's one navigation: sections, each expandable to its pages. Collapses to an icon rail on
+// desktop and becomes a slide-in drawer on phones (behaviour in Shell.astro's script).
+import Icon from './Icon.astro';
+import { SECTIONS, SITE_TITLE, REPO, url, pageUrl } from '../nav';
+import { posts } from '../lib/posts';
+
+const { section = '', page = '' } = Astro.props;
+const recent = (await posts()).slice(0, 3);
+const kids = (slug: string) =>
+  slug === 'blog'
+    ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
+       ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
+    : SECTIONS.find((s) => s.slug === slug)!.pages.map((p) => ({ href: pageUrl(slug, p.slug), title: p.title, on: section === slug && page === p.slug }));
+---
+<aside class="sidebar" id="sidebar" aria-label="Site">
+  <div class="sb-head">
+    <a class="brand" href={url('/')} title={SITE_TITLE}><img src={url('mark.svg')} alt="" width="26" height="26" /><span class="label">{SITE_TITLE}</span></a>
+    <button class="icon-btn rail-btn" data-rail-toggle aria-label="Collapse sidebar" title="Collapse sidebar"><Icon name="rail" /></button>
+  </div>
+  <nav class="sb-nav">
+    <ul>
+      {SECTIONS.map((s) => (
+        <li class="sec" data-sec={s.slug} data-open={s.slug === section ? '' : undefined}>
+          <div class={`sec-row${s.slug === section ? ' on' : ''}`}>
+            <a class="sec-link" href={url(s.slug + '/')} title={s.title}><Icon name={s.icon} /><span class="label">{s.title}</span></a>
+            <button class="chev" data-sec-toggle aria-label={`Show ${s.title} pages`} aria-expanded={s.slug === section ? 'true' : 'false'} aria-controls={`kids-${s.slug}`}><Icon name="chevron" size={14} /></button>
+          </div>
+          <ul class="kids" id={`kids-${s.slug}`}>
+            {kids(s.slug).map((k) => <li><a href={k.href} class={k.on ? 'on' : undefined} aria-current={k.on ? 'page' : undefined}>{k.title}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="sb-foot">
+    <button class="icon-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"><Icon name="theme" /></button>
+    <a class="foot-link label" href={REPO}>GitHub</a>
+    <a class="foot-link label" href={url('rss.xml')}>RSS</a>
+  </div>
+</aside>

@@ -1,0 +1,92 @@
+---
+// Every page: sidebar, then a page head (where you are, title, tabs) and the content.
+// embed = the content is a full-height app (library explorer, interactive figure) in a frame.
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import Tabs from '../components/Tabs.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_TITLE, SITE_DESCRIPTION, SECTIONS, url } from '../nav';
+
+interface Props {
+  title?: string; description?: string; section?: string; page?: string; heading?: string;
+  crumb?: { href: string; title: string }[]; tabs?: { href: string; title: string; on: boolean }[]; embed?: string;
+}
+const { title, description = SITE_DESCRIPTION, section, page, heading, crumb = [], tabs = [], embed } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const sec = SECTIONS.find((s) => s.slug === section);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script is:inline src={url('theme.js')}></script>
+  <script is:inline>try { if (localStorage.getItem('hb-rail') === '1') document.documentElement.dataset.rail = ''; } catch {}</script>
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+</head>
+<body class={embed ? 'is-embed' : undefined}>
+  <header class="topbar">
+    <button class="icon-btn" data-drawer-open aria-label="Open menu" aria-controls="sidebar"><Icon name="menu" /></button>
+    <a class="brand" href={url('/')}><img src={url('mark.svg')} alt="" width="24" height="24" /><span>{sec ? sec.title : SITE_TITLE}</span></a>
+    <button class="icon-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode"><Icon name="theme" /></button>
+  </header>
+  <div class="scrim" data-drawer-close></div>
+  <Sidebar section={section} page={page} />
+  <main class="main">
+    {(heading || tabs.length > 1) && (
+      <div class="page-head">
+        {crumb.length > 0 && <p class="crumb">{crumb.map((c, i) => <>{i > 0 && <span class="sep">/</span>}<a href={c.href}>{c.title}</a></>)}</p>}
+        {heading && <h1>{heading}</h1>}
+        <Tabs tabs={tabs} />
+      </div>
+    )}
+    {embed
+      ? <iframe class="embed" src={embed} title={heading ?? title} loading="eager"></iframe>
+      : <div class="content"><slot /></div>}
+  </main>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement, KEY = 'hb-open';
+      const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+      const put = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+      // sections the reader opened or closed before keep that state; the current one starts open
+      const saved = get();
+      document.querySelectorAll('.sec').forEach((li) => {
+        const s = li.dataset.sec, btn = li.querySelector('[data-sec-toggle]');
+        const set = (open) => { li.toggleAttribute('data-open', open); btn.setAttribute('aria-expanded', String(open)); };
+        if (s in saved && !li.querySelector('.sec-row.on')) set(saved[s]);
+        btn.addEventListener('click', () => {
+          if (root.hasAttribute('data-rail') && !root.hasAttribute('data-drawer')) { location.href = li.querySelector('.sec-link').href; return; }
+          const open = !li.hasAttribute('data-open'); set(open); const o = get(); o[s] = open; put(o);
+        });
+      });
+      document.querySelector('[data-rail-toggle]').addEventListener('click', () => {
+        const on = !root.hasAttribute('data-rail'); root.toggleAttribute('data-rail', on);
+        try { localStorage.setItem('hb-rail', on ? '1' : '0'); } catch {}
+      });
+      const drawer = (open) => { root.toggleAttribute('data-drawer', open); if (open) document.querySelector('.sb-nav a')?.focus(); };
+      document.querySelector('[data-drawer-open]').addEventListener('click', () => drawer(true));
+      document.querySelector('[data-drawer-close]').addEventListener('click', () => drawer(false));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && drawer(false));
+      // keep the active tab in view on narrow screens
+      document.querySelector('.tabs a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      // ```mermaid blocks become diagrams, loaded only on pages that have them
+      const m = document.querySelectorAll('pre > code.language-mermaid');
+      if (m.length) import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(({ default: mermaid }) => {
+        const dark = (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+        mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+        m.forEach((c) => { const d = document.createElement('div'); d.className = 'mermaid'; d.textContent = c.textContent; c.parentElement.replaceWith(d); });
+        mermaid.run({ querySelector: '.mermaid' });
+      });
+    })();
+  </script>
+</body>
+</html>

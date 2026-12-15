@@ -1,0 +1,13 @@
+---
+// Landing page of a section (not Blog, which has its own): its pages as cards.
+import Shell from '../../layouts/Shell.astro';
+import { SECTIONS, pageUrl } from '../../nav';
+export function getStaticPaths() { return SECTIONS.filter((s) => s.slug !== 'blog').map((s) => ({ params: { section: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+---
+<Shell title={s.title} section={s.slug} heading={s.title}>
+  <p class="lede">{s.blurb}</p>
+  <ul class="cards">
+    {s.pages.map((p) => <li><a class="card" href={pageUrl(s.slug, p.slug)}><span class="t">{p.title}</span><span class="d">{p.blurb}</span></a></li>)}
+  </ul>
+</Shell>

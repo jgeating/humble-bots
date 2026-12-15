@@ -23,8 +23,9 @@
   sys.addEventListener('change', apply);
   window.addEventListener('storage', (e) => e.key === KEY && apply()); // other tabs
   document.addEventListener('DOMContentLoaded', () => {
-    // Pages without their own button (the library explorers) get a small floating one.
-    if (!document.querySelector('[data-theme-toggle]')) {
+    // Pages without their own button (the library explorers) get a small floating one, unless the
+    // page is framed inside the site, whose sidebar already has the switch.
+    if (!document.querySelector('[data-theme-toggle]') && window.top === window.self) {
       const b = document.createElement('button');
       b.className = 'hb-theme-float'; b.setAttribute('data-theme-toggle', ''); b.setAttribute('aria-label', 'Toggle dark mode');
       b.innerHTML = ICON; b.onclick = window.toggleTheme;
