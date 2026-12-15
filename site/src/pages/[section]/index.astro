@@ -1,6 +1,6 @@
 ---
 // Landing page of a section (not Blog, which has its own): its pages as cards.
-import Shell from '../../layouts/Shell.astro';
+import Shell from '../../layouts/Page.astro';
 import { SECTIONS, pageUrl } from '../../nav';
 export function getStaticPaths() { return SECTIONS.filter((s) => s.slug !== 'blog').map((s) => ({ params: { section: s.slug }, props: { s } })); }
 const { s } = Astro.props;
