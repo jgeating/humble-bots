@@ -68,7 +68,7 @@ export function mountApp(host, o = {}) {
   const note = el('div', { class: 'cv-banner', hidden: true, role: 'status' });
   view.append(msg, rim, triad, overlay, mlabel, panel, note, errBox);
 
-  const v = createViewer(view, { wheel: o.wheel, edges: o.edges, rim: ui === 'full', hover: interactive && o.hover !== false });
+  const v = createViewer(view, { wheel: o.wheel, edges: o.edges, tangent: o.tangent, rim: ui === 'full', hover: interactive && o.hover !== false });
   let index = null, entry = null, doc = null, prevDoc = null, changes = false, measuring = false, loadSeq = 0, title = o.title || '';
   const mpts = [], docs = new Map(), B = {};
 
@@ -140,7 +140,7 @@ export function mountApp(host, o = {}) {
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
-  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cPhoto, cOrtho, cChg, secFace, mSec, mDisp;
+  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp;
   if (ui === 'full') {
     bar.append(menu('View', 'Standard views, fit, projection', '', (p) => {
       for (const [n, t, k] of VIEWS) p.append(item(n, k, () => { closeMenus(); v.section(null); v.view(t); }));
@@ -159,10 +159,10 @@ export function mountApp(host, o = {}) {
         secFace, presetsBox);
     }));
     bar.append(mDisp = menu('Display', 'Edges, photo rendering, explode', '', (p) => {
-      cEdges = check('Edges', 'E', () => v.setEdges(!v.state.edges)); cPhoto = check('Photo rendering', 'G', () => v.setPhoto(!v.state.photo));
+      cEdges = check('Edges', 'E', () => v.setEdges(!v.state.edges)); cTan = check('Tangent edges', '', () => v.setTangent(!v.state.tangent)); cTan.dataset.tip = 'Where faces meet smoothly, such as the ends of a fillet. Off by default, as in Onshape'; cPhoto = check('Photo rendering', 'G', () => v.setPhoto(!v.state.photo));
       explode = el('input', { type: 'range', min: 0, max: 1, step: 0.01, value: 0, 'aria-label': 'Explode', oninput: () => v.setExplode(+explode.value) }); explodeOut = el('output', { text: '0%' });
       cChg = check('Show changes', 'C', () => toggleChanges()); cChg.hidden = true;
-      p.append(cEdges, cPhoto, cChg, el('label', { class: 'cv-sl', 'data-tip': 'Move the parts apart' }, 'Explode ', explode, explodeOut));
+      p.append(cEdges, cTan, cPhoto, cChg, el('label', { class: 'cv-sl', 'data-tip': 'Move the parts apart' }, 'Explode ', explode, explodeOut));
     }));
     B.measure = btn('Measure', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { 'data-key': 'M', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
     B.shot = btn('Snapshot', 'A picture of this view to sketch on: light shading, inked outlines, to scale in parallel views', { 'data-key': 'K', 'aria-pressed': 'false', onclick: () => toggleShot() });
@@ -422,7 +422,7 @@ export function mountApp(host, o = {}) {
     const S = v.state;
     press(B.sec, S.axis !== 'off');
     const ck = (b, on) => b && b.setAttribute('aria-checked', String(!!on));
-    ck(cOrtho, S.ortho); ck(cEdges, S.edges); ck(cPhoto, S.photo); ck(cChg, changes);
+    ck(cOrtho, S.ortho); ck(cEdges, S.edges); ck(cTan, S.tangent); if (cTan) cTan.disabled = !S.edges; ck(cPhoto, S.photo); ck(cChg, changes);
     if (explode) { explode.value = S.explode; explodeOut.textContent = Math.round(S.explode * 100) + '%'; }
     if (secAxis) for (const b of secAxis.children) { const a = b.dataset.ax, on = a === S.axis || (a === 'off' && S.axis === 'off'); press(b, on); if (a !== 'off') b.textContent = (on && S.flip ? '−' : '') + a.toUpperCase(); }
     if (presetsBox) for (const b of presetsBox.children) b.classList.toggle('on', +b.dataset.i === S.preset);
@@ -618,7 +618,7 @@ export function mountApp(host, o = {}) {
   window.addEventListener('message', async (e) => {
     if (e.source !== window.parent || !e.data || !e.data.cadview) return;
     const c = e.data.cadview, reply = (r) => e.source.postMessage({ cadview: { id: c.id, result: r } }, e.origin === 'null' ? '*' : e.origin);
-    const allowed = { view: (n) => applyView(n), section: (s) => v.section(s), explode: (f) => v.setExplode(f), edges: (b) => v.setEdges(b), photo: (b) => v.setPhoto(b),
+    const allowed = { view: (n) => applyView(n), section: (s) => v.section(s), explode: (f) => v.setExplode(f), edges: (b) => v.setEdges(b), tangent: (b) => v.setTangent(b), photo: (b) => v.setPhoto(b),
       ortho: (b) => v.setOrtho(b), only: (n) => { v.only(n); sync(); }, showAll, select: (n) => v.select(n), getState: () => v.getState(), setState: (s) => v.setState(s),
       selection: () => v.selection, measure: () => measureNow().rows,
       snapshot: async (opt) => { const s = await snapshot(v, opt || {}); return { width: s.width, height: s.height, pxPerUnit: s.pxPerUnit, png: await s.blob.arrayBuffer(), ids: s.ids && s.ids.buffer }; } };

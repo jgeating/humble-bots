@@ -163,7 +163,7 @@ export function createViewer(host, opts = {}) {
   const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
   const S = {           // everything a view link or a reset needs
-    edges: opts.edges !== false, photo: false, ortho: false, explode: 0,
+    edges: opts.edges !== false, tangent: opts.tangent === true, photo: false, ortho: false, explode: 0,
     axis: 'off', normal: new V3(1, 0, 0), at: 0, flip: false, preset: -1,
   };
   const cam = { target: new V3(), dist: 100, q: new THREE.Quaternion(), R: 50 };
@@ -346,7 +346,7 @@ export function createViewer(host, opts = {}) {
     const cutting = S.axis !== 'off';
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.position.copy(it.off); it.holder.visible = it.on;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
       it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on;
     }
     if (sel.some((r) => !items[r.k]?.on) || (hov && !items[hov.k]?.on)) { sel = sel.filter((r) => items[r.k]?.on); if (hov && !items[hov.k]?.on) hov = null; drawMarks(); emit('selection', sel); }
@@ -445,14 +445,15 @@ export function createViewer(host, opts = {}) {
     const scr = (i, out) => { q3.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(M4); out[0] = (q3.x + 1) / 2 * r.width; out[1] = (1 - q3.y) / 2 * r.height; return q3.z <= 1; };
     const seen = (i) => { q4.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(W); return q4.distanceTo(ray.ray.origin) <= far && clip.distanceToPoint(q4) >= -1e-6; };
     let best = { d: 5, s: -1, end: null }; const A = [0, 0], B = [0, 0];
+    const lim = S.tangent ? seg.length : (m.edges || m.crease || seg).length;      // hidden tangent edges are not picked, as in Onshape
     if (m.edgeInfo) {
       // ends of edges first: corners
       for (const e of m.edgeInfo) for (const i of [e.t0 * 6, (e.t0 + e.n) * 6 - 3]) {
-        if (!scr(i, A)) continue; const d = Math.hypot(A[0] - sx, A[1] - sy);
+        if (i >= lim || !scr(i, A)) continue; const d = Math.hypot(A[0] - sx, A[1] - sy);
         if (d < 7 && (!best.end || d < best.dEnd) && seen(i)) { q4.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(W); best.end = q4.toArray().map((v) => +v.toFixed(5)); best.dEnd = d; }
       }
       if (best.end) return { k: it.k, kind: 'point', p: best.end };
-      for (let i = 0; i < seg.length; i += 6) {
+      for (let i = 0; i < lim; i += 6) {
         if (!scr(i, A) || !scr(i + 3, B)) continue;
         const ux = B[0] - A[0], uy = B[1] - A[1], l2 = ux * ux + uy * uy, t = l2 ? Math.max(0, Math.min(1, ((sx - A[0]) * ux + (sy - A[1]) * uy) / l2)) : 0;
         const d = Math.hypot(A[0] + t * ux - sx, A[1] + t * uy - sy);
@@ -643,14 +644,14 @@ export function createViewer(host, opts = {}) {
   // ---- view state, for links and resets
   const r4 = (x) => +x.toFixed(4);
   function getState() {
-    return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, ph: S.photo ? 1 : 0,
+    return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
       x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
       hide: items.filter((it) => !it.on).map((it) => it.k) };
   }
   function setState(s) {
     if (!s) return;
     if (s.q) cam.q.fromArray(s.q).normalize(); if (s.t) cam.target.fromArray(s.t); if (s.d) cam.dist = s.d;
-    if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.x !== undefined) S.explode = s.x;
+    if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.te !== undefined) S.tangent = !!s.te; if (s.x !== undefined) S.explode = s.x;
     if (s.hide) { const h = new Set(s.hide); for (const it of items) it.on = !h.has(it.k); }
     if (s.s) { S.normal.fromArray(s.s.n); S.axis = 'n'; S.at = s.s.at; S.flip = !!s.s.f; S.preset = s.s.p ?? -1; } else if (s.s === null) S.axis = 'off';
     if (s.ph !== undefined && !!s.ph !== S.photo) setPhoto(!!s.ph);
@@ -664,6 +665,7 @@ export function createViewer(host, opts = {}) {
     view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place,
     setExplode(f) { S.explode = +f || 0; apply(); },
     setEdges(on) { S.edges = !!on; apply(); },
+    setTangent(on) { S.tangent = !!on; apply(); },
     setPhoto,
     setOrtho(on) { S.ortho = !!on; place(); },
     setCut(at) { S.at = at; S.preset = -1; apply(); },

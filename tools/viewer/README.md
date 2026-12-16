@@ -53,7 +53,8 @@ What goes in: any build123d `Shape`. A `Compound` with children is an assembly: 
 `explode` ([dx, dy, dz] at full explode; otherwise parts move away from the middle), `mat` (steel, aluminium,
 brass, copper, plastic, rubber, pcb, glass: used by Photo), `hidden`, `tol` and `ang` (meshing). Identical parts
 (the same geometry at another place, such as screws) are meshed once. The real CAD edges are drawn, not mesh
-creases; tangent edges (fillet boundaries) are fainter.
+creases. Tangent edges (where faces meet smoothly, such as the ends of a fillet) are off by default, as in
+Onshape: Display → Tangent edges, or `tangent=1`, shows them faintly; hidden ones cannot be picked.
 
 ## In the viewer
 
@@ -180,7 +181,7 @@ index.html?src=model.cvz&ui=min         the view and three small buttons
 index.html?src=model.cvz&ui=none&view=preset-1
 ```
 
-Other options: `title`, `view` (as for snap, or `section-x`), `edges=0`, `model` (in an index), `wheel=ctrl`
+Other options: `title`, `view` (as for snap, or `section-x`), `edges=0`, `tangent=1`, `model` (in an index), `wheel=ctrl`
 (a plain wheel scrolls the page), `max-mb` (see Big models), `hover=0` (no highlighting under the pointer).
 Inside an article, without a frame:
 
@@ -193,7 +194,7 @@ Inside an article, without a frame:
 selecting and measuring work as on the full page) and leaves the wheel to the page.
 
 Framed, the parent page can drive it with `postMessage({cadview: {id, do, arg}})`: `view`, `section`, `explode`,
-`edges`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `selection`, `measure` (the rows the
+`edges`, `tangent`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `selection`, `measure` (the rows the
 panel shows), `snapshot` (answers with the PNG). The frame posts `{cadview: {event: 'load' | 'select' | 'selection', ...}}` back.
 
 From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadview.js'`. `createViewer(element)` is

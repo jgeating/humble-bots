@@ -20,7 +20,7 @@ class Mesh:
     pos: np.ndarray                    # (n, 3) float, world units
     tri: np.ndarray                    # (m, 3) int
     edges: np.ndarray | None = None    # (k, 2, 3) sharp CAD edges as segments
-    soft: np.ndarray | None = None     # (k, 2, 3) tangent edges (fillet boundaries), drawn faintly
+    soft: np.ndarray | None = None     # (k, 2, 3) tangent edges (fillet boundaries), hidden by default
     faces: list | None = None          # per CAD face, in triangle order: [triangles, type, area, ...] (FORMAT.md)
     edge_info: list | None = None      # per CAD edge, sharp then soft, in segment order: [segments, type, length, ...]
 

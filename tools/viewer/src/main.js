@@ -21,7 +21,7 @@ const flag = (v) => v !== null && v !== undefined && v !== '0' && v !== 'false';
 function options(get) {
   return {
     src: get('src'), ui: get('ui') || undefined, view: get('view') || undefined, title: get('title') || undefined, model: get('model') || undefined,
-    live: get('live') || undefined, edges: get('edges') === null ? undefined : flag(get('edges')), wheel: get('wheel') || undefined,
+    live: get('live') || undefined, edges: get('edges') === null ? undefined : flag(get('edges')), tangent: flag(get('tangent')), wheel: get('wheel') || undefined,
     maxMB: get('max-mb') === null ? undefined : +get('max-mb'), hover: get('hover') === null ? undefined : flag(get('hover')),
     sketchpad: get('sketchpad') || undefined,
   };

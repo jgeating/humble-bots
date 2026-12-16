@@ -31,7 +31,7 @@ Meshes (shared by any number of parts):
 - `i`: triangles, uint16 ×3 when `w` is 2, else uint32 ×3. Counter-clockwise seen from outside.
 - `e`: optional CAD edges as segments, two quantized points each (uint16 ×6), same box. Without them the viewer
   draws creases sharper than 30°.
-- `s`: optional tangent edges (where two faces meet smoothly), drawn faintly.
+- `s`: optional tangent edges (where two faces meet smoothly), hidden by default, drawn faintly when shown.
 - `f`: optional CAD faces, for picking and measuring. The triangles are stored face by face; each entry is
   `[triangles, type, area, ...]`, so face *k* is the run of triangles after those of faces 0 … *k*−1. In the mesh's
   own coordinates (before `x`); normals point out of the material:
