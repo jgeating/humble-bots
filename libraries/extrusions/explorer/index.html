@@ -141,8 +141,9 @@ window.CFG = {
       d.querySelector(".x").onclick = () => d.close(); d.onclick = (e) => e.target === d && d.close(); d.showModal();
     }));
   }
-  Promise.all([fetch(CFG.data).then((r) => r.json()), TH || fetch("thumbs.json").then((r) => r.json()).then((t) => (TH = TH || t))])
-    .then(([d]) => { G.rows = d[CFG.rows] || []; draw(); }).catch(() => (el.innerHTML = '<p class="gbar">Could not load the profiles.</p>'));
+  // the chart code (scatter.js) has already downloaded the profiles and this page the pictures: wait for them, never fetch twice
+  const ready = setInterval(() => { if (typeof S !== "undefined" && S.rows.length && TH) { clearInterval(ready); G.rows = S.rows; draw(); } }, 60);
+  setTimeout(() => { if (!G.rows.length && typeof S !== "undefined" && S.rows.length) { clearInterval(ready); G.rows = S.rows; draw(); } }, 4000); // pictures missing: show the profiles anyway
   window.addEventListener("hashchange", show); show();
 })();
 </script>

@@ -16,7 +16,7 @@ workflow runs it before publishing: a new violation stops the deploy and the liv
 | **theme** | The page follows the site's light/dark switch (`<html data-theme>`). |
 | **outside** | Nothing loads from another host: no font or script CDNs. |
 | **private-link** | No links to claude.ai, the lab, localhost or a path on someone's computer. |
-| **budget** | At most 1,500 kB transferred before the page is usable. Ship the list small; load details and pictures on demand, pictures as image files. |
+| **budget** | Before the page is usable: at most 1,500 kB downloaded (text counted compressed, as the host sends it) and at most 8,000 kB of JSON to parse. The list file carries only what the chart, table and filters use; sources, notes, lineage and other per-record detail go in shards fetched when a record is opened. Pictures are never packed into the main data: `thumbs.json` is unpacked into image files by the site build. |
 | **load** | The "Loading…" veil clears within 15 s. |
 | **errors / requests** | No script errors, no failed requests. |
 | **overflow** | Nothing wider than the screen, desktop (1280) and phone (390). |

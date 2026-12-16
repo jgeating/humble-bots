@@ -10,6 +10,7 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '../dist');
@@ -19,7 +20,8 @@ const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 // what a page may load from outside the site, and where a public page may never link
 const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humble-bots.com'];
 const PRIVATE_LINK = /claude\.ai\/|lab\.humble-bots\.com|localhost|127\.0\.0\.1|^file:|\/Users\//i;
-const BUDGET_KB = { first: 1500, total: 6000 }; // transferred before the page is usable / in all
+const BUDGET_KB = { first: 1500, parse: 8000 }; // downloaded before the page is usable, as the host sends it (text compressed)
+const TEXT = /json|javascript|css|html|svg|xml|text\//; // what GitHub Pages gzips
 const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
 
 if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `npm run build` first.'); process.exit(2); }
@@ -27,12 +29,17 @@ if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `n
 // ── a static server for dist/ ───────────────────────────────────────────────
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.md': 'text/plain; charset=utf-8', '.csv': 'text/csv' };
+const weigh = new Map(); // file → { raw kB, kB as the host sends it }
+const sizeOf = (url) => { let p = join(dist, decodeURIComponent(new URL(url).pathname)); if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html'); return weigh.get(p) || { raw: 0, kb: 0 }; };
 const server = createServer((req, res) => {
   let p = join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(dist)) { res.writeHead(403).end(); return; }
   if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
   if (!existsSync(p)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
-  res.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' }).end(readFileSync(p));
+  const body = readFileSync(p), type = MIME[extname(p)] || 'application/octet-stream';
+  // sizes are measured here, not in the browser, which cannot hand back very large bodies
+  if (!weigh.has(p)) weigh.set(p, { raw: body.length / 1024, kb: (TEXT.test(type) ? gzipSync(body).length : body.length) / 1024 });
+  res.writeHead(200, { 'content-type': type, 'content-length': body.length }).end(body);
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -59,11 +66,10 @@ for (const path of pages) {
     let usableAt = null;
     pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     pg.on('pageerror', (e) => errors.push(e.message));
-    pg.on('response', async (r) => {
+    pg.on('response', (r) => {
       const u = new URL(r.url());
       if (u.protocol === 'data:' || u.protocol === 'blob:') return;
-      let kb = 0; try { kb = (await r.body()).length / 1024; } catch {}
-      reqs.push({ url: r.url(), host: u.host, status: r.status(), kb, late: usableAt !== null });
+      reqs.push({ url: r.url(), host: u.host, status: r.status(), ...(u.origin === origin ? sizeOf(r.url()) : { raw: 0, kb: 0 }), late: usableAt !== null });
     });
     await pg.goto(origin + path, { waitUntil: 'load' });
     const frameEl = await pg.$('iframe.embed');
@@ -83,9 +89,11 @@ for (const path of pages) {
       if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`);
       if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
     }
-    const first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0), total = reqs.reduce((s, r) => s + r.kb, 0);
-    const big = reqs.slice().sort((a, b) => b.kb - a.kb)[0];
-    if (view.name === 'desktop') sizes.push({ page: path, first_kb: Math.round(first), biggest: big ? `${big.url.replace(origin, '')} ${Math.round(big.kb)} kB` : '' });
+    const first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0);
+        const big = reqs.slice().sort((a, b) => b.kb - a.kb)[0];
+    if (view.name === 'desktop') sizes.push({ page: path, first_kb: Math.round(first), top: reqs.filter((r) => !r.late).sort((a, b) => b.kb - a.kb).slice(0, 4).map((r) => `${r.url.replace(origin, '').split('/').slice(-2).join('/')} ${Math.round(r.kb)}`).join(', '), biggest: big ? `${big.url.replace(origin, '')} ${Math.round(big.kb)} kB` : '' });
+    const data = reqs.filter((r) => !r.late && /\.json(\?|$)/.test(r.url)).reduce((n, r) => n + r.raw, 0);
+    if (data > BUDGET_KB.parse) flag(path, view.name, 'budget', `${Math.round(data)} kB of JSON to parse before the page is usable (limit ${BUDGET_KB.parse})`);
     if (first > BUDGET_KB.first) flag(path, view.name, 'budget', `${Math.round(first)} kB before the page is usable (limit ${BUDGET_KB.first}); biggest ${big.url.replace(origin, '')} ${Math.round(big.kb)} kB`);
 
     // R-shell: one sidebar; the site adds no tabs around a framed page
@@ -170,7 +178,7 @@ const fresh = [...uniq.entries()].filter(([k]) => !baseline.has(k)), old = [...u
 const gone = [...baseline].filter((k) => !uniq.has(k));
 const line = ([, v]) => `  [${v.rule}] ${v.page}  ${v.detail}  (${[...v.views].join(', ')})`;
 console.log(`\nqa: ${pages.length} pages × ${VIEWS.length} screens.`);
-console.log('\nPage weight before usable (desktop):'); for (const s of sizes.sort((a, b) => b.first_kb - a.first_kb).slice(0, 12)) console.log(`  ${String(s.first_kb).padStart(6)} kB  ${s.page}   biggest: ${s.biggest}`);
+console.log('\nPage weight before usable (desktop):'); for (const s of sizes.sort((a, b) => b.first_kb - a.first_kb).slice(0, 12)) console.log(`  ${String(s.first_kb).padStart(6)} kB  ${s.page}   ${s.top}`);
 if (old.length) { console.log(`\nKnown, to fix (${old.length}):`); old.forEach((e) => console.log(line(e))); }
 if (gone.length) console.log(`\nFixed since the baseline (${gone.length}); delete these lines from qa/baseline.json:\n  ${gone.join('\n  ')}`);
 writeFileSync(join(here, 'report.json'), JSON.stringify({ pages, sizes, violations: [...uniq.values()].map((v) => ({ ...v, views: [...v.views], known: baseline.has(key(v)) })) }, null, 1));
