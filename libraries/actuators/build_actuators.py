@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import records as rec, searchlog, privacy  # noqa: E402  (shared with the arms library)
+from common import records as rec, searchlog, progress, privacy, pipeline as pl  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
@@ -277,6 +277,9 @@ def build(check=False):
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
+    pl.attach_photos(HERE, acts)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
+    progress.attach("actuators", acts)  # per-record progress chain and blockers (owner 2026-12-16)
+    progress.attach("motors", motors)
     lin = lineage.attach(acts, drops)
     for r in acts:  # one country style for readers, as the motors: ISO codes ("Poland" -> "PL")
         for k in ("made_in", "country"):
@@ -294,7 +297,7 @@ def build(check=False):
                        "n": len(d.get("records", [])) or len(d.get("links", [])) + len(d.get("vendors", [])),
                        "author": d.get("author"), "date": d.get("date"),
                        "blocked": d.get("blocked", []), "leads": d.get("leads", [])} for d in drops],
-            "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
+            "progress": progress.summary(acts), "progress_motors": progress.summary(motors), "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
             "motor_source": "Gemini motor base v3.1 (2026-11-06), read as-is: T5, not re-verified by Claude"}
     os.makedirs(OUT, exist_ok=True)
     privacy.check(acts, "actuators")   # no email that names a person (public repo)

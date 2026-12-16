@@ -248,7 +248,7 @@ def build(check=False):
                       "Already ingested. Same vendor + name so a new record merges; fill every 'missing' field the maker publishes.",
                       extra=lambda r: {"sources": [x.get("url") for x in r["sources"][:4]]},
                       more_missing=lambda r: [] if r["joints"] else ["joints"])
-    pl.write(HERE, "arms", "arms", arms, meta, reg, lib="arms")
+    pl.write(HERE, "arms", "arms", arms, meta, reg, lib="arms", detail=("progress",))
     return pl.report(f"{len(arms)} arms from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in arms)} corroborated (T4); {meta['n_search_summary']} from search summaries only; "
                      f"actuator links {act}; {sum(any(f.startswith('implausible') for f in r['flags']) for r in arms)} with implausible flags",

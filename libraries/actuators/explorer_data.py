@@ -14,7 +14,7 @@ import shutil
 
 SHARD = 64
 DETAIL = ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
-          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond")
+          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos")
 UNUSED = ("field_src", "filled_by", "drops", "agree", "images")  # provenance the viewer never shows; in data/ only
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
