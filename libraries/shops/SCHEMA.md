@@ -82,7 +82,7 @@ Per machine in `shops.json` (`shops[].machines[]`), besides the drop fields `mod
 | `x_mm`, `y_mm`, `z_mm` | travels in mm as stated (inches x 25.4), else null |
 | `year`, `spindle_rpm`, `tonnage`, `laser_kw` | the drop's field, else only when the stated text says it outright (`tonnage` as the shop wrote it, US ton or tonne) |
 | `price_usd_low`, `price_usd_high` | estimated price of one machine, USD. Never a quote |
-| `price_basis` | `list price` (maker's price), `dealer`, `used market` (out-of-production makes: Fadal, Mori Seiki, Bridgeport, older Matsuura and Hardinge ...), `class estimate` |
+| `price_basis` | `list price` (maker's price), `dealer`, `used market` (out-of-production makes: Fadal, Mori Seiki, Bridgeport, older Matsuura and Hardinge ...), `published estimate` (a published estimate that names the model or series, e.g. machinetoolindex), `class estimate` (the type's range; no source names the model) |
 | `price_tier` | what matched: `model` (maker + model family), `maker` (maker + kind), `kind` (class range only) |
 | `price_quality` | `good` a published price for that model, `fair` a sibling model or dealer range, `rough` a class estimate (every `kind`-tier match is rough) |
 | `price_rule` | index into `meta.price_rules` (`why`: one sentence naming the number and where it came from; `src`: the page read) |
