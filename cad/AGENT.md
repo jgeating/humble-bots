@@ -79,6 +79,8 @@ Designs are private. They live in the owner's private project repository, never 
 | Mode | lockstep or autonomous, as the owner set it |
 | State | one line, plus a link to the stream's latest handoff or status file |
 
+It also keeps a private design journal, **`cad/journal/LOG.md`**: one short entry for each exchange with the owner that changes direction, sets a rule or teaches a lesson, quoting the owner's words and linking the evidence. Append your own entries at the end of the turn. A later reviewed pass condenses it for publication.
+
 The method, tools, reviewers and skills stay here in `humble-hustle/cad/`. Project rules, truths and decisions stay with the project.
 
 ## 7. Tools here
