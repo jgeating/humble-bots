@@ -92,3 +92,15 @@ window.fitTable = (t, box, o) => {
   if (wide) bar.querySelector("button").onclick = () => { t._fit.all = !t._fit.all; box.scrollLeft = 0; fitTable(t, box); };
   if (!box._fitw) { box._fitw = box.clientWidth; new ResizeObserver(() => { const x = box.clientWidth, n = box.querySelector("table"); if (x && x !== box._fitw) { box._fitw = x; if (n && n._fit) fitTable(n, box); } }).observe(box); }
 };
+
+// ---------- how far a record has got: r.progress = [{k, label, state, note, who?}] (owner 2026-12-16) ----------
+// A left-to-right chain of chips coloured by state, the note on hover; below it, what is still open and who can move it.
+window.progressHTML = (r) => {
+  const P = r && r.progress; if (!Array.isArray(P) || !P.length) return "";
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const W = { done: "done", part: "partly done", todo: "not tried yet", none: "searched, none published", blocked: "an agent cannot get it", human: "a person can unblock it" };
+  const who = { agent: "an agent", owner: "the owner" }, open = P.filter((s) => s.state !== "done");
+  return `<div class="prog"><h3>Progress</h3><ol class="pchain">${P.map((s) => `<li class="ps ps-${e(s.state)}" title="${e(s.label)}: ${e(W[s.state] || s.state)}. ${e(s.note)}"><span>${e(s.label)}</span></li>`).join("")}</ol>`
+    + (open.length ? `<details><summary>${open.length} step${open.length > 1 ? "s" : ""} still open</summary><ul class="popen">${open.map((s) => `<li><b class="ps-${e(s.state)}">${e(s.label)}</b> <span><i>${e(W[s.state] || s.state)}:</i> ${e(s.note)}${s.who ? ` <em>Next: ${who[s.who] || e(s.who)}.</em>` : ""}</span></li>`).join("")}</ul></details>` : `<p class="pdone">Every step is done.</p>`)
+    + `</div>`;
+};

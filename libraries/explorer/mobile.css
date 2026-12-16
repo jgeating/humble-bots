@@ -63,3 +63,14 @@ table.fitting, table.allcols { width: max-content !important; }
 .colbar { position: sticky; left: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 30px; box-sizing: border-box; padding: 3px 6px; color: var(--muted); font-size: 12px; }
 .colbar[hidden] { display: none; }
 .colbar button { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 2px 9px; min-height: 24px; cursor: pointer; white-space: nowrap; }
+/* progress chain (progressHTML in mobile.js): colours by state, the same in light and dark */
+.prog { margin: 10px 0 8px } .prog h3 { margin: 0 0 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+.pchain { display: flex; flex-wrap: wrap; gap: 3px; margin: 0 0 4px; padding: 0; list-style: none }
+.ps { position: relative; font-size: 11px; line-height: 1; padding: 5px 8px 5px 12px; border-radius: 3px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%, 6px 50%); cursor: help; white-space: nowrap }
+.ps:first-child { padding-left: 8px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%) }
+.ps-done { background: #0e7c74; color: #fff } .ps-part { background: #e3a21a; color: #1d1600 } .ps-todo { background: color-mix(in srgb, var(--muted) 22%, transparent); color: var(--ink) }
+.ps-none { background: color-mix(in srgb, var(--muted) 55%, transparent); color: #fff } .ps-blocked { background: #c9372c; color: #fff } .ps-human { background: #7a4bb5; color: #fff }
+b.ps-done, b.ps-part, b.ps-todo, b.ps-none, b.ps-blocked, b.ps-human { padding: 1px 5px; border-radius: 4px; font-size: 11px }
+.popen { margin: 4px 0 0; padding-left: 0; list-style: none; font-size: 12px } .popen li { margin: 4px 0 } .popen span { color: var(--muted) } .popen em { font-style: normal; color: var(--ink) } .popen i { font-style: normal; color: var(--ink) }
+.pdone { margin: 2px 0 0; font-size: 12px; color: var(--muted) }
+

@@ -24,7 +24,7 @@ function buyHTML(r) { // price, route and shop, first-order on every view
     + `${host ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(host)} ↗</a>` : ""}${b.note ? `<small class="bn">${esc(b.note)}</small>` : ""}</div>`;
 }
 const tipOf = (r) => buyHTML(r) + CFG.tip(r) + (r.checked === false ? `<div class="tv ckl"><i></i>Not checked yet</div>` : "");
-const det = (r) => { const d = CFG.detail(r), b = buyHTML(r), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
+const det = (r) => { const d = CFG.detail(r), b = buyHTML(r) + (window.progressHTML ? progressHTML(r) : ""), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
 const gv = (r) => String(G().get(r) ?? "unknown");
 function col(v) { // the grouping's own colour, else a fixed palette by frequency (rarest beyond nine: grey)
   const g = G(); if (g.colors && g.colors[v]) return g.colors[v];
