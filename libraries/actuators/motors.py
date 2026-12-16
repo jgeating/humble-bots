@@ -14,6 +14,7 @@ import os
 import re
 
 import estimate
+from common.countries import codes  # one country style with the actuators: ISO codes
 
 PARAMS = {  # Gemini parameter key -> record field (actuator SCHEMA names where they mean the same)
     "OD_mm": "OD_mm", "ID_mm": "bore_mm", "L_mm": "L_mm", "L_core_stack_mm": "L_stack_mm", "mass_g": "mass_g",
@@ -53,13 +54,13 @@ def compact(src_path):
     for m in db["motors"]:
         p, c, s = m["parameters"], m.get("computed") or {}, m.get("sourcing") or {}
         ds, kv = m.get("datasheet_snapshot") or {}, m.get("km_validation") or {}
-        r = {"kind": "motor", "id": m["id"], "name": m["name"], "vendor": m["manufacturer"], "country": m.get("country"),
+        r = {"kind": "motor", "id": m["id"], "name": m["name"], "vendor": m["manufacturer"], "country": codes(m.get("country")),
              "topology": m.get("topology_group"), "topology_full": m.get("topology"), "form_factor": m.get("form_factor"),
              "series": m.get("series"), "category": m.get("category"), "status": m.get("status"),
-             "made_in": s.get("country_of_origin"), "price_route": s.get("sourcing_tier"), "buy_note": s.get("hobby_accessibility"),
+             "made_in": codes(s.get("country_of_origin")), "price_route": s.get("sourcing_tier"), "buy_note": s.get("hobby_accessibility"),
              "lead_time": s.get("lead_time_str"), "notes": s.get("notes"), "cc": s.get("buy_with_credit_card"),
              "watch": bool(m.get("is_watchlist")), "url": s.get("store_url"), "tier": "T5", "R_basis": "LL",
-             "maker": {"legal_entity": s.get("vendor_name"), "hq": s.get("country_of_origin"), "role": None, "confidence": None},
+             "maker": {"legal_entity": s.get("vendor_name"), "hq": codes(s.get("country_of_origin")), "role": None, "confidence": None},
              "image_local": m.get("image_url"), "image_kind": m.get("image_kind")}
         srcs, fsrc = [], {}
 

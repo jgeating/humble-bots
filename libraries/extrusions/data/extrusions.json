@@ -107,15 +107,6 @@
 "status": "searched"
 },
 {
-"space": "fixes",
-"what": "(new space)",
-"nights": 1,
-"last": "2026-12-15",
-"records": 0,
-"fields": 70,
-"status": "searched"
-},
-{
 "space": "aliexpress",
 "what": "stage 1: AliExpress search results for cylinder barrel tube and closed corner-hole profile",
 "nights": 2,
@@ -131,6 +122,15 @@
 "last": "2026-12-14",
 "records": 25,
 "fields": 0,
+"status": "searched"
+},
+{
+"space": "fixes",
+"what": "(new space)",
+"nights": 2,
+"last": "2026-12-16",
+"records": 0,
+"fields": 70,
 "status": "searched"
 },
 {
@@ -287,6 +287,15 @@
 "n": 70,
 "author": "claude-subagent (claude-opus-5-5), extrusions collector round 2",
 "date": "2026-12-15",
+"blocked": [],
+"leads": []
+},
+{
+"drop": "claude_n_fixes_20261216",
+"path": "libraries/extrusions/drops/claude/claude_n_fixes_20261216.json",
+"n": 4,
+"author": "claude (library agent)",
+"date": "2026-12-16",
 "blocked": [],
 "leads": []
 },
@@ -802,11 +811,11 @@
 ],
 "checked": false,
 "doubts": [
-"Corner features unconfirmed.",
-"Dimension meaning unknown: 45/52/63/75.",
-"Price note: sku and length unknown.",
-"Size series not split: 45/52/63/75.",
-"Store name not shown.",
+"The corner holes are not confirmed by a drawing.",
+"The listing gives the sizes 45/52/63/75 without saying what they measure.",
+"The listing doesn't say which size or length the price is for.",
+"One listing covers several sizes (45/52/63/75).",
+"The store's name is not shown.",
 "Values come from a web search summary; the maker's page was not read."
 ],
 "work_notes": "From AliExpress search-result rows only (item page unreachable: login cookie redirect loop)."
@@ -1002,7 +1011,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -1100,7 +1109,7 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
+"The table's dimension B does not match the drawing.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -1201,7 +1210,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -1302,7 +1311,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -1399,8 +1408,8 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
-"Photo note: exact size.",
+"The table's dimension B does not match the drawing.",
+"The drawing is labelled for this exact size.",
 "Wall thickness not published."
 ],
 "work_notes": "B not filed. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -1599,7 +1608,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -1702,9 +1711,8 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: A column looks like end-cap width; B = 52 fits the barrel.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
-"A spot check could not find lengths mm on the cited page.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
+"A spot check could not find stock lengths on the cited page.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -1801,7 +1809,7 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
+"The table's dimension B does not match the drawing.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -1899,7 +1907,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -2099,7 +2107,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -2200,7 +2208,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -2297,7 +2305,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -2399,7 +2407,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check could not find lengths mm on the cited page.",
+"A spot check could not find stock lengths on the cited page.",
 "Wall thickness not published."
 ],
 "work_notes": "This confirms the earlier reading of A as outer and B as hole pitch. Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -2496,7 +2504,7 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
+"The table's dimension B does not match the drawing.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -2597,7 +2605,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -2698,7 +2706,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -2795,7 +2803,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -2893,7 +2901,7 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
+"The table's dimension B does not match the drawing.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -2994,7 +3002,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -3095,7 +3103,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -3192,7 +3200,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -3290,7 +3298,7 @@
 ],
 "checked": false,
 "doubts": [
-"Table B vs drawing is doubtful.",
+"The table's dimension B does not match the drawing.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -3391,7 +3399,7 @@
 "doubts": [
 "Corner hole size is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -3492,7 +3500,7 @@
 "doubts": [
 "Corner hole pitch measured from a drawing.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: outer read from column A, which matches end-cap widths.",
+"A spot check doubts the width: it was read from a column that matches the end caps, not the tube.",
 "Wall thickness not published."
 ],
 "work_notes": "So the table's C column is the corner hole pitch (filed, flag from_drawing). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -3589,7 +3597,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -3687,7 +3695,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing table mismatch: B (drawing has B1 and B2, table one B).",
+"The drawing and the table disagree on dimension B.",
 "The photo shows the series, not this exact model.",
 "Wall thickness not published."
 ],
@@ -3771,8 +3779,8 @@
 ],
 "checked": false,
 "doubts": [
-"Custom quote terms.",
-"Die cost not stated."
+"Custom profiles are priced by quote only.",
+"The die cost is not stated."
 ],
 "work_notes": null
 },
@@ -3898,10 +3906,9 @@
 ],
 "checked": false,
 "doubts": [
-"Borderline compact profile square outer assumed.",
+"A borderline compact profile; its outer shape is assumed square.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the alloy: page-wide 6063 or 6061, not per size.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4027,9 +4034,9 @@
 ],
 "checked": false,
 "doubts": [
-"Borderline compact profile square outer assumed.",
+"A borderline compact profile; its outer shape is assumed square.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4156,10 +4163,10 @@
 ],
 "checked": false,
 "doubts": [
-"Borderline compact profile square outer assumed.",
+"A borderline compact profile; its outer shape is assumed square.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Spot check note: missed, corner hole pitch mm (page,  25.5).",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"A spot check found the page gives a corner hole pitch the record leaves out (25.5).",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4286,10 +4293,9 @@
 ],
 "checked": false,
 "doubts": [
-"Borderline compact profile square outer assumed.",
+"A borderline compact profile; its outer shape is assumed square.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the alloy: page-wide 6063 or 6061, not per size.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4465,9 +4471,8 @@
 "Width worked out from other published figures.",
 "Width is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: S column; profile not square.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
-"Spot check note: missed, corner hole pitch mm (page,  33).",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
+"A spot check found the page gives a corner hole pitch the record leaves out (33).",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4639,13 +4644,12 @@
 ],
 "checked": false,
 "doubts": [
-"To check: D=32 equals bore, likely typo vs SU row 36.5.",
+"To check: the barrel diameter D = 32 equals the bore, likely a typo (the SU row gives 36.5).",
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "Width is doubtful.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: S column; profile not square.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4783,11 +4787,10 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page-wide 6063 or 6061, not per size.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Standard inferred from page text.",
-"Unknown column: T=8.2.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (8.2) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -4959,7 +4962,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5131,7 +5134,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5268,10 +5271,10 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Standard inferred from page text.",
-"Unknown column: T=11.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (11) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5443,7 +5446,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5615,7 +5618,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5752,10 +5755,10 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Standard inferred from page text.",
-"Unknown column: T=17.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (17) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -5927,7 +5930,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6099,7 +6102,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6238,12 +6241,11 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page-wide 6063 or 6061, not per size.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Spot check note: missed, corner hole pitch mm (page,  56.5).",
-"Standard inferred from page text.",
-"Unknown column: T=26.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"A spot check found the page gives a corner hole pitch the record leaves out (56.5).",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (26) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6415,7 +6417,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6588,8 +6590,8 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: S column; P1 117 vs P3 115.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and two sellers' pages give 117 and 115.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6726,10 +6728,10 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Standard inferred from page text.",
-"Unknown column: T=28.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (28) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -6901,7 +6903,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -7073,7 +7075,7 @@
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "The photo shows the series, not this exact model.",
-"A spot check doubts the width: SI/SU outer read from the unlabelled S column; profile not square.",
+"A spot check doubts the width: it was read from an unlabelled column, and the profile is not square.",
 "Wall thickness not published."
 ],
 "work_notes": "Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -7210,10 +7212,10 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Standard inferred from page text.",
-"Unknown column: T=35.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (35) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -7351,11 +7353,11 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Not in published ISO15552 check.",
-"A spot check doubts the alloy: page states 6063 or 6061 for the whole range, not per size.",
-"Spot check note: missed, corner hole pitch mm (page,  110).",
-"Standard inferred from page text.",
-"Unknown column: T=55.",
+"The sizes were not checked against the ISO 15552 standard.",
+"A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size.",
+"A spot check found the page gives a corner hole pitch the record leaves out (110).",
+"The standard is inferred from the page text, not stated.",
+"The table has a column T (55) whose meaning it does not give.",
 "Wall thickness not published."
 ],
 "work_notes": "Confirms E as outer and A as hole pitch (earlier flags column_meaning_inferred:A/E). Chalco images are hotlink-protected: the URL returns the image (HTTP 200) on GET with the page as Referer and a browser user agent, 404 without a Referer and 404 to HEAD (checked 2026-12-14)."
@@ -7445,10 +7447,10 @@
 ],
 "checked": false,
 "doubts": [
-"Geometry masked on page.",
+"The page hides the dimensions.",
 "The photo shows the series, not this exact model.",
-"Listing is double rod airtac tube.",
-"Price note: range 2 to 350 unusable."
+"The listing's pictures show a double-rod tube, not this barrel.",
+"The listing's price range (2 to 350) is too wide to use."
 ],
 "work_notes": "A related-products thumbnail 'festo type DNC pneumatic pipe' (https://img.tradekey.com/p-B691904-20120209024228/festo-type-dnc-pneumatic-pipe.jpg) belongs to another listing and is not filed."
 },
@@ -7536,10 +7538,10 @@
 ],
 "checked": false,
 "doubts": [
-"Generic listing text: grade 6000 series.",
+"The listing names only a 6000-series alloy, in generic text.",
 "The photo shows the series, not this exact model.",
-"No geometry published.",
-"Price note: per kg not per m."
+"No dimensions are published.",
+"The price is per kilogram, not per metre."
 ],
 "work_notes": "No drawing, no dimensions; page specs are the generic 6000-series brochure (OD 3-250 mm, wall 0.3-50 mm, length 10-6000 mm), not filed."
 },
@@ -7637,8 +7639,8 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Price note: size unstated."
+"The alloy is stated for the whole page, not this profile.",
+"The price is for the series; the listing doesn't say which size."
 ],
 "work_notes": null
 },
@@ -7736,8 +7738,8 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Price note: size unstated."
+"The alloy is stated for the whole page, not this profile.",
+"The price is for the series; the listing doesn't say which size."
 ],
 "work_notes": null
 },
@@ -7835,15 +7837,15 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Price note: size unstated."
+"The alloy is stated for the whole page, not this profile.",
+"The price is for the series; the listing doesn't say which size."
 ],
 "work_notes": null
 },
 {
 "id": "sinogar_6431",
 "supplier": "Foshan Sinogar Aluminium Co., Ltd.",
-"name": "Aluminium Pneumatic Air Cylinder Profile (series listing, size not stated)",
+"name": "Aluminium Pneumatic Air Cylinder Profile",
 "part_number": "6431",
 "vendor_id": "foshan-sinogar-aluminium-co-ltd",
 "seller_role": "maker",
@@ -7859,6 +7861,12 @@
 "kind": "drawing",
 "accessed": "2026-12-15",
 "drop": "claude_n_fill-l0_20261215"
+},
+{
+"url": "https://www.sedinoaluminium.com/cylinder-barrel/63365297.html",
+"kind": "store",
+"accessed": "2026-12-15",
+"drop": "claude_n_fixes_20261216"
 },
 {
 "url": "https://www.sedinoaluminium.com/cylinder-barrel/63365297.html",
@@ -7886,8 +7894,8 @@
 "bore_mm": 1,
 "corner_hole_pitch_mm": 1,
 "corner_hole_d_mm": 1,
-"price_usd_m": 3,
-"moq": 3
+"price_usd_m": 4,
+"moq": 4
 },
 "drawing": {
 "url": "https://bsg-i.nbxc.com/company/48/429d661da02363673e238fc79b00e9.jpg",
@@ -7920,6 +7928,7 @@
 "notes": "Sinogar table 'Type B Airtac Compact Cylinder Profile Tube' (picture on the product page whose model field reads 6431): d 20, E 34x34 (square body), S 36 (height over the two top slot lugs, as drawn), T 24x24 (corner hole pitch), 4-d1 4.2, M 11.3 / N 10 (top slot widths). outer_w = E, outer_h = S per SCHEMA (height over any top lugs).",
 "drops": [
 "claude_n_fill-l0_20261215",
+"claude_n_fixes_20261216",
 "claude_n_new-extruders_20261214"
 ],
 "kind": "other",
@@ -7927,6 +7936,23 @@
 "ids": [
 "sinogar_6431"
 ],
+"superseded": [
+{
+"field": "name",
+"was": "Aluminium Pneumatic Air Cylinder Profile (series listing, size not stated)",
+"by": "claude_n_fixes_20261216",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+},
+{
+"field": "name",
+"was": "Aluminium Pneumatic Air Cylinder Profile (series listing, size not stated)",
+"by": "claude_n_fill-l0_20261215",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+}
+],
+"supersedes": {
+"name": "reviews/20261216_sinogar_series_rows.md"
+},
 "price_usd_m": 3.5,
 "filled_by": {
 "price_usd_m": "claude_n_new-extruders_20261214",
@@ -7959,15 +7985,15 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Outer h is S: height over the top slot lugs (E = square body).",
-"Price note: size unstated.",
+"The alloy is stated for the whole page, not this profile.",
+"The height is measured over the top slot lugs; the square body is smaller.",
+"The price is for the series; the listing doesn't say which size.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
 "Height read from a picture of the spec sheet, not from text.",
 "Width read from a picture of the spec sheet, not from text.",
-"Series row filled as: d20."
+"The listing's table covers several sizes; this row shows one of them, bore 20 mm."
 ],
 "work_notes": null
 },
@@ -8051,7 +8077,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -8063,7 +8089,7 @@
 {
 "id": "sinogar_sismc",
 "supplier": "Foshan Sinogar Aluminium Co., Ltd.",
-"name": "SMC Series Mickey Mouse Aluminium Cylinder Barrel (series listing, size not stated)",
+"name": "SMC Series Mickey Mouse Aluminium Cylinder Barrel",
 "part_number": "SI-SMC",
 "vendor_id": "foshan-sinogar-aluminium-co-ltd",
 "seller_role": "maker",
@@ -8079,6 +8105,12 @@
 "kind": "drawing",
 "accessed": "2026-12-15",
 "drop": "claude_n_fill-l0_20261215"
+},
+{
+"url": "https://www.sedinoaluminium.com/cylinder-barrel/63398161.html",
+"kind": "store",
+"accessed": "2026-12-15",
+"drop": "claude_n_fixes_20261216"
 },
 {
 "url": "https://www.sedinoaluminium.com/cylinder-barrel/63398161.html",
@@ -8106,8 +8138,8 @@
 "bore_mm": 1,
 "corner_hole_pitch_mm": 1,
 "corner_hole_d_mm": 1,
-"price_usd_m": 3,
-"moq": 3
+"price_usd_m": 4,
+"moq": 4
 },
 "drawing": {
 "url": "https://bsg-i.nbxc.com/company/ed/a9044a2e7e8b96db59ffcc49350fb4.jpg",
@@ -8138,11 +8170,13 @@
 "read_from_image:outer_h_mm",
 "read_from_image:outer_w_mm",
 "series_level_listing:no per-size geometry",
-"series_row_filled_as:d32 (the listing's table starts at d32; other sizes filed as sinogar_mickeysmc_<d>)"
+"series_row_filled_as:d32 (the listing's table starts at d32; other sizes filed as sinogar_mickeysmc_<d>)",
+"spotcheck:doubtful:price_usd_m (US$80 per metre as printed, far above the maker's other listings at US$3.5-15)"
 ],
 "notes": "Sinogar table '6431 Mickey Mouse Aluminum Alloy Profile Tube (SMC tapping)' (picture on the product page): d 32, D 36.5 (barrel OD), T 32.5x32.5 (corner hole pitch), S 55.3x55.3 (envelope with the ears on the axes, drawing turned 45 deg), E 10 (ear width), 4-d 5.2, 8-R3 root fillets. outer_w/h = A = S - T(sqrt2 - 1) = 41.84.",
 "drops": [
 "claude_n_fill-l0_20261215",
+"claude_n_fixes_20261216",
 "claude_n_new-extruders_20261214"
 ],
 "kind": "other",
@@ -8150,6 +8184,23 @@
 "ids": [
 "sinogar_sismc"
 ],
+"superseded": [
+{
+"field": "name",
+"was": "SMC Series Mickey Mouse Aluminium Cylinder Barrel (series listing, size not stated)",
+"by": "claude_n_fixes_20261216",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+},
+{
+"field": "name",
+"was": "SMC Series Mickey Mouse Aluminium Cylinder Barrel (series listing, size not stated)",
+"by": "claude_n_fill-l0_20261215",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+}
+],
+"supersedes": {
+"name": "reviews/20261216_sinogar_series_rows.md"
+},
 "price_usd_m": 80.0,
 "filled_by": {
 "price_usd_m": "claude_n_new-extruders_20261214",
@@ -8182,24 +8233,25 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
+"The alloy is stated for the whole page, not this profile.",
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "Width is doubtful.",
-"Price note: size unstated.",
+"The price is for the series; the listing doesn't say which size.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
 "Height read from a picture of the spec sheet, not from text.",
 "Width read from a picture of the spec sheet, not from text.",
-"Series row filled as: d32 (the listing's table starts at d32; other sizes filed as sinogar mickeysmc <d>)."
+"The listing's table covers several sizes; this row shows one of them, bore 32 mm.",
+"A spot check doubts the price: US$80 per metre as printed, far above the maker's other listings at US$3.5-15."
 ],
 "work_notes": null
 },
 {
 "id": "sinogar_dnc6430",
 "supplier": "Foshan Sinogar Aluminium Co., Ltd.",
-"name": "aluminum Pneumatic Cylinder Barrel (series listing, size not stated)",
+"name": "aluminum Pneumatic Cylinder Barrel",
 "part_number": "DNC6430",
 "vendor_id": "foshan-sinogar-aluminium-co-ltd",
 "seller_role": "maker",
@@ -8215,6 +8267,12 @@
 "kind": "drawing",
 "accessed": "2026-12-15",
 "drop": "claude_n_fill-l0_20261215"
+},
+{
+"url": "https://www.sedinoaluminium.com/cylinder-barrel/63388473.html",
+"kind": "store",
+"accessed": "2026-12-15",
+"drop": "claude_n_fixes_20261216"
 },
 {
 "url": "https://www.sedinoaluminium.com/cylinder-barrel/63388473.html",
@@ -8242,8 +8300,8 @@
 "bore_mm": 1,
 "corner_hole_pitch_mm": 1,
 "corner_hole_d_mm": 1,
-"price_usd_m": 3,
-"moq": 3
+"price_usd_m": 4,
+"moq": 4
 },
 "drawing": {
 "url": "https://bsg-i.nbxc.com/company/96/da19954b17d91b64f82473deeda6d1.jpg",
@@ -8275,6 +8333,7 @@
 "notes": "Sinogar table '6430 Squar Profile Tube' (picture on the DNC6430 product page): d 32, E 43.5x43.5 (outer), A 33x33 (corner hole pitch), T 8.4 (sensor slot spacing), 4-d1 5.5.",
 "drops": [
 "claude_n_fill-l0_20261215",
+"claude_n_fixes_20261216",
 "claude_n_new-extruders_20261214"
 ],
 "kind": "other",
@@ -8282,6 +8341,23 @@
 "ids": [
 "sinogar_dnc6430"
 ],
+"superseded": [
+{
+"field": "name",
+"was": "aluminum Pneumatic Cylinder Barrel (series listing, size not stated)",
+"by": "claude_n_fixes_20261216",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+},
+{
+"field": "name",
+"was": "aluminum Pneumatic Cylinder Barrel (series listing, size not stated)",
+"by": "claude_n_fill-l0_20261215",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+}
+],
+"supersedes": {
+"name": "reviews/20261216_sinogar_series_rows.md"
+},
 "price_usd_m": 15.0,
 "filled_by": {
 "price_usd_m": "claude_n_new-extruders_20261214",
@@ -8314,21 +8390,21 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Price note: size unstated.",
+"The alloy is stated for the whole page, not this profile.",
+"The price is for the series; the listing doesn't say which size.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
 "Height read from a picture of the spec sheet, not from text.",
 "Width read from a picture of the spec sheet, not from text.",
-"Series row filled as: d32 (the listing's table starts at d32; other sizes filed as sinogar squaresix <d>)."
+"The listing's table covers several sizes; this row shows one of them, bore 32 mm."
 ],
 "work_notes": null
 },
 {
 "id": "sinogar_dnc6431",
 "supplier": "Foshan Sinogar Aluminium Co., Ltd.",
-"name": "DNC Pneumatic Cylinder Aluminum Tube Barrel (series listing, size not stated)",
+"name": "DNC Pneumatic Cylinder Aluminum Tube Barrel",
 "part_number": "DNC6431",
 "vendor_id": "foshan-sinogar-aluminium-co-ltd",
 "seller_role": "maker",
@@ -8344,6 +8420,12 @@
 "kind": "drawing",
 "accessed": "2026-12-15",
 "drop": "claude_n_fill-l0_20261215"
+},
+{
+"url": "https://www.sedinoaluminium.com/cylinder-barrel/63387056.html",
+"kind": "store",
+"accessed": "2026-12-15",
+"drop": "claude_n_fixes_20261216"
 },
 {
 "url": "https://www.sedinoaluminium.com/cylinder-barrel/63387056.html",
@@ -8371,8 +8453,8 @@
 "bore_mm": 1,
 "corner_hole_pitch_mm": 1,
 "corner_hole_d_mm": 1,
-"price_usd_m": 3,
-"moq": 3
+"price_usd_m": 4,
+"moq": 4
 },
 "drawing": {
 "url": "https://bsg-i.nbxc.com/product/a3/f7/0e/8ca143f20c6a040842f2c1363f.jpg",
@@ -8404,6 +8486,7 @@
 "notes": "Sinogar table 'SDNC Cylinder 6431 Square Profile Tube' (picture on the DNC6431 product page): d 32, E 44x44 (outer), A 32.5x32.5 (corner hole pitch), T 8.2 (sensor slot spacing), 4-d1 5.1. Columns read against the drawing on the same picture. Same table also shown on the CQ2B page (63365372).",
 "drops": [
 "claude_n_fill-l0_20261215",
+"claude_n_fixes_20261216",
 "claude_n_new-extruders_20261214"
 ],
 "kind": "other",
@@ -8411,6 +8494,23 @@
 "ids": [
 "sinogar_dnc6431"
 ],
+"superseded": [
+{
+"field": "name",
+"was": "DNC Pneumatic Cylinder Aluminum Tube Barrel (series listing, size not stated)",
+"by": "claude_n_fixes_20261216",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+},
+{
+"field": "name",
+"was": "DNC Pneumatic Cylinder Aluminum Tube Barrel (series listing, size not stated)",
+"by": "claude_n_fill-l0_20261215",
+"ref": "reviews/20261216_sinogar_series_rows.md"
+}
+],
+"supersedes": {
+"name": "reviews/20261216_sinogar_series_rows.md"
+},
 "price_usd_m": 15.0,
 "filled_by": {
 "price_usd_m": "claude_n_new-extruders_20261214",
@@ -8443,14 +8543,14 @@
 ],
 "checked": false,
 "doubts": [
-"Alloy page wide.",
-"Price note: size unstated.",
+"The alloy is stated for the whole page, not this profile.",
+"The price is for the series; the listing doesn't say which size.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
 "Height read from a picture of the spec sheet, not from text.",
 "Width read from a picture of the spec sheet, not from text.",
-"Series row filled as: d32 (the listing's table starts at d32; other sizes filed as sinogar sdnc <d>)."
+"The listing's table covers several sizes; this row shows one of them, bore 32 mm."
 ],
 "work_notes": null
 },
@@ -8534,7 +8634,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -8882,7 +8982,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -9055,7 +9155,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -9146,7 +9246,7 @@
 ],
 "checked": false,
 "doubts": [
-"Corner hole d two values: printed 6.8(7.4).",
+"The page prints two corner hole sizes, 6.8 and 7.4 mm.",
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
 "Width is doubtful.",
@@ -9582,7 +9682,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -9930,7 +10030,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -10280,7 +10380,7 @@
 ],
 "checked": false,
 "doubts": [
-"Outer h is S: height over the top slot lugs (E = square body).",
+"The height is measured over the top slot lugs; the square body is smaller.",
 "Bore read from a picture of the spec sheet, not from text.",
 "Corner hole size read from a picture of the spec sheet, not from text.",
 "Corner hole pitch read from a picture of the spec sheet, not from text.",
@@ -10454,10 +10554,10 @@
 ],
 "checked": false,
 "doubts": [
-"Custom quote terms.",
-"Generic cost article.",
-"A spot check doubts the ship region: US company, production mainly India.",
-"A spot check could not find moq on the cited page."
+"Custom profiles are priced by quote only.",
+"The costs come from a general article, not a quote for this profile.",
+"A spot check doubts the shipping region: the company is in the US, but production is mainly in India.",
+"A spot check could not find minimum order on the cited page."
 ],
 "work_notes": null
 },
@@ -10538,9 +10638,9 @@
 ],
 "checked": false,
 "doubts": [
-"Custom quote terms.",
-"Example part not ours.",
-"Gbp prices."
+"Custom profiles are priced by quote only.",
+"The price is the maker's worked example for another part.",
+"Prices on the page are in pounds sterling."
 ],
 "work_notes": null
 },
@@ -10882,7 +10982,7 @@
 "doubts": [
 "Width worked out from other published figures.",
 "Wall thickness worked out from other published figures.",
-"A spot check doubts the width: derived T+E 68.5; INOMETA ID58 d63 with the same T 56.5, E 12, OD 68 publishes A 70."
+"A spot check doubts the width: worked out as 68.5 mm, but INOMETA prints 70 mm for a tube with the same features."
 ],
 "work_notes": null
 },
@@ -11387,8 +11487,8 @@
 ],
 "checked": false,
 "doubts": [
-"Currency gbp on page.",
-"Custom quote terms."
+"Prices on the page are in pounds sterling.",
+"Custom profiles are priced by quote only."
 ],
 "work_notes": null
 },
@@ -11514,9 +11614,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -11643,9 +11742,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -11916,8 +12014,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -12188,9 +12286,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -12462,9 +12559,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -12734,8 +12830,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -13006,9 +13102,8 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -13281,11 +13376,10 @@
 ],
 "checked": false,
 "doubts": [
-"A spot check doubts the height.",
-"A spot check doubts the height: S is the height over the top slot lugs, E the width; same table as Wellste S016.",
-"A spot check could not find lengths mm on the cited page.",
-"A spot check could not find moq on the cited page.",
-"Spotcheck note: drawing shows E = body width and S = height over the top slot lugs; outer h mm may be S, not E.",
+"A spot check found the height should include the top slot lugs; the record gives the square body.",
+"A spot check could not find stock lengths on the cited page.",
+"A spot check could not find minimum order on the cited page.",
+"A spot check notes the height may need to include the top slot lugs; the record gives the square body.",
 "Wall thickness not published."
 ],
 "work_notes": "Section image fill: the photo + lettered section drawing printed directly above table 'd E S T 4-d1 M N' (square compact, top slot lugs) on https://hts-alu.com/?p=12479 (re-read 2026-12-15; page loaded, the 2026-12-14 HTTP 520 was transient)."
@@ -13368,8 +13462,8 @@
 ],
 "checked": false,
 "doubts": [
-"Custom quote terms.",
-"Die cost not stated."
+"Custom profiles are priced by quote only.",
+"The die cost is not stated."
 ],
 "work_notes": null
 },
@@ -14636,8 +14730,8 @@
 ],
 "checked": false,
 "doubts": [
-"Mass per metre looks implausible (3.82 kg/m needs 1420 mm2, envelope minus bore leaves 1282).",
-"A spot check doubts the width."
+"Mass per metre looks too high: 3.82 kg/m needs a 1420 mm² section, more than the 1282 mm² the outer size leaves around the bore.",
+"A spot check doubts the size: the published mass per metre would not fit inside the outer size as read."
 ],
 "work_notes": null
 },
@@ -15154,8 +15248,8 @@
 ],
 "checked": false,
 "doubts": [
-"Mass per metre looks implausible (5.69 kg/m needs 2115 mm2, envelope minus bore leaves 1779).",
-"A spot check doubts the width."
+"Mass per metre looks too high: 5.69 kg/m needs a 2115 mm² section, more than the 1779 mm² the outer size leaves around the bore.",
+"A spot check doubts the size: the published mass per metre would not fit inside the outer size as read."
 ],
 "work_notes": null
 },
@@ -16545,7 +16639,7 @@
 "missing": [],
 "checked": true,
 "doubts": [
-"A spot check doubts the section."
+"A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends."
 ],
 "work_notes": "Round barrel OD 106 filed in notes only (no field)."
 },
@@ -17367,8 +17461,8 @@
 ],
 "checked": false,
 "doubts": [
-"Price note: range low end:US$14.1-15.2/m across sizes.",
-"Purchase route unconfirmed: MIC Secured Trading accepts cards but listing says Send Inquiry."
+"The price is the low end of the listing's range (US$14.1-15.2/m across sizes).",
+"Card payment is unconfirmed: the marketplace takes cards, but the listing asks for an inquiry."
 ],
 "work_notes": "Made-in-China listing: 'US$14.10-15.20', '10 Meters (MOQ)'; low end filed as price, size it applies to not stated."
 },
@@ -17460,8 +17554,8 @@
 ],
 "checked": false,
 "doubts": [
-"Price note: range low end:US$7.3-7.7/m across sizes.",
-"Purchase route unconfirmed: MIC Secured Trading accepts cards but listing says Send Inquiry."
+"The price is the low end of the listing's range (US$7.3-7.7/m across sizes).",
+"Card payment is unconfirmed: the marketplace takes cards, but the listing asks for an inquiry."
 ],
 "work_notes": "Made-in-China listing: 'US$7.30-7.70', '10 Meters (MOQ)'; low end filed as price, size it applies to not stated."
 },
@@ -17553,8 +17647,8 @@
 ],
 "checked": false,
 "doubts": [
-"Price note: range low end:US$8.69-92.2/m across sizes.",
-"Purchase route unconfirmed: MIC Secured Trading accepts cards but listing says Send Inquiry."
+"The price is the low end of the listing's range (US$8.69-92.2/m across sizes).",
+"Card payment is unconfirmed: the marketplace takes cards, but the listing asks for an inquiry."
 ],
 "work_notes": "Made-in-China listing: 'US$8.69-92.20', '10 Meters (MOQ)'; low end filed as price, size it applies to not stated."
 },
@@ -17671,7 +17765,7 @@
 "Corner hole pitch measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": null
 },
@@ -17924,7 +18018,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": "Envelope fill: Omar's drawing PNM8020 prints barrel OD 23 (the top dimension, read in the earlier drop as not the envelope), pitch 22, ear width 7.4, hole 3.5; envelope = B + C = 29.4 with the ear ends drawn concentric with the holes."
 },
@@ -18041,7 +18135,7 @@
 "Corner hole pitch measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": null
 },
@@ -18294,7 +18388,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": "Envelope fill: Omar's drawing PNM8025 prints barrel OD 28 (the top dimension, read in the earlier drop as not the envelope), pitch 24.5, ear width 8, hole 4.6; envelope = B + C = 32.5 with the ear ends drawn concentric with the holes."
 },
@@ -18411,7 +18505,7 @@
 "Corner hole pitch measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": null
 },
@@ -25902,7 +25996,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -30051,7 +30145,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -30425,7 +30519,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Outer w mm corroborated scale-free on PNM8063.jpg: 70.2 x 70.0 mm measured from a drawing."
+"Width measured from a drawing, and confirmed by a second reading of it."
 ],
 "work_notes": null
 },
@@ -31252,7 +31346,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -31511,7 +31605,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Outer w mm corroborated scale-free on PNM8080.jpg: 87.0 x 87.0 mm measured from a drawing."
+"Width measured from a drawing, and confirmed by a second reading of it."
 ],
 "work_notes": null
 },
@@ -32223,7 +32317,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -32949,7 +33043,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Outer w mm corroborated scale-free on PNM80100.jpg: 106.9 x 107.0 mm measured from a drawing."
+"Width measured from a drawing, and confirmed by a second reading of it."
 ],
 "work_notes": null
 },
@@ -33180,7 +33274,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -33785,7 +33879,7 @@
 "Bore measured from a drawing.",
 "Corner hole size measured from a drawing.",
 "Corner hole pitch measured from a drawing.",
-"Outer w mm corroborated scale-free on PNM80125.jpg: 133.4 x 132.9 mm measured from a drawing."
+"Width measured from a drawing, and confirmed by a second reading of it."
 ],
 "work_notes": null
 },
@@ -33901,7 +33995,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Lugs on axes not corners."
+"The lugs sit on the sides, not the corners."
 ],
 "work_notes": null
 },
@@ -34017,7 +34111,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": null
 },
@@ -34132,7 +34226,7 @@
 "Corner hole size measured from a drawing.",
 "Height measured from a drawing.",
 "Width measured from a drawing.",
-"Pdf asterisk unexplained."
+"The catalogue marks this part with an asterisk it does not explain."
 ],
 "work_notes": null
 },
@@ -34224,8 +34318,8 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34317,10 +34411,10 @@
 ],
 "checked": false,
 "doubts": [
-"Mass kg m lower than the d32 row is doubtful.",
+"Mass per metre is doubtful: lower than the d32 row.",
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34412,10 +34506,10 @@
 ],
 "checked": false,
 "doubts": [
-"Mass kg m printed '10 and 01' is doubtful.",
+"Mass per metre is doubtful: printed '10,01' (likely a typo).",
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34507,8 +34601,8 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34600,8 +34694,8 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34693,8 +34787,8 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34786,8 +34880,8 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Outer envelope not published.",
-"Shape unconfirmed: page shows a finished profile cylinder photo only."
+"The outer size is not published.",
+"The section shape is unconfirmed; the page shows only a photo of a finished cylinder."
 ],
 "work_notes": null
 },
@@ -34869,8 +34963,8 @@
 ],
 "checked": false,
 "doubts": [
-"Custom quote terms.",
-"Die cost not stated."
+"Custom profiles are priced by quote only.",
+"The die cost is not stated."
 ],
 "work_notes": null
 },
@@ -34970,8 +35064,8 @@
 "checked": false,
 "doubts": [
 "Height worked out from other published figures.",
-"A spot check doubts the corner holes: small-size sketch shows 2-d1 on one diagonal.",
-"Spot check note: missed, outer h mm (systematic,  E is W x H and there is no lug at d12/d16)."
+"A spot check doubts the number of corner holes: the small-size sketch shows two holes on one diagonal.",
+"A spot check found the page gives the height: the profile is square, with no top lug at this size."
 ],
 "work_notes": null
 },
@@ -35062,8 +35156,7 @@
 "checked": false,
 "doubts": [
 "Height worked out from other published figures.",
-"Spot check note: missed, outer h mm (catalogue p.6,  E 25 x 25, no top lug at d12 per the small-size sketch).",
-"Spot check note: missed, outer h mm (systematic,  E is W x H and there is no lug at d12/d16)."
+"A spot check found the page gives the height: the profile is square, with no top lug at this size."
 ],
 "work_notes": null
 },
@@ -35253,10 +35346,8 @@
 "checked": false,
 "doubts": [
 "Height worked out from other published figures.",
-"A spot check doubts the corner holes: catalogue p.10 small-size sketch for d12/d16: 2-d1 on one diagonal, T 28 is the diagonal TO; record 4.",
-"A spot check doubts the corner holes: small-size sketch shows 2-d1 on one diagonal.",
-"Spot check note: missed, outer h mm (E 29 x 29 dimensioned both ways, no lug).",
-"Spot check note: missed, outer h mm (systematic,  E is W x H and there is no lug at d12/d16)."
+"A spot check doubts the number of corner holes: the small-size sketch shows two holes on one diagonal.",
+"A spot check found the page gives the height: the profile is square, with no top lug at this size."
 ],
 "work_notes": null
 },
@@ -35346,7 +35437,7 @@
 "checked": false,
 "doubts": [
 "Height worked out from other published figures.",
-"Spot check note: missed, outer h mm (systematic,  E is W x H and there is no lug at d12/d16)."
+"A spot check found the page gives the height: the profile is square, with no top lug at this size."
 ],
 "work_notes": null
 },
@@ -36538,7 +36629,7 @@
 "missing": [],
 "checked": true,
 "doubts": [
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 1.3 % low)."
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 1.3 % low)."
 ],
 "work_notes": null
 },
@@ -36802,7 +36893,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=11."
+"The table has a column B (11) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -37789,7 +37880,7 @@
 "missing": [],
 "checked": true,
 "doubts": [
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 1.3 % low)."
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 1.3 % low)."
 ],
 "work_notes": null
 },
@@ -37979,7 +38070,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=10.9."
+"The table has a column B (10.9) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -39040,7 +39131,7 @@
 "missing": [],
 "checked": true,
 "doubts": [
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 1.0 % low)."
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 1.0 % low)."
 ],
 "work_notes": null
 },
@@ -39304,7 +39395,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=14."
+"The table has a column B (14) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -40367,9 +40458,9 @@
 "missing": [],
 "checked": false,
 "doubts": [
-"Section ear end shape is doubtful.",
-"A spot check doubts the section.",
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 1.0 % low)."
+"Shape of the lug ends is doubtful.",
+"A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends.",
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 1.0 % low)."
 ],
 "work_notes": null
 },
@@ -40559,7 +40650,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=14.15."
+"The table has a column B (14.15) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -41622,9 +41713,9 @@
 "missing": [],
 "checked": false,
 "doubts": [
-"Section ear end shape is doubtful.",
-"A spot check doubts the section: S 87.5 > T+E 86: ear end not fixed by the table; concentric R=(S-T)/2 gives +1.8 % area; no kg/m.",
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 0.7 % low)."
+"Shape of the lug ends is doubtful.",
+"A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends.",
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 0.7 % low)."
 ],
 "work_notes": null
 },
@@ -41814,7 +41905,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=18."
+"The table has a column B (18) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -42593,7 +42684,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=18."
+"The table has a column B (18) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -42991,9 +43082,9 @@
 "missing": [],
 "checked": false,
 "doubts": [
-"Section ear end shape is doubtful.",
-"A spot check doubts the section: S 107 > T+E 104: ear end not fixed by the table; concentric R=(S-T)/2 gives +3.8 % area; no kg/m.",
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 0.6 % low)."
+"Shape of the lug ends is doubtful.",
+"A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends.",
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 0.6 % low)."
 ],
 "work_notes": null
 },
@@ -44132,9 +44223,9 @@
 "missing": [],
 "checked": false,
 "doubts": [
-"Section ear end shape is doubtful.",
-"A spot check doubts the section: S 133 > T+E 128.5: ear end not fixed by the table; concentric R=(S-T)/2 gives +5.0 % area; no kg/m.",
-"Spot check note: missed, section (drawing dimensions 8-R3 root fillets; outline leaves them sharp, area 0.4 % low)."
+"Shape of the lug ends is doubtful.",
+"A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends.",
+"A spot check found the section outline leaves out the drawing's 3 mm root fillets (area 0.4 % low)."
 ],
 "work_notes": null
 },
@@ -44398,7 +44489,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=20."
+"The table has a column B (20) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -44659,7 +44750,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=26."
+"The table has a column B (26) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -44773,7 +44864,7 @@
 "checked": false,
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Unknown column: B=26."
+"The table has a column B (26) whose meaning it does not give."
 ],
 "work_notes": "Series-level section drawing beside the table on the Wellste page; the same drawing and table appear as series S008 on p.4 of the no-login catalog PDF (raster drawing, no CAD). Drawing labels E = outer square, T = corner hole centre distance, B = lug width across the hole, 4-d1 = corner holes, 1x90deg = corner chamfer; confirms T as hole pitch (earlier flag pitch_column_T_interpreted_as_hole_pitch)."
 },
@@ -44890,9 +44981,9 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: page prints 2.8, but (OD 36 - ID 32)/2 = 2.0.",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: the page prints 2.8 mm, but outer diameter 36 and bore 32 leave 2.0 mm.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -45009,9 +45100,9 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: page prints 2.8, but (OD 45 - ID 40)/2 = 2.5.",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: the page prints 2.8 mm, but outer diameter 45 and bore 40 leave 2.5 mm.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -45128,9 +45219,9 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: page prints 3, but (OD 55 - ID 50)/2 = 2.5.",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: the page prints 3 mm, but outer diameter 55 and bore 50 leave 2.5 mm.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -45246,8 +45337,8 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -45363,8 +45454,8 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -45480,8 +45571,8 @@
 "doubts": [
 "Height worked out from other published figures.",
 "Width worked out from other published figures.",
-"Derived check: B=C*sqrt2 and A-B=2R exactly, so A diagonal = C + (A - B) (letters inferred, no drawing).",
-"A spot check doubts the wall thickness: printed thickness exceeds (OD-ID)/2 on every row."
+"The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing.",
+"A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow."
 ],
 "work_notes": null
 },
@@ -46315,7 +46406,7 @@
 ],
 "checked": false,
 "doubts": [
-"Corner hole is channel."
+"The corner holes are open screw channels, not round holes."
 ],
 "work_notes": null
 },
@@ -46421,7 +46512,7 @@
 ],
 "checked": false,
 "doubts": [
-"Corner hole is channel."
+"The corner holes are open screw channels, not round holes."
 ],
 "work_notes": null
 },
@@ -46527,7 +46618,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -47464,7 +47555,7 @@
 ],
 "checked": false,
 "doubts": [
-"Corner hole is channel."
+"The corner holes are open screw channels, not round holes."
 ],
 "work_notes": null
 },
@@ -47570,7 +47661,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -48086,8 +48177,8 @@
 ],
 "checked": false,
 "doubts": [
-"Corner hole is channel.",
-"Typo on page: corner hole size."
+"The corner holes are open screw channels, not round holes.",
+"The page has a typo in the corner hole size."
 ],
 "work_notes": null
 },
@@ -48193,7 +48284,7 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -49197,10 +49288,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('3 3').",
-"A spot check doubts the width.",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -49654,7 +49743,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -50421,9 +50510,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('3 7').",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -51129,8 +51217,8 @@
 ],
 "checked": false,
 "doubts": [
-"Drawing letters partly ambiguous.",
-"Typo on page: corner hole size."
+"Some letters on the drawing are ambiguous.",
+"The page has a typo in the corner hole size."
 ],
 "work_notes": null
 },
@@ -51342,7 +51430,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -52101,10 +52189,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('4 7').",
-"A spot check doubts the width.",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -52809,9 +52895,9 @@
 "checked": false,
 "doubts": [
 "Width is doubtful.",
-"Drawing letters partly ambiguous.",
-"Typo on page: corner hole size.",
-"Typo on page: width."
+"Some letters on the drawing are ambiguous.",
+"The page has a typo in the corner hole size.",
+"The page has a typo in the width."
 ],
 "work_notes": null
 },
@@ -53642,7 +53728,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -53923,10 +54009,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('5 6').",
-"A spot check doubts the width.",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -54034,7 +54118,7 @@
 "checked": false,
 "doubts": [
 "Corner hole size is doubtful.",
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -55017,7 +55101,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -55466,10 +55550,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('7 0').",
-"A spot check doubts the width.",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -55793,7 +55875,7 @@
 "checked": false,
 "doubts": [
 "Corner hole size is doubtful.",
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -56489,7 +56571,7 @@
 ],
 "checked": false,
 "doubts": [
-"Pitch layout unclear."
+"It is unclear how the corner holes are spaced."
 ],
 "work_notes": null
 },
@@ -56598,7 +56680,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -57506,9 +57588,8 @@
 "checked": false,
 "doubts": [
 "Width measured from a drawing.",
-"Outer w unknown.",
-"Parsed: corner hole pitch mm printed with a space ('8 4').",
-"A spot check doubts the width: A25 has slotted flats top and bottom only; A is the height, the width over the ears is column B."
+"The width is not published.",
+"A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs."
 ],
 "work_notes": null
 },
@@ -57722,7 +57803,7 @@
 "checked": false,
 "doubts": [
 "Corner hole size is doubtful.",
-"Drawing letters partly ambiguous."
+"Some letters on the drawing are ambiguous."
 ],
 "work_notes": null
 },
@@ -58173,7 +58254,7 @@
 ],
 "checked": false,
 "doubts": [
-"Pitch layout unclear."
+"It is unclear how the corner holes are spaced."
 ],
 "work_notes": null
 },
@@ -58282,7 +58363,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -58800,9 +58881,7 @@
 "vector section"
 ],
 "checked": false,
-"doubts": [
-"Parsed: values printed with spaces ('1 31.4','1 28.5','1 10','1 0.5')."
-],
+"doubts": [],
 "work_notes": null
 },
 {
@@ -59361,7 +59440,7 @@
 "checked": false,
 "doubts": [
 "Height is doubtful.",
-"Drawing letters inconsistent: A,B vertical labels do not match table magnitudes."
+"The drawing's letters do not match the table's numbers."
 ],
 "work_notes": "A filed as height across lugs with doubt."
 },
@@ -59673,9 +59752,7 @@
 "vector section"
 ],
 "checked": false,
-"doubts": [
-"Parsed: values printed with spaces ('1 71','1 40','1 0.5')."
-],
+"doubts": [],
 "work_notes": null
 },
 {

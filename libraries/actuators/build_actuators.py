@@ -18,6 +18,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
 from common import records as rec, searchlog, privacy  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
+from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
 import links  # noqa: E402
 import estimate  # noqa: E402
@@ -277,6 +278,12 @@ def build(check=False):
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
     lin = lineage.attach(acts, drops)
+    for r in acts:  # one country style for readers, as the motors: ISO codes ("Poland" -> "PL")
+        for k in ("made_in", "country"):
+            if r.get(k):
+                r[k] = codes(r[k])
+        if (r.get("maker") or {}).get("hq"):
+            r["maker"]["hq"] = codes(r["maker"]["hq"])
     cands = lineage.candidates(acts)
     json.dump(cands, open(os.path.join(OUT, "clone_candidates.json"), "w"), indent=1)
     searchlog.write(HERE, drops, coverage.COVERAGE_MD, "actuators")
