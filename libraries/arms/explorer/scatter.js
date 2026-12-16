@@ -124,8 +124,8 @@ function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.
 function route() {
   const t = (location.hash || "#chart").slice(1);
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === t));
-  ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t));
-  if (t === "table") table(); else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
+  ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t && !(k === "chart" && t === "gallery"))); // the gallery sits in the chart's place, beside its panes
+  if (t === "gallery") { rail(); window.gallery && window.gallery.draw(true); } else if (t === "table") table(); else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
 }
 function visible() {
   const q = S.q.toLowerCase();
@@ -183,6 +183,7 @@ function ticks(s) {
   for (let v = Math.ceil(s.lo / step) * step; v <= s.hi; v += step) out.push(+v.toPrecision(6)); return out;
 }
 function draw() {
+  if (location.hash === "#gallery") { window.gallery && window.gallery.draw(); return; } // the filters drive the gallery when it is on screen
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (rest lack ${F(S.y)[0]} or ${F(S.x)[0]}, or are filtered)`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
