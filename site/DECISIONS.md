@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-16 **The folded sidebar always opens on hover,** so nobody has to click to navigate.
 - 2026-12-15 **Side panes start folded unless essential.** The filter pane stays open with only its basic groups open; a detail pane opens with a record.
 - 2026-12-15 **A page opens on a view that is not overwhelmingly populated.** Motors and Actuators open on picks shown by photo, with every record one click away.
 - 2026-12-15 **Fans and Robot arms open on the chart;** their gallery is the second tab. Extrusions open on the gallery.

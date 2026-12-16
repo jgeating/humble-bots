@@ -184,6 +184,14 @@ if (pages.includes('/workflows/ecad/')) {
   if (!(await same(''))) flag(path, 'desktop', 'reset', `after Reset view, address bar and frame show ${await hash()}`);
   await pg.close();
 }
+// R-sidebar: folded to icons, it opens over the page on hover and folds again
+{
+  const pg = await browser.newPage({ viewport: { width: 1280, height: 800 } }), state = () => pg.evaluate(() => [Math.round(document.getElementById('sidebar').getBoundingClientRect().width), [...document.querySelectorAll('#sidebar .sec-link .label')].some((e) => e.offsetWidth > 0), Math.round(document.querySelector('main').getBoundingClientRect().left)]);
+  await pg.goto(origin + '/'); await pg.evaluate(() => localStorage.setItem('hb-rail', '1')); await pg.reload(); await pg.mouse.move(900, 400); await pg.waitForTimeout(400);
+  const shut = await state(); await pg.mouse.move(25, 100); await pg.waitForTimeout(600); const open = await state(); await pg.mouse.move(900, 400); await pg.waitForTimeout(600); const again = await state();
+  if (shut[1] || !open[1] || open[0] < 200 || open[2] !== shut[2] || again[0] !== shut[0]) flag('/', 'desktop', 'sidebar', `folded ${shut}, hovered ${open}, left ${again} (width, names shown, page edge)`);
+  await pg.close();
+}
 await browser.close(); server.close();
 
 // ── report ──────────────────────────────────────────────────────────────────
