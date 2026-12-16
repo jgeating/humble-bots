@@ -135,9 +135,11 @@ const B2S=[['B2C','B2C: anyone can buy by card'],['both','Both: card checkout, b
 // who the vendor mainly sells to (SCORING.md): [value, filter label, tag]
 const AUD=[['research_industrial','Research and industry','Research'],['mixed','Mixed','Mixed'],['hobby_maker','Hobby and makers','Hobby'],['education_competition','School and competition','School'],['none','Not known yet','']];
 // what a lab needs to put the part to work (SCORING.md): research.<signal> = {text, page, by}
-const SIG={ros:'ROS',sdk:'SDK',sim_model:'Simulation model',academic:'Research use',cad:'CAD files',datasheet:'Datasheets'};
+const SIG={ros:'ROS',sdk:'SDK',sim_model:'Simulation model',academic:'Used in research',cad:'CAD files',datasheet:'Datasheets'};
 const AUDBY={page:'Judged from the words on its own site',record:'Judged from its product description'};
-const audTag=v=>{const a=AUD.find(x=>x[0]===v.audience),b=v.audience_basis||{};return a?`<span class="tg au-${esc(v.audience)}" title="${esc(b.note||AUDBY[b.by]||'')}">${esc(a[2])}</span>`:'<span class="mute">–</span>'};
+// a known public fact is quoted; a label judged from a site's or a description's words only says so
+const audNote=v=>{const b=v.audience_basis||{};return ['known','owner'].includes(b.by)&&b.note?b.note:AUDBY[b.by]?AUDBY[b.by]+'.':''};
+const audTag=v=>{const a=AUD.find(x=>x[0]===v.audience),b=v.audience_basis||{};return a?`<span class="tg au-${esc(v.audience)}" title="${esc(audNote(v))}">${esc(a[2])}</span>`:'<span class="mute">–</span>'};
 const SHOPT=['robot_shop','supplier','marketplace'];
 const STATES=[['checked','Checked on its site'],['lead','Unconfirmed lead'],['kept','Kept by me'],['hid','Hidden / dead / duplicate']];
 const LIBN={actuators:'Actuators',arms:'Robot arms',extrusions:'Extrusions',fans:'Fans'};
@@ -235,7 +237,7 @@ function vendorPane(){
   return `<h2>${esc(v.name)}</h2>
 ${v.blurb?`<p class="blurb">${esc(v.blurb)}</p>`:'<p class="mute">No description yet.</p>'}
 <p><span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span> ${v.b2?`<span class="b2 b2-${esc(v.b2)}">${esc(v.b2==='both'?'B2B + B2C':v.b2)}</span>`:''} ${v.sells?`<span class="mute">sells ${esc({own:'its own products only',resale:'other makers\' products only',both:'its own products and other makers\''}[v.sells])}</span>`:''}</p>
-${v.audience?`<p>${audTag(v)} <span class="mute">${esc((v.audience_basis||{}).note||(AUDBY[(v.audience_basis||{}).by]||AUD.find(x=>x[0]===v.audience)[1])+'.')}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
+${v.audience?`<p>${audTag(v)} <span class="mute">${esc(audNote(v))}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
 <p>${esc(v.country||'country not known')} · fit <b>${fit(v)}</b> ${stOf(v)?`<span class="fl">${esc(stOf(v))}</span>`:''}</p>
 <p>${w?`<a href="${esc(w)}">${esc(w.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'<span class="mute">no website on file</span>'}</p>
 <p><button data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}">Keep</button> <button data-h="${esc(v.id)}" aria-pressed="${vd(v)==='drop'}">Hide</button></p>
