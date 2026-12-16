@@ -74,14 +74,16 @@
 // ---------- tables: as many columns as fit, least useful dropped first; a button above the table shows them all ----------
 // fitTable(table, box, { drop: [column numbers, first to go first], keep: (n) => never drop, text: a line beside the button }).
 // Runs again when the box changes width.
+window.refit = () => document.querySelectorAll("table").forEach((t) => t._fit && fitTable(t, t._fitBox)); // after a column is resized (columns.js)
 window.fitTable = (t, box, o) => {
   if (!t.tHead) return;
   if (o) t._fit = { ...o, all: t._fit ? t._fit.all : false };
-  o = t._fit; let bar = t.previousElementSibling; if (!bar || !bar.classList.contains("colbar")) { bar = document.createElement("div"); bar.className = "colbar"; t.before(bar); }
+  window.colWidths && window.colWidths(); // the reader's column widths first (columns.js)
+  t._fitBox = box; o = t._fit; let bar = t.previousElementSibling; if (!bar || !bar.classList.contains("colbar")) { bar = document.createElement("div"); bar.className = "colbar"; t.before(bar); }
   const st = document.getElementById(t.id + "-fit") || document.head.appendChild(Object.assign(document.createElement("style"), { id: t.id + "-fit" }));
   st.textContent = ""; t.classList.remove("allcols"); t.classList.add("fitting"); const w = [...t.tHead.rows[0].cells].map((c) => c.offsetWidth); t.classList.remove("fitting");
   const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let sum = w.reduce((a, b) => a + b, 0); const out = [], wide = sum > room;
-  if (wide && !o.all) for (const i of o.drop) { if (sum <= room) break; if (!o.keep || !o.keep(i)) { sum -= w[i]; out.push(i); } }
+  if (wide && !o.all) for (const i of o.drop) { if (sum <= room) break; if ((!o.keep || !o.keep(i)) && !(window.colSized && window.colSized(t.tHead.rows[0].cells[i]))) { sum -= w[i]; out.push(i); } }
   if (wide && o.all) t.classList.add("allcols");
   if (out.length) st.textContent = out.map((i) => `#${t.id} tr>:nth-child(${i + 1})`).join(",") + "{display:none}";
   bar.style.width = room + "px"; bar.hidden = !wide && !o.text;

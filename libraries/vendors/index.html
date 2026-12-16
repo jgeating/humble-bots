@@ -215,10 +215,11 @@ function compute(){
 // Columns the reader ticks (state 2) and the sorted one are never dropped. The ticks in the Columns menu show what is on screen.
 let fitDrop=[],fitKeep=()=>false,fitOff=[];
 function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'fitc'}));
- st.textContent='';fitOff=[];t.classList.add('fitting');t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';t.classList.remove('fitting');
- let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k]);fitOff.push(k)}}
+ window.colWidths&&colWidths();st.textContent='';fitOff=[];t.classList.add('fitting');t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';t.classList.remove('fitting');
+ let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)&&!(window.colSized&&colSized($('#head').querySelector(`[data-s="${k}"]`)))){sum-=w[k];out.push(at[k]);fitOff.push(k)}}
  st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':'';
  for(const i of document.querySelectorAll('#cmenu [data-col]'))if(!i.disabled)i.checked=i.dataset.col in w&&!fitOff.includes(i.dataset.col)}
+window.refit=()=>{if($('#head').children.length)fitCols()}; // after a column is resized (columns.js)
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
   const K=vis();fitDrop=['state','lib','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
