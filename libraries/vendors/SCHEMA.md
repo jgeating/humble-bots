@@ -73,8 +73,8 @@ after every drop, collector, profile and sweep, and win.
 
 | Field | Meaning |
 |---|---|
-| `audience` | `research_industrial`, `mixed`, `hobby_maker`, `education_competition`, or null (no evidence) |
-| `audience_basis` | `by` (`owner`, `known`, `page`, `record`), `note` (a readable sentence quoting the vendor's own words, or the fact), `terms` (the words counted), `page`, `accessed`, `drop` |
+| `audience` | `research_industrial`, `mixed`, `hobby_maker`, `education_competition`, or null (no evidence, or no robot-part category) |
+| `audience_basis` | `by` (`owner`, `known`, `page`, `record`), `note` (a readable sentence quoting the vendor's own words, or the fact; null when the quote would be under five words), `terms` (the words counted), `page`, `accessed`, `drop` |
 | `research` | research-grade signals: `ros`, `sdk`, `sim_model`, `academic`, `cad`, `datasheet`, each `{text, page, by}`: one whole sentence from the vendor's own page (`by: page`), a named public fact (`known`) or the owner's word (`owner`); null when none |
 | `research_score`, `research_why` | 0..100 ranking for robot suppliers (vendors with a robot-part category), with every point's reason; null otherwise |
 

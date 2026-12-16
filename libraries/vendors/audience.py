@@ -21,8 +21,9 @@ TERMS = {
                              r"robotics competition|competition robot|teachers?\b|educators?\b|kids|curriculum",
     "hobby_maker": r"hobby(?:ist)?s?\b|\bDIY\b|Arduino|Raspberry Pi|\bmicro:bit|\bRC (?:car|plane|model)s?|FPV|"
                    r"makers? community|for makers",
-    "research_industrial": r"research(?:ers?)?\b(?!\s*(?:and|&|,)\s*development)|universit(?:y|ies)|laborator(?:y|ies)|academic|industrial|"
-                           r"humanoid|quadruped|legged|collaborative robots?|\bcobots?\b|\bOEMs?\b|"
+    "research_industrial": r"research(?:ers?)?\b(?!\s*(?:and|&|,)\s*development)|universit(?:y|ies)|laborator(?:y|ies)|academic|"
+                           r"industrial (?:robots?|robotics|automation|arms?|manipulators?|customers|users)|"
+                           r"humanoid|quadruped|legged|collaborative robots?|\bcobots?\b|"
                            r"factory automation|aerospace|surgical|embodied (?:AI|intelligence)",
 }
 # What research-grade buyers look for on a product page. Case-sensitive (flags local with (?i:...)); each term
@@ -49,18 +50,23 @@ COMPETITION = re.compile(r"\bFIRST\s*(?:Robotics|Tech|LEGO)|\bFRC\b|\bFTC\b|\bVE
 REJECT = {
     "*": re.compile(r"(?i)we may collect|privacy|cookie"),
     "cad": re.compile(r"(?i)upload (?:your|a|the) CAD|whether you have|you have a|your (?:own )?(?:CAD|drawings?)"),
-    "academic": re.compile(r"(?i)competition|contest|olympiad|robocon|championship|combat|fighting|booth|exhibit|trade (?:show|fair)"),
+    "academic": re.compile(r"(?i)competition|contest|olympiad|robocon|championship|combat|fighting|booth|exhibit|"
+                           r"trade (?:show|fair)|from the labs? of|founded|founders?|co-?founder|spin-?off|born in|started (?:with|in|at|as)|"
+                           r"alumni|Ph\.? ?D|recogni[sz]ed by|award"),   # origin stories and praise are not research use
+    "datasheet": re.compile(r"(?i)\boffers?\b|service|design process|study"),   # a design service, not a product sheet
 }
 GENERIC = {"Advanced", "Top", "Leading", "Local", "Many", "Other", "Partner", "Our", "Famous", "Renowned", "Domestic",
            "Major", "Key", "Several", "Various", "Open", "The", "A", "Each", "Every"}   # "<word> University", unnamed
 RX = {**{k: re.compile(v, re.I) for k, v in TERMS.items()}, **{k: re.compile(v) for k, v in SIGNALS.items()}}
-SENT = re.compile(r"(?<=[.!?。！？])\s+|\n+")
+SENT = re.compile(r"(?<!\bpp\.)(?<!\bvol\.)(?<!\bNo\.)(?<!\bal\.)(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)"
+                  r"(?<=[.!?。！？])\s+(?![a-z0-9])|\n+")   # abbreviations and "pp. 27" do not end a sentence
 CLAUSE = re.compile(r"(?<=[,;:|·•–—])\s+")
 
 
 def sentence(text, a, b, most=240):
     """The whole sentence (else clause) around text[a:b], never cut mid-word; at most `most` characters."""
-    s0 = max([m.end() for m in SENT.finditer(text, 0, a)] or [0])
+    w = max(0, a - 4000)                    # look back a bounded window: scans stay linear
+    s0 = max([m.end() for m in SENT.finditer(text, w, a)] or [w])
     m = SENT.search(text, b)
     s1 = m.start() if m else len(text)
     if s1 - s0 > most:
@@ -88,9 +94,10 @@ def scan(text, page=None):
             whole = sentence(text, m.start(), m.end(), most=2000)     # reject on the whole sentence, not the clause
             if any(x.search(whole) for x in (REJECT["*"], REJECT.get(k)) if x):
                 continue
-            if k == "academic" and m.group(0).split()[0] in GENERIC:
+            if k == "academic" and (m.group(0).split()[0] in GENERIC
+                                    or len(re.findall(r"\b[a-z]{2,}\b", t)) < 2):   # a title-case list entry
                 continue
-            if len(t.split()) >= (5 if k == "academic" else 2):   # a named place in a real sentence, not a menu
+            if len(t.split()) >= (8 if k == "academic" else 2):   # a named place in a real sentence, not a list entry
                 hits.setdefault(t, {"text": t, "page": page, "term": m.group(0)})
         if hits:
             out[k] = sorted(hits.values(), key=lambda h: -min(len(h["text"]), 160))[:3]
@@ -113,12 +120,19 @@ def decide(found):
     side = {"education_competition": len(comp) + 0.5 * len(edu),
             "hobby_maker": len(found.get("hobby_maker", [])),
             "research_industrial": len(found.get("research_industrial", []))}
+    res = found.get("research_industrial", [])
+    if len(res) == 1 and not STRONG.search(res[0]):    # one loose word ("research", "aerospace") decides nothing
+        side["research_industrial"] = 0
     a, b = sorted(side, key=side.get, reverse=True)[:2]
     if not side[a]:
         return None, []
     if side[b] >= 2 and side[b] >= side[a] / 2:
         return "mixed", [a, b]
     return a, [a]
+
+
+STRONG = re.compile(r"humanoid|quadruped|legged|collaborative robot|cobot|industrial (?:robot|manipulator|arm)|"
+                    r"embodied|surgical")   # robot products: one of these alone is enough
 
 
 SIDE = {"education_competition": "education or competition", "hobby_maker": "hobbyists and makers",
@@ -128,8 +142,8 @@ SIDE = {"education_competition": "education or competition", "hobby_maker": "hob
 def note(sides, quotes, where):
     """A readable sentence: which audience the vendor's own words point to, with the sentence that shows it."""
     who = " and ".join(SIDE[x] for x in sides)
-    q = "; ".join(f'"{quotes[x]}"' for x in sides if quotes.get(x))
-    return f"{where} speaks to {who}" + (f": {q}" if q else ".")
+    q = "; ".join(f'"{quotes[x]}"' for x in sides if len((quotes.get(x) or "").split()) >= 5)
+    return f"{where} speaks to {who}: {q}" if q else None     # a quote under five words tells a reader nothing
 
 
 def load(drops_dir):
@@ -157,9 +171,15 @@ def apply_roles(out, known):
                 r["flags"].remove("role_unknown")
 
 
+ROBOT = set(json.loads((HERE / "relevance.json").read_text())["research_score"]["product"])
+
+
 def classify(r, known, pages, verdict):
     """Sets r["audience"], r["audience_basis"] and r["research"] = {signal: {text, page, by}}; strongest source wins
     per signal and for the audience: owner, then known facts, then the vendor's own pages, then the record."""
+    if not ROBOT & set(r["categories"]):     # audience is a robot-supplier question: extruders, fans, catalogues stay null
+        r["audience"] = r["audience_basis"] = r["research"] = None
+        return
     pg = pages.get(r["id"]) or {}
     hits = (pg.get("hits") or {}) if pg.get("status") == "ok" else {}
     k = known.get(r["id"]) or {}
