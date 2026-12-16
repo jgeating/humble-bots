@@ -92,6 +92,7 @@ The method, tools, reviewers and skills stay here in `humble-hustle/cad/`. Proje
 | [`FUSION_GOTCHAS.md`](FUSION_GOTCHAS.md) | API traps |
 | [`fusion-skeleton/`](fusion-skeleton/) | robot-scale skeleton: YAML → Fusion frames and parameters, export, URDF; demo arm |
 | [`agents/`](agents/) | reviewer subagents: `cad-clearance-critic`, `cad-dfm-review` |
+| [`dfm/`](dfm/RULES.md) | DFM rules, [`CHECKLIST.md`](dfm/CHECKLIST.md) and report format, `tools/draw_check.py`; the DFM critic owns them |
 | [`skills/cad-start/`](skills/cad-start/SKILL.md) | session start checklist |
 | [`../agents/skills/screw-modeling/`](../agents/skills/screw-modeling/SKILL.md) | real screws and real holes |
 | [`../tools/cad/`](../tools/cad/) | Onshape tooling (FeatureScript, API client with a spend lock, DFM/DFA checklists) |

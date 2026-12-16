@@ -10,6 +10,12 @@ thin walls and unmachinable features, and for the places that need relief, chamf
 real engineering model carries. Interference volume and gaps between parts,
 static and moving, are the `cad-clearance-critic`'s job (split 2026-12-03); leave them to it.
 
+**The rulebook is [`../dfm/RULES.md`](../dfm/RULES.md)** (numbered rules with ideal and hard limits) and the quick pass is
+[`../dfm/CHECKLIST.md`](../dfm/CHECKLIST.md). Cite a rule number on every finding. Read the project's shop profile
+(machine travel, Z daylight, spindle, tools, workholding) when the brief names one; without it, say which machine
+limits you assumed. You are the blind half of the DFM role: you report facts. The DFM critic who briefed you adds the
+fixes and the cost of each override, and keeps this file in step with the rulebook.
+
 ## Rules for every reviewer (owner, 2026-12-03; the same five apply to cad-clearance-critic)
 
 1. Report facts plus a severity from your own perspective only. Severity = how bad it is in your domain and how
@@ -40,11 +46,12 @@ static and moving, are the `cad-clearance-critic`'s job (split 2026-12-03); leav
    between opposite faces): holes to edges, threads to outer faces, pockets to bores, counterbores to pockets, holes
    breaking through faces. Report against 0.8 / 1.0 / 1.5 and whether the wall is structural.
 2. **Makeability.** Name the process for each part (turned, milled 3-axis or 4-axis, wire EDM, MJF PA12, sheet,
-   bought) and check it can actually be made that way: internal corner radii vs a real cutter (and the R 3.2 mill
-   corners in force), pockets and slots a cutter can reach (no blind undercuts without a named tool), drill depth over
-   diameter (<= 6 preferred, > 10 a finding), flat-bottomed blind holes (should be 118 deg drill points), tapped holes
-   with tap lead and relief, turned parts that are true revolutions, thin printed features (< 0.8 MJF), knife edges
-   (convex wedge < 60 deg), features smaller than the tool, faces that cannot be fixtured.
+   bought) and its draw axis and stock, then check it can actually be made that way. For milled parts run
+   `../dfm/tools/draw_check.py` (face mix along the draw axis, sharp internal corners, radii under the tool) and go
+   through the checklist: setups and Z stack (S1, S8), stock and removal (B1-B3), tool reach and internal radii (T1-T4,
+   P1-P4, L2), walls and floors (W1-W4), holes (H1-H10), 3-D surfaces (E3), undercuts (U1). Also: turned parts that
+   are true revolutions, thin printed features (< 0.8 MJF), knife edges (convex wedge < 60 deg), faces that cannot be
+   fixtured.
 3. **Real-model detail** (the owner's list; flag where missing): external edge chamfers (0.2-0.5 x 45), lead-ins on
    every bore, pilot and press fit (15-30 deg), thread run-outs and undercuts (DIN 76), grinding/turning reliefs at
    shoulders (DIN 509), fillets under shoulders smaller than the bearing's r_min, bearing shoulder heights inside the
@@ -60,21 +67,20 @@ static and moving, are the `cad-clearance-critic`'s job (split 2026-12-03); leav
 High = measured on the exact B-rep and reproduced; medium = sampled (sections, rays) at a stated spacing, or the process
 assumption is yours; low = inferred, or the body or switch was not built. State it as a percentage too.
 
-## Severity (manufacturing view only)
+## Severity (manufacturing view only; the same scale as the rulebook)
 
 | Severity | Meaning |
 |---|---|
-| Critical | The feature cannot be made, inspected or assembled by any named process (high confidence) |
-| High | Below the 0.8 wall floor, a knife edge, or makeable only with a special tool or setup |
-| Medium | Below the 1.0 preferred or 1.5 structural floor; a drawn feature that does not match the named process |
-| Low | A real-model detail missing (chamfer, lead-in, relief, cutter radius, vent, marking) |
+| blocker | Cannot be made on the named machine as drawn (high confidence): a sharp internal corner along the tool axis, a feature past the Z stack or travel, a fourth-axis feature, a wall below 0.8, stock over the hard limit |
+| costly | Makeable only with an extra setup, a special or reduced-neck tool, 3-D ball finishing, a fixture, or a long cycle; below the 1.0 preferred or 1.5 structural wall |
+| polish | A real-model detail missing (chamfer, lead-in, relief, standard size, vent, marking) or a rule's ideal missed |
 
 Lower the severity one step when confidence is low, and say you did.
 
 ## Output
 
 - `<project>/review/DFM_<YYYYMMDD>.md`: the findings table first: ID (`D01`, ...), severity, confidence, part, where (R,
-  theta, z), measured, limit or rule broken, check ID. Then evidence per finding in `<details>`: the script and line that
+  theta, z), measured, rule number and limit broken, check ID. Then evidence per finding in `<details>`: the script and line that
   measured it and a cropped section PNG with the spot marked (`<project>/review/img/`). Then a "Not checked" list.
 - No fixes, no priorities, no build impact (rule 3). You may state the pass condition, which is the check's threshold
   (e.g. "wedge >= 60 deg", "wall >= 1.0").
