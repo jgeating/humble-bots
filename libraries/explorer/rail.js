@@ -51,15 +51,15 @@ function filtersHTML() {
   <button id="reset" hidden>Clear filters</button>`;
 }
 const FCOUNT = new WeakMap(); // rows array -> per-field counts (the Y, X and colour lists share one count)
-// owner 2026-11-26: show how many rows (under the other filters) have each field, most common first
+// owner 2026-11-26: show how many rows (under the other filters) have each field, most common first;
+// owner 2026-12-16: two groups only, Total and Specific (SPECIFIC in fields.js), each sorted by that count
 function fieldOptions(F, val, sel) {
-  const rs = rows(), n = rs.length || 1;
+  const rs = rows();
   let c = FCOUNT.get(rs);
   if (!c) FCOUNT.set(rs, (c = Object.entries(F).map(([k, f]) => [k, f, rs.reduce((a, r) => a + (f[2](r) != null), 0)]).sort((a, b) => b[2] - a[2])));
   const o = ([k, f, m]) => `<option value="${val(k)}"${val(k) === sel ? " selected" : ""}>${f[0]} (${m})</option>`;
-  const common = c.filter((x) => x[2] >= n / 2), rare = c.filter((x) => x[2] < n / 2);
-  return (common.length ? `<optgroup label="Common · half or more of ${rs.length}">${common.map(o).join("")}</optgroup>` : "") +
-    (rare.length ? `<optgroup label="Uncommon">${rare.map(o).join("")}</optgroup>` : "");
+  const grp = (label, xs) => xs.length ? `<optgroup label="${label}">${xs.map(o).join("")}</optgroup>` : "";
+  return grp("Total", c.filter(([k]) => !SPECIFIC.has(k))) + grp("Specific · per kg, per $, figures of merit", c.filter(([k]) => SPECIFIC.has(k)));
 }
 // owner 2026-11-26: every axis can be limited to a range (e.g. diameter < 50 mm, or 20-75 mm); kept per field
 function rngHTML(k, F) {

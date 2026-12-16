@@ -22,8 +22,13 @@ const EST_OWN = { actuators: { Km_out: (r) => r.derived.Km_out, W_at_rated: (r) 
 const isEst = (r, k) => { const o = r && r.derived && EST_OWN[tabOf(r)][k]; return !!(o && o(r) == null && S.useEst && r.est && r.est[k]); };
 
 // ---------- types (gear class / motor topology) ----------
-const CLASS_COL = { "QDD (<12:1)": "--c-qdd", "high-ratio gear": "--c-high", "cycloid": "--c-cyc", "strain-wave": "--c-sw", "direct": "--c-dd", "ratio unknown": "--none" };
-const CLASS_TXT = { "QDD (<12:1)": "QDD", "high-ratio gear": "Planetary", "cycloid": "Cycloid", "strain-wave": "Strain wave", "direct": "Direct", "ratio unknown": "Unknown" };
+// gear class (actuators/gear_class.py, owner 2026-12-16: "No more QDD, instead, break planetary into single and dual stage")
+const CLASS_COL = { "planetary, 1 stage": "--c-qdd", "planetary, 2+ stage": "--c-high", "planetary, stages unknown": "--c-pu", "strain-wave": "--c-sw", "cycloid": "--c-cyc",
+  "spur": "--c-sp", "direct": "--c-dd", "gear not stated": "--c-gx", "ratio unknown": "--none" };
+const CLASS_TXT = { "planetary, 1 stage": "Planetary, 1 stage", "planetary, 2+ stage": "Planetary, 2+ stage", "planetary, stages unknown": "Planetary, stages ?", "strain-wave": "Strain wave",
+  "cycloid": "Cycloid", "spur": "Spur", "direct": "Direct", "gear not stated": "Gear not stated", "ratio unknown": "Unknown" };
+const STAGE_BY = { stated: "stated by the maker", code: "from the model code", ratio: "from the ratio" };
+const stageTxt = (r) => { const d = r.derived || {}; return d.stages ? `${d.stages} stage${d.stages > 1 ? "s" : ""} ${STAGE_BY[d.stages_by] || ""}`.trim() : ""; };
 const TOPO_COL = { "Radial Frameless Inrunner": "--c-qdd", "Radial Slotless Frameless": "--c-sw", "Radial Frameless Outrunner": "--c-cyc", "Radial Housed DDR Torque": "--c-high",
   "Radial Housed Outrunner": "--warn", "Axial Flux (PCB Stator)": "--c-ref", "Axial Flux (Wound / Iron / Yokeless)": "--c-dd", "Radial Slotless Housed": "--good", "Miniature Coreless / Brushed DC": "--none" };
 const TOPO_TXT = { "Radial Frameless Inrunner": "Frameless inrunner", "Radial Slotless Frameless": "Slotless frameless", "Radial Frameless Outrunner": "Frameless outrunner",
@@ -79,6 +84,10 @@ extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"],
   ["R_ohm", "Resistance (line-line)", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["J_rotor_kgm2", "Rotor inertia", "kg·m²"],
   ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
   ["speed_noload_rpm", "No-load speed", "rpm"], ["pcb_layers", "PCB layers", ""], ["lead_time_wk", "Lead time", "wk"]]);
+
+// Axis and colour lists come in two groups (owner 2026-12-08, again 2026-12-16): Total (absolute amounts) and Specific
+// (per kg, per $, per size, figures of merit, efficiencies). No common / uncommon split; each group sorted by rows with the field.
+const SPECIFIC = new Set(["usd_per_Nm", "Tpk_per_kg", "Km_per_kg", "FoM1", "FoM2", "FoM3", "Nm_per_usd", "kg_per_usd", "W_per_usd", "efficiency_pct"]);
 
 // ---------- per-tab config ----------
 const TQ_COL = (r) => /TQ/.test(r.vendor) ? ["TQ ILM", cssv("--bad")] : ["Other", cssv("--c-qdd")];

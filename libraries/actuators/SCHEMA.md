@@ -8,8 +8,11 @@ Contributors (Claude sweeps, Codex, Gemini, Dot) all write **drops** in this for
 ## Scope
 
 Rotary robot-joint actuators sold as one unit: motor + gearbox (or direct drive), usually with
-driver and encoder. Classes: QDD planetary (ratio < 12), multi-stage planetary, cycloid,
-strain-wave (harmonic), direct drive, smart servo. Size focus 40–130 mm OD, 1–200 N·m peak;
+driver and encoder. Gear classes (`derived.class`, set by `gear_class.py`): planetary 1 stage,
+planetary 2+ stage, planetary with stages unknown, strain-wave (harmonic), cycloid, spur (smart servos),
+direct drive, gear not stated, ratio unknown. Stage count comes from the maker's stated count in the
+record's text, then the model code (P1/P2), then the ratio (≤ 12:1 one stage, ≤ 100:1 two, above three),
+the ratio only for records whose gear is planetary; `derived.stages_by` and `class_basis` say which. Size focus 40–130 mm OD, 1–200 N·m peak;
 anything outside is kept but flagged `out_of_focus`. Linear actuators are out of scope for now.
 
 ## One record (JSON)
@@ -55,9 +58,9 @@ All are optional numbers (null when unpublished); units are in the name; copy th
 | Group | Fields |
 |---|---|
 | Size | `OD_mm`, `L_mm`, `width_mm`, `height_mm` (box-shaped units), `bore_mm` (through-hole), `hollow` (bool: true = through-hole for cables/shaft, false = maker shows a solid shaft), `mass_g` |
-| Torque | `T_rated_Nm`, `T_peak_Nm` (repeatable start-stop peak), `T_max_Nm` (one-off instantaneous maximum), `T_peak_duration_s`, `T_stall_Nm`, `T_backdrive_Nm` |
+| Torque | `T_rated_Nm`, `T_peak_Nm` (repeatable start-stop peak), `T_max_Nm` (one-off instantaneous maximum), `T_peak_duration_s`, `T_stall_Nm`, `T_backdrive_Nm` (output torque to back-drive it; `T_backdrive_cond`) |
 | Speed | `speed_rated_rpm`, `speed_noload_rpm`, `speed_max_rpm` |
-| Gear | `ratio`, `efficiency_pct`, `backlash_arcmin`, `stiffness_Nm_per_arcmin`, `J_out_kgm2`, `J_rotor_kgm2` |
+| Gear | `ratio`, `efficiency_pct` (maker's gearbox or actuator efficiency; `efficiency_cond` says which and where), `backdrivable` (true/false only as stated; `backdrivable_cond`), `backlash_arcmin`, `stiffness_Nm_per_arcmin`, `J_out_kgm2`, `J_rotor_kgm2` |
 | Bearing loads | `load_axial_N`, `load_radial_N`, `load_moment_Nm` |
 | Electrical | `voltage_V` (nominal), `voltage_min_V`, `voltage_max_V`, `I_rated_A`, `I_peak_A`, `I_basis` (rms/peak/dc), `Kt_out_NmA`, `Kt_motor_NmA`, `Kv_rpm_per_V`, `R_ohm`, `L_mH`, `pole_pairs`, `power_rated_W`, `power_peak_W` |
 | Feedback, control | `encoder_motor_bits`, `encoder_out_bits`, `control_rate_kHz`, `comm` (text: CAN, CAN-FD, EtherCAT, RS485…), `brake` (bool) |
@@ -101,7 +104,7 @@ distributor · 1 = RFQ / quote only · 0 = discontinued or no buying route found
    how a reference design (`reference.local.json`, e.g. your own target) appears on the actuator chart, labelled baseline, unvalidated,
    until verified claims exist.
 4. **Compare at equal reflected inertia, not equal ratio.** Higher N always wins Km_out and
-   loses transparency; the chart colours by ratio class so QDD and strain-wave never mix silently.
+   loses transparency; the chart colours by gear class so single-stage planetary and strain-wave never mix silently.
 
 ## Lineage drops: clones, white labels and where things are made
 

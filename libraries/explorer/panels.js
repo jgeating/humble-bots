@@ -26,7 +26,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
     .map(([l, v, u, e]) => `<dt>${l}</dt><dd${e ? ` class="est" title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}>${e ? "≈ " : ""}${fmt(v, 4)} ${u}</dd>`).join("");
   el.innerHTML = `${detailBar(r)}<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>
    <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
-   <div class="pills"><span class="pill"><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
+   <div class="pills"><span class="pill"${r.class_basis ? ` title="${esc(r.class_basis)}"` : ""}><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
      <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
      <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span><span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
      <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "two independent sources agree" : r.tier === "T5" ? esc(S.meta.motor_source || "") : "single source"}">${r.tier}</span>
@@ -50,7 +50,8 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
     <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc(q.note || "")}</span></div></div></div></details>`;
 }
 function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
-  const t = [["Kt basis", r.Kt_basis], ["R basis", r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
+  const bd = r.backdrivable == null ? null : (r.backdrivable ? "yes" : "no") + (r.backdrivable_cond ? ` (maker: “${r.backdrivable_cond}”)` : "");
+  const t = [["Gear class", r.class_basis], ["Efficiency is", r.efficiency_cond], ["Backdrive torque is", r.T_backdrive_cond], ["Backdrivable", bd], ["Kt basis", r.Kt_basis], ["R basis", r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
     ["Integration", (r.integration || []).join(", ")], ["Motor inside", r.motor_ref && r.motor_ref.motor_id], ["Price route", r.price_route],
     ["Form factor", r.form_factor], ["Series", r.series], ["Topology", r.topology_full], ["Category", r.category], ["Status", r.status], ["Buying", r.buy_note],
     ["Lead time", r.lead_time], ["Km check", r.km_check && r.km_check.badge],

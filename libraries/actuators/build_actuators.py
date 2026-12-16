@@ -24,6 +24,8 @@ import estimate  # noqa: E402
 import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
 import explorer_data  # noqa: E402
+import gear_class  # noqa: E402
+import drive_meta  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -125,19 +127,6 @@ def sourceability(r):
     return 2 if r.get("price_usd") else 1 if buy else 0
 
 
-def ratio_class(r):
-    n = r.get("ratio")
-    if r["gear"] == "direct" or (n is not None and n <= 1.01):
-        return "direct"
-    if r["gear"] == "strain_wave":
-        return "strain-wave"
-    if r["gear"] == "cycloid":
-        return "cycloid"
-    if n is None:
-        return "ratio unknown"
-    return "QDD (<12:1)" if n < 12 else "high-ratio gear"
-
-
 # Owner 2026-12-04 (HFB-0267): rank by the repeatable start-stop peak; a one-off instantaneous maximum belongs in
 # T_max_Nm. A row whose flags say T_peak_Nm holds the instantaneous maximum is kept but left out of peak rankings.
 INSTANT_PEAK = re.compile(r"^T_peak_is_(instant|'maximum_instantaneous')", re.I)
@@ -186,7 +175,7 @@ def derive(r):
             d["W_at_rated"] = round((tr / km) ** 2, 1)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
     d["sourceability"] = sourceability(r)
-    d["class"] = ratio_class(r)
+    gear_class.attach(r, d)  # planetary 1 / 2+ stage, strain-wave, ... (owner 2026-12-16)
     od = r.get("OD_mm")  # unknown OD (box-shaped servos, missing drawings) does not exclude a row
     d["in_focus"] = (od is None or 40 <= od <= 130) and (tp is None or 1 <= tp <= 200)
     return d
@@ -281,6 +270,7 @@ def build(check=False):
     for r in acts:
         r["flags"] = sorted(set(r["flags"] + rec.implausible(r, PLAUSIBLE)))
         r["derived"] = derive(r)
+        drive_meta.attach(r)  # efficiency / backdrive up from specs_extra, with their conditions (owner 2026-12-16)
         r["tier"] = tier(r)
         r["agree"] = sorted(r.get("agree", []))
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))

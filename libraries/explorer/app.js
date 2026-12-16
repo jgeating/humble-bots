@@ -223,7 +223,7 @@ function tipHTML(p, xk, yk, ck) {
     return v == null ? "" : `<dt>${F[k][3]}</dt><dd>${e ? "≈ " : ""}${fmt(v)} ${F[k][1]}${e ? ` <span class="v">±${e.err_pct}%</span>` : ""}</dd>`; };
   const estNote = p.hollow || p.ref ? "" : [...new Set([xk, yk, ck].filter((k) => k && isEst(r, k)))].map((k) => `<div class="estn"><b>≈ ${F[k][3]}</b> ${esc(r.est[k].how)}</div>`).join("");
   const ks = [...new Set([yk, xk, ck, "price_usd"].filter(Boolean))].slice(0, 4);
-  const d = r.derived || {}, sub = p.ref === 1 ? "baseline, unvalidated" : `${esc(r.vendor || "")}${p.hollow ? " · actuator ÷ ratio · click to open" : ""}${!p.hollow && !p.ref && d.driver != null ? " · " + drvOf(r)[0].toLowerCase() : ""}${!p.hollow && !p.ref && d.hollow ? " · hollow" : ""}`;
+  const d = r.derived || {}, sub = p.ref === 1 ? "baseline, unvalidated" : `${esc(r.vendor || "")}${p.hollow ? " · actuator ÷ ratio · click to open" : ""}${!p.hollow && !p.ref && d.driver != null ? " · " + drvOf(r)[0].toLowerCase() : ""}${!p.hollow && !p.ref && d.hollow ? " · hollow" : ""}${!p.ref && d.stages ? " · " + stageTxt(r) : ""}`;
   return `${im ? `<img src="${im}" alt="">` : ""}<div class="tt"><b>${p.ref === 1 ? "Reference" : esc(r.name)}</b><span class="v">${sub}</span><dl class="kv">${p.hollow ? `<dt>${F[xk][3]}</dt><dd>${fmt(p.x)}</dd><dt>${F[yk][3]}</dt><dd>${fmt(p.y)}</dd>` : ks.map(row).join("")}</dl>${estNote}</div>`;
 }
 function applyThr() { // dim points failing the colour-bar threshold; returns how many pass
