@@ -13,10 +13,17 @@ FIELD = {"mass_kg": "mass", "reach_mm": "reach", "payload_kg": "payload", "repea
          "tcp_speed_mps": "tool speed", "size_mm": "frame size", "airflow_max_m3h": "max airflow",
          "pressure_max_Pa": "max static pressure", "noise_dBA": "noise", "power_W": "power", "speed_rpm": "speed",
          "voltage_V": "voltage", "current_A": "current", "pq_curve": "airflow-pressure curve", "depth_mm": "depth",
-         "mass_kg_m": "mass per metre", "outer_w_mm": "width", "outer_h_mm": "height", "bore_mm": "bore",
+         "mass_kg_m": "mass per metre", "corner_hole_pitch_mm": "corner hole pitch", "corner_hole_d_mm": "corner hole size",
+         "alloy": "alloy", "outer_w_mm": "width", "outer_h_mm": "height", "bore_mm": "bore",
          "wall_mm": "wall thickness", "T_peak_Nm": "peak torque", "T_rated_Nm": "rated torque"}
 INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
-                      r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:)")
+                      r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:|"
+                      # how a drawing or table was read: provenance for collectors, not a doubt for readers
+                      r"shape:|letters_from_drawing|letters_inferred|column_meaning_inferred|section_assumption|"
+                      r"section_missing|outer_is_ear_envelope|from_table:|alloy_page_level|no_price|rfq_only|"
+                      r"series_unknown|standard_not_stated|density_assumed|borderline:|pitch_column_|outer_w_h_read_as|"
+                      r"corner_hole_is_slot|series_level_listing|section_image_is_photo|no_drawing:|outer_h_not_tabulated|"
+                      r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned)")
 
 
 def _f(s):
@@ -33,6 +40,8 @@ def _cap(s):
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^spotcheck:differs:([\w.]+):(.+?) vs (.+?)(?: \((.+)\))?$",
      lambda m: f"A spot check found {_f(m[1])} {m[3]}{' at ' + m[4] if m[4] else ''}; the record says {m[2]}"),
+    (r"^spotcheck:(?:doubtful|differs):([\w.]+)\s*\((.+?)\)?$",
+     lambda m: f"A spot check doubts the {_f(m[1])}: {m[2].replace('systematic: ', '').rstrip(')')}"),
     (r"^spotcheck:wrong:(.+)$", lambda m: f"A spot check found {_f(m[1])} wrong; a correction is due"),
     (r"^spotcheck:image_family_unflagged", lambda m: "The photo shows the whole series, not this size alone"),
     (r"^spotcheck:unsupported:(.+)$", lambda m: f"A spot check could not find {_f(m[1])} on the cited page"),
@@ -50,7 +59,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^from_drawing:(.+)$", lambda m: f"{_f(m[1])} measured from a drawing"),
     (r"^from_arm_lengths", lambda m: "Reach added up from the published arm lengths"),
     (r"^(?:from_series_name|from_model_name):(.+)$", lambda m: f"{_f(m[1])} taken from the model or series name"),
-    (r"^derived:(.+)$", lambda m: f"{_f(m[1])} worked out from other published figures"),
+    (r"^derived:([\w.]+)", lambda m: f"{_f(m[1])} worked out from other published figures"),
     (r"^(?:search_snippet_only|snippet_only|search_summary_only|summary_only|basis:search_summary)",
      lambda m: "Values come from a web search summary; the maker's page was not read"),
     (r"^(?:page_fetch_unavailable|unverified_by_fetch|fetch_blocked)", lambda m: "The maker's page could not be opened to confirm the values"),
@@ -59,7 +68,8 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^(?:source_reseller_page|distributor_page|reseller_only|datasheet_hosted_by_distributor)(?::(.+))?",
      lambda m: "Values come from a reseller's page" + (f" ({m[1]})" if m[1] else "")),
     (r"^implausible:([\w.]+)(?::(.+))?", lambda m: f"{_f(m[1])} looks implausible" + (f" ({m[2].replace('_', ' ')})" if m[2] else "")),
-    (r"^(?:doubt|suspect):(.+)$", lambda m: f"{_f(m[1])} is doubtful"),
+    (r"^wall_unknown", lambda m: "Wall thickness not published"),
+    (r"^(?:doubt|doubtful|suspect):(.+)$", lambda m: f"{_f(m[1])} is doubtful"),
     (r"^check:([\w.]+):(.+)$", lambda m: f"Check {_f(m[1])}: {m[2].replace('_', ' ')}"),
     (r"^check:(.+)$", lambda m: f"To check: {m[1].replace('_', ' ')}"),
     (r"^(?:approx_value|approx):(.+)$", lambda m: f"{_f(m[1])} is approximate"),
@@ -97,6 +107,21 @@ def sentence(flag):
     for k, v in FIELD.items():
         words = re.sub(rf"\b{re.escape(k.replace('_', ' '))}\b", v, words)
     return _cap(words + (f": {_f(rest) if rest in FIELD else rest.replace('_', ' ')}" if rest else ""))
+
+
+NOTE_WORK = re.compile(r"fetch|snippet|not opened|blocked|\b40[34]\b|\b429\b|rate.limit|robots\.txt|search.result|"
+                       r"search summary|hotlink|referer|user agent|login|cookie|unreachable|\bHTTP\b|HEAD\b|"
+                       r"not filed|\bfiled\b|\bflag|\bdrop\b|checked 20\d\d|earlier reading|collector", re.I)
+
+
+def reader_notes(text):
+    """(readable part, working part) of a free-text note: sentences about collecting go to the second."""
+    if not isinstance(text, str) or not text.strip():
+        return text, None
+    keep, work = [], []
+    for sent in re.split(r"(?<=[.;])\s+(?=[A-Z(])", text.strip()):
+        (work if NOTE_WORK.search(sent) else keep).append(sent)
+    return (" ".join(keep) or None), (" ".join(work) or None)
 
 
 def doubts(flags):

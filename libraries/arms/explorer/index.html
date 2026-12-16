@@ -69,7 +69,7 @@ window.CFG = {
       ${js ? `<details open><summary>Joints</summary><table>${js}</table></details>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${L.product ? `<p><a href="${E(L.product)}" target="_blank">Product page</a></p>` : ""}
-      ${(r.flags || []).length ? `<details><summary>Doubts (${r.flags.length})</summary><p class="warn">${r.flags.map((x) => E(x.replace(/_/g, " "))).join("<br>")}</p></details>` : ""}
+      ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["dof", "reach_mm", "payload_kg", "mass_kg", "repeatability_mm", "payload_to_mass", "price_usd", "usd_per_payload_kg"],

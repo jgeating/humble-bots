@@ -76,7 +76,7 @@ window.CFG = {
       <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr></table>` : ""}
       ${(r.lengths_mm || []).length || (r.ship_region || []).length ? `<table>${(r.lengths_mm || []).length ? `<tr><td>Lengths</td><td>${E([].concat(r.lengths_mm).join(", "))} mm</td></tr>` : ""}${(r.ship_region || []).length ? `<tr><td>Ships to</td><td>${E([].concat(r.ship_region).join(", "))}</td></tr>` : ""}</table>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
-      ${(r.flags || []).length ? `<details><summary>Doubts (${r.flags.length})</summary><p class="warn">${r.flags.map((x) => E(words(x))).join("<br>")}</p></details>` : ""}
+      ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["outer", "bore", "hole", "pitch", "wall", "area", "mass", "EI", "price", "moq"],
