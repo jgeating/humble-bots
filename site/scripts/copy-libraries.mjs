@@ -1,6 +1,6 @@
 // After astro build: copy the library explorers into dist/libraries/ and other embedded pages into
 // dist/embed/, and give each one the site's light/dark switch. The sources in the repo are never edited.
-import { cpSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { resolve, dirname, basename, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,6 +29,31 @@ for (const [from, { to, files }] of Object.entries(EMBED_DIRS)) {
 }
 const NO_THEME = [resolve(here, '../dist/embed/pcba/hubs')]; // dark-only snapshots that open in their own tab: a light/dark switch would do nothing
 
+// Pictures: a library keeps its thumbnails as data URIs inside thumbs.json ({ img: { <hash>: "data:image/webp;base64,…" } }),
+// which every reader would download whole (megabytes, and it barely compresses). Here each picture becomes
+// a file, thumbs/<hash>.webp beside the JSON, and the JSON keeps its address, so a browser fetches only the
+// pictures it shows. The explorers put the value straight into <img src>, so they need no change.
+let pics = 0;
+const unpack = (dir) => {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) { unpack(p); continue; }
+    if (f !== 'thumbs.json') continue;
+    const t = JSON.parse(readFileSync(p, 'utf8'));
+    if (!t.img) continue;
+    for (const [h, v] of Object.entries(t.img)) {
+      const m = /^data:image\/([a-z0-9+]+);base64,(.+)$/s.exec(v);
+      if (!m || !/^[\w-]+$/.test(h)) continue;
+      const name = `thumbs/${h}.${m[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg')}`;
+      mkdirSync(join(dir, 'thumbs'), { recursive: true });
+      writeFileSync(join(dir, name), Buffer.from(m[2], 'base64'));
+      t.img[h] = name; pics++;
+    }
+    writeFileSync(p, JSON.stringify(t));
+  }
+};
+unpack(dst);
+
 // theme.js must run before first paint, so it goes straight after <head>.
 const tag = `<script src="${base}/theme.js"></script>`;
 let n = 0;
@@ -46,4 +71,4 @@ const walk = (dir) => {
   }
 };
 walk(dst); if (existsSync(resolve(here, '../dist/embed'))) walk(resolve(here, '../dist/embed'));
-console.log(`copied libraries and embeds; theme switch added to ${n} page(s)`);
+console.log(`copied libraries and embeds; theme switch added to ${n} page(s); ${pics} pictures unpacked from thumbs.json`);
