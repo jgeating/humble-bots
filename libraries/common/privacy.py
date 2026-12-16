@@ -1,4 +1,5 @@
-"""No personal data in this public repository (AGENTS.md): a build stops on an email address that names a person.
+"""No personal data in this public repository (AGENTS.md): a build stops on an email address that names a person,
+or a role followed by a person's name ("owner Jane Smith").
 
     personal_emails(obj) -> sorted addresses in any string inside obj whose name part is not a general mailbox
     check(obj, what)     raises SystemExit listing them
@@ -20,7 +21,15 @@ def personal_emails(obj):
     return sorted({e for e in EMAIL.findall(s) if not GENERAL.match(e.split("@")[0])})
 
 
+PERSON = re.compile(r"\b(?i:president|owner|founder|co-founder|ceo|cto|coo|cfo|chairman|director|contact|manager)[ :,]+[A-Z][a-z]+ (?:[A-Z]\. )?[A-Z][a-z]+\b")
+
+
+def named_people(obj):
+    s = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False)
+    return sorted({m[0] for m in PERSON.finditer(s)})
+
+
 def check(obj, what):
-    bad = personal_emails(obj)
+    bad = personal_emails(obj) + named_people(obj)
     if bad:
-        raise SystemExit(f"{what}: email addresses that name a person (public repo, AGENTS.md): {', '.join(bad)}")
+        raise SystemExit(f"{what}: email addresses or named people (public repo, AGENTS.md): {', '.join(bad)}")
