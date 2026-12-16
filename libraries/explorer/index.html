@@ -35,9 +35,43 @@ nav a { font-weight: 600; font-size: 13px; padding: 5px 14px; border-radius: 8px
 nav a.on { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stamp { margin-left: auto; font-size: 12px; color: var(--muted); }
-main { min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 12px; }
+/* panes (rail.js): filter pane and side pane resizable by the drag handles, collapsible to a 46 px strip; the rules
+   follow common/explorer/scatter.css (the vendor master's look), state in localStorage */
+main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-columns: var(--wf) 10px minmax(0, 1fr) 10px var(--wr); gap: 0; }
+@media (min-width: 981px) {
+  main.nofilt { grid-template-columns: 46px 10px minmax(0, 1fr) 10px var(--wr); } main.noside { grid-template-columns: var(--wf) 10px minmax(0, 1fr) 10px 46px; }
+  main.nofilt.noside { grid-template-columns: 46px 10px minmax(0, 1fr) 10px 46px; }
+  main.nofilt #filters > *:not(.ftop), main.nofilt #q { display: none; } main.nofilt #filters { padding: 8px 6px; overflow: hidden; }
+  main.noside #detail { display: none; } main.noside #side { overflow: hidden; } main.noside #stog { position: static; margin: 8px 6px; }
+  main.nofilt #hz1, main.noside #hz2 { pointer-events: none; } main.nofilt #hz1::after, main.noside #hz2::after { display: none; }
+}
+.hz { cursor: col-resize; position: relative; touch-action: none; } .hz::after { content: ''; position: absolute; left: 4px; top: 40%; bottom: 40%; width: 2px; border-radius: 2px; background: var(--line); }
+.hz:hover::after, .hz.on::after { background: var(--accent); top: 10%; bottom: 10%; }
+.ptog { flex: none; width: 34px; min-height: 34px; padding: 0; display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; color: var(--ink); }
+#side { position: relative; } #stog { position: absolute; top: 10px; right: 10px; z-index: 2; } #detail > :first-child { margin-right: 40px; }
 .card { background: var(--panel); border-radius: 14px; box-shadow: var(--shadow); min-height: 0; overflow: auto; }
-/* filter rail */
+/* filter rail: same structure and look as common/explorer/scatter.css #rail (copied, scoped to #filters) */
+#filters { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; } #filters > * { flex: none; }
+#filters .ftop { display: flex; gap: 6px; } #filters .ftop input { min-height: 34px; font-size: 14px; }
+#filters details { border-top: 1px solid var(--line); padding: 2px 0; margin: 0; }
+#filters summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 6px 0; list-style: none; display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+#filters summary::-webkit-details-marker { display: none; } #filters summary::after { content: none; }
+#filters summary::before { content: '›'; color: var(--muted); display: inline-block; width: 10px; transition: transform .12s; }
+#filters details[open] > summary::before { transform: rotate(90deg); } #filters summary em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 11px; color: var(--accent); }
+#filters details > :not(summary) { margin-bottom: 6px; } #filters details > div { margin-top: 0; font-size: inherit; }
+#filters button { font: inherit; color: inherit; background: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px; cursor: pointer; }
+#filters button.on, #filters button[aria-pressed=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+#filters button:disabled { opacity: .35; cursor: default; }
+#filters .pre { display: flex; flex-direction: column; gap: 3px; } #filters .pre button { text-align: left; display: flex; justify-content: space-between; gap: 8px; min-height: 28px; }
+#filters .pre button::after { content: attr(data-n); opacity: .7; font-size: 12px; } /* count as a pseudo element: the phone quick bar copies textContent */
+#filters .cks { display: flex; flex-direction: column; max-height: 260px; overflow: auto; }
+#filters label.ck { display: grid; grid-template-columns: 16px 1fr auto; gap: 5px; align-items: center; padding: 1px 0; cursor: pointer; font-size: 13px; }
+#filters label.ck input { width: auto; margin: 0; } #filters label.ck span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #filters label.ck span:last-child { color: var(--muted); font-size: 12px; }
+#filters label.ck .dot { margin-right: 5px; vertical-align: -1px; }
+#filters #reset { min-height: 30px; }
+#filters .ax { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px; align-items: center; margin: 0 0 4px; font-size: 13px; color: var(--ink); font-weight: 400; }
+#filters input, #filters select { width: 100%; box-sizing: border-box; padding: 5px; border: 1px solid var(--line); border-radius: 7px; background: var(--soft); color: var(--ink); font: inherit; }
+#filters .rngrow { margin: 0 0 6px 18px; } #filters .rngrow input { padding: 3px 6px; font-size: 11.5px; min-width: 0; }
 .filters { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
 .filters h3 { font: 600 10px var(--f); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 4px; }
 .in, .filters select { width: 100%; box-sizing: border-box; font: 12.5px var(--f); padding: 6px 8px; background: var(--soft); color: var(--ink); border: 1px solid transparent; border-radius: 8px; }
@@ -61,7 +95,7 @@ main { min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr)
 .chart text { fill: var(--muted); font: 10.5px var(--f); }
 .chart .axl { fill: var(--ink); font: 600 12px var(--f); }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
-.chart .pt { cursor: pointer; transition: opacity .12s; }
+.chart .pt { cursor: pointer; }
 .chart .pt:hover { stroke: var(--ink); stroke-width: 2; stroke-opacity: 1; }
 .legend { position: absolute; top: 12px; right: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; max-width: 62%; font-size: 11.5px; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(4px); padding: 5px 9px; border-radius: 9px; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -83,6 +117,13 @@ main { min-height: 0; display: grid; grid-template-columns: 220px minmax(0, 1fr)
 .est { font-style: italic; }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0 0; font-size: 12px; }
 .kv dt { color: var(--muted); } .kv dd { margin: 0; text-align: right; font-weight: 500; }
+.loading { display: grid; place-items: center; height: 100%; box-sizing: border-box; grid-row: 1 / -1; }
+.ld { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.ld b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.ldbar { width: 260px; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.ldbar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .15s; }
+.ldbar i.ind { width: 35% !important; animation: ldind 1.1s ease-in-out infinite alternate; }
+@keyframes ldind { from { transform: translateX(-40%); } to { transform: translateX(230%); } }
 /* table */
 table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 th { position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left; font: 600 11px var(--f); color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
@@ -146,8 +187,8 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 .build .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
 .twocol table td { white-space: normal; }
-@media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); overflow: auto; } .center { grid-template-rows: 380px 300px; } .app { height: auto; } html, body { height: auto; } .build { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 980px) { main, main.noside, main.nofilt { grid-template-columns: minmax(0, 1fr); overflow: auto; gap: 12px; } .hz, .ptog { display: none !important; } #detail > :first-child { margin-right: 0; } .center { grid-template-rows: 380px 300px; } .app { height: auto; } html, body { height: auto; } .build { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ldbar i.ind { animation: none; } }
 </style>
 <link rel="stylesheet" href="mobile.css">
 
@@ -164,14 +205,17 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
   </header>
   <main id="main">
     <aside class="card filters" id="filters"></aside>
+    <div class="hz" id="hz1" title="Drag to resize"></div>
     <section class="center" id="center"></section>
-    <aside class="card detail" id="detail"></aside>
+    <div class="hz" id="hz2" title="Drag to resize"></div>
+    <aside class="card" id="side"><button class="ptog" id="stog" type="button" title="Collapse or expand the side pane" aria-label="Collapse or expand the side pane"></button><div class="detail" id="detail"></div></aside>
   </main>
 </div>
 <script>window.TABS = window.TABS || "actuators,sources";</script>
 <script src="colorscale.js"></script>
 <script src="fields.js"></script>
 <script src="app.js"></script>
+<script src="rail.js"></script>
 <script src="sidebar.js"></script>
 <script src="panels.js"></script>
 <script>window.MQUICK = [{ label: "View", sel: "#filters [data-p]" }, { label: "Buy", sel: "#filters [data-s]" }, { label: "Colour", select: "#color" }];</script>

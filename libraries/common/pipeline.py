@@ -158,9 +158,36 @@ def copy_viewer(explorer_dir, files=VIEWER):
         shutil.copy(os.path.join(COMMON, "explorer", f), os.path.join(explorer_dir, f))
 
 
-def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None):
+SHARD = 128
+TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
+
+
+def split_detail(expl, name, rows, detail):
+    """Explorer list + detail shards (site budget: under 8 MB of JSON before the page is usable).
+    Keys in `detail` leave the list rows and go to explorer/<name>_detail/NNN.json, a list of SHARD dicts;
+    row i is shard i // SHARD, item i % SHARD (scatter.js fetches it when the record is opened). The list keeps
+    the table's flags only. No value changes; data/<name>.json stays the full truth."""
+    d = os.path.join(expl, name + "_detail")
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    out = []
+    for i in range(0, len(rows), SHARD):
+        part = [{k: r[k] for k in detail if r.get(k) not in (None, [], {}, "")} for r in rows[i:i + SHARD]]
+        with open(os.path.join(d, "%03d.json" % (i // SHARD)), "w", encoding="utf-8") as f:
+            json.dump(part, f, ensure_ascii=False, separators=(",", ":"))
+    for r in rows:
+        o = {k: v for k, v in r.items() if k not in detail and v is not None}  # absent reads as null
+        fl = [f for f in r.get("flags") or [] if f.startswith(TABLE_FLAGS)]
+        if fl:
+            o["flags"] = fl
+        out.append(o)
+    return out
+
+
+def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None, detail=None):
     """data/<name>.json (indented, diffable), data/registry.json, explorer/<name>.json (compact) and the viewer.
-    lib: a key of levels.LEVELS; stamps level, missing and checked on every row first (explorer rows too)."""
+    lib: a key of levels.LEVELS; stamps level, missing and checked on every row first (explorer rows too).
+    detail: keys the explorer loads only when a record is opened (see split_detail)."""
     out, expl = os.path.join(lib_dir, "data"), os.path.join(lib_dir, "explorer")
     if lib in levels.LEVELS:
         th = levels.thumbs_of(expl)
@@ -172,7 +199,12 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)
     copy_viewer(expl)
-    if explorer_rows is None:
+    if detail:
+        m = dict(meta, detail={"dir": name + "_detail", "n": SHARD})
+        lst = split_detail(expl, name, explorer_rows if explorer_rows is not None else rows, detail)
+        with open(os.path.join(expl, name + ".json"), "w", encoding="utf-8") as f:
+            json.dump({"meta": m, rows_key: lst}, f, ensure_ascii=False, separators=(",", ":"))
+    elif explorer_rows is None:
         shutil.copy(os.path.join(out, name + ".json"), os.path.join(expl, name + ".json"))
     else:
         json.dump({"meta": meta, rows_key: explorer_rows}, open(os.path.join(expl, name + ".json"), "w"), ensure_ascii=False)

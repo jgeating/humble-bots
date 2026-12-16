@@ -109,3 +109,12 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 | [`common/prompts/`](common/prompts/) | sweep rules every brief shares |
 | `<lib>/COVERAGE.md`, `SEARCHED.md` | search spaces and stop rule; what has been searched |
 | `<lib>/reviews/` | spot checks, link checks, gap reports |
+
+## Pages on humble-bots.com (owner, 2026-12-15)
+
+The site manager session owns how every page looks and navigates; this agent owns the data and says which
+views a page needs. Before pushing anything that changes a published page, run the publishing gate
+(`cd site && npm ci && npm run build && npm run qa -- --shots`) and read [`site/qa/RULES.md`](../site/qa/RULES.md).
+No own navigation between pages, palette, typeface or font CDN in a library page. For a new view, control,
+page or name, message the site manager instead of building it into the page. Owner decisions:
+[`site/DECISIONS.md`](../site/DECISIONS.md).

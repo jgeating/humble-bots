@@ -1,0 +1,57 @@
+"""Write the explorer's copy of the actuator data, split for a fast first paint (owner 2026-12-15: "feels slow").
+
+    explorer/actuators.json            meta + every record with the fields the chart, table, filters and sidebar
+                                       read (compact JSON); the heavy detail keys below are taken out
+    explorer/actuators_detail/NNN.json the detail keys of SHARD records each, {"recs": [{...}, ...], "twins": {id: [...]}},
+                                       fetched when a record's detail panel opens (record i is recs[i % SHARD] of shard i // SHARD)
+    explorer/actuators_more.json       meta.drops and the de-duplicated lineage links, fetched by the Sources tab
+
+data/actuators.json stays the full truth; no value is changed here, keys are only moved or (UNUSED) left out.
+"""
+import json
+import os
+import shutil
+
+SHARD = 64
+DETAIL = ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration")
+UNUSED = ("field_src", "filled_by", "drops", "agree", "images")  # provenance the viewer never shows; in data/ only
+META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
+
+
+def _dump(obj, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def lineage_links(acts):
+    """Unique lineage links in record order, keyed as the Sources tab keys them (members + relation)."""
+    seen, out = set(), []
+    for r in acts:
+        for l in r.get("lineage") or []:
+            k = json.dumps(l.get("members"), ensure_ascii=False, separators=(",", ":")) + str(l.get("relation"))
+            if k not in seen:
+                seen.add(k)
+                out.append(l)
+    return out
+
+
+def write(explorer, meta, acts):
+    os.makedirs(explorer, exist_ok=True)
+    twins = {}
+    for p in meta.get("clone_candidates") or []:
+        for k in (p.get("a"), p.get("b")):
+            twins.setdefault(k, []).append(p)
+    slim = [{k: v for k, v in r.items() if k not in DETAIL and k not in UNUSED} for r in acts]
+    m = {k: v for k, v in meta.items() if k not in META_LAZY}
+    m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
+    _dump({"meta": m, "actuators": slim}, os.path.join(explorer, "actuators.json"))
+    d = os.path.join(explorer, "actuators_detail")
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for s in range(m["detail"]["n"]):
+        part = acts[s * SHARD:(s + 1) * SHARD]
+        _dump({"recs": [{k: r[k] for k in DETAIL if k in r} for r in part],  # by position: ids are not unique
+               "twins": {r["id"]: twins[r["id"]] for r in part if r["id"] in twins}},
+              os.path.join(d, f"{s:03d}.json"))
+    _dump({"drops": meta.get("drops") or [], "lineage_links": lineage_links(acts)},
+          os.path.join(explorer, "actuators_more.json"))

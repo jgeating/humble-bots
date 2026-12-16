@@ -106,7 +106,10 @@ def build(check=False):
             "coverage": cov.summarize(drops, os.path.join(HERE, "COVERAGE.md")), "drops": pl.drops_meta(drops)}
     reg = pl.registry(rows, NUM_FIELDS, ("id", "vendor", "name", "category"),
                       "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.")
-    pl.write(HERE, "fans", "fans", rows, meta, reg, lib="fans")
+    pl.write(HERE, "fans", "fans", rows, meta, reg, lib="fans",
+             detail=("notes", "sources", "field_src", "flags", "images", "drops", "pq_curve", "agree", "filled_by", "superseded", "supersedes",
+                     "vendor_id", "maker", "country", "tier", "connector", "ip_rating", "temp_max_C", "current_A",
+                     "voltage_min_V", "voltage_max_V", "life_h", "control", "size_h_mm"))
     return pl.report(f"{len(rows)} fans from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in rows)} corroborated (T4); "
                      f"{sum(any(f.startswith('implausible') for f in r['flags']) for r in rows)} with implausible flags", problems, check)

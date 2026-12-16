@@ -18,6 +18,8 @@ function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11
 function detail(r) { // one detail view for actuators and motors; per-tab parts come from TAB (fields.js)
   const el = $("detail");
   if (!r) { el.innerHTML = groupPanel(); bindGroupPanel(); return; }
+  const part = isAct(r) && !S.full.has(r); // detail shard not here yet: draw what we have, redraw when it lands
+  if (part) loadDetail(r).then(() => S.sel === r && TAB[S.tab] && detail(r)).catch(() => { const n = $("dLoad"); if (n) n.textContent = "details failed to load"; });
   const t = TAB[tabOf(r)], F = t.F, d = r.derived, flags = r.flags || [], ty = t.type.key(r), L = r.links || {};
   const rel = (r.lineage || []).filter((l) => l.confidence !== "ruled_out"), [evl, evc] = t.evidence(r);
   const all = Object.entries(F).filter(([k]) => k !== "n_fields").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
@@ -31,7 +33,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="${esc((r.km_check || {}).badge || "")}">Km ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
-   ${goBtn(L.product, PK[L.product_kind] || "Product page")}
+   ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${buyHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${flags.length ? `<details><summary>Flags <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(f)}</span>`).join("")}</div></details>` : ""}
@@ -63,8 +65,8 @@ function makerHTML(r) {
   return `<details><summary>Who makes it ${m.confidence ? `<span class="pill ${CONF_CLS[m.confidence] || ""}">${esc(m.confidence)}</span>` : ""}</summary><div><dl class="kv"><dt>Company</dt><dd>${esc(m.legal_entity_local || m.legal_entity || "—")}</dd><dt>HQ</dt><dd>${esc(m.hq || "—")}</dd><dt>Made in</dt><dd>${esc(r.made_in || "unknown")}</dd>${m.role ? `<dt>Role</dt><dd>${esc(m.role.replace(/_/g, " "))}</dd>` : ""}${r.price_route ? `<dt>Route</dt><dd>${esc(r.price_route)}</dd>` : ""}</dl></div></details>`;
 }
 function relHTML(r, rel) {
-  const twins = (S.meta.clone_candidates || []).filter((p) => p.a === r.id || p.b === r.id);
-  const item = (id, extra) => { const o = S.A.find((x) => x.id === id); return `<div class="rel">${o ? thumb(o) : ""}<div>${esc(nameOf(id))}<br><span class="muted">${extra}</span></div></div>`; };
+  const twins = S.twins[r.id] || (S.meta.clone_candidates || []).filter((p) => p.a === r.id || p.b === r.id);
+  const item = (id, extra) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<div>${esc(nameOf(id))}<br><span class="muted">${extra}</span></div></div>`; };
   if (rel.length) return `<details open><summary>Related</summary><div>${rel.map((l) => (l.members || []).filter((x) => x !== r.id).slice(0, 4).map((x) => item(x, `${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}`)).join("")).join("")}</div></details>`;
   if (twins.length) return `<details><summary>Spec twins <span class="pill warn">unverified</span></summary><div>${twins.map((p) => item(p.a === r.id ? p.b : p.a, "same " + p.match.join(", "))).join("")}</div></details>`;
   return "";
@@ -100,14 +102,15 @@ function bindLink() {
 // ---------- Sources ----------
 function sourcesHTML() {
   const vend = {}; S.A.forEach((r) => (vend[r.vendor] = (vend[r.vendor] || 0) + 1));
-  const leads = S.meta.drops.flatMap((d) => (d.leads || []).map((l) => ({ ...l, drop: d.drop })));
-  const L = []; S.A.forEach((r) => (r.lineage || []).forEach((l) => { const k = JSON.stringify(l.members) + l.relation; if (!L.some((x) => x.k === k)) L.push({ ...l, k }); }));
+  const drops = S.more.drops, leads = drops.flatMap((d) => (d.leads || []).map((l) => ({ ...l, drop: d.drop })));
+  let L = (S.more.lineage_links || []).map((l) => ({ ...l })); // de-duplicated by the builder (explorer_data.py), same key as below
+  if (!S.more.lineage_links) S.A.forEach((r) => (r.lineage || []).forEach((l) => { const k = JSON.stringify(l.members) + l.relation; if (!L.some((x) => x.k === k)) L.push({ ...l, k }); }));
   const order = { confirmed: 0, likely: 1, suspected: 2, unknown: 3, ruled_out: 4 }; L.sort((a, b) => (order[a.confidence] ?? 5) - (order[b.confidence] ?? 5));
-  const mem = (id) => { const o = S.A.find((x) => x.id === id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
-  return `<div class="page"><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tile("Drops", S.meta.drops.length, "", 1)}${tile("Brands", Object.keys(vend).length, "", 1)}${tile("Lineage links", L.length, "", 1)}${tile("Open leads", leads.length, "", 1)}</div>
+  const mem = (id) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
+  return `<div class="page"><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tile("Drops", drops.length, "", 1)}${tile("Brands", Object.keys(vend).length, "", 1)}${tile("Lineage links", L.length, "", 1)}${tile("Open leads", leads.length, "", 1)}</div>
   ${coverageHTML()}
   <div class="twocol"><div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>
-  <div><h2>Drops</h2><table><tbody>${S.meta.drops.map((d) => `<tr><td>${esc(d.drop)}</td><td class="muted">${esc(d.author || "")}</td><td class="n">${d.n}</td></tr>`).join("")}</tbody></table>
+  <div><h2>Drops</h2><table><tbody>${drops.map((d) => `<tr><td>${esc(d.drop)}</td><td class="muted">${esc(d.author || "")}</td><td class="n">${d.n}</td></tr>`).join("")}</tbody></table>
   <details style="margin-top:12px"><summary>Brands <span class="muted">${Object.keys(vend).length}</span></summary><div class="pills">${Object.entries(vend).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="pill">${esc(v)} ${n}</span>`).join("")}</div></details>
   <details><summary>Open leads <span class="muted">${leads.length}</span></summary><div>${leads.slice(0, 200).map((l) => `<div>${l.url ? link(l.url, l.name) : esc(l.name)} <span class="muted">${esc(l.why_not_ingested || "")}</span></div>`).join("")}</div></details></div></div></div>`;
 }
@@ -120,16 +123,22 @@ function coverageHTML() { // search coverage per space and the stop rule (COVERA
 }
 function render(keep) {
   const chartTab = !!TAB[S.tab];
-  $("filters").hidden = !chartTab; $("detail").hidden = !chartTab;
+  panes();
+  $("filters").hidden = !chartTab; $("side").hidden = !chartTab;
   $("main").style.gridTemplateColumns = chartTab ? "" : "minmax(0,1fr)";
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
     if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div>`;
-    $("filters").innerHTML = filtersHTML(); bindFilters(); detail(keep ? S.sel : null); draw();
+    rail(); detail(keep ? S.sel : null); draw();
     return;
   }
   c.style.display = "block";
+  if (S.tab === "sources" && !S.more) { // drops and lineage come in a second file, fetched the first time this tab opens
+    c.innerHTML = loadingHTML(null, "Loading sources…");
+    loadMore().then(() => S.tab === "sources" && render(), (e) => { c.innerHTML = `<div class="card page">sources failed to load: ${esc(e.message)}</div>`; });
+    return;
+  }
   c.innerHTML = `<div class="card" style="height:100%">${S.tab === "link" ? linkHTML() : sourcesHTML()}</div>`;
   if (S.tab === "link") bindLink();
 }

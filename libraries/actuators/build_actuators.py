@@ -23,6 +23,7 @@ import links  # noqa: E402
 import estimate  # noqa: E402
 import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
+import explorer_data  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -302,9 +303,8 @@ def build(check=False):
     json.dump({"meta": meta, "actuators": acts}, open(os.path.join(OUT, "actuators.json"), "w"),
               ensure_ascii=False, indent=0)
     json.dump(motors, open(os.path.join(OUT, "motors_compact.json"), "w"), ensure_ascii=False)
-    os.makedirs(EXPLORER, exist_ok=True)
-    for f in ("actuators.json", "motors_compact.json"):
-        __import__("shutil").copy(os.path.join(OUT, f), os.path.join(EXPLORER, f))
+    explorer_data.write(EXPLORER, meta, acts)  # slim copy + detail shards fetched on demand
+    __import__("shutil").copy(os.path.join(OUT, "motors_compact.json"), os.path.join(EXPLORER, "motors_compact.json"))
     write_registry(acts)
     print(f"{len(acts)} actuators from {len(drops)} drops, {meta['n_vendors']} vendors; "
           f"{sum(r['tier'] == 'T4' for r in acts)} corroborated (T4); {len(motors)} motors; "
