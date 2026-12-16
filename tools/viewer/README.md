@@ -82,6 +82,10 @@ out["front"]["ids"]   # (H, W) ints, top-down: 0 background, k + 1 for part k, +
 ```
 
 In the browser the same is `snapshot(viewer, {width, height, scale: 1, ids: true, ortho: {center, right, up, look, pxPerUnit}})`.
+`ortho()` runs Google Chrome directly (no Playwright), on the GPU when there is one: two 6000 × 4000 views take
+about 6 s. Outlines come from three passes: where the part changes, where the facing turns, and where the depth
+steps within one part (a wall standing on a flange seen square on). Islands of one or two pixels of another part,
+left where coplanar faces of two parts fight, are cleaned up before inking.
 
 Each picture gets a `.json` next to it with its size and pixels per mm. Views: `iso`, `front`, `back`, `left`,
 `right`, `top`, `bottom`, `iso-back`, `preset-1` …, or `--section x:12.5[:flip]`. Needs Playwright and Google Chrome.

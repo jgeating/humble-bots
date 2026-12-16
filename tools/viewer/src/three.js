@@ -3,7 +3,7 @@ export {
   WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, OrthographicCamera, HemisphereLight, DirectionalLight, PMREMGenerator,
   Plane, Vector2, Vector3, Quaternion, Matrix4, Box3, Color, ColorManagement, Raycaster,
   Group, Mesh, LineSegments, BufferGeometry, BufferAttribute, Float32BufferAttribute, EdgesGeometry, PlaneGeometry, SphereGeometry,
-  MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, MeshNormalMaterial, LineBasicMaterial,
+  MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, MeshNormalMaterial, MeshDepthMaterial, LineBasicMaterial, FloatType,
   DoubleSide, FrontSide, BackSide, PCFSoftShadowMap, AlwaysStencilFunc, NotEqualStencilFunc, IncrementWrapStencilOp, DecrementWrapStencilOp,
   ReplaceStencilOp, LinearSRGBColorSpace, SRGBColorSpace, NoToneMapping, ACESFilmicToneMapping,
 } from 'three';
