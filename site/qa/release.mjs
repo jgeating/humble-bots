@@ -111,7 +111,10 @@ const released = (t) => readFileSync(join(t, 'site/src/nav.ts'), 'utf8').match(/
 
 const cand = tree('after', 'origin/main'), inCand = (...a) => run('git', a, { cwd: cand });
 if (cmd === 'pick') {
-  try { inCand('cherry-pick', '--empty=drop', ...rest.map((s) => git('rev-parse', '--verify', `${s}^{commit}`))); }
+  const want = rest.map((s) => git('rev-parse', '--verify', `${s}^{commit}`)), tip = want.at(-1);
+  // already sitting on origin/main: take them as they are, so your branch and main stay the same
+  if (ok('merge-base', '--is-ancestor', 'origin/main', tip) && git('rev-list', '--count', `origin/main..${tip}`) === String(want.length)) inCand('checkout', '-q', '--detach', tip);
+  else try { inCand('cherry-pick', '--empty=drop', ...want); }
   catch (e) { stop(`Those commits do not go cleanly on origin/main, and nothing was pushed. Rebase them on origin/main first.\n${(e.stderr || e.message).slice(0, 800)}`); }
 }
 const sha = inCand('rev-parse', 'HEAD');
@@ -122,7 +125,8 @@ console.log(`Releasing ${short(sha)}. Since the last release:\n${commits.map((c)
 
 const before = tree('before', live), distA = build(cand), distB = build(before), A = files(distA), B = files(distB);
 const changed = [...new Set([...A.keys(), ...B.keys()])].filter((f) => A.get(f) !== B.get(f)).sort();
-const dataOnly = changed.every((f) => /^libraries\/.*\.(json|webp|png|jpe?g|csv)$/.test(f));
+// data, pictures, and the working notes (.md) that are copied along but that no page shows
+const dataOnly = changed.every((f) => /^libraries\/.*\.(json|webp|png|jpe?g|csv|md)$/.test(f));
 const [g] = await Promise.all([gate(cand), dataOnly ? null : gate(before)]);
 if (g.code) stop(`${g.out.slice(g.out.indexOf('FAIL') < 0 ? -3000 : g.out.indexOf('FAIL'))}\nNothing was published${cmd === 'pick' ? ' or pushed' : ''}.`);
 console.log('Gate: PASS.');
@@ -147,10 +151,13 @@ rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true 
 const move = (a, b) => { try { renameSync(a, b); } catch { cpSync(a, b, { recursive: true }); } };
 for (const [t, n] of [[cand, 'after'], [before, 'before']]) if (existsSync(join(t, 'site/qa/out'))) move(join(t, 'site/qa/out'), join(dir, n));
 const pic = (n, f) => { try { return createHash('sha1').update(readFileSync(join(dir, n, f))).digest('hex'); } catch { return ''; } };
-const shots = readdirSync(join(dir, 'after')).filter((f) => pic('after', f) !== pic('before', f)).sort();
-const name = (p) => p.replace(/\W+/g, '_'), all = [...pA].sort((a, b) => b.length - a.length);
-const pages = [...new Set([...shots.map((f) => all.find((p) => f.startsWith(`${name(p)}_`) && /^(desktop|phone|light)\.png$/.test(f.slice(name(p).length + 1)))).filter(Boolean),
-  ...changed.map((f) => all.find((p) => p !== '/' && ('/' + f).startsWith(p))).filter(Boolean), ...(changed.includes('index.html') ? ['/'] : [])])].sort();
+const name = (p) => p.replace(/\W+/g, '_');
+const frameOf = (p) => { const m = readFileSync(join(distA, p, 'index.html'), 'utf8').match(/<iframe[^>]*\bsrc="([^"]+)"/); return m && decodeURIComponent(new URL(m[1], 'http://x' + p).pathname).replace(/[^/]*$/, '').slice(1); };
+const seen = changed.filter((f) => !f.endsWith('.md')); // each file belongs to the page whose address or frame it sits in; the rest is shared by all pages
+const owners = (f) => [...pA].filter((p) => f === p.slice(1) + 'index.html' || (frameOf(p) && f.startsWith(frameOf(p))));
+const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop', 'phone', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
+const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].filter(differs) : [])])].sort();
+const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'phone', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), git('diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py').slice(0, 400000));
 writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, changed: changed.slice(0, 400) }, null, 1));
