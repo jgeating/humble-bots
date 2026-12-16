@@ -1,4 +1,4 @@
-// Shared scatter explorer for the humble-bots benchmark libraries (arms, extrusions; any new library). Dumb viewer: every number
+// Shared scatter explorer for the humble-hustle benchmark libraries (arms, extrusions; any new library). Dumb viewer: every number
 // comes from the library's built JSON; nothing is computed here except axis scaling. A library page defines
 // window.CFG = {data, rows, stamp(meta), fields: {key: [label, unit, get]}, presets: [[name, x, y, logx, logy]],
 // group: {get, label, colors: {value: css}, order: [values, best first]}, colorBy: [more groups the colour can switch to],

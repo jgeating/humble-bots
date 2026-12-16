@@ -166,7 +166,7 @@ def subtypes(out):
 
 
 LIBS = {"actuators": "actuators", "arms": "arms", "extrusions": "profiles", "fans": "fans"}
-LIB_URL = {k: f"https://humble-bots.com/libraries/{k}/" for k in LIBS}
+LIB_URL = {k: f"https://humblehustle.dev/libraries/{k}/" for k in LIBS}
 
 
 def lib_counts(out):

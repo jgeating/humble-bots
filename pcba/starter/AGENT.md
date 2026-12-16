@@ -57,7 +57,7 @@ what it costs), and show pictures, not summaries.
 
 ## Phase 4: Gerbers, BOM, CPL and the quote
 - Export Gerbers, drill, BOM and CPL. Check BOM and CPL against the schematic and JLC's parts data (for example
-  `knowledge/pcba/bom_lint.py` in humble-bots): no do-not-fit parts placed, every part number matches, ratings
+  `knowledge/pcba/bom_lint.py` in humble-hustle): no do-not-fit parts placed, every part number matches, ratings
   fit their nets, stock is enough.
 - Upload to the fab's quote tool and read what it says: the price, any surcharges, which parts it can place. Choose
   the stack-up explicitly. Make a pin-1 picture of every placed part against the fab's footprint.

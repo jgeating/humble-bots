@@ -14,10 +14,12 @@ const at = (path) => base.replace(/\/$/, '') + path; // Astro does not prefix re
 const root = fileURLToPath(new URL('..', import.meta.url));
 
 export default defineConfig({
-  site: process.env.SITE_ORIGIN ?? 'https://humble-bots.com',
+  site: process.env.SITE_ORIGIN ?? 'https://humblehustle.dev',
   base,
   trailingSlash: 'ignore',
   redirects: {
+    // the site was Humble Bots until 2026-12-15
+    '/blog/2026-12-15-hello-humble-bots': at('/blog/2026-12-15-hello-humble-hustle/'),
     // links from before the sidebar redesign
     '/explorer': at('/libraries/actuators/'),
     '/arms/explorer': at('/libraries/arms/'),

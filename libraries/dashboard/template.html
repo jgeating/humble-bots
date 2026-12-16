@@ -102,7 +102,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <footer class="band" style="padding-top:0"><div class="wrap">
   <p id="gen"></p>
-  <p>Rebuild: <code>python3 libraries/common/dashboard.py</code> after any library build. Levels: <code>libraries/common/levels.py</code>. Source: <a href="https://github.com/jgeating/humble-bots/tree/main/libraries">humble-bots/libraries</a>.</p>
+  <p>Rebuild: <code>python3 libraries/common/dashboard.py</code> after any library build. Levels: <code>libraries/common/levels.py</code>. Source: <a href="https://github.com/jgeating/humble-hustle/tree/main/libraries">humble-hustle/libraries</a>.</p>
 </div></footer>
 
 <script>const D=/*DATA*/null;</script>
@@ -128,7 +128,7 @@ $('libs').innerHTML=L.map(l=>{
   const lk=l.links, lkTxt=lk?`${fmt(lk.ok||0)} ok, ${fmt(lk.refused||0)} refused, <span class="${lk.dead?'low':''}">${fmt(lk.dead||0)} dead</span> of ${fmt(lk.checked)}`:'<span class="low">never checked</span>';
   const fl=Object.entries(l.flags).sort((a,b)=>b[1]-a[1]).map(([f,c])=>`${fmt(c)} ${esc(f.replace(/_/g,' '))}`).join(', ')||'none';
   return `<article class="lib">
-    <h2><a href="https://jgeating.github.io/humble-bots/${esc(l.page)}">${esc(l.title)}</a></h2><p class="mute small">${esc(l.what)}</p>
+    <h2><a href="https://humblehustle.dev/${esc(l.page)}">${esc(l.title)}</a></h2><p class="mute small">${esc(l.what)}</p>
     <div class="big"><div><b>${fmt(l.plottable)}</b><span>plottable of ${fmt(l.records)}</span></div><div><b>${fmt(l.levels[2])}</b><span>complete (L2)</span></div><div><b>${pc(l.checked,l.records)}</b><span>checked</span></div></div>
     ${l.records?`<div class="lv">${l.levels.map((c,i)=>c?`<i class="l${i}" style="width:${100*c/n}%" title="L${i}: ${fmt(c)}"></i>`:'').join('')}</div>`:'<p class="mute small">No records yet: first drops tonight.</p>'}
     <h3>L1: needed to plot</h3>${l.l1_fields.map(f=>row(f.label,f.pct)).join('')}

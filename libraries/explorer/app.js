@@ -1,4 +1,4 @@
-// humble-bots actuator / motor benchmark explorer. Dumb viewer: every number comes from actuators.json /
+// humble-hustle actuator / motor benchmark explorer. Dumb viewer: every number comes from actuators.json /
 // motors_compact.json (build_actuators.py); pictures from thumbs.json (fetch_images.py). No physics here
 // except the "Build one" synthesizer, whose formula is in its collapsed note. One code path for both chart
 // tabs; what differs per tab lives in TAB (fields.js).

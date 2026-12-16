@@ -80,9 +80,9 @@ export const SECTIONS: Section[] = ALL.map((s) => ({
     .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
 }));
 
-export const SITE_TITLE = 'Humble Bots';
+export const SITE_TITLE = 'Humble Hustle';
 export const SITE_DESCRIPTION = 'Robot hardware built by one person and a few AI agents: open part libraries, methods and notes.';
-export const REPO = 'https://github.com/jgeating/humble-bots';
+export const REPO = 'https://github.com/jgeating/humble-hustle';
 
 /** Prefix a site path with the base, so links work at any base path. */
 export const url = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path.replace(/^\//, '');

@@ -1,4 +1,4 @@
--- Comments for humble-bots.com. Pending until the owner approves by email.
+-- Comments for humblehustle.dev. Pending until the owner approves by email.
 CREATE TABLE IF NOT EXISTS comments (
   id       TEXT PRIMARY KEY,            -- 'c' + random, also the anchor #comment-<id>
   page     TEXT NOT NULL,               -- site path, e.g. /blog/some-post/

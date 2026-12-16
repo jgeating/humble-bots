@@ -1,8 +1,9 @@
 # Site decisions
 
-What the owner has decided about humble-bots.com, newest first. One line each, with the date. The site
+What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-15 **The site is Humble Hustle at humblehustle.dev; the repository is humble-hustle.** The old name is used nowhere; the old domain forwards for a year.
 - 2026-12-15 **The site manager owns implementation.** Page agents supply data and say what views a page needs; they ping the site manager for anything else. Reason: consistency and reuse.
 - 2026-12-15 **A publishing gate checks every page before it goes live** (`qa/RULES.md`).
 - 2026-12-15 **An embedded page is the whole page.** No site title, tabs or comments around it; no tabs for the files behind it.

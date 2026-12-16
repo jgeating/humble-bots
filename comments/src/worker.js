@@ -1,4 +1,4 @@
-// Comments for humble-bots.com, on Cloudflare's free tier (Workers, D1, Turnstile) with Resend for email.
+// Comments for humblehustle.dev, on Cloudflare's free tier (Workers, D1, Turnstile) with Resend for email.
 //
 //   POST /submit        anyone, no login: name (optional), body, email (optional, only for reply notices).
 //                       Posts at once unless the filter (filter.js) flags it; then it waits for the owner.
@@ -112,7 +112,7 @@ async function notifyParent(env, c) {
   const h = await hmac(env, 'email:' + p.email);
   if (await env.DB.prepare('SELECT 1 FROM unsubscribed WHERE email_hash = ?').bind(h).first()) return;
   const unsub = `${env.SELF}/unsubscribe?h=${h}&sig=${await hmac(env, 'unsub:' + h)}`;
-  await sendMail(env, p.email, 'Someone replied to your comment on Humble Bots', [
+  await sendMail(env, p.email, 'Someone replied to your comment on Humble Hustle', [
     `${c.name || 'Someone'} replied to your comment:`, '', c.body, '',
     `Read the thread: ${env.SITE}${c.page}#comment-${c.id}`, '',
     'You get this because you left your email for replies.', `Stop these emails: ${unsub}`,
@@ -125,9 +125,9 @@ async function unsubscribe(req, url, env) {
   if (!(await verify(env, 'unsub:' + h, f.sig))) return page('Link not valid', '<p>This link is not valid.</p>', 403);
   if (req.method === 'POST') {
     await env.DB.prepare('INSERT OR IGNORE INTO unsubscribed (email_hash, at) VALUES (?, ?)').bind(h, Math.floor(Date.now() / 1000)).run();
-    return page('Unsubscribed', '<p>Done. You will not get reply emails from Humble Bots any more.</p>');
+    return page('Unsubscribed', '<p>Done. You will not get reply emails from Humble Hustle any more.</p>');
   }
-  return page('Stop reply emails', `<p>Stop emails about replies to your comments on Humble Bots?</p><form method="post"><input type="hidden" name="h" value="${esc(h)}"><input type="hidden" name="sig" value="${esc(f.sig)}"><button>Stop reply emails</button></form>`);
+  return page('Stop reply emails', `<p>Stop emails about replies to your comments on Humble Hustle?</p><form method="post"><input type="hidden" name="h" value="${esc(h)}"><input type="hidden" name="sig" value="${esc(f.sig)}"><button>Stop reply emails</button></form>`);
 }
 
 // ── helpers ─────────────────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ function cors(env, req, res) {
 }
 
 function page(title, inner, status = 200) {
-  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · Humble Bots comments</title>
+  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · Humble Hustle comments</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:36rem;margin:3rem auto;padding:0 1rem;color:#121816;background:#f3f5f4}h1{font-size:1.3rem}blockquote{margin:1rem 0;padding:.75rem 1rem;background:#fff;border-left:3px solid #0e7c74;border-radius:6px}.row{display:flex;gap:.75rem}button{font:inherit;padding:.5rem 1.1rem;border-radius:8px;border:1px solid #c8d0cd;background:#fff;cursor:pointer}button.approve{background:#0e7c74;color:#fff;border-color:#0e7c74}a{color:#0e7c74}</style>
 <h1>${esc(title)}</h1>${inner}`, { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
 }

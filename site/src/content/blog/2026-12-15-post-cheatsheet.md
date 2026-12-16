@@ -6,7 +6,7 @@ tags: [meta]
 draft: true
 ---
 
-A paragraph with `inline code`, a [link](https://github.com/jgeating/humble-bots), and math inline: the motor constant $K_m = \tau / \sqrt{P}$.
+A paragraph with `inline code`, a [link](https://github.com/jgeating/humble-hustle), and math inline: the motor constant $K_m = \tau / \sqrt{P}$.
 
 Display math, one per line:
 

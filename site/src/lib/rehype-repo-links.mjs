@@ -3,8 +3,8 @@
 import { visit } from 'unist-util-visit';
 import { posix, relative, sep } from 'node:path';
 
-const REPO = 'https://github.com/jgeating/humble-bots';
-const RAW = 'https://raw.githubusercontent.com/jgeating/humble-bots/main/';
+const REPO = 'https://github.com/jgeating/humble-hustle';
+const RAW = 'https://raw.githubusercontent.com/jgeating/humble-hustle/main/';
 
 export default function rehypeRepoLinks({ root, routes }) {
   return (tree, file) => {

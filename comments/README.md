@@ -1,10 +1,10 @@
 # comments
 
-Comments for humble-bots.com: anyone can write one without logging in (name and email optional). It posts at
+Comments for humblehustle.dev: anyone can write one without logging in (name and email optional). It posts at
 once unless a plain word-and-link filter ([`src/filter.js`](src/filter.js)) flags it, in which case it waits for
 the owner's Approve. The owner gets an email for every comment, with a Remove (or Approve) link, and someone
 who left an email hears about replies. Free tiers only:
-a Cloudflare Worker at `comments.humble-bots.com`, a D1 database, Turnstile for spam, Resend for email.
+a Cloudflare Worker at `comments.humblehustle.dev`, a D1 database, Turnstile for spam, Resend for email.
 
 - [`src/worker.js`](src/worker.js): the whole service (submit, list, approve/remove, unsubscribe).
 - [`schema.sql`](schema.sql): the two tables. Emails are never returned by the API.

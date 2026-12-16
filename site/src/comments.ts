@@ -3,8 +3,8 @@
 // COMMENTS_ENDPOINT / COMMENTS_SITEKEY override for local testing (wrangler dev + Turnstile test key).
 export const COMMENTS = {
   enabled: true || !!process.env.COMMENTS_ENDPOINT,
-  endpoint: process.env.COMMENTS_ENDPOINT || 'https://comments.humble-bots.com',
-  sitekey: process.env.COMMENTS_SITEKEY || '0x4AAAAAAGxclIW4y1hSnsE4', // public site key of the Turnstile widget "humble-bots comments"
+  endpoint: process.env.COMMENTS_ENDPOINT || 'https://comments.humblehustle.dev',
+  sitekey: process.env.COMMENTS_SITEKEY || '0x4AAAAAAGxclIW4y1hSnsE4', // public site key of the Turnstile widget "humble-hustle comments"
 };
 
 /** Released pages get a Comments tab (placeholders do not); the thread belongs to the page, not a tab. */

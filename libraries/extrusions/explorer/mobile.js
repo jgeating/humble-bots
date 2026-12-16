@@ -1,4 +1,4 @@
-// Shared phone layer for the humble-bots benchmark explorers (arms, extrusions, actuators). Load it after the page's
+// Shared phone layer for the humble-hustle benchmark explorers (arms, extrusions, actuators). Load it after the page's
 // own scripts, with mobile.css. Touches no data. It adds: a "filters & axes" toggle above the filter rail on
 // phones; tap-to-show for SVG charts whose points carry class "pt" (snaps a finger tap to the nearest point within
 // 28 px, then sends that point the same mousemove + click a mouse would); a tap on the bottom-sheet card jumps to
