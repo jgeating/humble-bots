@@ -47,7 +47,7 @@ label.ck{display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:ce
 
 #mid{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--rule)}
-#count{color:var(--mute);font-size:12px;margin-left:auto}.bar{position:relative}#cmenu{position:absolute;right:8px;top:40px;z-index:5;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:8px;min-width:210px}#cmenu div{display:grid;grid-template-columns:18px 1fr 28px 28px;gap:4px;align-items:center;padding:2px 0}#cmenu button{min-height:26px;padding:0}#cmenu p{margin:4px 0 0;color:var(--mute);font-size:11px}th[draggable=true]{cursor:grab}th.dragover{box-shadow:inset 3px 0 0 var(--accent)}
+#count{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}#vname{flex:none}.bar{position:relative}#cmenu{position:absolute;right:8px;top:40px;z-index:5;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:8px;min-width:210px}#cmenu div{display:grid;grid-template-columns:18px 1fr 28px 28px;gap:4px;align-items:center;padding:2px 0}#cmenu button{min-height:26px;padding:0}#cmenu p{margin:4px 0 0;color:var(--mute);font-size:11px}th[draggable=true]{cursor:grab}th.dragover{box-shadow:inset 3px 0 0 var(--accent)}
 .tw{overflow:auto;min-height:0}
 table{border-collapse:collapse;width:100%}
 th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:11px;text-transform:uppercase;color:var(--mute);padding:6px 6px;border-bottom:1px solid var(--rule);cursor:pointer;white-space:nowrap;user-select:none}
@@ -96,6 +96,9 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 .ptag{display:inline-block;font-size:11px;border-radius:5px;padding:0 5px;margin:0 3px 3px 0;background:var(--soft)}
 @media(max-width:760px){td{max-width:150px}#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
 .tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.mm .fitting td.wide{max-width:215px!important;white-space:nowrap}.pane button[data-shop]{margin:0 2px 4px 0}
+.fq{width:100%;padding:6px;min-height:32px;font-size:14px;margin-bottom:4px}.mphoto{display:block;max-width:100%;max-height:200px;object-fit:contain;background:#fff;border-radius:8px;margin:6px 0}.mthumb{width:44px;height:34px;object-fit:contain;background:#fff;border-radius:4px;vertical-align:middle;margin-right:6px}td.ph{width:52px;padding:2px 4px}.tg.k-digital_factory{background:#6a3fa8;color:#fff}
+.chip{flex-shrink:0;min-height:26px;padding:2px 9px;border-radius:13px;background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:var(--accent);font-size:12px;white-space:nowrap}
+#filt input[type=checkbox]{width:14px;height:14px;margin:0}#procs details.tn>summary{grid-template-columns:16px minmax(0,1fr) auto 10px;gap:5px;justify-items:start}#procs details.tn>summary::before{order:9}#procs details.tn>summary>span:first-of-type{font-weight:600}#procs details.tn>.tk{margin:0}
 </style>
 </head>
 <body>
@@ -109,17 +112,17 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 <main id="main">
 <aside class="card" id="filt">
 <div class="ftop"><button id="ftog" aria-expanded="true" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><input id="q" type="search" placeholder="Search name, town, machine make or model" aria-label="Search"></div>
-<details open class="mo"><summary>Machine type <em id="b-mt"></em></summary><label class="ck"><input type="checkbox" id="ax5"><span>5 axes only</span><span id="n5"></span></label><div id="mtypes"></div></details>
-<details class="mo"><summary>Maker <em id="b-mk"></em></summary><div id="makers" class="scr"></div></details>
+<details class="mo"><summary>Machine type <em id="b-mt"></em></summary><label class="ck"><input type="checkbox" id="ax5"><span>5 axes only</span><span id="n5"></span></label><div id="mtypes"></div></details>
+<details class="mo"><summary>Maker <em id="b-mk"></em></summary><input type="search" id="mkq" class="fq" placeholder="Find a maker" aria-label="Find a maker"><div id="makers" class="scr"></div></details>
 <details class="mo"><summary>Price estimate <em id="b-pr"></em></summary><label class="ck" style="grid-template-columns:auto 1fr auto"><span>Up to</span><input id="pmax" type="range" min="0" max="10" step="1" value="10" aria-label="Highest price estimate"><span id="pmv">any</span></label></details>
-<details open id="d-kind"><summary>Kind of shop <em id="b-kind"></em></summary><div class="pre" id="kinds"></div></details>
-<details open><summary>Distance <em id="b-dist"></em></summary>
+<details id="d-kind"><summary>Kind of shop <em id="b-kind"></em></summary><div class="pre" id="kinds"></div></details>
+<details><summary>Distance <em id="b-dist"></em></summary>
 <label class="ck" style="grid-template-columns:44px 1fr"><span>From</span><select id="from" aria-label="Measure distance from town"></select></label>
 <label class="ck" style="grid-template-columns:auto 1fr auto"><span>Within</span><input id="maxkm" type="range" min="5" max="150" step="5" value="150"><span id="kmv">any</span></label></details>
 <details><summary>Part fits <em id="b-fit"></em></summary>
 <div class="fitin"><input id="pl" type="number" min="0" inputmode="numeric" placeholder="L mm" aria-label="Part length mm"><input id="pw" type="number" min="0" inputmode="numeric" placeholder="W mm" aria-label="Part width mm"><input id="ph" type="number" min="0" inputmode="numeric" placeholder="H mm" aria-label="Part height mm"></div>
 <p class="mute" style="margin:4px 0 0;font-size:12px">Needs a published X×Y×Z travel that holds the part in any orientation. Machines without one drop out.</p></details>
-<details class="so"><summary>Processes <em id="b-proc"></em></summary><div id="procs"></div></details>
+<details class="so"><summary>Processes <em id="b-proc"></em></summary><input type="search" id="pq" class="fq" placeholder="Find a process" aria-label="Find a process"><div id="procs"></div></details>
 <details class="so"><summary>Industries they serve <em id="b-ind"></em></summary><div id="inds"></div></details>
 <details class="so"><summary>Machine list <em id="b-ml"></em></summary><div id="mls"></div></details>
 <details class="so"><summary>Certifications <em id="b-cert"></em></summary><div id="certs"></div></details>
@@ -127,7 +130,7 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 </aside>
 <div class="hz" id="hz1" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
 <section class="card" id="mid">
-<div class="bar"><b id="vname">All shops</b><span id="count"></span><button id="cbtn" aria-expanded="false">Columns</button><div id="cmenu" hidden></div></div>
+<div class="bar"><b id="vname">All shops</b><span id="count"></span><button id="clr" class="chip" hidden title="Clear the search and every filter">Clear ✕</button><button id="cbtn" aria-expanded="false">Columns</button><div id="cmenu" hidden></div></div>
 <div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="tb"></tbody></table></div>
 <button id="more" hidden>Show more</button>
 </section>
@@ -144,11 +147,11 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(u||'')?u:null;
-const UK='machine-shops-ui-v1',KEEP='machine-shops-keep-v1',PAGE=200;
-const KINDS=[['job_shop','Local job shops'],['network','Online networks'],['network_partner','Network partner shops'],['finisher','Finishing and secondary'],['captive_proto','Prototype labs'],['lead','Leads (directory only)'],['closed','Closed, moved or acquired'],['not_shop','Not a machine shop']];
-const KN=Object.fromEntries(KINDS);
+const UK='machine-shops-ui-v2',KEEP='machine-shops-keep-v1',PAGE=200;
+const KINDS=[['job_shop','Job shops'],['digital_factory','Digital factories (own machines, online quotes)'],['network','Online networks'],['network_partner','Network partner shops'],['finisher','Finishing and secondary'],['captive_proto','Prototype labs'],['lead','Leads (directory only)'],['closed','Closed, moved or acquired'],['not_shop','Not a machine shop']];
+const KN=Object.fromEntries(KINDS),TAG={job_shop:'Job shop',digital_factory:'Digital factory',network:'Online network',network_partner:'Network partner',finisher:'Finisher',captive_proto:'Prototype lab',lead:'Lead',closed:'Closed',not_shop:'Not a shop'};
 const MLS=[['full','Full list published'],['partial','Some machines'],['none_public','None public'],['not_checked','Not checked']];
-const F0=()=>({q:'',kind:'job_shop',from:'',maxkm:150,part:[0,0,0],procs:[],inds:[],mls:[],certs:[],mt:[],mk:[],ax5:false,pmax:10});
+const F0=()=>({q:'',kind:'',from:'',maxkm:150,part:[0,0,0],procs:[],inds:[],mls:[],certs:[],mt:[],mk:[],ax5:false,pmax:10});
 let D,S=[],V=[],B=null,F=F0(),sort={k:'fit',d:1},shown=PAGE,sel='',pane='num',ui={},keep={},PN={},IN={},TOWN={};
 try{ui=JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){}
 try{keep=JSON.parse(localStorage.getItem(KEEP)||'{}')}catch(e){}
@@ -160,6 +163,7 @@ const dist=s=>s.lat==null?null:Math.round(km(origin(),[s.lat,s.lon]));
 const kmf=s=>s.kind==='network'?null:dist(s);
 const fits=s=>{const p=F.part.filter(x=>x>0).sort((a,b)=>b-a);if(!p.length)return true;while(p.length<3)p.push(0);return s.machines.some(m=>m.travel_mm&&m.travel_mm.length===3&&['cnc_mill_3ax','cnc_mill_4ax','cnc_mill_5ax','cnc_router','mill_turn'].includes(m.type)&&(t=>t[0]>=p[0]&&t[1]>=p[1]&&t[2]>=p[2])([...m.travel_mm].sort((a,b)=>b-a)))};
 // machines view: one row per machine a shop lists (data/machines.json, loaded when the view is first opened)
+let MOD={};const mkey=m=>(m.maker||m.make||'')+' '+(m.model||'');
 let mode='shops',M=null,MV=[],SI={},TN={},msel=null,msort={k:'price',d:-1};
 const PSTEP=[0,10e3,25e3,50e3,100e3,150e3,250e3,400e3,600e3,1e6,Infinity];
 const usd=v=>v>=1e6?'$'+(Math.round(v/1e5)/10).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
@@ -191,7 +195,7 @@ function mfilters(shopOk){
  const c=(skip,k)=>{const o={};for(const m of M.machines)if(shopOk(m)&&mpass(m,skip)&&m[k])o[m[k]]=(o[m[k]]||0)+(m.count||1);return o},ct=c('mt','type'),cm=c('mk','maker'),g={};
  for(const t of M.meta.types)(g[t[2]]=g[t[2]]||[]).push(t);
  $('#mtypes').innerHTML=Object.entries(g).map(([n,ts])=>{const l=ts.filter(t=>ct[t[0]]||F.mt.includes(t[0]));return l.length?`<div class="gh">${esc(n)}</div>`+l.map(t=>ck('mt',t[0],t[1],ct[t[0]],F.mt.includes(t[0]))).join(''):''}).join('');
- $('#makers').innerHTML=M.meta.makers.map(x=>x[0]).filter(k=>cm[k]||F.mk.includes(k)).sort((a,b)=>(cm[b]||0)-(cm[a]||0)).map(k=>ck('mk',k,k,cm[k],F.mk.includes(k))).join('');
+ $('#makers').innerHTML=M.meta.makers.map(x=>x[0]).filter(k=>(cm[k]||F.mk.includes(k))&&(!$('#mkq').value||F.mk.includes(k)||k.toLowerCase().includes($('#mkq').value.toLowerCase()))).sort((a,b)=>(cm[b]||0)-(cm[a]||0)).map(k=>ck('mk',k,k,cm[k],F.mk.includes(k))).join('');
  $('#ax5').checked=F.ax5;$('#pmax').value=F.pmax;$('#pmv').textContent=F.pmax<10?usd(PSTEP[F.pmax]):'any';
  $('#b-mt').textContent=F.mt.length+(F.ax5?1:0)||'';$('#b-mk').textContent=F.mk.length||'';$('#b-pr').textContent=F.pmax<10?'≤ '+usd(PSTEP[F.pmax]):''}
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
@@ -209,13 +213,16 @@ function mtable(){
  $('#head').innerHTML=cols.map(([k,c])=>`<th data-s="${k}" draggable="true" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${cols.map(([,c])=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
  $('#more').hidden=MV.length<=shown;const n=MV.reduce((a,m)=>a+(m.count||1),0);
- $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';
+ $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';chip();
  fitDrop=['travel','axes','n','basis','km','type','shop'];fitKeep=k=>k===msort.k||ui.mcols.some(c=>c[0]===k&&c[1]===2);fitCols()}
 function machinePane(){
  const m=msel;if(!m)return'<p class="mute">Pick a machine in the table.</p>';
  const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
+ const c=MOD[mkey(m)]||{},tr=[m.x_mm,m.y_mm,m.z_mm].some(x=>x!=null)?[m.x_mm,m.y_mm,m.z_mm]:c.travel_mm||[];
  return `<h2>${esc(mname(m))}</h2><p><span class="tg">${esc(TN[m.type]||m.type)}</span>${m.count>1?` <span class="mute">${m.count} of them</span>`:''}</p>
- <dl class="kv">${[['Axes',m.axes],['Travel',[m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join(' × ')+(m.x_mm?' mm':'')],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+ 
+ <dl class="kv">${[['Axes',m.axes||c.axes],['Travel',tr.filter(x=>x!=null).map(Math.round).join(' × ')+(tr.some(x=>x!=null)?' mm':'')],['Spindle',[c.spindle_rpm?c.spindle_rpm.toLocaleString('en-US')+' rpm':'',c.spindle_kw?c.spindle_kw+' kW':'',c.taper||''].filter(Boolean).join(', ')],['Tools',c.tools],['Table',c.table_mm&&c.table_mm[0]?c.table_mm.map(Math.round).join(' × ')+' mm':''],['Bar',c.bar_mm?c.bar_mm+' mm':''],['Swing',c.swing_mm?c.swing_mm+' mm':''],['Turning length',c.turn_len_mm?c.turn_len_mm+' mm':''],['Laser',c.laser_kw?c.laser_kw+' kW':''],['Sheet',c.sheet_mm&&c.sheet_mm[0]?c.sheet_mm.map(Math.round).join(' × ')+' mm':''],['Force',c.tonnage_t?c.tonnage_t+' t':''],['Control',c.control],['Made',c.status==='discontinued'?'discontinued'+(c.years?', '+c.years:''):c.years||''],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+ ${safe(c.model_page)||safe(c.spec_page)?`<p>${safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">maker's page ↗</a>`:''} ${safe(c.spec_page)&&c.spec_page!==c.model_page?`<a href="${esc(c.spec_page)}" target="_blank" rel="noopener">specs ↗</a>`:''}</p>`:''}
  <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
  <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s)} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
  ${others.length?`<h3>Also at</h3><p>${others.map(x=>`<button data-shop="${esc(x.shop_id)}">${esc(SI[x.shop_id].name)}</button>`).join(' ')}</p>`:''}`}
@@ -228,7 +235,7 @@ function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of 
 function setMode(){
  mode=location.hash==='#machines'?'machines':'shops';const on=mode==='machines';document.body.classList.toggle('mm',on);
  for(const a of $$('#views a'))a.classList.toggle('on',a.dataset.view===mode);
- $('#tab1').textContent=on?'Machine':'Shop';$('#q').placeholder=on?'Search maker, model or type':'Search name, town or machine';$('#d-kind').open=!on;
+ $('#tab1').textContent=on?'Machine':'Shop';$('#q').placeholder=on?'Search maker, model or type':'Search name, town or machine';
  if(on&&!M){$('#tb').innerHTML='<tr><td>Loading machines…</td></tr>';$('#head').innerHTML='';
   fetch('data/machines.json').then(r=>r.json()).then(d=>{M=d;for(const t of d.meta.types)TN[t[0]]=t[1];d.machines.forEach((m,i)=>{m._i=i;if(/^not stated$/i.test(m.model||''))m.model=null});if(D){priced();update()}}).catch(()=>{$('#tb').innerHTML='<tr><td>Could not load the machine list.</td></tr>'});return}
  if(D)update()}
@@ -239,7 +246,7 @@ const COL={
  name:['Shop',s=>s.name.toLowerCase(),s=>`<b>${esc(s.name)}</b>`,'',1],
  town:['Town',s=>(s.city||'').toLowerCase(),s=>esc([s.city,s.region].filter(Boolean).join(', ')),'',1],
  km:['km',s=>kmf(s)??1e9,s=>kmf(s)??'','n',1],
- kind:['Kind',s=>s.kind,s=>`<span class="tg k-${esc(s.kind)}">${esc((KN[s.kind]||s.kind).replace(/^Local /,'').replace(/s$/,''))}</span>`,'',1],
+ kind:['Kind',s=>s.kind,s=>`<span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>`,'',1],
  mach:['Machines',s=>-(s.n_machines||0),s=>s.n_machines||(s.machine_list_status==='none_public'?'–':''),'n',1],
  ax5:['5-ax',s=>-(s.n_5ax||0),s=>s.n_5ax||'','n',1],
  big:['Largest mill mm',s=>-(s.max_mill_mm?s.max_mill_mm[0]*s.max_mill_mm[1]*s.max_mill_mm[2]:0),s=>mm(s.max_mill_mm),'mute',1],
@@ -250,6 +257,7 @@ const COL={
  quote:['Quoting',s=>s.quoting||'z',s=>esc((s.quoting||'').replace('instant_online','instant').replace('rfq_form','RFQ form').replace('email_phone','email/phone')),'mute',0],
  emp:['Staff',s=>-(+s.employees||0),s=>esc(s.employees??''),'n',0],
  fit:['Fit',s=>-s.fit,s=>s.fit,'n',1],
+ value:['Value',s=>-(s.value??-1),s=>s.value??'','n',1],
  site:['Site',s=>s.website||'',s=>safe(s.website)?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${esc(s.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'','mute',0]};
 if(!ui.cols||ui.cols.length!==Object.keys(COL).length)ui.cols=Object.entries(COL).map(([k,c])=>[k,!!c[4]]);
 if(!ui.mcols||ui.mcols.length!==Object.keys(MCOL).length)ui.mcols=Object.keys(MCOL).map(k=>[k,1]);
@@ -272,12 +280,13 @@ function pass(s,skip){
 const cnt=(skip,fn)=>{const c={};for(const s of S)if(pass(s,skip))for(const k of [].concat(fn(s)))c[k]=(c[k]||0)+1;return c};
 const ck=(f,k,label,n,on)=>`<label class="ck"><input type="checkbox" data-f="${f}" value="${esc(k)}" ${on?'checked':''}><span>${esc(label)}</span><span>${n||0}</span></label>`;
 function filters(){
- const ck0=cnt('kind',s=>s.kind),tot=S.filter(s=>pass(s,'kind')).length;
- $('#kinds').innerHTML=`<button data-kind="" aria-pressed="${!F.kind}"><span>All</span><span>${tot}</span></button>`+KINDS.filter(([k])=>ck0[k]||F.kind===k).map(([k,l])=>`<button data-kind="${k}" aria-pressed="${F.kind===k}"><span>${l}</span><span>${ck0[k]||0}</span></button>`).join('');
+ const ck0=cnt('kind',s=>s.kind),tot=S.filter(s=>pass(s,'kind')&&s.kind!=='closed'&&s.kind!=='not_shop').length;
+ $('#kinds').innerHTML=`<button data-kind="" aria-pressed="${!F.kind}" title="Every shop except the closed ones and the companies found not to be machine shops, which keep their own kinds below"><span>All</span><span>${tot}</span></button>`+KINDS.filter(([k])=>ck0[k]||F.kind===k).map(([k,l])=>`<button data-kind="${k}" aria-pressed="${F.kind===k}"><span>${l}</span><span>${ck0[k]||0}</span></button>`).join('');
  const cp=cnt('procs',s=>s.processes);
  $('#procs').innerHTML=D.meta.taxonomy.processes.map(([g,items])=>{const ks=items.map(i=>i[0]),on=ks.filter(k=>F.procs.includes(k)).length,n=ks.reduce((a,k)=>a+(cp[k]?1:0),0);if(!n)return'';
-  return `<details class="tn" ${on?'open':''}><summary><span></span><input type="checkbox" data-grp="${esc(g)}" ${on===ks.length?'checked':''} ${on&&on<ks.length?'data-ind="1"':''}><span>${esc(g)}</span><span></span></summary><div class="tk">${items.filter(([k])=>cp[k]||F.procs.includes(k)).map(([k,l])=>ck('procs',k,l,cp[k],F.procs.includes(k))).join('')}</div></details>`}).join('');
+  return `<details class="tn" ${on?'open':''}><summary><input type="checkbox" data-grp="${esc(g)}" ${on===ks.length?'checked':''} ${on&&on<ks.length?'data-ind="1"':''}><span>${esc(g)}</span><span></span></summary><div class="tk">${items.filter(([k])=>cp[k]||F.procs.includes(k)).map(([k,l])=>ck('procs',k,l,cp[k],F.procs.includes(k))).join('')}</div></details>`}).join('');
  for(const i of $$('[data-ind]'))i.indeterminate=true;
+ procFind();
  const ci=cnt('inds',s=>s.industries);
  $('#inds').innerHTML=D.meta.taxonomy.industries.filter(([k])=>ci[k]||F.inds.includes(k)).sort((a,b)=>(ci[b[0]]||0)-(ci[a[0]]||0)).map(([k,l])=>ck('inds',k,l,ci[k],F.inds.includes(k))).join('');
  const cm=cnt('mls',s=>s.machine_list_status);
@@ -288,16 +297,24 @@ function filters(){
  bd('#b-kind',F.kind?1:0);bd('#b-dist',F.maxkm<150?F.maxkm+' km':'');bd('#b-fit',F.part.some(x=>x>0)?'on':'');bd('#b-proc',F.procs.length);bd('#b-ind',F.inds.length);bd('#b-ml',F.mls.length);bd('#b-cert',F.certs.length);
  $('#kmv').textContent=F.maxkm<150?F.maxkm+' km':'any';$('#maxkm').value=F.maxkm;$('#q').value=F.q;$('#from').value=F.from;['pl','pw','ph'].forEach((id,i)=>{$('#'+id).value=F.part[i]||''});
 }
+// header hover: how each score is worked out (owner 2026-12-16: hover only)
+const TIP={fit:'Fit (0-100): how well a shop suits robot parts for you. CNC milling +18, 5-axis +8, turning +7, sheet metal or cutting +5, anodize +3; full machine list +10 (some machines +5); robotics among its markets +8 (automation, labs, semiconductor or medical +4); instant online quote +6 (request form +2); distance from Boston +20 within 15 km, falling to 0 past 80 km. Networks and digital factories +20, +10 more in the US or Canada. Finishing-only -15, leads -10, closed -60. Open a shop for its points.',
+ value:'Value (0-100, first pass, weights not yet tested against quotes): how likely a small shop is to quote low with fair lead time and quality. Starts at 50. AS9100, ITAR, ISO 13485, NADCAP or CMMC -6 each (to -18); ISO 9001 only or none, with 8+ CNC machines, +8. Machine mix: all Haas-class 3-axis mills and lathes +12, down to all premium (DMG Mori, Makino, Swiss lathes) -12, a Haas-class 5-axis or mill-turn counting as mid-range; median machine under $120k new +4, over $400k -6. Pallet pools, robot loaders, bar feeders or lights-out running +8 (one hint +4). Each of aerospace, defense, space, semiconductor, medical among its markets -4 (to -14); automotive or consumer machining +3. 10-100 staff +4, over 250 -4; no CNC machining -5. Online networks and digital factories get none. Open a shop for its points.'};
 function table(){
  const cols=ui.cols.filter(c=>c[1]).map(c=>c[0]);
- $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sort.k===k?'on':''}">${esc(COL[k][0])}${sort.k===k?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
+ $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sort.k===k?'on':''}"${TIP[k]?` title="${esc(TIP[k])}"`:''}>${esc(COL[k][0])}${sort.k===k?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=V.slice(0,shown).map(s=>`<tr class="row ${s.id===sel?'sel':''}" data-id="${esc(s.id)}">${cols.map(k=>`<td class="${COL[k][3]}">${COL[k][2](s)}</td>`).join('')}</tr>`).join('');
  $('#more').hidden=V.length<=shown;
- $('#count').textContent=`${V.length} of ${S.length}`;
+ $('#count').textContent=`${V.length} of ${NS()}`;chip();
  $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
  cmenu();
- fitDrop=['certs','inds','makes','big','kind','town','ax5','fit','mach','km'];fitKeep=k=>k===sort.k||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
+ fitDrop=['certs','inds','makes','big','town','ax5','value','fit','mach','km','kind'];fitKeep=k=>k===sort.k||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
 }
+// an active search or filter is always visible beside the count (a remembered search once opened the page on 4 shops)
+// closed shops and non-shops are kept under their own kinds, outside All and outside the counts
+const NS=()=>S.filter(s=>s.kind!=='closed'&&s.kind!=='not_shop').length;
+const active=()=>{const a=F0();return Object.keys(a).some(k=>k!=='from'&&JSON.stringify(F[k])!==JSON.stringify(a[k]))};
+const chip=()=>{const b=$('#clr');if(b){const on=active();b.hidden=!on;if(on)b.textContent=F.q?`“${F.q.slice(0,18)}” ✕`:'Clear filters ✕'}};
 function update(keepShown){
  ui.F=F;ui.sort=sort;saveUi();
  if(mode==='machines'){if(!M)return;const ok=new Set(S.filter(s=>pass(s)).map(s=>s.id)),f=MCOL[msort.k][1];
@@ -311,15 +328,16 @@ function bars(rows,max,cls){max=max||Math.max(1,...rows.map(r=>r[1]));return row
 function shopPane(){
  const s=S.find(x=>x.id===sel);if(!s)return'<p class="mute">Pick a shop in the table, or a dot on the map.</p>';
  const d=kmf(s),src=s.sources.filter(x=>safe(x.url));
- const ep=m=>est(m.price_basis,m.kind,m.price_usd_low,m.price_usd_high),pr=s.machines.map(m=>[ep(m),m.count||1]).filter(x=>x[0]),cap=[0,1].map(i=>pr.reduce((a,[e,n])=>a+n*(i?e.hi:e.lo),0)),trav=s.machines.some(m=>m.travel_mm||m.bar_mm),ms=s.machines.length?`<table class="mt"><thead><tr><th>Machine</th><th>Type</th><th>#</th>${trav?'<th>Travel mm</th>':''}<th>Price est.</th></tr></thead><tbody>${s.machines.map(m=>`<tr><td>${esc([m.make,m.model].filter(Boolean).join(' '))}</td><td>${esc(TN[m.kind]||PN[m.type]||'')}</td><td style="white-space:nowrap">${m.count??''}</td>${trav?`<td>${esc(mm(m.travel_mm)||(m.bar_mm?'bar ⌀'+m.bar_mm:'')||'')}</td>`:''}<td>${(e=>e?esc(rng({price_low_usd:e.lo,price_high_usd:e.hi})):'')(ep(m))}</td></tr>`).join('')}</tbody></table>`:`<p class="mute">${s.machine_list_status==='none_public'?'No machine list on their site.':'Machine list not checked yet.'}</p>`;
- return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(KN[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d} km from ${esc(F.from||'Boston')}</span>`:''}</p>
+ const ep=m=>est(m.price_basis,m.kind,m.price_usd_low,m.price_usd_high),pr=s.machines.map(m=>[ep(m),m.count||1]).filter(x=>x[0]),cap=[0,1].map(i=>pr.reduce((a,[e,n])=>a+n*(i?e.hi:e.lo),0)),trav=s.machines.some(m=>m.travel_mm||m.bar_mm),ms=s.machines.length?`<table class="mt"><thead><tr><th>Machine</th><th>Type</th><th>#</th>${trav?'<th>Travel mm</th>':''}<th>Price est.</th></tr></thead><tbody>${s.machines.map(m=>`<tr><td>${(c=>c&&safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">${esc([m.make,m.model].filter(Boolean).join(' '))}</a>`:esc([m.make,m.model].filter(Boolean).join(' ')))(MOD[mkey(m)])}</td><td>${esc(TN[m.kind]||PN[m.type]||'')}</td><td style="white-space:nowrap">${m.count??''}</td>${trav?`<td>${esc(mm(m.travel_mm)||(m.bar_mm?'bar ⌀'+m.bar_mm:'')||'')}</td>`:''}<td>${(e=>e?esc(rng({price_low_usd:e.lo,price_high_usd:e.hi})):'')(ep(m))}</td></tr>`).join('')}</tbody></table>`:`<p class="mute">${s.machine_list_status==='none_public'?'No machine list on their site.':'Machine list not checked yet.'}</p>`;
+ return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d} km from ${esc(F.from||'Boston')}</span>`:''}</p>
  ${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:''}
  <dl class="kv">${[['Address',esc(s.address||[s.city,s.region,s.country].filter(Boolean).join(', '))],['Website',safe(s.website)?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${esc(s.website)}</a>`:''],['Staff',esc(s.employees??'')],['Founded',esc(s.founded??'')],['Certs',esc((s.certs||[]).join(', '))],['Quoting',esc({instant_online:'instant, online',rfq_form:'request form',email_phone:'email or phone'}[s.quoting]||(s.quoting||'').replace(/_/g,' '))],['Tolerance',s.tolerance_mm!=null?'±'+esc(s.tolerance_mm)+' mm':''],['Min order',esc(s.min_order??'')],['Lead time',esc(s.lead_time??'')],['Materials',esc((s.materials||[]).join(', '))]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
  <h3>Machines ${s.n_machines?`(${s.n_machines})`:''} ${safe(s.machine_list_url)?`<a href="${esc(s.machine_list_url)}" target="_blank" rel="noopener" style="text-transform:none">their list ↗</a>`:''}</h3>${pr.length>2?`<p>Buying the machines with a price below would cost roughly <b>${usd(cap[0])}–${usd(cap[1])}</b>, mostly going by what their type costs new.</p>`:''}${ms}
  <h3>Industries they serve</h3>${s.industries.length?s.industries.map(i=>`<span class="ptag">${esc(IN[i]||i)}</span>`).join(''):'<span class="mute">Not stated.</span>'}${s.industries_stated?`<p class="mute">“${esc(s.industries_stated)}” ${safe(s.industries_url)?`<a href="${esc(s.industries_url)}" target="_blank" rel="noopener">source ↗</a>`:''}</p>`:''}
  <h3>Processes</h3>${s.processes.map(p=>`<span class="ptag">${esc(PN[p]||p)}</span>`).join('')||'<span class="mute">Not stated.</span>'}
  ${s.notes?`<h3>Notes</h3><p>${esc(s.notes)}</p>`:''}
- <h3>Why this fit (${s.fit})</h3><div class="why">${s.fit_why.map(([n,t])=>`<b>${n>0?'+':''}${n}</b><span>${esc(t)}</span>`).join('')}</div>
+ <h3>Why this fit (${s.fit})</h3><div class="why">${s.fit_why.map(([n,t])=>`<b>${n>0?'+':''}${n}</b><span>${esc(t)}</span>`).join('')}</div><p class="mute" style="font-size:12px">${esc(TIP.fit.replace(' Open a shop for its points.',''))}</p>
+ ${s.value!=null?`<h3>Value ${s.value} of 100 (higher: more likely to quote low)</h3><div class="why"><b>50</b><span>start</span>${(s.value_why||[]).map(w=>{const i=w.indexOf(' ');return `<b>${esc(w.slice(0,i))}</b><span>${esc(w.slice(i+1))}</span>`}).join('')}</div><p class="mute" style="font-size:12px">${esc(TIP.value.replace(' Open a shop for its points.',''))}</p>`:''}
  <h3>Sources</h3>${src.map(x=>`<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\//,'').slice(0,60))}</a> <span class="mute">${esc(x.accessed||'')}</span></p>`).join('')||'<p class="mute">None cited.</p>'}
  ${s.flags.length?`<p class="fl">${esc(s.flags.join(', '))}</p>`:''}`;
 }
@@ -373,10 +391,15 @@ function select(id,go){if(mode==='machines'){sel=id;location.hash='shops';setMod
 $('#ftog').addEventListener('click',()=>{const m=$('#main').classList.toggle('nofilt');$('#ftog').setAttribute('aria-expanded',!m);ui.nofilt=m;saveUi()});
 $('#kinds').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(b){F.kind=b.dataset.kind;update()}});
 $('#q').addEventListener('input',e=>{F.q=e.target.value;update()});
+// the process list narrows to groups and processes whose name holds the typed words
+function procFind(){const q=($('#pq').value||'').toLowerCase();for(const d of $$('#procs details.tn')){let any=false;for(const l of d.querySelectorAll('.tk label')){const hit=!q||l.textContent.toLowerCase().includes(q)||d.querySelector('summary').textContent.toLowerCase().includes(q);l.hidden=!hit;any=any||hit}d.hidden=!any;if(q&&any)d.open=true}}
+$('#pq').addEventListener('input',procFind);
+$('#mkq').addEventListener('input',()=>{if(M)update(true)});
 $('#from').addEventListener('change',e=>{F.from=e.target.value;update()});
 $('#maxkm').addEventListener('input',e=>{F.maxkm=+e.target.value;update()});
 for(const[i,id]of['pl','pw','ph'].entries())$('#'+id).addEventListener('input',e=>{F.part[i]=+e.target.value||0;update()});
 $('#reset').addEventListener('click',()=>{F=F0();update()});
+$('#clr').addEventListener('click',()=>{const f=F.from;F=F0();F.from=f;for(const id of ['mkq','pq'])if($('#'+id))$('#'+id).value='';update()});
 $('#more').addEventListener('click',()=>{shown+=PAGE;mode==='machines'?mtable():table()});
 $('#ax5').addEventListener('change',e=>{F.ax5=e.target.checked;update()});$('#pmax').addEventListener('input',e=>{F.pmax=+e.target.value;update()});
 $('#filt').addEventListener('change',e=>{const t=e.target;
@@ -408,7 +431,8 @@ function drag(h,key,sign){h.addEventListener('pointerdown',e=>{e.preventDefault(
 drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();fold(ui.noside!==false);
 fetch('data/shops.json').then(r=>r.json()).then(d=>{D=d;S=d.shops;
  for(const[,items]of d.meta.taxonomy.processes)for(const[k,l]of items)PN[k]=l;IN=Object.fromEntries(d.meta.taxonomy.industries);for(const[,items]of d.meta.taxonomy.machine_kinds||[])for(const[k,l]of items)TN[k]=l;
- TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${S.length} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops.json.</p>'});
+ TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS()} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops.json.</p>'});
+fetch('data/models.json').then(r=>r.json()).then(d=>{for(const m of d.models)MOD[m.key]=m;if(D)update(true)}).catch(()=>{});
 fetch('data/basemap.json').then(r=>r.json()).then(b=>{B=b;const ts=b.towns.slice().sort((a,c)=>a.n.localeCompare(c.n));
  for(const t of ts)TOWN[t.n+', '+t.s]=[t.lat,t.lon];
  $('#from').innerHTML='<option value="">Boston (City Hall)</option>'+ts.map(t=>`<option>${esc(t.n+', '+t.s)}</option>`).join('');$('#from').value=F.from;if(D)update(true)}).catch(()=>{});

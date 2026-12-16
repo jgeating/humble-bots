@@ -301,10 +301,11 @@ def fit(r):
         s += n
         why.append([n, t])
     p = set(r['processes'])
-    if r['kind'] == 'network':
-        add(20, 'network: order online, no visit needed')
-        if r['country'] == 'US':
-            add(10, 'US based: domestic shipping, no import duty')
+    if r['kind'] in ('network', 'digital_factory'):
+        add(20, 'network: order online, no visit needed' if r['kind'] == 'network'
+            else 'digital factory: its own machines, quoted and ordered online')
+        if r['country'] in ('US', 'CA'):
+            add(10, 'US or Canada based: short shipping, no overseas duty')
         elif r['country'] in ('CN', 'HK'):
             add(2, 'China: cheapest, slower shipping and duty')
     if p & MILLS:
@@ -329,7 +330,7 @@ def fit(r):
         add(6, 'instant online quote')
     elif r['quoting'] == 'rfq_form':
         add(2, 'online RFQ form')
-    if r['kind'] != 'network' and r['km'] is not None:
+    if r['kind'] not in ('network', 'digital_factory') and r['km'] is not None:
         d = r['km']
         n = 20 if d <= 15 else 16 if d <= 30 else 11 if d <= 50 else 6 if d <= 80 else 0
         add(n, f'{d} km from Boston')
