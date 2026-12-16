@@ -57,7 +57,7 @@ RULES = [
     (None, r'comparator|vision|smartscope|optical meas|keyence ?(im|xm)|\bim-?\d|\bxm-?\d|micro-?vu|quick ?vision|profile proj', 'vision_measure'),
     (None, r'press ?brake|\bbrake\b|trubend', 'press_brake'),
     (None, r'turret punch|punch press|trupunch|trumatic|\bpunch', 'punch'),
-    (None, r'trumark|laser mark|engrav|marking', 'laser_marker'),
+    (None, r'trumark|laser mark|engrav|marking|\b\d{1,2} ?w\b.*laser|laser.*\b\d{1,2} ?w\b', 'laser_marker'),
     (None, r'fiber laser|fibre laser|co2 laser|laser cut|trulaser|ensis|regius|optiplex|kw\b.*laser|laser.*\bkw\b', 'laser_cutter'),
     (None, r'water ?jet|protomax|maxiem', 'waterjet'), (None, r'plasma', 'plasma'),
     (None, r'\bshear', 'shear'), (None, r'\bsaw\b|bandsaw|band saw|cold saw', 'saw'),
@@ -79,7 +79,7 @@ RULES = [
     ('Haas', r'^umc|vf-?\d+ ?(tr|5)', 'mill_5ax'), ('Haas', r'^ec-?\d', 'hmc'), ('Haas', r'^(dt|dm)-?\d', 'drill_tap'),
     ('Haas', r'^(st|sl|tl|ds|gt)-?\d+.*(y|my)\b|^ds-?\d', 'mill_turn'), ('Haas', r'^(st|sl|tl|gt)-?\d', 'lathe'),
     ('Haas', r'^gr-?\d', 'router'), ('Haas', r'^(vf|mini|tm|om|vm|super)', 'vmc'),
-    ('Mazak', r'hcn|\bfh-?\d|pfh|hcr|horizontal', 'hmc'),
+    ('Mazak', r'hcn|\bfh-?\d|pfh|hcr|horizontal|nexus ?[4-8]\d{3}', 'hmc'),
     ('Mazak', r'integrex|\d ?m?s?y\b|hqr|multiplex', 'mill_turn'), ('Mazak', r'variaxis|vcu|5x', 'mill_5ax'),
     ('Mazak', r'qt|quick ?turn|primos|slant|sqt|turn|\bsg-', 'lathe'), ('Mazak', r'nexus|vcn|vtc|vcc|vcs|\d{3}c\b|410a|ajv|vqc', 'vmc'),
     ('Okuma', r'multus|myw|\bmw\b|\d ?my\b|live tool|2sp', 'mill_turn'), ('Okuma', r'mu-?\d|5 ?ax', 'mill_5ax'),
@@ -92,18 +92,19 @@ RULES = [
     ('Mori Seiki|DMG MORI', r'\bmv|\bnv|nvx|\bsv|\btv|duravertical|frontier|cmx|dmc.*v|vertical', 'vmc'),
     ('Matsuura', r'mam|\bmx-?\d|\blx-?\d|cublex|5 ?ax', 'mill_5ax'), ('Matsuura', r'h\.? ?plus|-\d+h\b|\bmh|\d+ ?h\b', 'hmc'),
     ('Matsuura', r'', 'vmc'),
-    ('Kitamura', r'\bh-?\d|\bhx|horizontal|pallet', 'hmc'), ('Kitamura', r'5x|trunnion|xt\b|medcenter', 'mill_5ax'), ('Kitamura', r'', 'vmc'),
+    ('Kitamura', r'\bh-?\d|\bhx|horizontal', 'hmc'), ('Kitamura', r'5x|trunnion|xt\b|medcenter', 'mill_5ax'),
+    ('Kitamura', r'my ?center|vertical', 'vmc'), ('Kitamura', r'', 'vmc'),
     ('Fanuc', r'', 'drill_tap'), ('Brother', r'u500|5 ?ax', 'mill_5ax'), ('Brother', r'm1[45]0|m200|m300', 'mill_turn'), ('Brother', r'', 'drill_tap'),
     ('Nakamura-Tome', r'wt|ntj|nty|\btw|ntrx|\bjx|\bmx|my|tmc|\bm\b|\d+m\b|live|\by\b|sub', 'mill_turn'), ('Nakamura-Tome', r'', 'lathe'),
     ('Miyano', r'bna|bne|bnx|abx|bnd|anx|sy|y\b', 'mill_turn'),
     ('Tsugami', r'chucker|\bm\d+y|\bp\d', 'lathe'), ('Citizen|Star|Tsugami|Tornos|Hanwha|Nexturn', r'', 'swiss'),
-    ('Hardinge', r'hlv|toolroom|tool room|manual|engine', 'manual_lathe'), ('Hardinge', r'hand screw|\bdsm|\bhc\b|chucker', 'screw_machine'),
+    ('Hardinge', r'hsl|hlv|toolroom|tool room|manual|engine', 'manual_lathe'), ('Hardinge', r'hand screw|\bdsm|\bhc\b|chucker', 'screw_machine'),
     ('Hardinge', r'bridgeport|vmc|\bxr|\bv\d|vertical', 'vmc'),
     ('Fadal', r'trunnion|5 ?ax', 'mill_5ax'), ('Fadal', r'', 'vmc'),
     ('Bridgeport', r'lathe|ez ?path', 'manual_lathe'), ('Bridgeport', r'gx|vmc|xr|xv|v\d{3}|romi|interact|boss|vertical machining', 'vmc'), ('Bridgeport', r'', 'knee_mill'),
     ('ProtoTRAK', r'trl|lathe|\blx|slx|1[0-9]{3}|2[0-9]{3}', 'manual_lathe'), ('ProtoTRAK', r'', 'knee_mill'),
     ('Hurco', r'\d+u\b|vc.*sr|5 ?ax|\bu\b', 'mill_5ax'), ('Hurco', r'\btm', 'lathe'), ('Hurco', r'\bvm|\bbx|\bkm|vmx', 'vmc'),
-    ('Doosan|Hyundai WIA', r'dvf|5 ?ax', 'mill_5ax'), ('Doosan|Hyundai WIA', r'vt\b|vtr|puma ?v', 'vtl'), ('Doosan|Hyundai WIA', r'(puma|lynx|l\d+).*(y|m|smx)\b|smx|mx', 'mill_turn'),
+    ('Doosan|Hyundai WIA', r'dvf|5 ?ax', 'mill_5ax'), ('Doosan|Hyundai WIA', r'vt\b|vtr|puma ?v', 'vtl'), ('Doosan|Hyundai WIA', r'(puma|lynx|l\d+).*(y|m|smx)\b|(puma|lynx) ?\d+ ?\w*(y|m)\w*\b|\bsy ?\d|smx|mx', 'mill_turn'),
     ('Doosan|Hyundai WIA', r'puma|lynx|skt|\bl-?\d|lathe|\bhd', 'lathe'), ('Doosan|Hyundai WIA', r'dbc|\bbm\b', 'large_mill'),
     ('Doosan|Hyundai WIA', r'\bhp|nhp|\bhc|\bkh|\bhs\d|horizontal', 'hmc'), ('Doosan|Hyundai WIA', r'dnm|mynx|\bkf|\bf\d|\bvc|\bxf|i-?cut', 'vmc'),
     ('Makino', r'^u\d|^up|duo|^sp\d|^eu|wire', 'edm_wire'), ('Makino', r'edaf|ednc|edbv|edge', 'edm_sinker'),
@@ -146,23 +147,34 @@ REFINE = [(r'horizontal|\bhmc\b|pallet', {'vmc': 'hmc'}), (r'gantry|bridge|borin
 RX = [(re.compile(p, re.I), m and set(m.split('|')), k) for m, p, k in RULES]
 
 
-def kind_of(mk, model, stated, rawtype, ptype):
-    """The machine kind (taxonomy machine_kinds) from the maker, the model and the words the shop used."""
+SURFACE_MAKERS = {'Harig', 'Boyar-Schultz', 'Reid', 'Kent', 'Mitsui', 'Supertec', 'Chevalier', 'Okamoto', 'Covel', 'Hamill',
+                  'Jones & Shipman', 'Brown & Sharpe', 'Blanchard', 'Gallmeyer & Livingston', 'Elb', 'Jakobsen', 'Sharp'}
+
+
+def kind_of(mk, model, stated, rawtype, ptype, rule_only=False):
+    """The machine kind (taxonomy machine_kinds) from the maker, the model and the words the shop used.
+    rule_only: only a rule with a pattern that matches decides (None otherwise): what the model name alone says."""
     text = ' '.join(str(x) for x in (model, stated, rawtype) if x)
     own = ' '.join(str(x) for x in (model, stated) if x)
     if ptype == 'accessory':
         k = next((k for p, ms, k in RX if ms is None and p.search(text)), None)
         return k if k in ('saw', 'weld_robot', 'shear') else 'accessory'
     for p, ms, k in RX:
+        if rule_only and not p.pattern:
+            continue
         if ms is None and p.search(text) or ms is not None and mk in ms and p.search(own):
             break
     else:
+        if rule_only:
+            return None
         k = BYTYPE.get(ptype) or BYTYPE.get(str(rawtype or '').lower()) or 'other'
         for pat, change in REFINE:
             if k in change and re.search(pat, text, re.I):
                 k = change[k]
     if k in ('vmc', 'hmc', 'drill_tap') and re.search(r'\b5[- ]?ax|five[- ]?ax', text, re.I) and not re.search(r'4th', text, re.I):
         k = 'mill_5ax'
+    if k == 'grinder_other' and mk in SURFACE_MAKERS and not re.search(r'jig|tool|cutter|cylind|\bod\b|\bid\b|centerless', text, re.I):
+        k = 'grinder_surface'
     if k == 'inspection_other' and mk in ('Brown & Sharpe', 'Hexagon', 'Zeiss', 'Mitutoyo', 'Wenzel', 'FARO'):
         k = 'cmm'
     return k
@@ -205,6 +217,34 @@ def specs(m, raw, k):
     return out
 
 
+RANGE = re.compile(r'\$\s?(\d[\d,]*(?:\.\d+)?)\s?([KkMm])?\s?(?:-|–|to)\s?\$?\s?(\d[\d,]*(?:\.\d+)?)\s?([KkMm])?')
+
+
+def why_ranges(why):
+    """Dollar ranges written in a reason, as (low, high) USD."""
+    out = []
+    for a, ua, b, ub in RANGE.findall(why or ''):
+        ua, ub = (ua or ub).lower(), (ub or ua).lower()
+        f = lambda v, u: float(v.replace(',', '')) * {'k': 1e3, 'm': 1e6}.get(u, 1)
+        lo, hi = round(f(a, ua)), round(f(b, ub))
+        if hi >= lo:
+            out.append((lo, hi))
+    return out
+
+
+def range_fault(low, high, why):
+    """None when the price agrees with the reason: the reason states no range, or one of its ranges (or their span) is
+    the price within 2 %; else a short fault text."""
+    rs = why_ranges(why)
+    if low is None or not rs:
+        return None
+    near = lambda a, b: abs(a - b) <= 0.02 * max(a, b)
+    span = (min(r[0] for r in rs), max(r[1] for r in rs))
+    if any(near(low, a) and near(high, b) for a, b in rs + [span]):
+        return None
+    return f'price ${low:,.0f}-{high:,.0f} but the reason says ' + ', '.join(f'${a:,.0f}-{b:,.0f}' for a, b in rs)
+
+
 def _load_prices():
     d = json.load(open(os.path.join(HERE, 'prices.json')))
     rules = []
@@ -233,6 +273,51 @@ def price(mk, model, k):
     return None
 
 
+TOKEN = re.compile(r'[A-Za-z0-9][A-Za-z0-9.\-/]*')
+
+
+def norm_model(t):
+    """Model spelling for comparing: no bracketed notes, alpha = A, letters and digits only, upper case."""
+    t = re.sub(r'\(.*?\)', ' ', str(t or '')).replace('α', 'a').replace('Α', 'A')
+    return re.sub(r'[^A-Z0-9]', '', t.upper())
+
+
+def named_range(model, why):
+    """The range the reason gives for this very model (a model-like token of the row equals one just before the
+    range in the reason), else None."""
+    mine = {norm_model(x) for x in TOKEN.findall(str(model or '')) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)}
+    mine |= {norm_model(model)} if model else set()
+    mine = {x for x in mine if len(x) >= 3}
+    prev = 0
+    for g in RANGE.finditer(why or ''):
+        win = (why[prev:g.start()].split(';')[-1]).split(',')[-1]
+        prev = g.end()
+        toks = {norm_model(x) for x in TOKEN.findall(win) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)}
+        gen = {t[:-len(x)] for t in toks for x in ('III', 'II', 'IV', 'G') if t.endswith(x)}   # SC-200II, 3XiG
+        if mine & (toks | gen):
+            return why_ranges(g.group(0))[0]
+    return None
+
+
+def set_price(m, k):
+    """Price estimate for machine m as kind k. When the reason names this model with a range, that range is used."""
+    p = price(m['maker'], m.get('model'), k)
+    if not p or p[1]['low'] is None:
+        m.update(price_usd_low=None, price_usd_high=None, price_basis=None, price_tier=None, price_quality=None,
+                 price_why=None, price_src=None, price_rule=None)
+        return m
+    tier, r = p
+    lo, hi = r['low'], r['high']
+    nr = named_range(m.get('model'), r['why'])
+    if nr:
+        lo, hi = nr
+    m.update(price_usd_low=lo, price_usd_high=hi, price_basis=r['basis'], price_tier=tier,
+             price_quality=r['quality'] if tier != 'kind' else 'rough',
+             price_why=r['why'] if tier != 'kind' else f"Class range: {r['why']}", price_src=r.get('src'),
+             price_rule=PRICES.index(r))
+    return m
+
+
 def enrich(m, raw):
     """Adds maker (one spelling), kind, specs and the price estimate to a built machine (in place)."""
     m['maker_stated'] = m.get('make')
@@ -244,21 +329,13 @@ def enrich(m, raw):
     m.update(specs(m, raw, k))
     tr = m.get('travel_mm') or [None, None, None]
     m['x_mm'], m['y_mm'], m['z_mm'] = (list(tr) + [None, None, None])[:3]
-    p = price(m['maker'], m.get('model'), k)
-    if p:
-        tier, r = p
-        why = r['why'] if tier != 'kind' else f"Class range: {r['why']}"
-        m.update(price_usd_low=r['low'], price_usd_high=r['high'], price_basis=r['basis'], price_tier=tier,
-                 price_quality=r['quality'] if tier != 'kind' else 'rough', price_why=why, price_src=r.get('src'), price_rule=PRICES.index(r))
-    else:
-        m.update(price_usd_low=None, price_usd_high=None, price_basis=None, price_tier=None, price_quality=None,
-                 price_why=None, price_src=None, price_rule=None)
-    return m
+    return set_price(m, k)
 
 
 def capital(ms, status):
     """Capital estimate: count x midpoint over priced machines; says how much of it rests on what."""
     pr = [m for m in ms if m.get('price_usd_low') is not None]
+    skip = sum(m.get('count') or 1 for m in ms if m.get('price_usd_low') is None and m.get('kind') != 'accessory')
     if not pr:
         return None
     n = lambda m: m.get('count') or 1
@@ -270,6 +347,8 @@ def capital(ms, status):
     q = 'fair' if share['model'] + share['maker'] >= 60 else 'rough'
     basis = (f"Sum of {units} machines at the midpoint of each estimate: {share['model']}% priced by model, {share['maker']}% by "
              f"maker, {share['kind']}% by class only; {used} out-of-production machines at used prices, the rest at new prices."
+             + (f' {skip} machines with no price estimate are left out.' if skip else '')
              + (' Lower bound: the shop publishes only part of its machine list.' if status != 'full' else ''))
     return {'capital_usd': round((lo + hi) / 2, -3), 'capital_usd_low': lo, 'capital_usd_high': hi,
             'capital_basis': basis, 'capital_quality': q, 'capital_units': units}
+

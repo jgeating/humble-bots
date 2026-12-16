@@ -108,3 +108,16 @@ kind's class range (one per kind). A rule applies only to its own kind. Research
 published copy of the Haas list; haascnc.com refused the fetch), dealer listings, used listings, and for most Japanese
 and European makers machinetoolindex.com estimates, which that site labels as estimates; those rules are `rough`.
 Machine size moves real prices more than the maker does, and no rule scales with size yet.
+
+### Checks (`machine_checks.py`, run by every build; 2026-12-16 review)
+
+- **One model, one kind, one price.** Machines are grouped by maker + model spelling (brackets dropped, alpha = A,
+  letters and digits only, an option written into the model such as "w/ 4th axis" or "5-axis" dropped). The group takes
+  the kind its model name alone gives (else the shops' majority) and the most specific price among its spellings. When
+  the shop states an added 4th/5th axis, the row keeps the base price and `price_why` says so.
+- **The price agrees with its reason.** When the reason names the row's model next to a range (also SC-200 for
+  "SC-200II", 3Xi for "3XiG"), that range is the price.
+- **Hard faults stop the build** (nothing is written): a group with two kinds or prices; a price that differs from the
+  range its reason gives that model; a reason containing "reasoned" or "placeholder".
+- **Soft flags** go to `shops.json` → `meta.checks.price_soft`: a price range that misses every dollar figure in its
+  reason (to review). Kind `other` has no price (no source); capital sums skip unpriced machines and say how many.
