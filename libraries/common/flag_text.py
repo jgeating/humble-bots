@@ -28,7 +28,8 @@ INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_ty
 
 def _f(s):
     """Field code(s) to words: 'mass_kg' -> 'mass', 'dof,reach_mm' -> 'number of axes and reach'."""
-    parts = [FIELD.get(p.strip(), p.strip().replace("_", " ")) for p in re.split(r"[,+]", s or "") if p.strip()]
+    s = re.split(r"\s*[=(]", s or "")[0]   # "outer_w_mm=B (why…)" -> the field alone
+    parts = [FIELD.get(p.strip(), p.strip().replace("_", " ")) for p in re.split(r"[,+]", s) if p.strip()]
     return " and ".join(parts) or "a value"
 
 
@@ -130,10 +131,21 @@ WORKING = re.compile(r"schema|claude|gemini|chatgpt|\bdrops?\b|\.json|\.py\b|\.m
                      r"sweep|\bround ?\d|reviews?/|supersedes|^fix\b|^section rebuilt|^envelope from|collection run", re.I)
 
 
+def _short(s, n=140):
+    """One short sentence for readers: long derivations in brackets go, then the tail after the first clause."""
+    if len(s) <= n:
+        return s
+    t = re.sub(r"\s*\([^()]{30,}\)", "", s).strip()
+    if len(t) > n:
+        t = re.split(r"[;:]\s", t)[0]
+    return _cap(t[:n].rsplit(" ", 1)[0] if len(t) > n else t)
+
+
 def doubts(flags):
     out = []
     for f in flags or []:
         s = sentence(f)
+        s = _short(s) if s else s
         if s and not WORKING.search(s) and s not in out:
             out.append(s)
     return out
