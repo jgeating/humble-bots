@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import audience
+import reader_text
 
 HERE = Path(__file__).resolve().parent
 CATS = json.loads((HERE / "categories.json").read_text())
@@ -535,6 +536,8 @@ def main():
     problems += [f"owner_review.json: no vendor with id {u}" for u in unknown]
 
     reg_path.write_text(json.dumps(reg, indent=0, sort_keys=True) + "\n")
+    for r in out:
+        reader_text.split(r)               # collectors' working notes out of what readers see
     out.sort(key=lambda r: r["name"].lower())
     today = datetime.date.today().isoformat()
     by_role = Counter(r for v in out for r in v["roles"] or ["(unknown)"])
