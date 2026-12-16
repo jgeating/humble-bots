@@ -101,25 +101,15 @@ function bindLink() {
 
 // ---------- Sources ----------
 function sourcesHTML() {
-  const vend = {}; S.A.forEach((r) => (vend[r.vendor] = (vend[r.vendor] || 0) + 1));
-  const drops = S.more.drops, leads = drops.flatMap((d) => (d.leads || []).map((l) => ({ ...l, drop: d.drop })));
+  const motors = SHOWN[0] === "motors", vend = {}; (motors ? S.M : S.A).forEach((r) => (vend[r.vendor] = (vend[r.vendor] || 0) + 1));
   let L = (S.more.lineage_links || []).map((l) => ({ ...l })); // de-duplicated by the builder (explorer_data.py), same key as below
   if (!S.more.lineage_links) S.A.forEach((r) => (r.lineage || []).forEach((l) => { const k = JSON.stringify(l.members) + l.relation; if (!L.some((x) => x.k === k)) L.push({ ...l, k }); }));
   const order = { confirmed: 0, likely: 1, suspected: 2, unknown: 3, ruled_out: 4 }; L.sort((a, b) => (order[a.confidence] ?? 5) - (order[b.confidence] ?? 5));
   const mem = (id) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
-  return `<div class="page"><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tile("Drops", drops.length, "", 1)}${tile("Brands", Object.keys(vend).length, "", 1)}${tile("Lineage links", L.length, "", 1)}${tile("Open leads", leads.length, "", 1)}</div>
-  ${coverageHTML()}
-  <div class="twocol"><div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>
-  <div><h2>Drops</h2><table><tbody>${drops.map((d) => `<tr><td>${esc(d.drop)}</td><td class="muted">${esc(d.author || "")}</td><td class="n">${d.n}</td></tr>`).join("")}</tbody></table>
-  <details style="margin-top:12px"><summary>Brands <span class="muted">${Object.keys(vend).length}</span></summary><div class="pills">${Object.entries(vend).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="pill">${esc(v)} ${n}</span>`).join("")}</div></details>
-  <details><summary>Open leads <span class="muted">${leads.length}</span></summary><div>${leads.slice(0, 200).map((l) => `<div>${l.url ? link(l.url, l.name) : esc(l.name)} <span class="muted">${esc(l.why_not_ingested || "")}</span></div>`).join("")}</div></details></div></div></div>`;
-}
-
-function coverageHTML() { // search coverage per space and the stop rule (COVERAGE.md)
-  const c = S.meta.coverage; if (!c) return "";
-  const cls = { exhausted: "good", searched: "warn", "not searched": "" };
-  return `<div><h2>Search coverage <span class="muted" style="font-weight:400;font-size:12px">${c.n_exhausted} of ${c.n_spaces} spaces exhausted</span></h2>
-  <div class="pills" style="margin-top:6px" title="${esc(c.rule)}">${c.spaces.map((s) => `<span class="pill ${cls[s.status]}" title="${esc(s.what)} · ${s.nights} nights · +${s.records} records, +${s.fields} fields${s.last ? " · last " + s.last : ""}">${esc(s.space)}${s.nights ? " · " + s.nights : ""}</span>`).join("")}</div></div>`;
+  // who the records come from, and which brands sell the same machine. How the search was run stays in COVERAGE.md.
+  return `<div class="page"><div class="twocol"><div><h2>Makers and sellers</h2><p class="muted">Open a record to see each value with a link to the page it came from.</p>
+  <table><tbody>${Object.entries(vend).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => `<tr><td>${esc(v)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table></div>
+  ${motors ? "" : `<div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>`}</div></div>`;
 }
 function render(keep) {
   const chartTab = !!TAB[S.tab];

@@ -79,6 +79,8 @@ if (cmd === 'publish') {
   if (st.base !== live) stop('Someone published since this was reviewed, so the before pictures are out of date. Run the release again.');
   const said = owner || st.owner;
   if (st.ownerNeeds.length && !said) stop(`Only Josh releases, adds, removes or renames a page (${st.ownerNeeds.join('; ')}).\nIf he said so, add --owner-said="<his words>". If not, ask him.`);
+  const old = verdict.match(/already live[\s\S]*/i)?.[0];
+  if (old) console.log(`\nThe reviewer also found faults that were there before. Send these to the site manager session:\n${old}`);
   await goLive(st.sha, st.title, [`Pages: ${st.pages.join(', ') || 'shared files'}`, said && `Owner: ${said}`, '', verdict].filter((x) => x !== undefined && x !== false).join('\n'));
   process.exit(0);
 }
@@ -159,7 +161,7 @@ const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop
 const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].filter(differs) : [])])].sort();
 const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'phone', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
 move(distA, join(dir, 'site'));
-writeFileSync(join(dir, 'changes.diff'), git('diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py').slice(0, 400000));
+writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
 writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, changed: changed.slice(0, 400) }, null, 1));
 writeFileSync(join(dir, 'REVIEW.md'), `# Review before release ${id}
 
@@ -171,7 +173,8 @@ ${ownerNeeds.length ? `**Needs Josh's own words:** ${ownerNeeds.join('; ')}\n` :
 1. Read \`${join(home, 'site/DECISIONS.md')}\` (what the owner settled) and \`${join(home, 'site/qa/RULES.md')}\`.
 2. Look at the pictures in \`after/\` against \`before/\` (desktop, phone, light). These changed: ${shots.join(', ') || 'none'}.
 3. Open the built pages if you have a browser (\`python3 -m http.server 4390 -d site\` from this folder, then stop it) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
-4. Answer each question. One "no" is a FIX.
+4. Answer each question for what this release changes or adds, and for anything it breaks. One "no" is a FIX.
+   A fault that is the same in \`before/\` does not hold the release: list it under "Already live".
    - Is every bar, tab, heading and label needed? Would a reader miss it if it were deleted?
    - Is each name said once? No title above a page that has its own, no menu inside a menu.
    - Does the first screen show the thing the page is for, not an introduction to it?
@@ -180,7 +183,7 @@ ${ownerNeeds.length ? `**Needs Josh's own words:** ${ownerNeeds.join('; ')}\n` :
    - Does it read well on a phone and in light and dark? Nothing clipped, overlapping or too faint?
    - Is everything on it something Josh released? No A0, no private project detail, no personal data.
    - Does it keep every line of DECISIONS.md?
-5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Report things you noticed but would not hold the release for under "Later". Change nothing else and do not publish.
+5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Then "Already live": faults that were there before, worst first, for the site manager. Change nothing else and do not publish.
 `);
 for (const old of readdirSync(releases).map((d) => join(releases, d)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs).slice(4)) rmSync(old, { recursive: true, force: true });
 console.log(`

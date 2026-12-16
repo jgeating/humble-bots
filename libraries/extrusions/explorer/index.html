@@ -12,8 +12,7 @@
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
-<details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's own CAD file or fully dimensioned drawing, transcribed by one agent and re-derived by another. Nothing is idealised or estimated. Until a profile has one, only its published dimensions are plotted, and the mass and stiffness views stay empty. Gemini and ChatGPT are finding and checking the maker drawings.</p></details>
-<details><summary>Today's takeaway</summary><p>Every profile found so far is quote-only from Chinese extruders (500 kg minimum); no shop sells ISO 15552 barrel profile by the metre with a card. Outer sizes from unlabelled table columns (SI/SU, CHF, CP95) are flagged doubtful and not drawn.</p></details></div></main>
+<details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's CAD file or fully dimensioned drawing. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -47,11 +46,11 @@ window.CFG = {
   colorBy: [{ label: "Supplier", get: (r) => r.supplier.split(" ")[0] }, { label: "Standard", get: (r) => (r.standard || "none stated").replace(/ \(.*\)/, "") }],
   gallery: { noun: "profiles", famNoun: "cross-section types", wait: () => TH, none: "No exact drawing or supplier picture yet",
              pic: (r) => r.svg_markup ? { html: r.svg_markup, k: "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
-             rank: (r) => (r.svg_markup ? 0 : ph(r) ? 1 : 2),
-             title: (r) => `${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}`,
+             rank: (r) => (r.outer_w_mm == null ? 3 : r.svg_markup ? 0 : ph(r) ? 1 : 2), // no dimensions: last
+             title: (r) => { const s = r.supplier.split(" ")[0], p = r.part_number || r.name; return E(p.startsWith(s) ? p : `${s} ${p}`); },
              lines: (r) => [`${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}`,
                             `${r.price_usd_m ? "$" + n(r.price_usd_m) + "/m" : "no price"} · ${E(CFG.buy(r).route)}`],
-             famLines: (g) => { const z = [...new Set(g.map((x) => n(x.outer_w_mm)))]; return [`${g.length} sizes: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
+             famLines: (g) => { const z = [...new Set(g.filter((x) => x.outer_w_mm != null).map((x) => n(x.outer_w_mm)))]; return [`${g.length} profiles: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
              search: (r) => `${r.supplier} ${r.part_number || ""} ${r.name || ""} ${CFG.family(r)}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.outer_w_mm || 0) - (b.outer_w_mm || 0) },
   noun: "profiles",
@@ -77,9 +76,6 @@ window.CFG = {
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["outer", "bore", "hole", "pitch", "wall", "area", "mass", "EI", "price", "moq"],
-  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
-    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
-    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.map((l) => E(l.name || l.url)).join("<br>")}</td></tr>`).join("")}</table>`,
 };
 </script>
 <script src="scatter.js"></script>

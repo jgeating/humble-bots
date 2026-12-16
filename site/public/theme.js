@@ -27,6 +27,30 @@
     const st = document.createElement('style'); st.textContent = '.hb-framed .navl,.hb-framed .navl+nav{display:none!important}';
     (document.head || root).append(st);
   }
+  // "Reset view" on every embedded page: filters, sort, open record, map, tab and pane sizes go back to how the
+  // page first opened. A reload does it, so it resets whatever the page keeps in memory. What the page remembers
+  // between visits is dropped too, if its storage key has "-ui" in it; stars, checklists and the theme are the
+  // reader's own and stay. (RULES.md: keep view settings, and only those, under a key with "-ui".)
+  const uiKeys = new Set(), getItem = Storage.prototype.getItem;
+  Storage.prototype.getItem = function (k) { if (/-ui\b/.test(k)) uiKeys.add(k); return getItem.call(this, k); };
+  window.resetView = () => {
+    try { uiKeys.forEach((k) => localStorage.removeItem(k)); } catch {}
+    try { if (parent !== window) parent.history.replaceState(parent.history.state, '', parent.location.pathname + parent.location.search); } catch {}
+    location.replace(location.pathname + location.search); // no #hash: a fresh load, not a jump
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const head = document.querySelector('header'), bar = head?.querySelector('.bar') || head;
+    if (!bar || document.getElementById('sidebar')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hb-reset'; b.title = 'Reset filters, sort and layout to how this page first opened'; b.setAttribute('aria-label', 'Reset view');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span>';
+    b.onclick = window.resetView;
+    const st = document.createElement('style');
+    st.textContent = '.hb-reset{display:inline-flex;white-space:nowrap;align-items:center;gap:5px;flex:none;min-height:0;margin:0;padding:4px 9px;border:1px solid rgb(128 128 128/.35);border-radius:7px;background:none;color:inherit;opacity:.75;font:500 12px/1.3 inherit;font-size:12px;cursor:pointer}.hb-reset:hover,.hb-reset:focus-visible{opacity:1;border-color:currentColor}.hb-reset svg{width:13px;height:13px;flex:none}.hb-reset.hb-alone{margin-left:auto;order:9}@media(max-width:760px){.hb-reset{margin-left:auto;padding:8px 10px}.hb-reset span{display:none}.hb-reset.hb-alone{order:0}.hb-alone~*{flex-basis:100%}}';
+    // last in the bar; on a phone beside the page's name
+    const name = bar.querySelector('[data-hb-title],h1'), alone = name && !bar.querySelector('#stamp,.stamp');
+    document.head.append(st); if (alone) { b.classList.add('hb-alone'); name.after(b); } else bar.append(b);
+  });
   sys.addEventListener('change', apply);
   window.addEventListener('storage', (e) => e.key === KEY && apply()); // other tabs
   document.addEventListener('DOMContentLoaded', () => {

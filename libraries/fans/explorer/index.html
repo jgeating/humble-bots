@@ -24,7 +24,7 @@ let TH = null; fetch("thumbs.json").then((r) => r.json()).then((t) => (TH = t)).
 const pic = (r) => TH && TH.by_id[r.id] ? `<img loading="lazy" src="img/${TH.by_id[r.id]}.webp" alt="" style="max-width:160px;max-height:140px;display:block;margin-bottom:4px">` : "";
 window.CFG = {
   data: "fans.json", rows: "fans",
-  stamp: (m) => `${m.n} fans · ${m.n_vendors} makers · built ${m.built}`,
+  stamp: (m) => `${m.n.toLocaleString("en-US")} fans · ${m.n_vendors} makers · built ${m.built}`,
   fields: { size_mm: ["Frame size", "mm", (r) => r.size_mm], airflow_max_m3h: ["Max airflow", "m³/h", (r) => r.airflow_max_m3h],
             pressure_max_Pa: ["Max static pressure", "Pa", (r) => r.pressure_max_Pa], noise_dBA: ["Noise", "dB(A)", (r) => r.noise_dBA],
             power_W: ["Power", "W", (r) => r.power_W], speed_rpm: ["Speed", "rpm", (r) => r.speed_rpm], voltage_V: ["Voltage", "V", (r) => r.voltage_V],
@@ -67,9 +67,6 @@ window.CFG = {
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["size_mm", "voltage_V", "airflow_max_m3h", "pressure_max_Pa", "noise_dBA", "power_W", "price_usd"],
-  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
-    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
-    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Open leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.length}</td></tr>`).join("")}</table>`,
 };
 </script>
 <script src="scatter.js"></script>
