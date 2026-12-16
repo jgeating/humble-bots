@@ -61,7 +61,9 @@ Onshape: Display → Tangent edges, or `tangent=1`, shows them faintly; hidden o
 It behaves like Onshape where Onshape has a habit; `?` (or the **?** button in the corner) lists every shortcut.
 
 **Mouse.** Right-drag turns, as in Onshape; left-drag turns too (trackpads, touch, most web viewers). Middle-drag,
-Shift-drag or Ctrl + right-drag pans. The wheel zooms at the pointer. No fixed up, as in CAD packages: drag in the
+Shift-drag or Ctrl + right-drag pans. As in Onshape, 3DEXPERIENCE and Fusion, a turn pivots on the model point under
+the pointer where the drag began, and the wheel zooms toward the point under the pointer; off the model, both use the
+screen centre. No fixed up, as in CAD packages: drag in the
 band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist.
 
 **Selecting and measuring.** The face, edge or corner under the pointer lights up; a click adds it to the selection,
