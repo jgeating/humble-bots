@@ -83,6 +83,7 @@ svg.map{cursor:grab;touch-action:none;user-select:none}svg.map path{fill:var(--p
 svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:middle}
 @media(max-width:760px){td{max-width:150px}}
 @media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt,main.noside,main.nofilt.noside{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}main.nofilt #q{display:block}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
+.fq{width:100%;padding:6px;min-height:32px;font-size:14px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -96,16 +97,18 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 <aside class="card" id="filt">
 <div class="ftop"><button id="ftog" aria-expanded="true" aria-controls="filt" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><input id="q" type="search" placeholder="Search name, site, note" aria-label="Search"></div>
 <details open><summary>Vendor type <em id="b-type"></em></summary><div class="pre" id="types"></div></details>
-<details open><summary>Audience <em id="b-aud"></em></summary><div id="auds"></div></details>
+<details><summary>Audience <em id="b-aud"></em></summary><div id="auds"></div></details>
+<details><summary>Brands resold <em id="b-brands"></em></summary><input type="search" id="bq" class="fq" placeholder="Find a brand" aria-label="Find a brand"><div id="brands"></div></details>
+<details><summary>How well known <em id="b-known"></em></summary><div id="knowns"></div></details>
 <details><summary>B2B / B2C <em id="b-b2"></em></summary><div id="b2s"></div></details>
 <details><summary>Own products or resale <em id="b-sells"></em></summary><div id="sells"></div></details>
 <details><summary>Region <em id="b-geo"></em></summary>
 <div class="seg" id="geo"><button data-g="">Global</button><button data-g="us">US</button><button data-g="cn">China</button></div>
 <select id="cty" aria-label="Country"></select></details>
-<details><summary>Parts <em id="b-cats"></em></summary><div id="cats"></div></details>
+<details><summary>Parts <em id="b-cats"></em></summary><input type="search" id="cq" class="fq" placeholder="Find a part type" aria-label="Find a part type"><p id="cqn" class="mute" hidden style="margin:2px 0 6px;font-size:12px">No part type matches.</p><div id="cats"></div></details>
 <details><summary>Has library records <em id="b-libs"></em></summary><div id="libs"></div></details>
-<details><summary>State and fit <em id="b-states"></em></summary><div id="states"></div>
-<label class="ck" style="grid-template-columns:auto 1fr auto"><span>Min fit</span><input id="minfit" type="range" min="0" max="90" step="5" value="0"><span id="mfv">0</span></label></details>
+<details><summary>State and relevance <em id="b-states"></em></summary><div id="states"></div>
+<label class="ck" style="grid-template-columns:auto 1fr auto"><span>Min relevance</span><input id="minfit" type="range" min="0" max="90" step="5" value="0"><span id="mfv">0</span></label></details>
 <button id="reset">Clear filters</button>
 </aside>
 <div class="hz" id="hz1" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
@@ -146,7 +149,7 @@ const STATES=[['checked','Checked on its site'],['lead','Unconfirmed lead'],['ke
 const LIBN={actuators:'Actuators',arms:'Robot arms',extrusions:'Extrusions',fans:'Fans'};
 // country centroids (lon, lat) for the geography view
 const LL={AT:[14,47.5],AU:[134,-25],BD:[90,24],BE:[4.5,50.6],BG:[25,42.7],BR:[-52,-10],BY:[28,53.5],CA:[-100,57],CH:[8.2,46.8],CN:[105,35],CZ:[15.5,49.8],DE:[10.4,51.2],DK:[9.5,56],ES:[-3.7,40.3],FI:[26,63],FR:[2.5,46.5],GB:[-2,54],GR:[22,39],HK:[114.2,22.3],HR:[16,45.3],ID:[114,-2],IL:[35,31.4],IN:[79,22],IT:[12.5,42.8],JP:[138,36.5],KR:[127.8,36.3],KZ:[67,48],MX:[-102,23.5],MY:[102,4],NL:[5.5,52.2],NO:[9,61],NZ:[172,-42],PH:[122,12.5],PL:[19.4,52],PT:[-8,39.6],RO:[25,46],RU:[60,58],SE:[15,61],SG:[103.8,1.3],SI:[14.8,46.1],SK:[19.5,48.7],TH:[101,15.5],TR:[35,39],TW:[121,23.7],US:[-98,39],VN:[106.5,16],ZA:[24,-29],SA:[45,24],AE:[54,24],EG:[30,27]};
-const F0=()=>({q:'',type:'',aud:[],b2:[],sells:[],geo:'',cty:'',cats:[],subs:[],libs:[],states:[],minfit:0});
+const F0=()=>({q:'',type:'',brands:[],known:[],aud:[],b2:[],sells:[],geo:'',cty:'',cats:[],subs:[],libs:[],states:[],minfit:0});
 const openT=new Set();
 let LAND=[],SUBN={},vb=[8,14,344,132],gsel='',D,V=[],CAT={},F=F0(),sort={k:'fit',d:-1},shown=PAGE,sel='',pane='num',verd={},db=null,R=[];
 try{verd=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
@@ -158,7 +161,9 @@ const TL=t=>((D.meta.types.find(x=>x.id===t)||{}).label||t);
 // robot parts and robot shops rank by research score: professional and academic hardware first (owner, 2026-12-16)
 let ROBOT=new Set();
 const byResearch=()=>{const c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return F.type==='robot_shop'||(c.length>0&&c.every(x=>ROBOT.has(x)))};
-const fit=v=>{if(vd(v)==='drop')return 0;if(v.research_score!=null&&byResearch())return Math.min(100,total(v.research_why)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,total(v.shop_why)+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:total(v.why))+(vd(v)==='evaluate'?30:0))};
+const nonRobot=()=>{const c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return c.length>0&&!c.every(x=>ROBOT.has(x))};
+// one relevance order (owner 2026-12-16): familiar names and big robot brands first; rank_why says why (RANKING.md)
+const fit=v=>{if(vd(v)==='drop')return 0;if(v.rank!=null&&!nonRobot())return Math.min(100,v.rank+(vd(v)==='evaluate'?30:0));if(v.research_score!=null&&byResearch())return Math.min(100,total(v.research_why)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,total(v.shop_why)+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:total(v.why))+(vd(v)==='evaluate'?30:0))};
 const nlib=v=>Object.values(v.libraries||{}).reduce((a,b)=>a+b,0);
 const stOf=v=>gone(v)?(vd(v)==='drop'?'hidden':String(v.status).replace(/_/g,' ')):v.lead?'lead':v.status==='ok'?'checked':v.status==='unreachable'?'unreachable':'';
 const tag=r=>`<span class="tg ${r==='maker'?'mk':r==='robot'?'rr':r==='market'?'mp':''}">${{maker:'maker',robot:'robot shop',reseller:'reseller',market:'market',unknown:'?'}[r]}</span>`;
@@ -173,7 +178,9 @@ const COL={
  aud:['Audience',v=>{const i=AUD.findIndex(a=>a[0]===v.audience);return i<0?9:i},v=>audTag(v),'',1],
  sells:['Sells',v=>v.sells||'zz',v=>esc({own:'own',resale:'resale',both:'own + resale'}[v.sells]||''),'mute',1],
  parts:['Parts',v=>v.categories.length,v=>esc(v.categories.slice(0,2).map(c=>CAT[c].short).join(', '))+(v.categories.length>2?' +'+(v.categories.length-2):''),'mute',1],
- fit:['Fit',v=>fit(v),v=>fit(v),'n',1],
+ fit:['Relevance',v=>fit(v),v=>fit(v),'n',1],
+ brands:['Brands resold',v=>(v.big_brands||[]).length,v=>esc((v.big_brands||[]).slice(0,3).join(', '))+((v.big_brands||[]).length>3?' +'+((v.big_brands||[]).length-3):''),'mute',1],
+ known:['Known',v=>v.tranco||1e9,v=>esc(KNOWN[v.known]||''),'mute',0],
  lib:['Lib',v=>nlib(v),v=>nlib(v)||'','n',1],
  state:['State',v=>stOf(v),v=>esc(stOf(v)),'fl',1],
  site:['Website',v=>host(v.website)||'zz',v=>safe(v.website)?`<a href="${esc(v.website)}">${esc(host(v.website))}</a>`:'','',0],
@@ -184,7 +191,7 @@ const COL={
  blurb:['About',v=>(v.blurb||'zz').toLowerCase(),v=>esc(v.blurb||''),'mute',0],
  notes:['Notes',v=>(v.notes||'zz').toLowerCase(),v=>esc(v.notes||''),'mute',0]};
 const UI='vendor-master-ui-v2';
-const ORDER=['keep','name','country','type','aud','b2','sells','parts','fit','lib','state','site','blurb','maker','found','srcs','sellsby','notes'];
+const ORDER=['keep','name','fit','country','type','brands','aud','b2','sells','parts','known','lib','state','site','blurb','maker','found','srcs','sellsby','notes'];
 let ui={cols:ORDER.filter(k=>COL[k]).map(k=>[k,COL[k][4]]),wf:null,wr:null};
 try{const u=JSON.parse(localStorage.getItem('vendor-master-ui-v2')||'null');if(u){ui.wf=u.wf;ui.wr=u.wr;ui.noside=u.noside;const known=(u.cols||[]).filter(c=>COL[c[0]]);ui.cols=known.concat(ui.cols.filter(c=>!known.some(k=>k[0]===c[0])))}}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(UI,JSON.stringify(ui))}catch(e){}};
@@ -195,6 +202,8 @@ function match(v){
   if(F.geo&&!GEO[F.geo].includes(v.country))return false;
   if(F.cty&&(v.country||'?')!==F.cty)return false;
   if(F.type&&v.type!==F.type)return false;
+  if(F.brands.length&&!F.brands.some(b=>(v.brands||[]).some(x=>x.toLowerCase()===b.toLowerCase())))return false;
+  if(F.known.length&&!F.known.includes(v.known||'none'))return false;
   if(F.b2.length&&!F.b2.includes(v.b2||'none'))return false;
   if(F.aud.length&&!F.aud.includes(v.audience||'none'))return false;
   if(F.sells.length&&!F.sells.includes(v.sells||'none'))return false;
@@ -222,8 +231,8 @@ function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||
 window.refit=()=>{if($('#head').children.length)fitCols()}; // after a column is resized (columns.js)
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
-  const K=vis();fitDrop=['state','lib','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
-  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="Click to sort, drag to move">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
+  const K=vis();fitDrop=['state','lib','brands','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
+  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${V.length.toLocaleString('en-US')} vendors`;
@@ -240,7 +249,7 @@ const noteOf=v=>(v.notes||'').split(' | ').filter(x=>!/^in libraries:|found by|s
 const tidy=w=>w.replace(/research-grade(?: signals)?: (.*)/,(_,l)=>'for research use: '+l.split(/, /).map(k=>SIG[k]||k).join(', ')).replace(/audience (\S+)( \(\w+\))?/,(_,a)=>'sells to '+({'research/industrial':'research and industry','hobby/maker':'hobby and makers','education/competition':'schools and competitions',mixed:'a mix of users',none:'users not known yet'}[a]||a))
   .replace(/(product class: |sells )([a-z_]+)(.*)/,(m,a,c,r)=>CAT[c]?'sells '+CAT[c].label.toLowerCase()+(/custom-die/.test(r)?' (custom dies)':''):m)
   .replace(/(own page read|website known|(already )?in a parts library|found by).*/,'well documented').replace('unconfirmed lead','not confirmed yet').replace('maker: worth knowing anywhere','makes its own products').replace(/^(\S+) unknown$/,'$1 role not known');
-const whyOf=v=>(byResearch()&&v.research_why?v.research_why:SHOPT.includes(F.type)&&v.shop_why?v.shop_why:v.why).map(tidy);
+const whyOf=v=>(v.rank_why&&!nonRobot()?v.rank_why:byResearch()&&v.research_why?v.research_why:SHOPT.includes(F.type)&&v.shop_why?v.shop_why:v.why).map(tidy);
 function vendorPane(){
   const v=V.find(x=>x.id===sel);
   if(!v)return '<p class="mute">Click a vendor in the table to open its page here.</p>';
@@ -251,19 +260,19 @@ function vendorPane(){
 ${v.blurb?`<p class="blurb">${esc(v.blurb)}</p>`:'<p class="mute">No description yet.</p>'}
 <p><span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span> ${v.b2?`<span class="b2 b2-${esc(v.b2)}">${esc(v.b2==='both'?'B2B + B2C':v.b2)}</span>`:''} ${v.sells?`<span class="mute">sells ${esc({own:'its own products only',resale:'other makers\' products only',both:'its own products and other makers\''}[v.sells])}</span>`:''}</p>
 ${v.audience?`<p>${audTag(v)} <span class="mute">${esc(audNote(v))}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
-<p>${esc(v.country||'country not known')} · fit <b>${fit(v)}</b> ${stOf(v)?`<span class="fl">${esc(stOf(v))}</span>`:''}</p>
+<p>${esc(v.country||'country not known')} · relevance <b>${fit(v)}</b> ${stOf(v)?`<span class="fl">${esc(stOf(v))}</span>`:''}</p>
 <p>${w?`<a href="${esc(w)}">${esc(w.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'<span class="mute">no website on file</span>'}</p>
 <p><button data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}">Keep</button> <button data-h="${esc(v.id)}" aria-pressed="${vd(v)==='drop'}">Hide</button></p>
 ${L.length?`<h3>In the libraries</h3><div class="libs">${L.map(([k,c])=>`<a href="${esc(D.meta.library_urls[k])}"><b>${c}</b>${esc(LIBN[k])} records</a>`).join('')}</div>`:''}
 ${sigs(v)}
 <h3>Sells</h3><p>${v.categories.map(c=>`<button data-c="${esc(c)}">${esc(CAT[c].label)}</button>`).join(' ')}</p>
 ${mb?`<h3>Maker behind</h3><p>${mb}</p>`:''}
-${v.brands?`<h3>Brands it resells</h3><p>${esc(v.brands.join(', '))}</p>`:''}
+${v.brands?`<h3>Brands resold</h3><p>${esc(v.brands.join(', '))}</p>`:''}
 ${sold.length?`<h3>Resold by</h3><p>${sold.map(o=>`<a href="#v-${esc(o.id)}" data-go="${esc(o.id)}">${esc(o.name)}</a>`).join(', ')}</p>`:''}
 ${x?`<h3>Extrusion check, ${esc((v.verified||{}).accessed||'')}</h3><dl class="kv"><dt>Profiles</dt><dd>${esc((x.profile_types||[]).join(', ').replace(/_/g,' ')||'–')}</dd><dt>Sells by</dt><dd>${esc(x.sells_by||'–')}</dd><dt>Drawings</dt><dd>${esc(String(x.drawings||'–').replace(/_/g,' '))}</dd><dt>CAD</dt><dd>${esc(String(x.cad||'–').replace(/_/g,' '))}</dd><dt>Min order</dt><dd>${esc(x.min_order||'–')}</dd>${safe(x.catalog_url)?`<dt>Catalogue</dt><dd><a href="${esc(x.catalog_url)}">open</a></dd>`:''}</dl>`:''}
 ${v.sweep?`<h3>${esc(LIBN[v.sweep.library]||v.sweep.library)} library sweep, ${esc(v.sweep.date||'')}</h3><p><b>Tier ${esc(v.sweep.tier)}</b> · ${esc(v.sweep.status||'')}</p><p class="mute">${esc(v.sweep.notes||v.sweep.got||'')}</p>`:''}
 ${noteOf(v)?`<h3>Notes</h3><p>${esc(noteOf(v))}</p>`:''}
-<h3>Why this fit</h3><p class="mute">${whyOf(v).map(esc).join('<br>')}</p>${v.b2&&v.b2_basis&&v.b2_basis!=='profile'?`<p class="mute">B2B / B2C from: ${esc(v.b2_basis)}</p>`:''}
+<h3>Relevance points</h3><p class="mute">${whyOf(v).map(esc).join('<br>')}</p>${v.b2&&v.b2_basis&&v.b2_basis!=='profile'?`<p class="mute">B2B / B2C from: ${esc(v.b2_basis)}</p>`:''}
 <h3>Found</h3><p class="mute">${v.sources.filter(s=>safe(s.url)).slice(0,5).map(s=>`<a href="${esc(s.url)}">${esc((s.kind||'source').replace(/_/g,' '))}</a> ${esc(s.accessed||'')}`).join(' · ')||'no page cited'}${v.flags.length?'<br>'+esc(v.flags.join(', ').replace(/_/g,' ')):''}</p>
 <textarea data-n="${esc(v.id)}" placeholder="Your note, kept in this browser" aria-label="Note">${esc(n)}</textarea>`;
 }
@@ -312,7 +321,7 @@ function numPane(){
 <h3>Vendor type</h3>${roles.map(([k,n])=>hb(TL(k),n,mx(roles),`data-type="${k}"`,F.type===k)).join('')}
 <h3>Sells to</h3>${b2g.map(([k,n])=>hb(k==='none'?'not known':k==='both'?'Both':k,n,mx(b2g),`data-b2="${k}"`,F.b2.includes(k))).join('')}
 <h3>Parts</h3>${cats.slice(0,14).map(([k,n])=>hb(CAT[k].label,n,mx(cats),`data-c="${k}"`,F.cats.includes(k))).join('')}
-<h3>Fit score</h3><div class="hist">${bins.map((n,i)=>`<i style="height:${n/bm*100}%" title="${i*10}–${i*10+9}: ${n}"></i>`).join('')}</div><div class="hx"><span>0</span><span>50</span><span>100</span></div>
+<h3>Relevance</h3><div class="hist">${bins.map((n,i)=>`<i style="height:${n/bm*100}%" title="${i*10}–${i*10+9}: ${n}"></i>`).join('')}</div><div class="hx"><span>0</span><span>50</span><span>100</span></div>
 <h3>Country</h3>${ct.slice(0,10).map(([k,n])=>hb(k==='?'?'not known':k,n,mx(ct),`data-cty="${esc(k)}"`,F.cty===k)).join('')}
 <h3>Library records from these vendors</h3>${libs.length?libs.map(([k,n])=>hb(LIBN[k],n,mx(libs),`data-lib="${k}"`,F.libs.includes(k))).join(''):'<p class="mute">none</p>'}`;
 }
@@ -344,6 +353,17 @@ function tree(){
   }
   return h;
 }
+const KNOWN={household:'Household name (top 1,000 site)',well_known:'Well known (top 30,000)',known:'Known (top 150,000)',niche:'Niche (in the top million)',none:'Not in the top million'};
+// every brand any vendor resells, the major robot brands first; a search box narrows the list
+function brandList(){
+  const m=new Map(),big=new Set();for(const v of V)if(!v.hidden){for(const b of v.brands||[])m.set(b,(m.get(b)||0)+1);for(const b of v.big_brands||[])big.add(b.toLowerCase())}
+  const q=($('#bq').value||'').toLowerCase();
+  const L=[...m].filter(([b])=>!q||b.toLowerCase().includes(q)||F.brands.includes(b)).sort((a,b)=>(F.brands.includes(b[0])-F.brands.includes(a[0]))||(big.has(b[0].toLowerCase())-big.has(a[0].toLowerCase()))||b[1]-a[1]||a[0].localeCompare(b[0]));
+  $('#brands').innerHTML=L.slice(0,q?200:30).map(([b,n])=>`<label class="ck"><input type="checkbox" data-f="brands" value="${esc(b)}" ${F.brands.includes(b)?'checked':''}><span>${esc(b)}</span><span>${n}</span></label>`).join('')+(L.length>30&&!q?`<p class="mute" style="margin:4px 0;font-size:12px">${L.length-30} more: type to find one.</p>`:'');
+}
+// header hover: how the score is worked out (owner 2026-12-16: hover only)
+const TIP={fit:'Relevance (0-100), the default order. Up to 35 for a well-known website (its rank in the public Tranco top-million list, log scale; less for famous names that rarely sell robot parts), up to 40 for robot-part fit, 3 per major robot or actuator brand it resells (up to 18), 6 for a robot parts shop, 4 if it has records in our parts libraries, 30 if you kept it; minus 10 for an unconfirmed lead, 8 for school and competition sellers. With a non-robot part picked (fans, extrusions) that part\'s own score is used. Click or tap a vendor for its points.',
+ brands:'Major robot and actuator brands the vendor resells, from its own site or the brand\'s where-to-buy page.',known:'How well known the website is: its rank among the top million sites (Tranco list).'};
 function filters(){
   const tc={};for(const v of V)if(!v.hidden)tc[v.type]=(tc[v.type]||0)+1;
   $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${tc[t.id]||0}</span></button>`).join('');
@@ -353,14 +373,16 @@ function filters(){
   $('#auds').innerHTML=ck('aud',AUD.map(([k,l])=>[k,l,(ca[k]||0).toLocaleString('en-US')]),F.aud);
   $('#b2s').innerHTML=ck('b2',B2S.map(([k,l])=>[k,l,c2[k]||0]),F.b2);
   $('#sells').innerHTML=ck('sells',SELLS.map(([k,l])=>[k,l,cs[k]||0]),F.sells);
-  $('#cats').innerHTML=tree();
+  $('#cats').innerHTML=tree();partFind();
+  brandList();
+  {const m={};for(const v of V)if(!v.hidden){const k=v.known||'none';m[k]=(m[k]||0)+1}$('#knowns').innerHTML=Object.entries(KNOWN).map(([k,l])=>`<label class="ck"><input type="checkbox" data-f="known" value="${k}" ${F.known.includes(k)?'checked':''}><span>${esc(l)}</span><span>${(m[k]||0).toLocaleString('en-US')}</span></label>`).join('')}
   $('#libs').innerHTML=ck('libs',Object.entries(LIBN),F.libs);
   $('#states').innerHTML=ck('states',STATES,F.states);
   for(const i of $$('#cats [data-ind]'))i.indeterminate=true;
   $('#cty').value=F.cty;$('#q').value=F.q;$('#minfit').value=F.minfit;$('#mfv').textContent=F.minfit;
 }
 function badges(){
-  const n={type:F.type?1:0,aud:F.aud.length,b2:F.b2.length,sells:F.sells.length,geo:(F.geo?1:0)+(F.cty?1:0),cats:F.cats.length+F.subs.length,libs:F.libs.length,states:F.states.length+(F.minfit?1:0)};
+  const n={brands:F.brands.length,known:F.known.length,type:F.type?1:0,aud:F.aud.length,b2:F.b2.length,sells:F.sells.length,geo:(F.geo?1:0)+(F.cty?1:0),cats:F.cats.length+F.subs.length,libs:F.libs.length,states:F.states.length+(F.minfit?1:0)};
   for(const k in n)$('#b-'+k).textContent=n[k]||'';
 }
 function cmenu(){
@@ -424,9 +446,15 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.tk;if(k)e.target.open?openT.add(k):openT.delete(k)},true);
 $('#q').addEventListener('input',e=>{F.q=e.target.value;touch();update(false)});
+$('#bq').addEventListener('input',brandList);
+// the part finder keeps a row when its own name, a parent's or a child's holds the words; parents of a match open
+function partFind(){const q=($('#cq').value||'').trim().toLowerCase(),own=el=>(el.matches('details')?el.querySelector(':scope>summary'):el).textContent.toLowerCase().includes(q);
+  const show=(el,up)=>{const me=!!q&&own(el);let kid=false;if(el.matches('details'))for(const k of el.querySelector(':scope>.tk').children)if(show(k,up||me))kid=true;const vis=!q||up||me||kid;el.hidden=!vis;if(q&&kid&&el.matches('details'))el.open=true;return vis};
+  let any=false;for(const el of $('#cats').children)if(show(el,false))any=true;$('#cqn').hidden=!q||any}
+$('#cq').addEventListener('input',partFind);
 $('#cty').addEventListener('change',e=>{F.cty=e.target.value;touch();update()});
 $('#minfit').addEventListener('input',e=>{F.minfit=+e.target.value;$('#mfv').textContent=F.minfit;touch();update(false)});
-$('#reset').addEventListener('click',()=>{F=F0();sort={k:'fit',d:-1};shown=PAGE;update()});
+$('#reset').addEventListener('click',()=>{$('#bq').value='';$('#cq').value='';$('#cqn').hidden=true;F=F0();sort={k:'fit',d:-1};shown=PAGE;update()});
 $('#more').addEventListener('click',()=>{shown+=300;table()});
 let dragK='';
 $('#head').addEventListener('dragstart',e=>{const th=e.target.closest('th');if(th){dragK=th.dataset.s;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragK)}catch(x){}}});

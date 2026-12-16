@@ -4,6 +4,8 @@ Merges drops by website domain, then by name; keeps stable ids in data/ids.json;
 industry and machine types to taxonomy.json; places each shop on the map (its own lat/lon, else the town
 centre from data/basemap.json); measures distance from Boston; scores fit for robot parts.
 Usage: python3 build_shops.py"""
+import value
+import catalog
 import csv, glob, json, math, os, re, sys, unicodedata
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
@@ -28,7 +30,8 @@ SHEET2D = {'sheet_laser', 'waterjet', 'plasma', 'sheet_punch'}
 
 # loose words agents use -> process ids
 ACC = r'rotary|indexer|robot|cobot|automation|loader|presetter|insertion|pem|tool ?setter|bar ?feed|chiller|saw\b'
-PSYN = [(r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
+PSYN = [(r'photo.?(chem|etch)|chemical (etch|machin|mill)|\bpcm\b', 'photo_etching'), (r'electroform', 'electroforming'),
+        (r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
         (r'jig.?bor|jig.?grind|drill.?tap|tapping cent|hsmc', 'cnc_mill_3ax'), (r'hon(e|ing)|lap(ping|master)?\b', 'grinding'),
         (r'optical|comparator|height ?gau|keyence|measur|micro-?vu|smartscope|profilometer', 'inspection_cmm'),
         (r'shear|\broll|iron ?worker|forming', 'fabrication'), (r'\bfinish', 'blasting'), (r'grain|deburr|tumbl|vibratory', 'blasting'), (r'5[- ]?ax|five[- ]?ax', 'cnc_mill_5ax'), (r'4[- ]?ax|four[- ]?ax|4th axis', 'cnc_mill_4ax'),
@@ -249,6 +252,7 @@ def main():
         cap = M.capital(r['machines'], r['machine_list_status'])
         r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
                          'capital_quality': None, 'capital_units': None})
+        r['value'], r['value_why'] = value.score(r)   # owner 2026-12-16: cost competitiveness (VALUE.md)
     print(f"machines: {n_spell} model spellings unified; {n_harm} set to their model's one kind and price; checks: {len(chk['hard'])} hard, "
           f"{len(chk['soft'])} soft, {len(chk['type'])} type conflicts")
     for x in chk['type'][:20]:
@@ -282,6 +286,8 @@ def main():
                         r['n_machines'], r['n_5ax'], ' '.join(r['makes'] or []), r['machine_list_status'],
                         ' '.join(r['industries']), '; '.join(r['certs'] or []), r['fit']])
     write_searched(searched, blocked)
+    cm = catalog.build(out)
+    print('catalog:', cm)
     print(len(out), 'shops from', len(drops), 'drops;', dict(meta['kinds']), ';', len(problems), 'problems')
     for p in problems[:15]:
         print('  ', p)

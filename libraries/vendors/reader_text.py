@@ -15,7 +15,8 @@ WORK = re.compile(r"fetch|snippet|not opened|blocked|\b40[346]\b(?=\s*(?:[;,)|]|
                   r"country guess|no own site found|per search|found in search|unconfirmed|scratch|\bdrop\b(?!-|\s+ship)|unreachable|"
                   r"\b(?:TLS|cert|certificate) error|^\s*timeout\W*$|^\s*unsourced\W*$|returned 4\d\d|"
                   r"(?:rendered|returned) empty|^\s*not (?:in results|searched)|^\s*country from|"
-                  r"^\s*claims manufacturer|^\s*search:|so not out", re.I)
+                  r"^\s*claims manufacturer|^\s*search:|so not out|\binferred\b|listed on the brand's own partner page|only (?:the )?title|readable|country not stated|own website not found|^\s*lead\W*$|from '[^']+' listing|^\s*weak\W*$|brand list (?:from|taken)|from (?:the )?brand's partner page|"
+                  r"search-index|brand filters? only|not checked on (?:its|their) own site", re.I)
 BRACKET = re.compile(r"\s*\([^()]*\)")
 ABBR = r"(?<!\bInc)(?<!\bCo)(?<!\bLtd)(?<!\bCorp)(?<!\bSt)(?<!\bNo)(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\bapprox)"
 END = re.compile(ABBR + r"\.(?=\s+[A-Z(\"'])|;(?=\s)")   # a sentence ends at ". X", a clause at "; "; notes are split at " | " first
