@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-34 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+45 drops · 8 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -13,6 +13,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-tw-jp | searched | 14 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 4230 | 23 | 7058 | no |
 | makers-west | searched | 15 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 2615 | 26 | 6190 | yes |
 | makers-cn | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 737 | 7 | 1929 | no |
+| fans-pq-curves | searched | 11 | claude-subagent (claude-opus-5-5) | 2026-12-16 | 0 | 11 | 0 | no |
 | fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
@@ -158,6 +159,31 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (2): Wonsmart English site sitemap, all product pages · Wonsmart Chinese site download centre
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_xinruilian_20261215b**: 284 pages, 849 new records, saturated yes. Xinruilian (X-Fan) whole public DC range: 849 rows (702 axial 20-190 mm incl. 2 external-rotor fans, 147 blowers), 834 with L1 (15 frameless RD9025 rows lack airflow). 83 rows carry a P-Q curve read from the vector chart in the datasheet. Rows whose printed model name repeats across voltages get the voltage appended to the name.
   Queries (3): x-fan.com sitemap + product listings, DC fan / DC blower / external DC · x-fan.com renderItemTable data request, all items · x-fan.com series datasheet PDFs
+
+### fans-pq-curves (searched)
+
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_zfill-xinruilian-pq2_20261216**: 0 pages, 0 new records, saturated no. Xinruilian (X-Fan) series datasheets (x-fan.com PDFs, copies in the private vendor-files): P-Q curves vector-extracted from the chart paths (fans/tools/pq_hybrid.py + pq_fill.py); tick labels are outlined glyphs, read by OCR and pinned to the grid lines. Each curve matched to its model by its ends (free air and shut-off within 10 %, 5 % on multi-curve charts). Not filled: 39 models (raster charts, unreadable labels, or no match).
+  Queries (1): xinruilian P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-delta-pq2_20261216**: 0 pages, 0 new records, saturated no. Delta spec PDFs (delta-fan.com, CAD-plotted vector pages): P-Q curves vector-extracted from the chart paths; the stroked tick labels read one by one by OCR and pinned to the grid. Only 121 of 708 passed; the rest: curve pieces missing from the vector layer, cross-hair grids, or charts that disagree with the table.
+  Queries (1): delta P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-evercool-pq2_20261216**: 0 pages, 0 new records, saturated no. Evercool series pages (evercool.com.tw): each page links one P-Q chart image (cdn.ready-market.com.tw), one coloured curve per speed; traced with the colour tracer fans/tools/pq_color.py (axes from the round-2 OCR label reader), matched by ends within 5 % (multi-curve). Grey curves are not traced (same grey as the grid), so those speeds stay empty; 32 single-model pages carry no chart.
+  Queries (1): evercool P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-jamicon-pq2_20261216**: 0 pages, 0 new records, saturated no. Jamicon (Kaimei) series datasheets (jamicon.net PDFs): 262 curves vector-extracted (curves drawn as filled outlines, glyph labels read by OCR), 35 traced from embedded raster charts (round-2 tracer, kept only within 3 % on these crowded multi-curve charts).
+  Queries (1): jamicon P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-nidec-pq2_20261216**: 0 pages, 0 new records, saturated no. Nidec Components series PDFs (nidec-components.com): vector P-Q curves; the table airflow is rounded to 0.01 m3/min, so ends differ by 5-9 %.
+  Queries (1): nidec P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-nmb-pq2_20261216**: 0 pages, 0 new records, saturated no. NMB (MinebeaMitsumi) series PDFs (product.minebeamitsumi.com): raster P-Q charts retraced with the round-2 raster tracer at the 10 % gate; only 2 more pass (the chart's shut-off sits 10 % above the table). 110 records have no local series PDF, most others fail the label read or the end check.
+  Queries (1): nmb P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-sunon-pq2_20261216**: 0 pages, 0 new records, saturated no. Sunon DC fan and blower catalogue 255-E (2024-06-30, hosted by Digi-Key): vector P-Q curves on the pages that print each model, matched by ends.
+  Queries (1): sunon P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-comair-rotron-pq2_20261216**: 0 pages, 0 new records, saturated no. Comair Rotron 2027 catalogue (comairrotron.com): vector P-Q curves read on the pages that print each model name (pq_fill --catalog), matched by ends. 199 models remain: not printed in the catalogue or no curve within the gate.
+  Queries (1): comair-rotron P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-qualtek-pq2_20261216**: 0 pages, 0 new records, saturated no. Qualtek series spec sheets (qualtekusa.com PDFs): P-Q curves vector-extracted (pq_hybrid/pq_fill), OCR tick labels pinned to the grid, matched by ends (5 % gate on the multi-speed charts). Not filled: 40 models (FAD1-06025-A, FAD1-08025-A, FDD1-17251 charts unmatched).
+  Queries (1): qualtek P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-same-sky-pq2_20261216**: 0 pages, 0 new records, saturated no. Same Sky series datasheets: 179 curves vector-extracted from the newer vector charts (text tick labels), 95 traced from raster charts with the round-2 tracer at the 10 % gate (5 % on multi-curve charts); most of the 95 have a chart-vs-table shut-off difference of 5-9 %, the chart drawn as published.
+  Queries (1): same-sky P-Q curves digitized from the maker's charts (round 3)
+- **2026-12-16 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-sepa-europe-pq2_20261216**: 0 pages, 0 new records, saturated no. SEPA Europe datasheets (sepa-europe.com PDFs; 88 are ADDA-made): single raster P-Q chart per sheet, traced with the round-2 raster tracer (tools/round2/pq_raster.py) and checked against the sheet's own Vmax / Pmax within 10 %.
+  Queries (1): sepa-europe P-Q curves digitized from the maker's charts (round 3)
 
 ### fans-delta-pq (searched)
 
