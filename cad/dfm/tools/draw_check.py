@@ -90,6 +90,14 @@ def sharp_edges(solid, d, eps=0.05):
     return out
 
 
+def _concave_arc(solid, face, cy):
+    """An arc is an inside corner when its centre (at the face's mid-height) is air; face orientation alone misleads."""
+    c = np.array(tuple(face.center()))
+    o, a = _v(cy.Axis().Location()), _v(cy.Axis().Direction())
+    centre = o + ((c - o) @ a) * a
+    return not _inside(solid, centre)
+
+
 def small_radii(solid, d, min_r):
     out = []
     for f in solid.faces():
@@ -100,7 +108,7 @@ def small_radii(solid, d, min_r):
         if abs(_v(cy.Axis().Direction()) @ d) < 1 - TOL or cy.Radius() >= min_r:
             continue
         span = s.LastUParameter() - s.FirstUParameter()
-        if f.wrapped.Orientation() == TopAbs_REVERSED and span < 6.0:   # a partial concave arc = an inside corner
+        if span < 6.0 and _concave_arc(solid, f, cy):                      # a partial concave arc = an inside corner
             out.append({"r": round(cy.Radius(), 2), "at": [round(float(v), 1) for v in tuple(f.center())]})
     return out
 
