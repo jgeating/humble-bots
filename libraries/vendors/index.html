@@ -235,7 +235,10 @@ function table(){
   $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
-  $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${V.length.toLocaleString('en-US')} vendors`;
+  // the count's 'of' is what All shows; hidden vendors (closed, duplicates, not a parts vendor) are named in its hover
+  {const shownAll=F.states.includes('hid'),H=V.filter(v=>v.hidden),all=shownAll?V.length:V.length-H.length;
+   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${all.toLocaleString('en-US')} vendors`;
+   $('#count').title=H.length&&!shownAll?`${H.length} more are hidden (closed, duplicates, or found not to sell these parts): ${H.map(v=>v.name).join(', ')}. Tick "Hidden / dead / duplicate" under State and relevance to list them.`:''}
   $('#vname').textContent=F.type?TL(F.type)+(F.type==='robot_shop'?': professional and research hardware first':SHOPT.includes(F.type)?': best places to buy first':''):F.cats.length===1&&byResearch()?CAT[F.cats[0]].label+': professional and research hardware first':'All vendors';
 }
 function hb(label,n,max,attr,on){return `<button class="hb${on?' on':''}" ${attr}><span>${esc(label)}</span><span><i style="width:${max?n/max*100:0}%"></i></span><span>${n}</span></button>`}
