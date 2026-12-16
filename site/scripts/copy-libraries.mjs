@@ -58,7 +58,7 @@ const unpack = (dir) => {
 unpack(dst);
 
 // theme.js must run before first paint, so it goes straight after <head>; columns.js (drag a header's edge to resize) waits.
-const tag = `<script src="${base}/theme.js"></script><script src="${base}/columns.js" defer></script>`;
+const tag = `<script src="${base}/theme.js"></script><script src="${base}/columns.js" defer></script><script src="${base}/traffic.js" defer></script>`; // traffic.js: counts views (traffic/README.md)
 let n = 0;
 const walk = (dir) => {
   for (const f of readdirSync(dir)) {
