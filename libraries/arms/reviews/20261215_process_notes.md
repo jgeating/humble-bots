@@ -185,3 +185,90 @@ Eleven drops (`drops/claude/*_20261215b.json`). `build_arms.py --check` passes a
 6. **Rulings the owner should make:** (a) a Referer GET after a bare 403 on a hot-link CDN (Chaifu worked that way; STEP waits); (b) robots-disallowed image paths; (c) whether `derived:dof` from a series name (Topstar, Turin SCARA) may stay; (d) whether Yamaha and Shibaura lineup photos with 2–3 arms count as pictures (38 records, all flagged); (e) whether a third-party library (RoboDK) counts for L2 fields.
 7. **RoboDK as a standard last step** for industrial L2 gaps, with reach and payload as the match check. A whole-library match (not just gaps) would also give a second source toward T4 for ~1,000 records.
 8. **Next night:** KUKA mass (my.KUKA), Kawasaki and Efort (one agent each, slow), GSK (28 robots, specs in images), CODROID as its own vendor, the Shopify makers from the workstation browser, and the 32 summary-only records (mostly discontinued models: retire or keep).
+
+## Evening run, A2 (library agent brief)
+
+Drop `drops/claude/claude_n_zfill-hobby_20261215.json` (space `zfill-hobby`): 10 fill records, all merge, 0 new.
+Worklist 43 records at L0 -> 39 L0, 3 L1, 1 L2 (Thor, Seeed SO-ARM101 Pro, Reachy 2 arm to L1; Yahboom DOFBOT to L2).
+Arms overall after the build: L0 114, reach 98.5 %, payload 98.5 %.
+
+**Filled**
+- Reach from the maker's printed dimension drawings (flagged `derived` + `from_drawing`): Waveshare RoArm-M1 (405.3), both 4-DOF metal kits (253.2).
+- Reach from the maker's URDF (flagged `derived`, method and sum in notes): Thor (410.5 to the end-effector mount), SO-ARM101 (440.8 to the URDF gripper frame) filed on the TheRobotStudio BOM, Seeed Pro, Waveshare and Hiwonder SO-101 records (the last two also `doubt`: assumes the reference geometry).
+- Reachy 2 arm: 720 mm overall arm length and 5.7 kg arm weight read off the docs' dimension figure (`read_from_image`, `doubt:reach_mm`: the printed segments add to 670).
+- Yahboom DOFBOT: 350 mm "arm span" (臂展) from CNX Software's spec listing (`doubt:reach_mm`, press source).
+
+**Slow**
+- waveshare.com robots.txt sets Crawl-delay 60: 9 requests took about 10 minutes in a background queue. Specs sit in detail images, not text.
+- Hiwonder wiki and yahboom.net study pages are tutorial sites: about 15 pages read, no arm specs anywhere.
+- No PDF text tool installed (no pdftotext, pypdf); a 4-line Swift PDFKit script worked (`swift pdftext.swift file.pdf`).
+
+**Blockers**
+| site | why | unblock |
+|---|---|---|
+| hiwonder.com, yahboom.store, wlkata.com | Shopify, not fetched (429 from this address all day); only place Hiwonder (9 records), DOFBOT SE/Pro/Ultra and MiroMAX specs are printed | workstation browser |
+| anninrobotics.com | Vercel wall, not fetched; AR4 picture (its GitHub has only logos) | workstation browser |
+| AliExpress, eBay, robotshop.com | login wall / 403, not fetched; 5 unbranded kits untraceable to a maker | none (leave unfilled) |
+| Reachy2 single-arm datasheet PDF | 404 | not needed (docs figure used) |
+| docs.poppy-project.org | domain lapsed | Poppy GitHub only |
+No LOGIN items.
+
+**Not published by the maker** (verified on the maker's own page): Dobot CR7HT/CR12HT reach, Fashion Star 102-FL reach ("Standard"),
+DFRobot ROB0036 reach and payload (only overall size incl. base), Elephant myArm C650 payload (leader arm), Arduino Braccio++,
+BCN3D Moveo, Adeept (2), ARX R5 (SDK manual gives gripper data only), Vassar Navrim (site now sells motors only).
+
+**Proposals**
+1. `dup_key` drops parentheses, so "DOFBOT (Jetson Nano)" fills merge into "DOFBOT" even with the right id; let an explicit `id` in a fill drop win over the dup_key when that id is in the registry (chk_drop already shows the DUPLICATE).
+2. Rule for URDF-derived reach: accept with `derived:reach_mm`, the frame used (flange or TCP) in notes, and a reviewer check in a viewer; say so in SCHEMA.md so collectors do it the same way (I did it only where the frames were clean: Thor, SO-101).
+3. One `hobby_reach_basis` note per record (shoulder axis vs base axis, flange vs fingertip): hobby makers mix them, and the 4-DOF kits' numbers are from the shoulder pivot.
+4. Put a PDF text helper (the Swift PDFKit one-liner) in `common/tools/` so collectors stop skipping PDFs.
+5. The 9 Hiwonder and 3 Yahboom records cannot move without the Shopify stores: queue them for one workstation-browser session instead of further cloud briefs.
+6. Dobot CRH: ask in the next Dobot pass for the CRH user manual from the download centre (reach likely only there).
+
+## Evening run, A1 (library agent brief)
+
+Who: Claude (claude-opus-5-5) sub-agent, brief A1: product pictures for the 75 L0 arms (space `zfill-images`).
+Drop: `drops/claude/claude_n_zfill-images_20261215.json`, 19 fill records, 0 new (chk_drop: 19 merge, 0 hard problems).
+
+### Result
+
+- Worklist levels after `build_arms.py --check`: L0 75 -> 57; 10 moved to L2, 8 to L1. Unitree G1-D got its picture
+  but stays L0: unitree.com prints no arm reach (only a 0-2 m vertical working range of the whole robot), so reach stays null.
+- Filled: Daihen FD-A20 (otc-daihen.com) and FD-VC8; HEBI X-Series 5 (A-2084-01, A-2085-04/05/06, A-2099-07); Agilebot
+  GBT-C12A, GBT-P7B-700/900; ABB IRB 6730S x3; Chaifu CF120-C1900 PM; Siasun SR210-120/3.05; Unitree G1-D, G1 std, H1-2;
+  LimX TRON 2. Every picture checked by eye on contact sheets before filing.
+- Flags filed: `image:series_level` (ABB 210/3.5 and 270/3.1, Siasun SR210, Agilebot P7B), `image:two_models_in_series_photo`
+  (P7B), `image_shows_two_arms` (FD-VC8: one arm from two sides), `image_shows_whole_robot` (Unitree x3, LimX).
+- HEBI X-Series pictures sit in the maker's docs image folder, named by part number, but the hardware page no longer
+  displays them (the rows only link the manuals). Filed with that page as `page`; said so in each note.
+
+### What was slow
+
+- Daihen: daihen-robot.com item pages carry only text banners, lineup shots and working-range drawings. otc-daihen.com
+  (Daihen Europe) has clean product pictures, but shows a "MISSING PICTURE" placeholder for the VC4L and B26 modules.
+- Many remaining records have no single-model picture anywhere on the maker's site: RobotAnno (one group shot for all
+  EA pages), Siasun SR20A/SP120A/SP180A (catalogue only), Chaifu ARC25 and SF300-K3100, Brooks 3400/c10 (callout
+  infographics only), Hello Robot Stretch 3 (page gone), Nachi MZ10 (pages show the MZ07), Comau e.DO, TianJi Marvin Pro
+  (three-unit shot), Barrett WAM 4-DOF, AUBO i7/i12 (legacy), Hiwin GA/GB generations (hiwin.com lists only GC).
+
+### Blockers
+
+| site | why | unblock |
+|---|---|---|
+| addverb.com | 403 on the first request | workstation browser |
+| borunte.com | product page is script-rendered; data and picture come from a POST to `/borunte/Select/product.bo`; the tool permission check refused that call, so it was not sent | owner ruling on the page's own data request (round 1 used it) |
+| www.estun.com | 302 redirect loop on robots.txt; en.estun.com not tried (brief) | another night on en.estun.com |
+| realman-robotics.com `/prop/` | robots.txt disallows the image path (all RM75 / GEN72 pictures) | owner's ruling on image paths |
+| kinovarobotics.com | robots.txt `Disallow: /` for ClaudeBot (Claude-User allowed) | owner's ruling on which agent string applies |
+| rokae.com | Crawl-delay 300; ER7 Pro specs by script, MyROKAE login | LOGIN: MyROKAE (known) |
+| staubli.com (10), hiwin.tw, kawasakirobotics.com, efort hosts, daihen-usa.com, ducorobots | known refusals, skipped without fetching | workstation browser / not published |
+
+### Proposals
+
+1. Let a drop file a picture whose `page` lists the model but no longer displays the file (HEBI case) with a named flag,
+   e.g. `image:not_on_page`; today it hides in notes.
+2. Rule on Kinova-type robots.txt files that block ClaudeBot but allow Claude-User; agents read them differently.
+3. `common/tools/sm.py` should honour Crawl-delay: it read 7 hiwin.com sitemaps back to back against a 10 s delay.
+4. Retire the 13 records with no single-model picture anywhere (list in the drop's `leads`) from the image gap count,
+   or accept series group shots with `image:three_models_in_series_photo` for RobotAnno and TianJi.
+5. Make `build_arms.py --check` read-only (round-1 proposal 2): it rewrote data/ and explorer/ again here.

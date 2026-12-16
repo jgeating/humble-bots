@@ -1,0 +1,1792 @@
+{
+ "drop": "claude_n_zfill-l0_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "vendor-files/orion-fans OD172SAP-IP68.pdf, OD7020.pdf (saved round 1)",
+  "vendor-files/xinruilian-science-technology RD9025-1/-2/-3.pdf (saved round 1)",
+  "vendor-files/comair-rotron catalog_2027.pdf pp.66-76 (CREC EC fans)",
+  "vendor-files/ebm-papst DC-centrifugal-fans-catalog.pdf pp.22, 84; solr_products_start1000/1250.json",
+  "vendor-files/minebeamitsumi nmb_highpower_dc_F175G/F175H/F225A/F250ASeries.pdf outline images",
+  "https://product.minebeamitsumi.com/robots.txt; F225GSeries.pdf (404); F225GSeries.html and its outline GIF",
+  "vendor-files/oriental-motor Centrifugal_Blowers.pdf (price list, no dimensions)",
+  "https://catalog.orientalmotor.com/robots.txt; 12 MBD item pages; Asset/dm_mbd8-.jpg, dm_mbd10-.jpg, dm_mbd12-.jpg",
+  "vendor-files/ningbo-wonsmart-motor-fan wonsmart_cn_catalogue_20260314.pdf (28 raster pages, read by eye: WS7040, WS9260, WS4235F, WS10690, WS140120S, WS145110, WS145120, WS155150 pages)",
+  "https://www.wonsmart.com.cn/robots.txt; products/27376.html (WS7070, one page)",
+  "vendor-files/nidec series PDFs (no U35G/U40G/V12E); round-1 notes of the YS Tech USA and Nidec drops"
+ ],
+ "blocked": [
+  "https://us.media.yidingyi.com.cn/site_res/388/ (Wonsmart drawing images and datasheets): 403 to scripts in round 1; not retried",
+  "https://www.wonsmart.com.cn/: robots.txt now says Crawl-delay: 2200 (s); stopped after one product page",
+  "https://www.ystech.com.tw/: robots.txt disallows ClaudeBot; not fetched (per brief)"
+ ],
+ "leads": [
+  {
+   "name": "Xinruilian RD9025-1/-2/-3 frameless fans (15 records)",
+   "url": "https://www.x-fan.com/upload/product_file/RD9025-1.pdf",
+   "why_not_ingested": "NOT PUBLISHED: the datasheet tables print '---' for Air Flow (CFM) and Air Pressure for every RD9025 row (frameless impeller sold without a rated free-air flow); mark airflow not published"
+  },
+  {
+   "name": "YS Tech USA micro fans NYW0301*, YW04020* (10 records)",
+   "url": "https://ystechusa.com/products/dc-fans/nyw030100012ll",
+   "why_not_ingested": "NOT PUBLISHED as a number: product pages print noise only as an upper bound '<17.0' dB(A); maker site ystech.com.tw disallows ClaudeBot. Mark noise not published (or decide to file the bound with a flag)"
+  },
+  {
+   "name": "Nidec U35G12MS1A5-5, U40G12MS1A5-5, V12E12BS2B5-0",
+   "url": "https://www.nidec.com/en/products/fan/dc-axial-fans/dc-axial-fans/NCJ-V12E12BS2B5-0/",
+   "why_not_ingested": "NOT PUBLISHED: the 'Product's data' table has an empty sound-pressure cell; no Nidec fan catalogue PDF is published (round-1 search); mark noise not published"
+  },
+  {
+   "name": "Wonsmart WS145120-48-170-S200, WS145140-48-170-S300 noise",
+   "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+   "why_not_ingested": "NOT PUBLISHED for these models: the product page has no noise and the catalogue's WS145120 page lists only WS145120-24-150-X300 (87 dB(A)); different model"
+  },
+  {
+   "name": "Wonsmart WS155150-48-150-S200 noise",
+   "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+   "why_not_ingested": "catalogue lists only WS155150-48-150-X300 (380 m3/h, 85 dB(A)); this record is 460 m3/h, so the noise was not carried over; frame size filed from the series drawing"
+  },
+  {
+   "name": "Wonsmart WS7070-24-NZ01, WS8570-24-S300, WS145110A-48-140-X300 frame size",
+   "url": "https://www.wonsmart.com.cn/products/27376.html",
+   "why_not_ingested": "no catalogue page for WS7070/WS8570; WS145110A is not the catalogue's WS145110 (airflow 31 vs 33 m3/h); drawings sit on the yidingyi CDN that refuses scripts and the site now asks a 2200 s crawl delay. Needs the owner's browser (workstation) to read the product-page drawing images"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "zfill-l0",
+   "queries": [
+    "fans L0 worklist (96 records): frame size, max airflow, voltage, noise from saved maker files first, then the maker's own pages"
+   ],
+   "pages_read": 36,
+   "new_records": 0,
+   "new_fields": 161,
+   "saturated": false,
+   "notes": "Fill of L0 fans: 63 of 96 records get their missing field (Orion 12 frame, NMB 9 frame, Oriental Motor 12 frame, ebm-papst 8 frame + 1 voltage, Comair Rotron 6 voltage, Wonsmart 15 frame (2 with noise, 1 more noise)). Not published: Xinruilian 15 airflow, YS Tech 10 noise (only '<17'), Nidec 3 noise, Wonsmart 2 noise. Left: Wonsmart 3 frame sizes (drawing images on a CDN that refuses scripts)."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "orion_od172sap_12lbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-12LBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_12mbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-12MBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_24hbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-24HBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_24hhbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-24HHBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_24lbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-24LBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_24mbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-24MBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_48hbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-48HBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_48hhbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-48HHBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_48lbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-48LBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od172sap_48mbip",
+   "vendor": "Orion Fans",
+   "name": "OD172SAP-48MBIP***",
+   "vendor_id": "orion-fans",
+   "size_mm": 172.0,
+   "size_h_mm": 152.0,
+   "depth_mm": 51.5,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD172SAP-IP68.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Orion OD172SAP IP Rated Series datasheet (rev 8/28/2026) p.1 header '172mm x 152mm x 51.5mm (6.8\" x 6.0\" x 2.0\")', printed as an image (no text layer); drawing on the same page agrees (172 mm +/-1 x 152 mm +/-1, depth 51.6 +/-0.5). Round frame with flats: size_mm = 172, size_h_mm = 152.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od7020_12hb10a",
+   "vendor": "Orion Fans",
+   "name": "OD7020-12HB10A",
+   "vendor_id": "orion-fans",
+   "size_mm": 70.0,
+   "depth_mm": 20.0,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD7020.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [],
+   "notes": "Orion OD7020.pdf (rev 7/17/2024) p.2 'OD7020 Series with PWM and Tach, DC Fan - 12V, 70mm x 20mm (2.76\" x 0.79\")' (text layer); the ...10A rows are on that page.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "orion_od7020_12hhb10a",
+   "vendor": "Orion Fans",
+   "name": "OD7020-12HHB10A",
+   "vendor_id": "orion-fans",
+   "size_mm": 70.0,
+   "depth_mm": 20.0,
+   "sources": [
+    {
+     "url": "https://orionfans.com/productFiles/datasheet/OD7020.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [],
+   "notes": "Orion OD7020.pdf (rev 7/17/2024) p.2 'OD7020 Series with PWM and Tach, DC Fan - 12V, 70mm x 20mm (2.76\" x 0.79\")' (text layer); the ...10A rows are on that page.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec8025_4500",
+   "vendor": "Comair Rotron",
+   "name": "CREC8025-4500",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 69, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec9225_4000",
+   "vendor": "Comair Rotron",
+   "name": "CREC9225-4000",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 70, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec1225_3200",
+   "vendor": "Comair Rotron",
+   "name": "CREC1225-3200",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 71, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec1238_4000",
+   "vendor": "Comair Rotron",
+   "name": "CREC1238-4000",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 72, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec12038_3600",
+   "vendor": "Comair Rotron",
+   "name": "CREC12038-3600",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 73, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "comair_rotron_crec13538_2800",
+   "vendor": "Comair Rotron",
+   "name": "CREC13538-2800",
+   "vendor_id": "comair-rotron",
+   "voltage_V": 100.0,
+   "voltage_min_V": 100.0,
+   "voltage_max_V": 240.0,
+   "sources": [
+    {
+     "url": "https://www.comairrotron.com/uploads/catalog_2027.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "derived:voltage_V",
+    "doubt:voltage_V"
+   ],
+   "notes": "Comair Rotron catalogue 2027, PDF page 74, MODELS table: 'Rated voltage VAC 100-240', 50-60 Hz (EC fan with universal AC mains input). The maker prints the rated voltage as a range: voltage_min_V/voltage_max_V are the printed ends; voltage_V = the lower end of the printed rated range (no single rated value is printed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_rg_140_22714n_2_tdpu",
+   "vendor": "ebm-papst",
+   "name": "RG 140 -22714N/2 TDPU",
+   "vendor_id": "ebm-papst",
+   "voltage_V": 24.0,
+   "voltage_min_V": 20.4,
+   "voltage_max_V": 27.6,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst 'Compact fans for DC and AC' 2025-08, DC centrifugal catalogue PDF page 22 (printed p.179), VCS0140X table: 'RG 140-22/14 N/2 TDPU', part no. 9794300504, nominal voltage 24 VDC, voltage range 20,4...27,6 VDC.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_148_12",
+   "vendor": "ebm-papst",
+   "name": "QG 030-148/12",
+   "vendor_id": "ebm-papst",
+   "size_mm": 148.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-148/.. L = 203.4 +1,5 mm overall, L1 = 148 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_148_14",
+   "vendor": "ebm-papst",
+   "name": "QG 030-148/14",
+   "vendor_id": "ebm-papst",
+   "size_mm": 148.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-148/.. L = 203.4 +1,5 mm overall, L1 = 148 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_198_12",
+   "vendor": "ebm-papst",
+   "name": "QG 030-198/12",
+   "vendor_id": "ebm-papst",
+   "size_mm": 198.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-198/.. L = 260.4 +1,5 mm overall, L1 = 198 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_198_14",
+   "vendor": "ebm-papst",
+   "name": "QG 030-198/14",
+   "vendor_id": "ebm-papst",
+   "size_mm": 198.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-198/.. L = 260.4 +1,5 mm overall, L1 = 198 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_303_12",
+   "vendor": "ebm-papst",
+   "name": "QG 030-303/12",
+   "vendor_id": "ebm-papst",
+   "size_mm": 303.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-303/.. L = 365.4 +1,5 mm overall, L1 = 303 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_303_14",
+   "vendor": "ebm-papst",
+   "name": "QG 030-303/14",
+   "vendor_id": "ebm-papst",
+   "size_mm": 303.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-303/.. L = 365.4 +1,5 mm overall, L1 = 303 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_353_12",
+   "vendor": "ebm-papst",
+   "name": "QG 030-353/12",
+   "vendor_id": "ebm-papst",
+   "size_mm": 353.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-353/.. L = 415.4 +1,5 mm overall, L1 = 353 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "ebm_papst_qg_030_353_14",
+   "vendor": "ebm-papst",
+   "name": "QG 030-353/14",
+   "vendor_id": "ebm-papst",
+   "size_mm": 353.0,
+   "sources": [
+    {
+     "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/compact-fans/centrifugal-compact-fans/DC-centrifugal-fans-catalog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0
+   },
+   "flags": [],
+   "notes": "ebm-papst DC centrifugal catalogue 2025-08, PDF page 84 (printed p.241), VTS0030X dimension table: QG 030-353/.. L = 415.4 +1,5 mm overall, L1 = 353 mm (housing outlet length between the end plates, = impeller length). Crossflow convention in this library: size_mm = impeller length (as Pelonis and Oriental Motor MFD). Housing cross-section 50 x 47.5 mm on the drawing (not filed).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f175g1_061_d0750",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F175G1-061-D0750",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 175.0,
+   "depth_mm": 69.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F175GSeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F175G Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi175, overall axial length 69 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f175g3_061_d0540",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F175G3-061-D0540",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 175.0,
+   "depth_mm": 69.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F175GSeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F175G Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi175, overall axial length 69 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f175h1_061_d0750",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F175H1-061-D0750",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 175.0,
+   "depth_mm": 69.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F175HSeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F175H Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi175, overall axial length 69 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f175h3_061_d0540",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F175H3-061-D0540",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 175.0,
+   "depth_mm": 69.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F175HSeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F175H Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi175, overall axial length 69 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f225a2_092_d0730",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F225A2-092-D0730",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 225.0,
+   "depth_mm": 99.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F225ASeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F225A Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi225, overall axial length 99 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f225a4_092_d0530",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F225A4-092-D0530",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 225.0,
+   "depth_mm": 99.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F225ASeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F225A Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi225, overall axial length 99 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f225g1_092_d0720",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F225G1-092-D0720",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 225.0,
+   "depth_mm": 99.0,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F225GSeries.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F225G Series (High Power DC Motorized Impeller, no housing), series page 'Outline' drawing (GIF image, saved to vendor-files): impeller outer diameter phi225, overall axial length 99 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f250a3_072_d0730",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F250A3-072-D0730",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 250.0,
+   "depth_mm": 99.8,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F250ASeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F250A Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi250, overall axial length 99.8 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "nmb_f250a5_072_d0520",
+   "vendor": "NMB (MinebeaMitsumi)",
+   "name": "F250A5-072-D0520",
+   "vendor_id": "minebeamitsumi",
+   "size_mm": 250.0,
+   "depth_mm": 99.8,
+   "sources": [
+    {
+     "url": "https://product.minebeamitsumi.com/en/product/category/fanmotor/highpower_dc/parts/F250ASeries.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "MinebeaMitsumi F250A Series (High Power DC Motorized Impeller, no housing), series PDF p.1 'Outline' drawing (embedded raster image): impeller outer diameter phi250, overall axial length 99.8 mm. size_mm = impeller diameter (no scroll housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd10_24",
+   "vendor": "Oriental Motor",
+   "name": "MBD10-24",
+   "vendor_id": "oriental-motor",
+   "size_mm": 148.0,
+   "size_h_mm": 156.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/mbd-series-dc-centrifugal-fans-blowers/mbd-series-100mm-dc-centrifugal-fans-blowers/mbd10-24-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg (raster; saved to vendor-files): housing 148.0 mm wide x 156.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd10_24a",
+   "vendor": "Oriental Motor",
+   "name": "MBD10-24A",
+   "vendor_id": "oriental-motor",
+   "size_mm": 148.0,
+   "size_h_mm": 156.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/mbd-series-dc-centrifugal-fans-blowers/mbd-series-100mm-dc-centrifugal-fans-blowers/mbd10-24a-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg (raster; saved to vendor-files): housing 148.0 mm wide x 156.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd10_24s",
+   "vendor": "Oriental Motor",
+   "name": "MBD10-24S",
+   "vendor_id": "oriental-motor",
+   "size_mm": 148.0,
+   "size_h_mm": 156.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd10-24s",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg (raster; saved to vendor-files): housing 148.0 mm wide x 156.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd10_48",
+   "vendor": "Oriental Motor",
+   "name": "MBD10-48",
+   "vendor_id": "oriental-motor",
+   "size_mm": 148.0,
+   "size_h_mm": 156.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd10-48-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm",
+    "doubt:size_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg (raster; saved to vendor-files): housing 148.0 mm wide x 156.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. This item page shows no drawing; the same series drawing is shown on the MBD10-48S / MBD10-24 pages (same impeller 100 mm), so it is assumed to apply.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd10_48s",
+   "vendor": "Oriental Motor",
+   "name": "MBD10-48S",
+   "vendor_id": "oriental-motor",
+   "size_mm": 148.0,
+   "size_h_mm": 156.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd10-48s",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd10-.jpg (raster; saved to vendor-files): housing 148.0 mm wide x 156.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd12_24",
+   "vendor": "Oriental Motor",
+   "name": "MBD12-24",
+   "vendor_id": "oriental-motor",
+   "size_mm": 174.0,
+   "size_h_mm": 176.0,
+   "depth_mm": 131.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/120mm-centrifugal-fans/mbd-series-120mm-dc-centrifugal-fans-blowers/mbd12-24-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd12-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd12-.jpg (raster; saved to vendor-files): housing 174.0 mm wide x 176.0 mm high (scroll outline), overall depth 131.5 mm incl. the motor (housing alone 65 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd12_24a",
+   "vendor": "Oriental Motor",
+   "name": "MBD12-24A",
+   "vendor_id": "oriental-motor",
+   "size_mm": 174.0,
+   "size_h_mm": 176.0,
+   "depth_mm": 131.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/120mm-centrifugal-fans/mbd-series-120mm-dc-centrifugal-fans-blowers/mbd12-24a-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd12-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd12-.jpg (raster; saved to vendor-files): housing 174.0 mm wide x 176.0 mm high (scroll outline), overall depth 131.5 mm incl. the motor (housing alone 65 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd8_24",
+   "vendor": "Oriental Motor",
+   "name": "MBD8-24",
+   "vendor_id": "oriental-motor",
+   "size_mm": 122.0,
+   "size_h_mm": 128.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/mbd-series-dc-centrifugal-fans-blowers/mbd-series-80mm-dc-centrifugal-fans-blowers/mbd8-24-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg (raster; saved to vendor-files): housing 122.0 mm wide x 128.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd8_24a",
+   "vendor": "Oriental Motor",
+   "name": "MBD8-24A",
+   "vendor_id": "oriental-motor",
+   "size_mm": 122.0,
+   "size_h_mm": 128.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/mbd-series-dc-centrifugal-fans-blowers/mbd-series-80mm-dc-centrifugal-fans-blowers/mbd8-24a-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg (raster; saved to vendor-files): housing 122.0 mm wide x 128.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd8_24s",
+   "vendor": "Oriental Motor",
+   "name": "MBD8-24S",
+   "vendor_id": "oriental-motor",
+   "size_mm": 122.0,
+   "size_h_mm": 128.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd8-24s",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg (raster; saved to vendor-files): housing 122.0 mm wide x 128.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd8_48",
+   "vendor": "Oriental Motor",
+   "name": "MBD8-48",
+   "vendor_id": "oriental-motor",
+   "size_mm": 122.0,
+   "size_h_mm": 128.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd8-48-1",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm",
+    "doubt:size_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg (raster; saved to vendor-files): housing 122.0 mm wide x 128.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. This item page shows no drawing; the same series drawing is shown on the MBD8-48S / MBD8-24 pages (same impeller 80 mm), so it is assumed to apply.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "oriental_motor_mbd8_48s",
+   "vendor": "Oriental Motor",
+   "name": "MBD8-48S",
+   "vendor_id": "oriental-motor",
+   "size_mm": 122.0,
+   "size_h_mm": 128.0,
+   "depth_mm": 116.5,
+   "sources": [
+    {
+     "url": "https://catalog.orientalmotor.com/item/all-categories-legacy-products/mbd-series-centrifugal-blowers/mbd8-48s",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Oriental Motor dimension drawing https://catalog.orientalmotor.com/Asset/dm_mbd8-.jpg (raster; saved to vendor-files): housing 122.0 mm wide x 128.0 mm high (scroll outline), overall depth 116.5 mm incl. the motor (housing alone 50 mm). size_mm = housing width, size_h_mm = housing height. The item page shows this drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws7040_12_x200",
+   "vendor": "Wonsmart",
+   "name": "WS7040-12-X200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 71.0,
+   "size_h_mm": 70.0,
+   "depth_mm": 37.5,
+   "noise_dBA": 73.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0,
+    "noise_dBA": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "read_from_image:noise_dBA"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 8, WS7040 'Product appearance drawing': outline 71.0 mm wide x 70.0 mm high, depth 37.5 mm. Model table lists 'WS7040-12-X200N' (12 VDC, 25 m3/h, as this record; the trailing N is not in this record's name); noise 73 dB(A) 'At Max airflow' (70 at max pressure, 50 blocked; distance not stated); noise_dBA = noise at max airflow, as the base drop.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws7040_24_v200",
+   "vendor": "Wonsmart",
+   "name": "WS7040-24-V200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 71.0,
+   "size_h_mm": 70.0,
+   "depth_mm": 37.5,
+   "noise_dBA": 73.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0,
+    "noise_dBA": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "read_from_image:noise_dBA"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 8, WS7040 'Product appearance drawing': outline 71.0 mm wide x 70.0 mm high, depth 37.5 mm. Model table 'WS7040-24-V200' (24 VDC, 25.5 m3/h); noise 73 dB(A) 'At Max airflow' (shared cell; distance not stated).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws9260_12_250_s200",
+   "vendor": "Wonsmart",
+   "name": "WS9260-12-250-S200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 115.7,
+   "size_h_mm": 107.0,
+   "depth_mm": 71.1,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 14, WS9260 'Product appearance drawing': outline 115.7 mm wide (incl. outlet) x 107.0 mm high, depth 71.1 mm. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws9260_48_250_x200",
+   "vendor": "Wonsmart",
+   "name": "WS9260-48-250-X200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 115.7,
+   "size_h_mm": 107.0,
+   "depth_mm": 71.1,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 14, WS9260 'Product appearance drawing': outline 115.7 mm wide (incl. outlet) x 107.0 mm high, depth 71.1 mm. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws9260b_12_250_s200",
+   "vendor": "Wonsmart",
+   "name": "WS9260B-12-250-S200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 115.7,
+   "size_h_mm": 107.0,
+   "depth_mm": 71.1,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 14, WS9260 'Product appearance drawing': outline 115.7 mm wide (incl. outlet) x 107.0 mm high, depth 71.1 mm. Model table lists WS9260-24-250-X200 and WS9260B-12-250-S200 under one drawing.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws9260b_24_250_x200",
+   "vendor": "Wonsmart",
+   "name": "WS9260B-24-250-X200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 115.7,
+   "size_h_mm": 107.0,
+   "depth_mm": 71.1,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 14, WS9260 'Product appearance drawing': outline 115.7 mm wide (incl. outlet) x 107.0 mm high, depth 71.1 mm. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws4235f_24_240_x200",
+   "vendor": "Wonsmart",
+   "name": "WS4235F-24-240-X200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 88.0,
+   "depth_mm": 80.3,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 16, WS4235F 'Product appearance drawing': round housing phi88.0, overall length 80.3 mm. Model table lists WS4235F-24-240-X300 (24 VDC, 70 m3/h, same airflow as this record); size_mm = housing diameter. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws10690_12_240_s250",
+   "vendor": "Wonsmart",
+   "name": "WS10690-12-240-S250",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 107.5,
+   "depth_mm": 77.5,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 17, WS10690 'Product appearance drawing': round housing phi107.5 (side view phi106.0), overall length 77.5 mm. size_mm = largest housing diameter. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws10690_24_200_x300",
+   "vendor": "Wonsmart",
+   "name": "WS10690-24-200-X300",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 107.5,
+   "depth_mm": 77.5,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 17, WS10690 'Product appearance drawing': round housing phi107.5 (side view phi106.0), overall length 77.5 mm. size_mm = largest housing diameter.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws10690_48_240_x200",
+   "vendor": "Wonsmart",
+   "name": "WS10690-48-240-X200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 107.5,
+   "depth_mm": 77.5,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 17, WS10690 'Product appearance drawing': round housing phi107.5 (side view phi106.0), overall length 77.5 mm. size_mm = largest housing diameter.",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws140120s_12_130_s200",
+   "vendor": "Wonsmart",
+   "name": "WS140120S-12-130-S200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 164.5,
+   "size_h_mm": 178.0,
+   "depth_mm": 112.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 19, WS140120S 'Product appearance drawing': scroll housing phi164.5 (outlet pipe projects; overall height 178.0), depth 112.0 mm. size_mm = housing diameter (the drawing gives no overall width). This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws140120s_24_130_s200",
+   "vendor": "Wonsmart",
+   "name": "WS140120S-24-130-S200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 164.5,
+   "size_h_mm": 178.0,
+   "depth_mm": 112.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 19, WS140120S 'Product appearance drawing': scroll housing phi164.5 (outlet pipe projects; overall height 178.0), depth 112.0 mm. size_mm = housing diameter (the drawing gives no overall width).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws140120s_48_130_x300",
+   "vendor": "Wonsmart",
+   "name": "WS140120S-48-130-X300",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 164.5,
+   "size_h_mm": 178.0,
+   "depth_mm": 112.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 19, WS140120S 'Product appearance drawing': scroll housing phi164.5 (outlet pipe projects; overall height 178.0), depth 112.0 mm. size_mm = housing diameter (the drawing gives no overall width).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws155150_48_110_x300",
+   "vendor": "Wonsmart",
+   "name": "WS155150-48-110-X300",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 190.0,
+   "size_h_mm": 165.0,
+   "depth_mm": 147.0,
+   "noise_dBA": 85.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0,
+    "noise_dBA": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "read_from_image:noise_dBA",
+    "doubt:noise_dBA",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 23, WS155150 'Product appearance drawing': outline 190 mm wide x 165 mm high, depth 147 +/-1.5 mm. Model table lists WS155150-48-150-X300 at 48 VDC, 380 m3/h (this record's airflow); the only noise printed is 85 dB(A), under 'At Max air pressure' (distance not stated). This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  },
+  {
+   "id": "wonsmart_ws155150_48_150_s200",
+   "vendor": "Wonsmart",
+   "name": "WS155150-48-150-S200",
+   "vendor_id": "ningbo-wonsmart-motor-fan",
+   "size_mm": 190.0,
+   "size_h_mm": 165.0,
+   "depth_mm": 147.0,
+   "sources": [
+    {
+     "url": "http://www.wonsmart.com/upfile/2026/03/20260314143452_746.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "size_mm": 0,
+    "size_h_mm": 0,
+    "depth_mm": 0
+   },
+   "flags": [
+    "read_from_image:size_mm",
+    "read_from_image:size_h_mm",
+    "read_from_image:depth_mm",
+    "derived:size_mm"
+   ],
+   "notes": "Wonsmart product sample book (Chinese/English, 2026-03, raster pages), PDF page 23, WS155150 'Product appearance drawing': outline 190 mm wide x 165 mm high, depth 147 +/-1.5 mm. This part number is not in the page's model table; the series drawing is assumed to apply (same series housing).",
+   "seller_role": "maker"
+  }
+ ]
+}

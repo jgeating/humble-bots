@@ -1,0 +1,333 @@
+{
+ "drop": "claude_n_zfill-hobby_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "wiki.hiwonder.com (xArm AI, MaxArm, LeArm AI, ArmPi mini, miniArm, ArmPi Pro, LeRobot SO-ARM101)",
+  "yahboom.net study pages + sitemap (DOFBOT Pro, SE, Jetson Nano)",
+  "waveshare.com RoArm-M1 product page + wiki + detail images, robot-arm-for-pi, robot-arm-for-micro-bit, wiki SO-ARM100/101 (61 s pacing per robots.txt Crawl-delay 60)",
+  "dobot-robots.com CRH page",
+  "docs.pollen-robotics.com general specifications",
+  "pollen-robotics.com/reachy-2",
+  "elephantrobotics.com myArm C650",
+  "fashionstar.com.hk Star Arm 102",
+  "wiki.dfrobot.com ROB0036",
+  "adeept.com p0453, p0368",
+  "docs.arduino.cc llms.txt + arduino/docs-content Braccio Carrier datasheet",
+  "bcn3d.com Moveo page",
+  "GitHub READMEs/URDFs: AngelLM/Thor, AngelLM/Thor-ROS, BCN3D-Moveo, poppy-ergo-jr, TheRobotStudio/SO-ARM100, jess-moss/koch-v1-1, AlexanderKoch-Koch/low_cost_robot, ARXroboticsX (R5, ARX_Model, R5 SDK PDF), Annin-Robotics/ar4-hmi",
+  "seeedstudio.com SO-ARM101 Pro, SO-ARM100 Pro, product PDF 100046482",
+  "wiki.seeedstudio.com lerobot_so100m_new",
+  "vassarrobotics.com",
+  "arx-x.com",
+  "cnx-software.com DOFBOT article",
+  "web search: Hiwonder xArm AI / MaxArm / xArm 1S / ArmPi FPV specs, Yahboom DOFBOT specs, RoArm-M1, Dobot CR7HT/CR12HT reach, Reachy 2 arm length, Braccio++ datasheet, ARX R5, Vassar Navrim, WLKATA MiroMAX"
+ ],
+ "blocked": [
+  "https://www.hiwonder.com, https://www.yahboom.store, https://www.wlkata.com (Shopify): not fetched per brief (429 local_rate_limited from this address on 2026-12-15); the Hiwonder, Yahboom SE/Pro/Ultra and WLKATA MiroMAX specs sit there only. Unblock: workstation browser",
+  "https://www.anninrobotics.com: not fetched per brief (Vercel bot wall); AR4 MK5 picture. Unblock: workstation browser",
+  "https://www.robotshop.com, AliExpress item pages, eBay: not fetched per brief (Cloudflare 403 / login wall); the 4 unbranded kits (ABXY clamp kit, SCARA UNO/Zero kit, 6DOF 20/25KG servo arm, AR4-style 2KG stepper arm) and the eBay ARM-21N2 kit have no traceable maker page",
+  "https://pollen-robotics.com/wp-content/uploads/2025/02/Reachy2-Single-Arm-mobile-Datasheet.pdf: 404 (removed); the docs hardware guide was used instead",
+  "https://docs.poppy-project.org: domain lapsed (redirects to a domain-sale page)"
+ ],
+ "leads": [
+  {
+   "name": "WLKATA MiroMAX reach",
+   "url": "https://www.wlkata.com/products/wlkata-miromax-core-kit-6-axis-industrial-grade-robotic-arm-plc-ros2-matlab-voice-control-copy",
+   "why_not_ingested": "a web-search summary says a WLKATA MiroMAX page prints a 450 mm reach and that the home page gives 500 g payload against 1 kg on the product page; wlkata.com is Shopify (429), not fetched, so nothing filed"
+  },
+  {
+   "name": "Dobot CR7HT / CR12HT reach",
+   "url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+   "why_not_ingested": "the CRH page prints payload, mass, repeatability, J6 speed and TCP speed but no reach; no CRH datasheet found; CR7/CR12 (other models) reaches not borrowed"
+  },
+  {
+   "name": "Fashion Star Star Arm 102-FL reach",
+   "url": "https://fashionstar.com.hk/robot-arm/star-arm-102/",
+   "why_not_ingested": "spec table prints Reach 'Standard' for the FL (the HD leader is '420mm (large reach)'); no number for the FL"
+  },
+  {
+   "name": "DFRobot ROB0036 reach",
+   "url": "https://wiki.dfrobot.com/ROB0036",
+   "why_not_ingested": "wiki prints only overall dimensions '37cm x 11cm x 12cm (arm extended to the farthest end)', which include the base; no reach or payload"
+  },
+  {
+   "name": "Elephant myArm C650 payload and picture",
+   "url": "https://www.elephantrobotics.com/en/myarm-c650/",
+   "why_not_ingested": "a teleoperation leader arm: spec table prints reach 650, span 1300, 1.95 kg, ±1 mm, no payload; page images are icons and lineup graphics (picture left to the image collector)"
+  },
+  {
+   "name": "ARX R5 reach and payload",
+   "url": "https://github.com/ARXroboticsX/ARX_Model/tree/main/R5/R5a/urdf",
+   "why_not_ingested": "arx-x.com is a one-page site; the R5 SDK manual prints only gripper data (0-80 mm, 2 N·m, ~585 g); a URDF exists (R5a.urdf: 264 mm and 252 mm main links) but the wrist offsets make a reach derivation ambiguous and no payload is published"
+  },
+  {
+   "name": "Koch v1.1, Poppy Ergo Jr, SO-100 reach from URDF",
+   "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/tree/main/simulation/low_cost_robot",
+   "why_not_ingested": "URDFs exist (Koch v1.0, Ergo Jr, SO-100 without a TCP frame) but have no payload to pair with and their frames do not give a clean stretched reach; left for a session that can check them in a viewer"
+  },
+  {
+   "name": "Yahboom DOFBOT Pro / SE / Ultra",
+   "url": "https://www.yahboom.net/study/DOFBOT-Pro",
+   "why_not_ingested": "study pages are course lists without a spec table; retailer pages quote Arm Span 350 mm for the Pro but are Shopify (OpenELAB) or unrelated resellers"
+  },
+  {
+   "name": "Yahboom DOFBOT (Jetson Nano) reach",
+   "url": "https://www.cnx-software.com/2023/07/18/yahboom-dofbot-6-dof-ai-vision-robotic-arm-for-jetson-nano-sells-for-289-and-up/",
+   "why_not_ingested": "same source and value (350 mm) as yahboom_dofbot, but 'DOFBOT (Jetson Nano)' has the same builder dup_key as 'DOFBOT' (parentheses dropped), so a fill under its exact name merges into yahboom_dofbot; left out (chk_drop showed DUPLICATE)"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "zfill-hobby",
+   "queries": [
+    "wiki.hiwonder.com (xArm AI, MaxArm, LeArm AI, ArmPi mini, miniArm, ArmPi Pro, LeRobot SO-ARM101)",
+    "yahboom.net study pages + sitemap (DOFBOT Pro, SE, Jetson Nano)",
+    "waveshare.com RoArm-M1 product page + wiki + detail images, robot-arm-for-pi, robot-arm-for-micro-bit, wiki SO-ARM100/101 (61 s pacing per robots.txt Crawl-delay 60)",
+    "dobot-robots.com CRH page",
+    "docs.pollen-robotics.com general specifications",
+    "pollen-robotics.com/reachy-2",
+    "elephantrobotics.com myArm C650",
+    "fashionstar.com.hk Star Arm 102",
+    "wiki.dfrobot.com ROB0036",
+    "adeept.com p0453, p0368",
+    "docs.arduino.cc llms.txt + arduino/docs-content Braccio Carrier datasheet",
+    "bcn3d.com Moveo page",
+    "GitHub READMEs/URDFs: AngelLM/Thor, AngelLM/Thor-ROS, BCN3D-Moveo, poppy-ergo-jr, TheRobotStudio/SO-ARM100, jess-moss/koch-v1-1, AlexanderKoch-Koch/low_cost_robot, ARXroboticsX (R5, ARX_Model, R5 SDK PDF), Annin-Robotics/ar4-hmi",
+    "seeedstudio.com SO-ARM101 Pro, SO-ARM100 Pro, product PDF 100046482",
+    "wiki.seeedstudio.com lerobot_so100m_new",
+    "vassarrobotics.com",
+    "arx-x.com",
+    "cnx-software.com DOFBOT article",
+    "web search: Hiwonder xArm AI / MaxArm / xArm 1S / ArmPi FPV specs, Yahboom DOFBOT specs, RoArm-M1, Dobot CR7HT/CR12HT reach, Reachy 2 arm length, Braccio++ datasheet, ARX R5, Vassar Navrim, WLKATA MiroMAX"
+   ],
+   "pages_read": 62,
+   "new_records": 0,
+   "new_fields": 11,
+   "saturated": false,
+   "notes": "Fill run on 43 L0 hobby/open records. 11 records get reach (1 also mass). Hiwonder (9) and Yahboom SE/Pro/Ultra print no arm specs outside their Shopify stores; Braccio++, Moveo, Adeept, Vassar Navrim, ARX R5, Dobot CRH and Fashion Star FL do not publish reach or payload; unbranded kits untraceable."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "pollen_reachy2_arm",
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Reachy 2 arm",
+   "reach_mm": 720,
+   "mass_kg": 5.7,
+   "sources": [
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "read_from_image:reach_mm",
+    "read_from_image:mass_kg",
+    "doubt:reach_mm"
+   ],
+   "notes": "Pollen's Reachy 2 hardware guide, General specifications, figure 'Arm dimensions' (https://docs.pollen-robotics.com/images/hardware-guide/specifications/general/arm_dimension_hu_d5c61a31277e8412.png): overall arm 72 cm from the shoulder to the gripper tip, segments 28 cm (shoulder to elbow), 28 cm (elbow to wrist), 11 cm (gripper); 'Total arm weight: 5.7 Kg', in-motion weight 3.9 kg. The printed segments add to 67 cm, not 72 cm (the overall dimension starts at the shoulder actuator's outer edge, so reach from the shoulder axis may be nearer 670 mm): doubt flagged. The datasheet PDF cited before (Reachy2-Single-Arm-mobile-Datasheet.pdf) now returns 404."
+  },
+  {
+   "id": "waveshare_roarm_m1",
+   "vendor": "Waveshare",
+   "name": "RoArm-M1",
+   "reach_mm": 405.3,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m1.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "from_drawing:reach_mm"
+   ],
+   "notes": "Sum of the link lengths printed on Waveshare's dimension drawing (product page image https://www.waveshare.com/img/devkit/accBoard/RoArm-M1/RoArm-M1-details-size.jpg, unit mm): 168.86 (shoulder to elbow) + 127.92 (elbow to wrist) + 108.54 (wrist to gripper tip) = 405.32 mm, from the shoulder axis; the base-axis offset is not printed. Payload is not stated on the product page, the wiki or the detail images read."
+  },
+  {
+   "id": "waveshare_4_dof_metal_robot_arm_kit_for_raspberry_pi",
+   "vendor": "Waveshare",
+   "name": "4-DOF Metal Robot Arm Kit for Raspberry Pi",
+   "reach_mm": 253.2,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/robot-arm-for-pi.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "from_drawing:reach_mm"
+   ],
+   "notes": "Sum of the link lengths printed on Waveshare's size drawing (https://www.waveshare.com/img/devkit/accBoard/Robot-Arm-for-Pi/Robot-Arm-for-Pi-size.jpg, unit mm): 86.2 (upper arm) + 167 (forearm to gripper tip) = 253.2 mm from the shoulder pivot; the micro:bit kit's drawing shows the same arm (86.2 vertical, 167 horizontal). Payload not stated."
+  },
+  {
+   "id": "waveshare_4_dof_metal_robot_arm_kit_for_micro_bit",
+   "vendor": "Waveshare",
+   "name": "4-DOF Metal Robot Arm Kit for micro:bit",
+   "reach_mm": 253.2,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/robot-arm-for-micro-bit.htm",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "from_drawing:reach_mm"
+   ],
+   "notes": "Sum of the dimensions printed on Waveshare's size drawing (https://www.waveshare.com/img/devkit/accBoard/Robot-Arm-for-micro-bit/Robot-Arm-for-micro-bit-size.jpg, unit mm), drawn with the upper arm vertical: 86.2 (upper arm, vertical) + 167 (forearm to gripper tip, horizontal) = 253.2 mm from the shoulder pivot. Same arm as the Raspberry Pi kit. Payload not stated."
+  },
+  {
+   "id": "angellm_thor",
+   "vendor": "Angel Larrañaga (AngelLM)",
+   "name": "Thor",
+   "reach_mm": 410.5,
+   "sources": [
+    {
+     "url": "https://github.com/AngelLM/Thor-ROS/blob/main/ws_thor/src/thor_urdf/urdf/thor.urdf.xacro",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "notes": "Derived from the maker's URDF (AngelLM/Thor-ROS thor.urdf.xacro); all joints are coaxial at zero, J1 and J2 on one vertical line: J2 (shoulder) to J3 160 mm + J3 to J4 89.5 + J4 to J5 104.5 + J5 to J6 13.5 + J6 to gripper base 43 = 410.5 mm, shoulder axis to the end-effector mount (the README's 750 g payload includes the end effector). To the gripper mid point add 75 mm (485.5). Cross-check: the README's 'Height Stretched 625 mm (without end effector)' against the xacro's 202 mm base-to-J2 height + 410.5 = 612.5 mm."
+  },
+  {
+   "id": "seeed_so_arm101_pro_kit",
+   "vendor": "Seeed Studio",
+   "name": "SO-ARM101 Pro Kit (pre-assembled)",
+   "reach_mm": 440.8,
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "notes": "Reach derived from the design's published URDF (TheRobotStudio SO-ARM100 repo, Simulation/SO101/so101_new_calib.urdf): horizontal distance from the shoulder-pan (J1) axis to the URDF gripper_frame_link (TCP between the jaws) with the arm stretched horizontally = 30.4 (shoulder-lift axis ahead of the pan axis) + 116.0 (shoulder lift to elbow) + 135.0 (elbow to wrist flex) + 159.4 (wrist flex to gripper frame) = 440.8 mm, segment lengths taken in the plane normal to the pitch axes by forward kinematics of the URDF origins. No maker prints a reach for the SO-101. The Seeed kit is built from TheRobotStudio's SO-101 parts."
+  },
+  {
+   "id": "therobotstudio_hugging_face_lerobot_so_arm101_follower_bom",
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "name": "SO-ARM101 follower (BOM)",
+   "reach_mm": 440.8,
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "notes": "Reach derived from the design's published URDF (TheRobotStudio SO-ARM100 repo, Simulation/SO101/so101_new_calib.urdf): horizontal distance from the shoulder-pan (J1) axis to the URDF gripper_frame_link (TCP between the jaws) with the arm stretched horizontally = 30.4 (shoulder-lift axis ahead of the pan axis) + 116.0 (shoulder lift to elbow) + 135.0 (elbow to wrist flex) + 159.4 (wrist flex to gripper frame) = 440.8 mm, segment lengths taken in the plane normal to the pitch axes by forward kinematics of the URDF origins. No maker prints a reach for the SO-101."
+  },
+  {
+   "id": "waveshare_so_arm101_kit",
+   "vendor": "Waveshare",
+   "name": "SO-ARM101 6-Axis Robotic Arm Kit",
+   "reach_mm": 440.8,
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.waveshare.com/wiki/SO-ARM100/101",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm"
+   ],
+   "notes": "Reach derived from the design's published URDF (TheRobotStudio SO-ARM100 repo, Simulation/SO101/so101_new_calib.urdf): horizontal distance from the shoulder-pan (J1) axis to the URDF gripper_frame_link (TCP between the jaws) with the arm stretched horizontally = 30.4 (shoulder-lift axis ahead of the pan axis) + 116.0 (shoulder lift to elbow) + 135.0 (elbow to wrist flex) + 159.4 (wrist flex to gripper frame) = 440.8 mm, segment lengths taken in the plane normal to the pitch axes by forward kinematics of the URDF origins. No maker prints a reach for the SO-101. Waveshare's wiki presents its kit as the open-source SO-ARM100/101 (same printed parts); it prints no reach or payload. Doubt: assumes Waveshare's kit keeps the reference geometry."
+  },
+  {
+   "id": "hiwonder_lerobot_so_arm101",
+   "vendor": "Hiwonder",
+   "name": "LeRobot SO-ARM101 (assembled, AI vision)",
+   "reach_mm": 440.8,
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf",
+     "kind": "repo",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://wiki.hiwonder.com/projects/LeRobot/en/latest/docs/1_SO_ARM101_Open_Source_6_Axis_Robotic_Arm_User_Manual.html",
+     "kind": "manual",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm"
+   ],
+   "notes": "Reach derived from the design's published URDF (TheRobotStudio SO-ARM100 repo, Simulation/SO101/so101_new_calib.urdf): horizontal distance from the shoulder-pan (J1) axis to the URDF gripper_frame_link (TCP between the jaws) with the arm stretched horizontally = 30.4 (shoulder-lift axis ahead of the pan axis) + 116.0 (shoulder lift to elbow) + 135.0 (elbow to wrist flex) + 159.4 (wrist flex to gripper frame) = 440.8 mm, segment lengths taken in the plane normal to the pitch axes by forward kinematics of the URDF origins. No maker prints a reach for the SO-101. Hiwonder's wiki presents its arm as the open-source SO-ARM101 printed in PLA (its own HX-series servos); it prints no reach or payload. Doubt: assumes Hiwonder keeps the reference geometry."
+  },
+  {
+   "id": "yahboom_dofbot",
+   "vendor": "Yahboom",
+   "name": "DOFBOT",
+   "reach_mm": 350,
+   "sources": [
+    {
+     "url": "https://www.cnx-software.com/2023/07/18/yahboom-dofbot-6-dof-ai-vision-robotic-arm-for-jetson-nano-sells-for-289-and-up/",
+     "kind": "news",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "doubt:reach_mm"
+   ],
+   "notes": "CNX Software's listing of Yahboom's DOFBOT (Jetson Nano) specifications: 'Arm span – 350 mm', 'Effective crawl range – Radius less than 30cm', payload up to 200 g with the arm straight. 'Arm span' is read as reach (the usual translation of 臂展); press page quoting the maker, Yahboom's own store is Shopify (429 from this address) and its study pages print no specifications."
+  }
+ ]
+}

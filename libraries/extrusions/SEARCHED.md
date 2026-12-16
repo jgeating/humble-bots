@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-15 drops · 12 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+16 drops · 13 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -15,6 +15,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | custom-extruders | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-13 | 6 | 2 | 6 | no |
 | vendor-list | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) | 2026-12-15 | 94 | 250 | 102 | no |
 | fill-envelope | searched | 1 | claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-15 | 3 | 2 | 0 | no |
+| fill-l0 | searched | 1 | claude-subagent (claude-opus-5-5), extrusions brief E1 | 2026-12-15 | 19 | 6 | 23 | no |
 | fixes | searched | 1 | claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-15 | 7 | 1 | 0 | yes |
 | aliexpress | searched | 2 | claude-subagent (claude-opus-5-5) | 2026-12-14 | 40 | 33 | 1 | no |
 | marketplaces | searched | 2 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-14 | 42 | 7 | 25 | no |
@@ -84,8 +85,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | Systeal | 2026-12-15 | 0 | blocked | – | nothing (406 per master) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | Tectra Automation | 2026-12-15 | 0 | blocked | – | nothing (cert error per master) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | TNutz | 2026-12-15 | 0 | blocked | tnutz.com | nothing (bot check per master) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
-| Foshan Sinogar Aluminium Co., Ltd. | 2026-12-14 | 0 | partial | sedinoaluminium.com | per-metre list prices (USD 3.5-80/m, MOQ 1-2 m), section photos | claude-subagent (claude-opus-5-5) |
-| Ningbo Xinchao Automatization Component Co., Ltd. (XCPC) | 2026-12-14 | 0 | partial | xcpcpneumatic.en.made-in-china.com | per-metre price ranges, MOQ 10 m, photos | claude-subagent (claude-opus-5-5) |
+| Foshan Sinogar Aluminium Co., Ltd. | 2026-12-14 | 0 | partial | sedinoaluminium.com | per-size tables as pictures in product descriptions: SDNC 6431 (d32-125), 6430 square (d32-100), Type B compact (d20-100), 6431 mickey SMC (d32-100) | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions brief E1 |
+| Ningbo Xinchao Automatization Component Co., Ltd. (XCPC) | 2026-12-14 | 0 | partial | xcpc.com | own site found; tube page lists DNC 32-125, SI 32-200, DNT 32-100, ADN 12-63, ADVU 20-80, SDA/CQ2 12-100 bores with photos; no profile dimensions, catalogue PDF page 110 the same | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions brief E1 |
 | 1688.com | 2026-12-15 | 0 | done | 1688.com | no new page read this round | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | 3D Printing Canada | 2026-12-15 | 0 | done | 3dprintingcanada.com | no new page read this round | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | AIN TEC Industrial Co., Ltd. | 2026-12-15 | 0 | done | aime24.smallworldlabs.com, panjiva.com | Snippets: aluminium/steel precision tubing, IATF 16949, est. 1983, made in Taiwan, Thailand plant starting; exhibits 'Aluminum Tubes' at automation shows. | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
@@ -257,6 +258,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | get-it-made.co.uk | get-it-made.co.uk: ENOTFOUND 2026-12-13 | 2026-12-13 | 1 |
 | globalsources.com | HTTP 403 via curl 2026-12-13, not retried | 2026-12-13 | 1 |
 | hts-alu.com | HTTP 520 (Cloudflare 'error code: 520', origin error) on two plain curl GETs 2026-12-14; not a refusal, not retried another way; HTS section | 2026-12-14 | 1 |
+| made-in-china.com | made-in-china.com (xcpcpneumatic, eastaihydraulic storefronts): refuses us (brief); not fetched | 2026-12-15 | 1 |
 | mecafluid.eu | HTTP 403 to curl | 2026-12-13 | 1 |
 | metals4u.co.uk | HTTP 403 via curl 2026-12-13; site refusal, not retried | 2026-12-13 | 1 |
 | metalsdepot.com | HTTP 403 Cloudflare 'Just a moment' challenge via curl 2026-12-13; site refusal, not retried | 2026-12-13 | 1 |
@@ -265,13 +267,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | onlinemetals.com | HTTP 403 Cloudflare challenge via curl 2026-12-13; site refusal, not retried | 2026-12-13 | 1 |
 | paletti.de | paletti.de / paletti.com: timeout / cert error (from master, not retried) | 2026-12-15 | 1 |
 | parker.com | HTTP 403 to curl | 2026-12-13 | 1 |
-| pdf.directindustry.com | HTTP 403 to curl | 2026-12-13 | 2 |
+| pdf.directindustry.com | HTTP 403 to curl | 2026-12-13, 2026-12-15 | 3 |
 | session network (since allowed) | session network (since allowed): www.mcmaster.com, www.metalsdepot.com, www.directindustry.com, us.misumi-ec.com, www.onlinemetals.com, drp. | 2026-12-13 | 1 |
 | shop.inometa.de | shop.inometa.de: prices only after configuring and logging in (Login / Register), not tried | 2026-12-15 | 1 |
 | starrapid.com | starrapid.com: cert error (master); used search snippet only | 2026-12-15 | 1 |
 | stuermer-machines.com | 404 (search hit, page gone) | 2026-12-13 | 1 |
 | szgylc.com | www.szgylc.com: no connection (HTTP 000), not retried | 2026-12-15 | 1 |
 | tnutz.com | tnutz.com: bot check (master, not retried) | 2026-12-15 | 1 |
+| tradekey.com | LOGIN: TradeKey masks the listing's dimension table (letters A, B, E, d) for non-members (from the 2026-12-14 drawings drop; not re-fetched) | 2026-12-15 | 1 |
 | uk.rs-online.com | HTTP 403 via curl 2026-12-13; site refusal, not retried | 2026-12-13 | 1 |
 | us.misumi-ec.com | HTTP 403 Akamai Access Denied via curl 2026-12-13; site refusal, not retried | 2026-12-13 | 1 |
 | xcpc.com.cn | no connection (HTTP 000) 2026-12-14; guessed hosts, not a site refusal | 2026-12-14 | 1 |
@@ -317,6 +320,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions collector round 2 · claude_n_fill-envelope_20261215b**: 3 pages, 0 new records, saturated no. Omar PNM90100 (ear 16 vs INOMETA ID57 15: no reference), Fangyuan ADVU d40 (garbled row), Technomatic (no envelope) left at L0
   Queries (2): omar PNM8063/8080/80100/80125 · fangyuan A12 6430 stripe
+
+### fill-l0 (searched)
+
+- **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions brief E1 · claude_n_fill-l0_20261215**: 19 pages, 23 new records, saturated no. Worklist 21: filled 10 (Sinogar 4, Omar 1, Fangyuan 1 + Technomatic picture only x7, still L0). Not fillable: Sinogar DNC/CQ2B/SI (no table on their pages; the CQ2B page shows the 6430/6431 tables), XCPC x3 (own site gives bore lists only), Technomatic x7 (envelope not published; 'phi32X36' is bore x round OD), TradeKey (login-masked), East Ai (no geometry anywhere reachable).
+  Queries (6): sinogar description pictures · xcpc own site · east ai own site · omar PNM90100 calibrated read · fangyuan ADVU d40 re-read · technomatic section picture
 
 ### fixes (searched)
 
