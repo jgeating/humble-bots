@@ -24,6 +24,7 @@ Page: [`index.html`](index.html): collapsible filter pane with preset views by r
 | `seed_from_libraries.py` | writes the `libraries` drop from vendors already in the actuator, arm and extrusion libraries |
 | `aliases.json` | names that are one company (judgement calls, listed so they can be reverted) |
 | `relevance.json` | how vendors are ranked for the owner (focus areas, category weights, home country, penalties). The builder writes `score`, `cat_score` and `why` on every vendor; the page sorts by them and hides anything under 40 by default |
+| `SCORING.md`, `audience.py`, `check_audience.py` | how robot suppliers are ranked for research-grade hardware (owner 2026-12-16): the audience call, the research score, and the polite page check that feeds them |
 | `owner_review.json` | the owner's verdicts (reseller-not-maker, role, status, note), applied last by the builder |
 | `export_extrusions.py` | hands the extrusion vendors to the extrusions library: `../extrusions/VENDORS.md` and `vendors.json`, sorted into sweep tiers |
 | `STAGE2_PLAN.md` | the stage-2 plan for the other categories |

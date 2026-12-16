@@ -68,3 +68,17 @@ Stage-2 drops name vendors by `id`; library records will cite the same id.
 
 A profile's `sells_own` / `resells` add or remove the `maker` / `distributor` roles; the owner's verdicts are applied
 after every drop, collector, profile and sweep, and win.
+
+## Audience and research score (added 2026-12-16, [SCORING.md](SCORING.md))
+
+| Field | Meaning |
+|---|---|
+| `audience` | `research_industrial`, `mixed`, `hobby_maker`, `education_competition`, or null (no evidence) |
+| `audience_basis` | `by` (`owner`, `known`, `page`, `record`), `note` (the terms or fact behind it), `page`, `accessed`, `drop` |
+| `research` | research-grade signals seen on the vendor's own pages or known publicly: `ros`, `sdk`, `sim_model`, `academic`, `cad`, `datasheet`, each with its snippet or basis; null when none |
+| `research_score`, `research_why` | 0..100 ranking for robot suppliers (vendors with a robot-part category), with every point's reason; null otherwise |
+
+Drops: space `audience` (from `check_audience.py`: per vendor `status`, `pages`, `terms`, `hits`) and space
+`audience-known` (per vendor `audience`, `basis`, `page`, optional `roles` where no drop named one, optional
+`signals`). Both keep their entries under `"audience"`, not `"vendors"`, so they never create or merge vendors.
+The owner may set `"audience"` in `owner_review.json`; it wins.
