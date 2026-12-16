@@ -14,8 +14,10 @@ import { mountApp, snapshot } from './dist/cadview.js';
 const post = (k, body) => fetch('/out/' + encodeURIComponent(k), { method: 'POST', body });
 try {
   const job = await (await fetch('/job.json')).json();
-  const app = mountApp(document.getElementById('cadview'), { ui: 'none' });
+  const app = mountApp(document.getElementById('cadview'), { ui: 'none', edges: false });   // snapshots ink from the image: no edge lines needed
+  const t0 = performance.now();
   await app.open(job.src);
+  const loadMs = Math.round(performance.now() - t0);
   const v = app.viewer;
   if (!v.model) throw new Error('the model did not load');
   const info = {};
@@ -26,6 +28,7 @@ try {
     if (s.ids) await post(w.name + '.ids', s.ids);
     info[w.name] = { width: s.width, height: s.height, timing: s.timing };
   }
+  info._load_ms = loadMs;
   await post('info.json', JSON.stringify(info));
   await post('done', 'ok');
 } catch (e) { await post('done', 'error: ' + (e && e.message || e)); }

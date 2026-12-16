@@ -128,8 +128,10 @@ export async function snapshot(v, o = {}) {
   despeckle(idAt, W, H);
   const line = new Uint8Array(N);
   const edge = (i, j) => idAt[i] !== idAt[j] || (idAt[i] && (nx[i] * nx[j] + ny[i] * ny[j] + nz[i] * nz[j]) < crease);
-  // depth steps: distance along the view in model units, a step marked on its near side when the second
-  // difference of the distance is over a few pixels' worth (smooth slopes, even steep ones, change gradually)
+  // depth steps: distance along the view in model units. A step is a spike in the pixel-to-pixel change of distance:
+  // the change across the pair differs by more than about a pixel's worth from the changes on either side of it, so
+  // a facet kink on a curved face (the slope changes and stays) or a steep smooth face is not inked. The nearer
+  // pixel of the pair takes the ink, as a silhouette does.
   let dist = null, stepAt = 0;
   if (dep) {
     dist = new Float32Array(N); const n = cam.near, f = cam.far, orthoCam = cam.isOrthographicCamera;
@@ -137,19 +139,20 @@ export async function snapshot(v, o = {}) {
       const z = 1 - dep[((H - 1 - y) * W + x) * 4];            // depth buffer value, 0 near to 1 far
       dist[y * W + x] = orthoCam ? n + z * (f - n) : n * f / (f - z * (f - n));
     }
-    stepAt = orthoCam ? 4 * (cam.top - cam.bottom) / H : 4 * 2 * Math.tan(cam.fov * Math.PI / 360) / H;   // perspective: times the distance
+    stepAt = (o.stepPx ?? 1) * (orthoCam ? (cam.top - cam.bottom) / H : 2 * Math.tan(cam.fov * Math.PI / 360) / H);   // perspective: times the distance
   }
-  const step = (i, a, b) => {
-    if (!dist || !idAt[i] || !idAt[a] || !idAt[b]) return false;
-    const z = dist[i], t = cam.isOrthographicCamera ? stepAt : stepAt * z;
-    return Math.abs(dist[a] - 2 * z + dist[b]) > t && z <= Math.min(dist[a], dist[b]);
+  const step = (h, i, j, k) => {          // pixels h, i, j, k in a row; the step is between i and j
+    if (!dist || !idAt[h] || !idAt[i] || !idAt[j] || !idAt[k]) return;
+    const t = cam.isOrthographicCamera ? stepAt : stepAt * dist[i];
+    const d0 = dist[i] - dist[h], d1 = dist[j] - dist[i], d2 = dist[k] - dist[j];
+    if (Math.abs(d1) > t && Math.abs(d1 - d0) > t && Math.abs(d1 - d2) > t) line[d1 > 0 ? i : j] = 1;
   };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x;
     if (x + 1 < W && edge(i, i + 1)) line[i] = 1;
     if (y + 1 < H && edge(i, i + W)) line[i] = 1;
-    if (x > 0 && x + 1 < W && step(i, i - 1, i + 1)) line[i] = 1;
-    if (y > 0 && y + 1 < H && step(i, i - W, i + W)) line[i] = 1;
+    if (x > 0 && x + 2 < W) step(i - 1, i, i + 1, i + 2);
+    if (y > 0 && y + 2 < H) step(i - W, i, i + W, i + 2 * W);
   }
   const cover = widen(line, W, H, ink);
   const hatch = o.hatch ?? style !== 'shaded', gap = Math.max(5, 7 * scale), hw = Math.max(0.6, 0.45 * scale);

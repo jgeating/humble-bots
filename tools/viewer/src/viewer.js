@@ -41,13 +41,16 @@ export function shaded(P, I) {
 
 function lines(arr) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(arr, 3)); return g; }
 
+const EMPTY = new THREE.BufferGeometry();
+
 function geometries(model) {
   if (model._g) return model._g;
   return (model._g = model.meshes.map((m) => {
-    let edges;
-    if (m.edges) edges = lines(m.edges);
-    else { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3)); flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); edges = new THREE.EdgesGeometry(flat, 30); }
-    return { geom: shaded(m.pos, m.idx), edges, soft: m.soft ? lines(m.soft) : null };
+    // mesh creases (when the file has no CAD edges) are found only when edges are first shown: slow on big meshes
+    let edges = m.edges ? lines(m.edges) : null;
+    const edgesOf = () => edges || (edges = (() => { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+      flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); return new THREE.EdgesGeometry(flat, 30); })());
+    return { geom: shaded(m.pos, m.idx), edgesOf, soft: m.soft ? lines(m.soft) : null };
   }));
 }
 
@@ -236,7 +239,7 @@ export function createViewer(host, opts = {}) {
       }
       const pm = S.photo ? photoMat(p) : null, use = pm || sm;
       const mesh = new THREE.Mesh(g.geom, use); mesh.renderOrder = p.a < 1 ? 2 : 0; mesh.castShadow = mesh.receiveShadow = S.photo && p.a >= 1;
-      const line = new THREE.LineSegments(g.edges, edgeMat), soft = g.soft ? new THREE.LineSegments(g.soft, softMat) : null;
+      const line = new THREE.LineSegments(EMPTY, edgeMat), soft = g.soft ? new THREE.LineSegments(g.soft, softMat) : null;
       const sb = new THREE.Mesh(g.geom, stBack), sf = new THREE.Mesh(g.geom, stFront), ko = (p.t ? k + m.parts.length : k) * 3;   // t: filled after the rest (a tapped part's teeth over a plain screw)
       sb.renderOrder = ko + 1; sf.renderOrder = ko + 2;
       const capSrgb = new THREE.Color(p.c).multiplyScalar(0.92);
@@ -248,7 +251,7 @@ export function createViewer(host, opts = {}) {
       inner.add(mesh, line, sb, sf); if (soft) inner.add(soft); holder.add(inner); root.add(holder); capRoot.add(cap);
       let lo = new V3(Infinity, Infinity, Infinity), hi = new V3(-Infinity, -Infinity, -Infinity);
       for (let j = 0; j < world.length; j += 3) { lo.min(new V3(world[j], world[j + 1], world[j + 2])); hi.max(new V3(world[j], world[j + 1], world[j + 2])); }
-      items.push({ k, p, holder, mesh, line, soft, sb, sf, cap, capMat, capSrgb, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx,
+      items.push({ k, p, g, holder, mesh, line, soft, sb, sf, cap, capMat, capSrgb, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx,
         center: lo.clone().add(hi).multiplyScalar(0.5), lo, hi, off: new V3(),
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
@@ -268,7 +271,7 @@ export function createViewer(host, opts = {}) {
     const cutting = S.axis !== 'off';
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.position.copy(it.off); it.holder.visible = it.on;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.soft) it.soft.visible = it.line.visible;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible;
       it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on;
     }
     const shown = new Map(items.map((it) => [it.p.n, it.on]));
