@@ -74,7 +74,10 @@ button { font:inherit; color:inherit; background:var(--soft); border:1px solid v
 /* the strip keeps one height whatever the cards say, so the chart above it never jumps when a filter changes */
 #strip .sh { flex-wrap:nowrap; white-space:nowrap; overflow:hidden; min-height:22px } #strip .sh > span:last-child { overflow:hidden; text-overflow:ellipsis }
 #strip .sl { min-height:226px } #strip .sc { height:218px; overflow:hidden; box-sizing:border-box }
-#strip .sc > b, #strip .sc > span:not(.ckl) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; flex:none }
+#strip .sc > * { flex:none } #strip .sc img, #strip .sc svg, #strip .sc .ph { height:62px !important }
+#strip .sc > b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; flex:0 1 auto; min-height:0 }
+#strip .sc > span:not(.ckl):not(.n) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; flex:0 1 auto; min-height:0 }
+#strip .sc > .n { margin-top:auto }
 #strip .sc.unck { box-shadow: inset 0 3px 0 #d61f2c } #strip .sc .ckl { color:#d61f2c; font-size:10.5px } /* unchecked: marked on the card, not on the chart */
 #sidec td a, #gdlg td a { overflow-wrap:anywhere }
 .doubts { margin:4px 0; padding-left:18px } .doubts li { margin:3px 0 }

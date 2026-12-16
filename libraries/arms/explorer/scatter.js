@@ -233,6 +233,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
     <div class="sl">${S.strow.slice(0, Math.max(S.stn, S.strow.indexOf(S.sel) + 20)).map((x, i) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
+  el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
   const sl = el.querySelector(".sl"); sl.scrollLeft = keep; // cards render in pages: more as the strip scrolls to its end
   sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); } };
   el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; strip(); }));
