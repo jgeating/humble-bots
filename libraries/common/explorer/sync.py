@@ -10,7 +10,7 @@ import filecmp, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH = os.path.dirname(os.path.dirname(HERE))
-SCATTER = ("scatter.js", "scatter.css", "mobile.css", "mobile.js")
+SCATTER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js")
 
 
 def targets():
