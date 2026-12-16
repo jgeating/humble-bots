@@ -65,6 +65,34 @@ def merge_dup(base, new):
             base.setdefault("field_src", {})["pq_curve"] = src + off
 
 
+FORMS = ("Square axial", "Round axial", "Rectangular axial", "Counter-rotating axial", "Blower", "Mixed-flow",
+         "Impeller only", "Crossflow", "Other")   # explorer filter, first order; SCHEMA.md `form_factor`
+
+
+def form_factor(r):
+    """(form, basis): the shape a designer picks first. basis "stated" = the maker's words (name, family or the
+    drop's note of them), "frame" = from the frame's two sides, "assumed" = the usual shape of the kind."""
+    t = " ".join(str(r.get(k) or "") for k in ("name", "family", "notes")).lower()
+    s, h, cat = r.get("size_mm"), r.get("size_h_mm"), r.get("category")
+    if re.search(r"counter[- ]?rotat|contra[- ]?rotat|dual[- ]rotor|double[- ]rotor", t):
+        return "Counter-rotating axial", "stated"
+    if re.search(r"mixed[- ]flow|diagonal", t):
+        return "Mixed-flow", "stated"
+    if re.search(r"motori[sz]ed impeller|frameless|without (frame|housing)", t):
+        return "Impeller only", "stated"
+    if cat == "crossflow":
+        return "Crossflow", "stated"
+    if cat == "blower":
+        return "Blower", "stated"
+    if cat != "axial":
+        return "Other", "stated"
+    if re.search(r"round (frame|housing)|circular (frame|housing)", t):
+        return "Round axial", "stated"
+    if s and h and abs(s - h) > 1:   # 172 x 150-162 and 220 x 200 are round frames with two flats
+        return ("Round axial", "frame") if max(s, h) in (172, 220, 225, 254, 280) else ("Rectangular axial", "frame")
+    return "Square axial", ("stated" if re.search(r"square (frame|housing)", t) else "assumed")
+
+
 def derive(r):
     """Figures of merit for the charts (never entered by a drop)."""
     d = {}
@@ -84,6 +112,7 @@ def derive(r):
     if r.get("price_usd") and r.get("airflow_max_m3h"):
         d["usd_per_m3h"] = round(r["price_usd"] / r["airflow_max_m3h"], 3)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS)
+    r["form_factor"], r["form_basis"] = form_factor(r)
     return d
 
 

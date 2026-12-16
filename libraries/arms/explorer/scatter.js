@@ -1,7 +1,8 @@
 // Shared scatter explorer for the humble-bots benchmark libraries (arms, extrusions; any new library). Dumb viewer: every number
 // comes from the library's built JSON; nothing is computed here except axis scaling. A library page defines
 // window.CFG = {data, rows, stamp(meta), fields: {key: [label, unit, get]}, presets: [[name, x, y, logx, logy]],
-// group: {get, label, colors: {value: css}}, colorBy: [more groups the colour can switch to], hollow(r),
+// group: {get, label, colors: {value: css}, order: [values, best first]}, colorBy: [more groups the colour can switch to],
+// facet: {label, get} (a first-order filter shown above the rest, independent of the colour), hollow(r),
 // shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], sources(meta),
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
@@ -9,7 +10,7 @@
 // loads this file. Retina canvas, value under the cursor, click to pin a record, tabs: chart / table / sources.
 // Phones: a tap snaps to the nearest point (28 px) and pins it; pair with mobile.css + mobile.js for the layout.
 "use strict";
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120 };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, foff: new Set() };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
@@ -104,30 +105,33 @@ function route() {
 }
 function visible() {
   const q = S.q.toLowerCase();
-  return S.rows.filter((r) => !S.off.has(gv(r)) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
+  return S.rows.filter((r) => !S.off.has(gv(r)) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
-const _OPEN = _UI.open || (_UI.open = { view: 1, axes: 1, buy: 1, colour: 1, group: 1, checked: 1 });
-const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
+const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, axes: 1, buy: 1, colour: 1, group: 1, checked: 1 });
+const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${(_OPEN[k] ?? 1) ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
 const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${n ?? ""}</span></button>`).join("")}</div>`;
 function rail() {
   const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.cnt[k]})</option>`).join("");
   if (!S.cnt) { S.cnt = {}; for (const k of Object.keys(CFG.fields)) S.cnt[k] = S.rows.filter((r) => val(r, k) != null).length; }
-  const cnt = {}; S.rows.forEach((r) => (cnt[gv(r)] = (cnt[gv(r)] || 0) + 1)); const groups = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+  const cnt = {}; S.rows.forEach((r) => (cnt[gv(r)] = (cnt[gv(r)] || 0) + 1)); const ord = G().order || [], groups = Object.keys(cnt).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99) || cnt[b] - cnt[a]);
+  let facet = ""; if (CFG.facet) { const fc = {}; S.rows.forEach((r) => { const k = String(CFG.facet.get(r) ?? "unknown"); fc[k] = (fc[k] || 0) + 1; });
+    const fo = CFG.facet.order || [], fk = Object.keys(fc).sort((a, b) => (fo.indexOf(a) + 1 || 99) - (fo.indexOf(b) + 1 || 99) || fc[b] - fc[a]);
+    facet = _sec("facet", CFG.facet.label, `<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}"${S.foff.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${fc[g]}</span></label>`).join("")}</div>`, S.foff.size ? `${fk.length - S.foff.size} of ${fk.length}` : ""); }
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
-  const active = !!(S.q || S.off.size || S.rt || S.ck || S.fam);
+  const active = !!(S.q || S.off.size || S.foff.size || S.rt || S.ck || S.fam);
   let buy = "";
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
   $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search maker or model" value="${esc(S.q)}"></div>
-    ${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
+    ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
     ${buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
     ${_sec("group", G().label, `<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${cnt[g]}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
-    ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]) + `<label class="ck"><input type="checkbox" id="mark"${_UI.nomark ? "" : " checked"}><span>Small red dot on unchecked points</span><span></span></label>`, S.ck ? "1" : "") : ""}
+    ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
-    <p class="legend">${CFG.legend || ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden.</span>` : ""}</p>`;
+    <p class="legend">${CFG.legend || ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
   const R = $("rail"), redo = () => { rail(); draw(); };
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
@@ -138,8 +142,8 @@ function rail() {
   R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
   R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off.clear(); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
-  $("mark") && ($("mark").onchange = (e) => { _UI.nomark = !e.target.checked; _saveUI(); draw(); });
-  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
+  R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
+  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off.clear(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
@@ -181,7 +185,6 @@ function draw() {
     else g.arc(p.x, p.y, z, 0, 7);
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
-    if (p.r.checked === false && !_UI.nomark) { g.beginPath(); g.arc(p.x + z * 0.75, p.y - z * 0.75, 1.3, 0, 7); g.globalAlpha = 0.75; g.fillStyle = "#d61f2c"; g.fill(); g.globalAlpha = 1; }
   }
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
@@ -206,7 +209,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   el.innerHTML = `<div class="sh"><b>${fams ? by.size + " families" : rs.length + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
     <div class="sl">${S.strow.slice(0, Math.max(S.stn, S.strow.indexOf(S.sel) + 20)).map((x, i) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
-      : `<button class="sc${x === S.sel ? " on" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}</button>`).join("")}</div>`;
+      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   const sl = el.querySelector(".sl"); sl.scrollLeft = keep; // cards render in pages: more as the strip scrolls to its end
   sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); } };
   el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; strip(); }));

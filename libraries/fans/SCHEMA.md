@@ -47,6 +47,7 @@ Out: AC mains fans over 250 mm, ventilation and HVAC units, PC fans with RGB-onl
 |---|---|
 | Who | `vendor` (who sells it), `maker` (who makes it, when the seller is not the maker), `vendor_id` (id in `../vendors/data/vendors.json`), `seller_role` (`maker` / `reseller`) |
 | Kind | `category`: `axial`, `blower`, `crossflow`, `other` |
+| Form factor | `form_factor` (derived at build): Square / Round / Rectangular / Counter-rotating axial, Blower, Mixed-flow, Impeller only, Crossflow, Other; `form_basis` says how: `stated` (maker's words), `frame` (the two frame sides; 172 x 150 is round with flats), `assumed` (axial with no word: square) |
 | Frame | `size_mm` (square side; blower: housing width), `size_h_mm` (blower housing height), `depth_mm` |
 | Electrical | `voltage_V` (rated), `voltage_min_V`, `voltage_max_V`, `current_A`, `power_W`, `control` (`2-wire`, `pwm`, `analog`), `connector` |
 | Air | `airflow_max_m3h` (free air), `pressure_max_Pa` (shut-off static), `speed_rpm`, `pq_curve` |
