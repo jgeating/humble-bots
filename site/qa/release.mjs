@@ -173,7 +173,7 @@ const pic = (n, f) => { try { return createHash('sha1').update(readFileSync(join
 const name = (p) => p.replace(/\W+/g, '_');
 const frameOf = (p) => { const m = readFileSync(join(distA, p, 'index.html'), 'utf8').match(/<iframe[^>]*\bsrc="([^"]+)"/); return m && decodeURIComponent(new URL(m[1], 'http://x' + p).pathname).replace(/[^/]*$/, '').slice(1); };
 const seen = changed.filter((f) => !f.endsWith('.md')); // each file belongs to the page whose address or frame it sits in; the rest is shared by all pages
-const owners = (f) => [...pA].filter((p) => f === p.slice(1) + 'index.html' || (frameOf(p) && f.startsWith(frameOf(p))));
+const owners = (f) => [...pA].filter((p) => f === p.slice(1) + 'index.html' || (p.split('/').length > 3 && f.startsWith(p.slice(1))) /* its own folder, e.g. libraries/fans/data/ */ || (frameOf(p) && f.startsWith(frameOf(p))));
 const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop', 'phone', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
 const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].filter(differs) : [])])].sort();
 const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'phone', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
