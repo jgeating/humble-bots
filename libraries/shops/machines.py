@@ -195,6 +195,8 @@ def kind_of(mk, model, stated, rawtype, ptype, rule_only=False):
                 k = change[k]
     if k in ('vmc', 'hmc', 'drill_tap') and re.search(r'\b5[- ]?ax|five[- ]?ax', text, re.I) and not re.search(r'4th', text, re.I):
         k = 'mill_5ax'
+    if k == 'mill_5ax' and not mk and re.search(r'\b[34][- ]?ax|\b[34](?:th)?[- ]?(?:and|or|&|/|to)\s*5', text, re.I):
+        k = 'vmc'   # "4-axis and 5-axis" with no split: the lower count (owner review 2026-12-16)
     if k == 'grinder_other' and mk in SURFACE_MAKERS and not re.search(r'jig|tool|cutter|cylind|\bod\b|\bid\b|centerless', text, re.I):
         k = 'grinder_surface'
     if k == 'inspection_other' and mk in ('Brown & Sharpe', 'Hexagon', 'Zeiss', 'Mitutoyo', 'Wenzel', 'FARO'):
