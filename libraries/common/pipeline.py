@@ -198,8 +198,10 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
     for rs in (rows, explorer_rows or []):   # flags in plain words for readers (common/flag_text.py)
         for r in rs:
             r["doubts"] = flag_text.doubts(r.get("flags"))
+            if r.get("notes") and not r.get("work_notes"):   # working notes out of what readers see
+                r["notes"], r["work_notes"] = flag_text.reader_notes(r["notes"])
     if detail and "flags" in detail:
-        detail = tuple(detail) + ("doubts",)
+        detail = tuple(detail) + ("doubts", "work_notes")
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)
