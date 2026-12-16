@@ -280,7 +280,7 @@ function table(rs) {
   tb.innerHTML = `<thead><tr>${cols.map((k) => `<th data-k="${k}"${isNumCol(k) ? ' class="n"' : ""}>${label(k)}${S.sort && S.sort[0] === k ? (S.sort[1] > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>${rowsHTML(0, S.tbl.n)}</tbody>`;
   pane.scrollTop = keep;
   tb.onclick = (e) => { const th = e.target.closest("th"), tr = e.target.closest("tbody tr");
-    if (th) { const k = th.dataset.k; if (!k || k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
+    if (th) { const k = th.dataset.k; if (k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
     if (tr && tr.dataset.id) select(T().data().find((r) => r.id === tr.dataset.id)); };
   pane.onscroll = moreRows; moreRows();
   fitTable(tb, pane, { drop: TDROP.map((k) => cols.indexOf(k)).filter((i) => i >= 0), keep: (i) => S.sort && S.sort[0] === cols[i] });

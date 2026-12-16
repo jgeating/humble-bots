@@ -71,21 +71,21 @@
   }, true);
 })();
 
-// ---------- tables: as many columns as fit, least useful dropped first; a "+N" button in the header shows them all ----------
-// fitTable(table, box, { drop: [column numbers, first to go first], keep: (n) => never drop }). Runs again when the box changes width.
+// ---------- tables: as many columns as fit, least useful dropped first; a button above the table shows them all ----------
+// fitTable(table, box, { drop: [column numbers, first to go first], keep: (n) => never drop, text: a line beside the button }).
+// Runs again when the box changes width.
 window.fitTable = (t, box, o) => {
   if (!t.tHead) return;
-  if (o) { t._fit = { ...o, all: t._fit ? t._fit.all : false }; } else o = t._fit;
-  o = t._fit; const head = t.tHead.rows[0], old = head.querySelector(".morec"); if (old) old.remove();
+  if (o) t._fit = { ...o, all: t._fit ? t._fit.all : false };
+  o = t._fit; let bar = t.previousElementSibling; if (!bar || !bar.classList.contains("colbar")) { bar = document.createElement("div"); bar.className = "colbar"; t.before(bar); }
   const st = document.getElementById(t.id + "-fit") || document.head.appendChild(Object.assign(document.createElement("style"), { id: t.id + "-fit" }));
-  st.textContent = ""; t.classList.add("fitting"); const w = [...head.cells].map((c) => c.offsetWidth); t.classList.remove("fitting");
-  const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let sum = w.reduce((a, b) => a + b, 0); const out = [], small = room < 480, BTN = small ? 48 : 114;
-  if (sum > room) {
-    if (!o.all) { for (const i of o.drop) { if (sum <= room - BTN) break; if (!o.keep || !o.keep(i)) { sum -= w[i]; out.push(i); } } }
-    if (o.all || out.length) {
-      const th = document.createElement("th"); th.className = "morec"; th.innerHTML = `<button type="button" title="${o.all ? "Show the columns that fit" : "Show all columns"}">${o.all ? (small ? "Fewer" : "Fewer columns") : "+" + out.length + (small ? "" : out.length > 1 ? " columns" : " column")}</button>`;
-      th.firstChild.onclick = (e) => { e.stopPropagation(); t._fit.all = !t._fit.all; fitTable(t, box); if (!t._fit.all) box.scrollLeft = 0; }; head.appendChild(th); }
-  }
+  st.textContent = ""; t.classList.remove("allcols"); t.classList.add("fitting"); const w = [...t.tHead.rows[0].cells].map((c) => c.offsetWidth); t.classList.remove("fitting");
+  const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let sum = w.reduce((a, b) => a + b, 0); const out = [], wide = sum > room;
+  if (wide && !o.all) for (const i of o.drop) { if (sum <= room) break; if (!o.keep || !o.keep(i)) { sum -= w[i]; out.push(i); } }
+  if (wide && o.all) t.classList.add("allcols");
   if (out.length) st.textContent = out.map((i) => `#${t.id} tr>:nth-child(${i + 1})`).join(",") + "{display:none}";
+  bar.style.width = room + "px"; bar.hidden = !wide && !o.text;
+  bar.innerHTML = `<span>${o.text || ""}</span>${wide ? `<button type="button">${o.all ? "Fewer columns" : `+${out.length} column${out.length > 1 ? "s" : ""}`}</button>` : ""}`;
+  if (wide) bar.querySelector("button").onclick = () => { t._fit.all = !t._fit.all; box.scrollLeft = 0; fitTable(t, box); };
   if (!box._fitw) { box._fitw = box.clientWidth; new ResizeObserver(() => { const x = box.clientWidth, n = box.querySelector("table"); if (x && x !== box._fitw) { box._fitw = x; if (n && n._fit) fitTable(n, box); } }).observe(box); }
 };
