@@ -44,7 +44,7 @@ def maker(s):
 # (maker or None, regex on 'model stated type', kind); first match wins, so specific before general
 RULES = [
     (None, r'tumbl|vibratory|portaburr|electropolish', 'finishing'),
-    (None, r'drill press|iron ?worker|^punch press', 'press'), ('CoastOne', r'', 'press_brake'), ('Salvagnini', r'^p\d', 'other'),
+    (None, r'drill press|iron ?worker|^punch press', 'press'), ('CoastOne', r'', 'press_brake'), (None, r'(manual|mechanical).*press brake', 'press'), ('Di-Acro', r'brake', 'press'), ('Salvagnini', r'^p\d', 'other'),
     ('Milwaukee|Cincinnati', r'^(#\d )?horizontal', 'knee_mill'), ('DeVlieg', r'', 'other'), ('Soraluce', r'', 'large_mill'),
     ('Extrude Hone', r'', 'finishing'), ('GF AgieCharmilles', r'^drill', 'edm_drill'), ('Mitsubishi', r'^3015', 'laser_cutter'),
     ('Baileigh', r'roller', 'other'), ('Herr-Voss|OR Laser', r'', 'other'), ('KOMA Precision', r'^rt-', 'accessory'),
@@ -53,7 +53,7 @@ RULES = [
     ('JET|Acer', r'^1760', 'manual_lathe'), (None, r'^lathes$|^cnc, engine', 'lathe'), ('Newall', r'', 'knee_mill'),
     ('Whitney', r'punch', 'press'), (None, r'tool ?(&|and) ?cutter grind|universal ?& ?tool grind', 'grinder_other'),
     ('Doosan', r'^svm', 'vmc'), ('Okuma', r'^560 mill', 'vmc'), (None, r'^vertical mills \(many', 'vmc'),
-    ('Mazak', r'nexus.*bar feed', 'lathe'), ('Haas', r'^tr-?\d', 'accessory'),   # TR: a trunnion table
+    ('Mazak', r'nexus.*bar feed', 'lathe'), ('Haas', r'^trt?-?\d', 'accessory'), ('Toshiba', r'boring', 'large_mill'),   # TR: a trunnion table
     ('Universal Robots', r'weld', 'weld_robot'), ('Universal Robots', r'', 'accessory'),
     (None, r'spot weld|\bkva\b', 'welder'), (None, r'pad print', 'other'),
     (None, r'swiss|sliding head|escomatic', 'swiss'),
@@ -282,7 +282,7 @@ PRICE_TABLE = [{k: r.get(k) for k in ('maker', 'model_re', 'kind', 'low', 'high'
 NOPRICE = {'accessory'}
 # what the page shows for a machine without a list price: the kind's range, only when the kind has a source whose
 # machines are in the state the range is for ('state' in prices.json: new or used; no state = no price shown)
-TYPE_PRICES = {r['kind']: {'low': r['low'], 'high': r['high'], 'state': r['state'], 'src': r['src']}
+TYPE_PRICES = {r['kind']: {'low': r['low'], 'high': r['high'], 'state': r['state'], 'src': r['src'], 'n': r.get('n')}
                for r in PRICES if not r['maker'] and r.get('state') and r.get('src')}
 
 
