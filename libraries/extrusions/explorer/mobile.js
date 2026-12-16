@@ -124,11 +124,13 @@ window.photosHTML = (r, base) => {
   const go = (d) => { n = (n + d + L.length) % L.length; show(); };
   const make = () => { box = document.body.appendChild(Object.assign(document.createElement("dialog"), { id: "phbox", className: "phbox" }));
     box.setAttribute("aria-label", "Photo");
-    box.innerHTML = `<button type="button" class="phx" aria-label="Close">✕</button><button type="button" class="phnav php" aria-label="Previous photo">‹</button><img alt=""><button type="button" class="phnav phn" aria-label="Next photo">›</button><div class="phcap"></div>`;
+    box.innerHTML = `<button type="button" class="phx" aria-label="Close">✕</button><button type="button" class="phnav php" aria-label="Previous photo">‹</button><img alt="" draggable="false"><button type="button" class="phnav phn" aria-label="Next photo">›</button><div class="phcap"></div>`;
     box.querySelector(".phx").onclick = () => box.close(); box.querySelector(".php").onclick = () => go(-1); box.querySelector(".phn").onclick = () => go(1);
-    box.addEventListener("click", (ev) => { if (ev.target === box) box.close(); });
+    let down = null; box.addEventListener("pointerdown", (ev) => (down = ev.target)); // a drag that ends outside is not a click outside
+    box.addEventListener("click", (ev) => { if (ev.target === box && down === box) box.close(); });
     box.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") go(1); else if (ev.key === "ArrowLeft") go(-1); });
-    let x0 = null; box.addEventListener("pointerdown", (ev) => (x0 = ev.clientX)); box.addEventListener("pointerup", (ev) => { if (x0 != null && Math.abs(ev.clientX - x0) > 50 && L.length > 1) go(ev.clientX < x0 ? 1 : -1); x0 = null; }); };
+    let x0 = null; box.addEventListener("pointerdown", (ev) => (x0 = ev.clientX)); box.addEventListener("pointercancel", () => (x0 = null));
+    box.addEventListener("pointerup", (ev) => { if (x0 != null && Math.abs(ev.clientX - x0) > 50 && L.length > 1) { go(ev.clientX < x0 ? 1 : -1); down = null; } x0 = null; }); };
   document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest("[data-ph]"); if (!b) return;
     ev.preventDefault(); ev.stopPropagation(); L = (window._phs || {})[b.dataset.ph] || []; if (!L.length) return; n = +b.dataset.n || 0;
     if (!box) make(); show(); if (!box.open) box.showModal(); }, true);
