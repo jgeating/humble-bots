@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 
-from . import records as rec, levels
+from . import records as rec, levels, flag_text
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
 VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js")  # copied beside every library page; common/explorer/ is the truth
@@ -195,6 +195,11 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
             levels.stamp(lib, rs, os.path.join(lib_dir, "reviews"), th)
         meta["levels"] = {k: sum(r["level"] == k for r in rows) for k in (0, 1, 2)}
         meta["checked"] = sum(r["checked"] for r in rows)
+    for rs in (rows, explorer_rows or []):   # flags in plain words for readers (common/flag_text.py)
+        for r in rs:
+            r["doubts"] = flag_text.doubts(r.get("flags"))
+    if detail and "flags" in detail:
+        detail = tuple(detail) + ("doubts",)
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)
