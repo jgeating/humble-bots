@@ -246,6 +246,18 @@ Traps on the way:
   - One labelled compound per screw instance keeps the geometry shared (2.5 MB) and every name.
 - **The Reference manager ("update to latest / selective update") acts on the open tab only.** Version-bump each Part Studio that derives a publication.
 - **A Derive's version can be chosen directly:** Part Studio field › version-graph icon › pick the version. This works even when no "newer version" badge shows yet.
+- **A .zip upload is stored as a plain file, not translated**, with either import choice. Upload each STEP on its own.
+- **Re-exporting a vendor STEP through OCC roughly doubles its size** (5.2 → 11.4 MB, 9.1 → 12.3 MB), past the upload limit. To place a vendor part in new coordinates without that, rewrite the STEP text instead: transform every 3-D CARTESIAN_POINT and DIRECTION, but leave alone the axis placement listed in the SHAPE_REPRESENTATION, which readers apply as a location (moving it too places the part twice). Exact for 90° turns, and the file stays its original size.
+- **"Combine to a single Part Studio" with two files selected still made one Part Studio per file.** To see several imports together, make a new Part Studio and Derive each one with Placement "Base origin". The parts stay in their STEP coordinates.
+- **Swap an import under a Derive** by editing the Derive and picking the new Part Studio. Back out of the drilled-in part list with the "<" arrow first, or the search finds nothing.
+- **"f" (zoom to fit) fits the selection when something is selected**, for example right after confirming a feature. Press Escape and click empty space first.
+- **Clean, high-resolution views without an image export:**
+  - Hide the planes ("p") and the Origin (right-click › Hide).
+  - Turn on View in high quality (view-cube menu).
+  - Use the named views: shift+1 front, shift+4 right, shift+5 top, shift+7 iso.
+  - A browser region capture comes back at the display's native density (about 2.4 px per CSS px here), so tiles stitch into a sharp large image.
+  - Move the pointer off the canvas first: hover highlights parts.
+  - Each named view re-zooms to fit.
 
 ## Small detail features (2026-12-15, EYOU RP90L vendor match)
 
