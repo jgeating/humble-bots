@@ -113,8 +113,9 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 ## Pages on humblehustle.dev (owner, 2026-12-15)
 
 The site manager session owns how every page looks and navigates; this agent owns the data and says which
-views a page needs. Before pushing anything that changes a published page, run the publishing gate
-(`cd site && npm ci && npm run build && npm run qa -- --shots`) and read [`site/qa/RULES.md`](../site/qa/RULES.md).
+views a page needs. Pushing to main publishes nothing. To publish, at any time and without asking anyone:
+`cd site && npm run release -- pick <your commit>` (data goes live once the gate passes; a page change first
+needs a fresh reviewer, which the command sets up). Rules: [`site/qa/RULES.md`](../site/qa/RULES.md).
 No own navigation between pages, palette, typeface or font CDN in a library page. For a new view, control,
 page or name, message the site manager instead of building it into the page. Owner decisions:
 [`site/DECISIONS.md`](../site/DECISIONS.md).

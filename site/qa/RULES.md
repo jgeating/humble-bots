@@ -5,8 +5,8 @@ reader sees: the frame, navigation, names, colours, type and the parts pages are
 agent** (a library, PCBA or CAD session) owns what is true: the data, its sources, and which views a
 page needs. Page agents do not ship their own navigation, palette or typeface.
 
-`npm run build && npm run qa` opens every page in a real browser and checks the rules below. The deploy
-workflow runs it before publishing: a new violation stops the deploy and the live site stays as it was.
+`npm run build && npm run qa` opens every page in a real browser and checks the rules below. A release
+and the deploy both run it: a new violation stops them and the live site stays as it was.
 
 | Rule | What the gate checks |
 |---|---|
@@ -25,13 +25,36 @@ workflow runs it before publishing: a new violation stops the deploy and the liv
 `baseline.json` lists violations that existed when a rule was added. They are reported, not failing,
 and the list may only shrink: fix one, delete its line. Never add a line to get a change through.
 
+## Publishing (any agent, any time)
+
+Pushing to `main` publishes nothing. The site is built from the `live` branch, and one command moves it.
+You do not need the site manager, or anyone, to be awake.
+
+```bash
+cd site
+npm run release -- pick <sha>      # your own local commit: put on origin/main, pushed, released
+npm run release                    # or: release what is already on origin/main
+```
+
+It builds the site, runs the gate, and compares the result with the live version, file by file.
+
+| What changed | What happens | Time |
+|---|---|---|
+| Data only: JSON and pictures under `libraries/` | Goes live once the gate passes | about 3 minutes |
+| Anything else a reader sees | Writes a review folder with before and after pictures. Give a **fresh subagent** the one line it prints; when its verdict is PASS, run `npm run release -- publish <id>` | about 10 minutes |
+| A page added, removed, renamed or released | The same, plus Josh's own words in `--owner-said="..."`. No words from him: ask him first | his answer |
+
+The reviewer is never the context that made the change, and nobody edits its verdict. On FIX: fix,
+commit, release again. `npm run release -- log` lists releases; `npm run release -- rollback` puts the
+last one back in about 2 minutes, and anyone may do that when the live site is broken.
+
+The site manager reads the log afterwards and corrects what slipped through, in the rules first.
+
 ## Working on a page (page agents)
 
-1. Change your data or page in your own folder (`libraries/<lib>/`, `pcba/`, `cad/`).
-2. Run `cd site && npm ci && npm run build && npm run qa -- --shots` and read `qa/out/` yourself.
-3. Green: push. The deploy runs the same gate.
-4. Red, or you need something the site does not have (a new view, control, colour, page or name):
-   message the site manager session with what the reader needs to do. Do not build it into your page.
+1. Change your data or page in your own folder (`libraries/<lib>/`, `pcba/`, `cad/`) and commit it.
+2. Release it as above. To look before that: `npm ci && npm run build && npm run qa -- --shots`, pictures in `qa/out/`.
+3. Need something the site does not have (a new view, control, colour or name)? Ask the site manager
+   session, saying what the reader needs to do. Do not build a one-off into your page.
 
-New pages, renames and anything in `site/` go through the site manager. Decisions the owner has made
-about the site are in `site/DECISIONS.md`.
+Decisions the owner has made about the site are in `site/DECISIONS.md`.

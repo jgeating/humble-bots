@@ -1,6 +1,6 @@
 # site
 
-The public website, **https://humblehustle.dev**: Blog, Libraries, Workflows, Projects and Tools. Astro, static, deployed to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) on every push to `main`.
+The public website, **https://humblehustle.dev**: Blog, Libraries, Workflows, Projects and Tools. Astro, static, deployed to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) when the `live` branch moves. Pushing to `main` publishes nothing: run `npm run release` ([rules](qa/RULES.md)).
 
 ```bash
 npm install                    # once
