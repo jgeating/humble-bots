@@ -12,7 +12,7 @@
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
-<details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's CAD file or fully dimensioned drawing. Other profiles show their published dimensions only.</p></details></div></main>
+<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Most come from the maker's CAD file or fully dimensioned drawing. Those marked "re-drawn" come from a drawing that leaves some dimensions out, so treat their figures as approximate. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -30,22 +30,22 @@ const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px
   `<p class="warn">Not drawn: ${E((r.calc && r.calc.geometry) || "no exact section on file")}${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
-  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} exact sections drawn · built ${m.built}`,
+  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
   fields: {
-    mass: ["Mass per metre (exact section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
-    area: ["Area (exact section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (exact section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (exact section)", "mm³", C("Wx_mm3_calc")],
-    EI: ["Bending stiffness EI (exact section)", "N·m²", C("EI_x_Nm2")], EI_kg: ["EI per kg/m (exact section)", "N·m² per kg/m", C("EI_per_kg_m")],
+    mass: ["Mass per metre (from section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
+    area: ["Area (from section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (from section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (from section)", "mm³", C("Wx_mm3_calc")],
+    EI: ["Bending stiffness EI (from section)", "N·m²", C("EI_x_Nm2")], EI_kg: ["EI per kg/m (from section)", "N·m² per kg/m", C("EI_per_kg_m")],
     outer: ["Outer width", "mm", (r) => r.outer_w_mm], bore: ["Bore", "mm", (r) => r.bore_mm], hole: ["Corner hole Ø", "mm", (r) => r.corner_hole_d_mm],
     pitch: ["Corner hole pitch", "mm", (r) => r.corner_hole_pitch_mm], wall: ["Wall (published)", "mm", (r) => r.wall_mm],
     price: ["Price", "USD/m", (r) => r.price_usd_m], moq: ["Minimum order", "", (r) => r.moq],
   },
   presets: [["Bore vs size", "outer", "bore", false, false], ["Corner hole vs size", "outer", "hole", false, false],
-            ["Price vs size", "outer", "price", false, false], ["Mass vs stiffness (exact only)", "EI", "mass", true, true],
-            ["Mass vs size (exact only)", "outer", "mass", false, false]],
+            ["Price vs size", "outer", "price", false, false], ["Mass vs stiffness (drawn sections)", "EI", "mass", true, true],
+            ["Mass vs size (drawn sections)", "outer", "mass", false, false]],
   group: { label: "Alloy", get: (r) => r.alloy_group, colors: AL },
   colorBy: [{ label: "Supplier", get: (r) => r.supplier.split(" ")[0] }, { label: "Standard", get: (r) => (r.standard || "none stated").replace(/ \(.*\)/, "") }],
   gallery: { noun: "profiles", famNoun: "cross-section types", wait: () => TH, none: "No exact drawing or supplier picture yet",
-             pic: (r) => r.svg_markup ? { html: r.svg_markup, k: "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
+             pic: (r) => r.svg_markup ? { html: r.svg_markup, k: (r.calc && r.calc.pic_label) || "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
              rank: (r) => (r.outer_w_mm == null ? 3 : r.svg_markup ? 0 : ph(r) ? 1 : 2), // no dimensions: last
              title: (r) => { const s = r.supplier.split(" ")[0], p = r.part_number || r.name; return E(p.startsWith(s) ? p : `${s} ${p}`); },
              lines: (r) => [`${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}`,
