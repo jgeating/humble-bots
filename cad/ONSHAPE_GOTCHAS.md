@@ -268,3 +268,18 @@ Traps on the way:
 - **Fields shift between dialogs.** An Offset tick or a Blind depth moves the rows below it, so a typed value can land in the wrong field (Angle instead of Instance count). Read the dialog again after each change.
 - **An uploaded import does not show in the tab bar until the page is reloaded.** Check the notifications panel (it lists each import's steps) before uploading again.
 - **Version descriptions refuse `>` and `<`** ("Description cannot contain HTML"). Write "to" instead of an arrow.
+
+## Sketch seeds, patterns and holes on an existing part (2026-12-15, EYOU RP90L V6 polish)
+
+- **Check every hole seed with the status-bar readout.** Select a sketch point and the bar at the bottom right shows `Point: X Y Z`. In one sketch a "33" dimension looked right, yet the point sat at Y 31.35. Read the coordinates before you cut.
+- **The origin pixel is crowded.** Lines drawn "from the origin" often start on a nearby endpoint instead, so the click lands on that endpoint and a dimension from it measures the wrong thing. Dimension from the Origin row in the feature list instead (point to the axis line), then read the point again.
+- **A sketch circular pattern's centre is wherever the seed started, and nothing constrains it.** If the seed line did not start exactly on the origin, every instance is off. For exact pitch-circle features, cut one seed with Hole and use a feature Circular pattern ("Feature pattern"). For the axis, pick a circular part edge such as the OD rim, not a sketch line.
+- **Hole "Start from part" fails when the sketch plane lies inside material.** For example, with bosses 0.05 proud of the sketch plane, the preview runs from the far side of the part. Use "Start from selected plane" and pick the boss top or post end face. For a countersink on the far face of a plate (screws from behind), pick that face too.
+- **The countersink diameter must exceed the hole's clearance diameter.** A tapped M2.5 shows a 2.7 clearance, so a 2.6 countersink goes red. Use 2.9 or more.
+- **Hole leaves Merge scope empty when the sketch is on a default plane of a one-part studio.** The feature turns red. Click the Merge scope field, then the part in the view.
+- **Wait about 1 s between dimension picks.** Fast clicks give "A dimension cannot be created between these items". The same picks then work with pauses: `d`, first entity, wait, second entity, wait, place.
+- **Preselect the plane before clicking Sketch.** Clicking Sketch first can scroll the feature list, so the click meant for "Top" lands on "Right".
+- **Do not rename a feature by typing into its dialog title.** If the title has not taken focus, the letters reach the canvas as shortcuts and open other tools (one opened a Revolve). Use right-click › Rename in the feature list instead.
+- **Show a hidden sketch with right-click › Show.** In a narrow feature list the eye icon sits further right than it looks, at about x 185.
+- **To change several standard-content screws:** right-click one › "Select instances with same configuration", right-click again › Edit standard content instance, change the length, press Update, then ✓. All selected instances change.
+- **Create version is the second icon in the left rail.** The first icon is Versions and history. The count in the top bar is not the version count. The Named views list can show "No views created" and still refuse a name as "already in use".
