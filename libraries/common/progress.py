@@ -64,9 +64,9 @@ def _gate(e, what):
     if st == "none":
         return "none", f"Searched {d}; no {what} found on the maker's site.", None
     if st == "login":
-        return "human", f"The {what} is behind a login; queued for the owner to open an account.", "owner"
+        return "human", f"Behind a login on the maker's site.", "owner"
     if st == "rfq":
-        return "human", f"The maker sends the {what} on request; the owner can ask for it.", "owner"
+        return "human", f"The maker sends the {what} on request.", "owner"
     if st == "blocked":
         return "human", f"The maker's site refuses automated downloads; a person's browser can fetch the {what}.", "owner"
     return "todo", f"The {what} link no longer works ({d}); it needs a new search.", "agent"
@@ -88,18 +88,18 @@ def step_datasheet(r, ledger):
 
 
 def step_cad(lib, r, ledger):
-    what = CAD[lib]
+    what, label = ("DXF" if lib == "extrusions" else "CAD file"), CAD[lib]
     kinds = ("dxf", "cad") if lib == "extrusions" else ("cad",)
     e = _cached(ledger, r, kinds)
     if e and e["status"] == "cached":
-        return _step("cad", what, "done", f"{what} saved {e.get('date')} from the maker.")
+        return _step("cad", label, "done", f"{what} saved {e.get('date')} from the maker.")
     if any(CAD_RX.search(u) for u in _urls(r)):
-        return _step("cad", what, "part", f"The maker offers a {what}; not saved to the archive yet.", "agent")
+        return _step("cad", label, "part", f"The maker offers a {what}; not saved to the archive yet.", "agent")
     if e:
-        return _step("cad", what, *_gate(e, what))
+        return _step("cad", label, *_gate(e, what))
     if lib == "extrusions" and _rfq(r):
-        return _step("cad", what, "human", "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.", "owner")
-    return _step("cad", what, "todo", f"Not searched for a {what} yet.", "agent")
+        return _step("cad", label, "human", "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.", "owner")
+    return _step("cad", label, "todo", f"Not searched for a {what} yet.", "agent")
 
 
 def _rfq(r):
@@ -136,10 +136,10 @@ def deep_actuator(r):
     est = (r.get("est") or {}).get("Km")
     tail = " An estimate is shown instead." if est else ""
     if any(f.startswith("basis_conflict") for f in fl):
-        return _step("deep", "Km", "blocked", "Two sources give different current bases; Km waits for the maker's own "
+        return _step("deep", "Km", "todo", "Two sources give different current bases; Km waits for the maker's own "
                      "sheet." + tail, "agent")
     if any(f.startswith("Kt_out_looks_motor_side") for f in fl):
-        return _step("deep", "Km", "blocked", "The stated torque constant looks like the motor side, not the output, "
+        return _step("deep", "Km", "none", "The stated torque constant looks like the motor side, not the output, "
                      "so Km is held back." + tail, "agent")
     if kt and R:
         miss = [w for w, ok in (("how the resistance is measured", r.get("R_basis") in ("LL", "phase")),
@@ -175,12 +175,11 @@ def deep_extrusion(r, drafts):
         how = "re-drawn from the maker's dimensioned drawing" if c.get("recad_file") else "from the maker's own outline"
         return _step("deep", "Exact section", "done", f"Exact section {how}; area and weight per metre worked out.")
     if r["id"] in drafts or any(i in drafts for i in r.get("ids") or []):
-        return _step("deep", "Exact section", "human", "A re-draw is done, but the maker's drawing is not to scale; "
-                     "waiting for the owner to decide whether to use it.", "owner")
+        return _step("deep", "Exact section", "human", "A re-draw exists, but the maker's drawing is not to scale, "
+                     "so it is not used yet.", "owner")
     dr = r.get("drawing")
     if dr:
-        return _step("deep", "Exact section", "human", "The maker's drawing is on file; re-drawing it waits for the "
-                     "owner to hand the batch to another model.", "owner")
+        return _step("deep", "Exact section", "human", "The maker's drawing is on file; not re-drawn to scale yet.", "owner")
     imgs = r.get("images") or []
     if imgs:
         return _step("deep", "Exact section", "none", "Only a photo is published, no dimensioned section drawing.", "agent")
@@ -195,8 +194,8 @@ def deep_arm(r):
     if not miss:
         return _step("deep", "Full specs", "done", "Repeatability, mass and number of axes all on file.")
     if "mass" in miss and re.search(r"\bkuka\b", str(r.get("vendor")), re.I):
-        return _step("deep", "Full specs", "human", "Mass is only in the maker's datasheet behind a login; queued for "
-                     "the owner.", "owner")
+        return _step("deep", "Full specs", "human", "Mass is only in the maker's datasheet, behind a login on the "
+                     "maker's site.", "owner")
     return _step("deep", "Full specs", "none", "Not published: " + ", ".join(miss) + ".", "agent")
 
 
@@ -224,16 +223,35 @@ def progress(lib, r, ledger, drafts=()):
     out += [ds, step_specs(lib, r)]
     out.append(deep_motor(r) if lib == "motors" else deep_actuator(r) if lib == "actuators" else
                deep_fan(r, ds) if lib == "fans" else deep_extrusion(r, drafts) if lib == "extrusions" else deep_arm(r))
+    if out[3]["state"] == "done" and ds["state"] == "todo":   # the key item was read from the maker's sheet
+        out[1] = _step("datasheet", "Datasheet", "part", "The maker's data sheet was read; it is not saved to the archive yet.", "agent")
     if lib in CAD:
         out.append(step_cad(lib, r, ledger))
     out.append(step_checked(r))
     return out
 
 
+PROCESS_WORDS = re.compile(r"\b(queued|batch|owner|model|agent|drop|brief)s?\b", re.I)
+
+
+def check(rows):
+    """Build checks (site manager 2026-12-16): notes describe the part, never our process; "blocked" means agents
+    cannot get it, so it never pairs with who = agent."""
+    bad = []
+    for r in rows:
+        for s in r["progress"]:
+            if PROCESS_WORDS.search(s["note"]):
+                bad.append(f"{r.get('id')}: {s['k']}: process word in note: {s['note']}")
+            if s["state"] == "blocked" and s.get("who") == "agent":
+                bad.append(f"{r.get('id')}: {s['k']}: blocked with who=agent")
+    assert not bad, "progress check failed:\n  " + "\n  ".join(bad[:10])
+
+
 def attach(lib, rows, ledger=None, drafts=()):
     ledger = ledger or files.load(lib)
     for r in rows:
         r["progress"] = progress(lib, r, ledger, drafts)
+    check(rows)
 
 
 def summary(rows):
