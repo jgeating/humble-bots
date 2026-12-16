@@ -1,0 +1,117 @@
+"""The .cvz model file: gzip of b"CVZ1", a little-endian uint32 header length, the JSON header (padded to 4 bytes)
+and one binary block. See ../FORMAT.md.
+
+Each mesh stores its points as uint16 inside its own bounding box (16 bits over the box: 15 µm on a 1 m part),
+triangle indices as uint16 when they fit, else uint32, and its CAD edges as quantized segment pairs. The viewer
+smooths normals itself, so none are stored.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import struct
+from dataclasses import dataclass, field
+
+import numpy as np
+
+
+@dataclass
+class Mesh:
+    pos: np.ndarray                    # (n, 3) float, world units
+    tri: np.ndarray                    # (m, 3) int
+    edges: np.ndarray | None = None    # (k, 2, 3) sharp CAD edges as segments
+    soft: np.ndarray | None = None     # (k, 2, 3) tangent edges (fillet boundaries), drawn faintly
+
+
+@dataclass
+class Part:
+    name: str
+    mesh: int
+    color: str = "#a8adb3"
+    alpha: float = 1.0
+    group: str = ""                    # path in the parts tree, "Arm/Wrist"
+    matrix: list | None = None         # 16 numbers, row-major placement of the mesh (instances share one mesh)
+    explode: list | None = None        # [dx, dy, dz] at full explode; none: away from the middle
+    mat: str = ""                      # steel, aluminium, brass, copper, plastic, rubber, pcb, glass (photo mode)
+    hash: str = ""                     # fingerprint of the geometry: unchanged parts compare equal between versions
+    hidden: bool = False
+    extra: dict = field(default_factory=dict)
+
+
+def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
+    return np.clip(np.rint((a.reshape(-1, 3) - lo) / ext * 65535), 0, 65535).astype("<u2")
+
+
+def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = "mm", views: list | None = None,
+           meta: dict | None = None, note: str = "", time: str = "", version: int | None = None) -> bytes:
+    blob, hm = bytearray(), []
+
+    def put(arr: np.ndarray) -> list[int]:
+        b = arr.tobytes()
+        off = len(blob)
+        blob.extend(b)
+        blob.extend(b"\0" * ((4 - len(b) % 4) % 4))
+        return [off, len(b)]
+
+    for m in meshes:
+        pos = np.asarray(m.pos, np.float64).reshape(-1, 3)
+        tri = np.asarray(m.tri, np.int64).reshape(-1, 3)
+        pts = [pos] + [np.asarray(e, np.float64).reshape(-1, 3) for e in (m.edges, m.soft) if e is not None and len(e)]
+        allp = np.concatenate(pts) if pts else np.zeros((1, 3))
+        lo, hi = allp.min(0), allp.max(0)
+        ext = np.maximum(hi - lo, 1e-6)
+        rec = {"bb": [round(float(x), 6) for x in (*lo, *(lo + ext))], "nv": int(len(pos)), "nt": int(len(tri))}
+        rec["p"] = put(_quant(pos, lo, ext))
+        if len(pos) <= 65535:
+            rec["i"], rec["w"] = put(tri.astype("<u2")), 2
+        else:
+            rec["i"], rec["w"] = put(tri.astype("<u4")), 4
+        if m.edges is not None and len(m.edges):
+            rec["e"] = put(_quant(np.asarray(m.edges), lo, ext))
+        if m.soft is not None and len(m.soft):
+            rec["s"] = put(_quant(np.asarray(m.soft), lo, ext))
+        hm.append(rec)
+
+    hp = []
+    for p in parts:
+        r = {"n": p.name, "c": p.color, "m": p.mesh}
+        if p.alpha < 1: r["a"] = round(float(p.alpha), 3)
+        if p.group: r["g"] = p.group
+        if p.matrix is not None: r["x"] = [round(float(v), 6) for v in p.matrix]
+        if p.explode is not None: r["e"] = [round(float(v), 4) for v in p.explode]
+        if p.mat: r["mat"] = p.mat
+        if p.hash: r["h"] = p.hash
+        if p.hidden: r["o"] = 0
+        r.update(p.extra)
+        hp.append(r)
+
+    head = {"format": "cvz", "version": 1, "title": title, "units": units, "meshes": hm, "parts": hp}
+    if views: head["views"] = views
+    if meta: head["meta"] = meta
+    if note: head["note"] = note
+    if time: head["time"] = time
+    if version is not None: head["v"] = version
+    hj = json.dumps(head, separators=(",", ":")).encode()
+    raw = b"CVZ1" + struct.pack("<I", len(hj)) + hj + b"\0" * ((4 - len(hj) % 4) % 4) + bytes(blob)
+    return gzip.compress(raw, 9, mtime=0)
+
+
+def decode(data: bytes) -> dict:
+    """The header and meshes back as numpy arrays (for tests and tools)."""
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    assert data[:4] == b"CVZ1", "not a cvz file"
+    n = struct.unpack("<I", data[4:8])[0]
+    head = json.loads(data[8:8 + n])
+    base = 8 + n + (4 - n % 4) % 4
+
+    def arr(r, dt):
+        return np.frombuffer(data, dt, r[1] // np.dtype(dt).itemsize, base + r[0])
+
+    out = []
+    for m in head["meshes"]:
+        lo, hi = np.array(m["bb"][:3]), np.array(m["bb"][3:])
+        deq = lambda r: lo + arr(r, "<u2").reshape(-1, 3) / 65535 * (hi - lo)
+        out.append({"pos": deq(m["p"]), "tri": arr(m["i"], "<u2" if m["w"] == 2 else "<u4").reshape(-1, 3),
+                    "edges": deq(m["e"]).reshape(-1, 2, 3) if "e" in m else None})
+    return {"head": head, "meshes": out}

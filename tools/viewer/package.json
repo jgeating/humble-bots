@@ -1,0 +1,14 @@
+{
+  "name": "cadview",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight 3-D CAD viewer: build123d work, site embeds, sketch-ready snapshots",
+  "scripts": {
+    "build": "esbuild src/main.js --loader:.css=text --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=dist/cadview.js",
+    "watch": "esbuild src/main.js --loader:.css=text --bundle --format=esm --target=es2020 --sourcemap --outfile=dist/cadview.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.171.0"
+  }
+}

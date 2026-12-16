@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-D viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root { --bg: #f3f5f4; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0a0e0d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0a0e0d; color-scheme: dark; }
+html, body { height: 100%; margin: 0; background: var(--bg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#cadview { height: 100%; }
+</style>
+</head>
+<body>
+<!-- Options come from the address: ?src=model.cvz&ui=full|min|none&view=iso&title=... (README.md) -->
+<div id="cadview"></div>
+<script type="module" src="dist/cadview.js"></script>
+</body>
+</html>

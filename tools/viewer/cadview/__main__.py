@@ -1,0 +1,92 @@
+"""python -m cadview <command>
+
+  serve                    the viewer at http://127.0.0.1:8790, live: show() in any script sends to it
+  watch model.py           serve, run the script now and each time a .py next to it changes
+  open model.cvz|.stl|.step  serve one file and reload it when it changes
+  convert in.step out.cvz  a STEP or STL file as a .cvz (for the site, or to send)
+  snap model.cvz out.png   a picture without a browser window (see --help of snap)
+"""
+from __future__ import annotations
+
+import argparse
+import threading
+import webbrowser
+from pathlib import Path
+
+from . import DEFAULT_PORT
+
+
+def _serve(port: int, files=None, open_page=True):
+    from .server import make_server
+    srv, hub = make_server(port=port, files=files)
+    url = f"http://127.0.0.1:{srv.server_address[1]}"
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    print(f"cadview: viewer at {url}  (Ctrl-C stops)")
+    if open_page:
+        webbrowser.open(url)
+    return srv, hub, url
+
+
+def _load_any(path: Path) -> bytes:
+    if path.suffix.lower() in (".cvz", ".stl", ".json"):
+        return path.read_bytes()
+    if path.suffix.lower() in (".step", ".stp", ".brep"):
+        from build123d import import_brep, import_step
+        from . import to_cvz
+        shape = import_step(str(path)) if path.suffix.lower() != ".brep" else import_brep(str(path))
+        return to_cvz([shape], title=path.stem)
+    raise SystemExit(f"cadview: cannot read {path.suffix} files")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m cadview", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=DEFAULT_PORT); s.add_argument("--no-open", action="store_true")
+    w = sub.add_parser("watch"); w.add_argument("script", type=Path); w.add_argument("--port", type=int, default=DEFAULT_PORT); w.add_argument("--no-open", action="store_true")
+    w.add_argument("--python", default=None, help="interpreter for the script (default: this one)")
+    o = sub.add_parser("open"); o.add_argument("file", type=Path); o.add_argument("--port", type=int, default=DEFAULT_PORT); o.add_argument("--no-open", action="store_true")
+    c = sub.add_parser("convert"); c.add_argument("src", type=Path); c.add_argument("out", type=Path)
+    n = sub.add_parser("snap", help="python -m cadview snap model.cvz out.png --view iso --style light --size 1600x1000 --scale 2 [--section x:0]")
+    n.add_argument("model", type=Path); n.add_argument("out", type=Path)
+    n.add_argument("--view", default="iso", help="iso, front, back, left, right, top, bottom, iso-back, preset-1, section-x ...")
+    n.add_argument("--style", default="light", choices=["light", "lines", "shaded"]); n.add_argument("--size", default="1400x900"); n.add_argument("--scale", type=float, default=2)
+    n.add_argument("--section", default=None, help="axis:at[:flip], e.g. x:0 or z:12.5:flip"); n.add_argument("--ortho", action="store_true")
+    n.add_argument("--background", default="#ffffff"); n.add_argument("--explode", type=float, default=0)
+    a = ap.parse_args(argv)
+    import sys
+    sys.stdout.reconfigure(line_buffering=True)        # progress lines show at once, also when piped
+
+    if a.cmd == "serve":
+        srv, hub, url = _serve(a.port, open_page=not a.no_open)
+        threading.Event().wait()
+    elif a.cmd == "watch":
+        import sys
+        from .server import run_script, watch_files
+        script = a.script.resolve()
+        srv, hub, url = _serve(a.port, open_page=not a.no_open)
+        go = lambda: run_script(script, url, hub, a.python or sys.executable)
+        go()
+        watch_files([script], go)
+    elif a.cmd == "open":
+        from .server import watch_files
+        f = a.file.resolve()
+        srv, hub, url = _serve(a.port, open_page=False)
+        push = lambda: hub.push(_load_any(f), f.stem)
+        push()
+        if not a.no_open:
+            webbrowser.open(url)
+        watch_files([f] if f.suffix != ".py" else [f], push)
+    elif a.cmd == "convert":
+        data = _load_any(a.src)
+        a.out.write_bytes(data)
+        print(f"cadview: {a.out} ({len(data) / 1024:.0f} kB)")
+    elif a.cmd == "snap":
+        from .snap import snap
+        w_, h_ = (int(x) for x in a.size.lower().split("x"))
+        info = snap(a.model, a.out, view=a.view, style=a.style, size=(w_, h_), scale=a.scale, section=a.section,
+                    ortho=True if a.ortho else None, background=a.background, explode=a.explode)
+        print(f"cadview: {info['file']} {info['width']}x{info['height']}" + (f", {info['px_per_unit']:.3f} px/mm" if info["px_per_unit"] else ""))
+
+
+if __name__ == "__main__":
+    main()

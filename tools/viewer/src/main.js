@@ -1,0 +1,50 @@
+// cadview: one file (dist/cadview.js) that is the whole viewer.
+//
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...]
+// In a page:     <script type="module" src="cadview.js"></script>
+//                <cad-view src="model.cvz" ui="min" view="iso" style="height: 420px"></cad-view>
+// From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
+import css from './style.css';
+import { mountApp } from './ui.js';
+import { createViewer } from './viewer.js';
+import { snapshot } from './snapshot.js';
+import { parse, bytesOf } from './format.js';
+
+export { mountApp, createViewer, snapshot, parse, bytesOf };
+
+function addStyle() {
+  if (document.getElementById('cv-style')) return;
+  const s = document.createElement('style'); s.id = 'cv-style'; s.textContent = css; document.head.append(s);
+}
+
+const flag = (v) => v !== null && v !== undefined && v !== '0' && v !== 'false';
+function options(get) {
+  return {
+    src: get('src'), ui: get('ui') || undefined, view: get('view') || undefined, title: get('title') || undefined, model: get('model') || undefined,
+    live: get('live') || undefined, edges: get('edges') === null ? undefined : flag(get('edges')), wheel: get('wheel') || undefined,
+  };
+}
+
+if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
+  customElements.define('cad-view', class extends HTMLElement {
+    connectedCallback() {
+      if (this.app) return; addStyle();
+      if (!this.style.display) this.style.display = 'block';
+      if (!this.style.height && !this.getAttribute('height')) this.style.height = '420px';
+      const o = options((k) => this.getAttribute(k));
+      if (o.src) o.src = new URL(o.src, document.baseURI).href;
+      this.app = mountApp(this, { ...o, ui: o.ui || 'min', wheel: o.wheel || 'ctrl' });   // in an article the wheel scrolls; Ctrl/pinch zooms
+    }
+  });
+}
+
+// The viewer page: <div id="cadview"></div> takes its options from the address.
+const boot = () => {
+  const host = document.getElementById('cadview'); if (!host || host.app) return;
+  addStyle();
+  const q = new URLSearchParams(location.search), o = options((k) => q.get(k));
+  if (!o.src && host.dataset.src) o.src = host.dataset.src;
+  host.app = mountApp(host, { ...o, hash: true });
+  window.cadview = host.app;           // for scripts and headless snapshots
+};
+if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }
