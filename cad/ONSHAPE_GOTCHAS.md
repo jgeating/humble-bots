@@ -302,3 +302,22 @@ Traps on the way:
 - **The scroll wheel zooms only about 2 % per tick.** "Zoom to selection" on a sketch line is the quick way in.
 - **When a sketch region lies on a part face, clicking it in Extrude picks the face.** Use right-click › Select other… › "Face of Sketch N".
 - **Ticking "Starting offset" in Extrude resets New/Add to New.** Set Add again afterwards.
+
+## FeatureScript pasted through the browser, and native holes on derived skeletons (2026-12-16, EYOU RP50H and RP70H V3)
+
+- **Paste FeatureScript with the clipboard.** Copy the file with `pbcopy`, click in the Feature Studio editor, then press cmd+a and cmd+v, then Commit. 26 kB went in whole. This is simpler than passing a huge string to the editor's `setValue`.
+- **Compile and regeneration errors show only in the FeatureScript notices panel** (the `{!}` icon at the top right), not as editor annotations. Close that panel before you click the tab bar: while it is open, the tabs sit higher on the screen.
+- **`box` is a reserved word** (use another map key). **`Z_AXIS` already exists in the standard library** ("Duplicate top-level symbol"), so give your own constants a prefix.
+- **"Parent Id … used at two non-contiguous points in operation history":** every child of one id must be created in an unbroken run. Put each operation's ids under its own sub-id (`pid + "o3" + "t"`, `pid + "o3" + "cut"`). To find the part afterwards, query `qBodyType(qCreatedBy(pid, EntityType.BODY), BodyType.SOLID)`, and subtract the live tool with `qSubtraction`.
+- **A Part Studio feature whose dialog shows an error is dropped if you leave it unconfirmed.** Fix the code, Commit, then insert the feature again.
+- **Hole picks land on derived skeleton points that sit under your own sketch points.** A tapped hole ignores those picks ("Some selections did not produce holes"). Put each hole type's points in a sketch of their own, then click that sketch in the feature list: the field reads "Vertices of Sketch N".
+- **The sketch point tool can create nothing** if you click straight after choosing it. Wait about 1 s after picking the plane and again after choosing the tool. An empty sketch has no blue under-defined marker in the list.
+- **`h` and `v` constrain a point horizontal or vertical to the origin.** Select the point, then the origin, then press the key. Add a distance dimension and the seed is exact. A feature Circular pattern then spaces the rest.
+- **Hole field positions change as the dialog fills.** Merge scope fills in, a red error clears, the Blind depth row appears. Zoom on the dialog after each change before the next triple-click. A misplaced click can clear the sketch-points field.
+- **The hole countersink must be larger than the first diameter the dialog shows** (2.2 for a tapped M2, 1.7 for M1.6). Otherwise the field goes red.
+- **The tip-angle dropdown in Hole has a "Flat" choice** for flat-bottom pin holes.
+- **Typing into "Search tools" when it does not have focus fires shortcuts** (`f` fits the view, `s` starts a sketch). Click the Search tools button through its page reference first.
+- **Escape closes the whole Insert dialog**, including Standard content. Close only the popup toolbar by clicking elsewhere in the dialog.
+- **Isolate can block mate picks on the isolated part.** The transparent parts in front swallow the clicks. Hide the parts in front instead: select their rows with cmd-click, press `y`, and press shift+y to show them again.
+- **A section view in an assembly with no planes:** click a cylindrical part face (the housing OD). The section then cuts through that face's axis.
+- **ISO 10642 M2 from the far side of a 1.5 plate:** flip the primary axis, then set the Z offset to −2.0 against the countersink's outer edge for a flush head (as on the RP90L).
