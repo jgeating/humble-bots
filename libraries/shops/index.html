@@ -94,8 +94,8 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:12px;align-items:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .why{display:grid;grid-template-columns:34px 1fr;gap:1px 6px;font-size:12px}.why b{text-align:right}
 .ptag{display:inline-block;font-size:11px;border-radius:5px;padding:0 5px;margin:0 3px 3px 0;background:var(--soft)}
-@media(max-width:760px){td{max-width:150px}#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so,.mm #cbtn{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
-.tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.pane button[data-shop]{margin:0 2px 4px 0}
+@media(max-width:760px){td{max-width:150px}#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
+.tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.mm .fitting td.wide{max-width:215px!important;white-space:nowrap}.pane button[data-shop]{margin:0 2px 4px 0}
 </style>
 </head>
 <body>
@@ -195,19 +195,21 @@ function mfilters(shopOk){
  $('#ax5').checked=F.ax5;$('#pmax').value=F.pmax;$('#pmv').textContent=F.pmax<10?usd(PSTEP[F.pmax]):'any';
  $('#b-mt').textContent=F.mt.length+(F.ax5?1:0)||'';$('#b-mk').textContent=F.mk.length||'';$('#b-pr').textContent=F.pmax<10?'≤ '+usd(PSTEP[F.pmax]):''}
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
-// Columns the reader switched on by hand, and the sorted one, are never dropped.
-let fitDrop=[],fitKeep=()=>false;
+// Columns the reader ticks (state 2) and the sorted one are never dropped. The ticks in the Columns menu show what is on screen.
+let fitDrop=[],fitKeep=()=>false,fitOff=[];
 function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'fitc'}));
- st.textContent='';t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';
- let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k])}}
- st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':''}
+ st.textContent='';fitOff=[];t.classList.add('fitting');t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';t.classList.remove('fitting');
+ let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k]);fitOff.push(k)}}
+ st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':'';
+ for(const i of document.querySelectorAll('#cmenu [data-col]'))if(!i.disabled)i.checked=i.dataset.col in w&&!fitOff.includes(i.dataset.col)}
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function mtable(){
- $('#head').innerHTML=Object.entries(MCOL).map(([k,c])=>`<th data-s="${k}" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
- $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${Object.values(MCOL).map(c=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
+ const cols=ui.mcols.filter(c=>c[1]).map(c=>[c[0],MCOL[c[0]]]);cmenu();
+ $('#head').innerHTML=cols.map(([k,c])=>`<th data-s="${k}" draggable="true" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
+ $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${cols.map(([,c])=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
  $('#more').hidden=MV.length<=shown;const n=MV.reduce((a,m)=>a+(m.count||1),0);
  $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';
- fitDrop=['travel','axes','n','basis','km','shop','type'];fitKeep=k=>k===msort.k&&k!=='price';fitCols()}
+ fitDrop=['travel','axes','n','basis','km','type','shop'];fitKeep=k=>k===msort.k||ui.mcols.some(c=>c[0]===k&&c[1]===2);fitCols()}
 function machinePane(){
  const m=msel;if(!m)return'<p class="mute">Pick a machine in the table.</p>';
  const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
@@ -249,6 +251,10 @@ const COL={
  fit:['Fit',s=>-s.fit,s=>s.fit,'n',1],
  site:['Site',s=>s.website||'',s=>safe(s.website)?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${esc(s.website.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'','mute',0]};
 if(!ui.cols||ui.cols.length!==Object.keys(COL).length)ui.cols=Object.entries(COL).map(([k,c])=>[k,!!c[4]]);
+if(!ui.mcols||ui.mcols.length!==Object.keys(MCOL).length)ui.mcols=Object.keys(MCOL).map(k=>[k,1]);
+// the column list and labels of the view on screen: Shops or Machines
+const clist=()=>mode==='machines'?ui.mcols:ui.cols,cdef=()=>mode==='machines'?MCOL:COL,redraw=()=>{saveUi();mode==='machines'?mtable():table()};
+function cmenu(){const C=cdef();$('#cmenu').innerHTML=clist().map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} aria-label="Show ${esc(C[k][0])}"><span>${esc(C[k][0])}</span><button data-mv="${i}" data-dir="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-dir="1" aria-label="Move down">↓</button></div>`).join('')+'<p>Drag a column header to move it. The table shows the columns that fit; tick one to bring it in.</p>'}
 
 function pass(s,skip){
  if(F.q&&mode==='shops'){const q=F.q.toLowerCase();if(![s.name,s.city,s.region,s.blurb,s.notes,s.industries_stated,(s.aka||[]).join(' '),...s.machines.map(m=>m.make+' '+m.model+' '+(m.model_stated||''))].join(' ').toLowerCase().includes(q))return false}
@@ -288,8 +294,8 @@ function table(){
  $('#more').hidden=V.length<=shown;
  $('#count').textContent=`${V.length} of ${S.length}`;
  $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
- fitDrop=['certs','inds','makes','big','kind','town','ax5','fit','mach','km'];fitKeep=k=>!COL[k][4]||k===sort.k&&k!=='fit';fitCols();
- $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(COL[k][0])}</span><button data-mv="${i}" data-dir="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-dir="1" aria-label="Move down">↓</button></div>`).join('')+'<p>Drag a column header to move it. Columns that do not fit are left out; extra ones you add always show.</p>';
+ cmenu();
+ fitDrop=['certs','inds','makes','big','kind','town','ax5','fit','mach','km'];fitKeep=k=>k===sort.k||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
 }
 function update(keepShown){
  ui.F=F;ui.sort=sort;saveUi();
@@ -380,12 +386,13 @@ $('#tb').addEventListener('click',e=>{const st=e.target.closest('[data-k]');if(s
  if(e.target.closest('a'))return;const tm=e.target.closest('tr[data-m]');if(tm){msel=M.machines.find(m=>m._i===+tm.dataset.m);pane='shop';fold(false);mtable();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'});return}const tr=e.target.closest('tr.row');if(tr)select(tr.dataset.id,true)});
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id==='rtog'){const x=!$('#main').classList.contains('noside');fold(x);ui.noside=x;saveUi();return}if(b){fold(false);pane=b.dataset.p;ui.pane=pane;saveUi();right()}});
 $('#cbtn').addEventListener('click',()=>{const m=$('#cmenu');m.hidden=!m.hidden;$('#cbtn').setAttribute('aria-expanded',!m.hidden)});
-$('#cmenu').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){const i=+b.dataset.mv,j=i+ +b.dataset.dir;if(j<0||j>=ui.cols.length)return;[ui.cols[i],ui.cols[j]]=[ui.cols[j],ui.cols[i]];saveUi();table()}});
-$('#cmenu').addEventListener('change',e=>{const k=e.target.dataset.col;if(k){ui.cols.find(c=>c[0]===k)[1]=e.target.checked;saveUi();table()}});
+document.addEventListener('click',e=>{const m=$('#cmenu'),p=e.composedPath();if(!m.hidden&&!p.includes(m)&&!p.includes($('#cbtn'))){m.hidden=true;$('#cbtn').setAttribute('aria-expanded',false)}});
+$('#cmenu').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){const L=clist(),i=+b.dataset.mv,j=i+ +b.dataset.dir;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];redraw()}});
+$('#cmenu').addEventListener('change',e=>{const k=e.target.dataset.col;if(k){clist().find(c=>c[0]===k)[1]=e.target.checked?2:0;redraw()}});
 let dragK='';
 $('#head').addEventListener('dragstart',e=>{const th=e.target.closest('th');if(th){dragK=th.dataset.s;try{e.dataTransfer.setData('text/plain',dragK)}catch(x){}}});
 $('#head').addEventListener('dragover',e=>{const th=e.target.closest('th');if(th&&dragK){e.preventDefault();for(const o of $$('th'))o.classList.toggle('dragover',o===th)}});
-$('#head').addEventListener('drop',e=>{const th=e.target.closest('th');if(!th||!dragK)return;e.preventDefault();const to=th.dataset.s;if(to!==dragK){const i=ui.cols.findIndex(c=>c[0]===dragK),c=ui.cols.splice(i,1)[0];ui.cols.splice(ui.cols.findIndex(c=>c[0]===to),0,c);saveUi()}dragK='';table()});
+$('#head').addEventListener('drop',e=>{const th=e.target.closest('th');if(!th||!dragK)return;e.preventDefault();const to=th.dataset.s;if(to!==dragK){const L=clist(),i=L.findIndex(c=>c[0]===dragK),c=L.splice(i,1)[0];L.splice(L.findIndex(c=>c[0]===to),0,c)}dragK='';redraw()});
 $('#pane').addEventListener('click',e=>{const sh=e.target.closest('[data-shop]');if(sh){select(sh.dataset.shop,true);return}const k=e.target.closest('[data-kind]');if(k){F.kind=k.dataset.kind;update();return}const i=e.target.closest('[data-ind]');if(i){F.inds=[i.dataset.ind];update();return}
  const z=e.target.closest('[data-z]');if(z){const f=+z.dataset.z;f?zoomBy(f):(vb=[-75,-60,150,120],applyVb());saveUi()}});
 $('#pane').addEventListener('wheel',e=>{if(!e.target.closest('#map'))return;e.preventDefault();const[x,y]=mapPt(e);const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*400:e.deltaY;zoomBy(Math.exp(Math.max(-60,Math.min(60,dy))*(e.ctrlKey?.012:.0025)),x,y)},{passive:false});

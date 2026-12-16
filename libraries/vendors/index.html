@@ -188,7 +188,7 @@ const ORDER=['keep','name','country','type','aud','b2','sells','parts','fit','li
 let ui={cols:ORDER.filter(k=>COL[k]).map(k=>[k,COL[k][4]]),wf:null,wr:null};
 try{const u=JSON.parse(localStorage.getItem('vendor-master-ui-v2')||'null');if(u){ui.wf=u.wf;ui.wr=u.wr;ui.noside=u.noside;const known=(u.cols||[]).filter(c=>COL[c[0]]);ui.cols=known.concat(ui.cols.filter(c=>!known.some(k=>k[0]===c[0])))}}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(UI,JSON.stringify(ui))}catch(e){}};
-const LOCK=['name','b2'];
+const LOCK=['name'];
 const vis=()=>ui.cols.filter(c=>c[1]||LOCK.includes(c[0])).map(c=>c[0]);
 
 function match(v){
@@ -212,15 +212,16 @@ function compute(){
   R=V.filter(match).sort((a,b)=>{const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
 }
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
-// Columns the reader switched on by hand, and the sorted one, are never dropped.
-let fitDrop=[],fitKeep=()=>false;
+// Columns the reader ticks (state 2) and the sorted one are never dropped. The ticks in the Columns menu show what is on screen.
+let fitDrop=[],fitKeep=()=>false,fitOff=[];
 function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'fitc'}));
- st.textContent='';t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';
- let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k])}}
- st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':''}
+ st.textContent='';fitOff=[];t.classList.add('fitting');t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';t.classList.remove('fitting');
+ let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k]);fitOff.push(k)}}
+ st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':'';
+ for(const i of document.querySelectorAll('#cmenu [data-col]'))if(!i.disabled)i.checked=i.dataset.col in w&&!fitOff.includes(i.dataset.col)}
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
-  const K=vis();fitDrop=['state','lib','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k;
+  const K=vis();fitDrop=['state','lib','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
   $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="Click to sort, drag to move">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
@@ -362,7 +363,8 @@ function badges(){
   for(const k in n)$('#b-'+k).textContent=n[k]||'';
 }
 function cmenu(){
-  $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} ${LOCK.includes(k)?'disabled checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(k==='keep'?'Keep star':COL[k][0])}</span><button data-mv="${i},-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" aria-label="Move down" ${i<ui.cols.length-1?'':'disabled'}>↓</button></div>`).join('')+'<p>Or drag a header, or right-click it. Columns that do not fit are left out; extra ones you add always show.</p>';
+  $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} ${LOCK.includes(k)?'disabled checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(k==='keep'?'Keep star':COL[k][0])}</span><button data-mv="${i},-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" aria-label="Move down" ${i<ui.cols.length-1?'':'disabled'}>↓</button></div>`).join('')+'<p>Or drag a header, or right-click it. The table shows the columns that fit; tick one to bring it in.</p>';
+  fitCols();
 }
 function sizes(){const m=$('#main');if(ui.wf)m.style.setProperty('--wf',ui.wf+'px');if(ui.wr)m.style.setProperty('--wr',ui.wr+'px')}
 function drag(h,key,sign){
@@ -409,7 +411,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
-  if(t.dataset.col){ui.cols.find(c=>c[0]===t.dataset.col)[1]=t.checked?1:0;if(!vis().includes(sort.k))sort={k:'name',d:1};saveUi();compute();table();return}
+  if(t.dataset.col){ui.cols.find(c=>c[0]===t.dataset.col)[1]=t.checked?2:0;if(!vis().includes(sort.k))sort={k:'name',d:1};saveUi();compute();table();return}
   if(t.dataset.grp){const ids=t.dataset.grp.split(',');F.cats=F.cats.filter(c=>!ids.includes(c));F.subs=F.subs.filter(x=>!ids.includes(x.split(':')[0]));if(t.checked)F.cats.push(...ids);touch();update();return}
   if(t.dataset.f==='cats'){const c=t.value;F.subs=F.subs.filter(x=>x.split(':')[0]!==c);tog(F.cats,c);touch();update();return}
   if(t.dataset.f==='subs'){const[c,k]=t.value.split(':'),all=(CAT[c].subtypes||[]).map(x=>c+':'+x.id);
@@ -436,7 +438,7 @@ function ctxHide(){$('#ctx').hidden=true}
 document.addEventListener('contextmenu',e=>{
   const th=e.target.closest('#head th'),tr=e.target.closest('tr.row');
   if(th){e.preventDefault();const k=th.dataset.s,i=ui.cols.findIndex(c=>c[0]===k);
-    ctxShow(e.clientX,e.clientY,`<b>${esc(COL[k][0]||'Keep star')} column</b><button data-cx="sort:${k}:-1">Sort descending</button><button data-cx="sort:${k}:1">Sort ascending</button>${LOCK.includes(k)?'':`<button data-cx="hide:${k}">Hide this column</button>`}<button data-cx="mv:${i}:-1" ${i?'':'disabled'}>Move left</button><button data-cx="mv:${i}:1">Move right</button><hr><b>Show columns</b>${ui.cols.filter(c=>!LOCK.includes(c[0])).map(([c,on])=>`<button data-cx="tog:${c}" role="menuitemcheckbox" aria-checked="${!!on}">${on?'✓ ':' '}${esc(c==='keep'?'Keep star':COL[c][0])}</button>`).join('')}<button data-cx="reset">Reset columns</button>`);return}
+    ctxShow(e.clientX,e.clientY,`<b>${esc(COL[k][0]||'Keep star')} column</b><button data-cx="sort:${k}:-1">Sort descending</button><button data-cx="sort:${k}:1">Sort ascending</button>${LOCK.includes(k)?'':`<button data-cx="hide:${k}">Hide this column</button>`}<button data-cx="mv:${i}:-1" ${i?'':'disabled'}>Move left</button><button data-cx="mv:${i}:1">Move right</button><hr><b>Show columns</b>${ui.cols.filter(c=>!LOCK.includes(c[0])).map(([c,on])=>`<button data-cx="tog:${c}" role="menuitemcheckbox" aria-checked="${!!on&&!fitOff.includes(c)}">${on&&!fitOff.includes(c)?'✓ ':' '}${esc(c==='keep'?'Keep star':COL[c][0])}</button>`).join('')}<button data-cx="reset">Reset columns</button>`);return}
   if(tr){e.preventDefault();const v=V.find(x=>x.id===tr.dataset.id),w=safe(v.website);
     ctxShow(e.clientX,e.clientY,`<b>${esc(v.name)}</b><button data-cx="open:${esc(v.id)}">Open vendor page</button>${w?`<a href="${esc(w)}" role="menuitem">Open website ↗</a>`:''}<hr><button data-cx="keep:${esc(v.id)}">${vd(v)==='evaluate'?'Un-keep':'Keep: relevant'}</button><button data-cx="hide:v:${esc(v.id)}">${vd(v)==='drop'?'Un-hide':'Hide: not relevant'}</button>${v.country?`<hr><button data-cx="cty:${esc(v.country)}">Filter to ${esc(v.country)}</button>`:''}<button data-cx="type:${esc(v.type)}">Show only: ${esc(TL(v.type))}</button>`);return}
 });
@@ -447,7 +449,7 @@ $('#ctx').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(
   if(a==='sort'){sort={k:x,d:+y};compute();table()}
   else if(a==='hide'&&x==='v')setV(y,'drop');
   else if(a==='hide'){ui.cols.find(c=>c[0]===x)[1]=0;if(sort.k===x)sort={k:'fit',d:-1};saveUi();compute();table()}
-  else if(a==='tog'){const c=ui.cols.find(c=>c[0]===x);c[1]=c[1]?0:1;saveUi();table()}
+  else if(a==='tog'){const c=ui.cols.find(c=>c[0]===x);c[1]=c[1]&&!fitOff.includes(x)?0:2;saveUi();table()}
   else if(a==='mv'){const i=+x,j=i+(+y);if(j>=0&&j<ui.cols.length){const c=ui.cols.splice(i,1)[0];ui.cols.splice(j,0,c);saveUi();table()}}
   else if(a==='reset'){ui.cols=ORDER.filter(k=>COL[k]).map(k=>[k,COL[k][4]]);saveUi();table()}
   else if(a==='open')pick(x);
