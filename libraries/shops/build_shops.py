@@ -261,6 +261,7 @@ def main():
         for m in r['machines']:
             m.pop('price_why', None), m.pop('price_src', None)
     meta['price_rules'] = M.PRICE_TABLE
+    meta['type_prices'] = M.TYPE_PRICES
     meta['checks'] = {'harmonised': n_harm, 'spellings_unified': n_spell, 'type_conflicts': chk.get('type', []), 'price_soft': chk['soft'],
                       'about': 'price_soft: price range outside every dollar figure its reason gives; review'}
     meta['machine_kinds'] = M.TAX['machine_kinds']
@@ -329,7 +330,7 @@ def fit(r):
 
 
 MFIELDS = ['shop_id', 'type', 'maker', 'model', 'count', 'axes', 'x_mm', 'y_mm', 'z_mm', 'year',
-           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url']
+           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url', 'model_stated']
 
 
 def write_machines(shops, built):
@@ -343,7 +344,7 @@ def write_machines(shops, built):
                 continue
             rows.append([r['id'], m['kind'], m['maker'], m['model'], m['count'], m['axes'], m['x_mm'], m['y_mm'], m['z_mm'],
                          m['year'], m['price_usd_low'], m['price_usd_high'], m['price_basis'], m['price_quality'],
-                         m['price_why'], m['price_rule'], m['page']])
+                         m['price_why'], m['price_rule'], m['page'], m.get('model_stated')])
     kinds = Counter(x[1] for x in rows)
     meta = {'built': built, 'n': len(rows), 'units': sum(x[4] or 1 for x in rows),
             'fields': MFIELDS, 'types': [[k, n, g, kinds.get(k, 0)] for g, items in M.TAX['machine_kinds'] for k, n in items],
@@ -352,7 +353,7 @@ def write_machines(shops, built):
                     'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate, '
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
-            'price_srcs': [r['src'] for r in M.PRICE_TABLE]}
+            'price_srcs': [r['src'] for r in M.PRICE_TABLE], 'type_prices': M.TYPE_PRICES}
     rec = [dict(zip(MFIELDS, x)) for x in rows]
     json.dump({'meta': meta, 'machines': rec}, open(os.path.join(HERE, 'data', 'machines.json'), 'w'), separators=(',', ':'))
 

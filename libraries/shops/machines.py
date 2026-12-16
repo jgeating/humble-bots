@@ -44,6 +44,17 @@ def maker(s):
 # (maker or None, regex on 'model stated type', kind); first match wins, so specific before general
 RULES = [
     (None, r'tumbl|vibratory|portaburr|electropolish', 'finishing'),
+    (None, r'drill press|iron ?worker|^punch press', 'press'), ('CoastOne', r'', 'press_brake'), ('Salvagnini', r'^p\d', 'other'),
+    ('Milwaukee|Cincinnati', r'^(#\d )?horizontal', 'knee_mill'), ('DeVlieg', r'', 'other'), ('Soraluce', r'', 'large_mill'),
+    ('Extrude Hone', r'', 'finishing'), ('GF AgieCharmilles', r'^drill', 'edm_drill'), ('Mitsubishi', r'^3015', 'laser_cutter'),
+    ('Baileigh', r'roller', 'other'), ('Herr-Voss|OR Laser', r'', 'other'), ('KOMA Precision', r'^rt-', 'accessory'),
+    (None, r'^welding positioner|^oxygen', 'other'), ('Okuma', r'm460v-5ax', 'mill_5ax'), ('Hurco', r'\dui\b', 'mill_5ax'),
+    ('TOS', r'^sn', 'manual_lathe'), ('Summit', r'flatbed', 'manual_lathe'), ('Birmingham', r'^dl-', 'manual_lathe'),
+    ('JET|Acer', r'^1760', 'manual_lathe'), (None, r'^lathes$|^cnc, engine', 'lathe'), ('Newall', r'', 'knee_mill'),
+    ('Whitney', r'punch', 'press'), (None, r'tool ?(&|and) ?cutter grind|universal ?& ?tool grind', 'grinder_other'),
+    ('Doosan', r'^svm', 'vmc'), ('Okuma', r'^560 mill', 'vmc'), (None, r'^vertical mills \(many', 'vmc'),
+    ('Mazak', r'nexus.*bar feed', 'lathe'), ('Haas', r'^tr-?\d', 'accessory'),   # TR: a trunnion table
+    ('Universal Robots', r'weld', 'weld_robot'), ('Universal Robots', r'', 'accessory'),
     (None, r'spot weld|\bkva\b', 'welder'), (None, r'pad print', 'other'),
     (None, r'swiss|sliding head|escomatic', 'swiss'),
     (None, r'engine lathe|toolroom lathe|tool room lathe|manual lathe', 'manual_lathe'),
@@ -154,6 +165,10 @@ SURFACE_MAKERS = {'Harig', 'Boyar-Schultz', 'Reid', 'Kent', 'Mitsui', 'Supertec'
                   'Jones & Shipman', 'Brown & Sharpe', 'Blanchard', 'Gallmeyer & Livingston', 'Elb', 'Jakobsen', 'Sharp'}
 
 
+# gauges that share a maker with CMMs
+GAUGE = re.compile(r'contracer|profilometer|contour tracer|roughness|surftest|height ga|tesa-?hite|micro-?hite(?! ?3d)', re.I)
+
+
 def kind_of(mk, model, stated, rawtype, ptype, rule_only=False):
     """The machine kind (taxonomy machine_kinds) from the maker, the model and the words the shop used.
     rule_only: only a rule with a pattern that matches decides (None otherwise): what the model name alone says."""
@@ -162,6 +177,8 @@ def kind_of(mk, model, stated, rawtype, ptype, rule_only=False):
     if ptype == 'accessory':
         k = next((k for p, ms, k in RX if ms is None and p.search(text)), None)
         return k if k in ('saw', 'weld_robot', 'shear') else 'accessory'
+    if GAUGE.search(own):
+        return 'inspection_other'
     if re.search(r'\bvmc\b|vertical machining', str(model or ''), re.I):   # the model's own name says VMC
         return 'mill_5ax' if re.search(r'\b5[- ]?ax', text, re.I) else 'vmc'
     for p, ms, k in RX:
@@ -263,6 +280,10 @@ def _load_prices():
 PRICES = _load_prices()
 PRICE_TABLE = [{k: r.get(k) for k in ('maker', 'model_re', 'kind', 'low', 'high', 'basis', 'quality', 'why', 'src')} for r in PRICES]
 NOPRICE = {'accessory'}
+# what the page shows for a machine without a list price: the kind's range, only when the kind has a source whose
+# machines are in the state the range is for ('state' in prices.json: new or used; no state = no price shown)
+TYPE_PRICES = {r['kind']: {'low': r['low'], 'high': r['high'], 'state': r['state'], 'src': r['src']}
+               for r in PRICES if not r['maker'] and r.get('state') and r.get('src')}
 
 
 def price(mk, model, k):
