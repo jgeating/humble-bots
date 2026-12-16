@@ -23,11 +23,11 @@ __all__ = ["show", "save", "to_cvz", "encode", "decode", "Mesh", "Part", "DEFAUL
 
 
 def to_cvz(items, title: str = "", note: str = "", units: str = "mm", views: list | None = None, tol: float = 0.02,
-           ang: float = 0.25, edges: bool = True, meta: dict | None = None) -> bytes:
+           ang: float = 0.25, edges: bool = True, meta: dict | None = None, level: int = 1) -> bytes:
     """The model as .cvz bytes. views: section presets, e.g. [{"n": "Mid", "normal": [1, 0, 0], "at": 0}]."""
     from .tess import collect
     meshes, parts = collect(items, tol=tol, ang=ang, edges=edges)
-    return encode(meshes, parts, title=title, units=units, views=views, note=note, meta=meta, time=time.strftime("%Y-%m-%d %H:%M"))
+    return encode(meshes, parts, title=title, units=units, views=views, note=note, meta=meta, time=time.strftime("%Y-%m-%d %H:%M"), level=level)
 
 
 def save(items, path, title: str = "", **kw) -> Path:
