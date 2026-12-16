@@ -32,7 +32,7 @@ async function load() {
   S.A = a.actuators; S.meta = a.meta; S.M = m; performance.mark("x:data");
   S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
   if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
-  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
+  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route);
   let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => TAB[S.tab] && draw()); });
@@ -103,7 +103,7 @@ function rowsNow(skip) {
 const PAL = ["--c-qdd", "--c-cyc", "--c-sw", "--c-high", "--c-dd", "--bad", "--good", "--warn", "--accent"], palMap = {};
 function pal(k) { k = k || "?"; if (!(k in palMap)) palMap[k] = PAL[Object.keys(palMap).length % PAL.length]; return cssv(palMap[k]); }
 function catOf(r) { // [legend label, colour], same categories on both tabs where they exist
-  const c = V[S.tab].color, t = TAB[tabOf(r)], d = r.derived;
+  const t = TAB[tabOf(r)], d = r.derived, v = V[S.tab], c = v.color === "tq" && picking() ? "type" : v.color; // few TQ motors among the picks
   if (c === "type") { const k = t.type.key(r); return [t.type.txt(k), cssv(t.type.col(k))]; }
   if (c === "tq") return TQ_COL(r);
   if (c === "src") return [BUY[d.sourceability], cssv(["--none", "--bad", "--warn", "--good"][d.sourceability])];
@@ -121,11 +121,36 @@ function legendHTML(rs) {
   let h = "";
   if (v.color.startsWith("n:")) h = csLegendHTML(S.cs, rs.length - S.cs.n, fmt, esc);
   else { const items = new Map(); rs.forEach((r) => { const [k, col] = catOf(r); items.set(k, col); }); h = [...items].slice(0, 10).map(([k, col]) => `<span><i style="background:${col}"></i>${esc(k)}</span>`).join(""); }
+  if (picking()) return h;
   if (S.tab === "motors" && v.reflect) h += `<span title="actuator ÷ gear ratio"><i style="border:1.5px solid var(--ink);background:none"></i>÷ N</span>`;
   h += `<span class="buyl" title="fill strength = how easy to buy">${[3, 2, 1, 0].map((s) => `<i style="background:var(--ink);opacity:${BUY_OP[s]}" title="${BUY_TIP[s]}"></i>`).join("")}buy: card → none</span>`;
   if (S.pts.some((p) => p.est && p.est.length)) h += `<span title="value estimated; hover a point for how"><i style="background:none;border:1.6px dashed var(--muted)"></i>estimated</span>`;
   if (v.refd && S.pts.some((p) => p.ref === 1)) h += `<span title="baseline target, unvalidated"><i style="background:none;border:2px solid var(--c-ref);border-radius:1px;transform:rotate(45deg)"></i>Reference</span>`;
   return h;
+}
+
+// ---------- picks: the opening view ----------
+// Owner 2026-12-15: "a juicier start up view that's not so overwhelmingly populated". The page opens on a few dozen
+// records spread over the chart, best documented first, shown by their photo. "All", a search or any filter shows
+// every record; clearing the filters brings the picks back.
+const PICKS = 36;
+const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
+const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
+function pickPts(pts, sx, sy, H) { // pts not estimated, hollow or reference; kept apart on screen so no two overlap
+  const photos = pts.filter((p) => imgOf(p.r)).length >= PICKS, dx = photos ? 62 : 118, dy = photos ? 68 : 30, by = {}, out = [];
+  const score = (p) => (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
+  const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 99 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
+  for (const lim of [1, 2, 3]) for (const [p, , X, Y] of c) { // one per maker first, then a second and a third
+    if (out.length >= PICKS || Y < 58 || X < 78 || Y > H - 76 || (by[p.r.vendor] || 0) >= lim || out.some((o) => Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy)) continue;
+    by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
+  }
+  return out;
+}
+function syncPicks() {
+  let b = $("picks"); const on = picking();
+  if (!b) { b = document.createElement("div"); b.id = "picks"; b.className = "picks"; $("chart").append(b);
+    b.onclick = (e) => { const x = e.target.closest("button"); if (!x) return; V[S.tab].all = x.dataset.a === "1"; if (x.dataset.a === "0" && !picking()) $("reset").click(); else render(true); }; }
+  b.innerHTML = `<button data-a="0" class="${on ? "on" : ""}" aria-pressed="${on}">Picks</button><button data-a="1" class="${on ? "" : "on"}" aria-pressed="${!on}">All</button>`;
 }
 
 // ---------- chart ----------
@@ -139,23 +164,29 @@ const REFLECT = { T_peak_Nm: (r) => r.derived.T_motor_side_Nm, Km: (r) => AF.Km_
 function draw() {
   if (!TAB[S.tab]) return;
   const svg = $("svg"), box = $("chart").getBoundingClientRect(), W = Math.max(box.width - 16, 200), H = Math.max(box.height - 16, 160);
-  const v = V[S.tab], F = FT(), { xk, yk, lx, ly } = axes(), rs = rows(), fx = F[xk][2], fy = F[yk][2];
+  const pk = picking(); let rs = rows();
+  const v = V[S.tab], F = FT(), { xk, yk, lx, ly } = axes(), fx = F[xk][2], fy = F[yk][2];
   const ck = v.color.startsWith("n:") ? v.color.slice(2) : null, fc = ck && F[ck][2];
   S.cs = ck ? csMake(ck, F[ck][0], F[ck][1], rs.map(fc), v.lc) : null;
   if (ck && $("lc")) { $("lc").classList.toggle("on", !!S.cs.log); $("lc").disabled = !S.cs.canLog; }
   let pts = rs.map((r) => ({ r, x: fx(r), y: fy(r), c: colorOf(r), cv: fc ? fc(r) ?? null : undefined, est: [xk, yk, ck].filter((k) => k && isEst(r, k)) })).filter((p) => p.x > 0 && p.y > 0);
   if (ck) pts.sort((a, b) => (b.cv == null) - (a.cv == null));
   if (v.color === "tq") pts.sort((a, b) => /TQ/.test(a.r.vendor) - /TQ/.test(b.r.vendor));
-  if (S.tab === "motors" && v.reflect && REFLECT[xk] && REFLECT[yk])
+  if (!pk && S.tab === "motors" && v.reflect && REFLECT[xk] && REFLECT[yk])
     S.A.forEach((r) => { const x = REFLECT[xk](r), y = REFLECT[yk](r); if (x > 0 && y > 0) pts.unshift({ r, x, y, c: cssv("--muted"), hollow: 1 }); });
   const ref = S.tab === "motors" ? S.meta.reference_motor : S.meta.reference;
-  if (v.refd && ref) { const z = { ...ref, derived: {} }, x = F[xk][2](z), y = F[yk][2](z); if (x > 0 && y > 0) pts.push({ r: ref, x, y, ref: 1 }); }
+  if (!pk && v.refd && ref) { const z = { ...ref, derived: {} }, x = F[xk][2](z), y = F[yk][2](z); if (x > 0 && y > 0) pts.push({ r: ref, x, y, ref: 1 }); }
   if (S.ghost && S.tab === "actuators") { const g = S.ghost, x = AF[xk][2](g), y = AF[yk][2](g); if (x > 0 && y > 0) pts.push({ r: g, x, y, ref: 2 }); }
   const L = 52, R = 12, Tp = 10, B = 36, pw = W - L - R, ph = H - Tp - B;
   const ext = (k, log) => { const a = pts.map((p) => p[k]); if (!a.length) return [1, 10]; let lo = Math.min(...a), hi = Math.max(...a); if (log) { lo /= 1.25; hi *= 1.25; } else { const pad = (hi - lo) * 0.06 || 1; lo = Math.max(0, lo - pad); hi += pad; } return [lo, hi]; };
   const [x0, x1] = ext("x", lx), [y0, y1] = ext("y", ly);
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
+  if (pk) { // chosen once per chart, so opening a record (which narrows the chart) does not reshuffle them
+    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join(), had = S.picks && S.picks.k === k && S.picks.ids;
+    if (!had) pts = pickPts(pts, sx, sy, H);
+    else pts = pts.filter((p) => had.has(p.r) || (S.sel && p.r === S.sel));
+    S.picks = { k, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
@@ -164,6 +195,9 @@ function draw() {
   g += `<text class="axl" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]} · ${F[yk][1]}</text>`;
   pts.forEach((p, i) => {
     const X = sx(p.x), Y = sy(p.y), sel = S.sel && p.r.id === S.sel.id;
+    if (pk) { const im = imgOf(p.r), w = 26, mk = esc(shortName(p.r.vendor));
+      g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - 20}" y="${Y - 20}" width="40" height="40" clip-path="circle(20px at 20px 20px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
+        : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(shortName(p.r.vendor))}</text>`; return; }
     if (p.ref) g += `<rect class="pt" data-i="${i}" x="${X - 7}" y="${Y - 7}" width="14" height="14" rx="2" transform="rotate(45 ${X} ${Y})" fill="${cssv("--panel")}" stroke="${p.ref === 1 ? cssv("--c-ref") : cssv("--accent")}" stroke-width="2.2"${p.ref === 2 ? ' stroke-dasharray="3 2"' : ""}/>`;
     else if (p.hollow) g += `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="4" fill="none" stroke="${p.c}" stroke-width="1.2" opacity=".55"/>`;
     else if (p.cv === null) g += `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="3" fill="none" stroke="${cssv("--none")}" stroke-width="1.1" opacity=".6"/>`;
@@ -189,7 +223,7 @@ function tipHTML(p, xk, yk, ck) {
     return v == null ? "" : `<dt>${F[k][3]}</dt><dd>${e ? "≈ " : ""}${fmt(v)} ${F[k][1]}${e ? ` <span class="v">±${e.err_pct}%</span>` : ""}</dd>`; };
   const estNote = p.hollow || p.ref ? "" : [...new Set([xk, yk, ck].filter((k) => k && isEst(r, k)))].map((k) => `<div class="estn"><b>≈ ${F[k][3]}</b> ${esc(r.est[k].how)}</div>`).join("");
   const ks = [...new Set([yk, xk, ck, "price_usd"].filter(Boolean))].slice(0, 4);
-  const d = r.derived || {}, sub = p.ref === 1 ? "baseline, unvalidated" : `${esc(r.vendor || "")}${p.hollow ? " · actuator ÷ ratio · click to open" : ""}${!p.hollow && !p.ref && d.driver != null ? " · " + drvOf(r)[0].toLowerCase() : ""}${!p.hollow && !p.ref && d.hollow ? " · hollow" : ""}`;
+  const d = r.derived || {}, sub = p.ref === 1 ? "baseline, unvalidated" : `${esc(r.vendor || "")}${p.hollow ? " · actuator ÷ ratio · click to open" : ""}${!p.hollow && !p.ref && d.driver != null ? " · " + drvOf(r)[0].toLowerCase() : ""}${!p.hollow && !p.ref && d.hollow ? " · hollow" : ""}${!p.ref && d.stages ? " · " + stageTxt(r) : ""}`;
   return `${im ? `<img src="${im}" alt="">` : ""}<div class="tt"><b>${p.ref === 1 ? "Reference" : esc(r.name)}</b><span class="v">${sub}</span><dl class="kv">${p.hollow ? `<dt>${F[xk][3]}</dt><dd>${fmt(p.x)}</dd><dt>${F[yk][3]}</dt><dd>${fmt(p.y)}</dd>` : ks.map(row).join("")}</dl>${estNote}</div>`;
 }
 function applyThr() { // dim points failing the colour-bar threshold; returns how many pass
