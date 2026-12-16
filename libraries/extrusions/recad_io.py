@@ -2,6 +2,8 @@
 
     sketch_hash(doc)  -> the stamp tools/recad.py writes; the build refuses compiled loops whose sketch changed since
     load(dir)         -> {record id: (section, problems)}; section is None when the file cannot be used
+Only <dir>/*.json is read: recad/draft/ holds sketches that do not match their drawing yet (overlay beyond tolerance).
+A section is "approx" when any parameter was measured off the picture (source "scaled") rather than printed on it.
 """
 import glob
 import hashlib
@@ -27,6 +29,7 @@ def load(folder):
         sec = None if probs else {
             "basis": "redrawn_drawing", "source": doc["source"], "by": doc["by"], "checked_by": doc.get("checked_by"),
             "maker": doc.get("maker"), "outer": c["outer"], "holes": c["holes"], "file": rel,
-            "checks": c.get("checks", {}), "reference": doc.get("reference")}
+            "checks": c.get("checks", {}), "reference": doc.get("reference"),
+            "approx": any(isinstance(v, list) and len(v) > 1 and v[1] == "scaled" for v in (doc.get("params") or {}).values())}
         out[doc["id"]] = (sec, [f"recad:{p}" for p in probs])
     return out
