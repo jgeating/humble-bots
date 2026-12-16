@@ -1,0 +1,18 @@
+# Site decisions
+
+What the owner has decided about humble-bots.com, newest first. One line each, with the date. The site
+manager adds a line whenever the owner settles something that should hold for later pages.
+
+- 2026-12-15 **The site manager owns implementation.** Page agents supply data and say what views a page needs; they ping the site manager for anything else. Reason: consistency and reuse.
+- 2026-12-15 **A publishing gate checks every page before it goes live** (`qa/RULES.md`).
+- 2026-12-15 **An embedded page is the whole page.** No site title, tabs or comments around it; no tabs for the files behind it.
+- 2026-12-15 **The sidebar is the only navigation between pages.** A page's own bar holds its name and its views.
+- 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them).
+- 2026-12-15 **Libraries has two groups:** Vendor lists (Manufacturing, Components) and Libraries.
+- 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
+- 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. A0 is not shown anywhere.
+- 2026-12-15 **Only what the owner releases is public** (`nav.ts` `RELEASED`); the rest shows "Coming soon".
+- 2026-12-15 **Every page that takes more than a moment shows a loading indicator.**
+- 2026-12-15 **Extrusions lead with pictures:** a gallery, Family (one card per cross-section type) or All.
+- 2026-12-15 **Comments post at once** unless a word-and-link filter holds them; the owner is emailed each time. The site never says "moderated".
+- 2026-12-15 **Light and dark on everything.**

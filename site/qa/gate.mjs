@@ -1,0 +1,178 @@
+// The publishing gate: opens every page of the built site (dist/) in a real browser and fails if a page
+// breaks one of the site's rules (qa/RULES.md). Run by the deploy workflow before anything goes live, and
+// by hand:   npm run build && npm run qa        (add -- --shots to keep screenshots in qa/out/)
+//
+// A page embedded in a frame is checked as part of the page that shows it. qa/baseline.json lists the
+// violations that existed when a rule was added; they are reported but do not fail. The list may only
+// shrink: fix one, delete its line. A violation not in the baseline fails the gate.
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve, dirname, join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const dist = resolve(here, '../dist');
+const SHOTS = process.argv.includes('--shots'), UPDATE = process.argv.includes('--update-baseline');
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
+
+// what a page may load from outside the site, and where a public page may never link
+const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humble-bots.com'];
+const PRIVATE_LINK = /claude\.ai\/|lab\.humble-bots\.com|localhost|127\.0\.0\.1|^file:|\/Users\//i;
+const BUDGET_KB = { first: 1500, total: 6000 }; // transferred before the page is usable / in all
+const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];
+
+if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `npm run build` first.'); process.exit(2); }
+
+// ── a static server for dist/ ───────────────────────────────────────────────
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.md': 'text/plain; charset=utf-8', '.csv': 'text/csv' };
+const server = createServer((req, res) => {
+  let p = join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!p.startsWith(dist)) { res.writeHead(403).end(); return; }
+  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
+  if (!existsSync(p)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
+  res.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream' }).end(readFileSync(p));
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' })); // CI: bundled Chromium; a laptop: its Chrome
+const found = []; // { page, view, rule, detail }
+const sizes = [];
+const flag = (page, view, rule, detail) => found.push({ page, view, rule, detail: String(detail).slice(0, 220) });
+
+// ── the pages: every link of the sidebar, plus the home page ────────────────
+const ctx0 = await browser.newContext();
+const p0 = await ctx0.newPage();
+await p0.goto(origin + '/');
+let pages = await p0.$$eval('#sidebar a[href]', (as) => [...new Set(as.map((a) => new URL(a.href)).filter((u) => u.origin === location.origin).map((u) => u.pathname))]);
+await ctx0.close();
+pages = ['/', ...pages.filter((p) => p !== '/' && !p.endsWith('.xml'))];
+if (only) pages = pages.filter((p) => p.includes(only));
+
+for (const path of pages) {
+  for (const view of VIEWS) {
+    const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, colorScheme: 'dark' });
+    const pg = await ctx.newPage();
+    const reqs = [], errors = [];
+    let usableAt = null;
+    pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    pg.on('pageerror', (e) => errors.push(e.message));
+    pg.on('response', async (r) => {
+      const u = new URL(r.url());
+      if (u.protocol === 'data:' || u.protocol === 'blob:') return;
+      let kb = 0; try { kb = (await r.body()).length / 1024; } catch {}
+      reqs.push({ url: r.url(), host: u.host, status: r.status(), kb, late: usableAt !== null });
+    });
+    await pg.goto(origin + path, { waitUntil: 'load' });
+    const frameEl = await pg.$('iframe.embed');
+    const frame = frameEl ? await frameEl.contentFrame() : null;
+
+    // R-load: the loading veil goes away, in the shell and in the frame
+    try {
+      await pg.waitForFunction(() => !document.querySelector('.hb-loading'), null, { timeout: 15000 });
+      if (frame) await frame.waitForFunction(() => document.readyState === 'complete' && !document.querySelector('.hb-loading'), null, { timeout: 15000 });
+    } catch { flag(path, view.name, 'load', 'still showing "Loading…" after 15 s'); }
+    usableAt = Date.now();
+    await pg.waitForTimeout(400);
+
+    // R-errors, R-requests, R-budget
+    for (const e of [...new Set(errors)].slice(0, 3)) flag(path, view.name, 'errors', e);
+    for (const r of reqs) {
+      if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`);
+      if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
+    }
+    const first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0), total = reqs.reduce((s, r) => s + r.kb, 0);
+    const big = reqs.slice().sort((a, b) => b.kb - a.kb)[0];
+    if (view.name === 'desktop') sizes.push({ page: path, first_kb: Math.round(first), biggest: big ? `${big.url.replace(origin, '')} ${Math.round(big.kb)} kB` : '' });
+    if (first > BUDGET_KB.first) flag(path, view.name, 'budget', `${Math.round(first)} kB before the page is usable (limit ${BUDGET_KB.first}); biggest ${big.url.replace(origin, '')} ${Math.round(big.kb)} kB`);
+
+    // R-shell: one sidebar; the site adds no tabs around a framed page
+    const shell = await pg.evaluate(() => ({
+      sidebars: document.querySelectorAll('#sidebar').length, tabs: document.querySelectorAll('.tabs a').length, h1: [...document.querySelectorAll('main h1')].map((h) => h.textContent.trim()),
+      navTitle: document.querySelector('main')?.dataset.pageName || document.querySelector('#sidebar .kids a.on')?.textContent.trim() || '',
+      overflow: document.documentElement.scrollWidth - innerWidth, lang: document.documentElement.lang, title: document.title,
+      bg: (() => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; })(), font: getComputedStyle(document.body).fontFamily.split(',')[0].trim(),
+      accent: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    }));
+    if (shell.sidebars !== 1) flag(path, view.name, 'shell', `${shell.sidebars} sidebars`);
+    if (frame && shell.tabs) flag(path, view.name, 'layers', `site tab bar (${shell.tabs} tabs) around a framed page`);
+    if (frame && shell.h1.length) flag(path, view.name, 'layers', `site title "${shell.h1[0]}" above a framed page that has its own`);
+    if (!frame && shell.h1.length !== 1) flag(path, view.name, 'title', `${shell.h1.length} h1 headings`);
+    if (shell.overflow > 1) flag(path, view.name, 'overflow', `page is ${shell.overflow}px wider than the screen`);
+    if (!shell.lang) flag(path, view.name, 'a11y', 'no lang on <html>');
+
+    // links anywhere on the page (the lab link of the footer is the one allowed private link)
+    const links = async (f, skipFooter) => f.$$eval('a[href]', (as, skip) => as.filter((a) => !(skip && a.closest('.sb-foot'))).map((a) => a.getAttribute('href')), skipFooter);
+    for (const h of [...new Set([...(await links(pg, true)), ...(frame ? await links(frame, false) : [])])]) if (PRIVATE_LINK.test(h)) flag(path, view.name, 'private-link', h);
+
+    if (frame && (await frame.$('#sidebar'))) { flag(path, view.name, 'shell', 'the frame shows the site itself, not the embedded page'); await ctx.close(); continue; }
+    if (frame) {
+      const f = await frame.evaluate(() => {
+        const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+        const navs = [...document.querySelectorAll('nav, [role=tablist]')].filter(vis);
+        const head = document.querySelector('header');
+        return {
+          // the page's name: [data-hb-title] if the page marks one (a content site with article headings), else its h1
+          h1: (document.querySelector('[data-hb-title]') ? [document.querySelector('[data-hb-title]')] : [...document.querySelectorAll('h1')].filter(vis)).map((h) => h.textContent.replace(/\s+/g, ' ').trim()),
+          navs: navs.length, navLabels: navs.map((n) => n.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)),
+          siteLinks: head ? [...head.querySelectorAll('a[href]')].filter(vis).map((a) => a.getAttribute('href')).filter((h) => !h.startsWith('#')) : [],
+          overflow: document.documentElement.scrollWidth - innerWidth, lang: document.documentElement.lang,
+          bg: (() => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; })(), font: getComputedStyle(document.body).fontFamily.split(',')[0].trim(),
+          noAlt: [...document.images].filter((i) => vis(i) && !i.hasAttribute('alt')).length,
+          noName: [...document.querySelectorAll('button, [role=button]')].filter((b) => vis(b) && !(b.textContent.trim() || b.getAttribute('aria-label') || b.title)).length,
+          styleKb: Math.round([...document.querySelectorAll('style')].filter((s) => !/hb-/.test(s.textContent.slice(0, 200))).reduce((n, s) => n + s.textContent.length, 0) / 1024),
+        };
+      });
+      // R-layers: besides the sidebar a page has one bar: its name and its own views
+      if (f.navs > 1) flag(path, view.name, 'layers', `${f.navs} navigation bars in the page: ${f.navLabels.join(' | ')}`);
+      if (f.siteLinks.length) flag(path, view.name, 'layers', `page header links away from the page: ${f.siteLinks.slice(0, 3).join(', ')}`);
+      // R-title: one heading, the same words as the sidebar
+      if (f.h1.length !== 1) flag(path, view.name, 'title', `${f.h1.length} page names in the page (one h1, or one [data-hb-title])`);
+      else if (f.h1[0].toLowerCase() !== shell.navTitle.toLowerCase()) flag(path, view.name, 'title', `page calls itself "${f.h1[0]}", nav.ts names it "${shell.navTitle}"`);
+      // R-style: the page looks like the site: same background, same typeface, no stylesheet of its own
+      if (f.bg !== shell.bg) flag(path, view.name, 'style', `background ${f.bg}, the site's is ${shell.bg}`);
+      if (f.font.replace(/["']/g, '') !== shell.font.replace(/["']/g, '')) flag(path, view.name, 'style', `typeface ${f.font}, the site's is ${shell.font}`);
+      if (f.overflow > 1) flag(path, view.name, 'overflow', `framed page is ${f.overflow}px wider than its frame`);
+      if (f.noAlt) flag(path, view.name, 'a11y', `${f.noAlt} images without alt text`);
+      if (f.noName) flag(path, view.name, 'a11y', `${f.noName} buttons without a name`);
+      if (!f.lang) flag(path, view.name, 'a11y', 'framed page has no lang on <html>');
+      // R-theme: the page follows the light/dark switch
+      if (view.name === 'desktop') {
+        await pg.evaluate(() => { localStorage.setItem('theme', 'light'); });
+        await pg.reload({ waitUntil: 'load' });
+        const fr2 = await (await pg.$('iframe.embed')).contentFrame();
+        await fr2.waitForFunction(() => document.readyState === 'complete' && !document.querySelector('.hb-loading'), null, { timeout: 15000 }).catch(() => {});
+        const BG = () => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; };
+        const light = await fr2.evaluate(BG), siteLight = await pg.evaluate(BG);
+        if (light === f.bg) flag(path, view.name, 'theme', 'does not follow the light/dark switch');
+        else if (light !== siteLight) flag(path, view.name, 'style', `light background ${light}, the site's is ${siteLight}`);
+        if (SHOTS) { mkdirSync(join(here, 'out'), { recursive: true }); await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_light.png`) }); }
+        await pg.evaluate(() => { localStorage.setItem('theme', 'dark'); });
+        await pg.reload({ waitUntil: 'load' });
+        await pg.waitForTimeout(1500);
+      }
+    }
+    if (SHOTS) { mkdirSync(join(here, 'out'), { recursive: true }); await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_${view.name}.png`) }); }
+    await ctx.close();
+  }
+}
+await browser.close(); server.close();
+
+// ── report ──────────────────────────────────────────────────────────────────
+const key = (v) => `${v.rule} | ${v.page} | ${v.detail.replace(/\d+(\.\d+)? ?(kB|px)/g, 'N').replace(/rgba?\([^)]*\)/g, 'C')}`;
+const uniq = new Map(); for (const v of found) { const k = key(v); uniq.has(k) ? uniq.get(k).views.add(v.view) : uniq.set(k, { ...v, views: new Set([v.view]) }); }
+const basePath = join(here, 'baseline.json');
+const baseline = new Set(existsSync(basePath) ? JSON.parse(readFileSync(basePath, 'utf8')).known : []);
+if (UPDATE) { writeFileSync(basePath, JSON.stringify({ note: 'Violations that existed when their rule was added. Reported, not failing. This list may only shrink.', known: [...uniq.keys()].sort() }, null, 1) + '\n'); console.log(`baseline written: ${uniq.size} known violations`); process.exit(0); }
+const fresh = [...uniq.entries()].filter(([k]) => !baseline.has(k)), old = [...uniq.entries()].filter(([k]) => baseline.has(k));
+const gone = [...baseline].filter((k) => !uniq.has(k));
+const line = ([, v]) => `  [${v.rule}] ${v.page}  ${v.detail}  (${[...v.views].join(', ')})`;
+console.log(`\nqa: ${pages.length} pages × ${VIEWS.length} screens.`);
+console.log('\nPage weight before usable (desktop):'); for (const s of sizes.sort((a, b) => b.first_kb - a.first_kb).slice(0, 12)) console.log(`  ${String(s.first_kb).padStart(6)} kB  ${s.page}   biggest: ${s.biggest}`);
+if (old.length) { console.log(`\nKnown, to fix (${old.length}):`); old.forEach((e) => console.log(line(e))); }
+if (gone.length) console.log(`\nFixed since the baseline (${gone.length}); delete these lines from qa/baseline.json:\n  ${gone.join('\n  ')}`);
+writeFileSync(join(here, 'report.json'), JSON.stringify({ pages, sizes, violations: [...uniq.values()].map((v) => ({ ...v, views: [...v.views], known: baseline.has(key(v)) })) }, null, 1));
+if (fresh.length) { console.log(`\nFAIL: ${fresh.length} new violation(s):`); fresh.forEach((e) => console.log(line(e))); console.log('\nRules: site/qa/RULES.md'); process.exit(1); }
+console.log(`\nPASS: no new violations.${old.length ? ` ${old.length} known ones remain.` : ''}`);

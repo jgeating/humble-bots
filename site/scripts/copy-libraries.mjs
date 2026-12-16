@@ -27,7 +27,7 @@ for (const [from, { to, files }] of Object.entries(EMBED_DIRS)) {
   if (!existsSync(resolve(d, 'index.html'))) { console.log(`skip ${from}/: not in this checkout`); continue; }
   for (const f of files) if (existsSync(resolve(d, f))) cpSync(resolve(d, f), resolve(here, '../dist/embed', to, f), { recursive: true });
 }
-const NO_THEME = [resolve(here, '../dist/embed/pcba')]; // dark-only pages: a light/dark switch would do nothing
+const NO_THEME = [resolve(here, '../dist/embed/pcba/hubs')]; // dark-only snapshots that open in their own tab: a light/dark switch would do nothing
 
 // theme.js must run before first paint, so it goes straight after <head>.
 const tag = `<script src="${base}/theme.js"></script>`;
