@@ -14,6 +14,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+import audience
+
 HERE = Path(__file__).resolve().parent
 CATS = json.loads((HERE / "categories.json").read_text())
 CAT_IDS = [c["id"] for c in CATS["categories"]]
@@ -509,6 +511,8 @@ def main():
     subtypes(out)
     lib_counts(out)
     library_sweeps(out)
+    known, pages = audience.load(HERE / "drops")
+    audience.apply_roles(out, known)      # well-known roles only where no drop named one; owner still wins below
     for r in out:
         verdict = verdicts.get(r["id"])
         if verdict:      # owner's word wins: applied after every drop, collector and sweep
@@ -520,10 +524,13 @@ def main():
                 r["roles"] = [x for x in r["roles"] if x != "maker"] or ["distributor"]
                 r["flags"].append("owner:reseller_not_maker")
         classify(r, verdict or {})
+        audience.classify(r, known, pages, verdict or {})
     rel = json.loads((HERE / "relevance.json").read_text())
     for r in out:
         r["score"], r["why"], r["hidden"], r["cat_score"] = relevance(r, rel)
         r["shop_score"], r["shop_why"] = shop_score(r, rel)
+        audience.adjust(r, rel)            # owner 2026-12-16: research-grade first (SCORING.md)
+        r["research_score"], r["research_why"] = audience.research_score(r, rel)
     unknown = sorted(set(verdicts) - {r["id"] for r in out})
     problems += [f"owner_review.json: no vendor with id {u}" for u in unknown]
 
@@ -542,19 +549,20 @@ def main():
             "drops": [d["drop"] for d in searched],
             "by_role": dict(by_role), "by_category": {c: dict(n) for c, n in by_cat.items()},
             "by_country": dict(Counter(v["country"] or "?" for v in out).most_common()),
-            "leads": sum(v["lead"] for v in out), "problems": problems}
+            "leads": sum(v["lead"] for v in out), "problems": problems,
+            "audiences": dict(Counter(v["audience"] or "none" for v in out).most_common())}
     (HERE / "data").mkdir(exist_ok=True)
     (HERE / "data" / "vendors.json").write_text(json.dumps({"meta": meta, "categories": CATS, "vendors": out},
                                                            indent=1, ensure_ascii=False) + "\n")
     with open(HERE / "data" / "vendors.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "name", "website", "country", "roles", "categories", "maker_behind", "lead",
-                    "first_found", "source_url", "flags", "notes", "score", "why"])
+                    "first_found", "source_url", "flags", "notes", "score", "why", "audience"])
         for v in out:
             w.writerow([v["id"], v["name"], v["website"] or "", v["country"] or "", ";".join(v["roles"]),
                         ";".join(v["categories"]), ";".join(v["maker_behind"] or []), int(v["lead"]),
                         v["first_found"] or "", (v["sources"][0].get("url") if v["sources"] else "") or "",
-                        ";".join(v["flags"]), v["notes"] or "", v["score"], "; ".join(v["why"])])
+                        ";".join(v["flags"]), v["notes"] or "", v["score"], "; ".join(v["why"]), v["audience"] or ""])
     write_searched(searched, today)
     print(f"{len(out)} vendors; roles {dict(by_role)}; leads {meta['leads']}; problems {len(problems)}")
     for p in problems[:20]:

@@ -66,7 +66,7 @@
     "connectors": 10,
     "hardware": 10,
     "raw_material": 10,
-    "robot_platform": 8,
+    "robot_platform": 20,
     "electronics": 6,
     "extrusion_tslot": 4
   },
@@ -180,5 +180,79 @@
     "website": 5,
     "in_library": 5,
     "card_checkout": 10
+  },
+  "category_note": "robot_platform raised 8 -> 20 on 2026-12-16 (owner: research-grade robots like Unitree are a target; SCORING.md)",
+  "audience": {
+    "note": "Owner 2026-12-16: rank for professional and academic research hardware, not high-school competition. Added to score, every cat_score and a robot shop's shop_score. Pushes down, never hides. Method: SCORING.md.",
+    "weight": {
+      "research_industrial": 10,
+      "mixed": 0,
+      "hobby_maker": -15,
+      "education_competition": -30
+    },
+    "signals": {
+      "ros": 4,
+      "sdk": 3,
+      "sim_model": 4,
+      "academic": 3,
+      "cad": 2,
+      "datasheet": 2
+    },
+    "signals_max": 12
+  },
+  "research_score": {
+    "note": "Owner 2026-12-16: the ranking for robot suppliers (any vendor with a robot-part category below). 0..100, the parts add up to 100 at most. Separate from score so a near-full category score cannot drown the audience. Method: SCORING.md.",
+    "audience": {
+      "research_industrial": 30,
+      "mixed": 15,
+      "none": 8,
+      "hobby_maker": 5,
+      "education_competition": 0
+    },
+    "signals": {
+      "ros": 6,
+      "sdk": 5,
+      "sim_model": 6,
+      "academic": 5,
+      "cad": 4,
+      "datasheet": 4
+    },
+    "signals_max": 25,
+    "product": {
+      "robot_platform": 20,
+      "arm": 20,
+      "actuator": 20,
+      "force_torque": 18,
+      "lidar": 16,
+      "vision": 16,
+      "gripper": 16,
+      "motor_driver": 14,
+      "encoder": 14,
+      "gearbox": 14,
+      "motor": 12,
+      "sensor": 10,
+      "servo": 8,
+      "compute": 8
+    },
+    "role": {
+      "maker": 15,
+      "robot_reseller": 8,
+      "distributor": 5,
+      "marketplace": 0,
+      "unknown": 5
+    },
+    "evidence": {
+      "own_page_read": 4,
+      "in_a_parts_library": 3,
+      "found_by_2_searches": 3
+    },
+    "price_band": {
+      "note": "reserved: no vendor has a recorded price band yet (null beats a guess); scores 0 until a pass records listed prices",
+      "research_grade": 0
+    },
+    "penalty": {
+      "lead": 10,
+      "unsourced": 10
+    }
   }
 }
