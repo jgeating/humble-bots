@@ -24,7 +24,7 @@ CARD = re.compile(r'<a href="(/machines/[^"]+)"(.*?)</a>', re.S)
 GENERIC = re.compile(r'\b(cnc|type|series|machine|machining|cent(er|re)s?|vertical|horizontal|turning|lathe|mill|milling|mill-turn|swiss|'
                      r'swiss-type|abrasive|waterjet|wire|edm|sinker|press|brake|laser|fiber|punch|turret|surface|grinder|5-axis|'
                      r'multi-tasking|new)\b', re.I)
-ALIAS = {'Mori Seiki': 'DMG MORI', 'DN Solutions': 'Doosan'}
+ALIAS = {'Mori Seiki': 'DMG MORI', 'DN Solutions': 'Doosan', 'Miyano': 'Citizen', 'Bridgeport': 'Hardinge'}  # the index files Miyano under Citizen, Bridgeport GX under Hardinge
 
 
 def page(c, n):
@@ -52,7 +52,7 @@ def category(c):
 def keys(mk, model):
     """(whole name, series words, name without them): letters and digits only."""
     t = re.sub(r'\(.*?\)', ' ', str(model or '')).replace('α', 'a')
-    for w in (mk, *str(mk).split(), 'Yamazaki', 'Doosan', 'DN Solutions', 'Samsung', 'Mori Seiki', 'DMG MORI', 'DMG'):
+    for w in (mk, *str(mk).split(), 'Yamazaki', 'Doosan', 'DN Solutions', 'Samsung', 'Mori Seiki', 'DMG MORI', 'DMG', 'Miyano', 'Citizen', 'Bridgeport', 'Hardinge'):
         t = re.sub(r'(?i)(?<![A-Za-z0-9])' + re.escape(w) + r'(?![A-Za-z0-9])', ' ', t)
     t = GENERIC.sub(' ', t)
     flat = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper())
