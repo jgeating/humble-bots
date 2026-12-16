@@ -12,7 +12,7 @@
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
-<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Sections come only from the maker's CAD file or fully dimensioned drawing. Other profiles show their published dimensions only.</p></details></div></main>
+<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Most sections come from the maker's CAD file or fully dimensioned drawing. A few are re-drawn from a drawing that leaves some sizes out: they are marked "re-drawn" and their figures are approximate. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -62,15 +62,15 @@ window.CFG = {
   card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
   family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
   shape: (r) => ROUTE[r.purchase_route] || "circle",
-  hollow: (r) => !(r.calc && r.calc.svg),
-  legend: "Hollow = no exact maker drawing on file yet (a supplier image may stand in, labelled).",
+  hollow: (r) => !(r.calc && r.calc.svg) || !!r.calc.approx,
+  legend: "Filled = drawn from the maker's full dimensions. Hollow = re-drawn and approximate, or not drawn yet.",
   tip: (r) => `${sec(r)}<b>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</b><br>${[words(r.kind), r.standard].filter(Boolean).map(E).join(" · ")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)}${r.corner_hole_d_mm ? ` · holes Ø${n(r.corner_hole_d_mm)}${r.corner_hole_type && r.corner_hole_type !== "unknown" ? " " + E(words(r.corner_hole_type)) : ""}` : ""}<br>${E([r.alloy || "alloy not stated", r.temper].filter(Boolean).join(" "))}${r.moq ? " · minimum order " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
   detail: (r) => {
     const s = r.sources || [], fs = r.field_src || {};
     const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : typeof r[k] === "string" ? words(r[k]) : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     const c = r.calc || {};
     return `${sec(r)}<h2>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</h2><p>${[r.country, words(r.kind)].filter(Boolean).map(E).join(" · ")}</p>
-      ${c.area_mm2_calc ? `<table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${c.pic_label ? "re-drawn section, approximate" : "from the maker's drawing"}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
+      ${c.area_mm2_calc ? `<table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${c.approx ? "re-drawn section, approximate" : "from the maker's drawing"}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
       <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr></table>` : ""}
       ${(r.lengths_mm || []).length || (r.ship_region || []).length ? `<table>${(r.lengths_mm || []).length ? `<tr><td>Lengths</td><td>${E([].concat(r.lengths_mm).join(", "))} mm</td></tr>` : ""}${(r.ship_region || []).length ? `<tr><td>Ships to</td><td>${E([].concat(r.ship_region).join(", "))}</td></tr>` : ""}</table>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
