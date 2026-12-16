@@ -1,7 +1,7 @@
 # How robot suppliers are ranked (research score)
 
-The ranking is meant for people looking for professional and research hardware, not school-competition kits (owner,
-2026-12-16).
+The owner asked on 2026-12-16 for the robot-supplier ranking to favour professional and academic research hardware
+(Unitree-class robots and research-grade parts) over suppliers to high-school competitions such as FIRST.
 
 ## Why REV ranked first before
 
@@ -18,7 +18,7 @@ in `relevance.json` → `research_score`; code in `audience.py`.
 | Part | Points | Why |
 |---|---|---|
 | **Audience**: research/industrial · mixed · not established · hobby/maker · education/competition | 30 · 15 · 8 · 5 · 0 | The owner's question, so it weighs most. FRC/FTC/VEX and school-kit vendors drop 30 below a research vendor: pushed down, never hidden. Unknown sits just above hobby, so missing evidence neither helps nor buries. |
-| **Research-grade signals** on the vendor's own pages: ROS 6, SDK/API 5, URDF/MuJoCo/Isaac model 6, research use (universities, labs, papers) 5, CAD 4, datasheets 4; at most 25 | 0–25 | What a lab needs to put the part to work. Counted only for research, mixed or unknown audiences: an Arduino SDK is not a research signal. |
+| **Research-grade signals**, each backed by one whole sentence from the vendor's own page (or a named public fact): ROS 6 (the word ROS, not a substring), SDK 5 (SDK, or a Python/C++/REST/MATLAB API), simulation model 6 (URDF, MJCF, MuJoCo, Isaac Sim/Gym/Lab, Gazebo, Webots only), research use 5 (a named university, lab, paper, venue or citation; not a student contest, booth or trade show), CAD 4 (STEP as a file format, .step/.stp, STEP/IGES, 3D CAD, CAD model/file/download/data; not a customer's own CAD), datasheets 4; at most 25 | 0–25 | What a lab needs to put the part to work. Counted only for research, mixed or unknown audiences: an Arduino SDK is not a research signal. Sentences in privacy or cookie text never count. |
 | **Product class**: platform, arm, actuator 20; force/torque 18; lidar, vision, gripper 16; driver, encoder, gearbox 14; motor 12; sensor 10; hobby servo, compute 8 | 8–20 | What the vendor makes, best category counts. |
 | **Role**: maker 15, robot reseller 8, distributor or unknown 5 | 5–15 | The maker holds the datasheet and the design; a reseller is a buy route. |
 | **Evidence**: own page read 4, in a parts library 3, found by 2+ searches 3 | 0–10 | Trust in the record. |
@@ -38,7 +38,7 @@ rankings do not move.
    per second per host, stops at the first 403 or 429, no logins). It counts distinct terms per audience
    (competition terms such as FRC, FTC, VEX, FIRST, STEM, K-12, classroom; hobby terms; research and industrial terms).
    The biggest side wins; if the runner-up has at least half as many and 2 or more, the vendor is `mixed`. The drop
-   keeps the terms and short snippets as evidence; raw pages stay in scratch.
+   keeps the terms and, per signal and audience, whole sentences with their page as evidence; raw pages stay in scratch.
 4. The vendor's own blurb and notes in the record, by the same rule.
 5. Nothing: `audience` null.
 
@@ -46,12 +46,15 @@ rankings do not move.
 
 | Vendor | Research score | Why |
 |---|---|---|
-| Unitree Robotics | 97 (2nd) | research/industrial (quadrupeds and humanoids used as research platforms) 30, SDK + ROS + URDF/MuJoCo + research use 22, actuator 20, maker 15, evidence 10 |
-| Franka Robotics | 93 (3rd) | research arm with ROS, SDK, sim models and university pages 30 + 25, arm 20, maker 15, in a library 3. It was 48 before: no role recorded, arm weighted low |
-| CubeMars | 79 (25th) | research/industrial 30, datasheets 4, actuator 20, maker 15, evidence 10. Few research signals read on its pages |
-| RobotShop | 50 (176th) | mixed (makers, schools, researchers) 15, actuator 20, reseller 8, evidence 7. Still first among robot shops (77) because mixed costs nothing there |
-| REV Robotics | 45 (231st of 788) | education/competition 0, no research signals counted, actuator 20, maker 15, evidence 10. Robot-shop view: 1st → 20th |
-| AndyMark | 42 (278th) | the FRC kit-of-parts supplier: education/competition 0, platform 20, maker 15, evidence 7. Robot-shop view: 10th → 37th |
+| Unitree Robotics | 97 (1st) | research/industrial 30; unitree_sdk2, unitree_ros, URDF/MuJoCo models and the A1 in the RMA paper (RSS 2021) 22; actuator 20; maker 15; evidence 10 |
+| Franka Robotics | 85 (9th) | research arm 30; ROS 2 and URDF/Gazebo from its own page, libfranka 17; arm 20; maker 15; in a library 3. It was 48 before: no role recorded, arm weighted low |
+| CubeMars | 84 (11th) | research/industrial 30; its page names MIT's Mini Cheetah, AK manuals 9; actuator 20; maker 15; evidence 10 |
+| RobotShop | 50 (176th) | mixed (makers, schools, researchers) 15; actuator 20; reseller 8; evidence 7. Still first among robot shops (77): mixed costs nothing there |
+| REV Robotics | 45 (231st of 788) | education/competition 0; no research signals counted; actuator 20; maker 15; evidence 10. Robot-shop view: 1st → 20th |
+| AndyMark | 42 (278th) | the FRC kit-of-parts supplier: education/competition 0; platform 20; maker 15; evidence 7. Robot-shop view: 10th → 37th |
+
+Every signal carries its evidence in `research.<signal>` = `{text, page, by}` (`by`: `page`, `known`, `owner`);
+`audience_basis.note` is a sentence quoting the vendor's own words (or the known fact).
 
 Rebuild: `python3 libraries/vendors/build_vendors.py`. New page check:
 `python3 libraries/vendors/check_audience.py --top 150 --raw <scratch folder>` (writes `drops/claude/claude_n_audience_<date>.json`).

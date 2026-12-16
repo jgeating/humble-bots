@@ -31,10 +31,17 @@ ABOUT = re.compile(r'href="([^"#]+)"[^>]*>[^<]{0,40}\b(about|company|research|ed
 def text_of(raw):
     raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
     raw = re.sub(r"(?s)<!--.*?-->", " ", raw)
-    meta = " ".join(re.findall(r'<meta[^>]+content="([^"]{0,400})"', raw, re.I))
-    t = html.unescape(meta + " " + re.sub(r"<[^>]+>", " ", raw))
+    meta = ".\n".join(re.sub(r"<[^>]*>?", " ", html.unescape(c)) for c in re.findall(
+        r'<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]{0,400})"', raw, re.I))
+    raw = re.sub(r"(?i)<(?:/?(?:p|div|li|ul|ol|h[1-6]|tr|td|th|section|article|header|footer|nav|button|option)\b|br)[^>]*>",
+                 "\n", raw)                 # block ends are sentence ends, so evidence never runs across a menu
+    t = html.unescape(html.unescape(meta + ".\n" + re.sub(r"<[^>]+>", " ", raw)))   # some sites escape twice
+    t = re.sub(r"<[^>]*>", " ", t.replace("\\r", " ").replace("\\n", " "))   # markup that was escaped in the source
+    t = re.sub(r'\b[\w-]+="[^"]*"|"?\}+"?|/?>', " ", t)   # attribute and JSON debris around escaped markup
+    t = re.sub(r"([.!?])\.\n", r"\1\n", t)
     t = re.sub(r"\S{40,}", " ", t)            # inline images, tokens and hashes are not words
-    return re.sub(r"\s+", " ", t)
+    t = re.sub(r"[ \t\r\f\v]+", " ", t)
+    return re.sub(r"\s*\n[\s\n]*", "\n", t)
 
 
 def get(url):
@@ -59,7 +66,7 @@ def check(v, raw_dir):
         rp.parse([])
     except Exception:
         rp.parse([])
-    pages, text = [], ""
+    pages, texts = [], []
     url = site
     for i in range(2):
         if not rp.can_fetch(UA, url):
@@ -79,19 +86,24 @@ def check(v, raw_dir):
             break
         (raw_dir / f"{v['id']}_{i}.html").write_text(raw)
         pages.append(final)
-        text += " " + text_of(raw)
+        texts.append(text_of(raw))
         m = ABOUT.search(raw)
         nxt = urljoin(final, m.group(1)) if m else None
         if not nxt or urlparse(nxt).netloc != urlparse(final).netloc or nxt == final:
             break
         url = nxt
-    return judge(e, pages, text)
+    return judge(e, pages, texts)
 
 
-def judge(e, pages, text):
+def judge(e, pages, texts):
+    """The drop entry: audience terms over all pages; per signal and audience, whole-sentence evidence and its page."""
+    text = "\n".join(texts)
     if len(text.strip()) < 200:
         return {**e, "status": "thin", "pages": pages, "note": "page has almost no text (script-rendered)"}
-    hits = scan(text)
+    hits = {}
+    for url, t in zip(pages, texts):
+        for k, hs in scan(t, url).items():
+            hits[k] = sorted(hits.get(k, []) + hs, key=lambda h: -min(len(h["text"]), 160))[:3]
     return {**e, "status": "ok", "pages": pages, "terms": terms(text),
             "hits": {k: v for k, v in hits.items() if k in TERMS or k in SIGNALS}}
 
@@ -143,9 +155,9 @@ def rescan(drop, raw_dir):
     d = json.loads(drop.read_text())
     for i, e in enumerate(d["audience"]):
         if e.get("pages"):
-            text = " ".join(text_of((raw_dir / f"{e['id']}_{j}.html").read_text()) for j in range(len(e["pages"])))
+            texts = [text_of((raw_dir / f"{e['id']}_{j}.html").read_text()) for j in range(len(e["pages"]))]
             keep = {k: e[k] for k in ("id", "name", "page", "accessed")}
-            d["audience"][i] = judge(keep, e["pages"], text)
+            d["audience"][i] = judge(keep, e["pages"], texts)
     d["blocked"] = [f"{e['page']}: {e['status']} {e.get('note', '')}" for e in d["audience"] if e["status"] != "ok"]
     drop.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
     print("rescanned", drop.name)
