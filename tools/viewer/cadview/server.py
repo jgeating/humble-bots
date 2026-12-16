@@ -3,8 +3,15 @@ the model (keeping their view) each time a new one arrives.
 
     GET  /                the viewer, live
     POST /push?name=&note= a .cvz body: the next version
-    GET  /models/N.cvz    version N (the last KEEP are kept in memory)
+    GET  /models/N.cvz    version N (the last KEEP pushes are kept in memory; versions from a folder are all kept)
+    GET  /versions        the versions as a list, oldest first: v, name, note, time, file
     GET  /events          server-sent events: "model" for each version, "log" for script output and errors
+
+A versions folder (serve/watch/open --versions DIR) survives restarts: DIR/index.json is a list, oldest first, of
+{"file": "01_x.cvz", "name": "...", "note": "...", "time": "..."} (without index.json, every *.cvz by name). It is
+read at start and again whenever it changes. A version is known by its name: a push or a folder entry with a name
+already listed replaces that version (same number) instead of adding one, so a script may both write the folder and
+push without making doubles.
 """
 from __future__ import annotations
 
@@ -32,16 +39,62 @@ class Hub:
         self.done = threading.Event()
         self.lock = threading.Lock()
 
-    def push(self, data: bytes, name: str = "", note: str = "") -> dict:
+    def push(self, data: bytes | None = None, name: str = "", note: str = "", path: Path | None = None, when: str = "",
+             announce: bool = True) -> dict:
+        """A new version, from bytes (a push) or a file (a versions folder). The same name replaces that version."""
         with self.lock:
-            v = (self.versions[-1]["v"] + 1) if self.versions else 1
-            rec = {"v": v, "name": name, "note": note, "time": time.strftime("%H:%M:%S"), "file": f"/models/{v}.cvz", "data": data}
-            self.versions = (self.versions + [rec])[-KEEP:]
-        self.send("model", self.info(rec))
+            rec = next((r for r in self.versions if name and r["name"] == name), None)
+            if rec is None:
+                v = (self.versions[-1]["v"] + 1) if self.versions else 1
+                rec = {"v": v, "name": name, "file": f"/models/{v}.cvz"}
+                self.versions.append(rec)
+            rec.update(note=note or rec.get("note", ""), time=when or time.strftime("%H:%M:%S"), data=data, path=path,
+                       stamp=time.time())
+            pushed = [r for r in self.versions if r["path"] is None]
+            drop = {id(r) for r in pushed[:-KEEP]}
+            self.versions = [r for r in self.versions if id(r) not in drop]
+        if announce:
+            self.send("model", self.info(rec))
         return rec
+
+    def data(self, rec: dict) -> bytes | None:
+        if rec["path"] is not None:
+            return rec["path"].read_bytes() if rec["path"].exists() else None
+        return rec["data"]
 
     def info(self, rec: dict) -> dict:
         return {k: rec[k] for k in ("v", "name", "note", "time", "file")} | {"versions": len(self.versions)}
+
+    def listing(self) -> list[dict]:
+        with self.lock:
+            return [{k: r[k] for k in ("v", "name", "note", "time", "file")} for r in self.versions]
+
+    def load_dir(self, d: Path, announce: bool = True) -> int:
+        """Read a versions folder (see the module notes); returns how many versions are new or changed."""
+        idx = d / "index.json"
+        try:
+            entries = json.loads(idx.read_text()) if idx.exists() else [{"file": f.name} for f in sorted(d.glob("*.cvz"))]
+        except (ValueError, OSError) as e:                # half written: the next look will find it whole
+            self.log(f"{idx}: {e}", "error")
+            return 0
+        if isinstance(entries, dict):
+            entries = entries.get("versions") or entries.get("models") or []
+        n, last = 0, None
+        for e in entries:
+            f = d / str(e.get("file", ""))
+            if not f.suffix or not f.is_file():
+                continue
+            name = e.get("name") or f.stem
+            rec = next((r for r in self.versions if r["name"] == name), None)
+            mt = f.stat().st_mtime
+            if rec and rec["path"] == f and rec.get("mtime") == mt and rec["note"] == e.get("note", rec["note"]):
+                continue
+            last = self.push(path=f, name=name, note=e.get("note", ""), when=str(e.get("time", "")), announce=False)
+            last["mtime"] = mt
+            n += 1
+        if n and announce:
+            self.send("model", self.info(last))
+        return n
 
     def send(self, event: str, payload: dict):
         msg = f"event: {event}\ndata: {json.dumps(payload)}\n\n".encode()
@@ -52,9 +105,16 @@ class Hub:
         self.send("log", {"text": text[-4000:], "level": level})
 
 
-def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path] | None = None) -> tuple[ThreadingHTTPServer, Hub]:
+def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path] | None = None,
+                versions: Path | None = None) -> tuple[ThreadingHTTPServer, Hub]:
     hub = Hub()
     files = files or {}
+    if versions is not None:
+        versions = versions.resolve()
+        versions.mkdir(parents=True, exist_ok=True)
+        print(f"cadview: {hub.load_dir(versions, announce=False)} version(s) from {versions}")
+        threading.Thread(target=watch_files, args=([versions / "index.json"], lambda: hub.load_dir(versions)),
+                         kwargs={"also": versions}, daemon=True).start()
 
     class H(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -85,10 +145,13 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
                 return self._send(200, hub.served[p.lstrip("/")], "application/json")
             if p == "/events":
                 return self._events()
+            if p == "/versions":
+                return self._send(200, json.dumps(hub.listing()).encode(), "application/json")
             if p.startswith("/models/"):
                 v = int(p.rsplit("/", 1)[1].split(".")[0])
                 rec = next((r for r in hub.versions if r["v"] == v), None)
-                return self._send(200, rec["data"], "application/octet-stream") if rec else self._send(404, b"gone")
+                data = hub.data(rec) if rec else None
+                return self._send(200, data, "application/octet-stream") if data is not None else self._send(404, b"gone")
             if p.startswith("/file/"):
                 f = files.get(p[6:])
                 return self._send(200, f.read_bytes(), "application/octet-stream") if f and f.exists() else self._send(404, b"no such file")
@@ -147,10 +210,10 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
     return srv, hub
 
 
-def watch_files(paths: list[Path], on_change, interval: float = 0.4):
-    """Call on_change() whenever any of the files (or any .py next to a script) changes."""
+def watch_files(paths: list[Path], on_change, interval: float = 0.4, also: Path | None = None):
+    """Call on_change() whenever any of the files (or any .py next to a script, or any .cvz in `also`) changes."""
     def stamp():
-        out = {}
+        out = {f: f.stat().st_mtime for f in also.glob("*.cvz")} if also is not None else {}
         for p in paths:
             group = list(p.parent.glob("*.py")) if p.suffix == ".py" else [p]
             for f in group:

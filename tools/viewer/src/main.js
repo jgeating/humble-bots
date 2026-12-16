@@ -1,6 +1,6 @@
 // cadview: one file (dist/cadview.js) that is the whole viewer.
 //
-// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15]
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&sketchpad=URL|0]
 // In a page:     <script type="module" src="cadview.js"></script>
 //                <cad-view src="model.cvz" ui="min" view="iso" max-mb="15" style="height: 420px"></cad-view>
 // From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
@@ -23,6 +23,7 @@ function options(get) {
     src: get('src'), ui: get('ui') || undefined, view: get('view') || undefined, title: get('title') || undefined, model: get('model') || undefined,
     live: get('live') || undefined, edges: get('edges') === null ? undefined : flag(get('edges')), wheel: get('wheel') || undefined,
     maxMB: get('max-mb') === null ? undefined : +get('max-mb'), hover: get('hover') === null ? undefined : flag(get('hover')),
+    sketchpad: get('sketchpad') || undefined,
   };
 }
 
@@ -46,6 +47,9 @@ const boot = () => {
   addStyle();
   const q = new URLSearchParams(location.search), o = options((k) => q.get(k));
   if (!o.src && host.dataset.src) o.src = host.dataset.src;
+  // on this computer the page offers "Send to sketchpad" (the concept-seed pad's shots server); ?sketchpad=0 turns it off
+  if (!o.sketchpad && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = 'http://127.0.0.1:8779';
+  if (o.sketchpad === '0') o.sketchpad = undefined;
   host.app = mountApp(host, { ...o, hash: true });
   window.cadview = host.app;           // for scripts and headless snapshots
 };

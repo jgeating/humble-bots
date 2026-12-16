@@ -13,6 +13,8 @@ Every change has to keep all of them working. Check each one that your change ca
 | Public widgets on humblehustle.dev | `<cad-view>` (`ui="min"`), `index.html?src=…` | small bundle, no outside hosts, light/dark from the page, phone width, wheel left to the article, big files behind a click |
 | Pictures to sketch on | Snapshot panel, `python -m cadview snap`, `cadview.snap.ortho()` | exact pixels per mm, ink from the image (not from edge lines), nothing from the UI in the picture |
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
+| Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection |
+| Sending a view to the sketchpad (owner sketches over it) | Snapshot panel, Shift+K | exact scale and axes in the request, only offered on 127.0.0.1 pages |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, Space, F, N, Shift+1…7, the measure
@@ -34,11 +36,26 @@ panel bottom right). The owner works in Onshape; don't invent a different conven
 | camera, views, fit, sections | `src/viewer.js` `place`, `view`, `fitBox`, `faceCut`, `section`, `preset` |
 | toolbar, menus, tips, shortcuts list, measure panel, right-click menu, tree, gate for big files, keys | `src/ui.js` (the list at its top) |
 | pictures | `src/snapshot.js`; headless jobs `render.html` + `cadview/snap.py` |
+| versions: folder, names, `/versions` | `cadview/server.py` `Hub.push`, `Hub.load_dir` (tests `tests/test_server.py`) |
+| version list and stepping (index files and live servers alike) | `src/ui.js` `show`, `drawVersions`, `stepVersion`, `live` |
+| Send to sketchpad | `src/ui.js` `sendToPad`; the camera frame from `src/snapshot.js` (`shot.frame`) |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
 
 New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)
 and in `onKey`. New buttons get a `data-tip` (and `data-key` if there is a key), never a `title`: the tips switch
 off as one, and a `title` would show anyway.
+
+## The sketchpad request
+
+`sendToPad` POSTs JSON to `<sketchpad>/api/underlay` (the pad answers CORS for 127.0.0.1 pages):
+`image_png_b64`, `name`, `view` ("cadview"), `width_px`, `height_px`, `to_scale`, `px_per_mm` (null in perspective),
+`right`, `up`, `look` (eye into the scene), `center_uv_mm`, `plane_point_mm` (`underlay.py`'s sidecar: pixel (x, y) is
+u = center_u + (x - W/2)/s, v = center_v - (y - H/2)/s, world = u·right + v·up + (plane_point·look)·look), plus
+`source`, `units`, `model`, `version`, `version_name`, `hidden` (part names), `section`. The pad (its shots
+server, http://127.0.0.1:8779) answers `{"ok": true, "view": "shot3", "open": "<url>"}` or `{"ok": false, "error"}`
+with 400. The page opens no tab: an open sketchpad page switches to the new sheet itself, and the pad opens Chrome if
+none is open; the note under the buttons links to it. Sheets the owner draws on are kept for good by the pad; ones left blank may be dropped.
+Checked: a front view at 26.1 px/mm read back to the model's bounding box within 0.1 mm.
 
 ## Traps already found
 
