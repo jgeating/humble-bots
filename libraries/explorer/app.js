@@ -120,7 +120,9 @@ function legendHTML(rs) {
   const v = V[S.tab];
   let h = "";
   if (v.color.startsWith("n:")) h = csLegendHTML(S.cs, rs.length - S.cs.n, fmt, esc);
-  else { const items = new Map(); rs.forEach((r) => { const [k, col] = catOf(r); items.set(k, col); }); h = [...items].slice(0, 10).map(([k, col]) => `<span><i style="background:${col}"></i>${esc(k)}</span>`).join(""); }
+  else { const items = new Map(); rs.forEach((r) => { const [k, col] = catOf(r); items.set(k, col); });
+    const ty = TAB[S.tab].type, ord = ty.all.map((k) => ty.txt(k)), c = v.color === "tq" && picking() ? "type" : v.color; // legend follows the filter list
+    h = [...items].sort((a, b) => c === "type" ? (ord.indexOf(a[0]) + 1 || 99) - (ord.indexOf(b[0]) + 1 || 99) : 0).slice(0, 10).map(([k, col]) => `<span><i style="background:${col}"></i>${esc(k)}</span>`).join(""); }
   if (picking()) return h;
   if (S.tab === "motors" && v.reflect) h += `<span title="actuator ÷ gear ratio"><i style="border:1.5px solid var(--ink);background:none"></i>÷ N</span>`;
   h += `<span class="buyl" title="fill strength = how easy to buy">${[3, 2, 1, 0].map((s) => `<i style="background:var(--ink);opacity:${BUY_OP[s]}" title="${BUY_TIP[s]}"></i>`).join("")}buy: card → none</span>`;
