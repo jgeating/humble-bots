@@ -251,6 +251,8 @@ Traps on the way:
 - **"Combine to a single Part Studio" with two files selected still made one Part Studio per file.** To see several imports together, make a new Part Studio and Derive each one with Placement "Base origin". The parts stay in their STEP coordinates.
 - **Swap an import under a Derive** by editing the Derive and picking the new Part Studio. Back out of the drilled-in part list with the "<" arrow first, or the search finds nothing.
 - **"f" (zoom to fit) fits the selection when something is selected**, for example right after confirming a feature. Press Escape and click empty space first.
+- **A STEP made of labelled compounds (one per screw), imported with "Import to this document", becomes an assembly plus one Part Studio tab per instance** (about 70 tabs for 70 screws). It also makes a single "<name> parts" Part Studio, which is the one to Derive. Import such files with "Combine to a single Part Studio" instead.
+- **If the browser window is covered or on another desktop Space, screenshots time out**, even though the page reports itself visible and DOM actions still work. Ask for the window to be brought to the front.
 - **Clean, high-resolution views without an image export:**
   - Hide the planes ("p") and the Origin (right-click › Hide).
   - Turn on View in high quality (view-cube menu).
