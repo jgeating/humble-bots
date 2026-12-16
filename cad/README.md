@@ -17,7 +17,7 @@ Designs themselves are not here. They live in each project's own (private) repos
 To use the reviewers and the skill in Claude Code, link them into a project's `.claude/` folder:
 
 ```bash
-ln -s ../../../humble-bots/cad/agents/cad-clearance-critic.md .claude/agents/
-ln -s ../../../humble-bots/cad/agents/cad-dfm-review.md .claude/agents/
-ln -s ../../../humble-bots/cad/skills/cad-start .claude/skills/
+ln -s ../../../humble-hustle/cad/agents/cad-clearance-critic.md .claude/agents/
+ln -s ../../../humble-hustle/cad/agents/cad-dfm-review.md .claude/agents/
+ln -s ../../../humble-hustle/cad/skills/cad-start .claude/skills/
 ```

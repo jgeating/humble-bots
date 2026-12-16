@@ -79,7 +79,7 @@ Designs are private. They live in the owner's private project repository, never 
 | Mode | lockstep or autonomous, as the owner set it |
 | State | one line, plus a link to the stream's latest handoff or status file |
 
-The method, tools, reviewers and skills stay here in `humble-bots/cad/`. Project rules, truths and decisions stay with the project.
+The method, tools, reviewers and skills stay here in `humble-hustle/cad/`. Project rules, truths and decisions stay with the project.
 
 ## 7. Tools here
 
