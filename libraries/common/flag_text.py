@@ -23,7 +23,7 @@ INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_ty
                       r"section_missing|outer_is_ear_envelope|from_table:|alloy_page_level|no_price|rfq_only|"
                       r"series_unknown|standard_not_stated|density_assumed|borderline:|pitch_column_|outer_w_h_read_as|"
                       r"corner_hole_is_slot|series_level_listing|section_image_is_photo|no_drawing:|outer_h_not_tabulated|"
-                      r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned)")
+                      r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned|distributor$|series_code:)")
 
 
 def _f(s):
@@ -38,6 +38,7 @@ def _cap(s):
 
 
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
+    (r"^spotcheck:\w+:(?:image|picture|photo)", lambda m: "A spot check found the photo does not show this exact model"),
     (r"^spotcheck:differs:([\w.]+):(.+?) vs (.+?)(?: \((.+)\))?$",
      lambda m: f"A spot check found {_f(m[1])} {m[3]}{' at ' + m[4] if m[4] else ''}; the record says {m[2]}"),
     (r"^spotcheck:(?:doubtful|differs):([\w.]+)\s*\((.+?)\)?$",
@@ -54,7 +55,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^(?:conflict|source_conflict):(.+)$", lambda m: f"Sources disagree: {m[1].replace('_', ' ').strip()}"),
     (r"^sources_conflict_on_(\w+)$", lambda m: f"Sources disagree on {_f(m[1].replace('_', ','))}"),
     (r"^(\w+?)_conflict(?:_on_page)?$|^(?:conflict|sources_disagree)_(\w+)$", lambda m: f"Sources disagree on {_f(m[1] or m[2])}"),
-    (r"^differs_from_earlier:(.+)$", lambda m: f"{_f(m[1])} differs from an earlier collection run; the newer reading is shown"),
+    (r"^differs_from_earlier:(.+)$", lambda m: f"{_f(m[1])} differs between two readings of the source; the newer one is shown"),
     (r"^(?:read_from_image|from_spec_image):(.+)$", lambda m: f"{_f(m[1])} read from a picture of the spec sheet, not from text"),
     (r"^from_drawing:(.+)$", lambda m: f"{_f(m[1])} measured from a drawing"),
     (r"^from_arm_lengths", lambda m: "Reach added up from the published arm lengths"),
@@ -124,10 +125,15 @@ def reader_notes(text):
     return (" ".join(keep) or None), (" ".join(work) or None)
 
 
+# a doubt that names a file, a drop, a schema, an agent or a fix log is a working note, never shown to readers
+WORKING = re.compile(r"schema|claude|gemini|chatgpt|\bdrops?\b|\.json|\.py\b|\.md\b|\bagents?\b|collector|upkeep|"
+                     r"sweep|\bround ?\d|reviews?/|supersedes|^fix\b|^section rebuilt|^envelope from|collection run", re.I)
+
+
 def doubts(flags):
     out = []
     for f in flags or []:
         s = sentence(f)
-        if s and s not in out:
+        if s and not WORKING.search(s) and s not in out:
             out.append(s)
     return out
