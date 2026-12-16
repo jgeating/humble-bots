@@ -24,7 +24,7 @@
     tables().forEach((t, i) => {
       const w = saved[tkey(t, i)]; if (!w) return;
       if (!t.dataset.hhCr) t.dataset.hhCr = String(i);
-      [...t.tHead.rows[0].cells].forEach((th, n) => { const px = w[ckey(th)]; if (px) css.push(`table[data-hh-cr="${t.dataset.hhCr}"] tr>:nth-child(${n + 1}){width:${px}px!important;min-width:${px}px!important;max-width:${px}px!important;overflow:hidden;text-overflow:ellipsis}`); });
+      [...t.tHead.rows[0].cells].forEach((th, n) => { const px = w[ckey(th)]; if (px) css.push(`table[data-hh-cr="${t.dataset.hhCr}"] tr>:nth-child(${n + 1}){box-sizing:border-box!important;width:${px}px!important;min-width:${px}px!important;max-width:${px}px!important;overflow:hidden;text-overflow:ellipsis}`); });
     });
     rules.textContent = css.join('');
   };
