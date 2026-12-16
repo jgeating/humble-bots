@@ -119,7 +119,7 @@ for (const path of pages) {
     if (frame) {
       const f = await frame.evaluate(() => {
         const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
-        const navs = [...document.querySelectorAll('nav, [role=tablist]')].filter(vis);
+        const navs = [...document.querySelectorAll('nav, [role=tablist]')].filter((e) => vis(e) && !(e.matches('[role=tablist]') && e.closest('aside'))); // tabs inside a side pane switch that pane, not the page
         const head = document.querySelector('header');
         return {
           // the page's name: [data-hb-title] if the page marks one (a content site with article headings), else its h1
