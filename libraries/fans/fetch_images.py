@@ -44,7 +44,7 @@ class Polite:
 
     def __init__(self):
         self.lock = collections.defaultdict(threading.Lock)
-        self.last, self.robots, self.blocked, self.n = {}, {}, {}, collections.Counter()
+        self.last, self.robots, self.blocked, self.n, self.disallowed = {}, {}, {}, collections.Counter(), set()
         self.glock = threading.Lock()
 
     def _wait(self, host):
@@ -69,7 +69,10 @@ class Polite:
                 except requests.RequestException:
                     rp.parse([])
                 self.robots[host] = rp
-        return rp.can_fetch(ci.UA["User-Agent"], url)
+        ok = rp.can_fetch(ci.UA["User-Agent"], url)
+        if not ok:
+            self.disallowed.add(host)
+        return ok
 
     def get(self, url, **kw):
         host = urlparse(url).netloc
@@ -132,12 +135,14 @@ def wide(raw_file):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True, help="scratch folder for raw downloads and the resume cache")
+    ap.add_argument("--skip", nargs="*", default=[], help="hosts not to contact this run (e.g. ones that answered 429 earlier)")
     a = ap.parse_args()
+    NET.blocked.update({h: "skipped this run (--skip)" for h in a.skip})
     raw = Path(a.raw); raw.mkdir(parents=True, exist_ok=True)
     cache_f = raw / "cache.json"
     cache = json.loads(cache_f.read_text()) if cache_f.exists() else {"page": {}, "img": {}}
     save = lambda: cache_f.write_text(json.dumps(cache))
-    rows = json.loads((EXPL / "fans.json").read_text())["fans"]
+    rows = json.loads((HERE / "data" / "fans.json").read_text())["fans"]   # full rows; the explorer copy is slim
     rej = set()
     if (HERE / "image_rejects.txt").exists():
         rej = {l.strip() for l in (HERE / "image_rejects.txt").read_text().splitlines() if l.strip() and not l.startswith("#")}
@@ -204,7 +209,7 @@ def main():
     rep = {"before": sum(1 for r in rows if r.get("images")), "after": len(by_id), "n": len(rows), "unique": len(used),
            "img_bytes": sum(f.stat().st_size for f in (EXPL / "img").glob("*.webp")), "thumbs_bytes": (EXPL / "thumbs.json").stat().st_size,
            "blocked": NET.blocked, "requests": dict(NET.n), "shared_rejected": shared_rej,
-           "robots_skipped": sorted({urlparse(u).netloc for u in list(cache["page"]) + list(cache["img"]) if not NET.allowed(u)})}
+           "robots_disallowed": sorted(NET.disallowed)}
     per = collections.defaultdict(lambda: [0, 0, 0])
     for r in rows:
         p = per[r["vendor"]]; p[0] += 1; p[1] += bool(r.get("images")); p[2] += r["id"] in by_id
