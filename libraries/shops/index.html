@@ -94,8 +94,8 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:12px;align-items:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .why{display:grid;grid-template-columns:34px 1fr;gap:1px 6px;font-size:12px}.why b{text-align:right}
 .ptag{display:inline-block;font-size:11px;border-radius:5px;padding:0 5px;margin:0 3px 3px 0;background:var(--soft)}
-@media(max-width:760px){#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so,.mm #cbtn{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
-.tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:300px}.pane button[data-shop]{margin:0 2px 4px 0}
+@media(max-width:760px){td{max-width:150px}#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so,.mm #cbtn{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
+.tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.pane button[data-shop]{margin:0 2px 4px 0}
 </style>
 </head>
 <body>
@@ -172,8 +172,8 @@ const mid=m=>((m.price_low_usd||0)+(m.price_high_usd||0))/2,mname=m=>m.model?[m.
 const MCOL={
  name:['Machine',m=>mname(m).toLowerCase(),m=>`<b>${esc(m.maker||'')}</b> ${esc(m.model||(m.maker?TN[m.type].toLowerCase():TN[m.type]))}`,'wide'],
  price:['Price est., each',m=>mid(m),m=>rng(m)?`<b>${esc(rng(m))}</b>`:'<span class="mute">not known</span>','pr'],
- type:['Type',m=>TN[m.type]||m.type,m=>esc(TN[m.type]||m.type),''],
- shop:['Shop',m=>SI[m.shop_id].name.toLowerCase(),m=>esc(SI[m.shop_id].name),''],
+ type:['Type',m=>TN[m.type]||m.type,m=>esc(TN[m.type]||m.type),'tight'],
+ shop:['Shop',m=>SI[m.shop_id].name.toLowerCase(),m=>esc(SI[m.shop_id].name),'tight'],
  km:['km',m=>kmf(SI[m.shop_id])??1e9,m=>kmf(SI[m.shop_id])??'','n'],
  n:['Qty',m=>-(m.count||1),m=>m.count||'1+','n'],
  axes:['Axes',m=>-(m.axes||0),m=>m.axes||'','n'],
@@ -194,17 +194,26 @@ function mfilters(shopOk){
  $('#makers').innerHTML=M.meta.makers.map(x=>x[0]).filter(k=>cm[k]||F.mk.includes(k)).sort((a,b)=>(cm[b]||0)-(cm[a]||0)).map(k=>ck('mk',k,k,cm[k],F.mk.includes(k))).join('');
  $('#ax5').checked=F.ax5;$('#pmax').value=F.pmax;$('#pmv').textContent=F.pmax<10?usd(PSTEP[F.pmax]):'any';
  $('#b-mt').textContent=F.mt.length+(F.ax5?1:0)||'';$('#b-mk').textContent=F.mk.length||'';$('#b-pr').textContent=F.pmax<10?'≤ '+usd(PSTEP[F.pmax]):''}
+// Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
+// Columns the reader switched on by hand, and the sorted one, are never dropped.
+let fitDrop=[],fitKeep=()=>false;
+function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'fitc'}));
+ st.textContent='';t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';
+ let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k])}}
+ st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':''}
+let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function mtable(){
  $('#head').innerHTML=Object.entries(MCOL).map(([k,c])=>`<th data-s="${k}" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${Object.values(MCOL).map(c=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
  $('#more').hidden=MV.length<=shown;const n=MV.reduce((a,m)=>a+(m.count||1),0);
- $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines'}
+ $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';
+ fitDrop=['travel','axes','n','basis','km','shop','type'];fitKeep=k=>k===msort.k&&k!=='price';fitCols()}
 function machinePane(){
  const m=msel;if(!m)return'<p class="mute">Pick a machine in the table.</p>';
  const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
  return `<h2>${esc(mname(m))}</h2><p><span class="tg">${esc(TN[m.type]||m.type)}</span>${m.count>1?` <span class="mute">${m.count} of them</span>`:''}</p>
  <dl class="kv">${[['Axes',m.axes],['Travel',[m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join(' × ')+(m.x_mm?' mm':'')],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
- <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?'What used machines of this type usually sell for. This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
+ <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
  <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s)} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
  ${others.length?`<h3>Also at</h3><p>${others.map(x=>`<button data-shop="${esc(x.shop_id)}">${esc(SI[x.shop_id].name)}</button>`).join(' ')}</p>`:''}`}
 function machineNum(){
@@ -216,7 +225,7 @@ function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of 
 function setMode(){
  mode=location.hash==='#machines'?'machines':'shops';const on=mode==='machines';document.body.classList.toggle('mm',on);
  for(const a of $$('#views a'))a.classList.toggle('on',a.dataset.view===mode);
- $('#tab1').textContent=on?'Machine':'Shop';$('#q').placeholder=on?'Search maker, model or type':'Search name, town, machine make or model';$('#d-kind').open=!on;
+ $('#tab1').textContent=on?'Machine':'Shop';$('#q').placeholder=on?'Search maker, model or type':'Search name, town or machine';$('#d-kind').open=!on;
  if(on&&!M){$('#tb').innerHTML='<tr><td>Loading machines…</td></tr>';$('#head').innerHTML='';
   fetch('data/machines.json').then(r=>r.json()).then(d=>{M=d;for(const t of d.meta.types)TN[t[0]]=t[1];d.machines.forEach((m,i)=>{m._i=i;if(/^not stated$/i.test(m.model||''))m.model=null});if(D){priced();update()}}).catch(()=>{$('#tb').innerHTML='<tr><td>Could not load the machine list.</td></tr>'});return}
  if(D)update()}
@@ -279,7 +288,8 @@ function table(){
  $('#more').hidden=V.length<=shown;
  $('#count').textContent=`${V.length} of ${S.length}`;
  $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
- $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(COL[k][0])}</span><button data-mv="${i}" data-dir="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-dir="1" aria-label="Move down">↓</button></div>`).join('')+'<p>Drag a column header to move it.</p>';
+ fitDrop=['certs','inds','makes','big','kind','town','ax5','fit','mach','km'];fitKeep=k=>!COL[k][4]||k===sort.k&&k!=='fit';fitCols();
+ $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(COL[k][0])}</span><button data-mv="${i}" data-dir="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-dir="1" aria-label="Move down">↓</button></div>`).join('')+'<p>Drag a column header to move it. Columns that do not fit are left out; extra ones you add always show.</p>';
 }
 function update(keepShown){
  ui.F=F;ui.sort=sort;saveUi();

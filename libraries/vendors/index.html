@@ -81,6 +81,7 @@ svg.map{width:100%;height:auto;background:var(--soft);border-radius:10px;display
 svg.map{cursor:grab;touch-action:none;user-select:none}svg.map path{fill:var(--panel);stroke:var(--mute);stroke-width:.6px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}svg.map path.has{fill:color-mix(in srgb,var(--accent) 16%,var(--panel))}svg.map path.on{fill:color-mix(in srgb,var(--accent) 40%,var(--panel));stroke:var(--accent)}svg.map path:hover{stroke:var(--accent)}
 .mapw{position:relative}.zb{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px}.zb button{width:30px;min-height:30px;padding:0;background:var(--panel)}.gbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:38px;padding:6px 0}svg.map circle{fill:var(--accent);fill-opacity:.55;stroke:var(--accent);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}svg.map circle.on{fill-opacity:1}
 svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:middle}
+@media(max-width:760px){td{max-width:150px}}
 @media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt,main.noside,main.nofilt.noside{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}main.nofilt #q{display:block}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
 </style>
 </head>
@@ -210,11 +211,19 @@ function compute(){
   const c=COL[sort.k][1];
   R=V.filter(match).sort((a,b)=>{const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
 }
+// Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
+// Columns the reader switched on by hand, and the sorted one, are never dropped.
+let fitDrop=[],fitKeep=()=>false;
+function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'fitc'}));
+ st.textContent='';t.style.width='max-content';const w={},at={};[...$('#head').children].forEach((h,i)=>{w[h.dataset.s]=h.offsetWidth;at[h.dataset.s]=i+1});t.style.width='';
+ let sum=Object.values(w).reduce((a,b)=>a+b,0);const out=[];for(const k of fitDrop){if(sum<=tw.clientWidth)break;if(w[k]&&!fitKeep(k)){sum-=w[k];out.push(at[k])}}
+ st.textContent=out.length?out.map(i=>`#head>:nth-child(${i}),#tb>tr>:nth-child(${i})`).join(',')+'{display:none}':''}
+let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
-  const K=vis();
+  const K=vis();fitDrop=['state','lib','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k;
   $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="Click to sort, drag to move">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
-  $('#more').hidden=R.length<=shown;
+  $('#more').hidden=R.length<=shown;fitCols();
   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${V.length.toLocaleString('en-US')} vendors`;
   $('#vname').textContent=F.type?TL(F.type)+(F.type==='robot_shop'?': professional and research hardware first':SHOPT.includes(F.type)?': best places to buy first':''):F.cats.length===1&&byResearch()?CAT[F.cats[0]].label+': professional and research hardware first':'All vendors';
 }
@@ -353,7 +362,7 @@ function badges(){
   for(const k in n)$('#b-'+k).textContent=n[k]||'';
 }
 function cmenu(){
-  $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} ${LOCK.includes(k)?'disabled checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(k==='keep'?'Keep star':COL[k][0])}</span><button data-mv="${i},-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" aria-label="Move down" ${i<ui.cols.length-1?'':'disabled'}>↓</button></div>`).join('')+'<p>Or drag a header, or right-click it. Name and B2B / B2C always show.</p>';
+  $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} ${LOCK.includes(k)?'disabled checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(k==='keep'?'Keep star':COL[k][0])}</span><button data-mv="${i},-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" aria-label="Move down" ${i<ui.cols.length-1?'':'disabled'}>↓</button></div>`).join('')+'<p>Or drag a header, or right-click it. Columns that do not fit are left out; extra ones you add always show.</p>';
 }
 function sizes(){const m=$('#main');if(ui.wf)m.style.setProperty('--wf',ui.wf+'px');if(ui.wr)m.style.setProperty('--wr',ui.wr+'px')}
 function drag(h,key,sign){
