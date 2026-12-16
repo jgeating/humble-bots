@@ -13,6 +13,7 @@ import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
 import machine_checks as MC  # noqa: E402  one kind and price per model; prices agree with their reasons
 import model_names as MN  # noqa: E402  one spelling per maker + model
 import notes_text as NT  # noqa: E402  collectors' working notes out of what readers see
+REWRITE = NT.load_rewrites(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notes_rewrite.json'))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAX = json.load(open(os.path.join(HERE, 'taxonomy.json')))
@@ -234,6 +235,7 @@ def main():
             r['kind'] = 'not_shop'
             r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'Not a machine shop: ' + rv['not_shop'][sid]
         NT.clean(r)
+        NT.rewrite(r, REWRITE)
         r['fit'], r['fit_why'] = fit(r)
         out.append(r)
     out.sort(key=lambda r: -r['fit'])

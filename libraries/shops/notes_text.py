@@ -7,6 +7,7 @@ unknown" says nothing and goes. Then whole notes and sentences about collecting 
 ("machines-2: ..."), directory inputs, geocoding, "prior knowledge - verify", "not read". Nothing else changes
 (vendors' check() runs on every text).
 """
+import json
 import os
 import re
 import sys
@@ -42,4 +43,20 @@ def clean(r):
     finally:
         RT.WORK = old
     r["work_notes"] = sink or None
+    return r
+
+
+def load_rewrites(path):
+    """notes_rewrite.json: {shop id: note for readers}, hand-written where cutting cannot make a note readable."""
+    return json.load(open(path)) if os.path.exists(path) else {}
+
+
+def rewrite(r, table):
+    """A hand-written note replaces the cut one; the note it replaces goes to work_notes, never shown."""
+    new = table.get(r.get("id"))
+    if new is None:
+        return r
+    if r.get("notes"):
+        r["work_notes"] = (r.get("work_notes") or []) + [r["notes"]]
+    r["notes"] = new or None
     return r
