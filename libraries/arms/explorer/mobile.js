@@ -70,3 +70,22 @@
     fire(best, "mousemove", x, y); fire(best, "click", x, y);
   }, true);
 })();
+
+// ---------- tables: as many columns as fit, least useful dropped first; a "+N" button in the header shows them all ----------
+// fitTable(table, box, { drop: [column numbers, first to go first], keep: (n) => never drop }). Runs again when the box changes width.
+window.fitTable = (t, box, o) => {
+  if (!t.tHead) return;
+  if (o) { t._fit = { ...o, all: t._fit ? t._fit.all : false }; } else o = t._fit;
+  o = t._fit; const head = t.tHead.rows[0], old = head.querySelector(".morec"); if (old) old.remove();
+  const st = document.getElementById(t.id + "-fit") || document.head.appendChild(Object.assign(document.createElement("style"), { id: t.id + "-fit" }));
+  st.textContent = ""; t.classList.add("fitting"); const w = [...head.cells].map((c) => c.offsetWidth); t.classList.remove("fitting");
+  const cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); let sum = w.reduce((a, b) => a + b, 0); const out = [], small = room < 480, BTN = small ? 48 : 114;
+  if (sum > room) {
+    if (!o.all) { for (const i of o.drop) { if (sum <= room - BTN) break; if (!o.keep || !o.keep(i)) { sum -= w[i]; out.push(i); } } }
+    if (o.all || out.length) {
+      const th = document.createElement("th"); th.className = "morec"; th.innerHTML = `<button type="button" title="${o.all ? "Show the columns that fit" : "Show all columns"}">${o.all ? (small ? "Fewer" : "Fewer columns") : "+" + out.length + (small ? "" : out.length > 1 ? " columns" : " column")}</button>`;
+      th.firstChild.onclick = (e) => { e.stopPropagation(); t._fit.all = !t._fit.all; fitTable(t, box); if (!t._fit.all) box.scrollLeft = 0; }; head.appendChild(th); }
+  }
+  if (out.length) st.textContent = out.map((i) => `#${t.id} tr>:nth-child(${i + 1})`).join(",") + "{display:none}";
+  if (!box._fitw) { box._fitw = box.clientWidth; new ResizeObserver(() => { const x = box.clientWidth, n = box.querySelector("table"); if (x && x !== box._fitw) { box._fitw = x; if (n && n._fit) fitTable(n, box); } }).observe(box); }
+};

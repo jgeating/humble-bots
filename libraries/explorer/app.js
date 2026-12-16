@@ -252,7 +252,7 @@ const isNumCol = (k) => !!FT()[k];
 function cellHTML(r, k) {
   const ty = T().type;
   if (k === "img") return `<td class="th">${thumb(r)}</td>`;
-  if (k === "name") { const w = r.vendor.split(" ")[0] + " "; return `<td><small>${esc(r.vendor)}</small>${esc(r.name.startsWith(w) ? r.name.slice(w.length) : r.name)}</td>`; }
+  if (k === "name") { const w = r.vendor.split(" ")[0] + " "; return `<td class="nm"><small>${esc(r.vendor)}</small>${esc(r.name.startsWith(w) ? r.name.slice(w.length) : r.name)}</td>`; }
   if (k === "type") { const c = ty.key(r); return `<td><span class="dot" style="background:var(${ty.col(c)})"></span> ${esc(ty.txt(c))}</td>`; }
   if (k === "hol") { const x = holOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.hollow ? (r.derived.bore_any_mm ? "Ø" + fmt(r.derived.bore_any_mm) : "✓") : r.derived.hollow === false ? "—" : "?"}</span></td>`; }
   if (k === "enc") { const x = encOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.enc2 ? "✓" : r.derived.enc2 === false ? "—" : "?"}</span></td>`; }
@@ -280,10 +280,13 @@ function table(rs) {
   tb.innerHTML = `<thead><tr>${cols.map((k) => `<th data-k="${k}"${isNumCol(k) ? ' class="n"' : ""}>${label(k)}${S.sort && S.sort[0] === k ? (S.sort[1] > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>${rowsHTML(0, S.tbl.n)}</tbody>`;
   pane.scrollTop = keep;
   tb.onclick = (e) => { const th = e.target.closest("th"), tr = e.target.closest("tbody tr");
-    if (th) { const k = th.dataset.k; if (k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
+    if (th) { const k = th.dataset.k; if (!k || k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
     if (tr && tr.dataset.id) select(T().data().find((r) => r.id === tr.dataset.id)); };
   pane.onscroll = moreRows; moreRows();
+  fitTable(tb, pane, { drop: TDROP.map((k) => cols.indexOf(k)).filter((i) => i >= 0), keep: (i) => S.sort && S.sort[0] === cols[i] });
 }
+// least useful first when the pane is too narrow for all of them
+const TDROP = ["n_fields", "made", "hol", "enc", "drv", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
 const rowsHTML = (a, b) => S.tbl.data.slice(a, b).map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${S.tbl.cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("");
 function moreRows() { // append the next chunk while the last rendered row is within a screen of the bottom
   const pane = $("tablepane"), t = S.tbl; if (!t || !pane) return;

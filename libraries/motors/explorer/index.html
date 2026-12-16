@@ -194,7 +194,9 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 .build label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 9px; }
 .build .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-.twocol table td { white-space: normal; }
+.twocol table td { white-space: normal; } .twocol .pill { white-space: normal; } .twocol { min-width: 0; } .twocol > * { min-width: 0; } .twocol .rel span { overflow-wrap: anywhere; }
+@media (max-width: 760px) { #tbl td.nm { max-width: 150px !important; } }
+#tbl td.nm { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 980px) { main, main.noside, main.nofilt { grid-template-columns: minmax(0, 1fr); overflow: auto; gap: 12px; } .hz, .ptog { display: none !important; } #detail > :first-child { margin-right: 0; } .center { grid-template-rows: 380px 300px; } .app { height: auto; } html, body { height: auto; } .build { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ldbar i.ind { animation: none; } }
 </style>
