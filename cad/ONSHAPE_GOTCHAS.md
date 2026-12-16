@@ -246,3 +246,13 @@ Traps on the way:
   - One labelled compound per screw instance keeps the geometry shared (2.5 MB) and every name.
 - **The Reference manager ("update to latest / selective update") acts on the open tab only.** Version-bump each Part Studio that derives a publication.
 - **A Derive's version can be chosen directly:** Part Studio field › version-graph icon › pick the version. This works even when no "newer version" badge shows yet.
+
+## Small detail features (2026-12-15, EYOU RP90L vendor match)
+
+- **A sketch circle's diameter dimension can fail with "A dimension cannot be created between these items"** when the circle overlaps part edges. Instead, use the circle only for its centre point and cut with Hole (Simple, custom diameter, "Start from sketch plane", Blind). If Hole's preview points out of the part, use the flip arrow next to Termination. The flip can also clear Merge scope, so check that field again.
+- **Hole fails with "Hole creates invalid geometry"** when the hole is exactly tangent to a face, for example a Ø2 hole whose edge touches the OD. Move the centre to break through cleanly, or keep it clear of the face.
+- **Feature mirror of a Hole failed.** Mirror the circle in the sketch instead: search for the sketch "Mirror" tool, click the mirror line first, then the circle, and add the new centre point to the same Hole. A feature Circular pattern of the Hole then works. Use a skeleton mate connector as the pattern axis.
+- **Dimension inputs open with the value selected:** type the new value straight away. Pressing cmd+a first can select the page instead, and the edit is lost.
+- **Fields shift between dialogs.** An Offset tick or a Blind depth moves the rows below it, so a typed value can land in the wrong field (Angle instead of Instance count). Read the dialog again after each change.
+- **An uploaded import does not show in the tab bar until the page is reloaded.** Check the notifications panel (it lists each import's steps) before uploading again.
+- **Version descriptions refuse `>` and `<`** ("Description cannot contain HTML"). Write "to" instead of an arrow.
