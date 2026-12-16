@@ -6,9 +6,10 @@
 // Speed: the rail is rebuilt only when its structure changes (tab, axes, colour, ranges); every other click
 // patches it in place (syncRail). Loaded after app.js, before sidebar.js and panels.js.
 "use strict";
-// Owner 2026-12-15: side panes start folded unless essential. Filters stay; the detail pane opens with a record.
+// Owner 2026-12-15/16: filters start open; the detail pane starts open too (12-16, it is useful). A folded pane takes no
+// room and leaves a small button floating over the chart.
 const UIK = "explorer2-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
-if (UI.noside == null) UI.noside = true;
+if (UI.noside == null) UI.noside = false; // owner 2026-12-16: the detail pane is useful, so it starts open
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
 const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 });
 const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';

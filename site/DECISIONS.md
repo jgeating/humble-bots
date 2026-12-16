@@ -6,6 +6,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-16 **Manufacturing has a Machines view:** every machine the shops list, searchable, with an estimated price, its reason and how good the estimate is.
 - 2026-12-16 **Components ranks by relevance: names a robotics engineer already knows and resellers of the big robot and actuator brands come first** (Seeed Studio and RobotShop near the top), weighed with fit for professional and research use; school-competition suppliers stay listed, lower down. (Owner, later the same day, replacing research fit alone.)
 - 2026-12-16 **The folded sidebar always opens on hover,** so nobody has to click to navigate.
+- 2026-12-16 **The detail pane starts open in the libraries;** the owner finds it useful. A folded pane takes no room: a small button floats over the chart's corner to open it again. This replaces the 12-15 rule below for the detail pane.
 - 2026-12-15 **Side panes start folded unless essential.** The filter pane stays open with only its basic groups open; a detail pane opens with a record.
 - 2026-12-15 **A page opens on a view that is not overwhelmingly populated.** Motors and Actuators open on picks shown by photo, with every record one click away.
 - 2026-12-15 **Fans and Robot arms open on the chart;** their gallery is the second tab. Extrusions open on the gallery.

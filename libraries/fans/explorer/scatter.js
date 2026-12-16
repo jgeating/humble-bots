@@ -56,9 +56,10 @@ async function _load(url) {
   } finally { el.remove(); }
 }
 // ---------- panes: collapsible filter pane (left) and detail pane (right), both resizable; kept per library ----------
-// Owner 2026-12-15: side panes start folded unless essential. Filters stay; the detail pane opens with a record.
+// Owner 2026-12-15/16: filters start open; the detail pane starts open too (12-16, it is useful). A folded pane takes no
+// room and leaves a small button floating over the chart.
 const _UIK = "lib2-ui-" + (CFG.rows || "x"), _UI = (() => { try { return JSON.parse(localStorage.getItem(_UIK)) || {}; } catch (e) { return {}; } })();
-if (_UI.noside == null) _UI.noside = true;
+if (_UI.noside == null) _UI.noside = false; // owner 2026-12-16: the detail pane is useful, so it starts open
 const _saveUI = () => { try { localStorage.setItem(_UIK, JSON.stringify(_UI)); } catch (e) {} };
 function _panes() {
   const m = $("v-chart"), rail = $("rail"), side = $("side"), plot = document.querySelector(".plot"); if (!m || !rail || !side) return;
@@ -67,6 +68,7 @@ function _panes() {
   const hz = (id) => { const h = document.createElement("div"); h.className = "hz"; h.id = id; h.title = "Drag to resize"; return h; };
   m.insertBefore(hz("hz1"), plot); m.insertBefore(hz("hz2"), side);
   const apply = (side) => { m.classList.toggle("nofilt", !!_UI.nofilt); if (side) m.classList.toggle("noside", !!_UI.noside);
+    const f = $("ftog"), s = $("stog"); f && f.classList.toggle("float", !!_UI.nofilt); s && s.classList.toggle("float", m.classList.contains("noside"));
     if (_UI.wf) m.style.setProperty("--wf", _UI.wf + "px"); if (_UI.wr) m.style.setProperty("--wr", _UI.wr + "px"); };
   apply(true);
   $("stog").onclick = () => { _UI.noside = !m.classList.contains("noside"); _saveUI(); apply(true); draw(); };

@@ -123,7 +123,9 @@ function render(keep) {
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
-    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div>`;
+    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><button type="button" class="tbtog" id="tbtog" aria-controls="tablepane"></button><div class="card" id="tablepane"><table id="tbl"></table></div>`;
+    const tt = () => { const on = !!UI.tbl; c.classList.toggle("notbl", !on); $("tbtog").setAttribute("aria-expanded", on); $("tbtog").textContent = on ? "Hide table" : "Show table"; };
+    $("tbtog").onclick = () => { UI.tbl = !UI.tbl; saveUI(); tt(); draw(); }; tt();
     rail(); detail(keep ? S.sel : null); draw();
     return;
   }

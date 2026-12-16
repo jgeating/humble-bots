@@ -13,15 +13,19 @@ nav a { font-weight:600; padding:5px 14px; border-radius:8px; color:var(--muted)
 main { min-height:0; display:grid; grid-template-columns:230px minmax(0,1fr) 320px; gap:12px }
 /* filter pane and detail pane: resizable (drag the handles), collapsible to a strip; same look as the vendor master */
 main#v-chart { --wf:264px; --wr:320px; grid-template-columns:var(--wf) 10px minmax(0,1fr) 10px var(--wr); gap:0 }
-main#v-chart.nofilt { grid-template-columns:46px 10px minmax(0,1fr) 10px var(--wr) } main#v-chart.noside { grid-template-columns:var(--wf) 10px minmax(0,1fr) 10px 46px }
-main#v-chart.nofilt.noside { grid-template-columns:46px 10px minmax(0,1fr) 10px 46px }
-main.nofilt #rail > *:not(.ftop), main.nofilt #q { display:none } main.nofilt #rail { padding:8px 6px; overflow:hidden }
-main.noside #sidec { display:none } main.noside #side { padding:8px 6px; overflow:hidden }
+main#v-chart { position:relative } main#v-chart.nofilt { grid-template-columns:0 0 minmax(0,1fr) 10px var(--wr) } main#v-chart.noside { grid-template-columns:var(--wf) 10px minmax(0,1fr) 0 0 }
+main#v-chart.nofilt.noside { grid-template-columns:0 0 minmax(0,1fr) 0 0 }
+/* a folded pane takes no room: its button floats small over the chart's corner (owner 2026-12-16) */
+.ptog.float { position:absolute; top:8px; z-index:6; width:28px; min-height:28px; border-radius:8px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:var(--shadow) }
+main.nofilt #rail, main.noside #side { padding:0 !important; background:none; box-shadow:none; overflow:visible; min-width:0 }
+main.nofilt #ftog { left:8px } main.noside #stog { right:8px }
+main.nofilt #rail > *:not(.ftop), main.nofilt #q { display:none } main.nofilt .ftop { display:block }
+main.noside #sidec { display:none } 
 main.nofilt #hz1, main.noside #hz2 { pointer-events:none } main.nofilt #hz1::after, main.noside #hz2::after { display:none }
 .hz { cursor:col-resize; position:relative; touch-action:none } .hz::after { content:''; position:absolute; left:4px; top:40%; bottom:40%; width:2px; border-radius:2px; background:var(--line) }
 .hz:hover::after, .hz.on::after { background:var(--accent); top:10%; bottom:10% }
 .ptog { flex:none; width:34px; min-height:34px; padding:0; display:grid; place-items:center }
-#side { position:relative } #stog { float:right; margin:0 0 6px 8px } main.noside #stog { float:none; margin:0 }
+#side { position:relative } #stog { float:right; margin:0 0 6px 8px } main.noside #stog { float:none; margin:0 } main.noside #side { position:static }
 
 .card { background:var(--panel); border-radius:14px; box-shadow:var(--shadow); min-height:0; overflow:auto }
 #rail { padding:10px 12px; display:flex; flex-direction:column; gap:6px } #rail > * { flex:none } #rail h3 { font-size:11px; text-transform:uppercase; color:var(--muted); margin:6px 0 0 }
