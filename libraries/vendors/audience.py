@@ -97,6 +97,9 @@ def scan(text, page=None):
             if k == "academic" and (m.group(0).split()[0] in GENERIC
                                     or len(re.findall(r"\b[a-z]{2,}\b", t)) < 2):   # a title-case list entry
                 continue
+            if k in SIGNALS and (sum(ord(c) > 0x2ff for c in t) > 0.1 * len(t)      # evidence is an English sentence
+                                 or re.match(r"(?:\W|…)*(?:and|or|but|with|plus|as well)\b", t)):   # not a fragment
+                continue
             if len(t.split()) >= (8 if k == "academic" else 2):   # a named place in a real sentence, not a list entry
                 hits.setdefault(t, {"text": t, "page": page, "term": m.group(0)})
         if hits:
