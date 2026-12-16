@@ -104,3 +104,32 @@ window.progressHTML = (r) => {
     + (open.length ? `<details><summary>${open.length} step${open.length > 1 ? "s" : ""} still open</summary><ul class="popen">${open.map((s) => `<li><b class="ps-${e(s.state)}">${e(s.label)}</b> <span><i>${e(W[s.state] || s.state)}:</i> ${e(s.note)}${s.who ? ` <em>Next: ${who[s.who] || e(s.who)}.</em>` : ""}</span></li>`).join("")}</ul></details>` : `<p class="pdone">Every step is done.</p>`)
     + `</div>`;
 };
+
+// ---------- a record's photos: r.photos = [{src, w, h, credit, page}], best first (owner 2026-12-16) ----------
+// photosHTML(r, base): the first photo large, the others small beside it; any of them opens a large view over the
+// page (arrows or swipe for the next, Esc or a click outside to close). base: the library folder seen from the page.
+window.photosHTML = (r, base) => {
+  const P = r && r.photos; if (!Array.isArray(P) || !P.length) return "";
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  window._phs = window._phs || {}; const key = String(r.id ?? r._i); window._phs[key] = P.map((p) => ({ ...p, url: base + p.src }));
+  const one = (p, i) => `<button type="button" class="phb${i ? " phs" : ""}" data-ph="${e(key)}" data-n="${i}" title="Open the photo large"><img src="${e(base + p.src)}" alt="" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}></button>`;
+  return `<div class="photos">${one(P[0], 0)}${P.length > 1 ? `<div class="phrow">${P.slice(1).map((p, i) => one(p, i + 1)).join("")}</div>` : ""}</div>`;
+};
+(() => {
+  let box, L = [], n = 0;
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const show = () => { const p = L[n]; box.querySelector("img").src = p.url; box.querySelector("img").alt = p.credit || "";
+    box.querySelector(".phcap").innerHTML = `${L.length > 1 ? `<span>${n + 1} of ${L.length}</span> · ` : ""}${p.page && /^https?:/.test(p.page) ? `<a href="${e(p.page)}" target="_blank" rel="noopener">${e(p.credit || "source")} ↗</a>` : e(p.credit || "")}`;
+    box.querySelectorAll(".phnav").forEach((b) => (b.hidden = L.length < 2)); };
+  const go = (d) => { n = (n + d + L.length) % L.length; show(); };
+  const make = () => { box = document.body.appendChild(Object.assign(document.createElement("dialog"), { id: "phbox", className: "phbox" }));
+    box.setAttribute("aria-label", "Photo");
+    box.innerHTML = `<button type="button" class="phx" aria-label="Close">✕</button><button type="button" class="phnav php" aria-label="Previous photo">‹</button><img alt=""><button type="button" class="phnav phn" aria-label="Next photo">›</button><div class="phcap"></div>`;
+    box.querySelector(".phx").onclick = () => box.close(); box.querySelector(".php").onclick = () => go(-1); box.querySelector(".phn").onclick = () => go(1);
+    box.addEventListener("click", (ev) => { if (ev.target === box) box.close(); });
+    box.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") go(1); else if (ev.key === "ArrowLeft") go(-1); });
+    let x0 = null; box.addEventListener("pointerdown", (ev) => (x0 = ev.clientX)); box.addEventListener("pointerup", (ev) => { if (x0 != null && Math.abs(ev.clientX - x0) > 50 && L.length > 1) go(ev.clientX < x0 ? 1 : -1); x0 = null; }); };
+  document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest("[data-ph]"); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation(); L = (window._phs || {})[b.dataset.ph] || []; if (!L.length) return; n = +b.dataset.n || 0;
+    if (!box) make(); show(); if (!box.open) box.showModal(); }, true);
+})();
