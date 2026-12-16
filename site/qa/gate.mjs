@@ -19,7 +19,7 @@ const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 
 // what a page may load from outside the site, and where a public page may never link
 const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humblehustle.dev'];
-const PRIVATE_LINK = /claude\.ai\/|lab\.humble-hustle\.com|localhost|127\.0\.0\.1|^file:|\/Users\//i;
+const PRIVATE_LINK = /claude\.ai\/|lab\.humblehustle\.dev|localhost|127\.0\.0\.1|^file:|\/Users\//i;
 const BUDGET_KB = { first: 1500, parse: 8000 }; // downloaded before the page is usable, as the host sends it (text compressed)
 const TEXT = /json|javascript|css|html|svg|xml|text\//; // what GitHub Pages gzips
 const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'phone', width: 390, height: 844 }];

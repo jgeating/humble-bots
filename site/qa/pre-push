@@ -1,0 +1,12 @@
+#!/bin/sh
+# Installed into .git/hooks by site/qa/release.mjs. `live` is what humblehustle.dev is built from.
+[ -n "$HH_RELEASE" ] && exit 0
+while read -r _ _ ref _; do
+  case "$ref" in
+    refs/heads/live)
+      echo "Blocked: live is the public site. Publish with:  cd site && npm run release   (site/qa/RULES.md)" >&2; exit 1 ;;
+    refs/heads/main)
+      echo "Note: pushing to main does not publish. To put it on humblehustle.dev:  cd site && npm run release" >&2 ;;
+  esac
+done
+exit 0
