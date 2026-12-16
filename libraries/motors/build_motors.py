@@ -17,9 +17,9 @@ SRC, OUT = LIBS / "explorer" / "index.html", LIBS / "motors" / "explorer" / "ind
 def main():
     html = SRC.read_text(encoding="utf-8")
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../explorer/">', 1)
-    html = re.sub(r"<title>.*?</title>", "<title>Humble Bots Motor Benchmark</title>", html, count=1)
-    html = html.replace("<h1>Actuator <span>Benchmark</span></h1>", "<h1>Motor <span>Benchmark</span></h1>", 1)
-    html = html.replace('<script>window.TABS = window.TABS || "actuators,link,sources";</script>',
+    html = re.sub(r"<title>.*?</title>", "<title>Humble Bots Motor Library</title>", html, count=1)
+    html = html.replace("<h1>Actuator <span>Library</span></h1>", "<h1>Motor <span>Library</span></h1>", 1)
+    html = html.replace('<script>window.TABS = window.TABS || "actuators,sources";</script>',
                         '<script>window.TABS = "motors,sources";</script>', 1)
     assert "<base " in html and 'window.TABS = "motors,sources"' in html, "explorer/index.html changed shape"
     OUT.parent.mkdir(parents=True, exist_ok=True)

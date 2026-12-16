@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Humble Bots Robot Arm Library</title>
@@ -6,7 +7,7 @@
 <link rel="stylesheet" href="scatter.css">
 <link rel="stylesheet" href="mobile.css">
 <div class="app">
-<header><h1>Humble Bots <span>robot arms</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<header><h1>Robot Arm <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Filled dot: a page was read. Hollow dot: values from web-search summaries only (kick-off run, page fetches were blocked); treat as unverified.</p>
 <details><summary>Why these plots</summary><p>Reach against payload shows where each class sits; payload-to-mass (kg carried per kg of arm) is the arm-efficiency number an actuator's torque density feeds; price per payload kg is the cost lens. Joint gear types and the actuators inside (linked to the actuator library) show what each class is built from.</p></details></div></main>
@@ -18,7 +19,7 @@ const D = (k) => (r) => r.derived && r.derived[k];
 const CAT = { industrial: "#3b7be0", cobot: "#14a596", research: "#8b5cf6", open_hobby: "#ea7f1c", humanoid: "#db3f86", mobile_manip: "#c08a0c", other: "#9aa4a0" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
-const pic = (r) => TH && TH.by_id[r.id] ? `<img src="${TH.img[TH.by_id[r.id]]}" style="max-width:240px;max-height:160px;display:block;margin-bottom:4px">` : "";
+const pic = (r) => TH && TH.by_id[r.id] ? `<img alt="" src="${TH.img[TH.by_id[r.id]]}" style="max-width:240px;max-height:160px;display:block;margin-bottom:4px">` : "";
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 window.CFG = {
   data: "arms.json", rows: "arms",
@@ -43,7 +44,7 @@ window.CFG = {
       : pr === "distributor" ? "distributor" : pr === "forum_quote" ? "forum" : b === "rfq" || pr === "rfq" ? "quote" : "none";
     const cur = r.price_currency_orig && r.price_currency_orig !== "USD" && r.price_orig ? `listed ${r.price_orig} ${r.price_currency_orig}` : "";
     return { price: r.price_usd, route, url: (shop && shop.url) || L.product, note: [cur, r.price_date ? "price " + r.price_date : ""].filter(Boolean).join(" · ") }; },
-  card: (r) => `${TH && TH.by_id[r.id] ? `<img loading="lazy" src="${TH.img[TH.by_id[r.id]]}">` : '<div class="ph">no photo</div>'}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.payload_kg, "kg")} · ${n(r.reach_mm, "mm")} · ${n(r.mass_kg, "kg")} arm</span>`,
+  card: (r) => `${TH && TH.by_id[r.id] ? `<img loading="lazy" alt="" src="${TH.img[TH.by_id[r.id]]}">` : '<div class="ph">no photo</div>'}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.payload_kg, "kg")} · ${n(r.reach_mm, "mm")} · ${n(r.mass_kg, "kg")} arm</span>`,
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,
   hollow: (r) => r.derived.evidence === "search_summary",
   legend: "Filled = page read · hollow = search summary only.",

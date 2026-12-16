@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Humble Bots Closed Aluminium Profiles</title>
@@ -6,7 +7,7 @@
 <link rel="stylesheet" href="scatter.css">
 <link rel="stylesheet" href="mobile.css">
 <div class="app">
-<header><h1>Humble Bots <span>closed profiles with corner bores</span></h1><nav id="tabs"><a href="#gallery" data-t="gallery">Gallery</a><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<header><h1>Extrusion <span>Library</span></h1><nav id="tabs"><a href="#gallery" data-t="gallery">Gallery</a><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
@@ -26,7 +27,7 @@ let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json())
 const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
 const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${r.svg_markup}</div>` :
-  ph(r) ? `<img src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
+  ph(r) ? `<img alt="" src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
   `<p class="warn">Not drawn: ${E((r.calc && r.calc.geometry) || "no exact section on file")}${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
@@ -48,7 +49,7 @@ window.CFG = {
   buy: (r) => ({ price: r.price_usd_m, unit: "/m", url: ((r.sources || [])[0] || {}).url,
     route: ({ credit_card: "card", both: "card", distributor: "distributor", rfq: "quote" })[r.purchase_route] || "none",
     note: [r.moq ? `MOQ ${n(r.moq)} ${r.moq_unit || ""}` : "", r.ship_region ? "ships " + [].concat(r.ship_region).join(", ") : ""].filter(Boolean).join(" · ") }),
-  card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
+  card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
   family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
   shape: (r) => ROUTE[r.purchase_route] || "circle",
   hollow: (r) => !(r.calc && r.calc.svg),

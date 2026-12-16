@@ -1,13 +1,14 @@
 # Builds the site (site/: blog, pages) plus the library explorers (libraries/) and publishes it to
 # GitHub Pages at https://humble-bots.com on every push to main. configure-pages supplies the origin
 # and base path, so links follow whatever domain is set in Settings → Pages.
+# The build job ends with the publishing gate (site/qa): a page that breaks a site rule stops the deploy.
 # Build and deploy are separate jobs: deploy starts only once the uploaded site is registered,
 # which avoids deploy-pages failing with "No artifacts named github-pages".
 name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "libraries/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "libraries/**", "pcba/**", "cad/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +36,12 @@ jobs:
         env:
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      # The publishing gate (site/qa/RULES.md): every page in a real browser. A new violation stops the
+      # deploy here, and the live site keeps its last good version.
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run qa
+        working-directory: site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist

@@ -8,10 +8,10 @@ import Icon from './Icon.astro';
 import type { Nav, TabLink } from './types';
 
 interface Props {
-  nav: Nav; siteTitle: string; title?: string; description?: string; topTitle?: string; heading?: string;
+  nav: Nav; siteTitle: string; pageName?: string; title?: string; description?: string; topTitle?: string; heading?: string;
   crumb?: { href: string; title: string }[]; tabs?: TabLink[]; embed?: string; robots?: string;
 }
-const { nav, siteTitle, title, description = '', topTitle, heading, crumb = [], tabs = [], embed, robots } = Astro.props;
+const { nav, siteTitle, pageName, title, description = '', topTitle, heading, crumb = [], tabs = [], embed, robots } = Astro.props;
 const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
@@ -38,7 +38,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   </header>
   <div class="scrim" data-drawer-close></div>
   <Sidebar nav={nav} />
-  <main class="main">
+  <main class="main" data-page-name={pageName}>
     {(heading || tabs.length > 1) && (
       <div class="page-head">
         {crumb.length > 0 && <p class="crumb">{crumb.map((c, i) => <>{i > 0 && <span class="sep">/</span>}<a href={c.href}>{c.title}</a></>)}</p>}
