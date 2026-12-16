@@ -134,7 +134,7 @@ function panes() {
   return was !== m.className;
 }
 $("stog").innerHTML = ICON;
-$("stog").onclick = () => { UI.noside = !UI.noside; saveUI(); if (UI.noside && S.sel) { S.sel = null; render(true); return; } if (panes() && TAB[S.tab]) draw(); };
+$("stog").onclick = () => { UI.noside = !$("main").classList.contains("noside"); saveUI(); if (UI.noside && S.sel) { S.sel = null; render(true); return; } if (panes() && TAB[S.tab]) draw(); };
 $("main").addEventListener("click", (e) => { if (e.target.closest("#ftog")) { UI.nofilt = !UI.nofilt; saveUI(); if (panes() && TAB[S.tab]) draw(); } });
 for (const [id, k, sgn] of [["hz1", "wf", 1], ["hz2", "wr", -1]]) $(id).onpointerdown = (e) => {
   const h = $(id), x0 = e.clientX, w0 = $(k === "wf" ? "filters" : "side").getBoundingClientRect().width; let raf = 0;

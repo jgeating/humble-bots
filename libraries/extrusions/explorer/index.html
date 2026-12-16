@@ -12,7 +12,7 @@
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
-<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Most come from the maker's CAD file or fully dimensioned drawing. Those marked "re-drawn" come from a drawing that leaves some dimensions out, so treat their figures as approximate. Other profiles show their published dimensions only.</p></details></div></main>
+<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Sections come only from the maker's CAD file or fully dimensioned drawing. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -27,7 +27,8 @@ const KIND = { section_drawing: "supplier's section drawing", section_photo: "su
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
 const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${r.svg_markup}</div>` :
   ph(r) ? `<img alt="" src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
-  `<p class="warn">Not drawn: ${E((r.calc && r.calc.geometry) || "no exact section on file")}${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
+  `<p class="warn">No drawing yet${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
+const words = (t) => ({ cylinder_barrel: "cylinder barrel", rfq: "quote only", credit_card: "card checkout" })[t] || (/^https?:/.test(t || "") ? t : String(t ?? "").replace(/_/g, " "));
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
   stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
@@ -63,17 +64,17 @@ window.CFG = {
   shape: (r) => ROUTE[r.purchase_route] || "circle",
   hollow: (r) => !(r.calc && r.calc.svg),
   legend: "Hollow = no exact maker drawing on file yet (a supplier image may stand in, labelled).",
-  tip: (r) => `${sec(r)}<b>${E(r.supplier)} ${E(r.part_number || r.name)}</b><br>${E(r.kind)} · ${E(r.standard || "")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · holes Ø${n(r.corner_hole_d_mm)} ${E(r.corner_hole_type || "")}<br>${E(r.alloy || "alloy unstated")} ${E(r.temper || "")} · ${E(r.purchase_route)}${r.moq ? " · MOQ " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
+  tip: (r) => `${sec(r)}<b>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</b><br>${[words(r.kind), r.standard].filter(Boolean).map(E).join(" · ")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)}${r.corner_hole_d_mm ? ` · holes Ø${n(r.corner_hole_d_mm)}${r.corner_hole_type && r.corner_hole_type !== "unknown" ? " " + E(words(r.corner_hole_type)) : ""}` : ""}<br>${E([r.alloy || "alloy not stated", r.temper].filter(Boolean).join(" "))}${r.moq ? " · minimum order " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
   detail: (r) => {
     const s = r.sources || [], fs = r.field_src || {};
-    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(k)}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : typeof r[k] === "string" ? words(r[k]) : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     const c = r.calc || {};
-    return `${sec(r)}<h2>${E(r.supplier)} ${E(r.part_number || r.name)}</h2><p>${E(r.country || "")} · ${E(r.kind)} · drops ${r.drops.length}</p>
-      <table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${E(c.geometry || "")}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
-      <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr>
-      <tr><td>Lengths</td><td>${E((r.lengths_mm || []).join(", "))} mm</td></tr><tr><td>Ships to</td><td>${E((r.ship_region || []).join(", "))}</td></tr></table>
+    return `${sec(r)}<h2>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</h2><p>${[r.country, words(r.kind)].filter(Boolean).map(E).join(" · ")}</p>
+      ${c.area_mm2_calc ? `<table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${c.pic_label ? "re-drawn section, approximate" : "from the maker's drawing"}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
+      <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr></table>` : ""}
+      ${(r.lengths_mm || []).length || (r.ship_region || []).length ? `<table>${(r.lengths_mm || []).length ? `<tr><td>Lengths</td><td>${E([].concat(r.lengths_mm).join(", "))} mm</td></tr>` : ""}${(r.ship_region || []).length ? `<tr><td>Ships to</td><td>${E([].concat(r.ship_region).join(", "))}</td></tr>` : ""}</table>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
-      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map((x) => E(words(x))).join("<br>")}</p></details>` : ""}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["outer", "bore", "hole", "pitch", "wall", "area", "mass", "EI", "price", "moq"],

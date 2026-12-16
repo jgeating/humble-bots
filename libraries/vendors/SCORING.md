@@ -1,7 +1,7 @@
 # How robot suppliers are ranked (research score)
 
-Owner, 2026-12-16: *"RevRobotics is primarily for FRC/First robotics. I'm looking for professional grade/academic
-robots, like unitree and other research grade hardware. Not high school competitions."*
+The ranking is meant for people looking for professional and research hardware, not school-competition kits (owner,
+2026-12-16).
 
 ## Why REV ranked first before
 

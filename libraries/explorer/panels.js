@@ -7,6 +7,9 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 const PK = { maker: "Maker page", maker_doc: "Maker datasheet", distributor: "Distributor page", doc: "Document" };
 const goBtn = (u, t) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : "";
 const shopRow = (x) => `<div class="shop"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.host)}</a><span>${x.usd ? "$" + fmt(x.usd) : ""}</span></div>`;
+// "conflict:speed_noload_rpm:60.0 vs 40.0 (drop name)" -> "No-load speed: sources disagree, 60.0 vs 40.0"
+const flagText = (f, F) => { const p = String(f).replace(/\s*\([^)]*_\d{6,8}[^)]*\)/g, "").split(":"), k = p[1] && F[p[1]] ? F[p[1]][0] : (p[1] || "").replace(/_/g, " ");
+  return /conflict|mismatch/.test(p[0]) && p[1] ? `${k}: sources disagree${p[2] ? ", " + p.slice(2).join(":").trim() : ""}` : p.map((x) => x.replace(/_/g, " ").trim()).join(": "); };
 const srcList = (r) => (r.sources || []).filter((s, i, a) => s.url && a.findIndex((x) => x.url === s.url) === i);
 function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11-26)
   const L = r.links || {}, m = L.maker_buy || [], d = L.distributors || [];
@@ -36,7 +39,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${buyHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
-   ${flags.length ? `<details><summary>Flags <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(f)}</span>`).join("")}</div></details>` : ""}
+   ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
    ${isMotor(r) ? `<button class="go" id="dBuild" title="motor + gearbox → predicted actuator">Build an actuator with this motor</button>` : ""}`;
   bindDetailBar(r);

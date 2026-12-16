@@ -279,7 +279,7 @@ function right(){
 }
 // the right pane starts folded (owner 2026-12-15) and opens with a record or one of its tabs
 const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x)};
-function select(id,go){sel=id;if(go){pane='shop';fold(false)}ui.pane=pane;saveUi();table();right()}
+function select(id,go){sel=id;if(go){pane='shop';fold(false)}ui.pane=pane;saveUi();table();right();if(go&&innerWidth<=1020)$('#right').scrollIntoView({block:'start'})}
 // events
 $('#ftog').addEventListener('click',()=>{const m=$('#main').classList.toggle('nofilt');$('#ftog').setAttribute('aria-expanded',!m);ui.nofilt=m;saveUi()});
 $('#kinds').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(b){F.kind=b.dataset.kind;update()}});

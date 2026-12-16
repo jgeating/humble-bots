@@ -137,12 +137,14 @@ function legendHTML(rs) {
 const PICKS = 36;
 const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
-function pickPts(pts, sx, sy, H, Tp, B) { // pts not estimated, hollow or reference; kept apart on screen so no two overlap
-  const photos = pts.filter((p) => imgOf(p.r)).length >= PICKS, dx = photos ? 62 : 118, dy = photos ? 68 : 30, by = {}, out = [];
+const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
+function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
+  if (keep) pts = pts.filter((p) => keep.has(p.r) || p.r === S.sel); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
+  const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
   const score = (p) => (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
   const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 99 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
-  for (const lim of [1, 2, 3]) for (const [p, , X, Y] of c) { // one per maker first, then a second and a third
-    if (out.length >= PICKS || Y < Tp + 28 || X < 80 || Y > H - B - 42 || (by[p.r.vendor] || 0) >= lim || out.some((o) => Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy)) continue;
+  for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
+    if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || out.some((o) => Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy)) continue;
     by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
   }
   return out;
@@ -186,11 +188,10 @@ function draw() {
   const [x0, x1] = ext("x", lx), [y0, y1] = ext("y", ly);
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
-  if (pk) { // chosen once per chart, so opening a record (which narrows the chart) does not reshuffle them
+  if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
     const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join(), had = S.picks && S.picks.k === k && S.picks.ids;
-    if (!had) pts = pickPts(pts, sx, sy, H, Tp, B);
-    else pts = pts.filter((p) => had.has(p.r) || (S.sel && p.r === S.sel));
-    S.picks = { k, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
+    const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
+    pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
@@ -199,8 +200,8 @@ function draw() {
   g += `<text class="axl" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]} · ${F[yk][1]}</text>`;
   pts.forEach((p, i) => {
     const X = sx(p.x), Y = sy(p.y), sel = S.sel && p.r.id === S.sel.id;
-    if (pk) { const im = imgOf(p.r), w = 26, mk = esc(shortName(p.r.vendor));
-      g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - 20}" y="${Y - 20}" width="40" height="40" clip-path="circle(20px at 20px 20px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
+    if (pk) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(shortName(p.r.vendor));
+      g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - z}" y="${Y - z}" width="${2 * z}" height="${2 * z}" clip-path="circle(${z}px at ${z}px ${z}px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
         : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(shortName(p.r.vendor))}</text>`; return; }
     if (p.ref) g += `<rect class="pt" data-i="${i}" x="${X - 7}" y="${Y - 7}" width="14" height="14" rx="2" transform="rotate(45 ${X} ${Y})" fill="${cssv("--panel")}" stroke="${p.ref === 1 ? cssv("--c-ref") : cssv("--accent")}" stroke-width="2.2"${p.ref === 2 ? ' stroke-dasharray="3 2"' : ""}/>`;
     else if (p.hollow) g += `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="4" fill="none" stroke="${p.c}" stroke-width="1.2" opacity=".55"/>`;

@@ -95,7 +95,9 @@ async function boot() {
   S.rows = d[CFG.rows]; S.meta = d.meta; S.rows.forEach((r, i) => (r._i = i));
   $("stamp").textContent = CFG.stamp(d.meta);
   setPreset(0);
-  window.addEventListener("resize", draw); window.addEventListener("hashchange", route);
+  window.addEventListener("resize", draw);
+  // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
+  new ResizeObserver(() => { const c = $("cv"), h = c.parentElement.getBoundingClientRect(); if (h.height > 0 && Math.abs(h.height - parseFloat(c.style.height || 0)) > 1) requestAnimationFrame(draw); }).observe($("cv").parentElement); window.addEventListener("hashchange", route);
   route();
 }
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
@@ -107,6 +109,11 @@ function makers() {
     <table><tr><th>Name</th>${co ? "<th>Country</th>" : ""}<th>Records</th><th>Checked</th></tr>${[...by].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))
       .map(([k, m]) => `<tr><td>${esc(k)}</td>${co ? `<td>${esc(m.co || "–")}</td>` : ""}<td>${m.n.toLocaleString("en-US")}</td><td>${m.c ? m.c.toLocaleString("en-US") : "–"}</td></tr>`).join("")}</table>`;
 }
+// a data field as a reader would say it: "payload_max_kg" -> "Payload max, kg"
+const _UNIT = { mm: "mm", mm2: "mm²", mm4: "mm⁴", mm3: "mm³", kg: "kg", g: "g", W: "W", V: "V", A: "A", Pa: "Pa", rpm: "rpm", dBA: "dB(A)", m3h: "m³/h", usd: "USD", deg: "°", dps: "°/s", mps: "m/s", Nm: "N·m" };
+const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (own[1] ? ", " + own[1] : "");
+  let u = "", w = k.split("_"); if (/_kg_m$/.test(k)) { u = "kg/m"; w = w.slice(0, -2); } else if (/_usd_m$/.test(k)) { u = "USD/m"; w = w.slice(0, -2); } else if (w.length > 1 && _UNIT[w.at(-1)]) u = _UNIT[w.pop()];
+  const t = w.join(" ").replace(/\bdof\b/i, "axes").replace(/\btcp\b/i, "tool").replace(/\borig\b/, "as listed"); return t[0].toUpperCase() + t.slice(1) + (u ? ", " + u : ""); };
 function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.ly] = p; }
 function route() {
   const t = (location.hash || "#chart").slice(1);
@@ -173,7 +180,7 @@ function draw() {
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (rest lack ${F(S.y)[0]} or ${F(S.x)[0]}, or are filtered)`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
-  const cv = $("cv"); cv.style.height = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const cv = $("cv"); cv.style.height = cv.style.width = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
   const g = cv.getContext("2d"); g.scale(dpr, dpr); const W = box.width, H = box.height, L = 64, R = 16, T = 14, B = 44;
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink"), mut = css.getPropertyValue("--muted"), line = css.getPropertyValue("--line");

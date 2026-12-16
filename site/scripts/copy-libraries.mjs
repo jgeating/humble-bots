@@ -10,9 +10,9 @@ const dst = resolve(here, '../dist/libraries');
 const base = (process.env.SITE_BASE || '/').replace(/\/$/, '');
 if (!existsSync(src)) { console.error(`no libraries at ${src}`); process.exit(1); }
 
-const skip = new Set(['__pycache__', '.DS_Store', 'drops', 'prompts']);
+const skip = new Set(['__pycache__', '.DS_Store', 'drops', 'prompts', 'reviews', 'tools', 'work', 'recad']);
 const ownIndex = resolve(src, 'index.html'); // the site's own /libraries/ page replaces it
-cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !/\.(py|pyc)$/.test(p) });
+cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !/\.(py|pyc|sh|md)$/.test(p) /* working notes stay in the repository */ });
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
 const EMBEDS = {}; // 'cad/workflows.html': 'cad-workflows.html' returns when Workflows → Agentic MCAD is released (nav.ts RELEASED)
