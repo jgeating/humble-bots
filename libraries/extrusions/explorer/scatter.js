@@ -3,7 +3,7 @@
 // window.CFG = {data, rows, stamp(meta), fields: {key: [label, unit, get]}, presets: [[name, x, y, logx, logy]],
 // group: {get, label, colors: {value: css}, order: [values, best first]}, colorBy: [more groups the colour can switch to],
 // facet: {label, get} (a first-order filter shown above the rest, independent of the colour), hollow(r),
-// shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], sources(meta) only to replace the shared makers table,
+// shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], maker(r) if a maker goes by more than one name, sources(meta) only to replace the shared makers table,
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
 // buy, shown first on every card, hover card, detail and table row, and a "How to buy" colour} and
@@ -100,7 +100,7 @@ async function boot() {
 }
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
 function makers() {
-  const by = new Map(), name = (r) => r.vendor || r.supplier || "Not stated";
+  const by = new Map(), name = CFG.maker || ((r) => r.vendor || r.supplier || "Not stated");
   S.rows.forEach((r) => { const k = name(r), m = by.get(k) || by.set(k, { n: 0, c: 0, co: "" }).get(k); m.n++; m.c += r.checked === true; m.co = m.co || r.country || ""; });
   const co = [...by.values()].some((m) => m.co);
   return `<h3>Makers and sellers</h3><p>Open a record to see each value with a link to the page it came from.</p>

@@ -32,7 +32,7 @@ async function load() {
   S.A = a.actuators; S.meta = a.meta; S.M = m; performance.mark("x:data");
   S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
   if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
-  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
+  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route);
   let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => TAB[S.tab] && draw()); });

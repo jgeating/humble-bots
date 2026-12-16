@@ -108,7 +108,7 @@ function sourcesHTML() {
   const mem = (id) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
   // who the records come from, and which brands sell the same machine. How the search was run stays in COVERAGE.md.
   return `<div class="page"><div class="twocol"><div><h2>Makers and sellers</h2><p class="muted">Open a record to see each value with a link to the page it came from.</p>
-  <table><tbody>${Object.entries(vend).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => `<tr><td>${esc(v)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table></div>
+  <table><thead><tr><th>Name</th><th class="n">Records</th></tr></thead><tbody>${Object.entries(vend).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => `<tr><td>${esc(v)}</td><td class="n">${n.toLocaleString("en-US")}</td></tr>`).join("")}</tbody></table></div>
   ${motors ? "" : `<div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>`}</div></div>`;
 }
 function render(keep) {
