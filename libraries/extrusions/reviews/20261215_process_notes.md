@@ -150,3 +150,53 @@ Drops: `claude_n_fixes_20261215b` (70 fix/fill records), `claude_n_vendor-list_2
    Alumag probably KR; Daeyeong Metal B; Xometry X; Wellste A; Gabrian/HLH/Get It Made records lack vendor_id).
 6. **Retire 1688-only rows from tier C into a "login" tier** so "scope unknown" stops counting rows nobody can open.
 7. Helper briefs work: keep one brief file plus a strict JSON result per slice; the collector merges, so helpers never write drops.
+
+## Evening run, E1 (library agent brief)
+
+Claude (extrusions collector, brief E1, space `fill-l0`). Drop `claude_n_fill-l0_20261215` (36 records: 13 fills, 23 new
+per-size records). Passes `--check` and `test_section.py`; no `_b` ids, no conflicts. Library L0 28 -> 22, L1 347 -> 376.
+Worklist (21): 6 moved L0 -> L1, 15 stay L0.
+
+### What I filled
+- **Sinogar (4 of 7).** The per-size tables were there all along, as pictures in each product page's description
+  (bsg-i.nbxc.com), which the 2026-12-14 sweep never opened (it read the attribute table only). Tables: SDNC 6431 square
+  d32-125, 6430 square d32-100, "Type B Airtac compact" d20-100 (on the page whose model field says 6431), 6431 mickey
+  SMC d32-100 (S printed -> A = S - T(sqrt2 - 1), envelope_from_S; doubt on d32 (end radius < E/2), d50 and d100 (end
+  radius > E/2 + 1 mm)). Each series row is filled as its table's smallest size (flag `series_row_filled_as:`) and the
+  other sizes are new records with explicit ids. Every value flagged `read_from_image:`.
+- **Omar PNM90100**: 106 x 106. By the printed sizes the ear tip (44.5 + 8) sits inside the barrel radius 53, so the
+  envelope is the printed OD. Calibrated read (pitch as scale, stroke bias 0.47 mm from bore and hole): barrel 105.9-106.1,
+  ears 106.3-106.9. INOMETA ID57 prints 106.5 for the same pitch/hole/OD -> `doubt:outer_w_mm`.
+- **Fangyuan ADVU d40**: page still prints A "6o"; filed 60 with `doubt:outer_w_mm` (B + 18 margin as d32/d50).
+- **Technomatic (7)**: section outline picture 1223.jpg added (series-level). The table's "phi32X36" is bore x round
+  OD, not the envelope; still L0.
+
+### Not fillable (and why)
+- Sinogar DNC, CQ2B, SI: no table on their pages (the CQ2B page shows the 6430/6431 tables, not a CQ2B one).
+- XCPC x3: own site found, **https://www.xcpc.com/** (vendor master has website null). Its tube page and catalogue
+  PDF (pp. 109-110) give bore lists and photos only. Not published.
+- TradeKey (CNC Electric): LOGIN: dimension table masked for non-members.
+- East Ai: no geometry on any reachable page; its DirectIndustry catalogue returned 403 (stopped there).
+
+### Blockers
+| site | why | unblock |
+|---|---|---|
+| tradekey.com listing 2054412 | LOGIN: geometry table for members only | owner account (LOGIN_QUEUE) |
+| pdf.directindustry.com (East Ai catalogue) | HTTP 403 | workstation browser |
+| made-in-china.com (XCPC, East Ai) | refuses us | workstation browser; XCPC now reachable on its own site anyway |
+| XCPC, Technomatic | profile sizes not published | RFQ by the owner |
+
+### What was slow
+- Nothing on the network. The Python here has no PIL/cv2/scipy; a scratch `uv venv` with opencv + pymupdf took a minute.
+- Running the builder with `--check` still writes `data/`, `explorer/` and `SEARCHED.md`. A brief that says "edit only your
+  drop" and "run `--check`" contradicts itself.
+
+### Proposals
+1. **Open the description pictures on every Chinese storefront-style site** (nbxc/"bsg" sites, Made-in-China clones):
+   the size tables are pictures there. Add it to `sweep_rules.md` next to "re-read every catalogue to the last page".
+2. **Series rows**: a `series_row_filled_as:` flag now marks 4 rows whose name still says "size not stated". Let a fill
+   change `name` when that flag is present (or move `name` to most-recent-wins for fills that name an id), or retire series rows
+   once per-size records exist.
+3. `--check` should be a dry run (no writes), or briefs should say the build output is expected and left for the library agent.
+4. Next Sinogar fill: SU (63399186, 63385089) and SC (63378903, 63379935) pages likely carry tables in the same way.
+5. Vendor master: XCPC website https://www.xcpc.com/ (second domain china-xcpc.com), from this drop's `makers[]`.
