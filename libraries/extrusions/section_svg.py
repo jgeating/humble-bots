@@ -4,6 +4,8 @@ two-line caption that names the maker drawing it was re-drawn from and its check
     house(r, s, status, px_per_mm=2.0) -> SVG text
 Same fixed scale as section.svg (2 px per mm) so sizes still compare across the gallery. Arcs and circles are true arcs.
 """
+from urllib.parse import urlparse
+
 from section import _path, densify
 
 INK, FILL, HATCH = "#1f2d3d", "#c9d4e0", "#7f91a6"
@@ -69,6 +71,7 @@ def house(r, s, status, px_per_mm=2.0):
             out.append(f'<text x="{X(cx):.2f}" y="{Y(cy) + 3:.2f}" text-anchor="middle">Ø{_num(dd)}</text>')
     maker = s.get("maker") or (r.get("supplier") or "").split(" ")[0]
     t = '<text x="4" y="{:.0f}" font-size="10">{}</text>'
-    out.append(t.format(H - 16, f"re-drawn from {maker} drawing, to scale"))
-    out.append(t.format(H - 4, status))
+    host = urlparse((s.get("source") or {}).get("url") or "").netloc.replace("www.", "")
+    out.append(t.format(H - 16, status or f"re-drawn from {maker} drawing"))   # status: calc.pic_label
+    out.append(t.format(H - 4, host))   # second line: the source site, as on every other section
     return "".join(out) + "</svg>"

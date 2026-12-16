@@ -103,7 +103,7 @@ def compute(r):
     c["EI_per_kg_m"] = round(c["EI_x_Nm2"] / c["mass_kg_m_calc"], 1)
     if r.get("price_usd_m"):
         c["usd_per_kg"] = round(r["price_usd_m"] / c["mass_kg_m_calc"], 2)
-    pic = section_svg.house(r, s, c["recad_status"]) if s["basis"] in section.REDRAWN_BASES else section.svg(r, s)
+    pic = section_svg.house(r, s, c["pic_label"]) if s["basis"] in section.REDRAWN_BASES else section.svg(r, s)
     open(os.path.join(SVG, r["id"] + ".svg"), "w").write(pic)
     c["svg"] = f"svg/{r['id']}.svg"
     return c
@@ -120,7 +120,8 @@ def recad_calc(r, s, c):
         st = "unchecked: maker prints no kg/m"
     ov = ck.get("overlay") or {}
     return {"recad_file": s["file"], "recad_status": st, "recad_checks": ck, "recad_reference": ref.get("id"),
-            "pic_label": f"re-drawn from {s.get('maker') or r['supplier'].split(' ')[0]} drawing, to scale",
+            "approx": bool(s.get("approx")),   # some sizes measured off the drawing, not printed on it
+            "pic_label": f"re-drawn from {s.get('maker') or r['supplier'].split(' ')[0]} drawing" + (", approximate" if s.get("approx") else ", to scale"),
             "geometry": f"re-drawn from the {s.get('maker') or 'maker'} drawing by {s['by']} ({s['file']}); {st}"
                         + (f"; overlay on the drawing: {ov['xor_beyond_tol']:.1%} off by more than {ov['tol_mm']} mm" if ov else "")}
 
