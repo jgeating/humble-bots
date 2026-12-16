@@ -68,8 +68,10 @@ table.fitting, table.allcols { width: max-content !important; }
 .pchain { display: flex; flex-wrap: wrap; gap: 3px; margin: 0 0 4px; padding: 0; list-style: none }
 .ps { position: relative; font-size: 11px; line-height: 1; padding: 5px 8px 5px 12px; border-radius: 3px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%, 6px 50%); cursor: help; white-space: nowrap }
 .ps:first-child { padding-left: 8px; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%) }
-.ps-done { background: #0e7c74; color: #fff } .ps-part { background: #e3a21a; color: #1d1600 } .ps-todo { background: color-mix(in srgb, var(--muted) 22%, transparent); color: var(--ink) }
-.ps-none { background: color-mix(in srgb, var(--muted) 55%, transparent); color: #fff } .ps-blocked { background: #c9372c; color: #fff } .ps-human { background: #7a4bb5; color: #fff }
+.ps-done { background: #0e7c74; color: #fff } .ps-part { background: #e3a21a; color: #1d1600 }
+/* not tried: a pale tint; searched and none published: solid dark grey with white text (5.6:1), clearly apart in light and dark */
+.ps-todo { background: color-mix(in srgb, var(--muted) 18%, var(--panel)); color: var(--ink) }
+.ps-none { background: #5f6a66; color: #fff } .ps-blocked { background: #c9372c; color: #fff } .ps-human { background: #7a4bb5; color: #fff }
 b.ps-done, b.ps-part, b.ps-todo, b.ps-none, b.ps-blocked, b.ps-human { padding: 1px 5px; border-radius: 4px; font-size: 11px }
 .popen { margin: 4px 0 0; padding-left: 0; list-style: none; font-size: 12px } .popen li { margin: 4px 0 } .popen span { color: var(--muted) } .popen em { font-style: normal; color: var(--ink) } .popen i { font-style: normal; color: var(--ink) }
 .pdone { margin: 2px 0 0; font-size: 12px; color: var(--muted) }
