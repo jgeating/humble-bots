@@ -89,6 +89,137 @@
 - MacRae's Blue Book MA machining (7 pages) and MA prototype machining (pages 1-2)
 - own sites: borgdesign.com, ranor.com, lutco.com, wgear.com, swissturn.com, micronsolutions.com
 
+## claude_n_machines-1_20261215
+
+- https://www.aeromanufacturing.com/facilities/
+- https://www.borgdesign.com/
+- https://www.borgdesign.com/news/large-machines-for-large-parts/
+- https://www.borgdesign.com/wp-content/uploads/2026/05/Borg_Design_Capabilities_0626.pdf
+- https://www.borgdesign.com/services/precision-cnc-machining/
+- https://www.cbmind.com/precision-machining/
+- https://www.cbmind.com/quality-assurance/
+- https://www.essexengineering.com/
+- https://www.essexengineering.com/facilities/
+- https://www.essexengineering.com/fabrication-shop/
+- https://www.essexengineering.com/machine-shop/
+- https://www.essexengineering.com/metal-forming/
+- https://queenscrew.com/departments/
+- https://queenscrew.com/machinery/
+- https://www.bepeterson.com/capabilities/facilities
+- https://www.bepeterson.com/wp-content/uploads/2022/01/BEPeterson-Capabilities-List.pdf
+- https://www.arwoodmachine.com/
+- https://www.vulcanforms.com/solutions
+- https://mfeng.com/
+- https://mfeng.com/services/cnc-swiss-machining/
+- https://mfeng.com/services/cnc-turn-mill/
+- https://mfeng.com/services/cnc-milling/
+- https://mfeng.com/services/cnc-routing/
+- https://ddmachineinc.com/
+- https://ddmachineinc.com/about
+- https://adaxmachine.com/
+- https://adaxmachine.com/operations/milling/
+- https://adaxmachine.com/operations/turning/
+- https://www.apmmachining.com/
+- https://www.apmmachining.com/capabilities/cnc-milling/
+- https://www.apmmachining.com/capabilities/cnc-turning/
+- https://www.apmmachining.com/capabilities/waterjet-cutting/
+- https://www.apmmachining.com/capabilities/welding-fabrication/
+- https://fjmmanufacturing.com/
+- https://fjmmanufacturing.com/capabilities/
+- https://fjmmanufacturing.com/machining-and-finishing/
+- https://peakmfg.com/services
+- https://peakmfg.com/quality
+- https://lavignemfg.com/s/Lavigne-Manufacturing-Inc-Facilities-List-Apr-2023.pdf
+- https://www.fraen.com/
+- https://www.fraen.com/manufacturing
+- https://www.fraen.com/quality
+- http://burlingtonmachine.com/machine-specifications/index.html
+- http://burlingtonmachine.com/facilities/index.html
+- http://hanscoind.com
+- https://countyheattreat.com/
+- https://countyheattreat.com/sitemap.xml
+- https://countyheattreat.com/assets/index-DjqGoPTG.js
+- search: Hansco Industries Massachusetts machine shop
+- search: MF Engineering Bristol RI equipment list
+
+## claude_n_machines-2_20261215
+
+- https://www.custommachineinc.com/
+- https://www.custommachineinc.com/manufacturing/
+- https://www.custommachineinc.com/dev/wp-content/uploads/2020/04/Custom-Machine-FACILITIES-LIST-3-3-20.pdf
+- https://www.aandaindustries.com
+- https://lkmindustries.com/facility-equipment/
+- https://lkmindustries.com/facility-equipment/cnc-turning-lathe
+- https://lkmindustries.com/facility-equipment/cnc-machining-centers
+- https://lkmindustries.com/facility-equipment/grinding
+- https://lkmindustries.com/facility-equipment/fabrication
+- https://lkmindustries.com/facility-equipment/inspection
+- https://lkmindustries.com/facility-equipment/lapping
+- https://lkmindustries.com/facility-equipment/laser-marking
+- https://trimack.com/solutions/manufacturing
+- https://trimack.com/solutions/manufacturing/precision-machining
+- https://trimack.com/solutions/manufacturing/injection-molding
+- https://www.hharnold.com/equipment/
+- https://www.hharnold.com/
+- https://www.hharnold.com/services/cylindrical-grinding/
+- https://www.preciseindustriesinc.com/
+- https://www.preciseindustriesinc.com/our-capabilities/
+- https://www.jadeplastics.com
+- https://www.jadeplastics.com/capabilities/
+- https://www.bendongear.com
+- https://www.bendongear.com/whatwedo.html
+- http://everettpattern.com
+- https://www.spinlabcnc.com/
+- https://www.swisslineprecision.com/departments/
+- https://www.swisslineprecision.com/departments/cncswiss/
+- https://www.swisslineprecision.com/departments/cnc-turning-department/
+- https://www.swisslineprecision.com/departments/secondaryturning/
+- https://www.swisslineprecision.com/departments/qualityassurance/
+- https://www.lutco.com/precision-machining/
+- https://www.rdsmachine.com/equipment/
+- https://acpwaterjet.com/about-contact.html
+- https://acpwaterjet.com/services/waterjet-cutting.html
+- https://acpwaterjet.com/services/laser-cutting.html
+- https://acpwaterjet.com/resources/guidelines/overview.html
+- https://hollisline.com/
+- https://www.hollisline.com/
+- https://hollisline.com/equipment
+- https://www.ferroceramic.com/grinding-size-capabilities/
+- https://ferroceramic.com/machining-capabilities/
+- https://tuckerengineering.com/
+- search: Hollis Line Machine equipment list
+- search: Everett Pattern & Manufacturing equipment
+
+## claude_n_machines-3_20261215
+
+- https://vortexmetal.com/facilities-list/
+- https://www.sparton.biz/
+- https://www.sparton.biz/cnc-machining-nh-machine-shop.html
+- https://www.sparton.biz/precision-sheet-metal-fabrication.html
+- https://machineinc.com/cnc-milling/
+- https://machineinc.com/cnc-turning/
+- https://machineinc.com/quality-certifications/
+- https://www.cnemachine.com/
+- https://www.cnemachine.com/cnc-machining.html
+- https://www.hightechmachinists.com/cnc-machine-shop-services/
+- https://www.olympicengineering.com/2.html
+- https://www.alpineprecisionllc.com/services
+- https://gtrmfg.com/capabilities-and-equipment/
+- https://www.ranor.com/machining
+- https://www.ranor.com/fabrication
+- https://www.wardsmanufacturing.com/services/
+- https://www.wardsmanufacturing.com/services/machining/
+- https://www.slideways.com/pages/fabrication
+- https://swissturn.com/capabilities/innovative-machining/
+- https://belislemachineworks.com/
+- https://belislemachineworks.com/services
+- https://chasgallen.com/parts-manufacturing/
+- https://bencoprecision.com/
+- https://nhstamping.com/
+- https://nhstamping.com/facilities.html
+- https://nhstamping.com/Wire-EDM-Machining.html
+- http://burrindustries.com
+
 ## claude_n_networks_20261215
 
 - Xometry alternatives online CNC instant quote platforms list
@@ -262,6 +393,13 @@
 - BBB category pages: only 15 mostly out-of-region results per page (claude_n_local-west_20261215)
 - WebSearch budget for the turn exhausted partway (200-call shared limit): many shops left at directory level (claude_n_local-west_20261215)
 - borgdesign.com capabilities PDF: not text-extractable locally (no pdf tools) (claude_n_local-west_20261215)
+- https://www.essexengineering.com/facilities/: WebFetch HTTP 500 (transient/UA-specific; page read with a plain request) (claude_n_machines-1_20261215)
+- https://hanscoind.com: TLS cert for another domain; http serves cPanel default page only (claude_n_machines-1_20261215)
+- https://www.hharnold.com/: HTTP 500 on every page tried (equipment, home, service page) (claude_n_machines-2_20261215)
+- http://everettpattern.com: TLS certificate expired (claude_n_machines-2_20261215)
+- https://hollisline.com/: empty content returned (script-rendered?) (claude_n_machines-2_20261215)
+- https://bencoprecision.com/: HTTP 403 (claude_n_machines-3_20261215)
+- http://burrindustries.com: HTTP 403 (https: TLS internal error) (claude_n_machines-3_20261215)
 - https://all3dp.com/2/best-cnc-online-services/: 403 (claude_n_networks_20261215)
 - https://craftcloud3d.com: 403 (claude_n_networks_20261215)
 - https://www.sculpteo.com: 403 (claude_n_networks_20261215)

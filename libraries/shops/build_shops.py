@@ -8,6 +8,9 @@ import csv, glob, json, math, os, re, sys, unicodedata
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAX = json.load(open(os.path.join(HERE, 'taxonomy.json')))
 PROC = {k: (g, n) for g, items in TAX['processes'] for k, n in items}
@@ -22,7 +25,7 @@ ACC = r'rotary|indexer|robot|cobot|automation|loader|presetter|insertion|pem|too
 PSYN = [(r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
         (r'jig.?bor|jig.?grind|drill.?tap|tapping cent|hsmc', 'cnc_mill_3ax'), (r'hon(e|ing)|lap(ping|master)?\b', 'grinding'),
         (r'optical|comparator|height ?gau|keyence|measur|micro-?vu|smartscope|profilometer', 'inspection_cmm'),
-        (r'shear', 'fabrication'), (r'grain|deburr|tumbl|vibratory', 'blasting'), (r'5[- ]?ax|five[- ]?ax', 'cnc_mill_5ax'), (r'4[- ]?ax|four[- ]?ax|4th axis', 'cnc_mill_4ax'),
+        (r'shear|\broll|iron ?worker|forming', 'fabrication'), (r'\bfinish', 'blasting'), (r'grain|deburr|tumbl|vibratory', 'blasting'), (r'5[- ]?ax|five[- ]?ax', 'cnc_mill_5ax'), (r'4[- ]?ax|four[- ]?ax|4th axis', 'cnc_mill_4ax'),
         (r'swiss', 'swiss'), (r'mill[- ]?turn|multi[- ]?task|integrex|nt[- ]?series', 'mill_turn'),
         (r'wire', 'edm_wire'), (r'sinker|ram edm|edm drill|hole popper', 'edm_sinker'),
         (r'router', 'cnc_router'), (r'grind', 'grinding'), (r'gear|hob', 'gear_cutting'),
@@ -119,10 +122,10 @@ def machines(ms, problems, sid):
         cnt = int(cnt) if isinstance(cnt, (int, float)) and cnt > 0 else None
         if acc:
             t = 'accessory'
-        out.append({'make': (m.get('make') or '').strip() or None, 'model': (m.get('model') or '').strip() or None,
+        out.append(M.enrich({'make': (str(m.get('make') or '')).strip() or None, 'model': (str(m.get('model') or '')).strip() or None,
                     'type': t, 'count': cnt, 'axes': m.get('axes'), 'travel_mm': tr,
                     'max_part_mm': m.get('max_part_mm'), 'bar_mm': num(m.get('bar_mm')),
-                    'stated': m.get('stated'), 'page': m.get('page')})
+                    'stated': m.get('stated'), 'page': m.get('page')}, m))
     return out
 
 
@@ -206,7 +209,7 @@ def main():
              'processes': sorted(procs), 'materials': sorted(mats) or None,
              'machines': ms, 'n_machines': n_mach or None,
              'n_5ax': sum(m['count'] or 1 for m in ms if m['type'] == 'cnc_mill_5ax') or None,
-             'makes': [k for k, _ in Counter(m['make'] for m in ms if m['make']).most_common()] or None,
+             'makes': [k for k, _ in Counter(m['maker'] for m in ms if m['maker']).most_common()] or None,
              'max_mill_mm': big, 'machine_list_url': first('machine_list_url'),
              'machine_list_status': first('machine_list_status') or ('partial' if ms else 'not_checked'),
              'industries': sorted(inds), 'industries_stated': first('industries_stated'), 'industries_url': first('industries_url'),
@@ -228,6 +231,9 @@ def main():
             r['kind'] = 'not_shop'
             r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'Not a machine shop: ' + rv['not_shop'][sid]
         r['fit'], r['fit_why'] = fit(r)
+        cap = M.capital(ms, r['machine_list_status'])
+        r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
+                         'capital_quality': None, 'capital_units': None})
         out.append(r)
     out.sort(key=lambda r: -r['fit'])
     meta = {'built': __import__('datetime').date.today().isoformat(), 'home': {'name': 'Boston', 'lat': HOME[0], 'lon': HOME[1]},
@@ -235,6 +241,12 @@ def main():
             'kinds': Counter(r['kind'] for r in out), 'problems': problems[:400], 'n_problems': len(problems),
             'taxonomy': TAX}
     json.dump(ids, open(idp, 'w'), indent=0, sort_keys=True)
+    write_machines(out, meta['built'])
+    for r in out:   # shops.json keeps the price rule's index; its reason and source are in meta.price_rules
+        for m in r['machines']:
+            m.pop('price_why', None), m.pop('price_src', None)
+    meta['price_rules'] = M.PRICE_TABLE
+    meta['machine_kinds'] = M.TAX['machine_kinds']
     json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
     with open(os.path.join(HERE, 'data', 'shops.csv'), 'w', newline='') as f:
         w = csv.writer(f)
@@ -297,6 +309,35 @@ def fit(r):
     if r['kind'] in ('closed', 'not_shop'):
         add(-60, 'closed, moved or acquired')
     return max(0, min(100, s)), why
+
+
+MFIELDS = ['shop_id', 'type', 'maker', 'model', 'count', 'axes', 'x_mm', 'y_mm', 'z_mm', 'year',
+           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url']
+
+
+def write_machines(shops, built):
+    """data/machines.json: one row per machine line (count says how many), for the machine view and search."""
+    rows = []
+    for r in shops:
+        if r['kind'] in ('closed', 'not_shop'):
+            continue
+        for m in r['machines']:
+            if m['kind'] == 'accessory':
+                continue
+            rows.append([r['id'], m['kind'], m['maker'], m['model'], m['count'], m['axes'], m['x_mm'], m['y_mm'], m['z_mm'],
+                         m['year'], m['price_usd_low'], m['price_usd_high'], m['price_basis'], m['price_quality'],
+                         m['price_why'], m['price_rule'], m['page']])
+    kinds = Counter(x[1] for x in rows)
+    meta = {'built': built, 'n': len(rows), 'units': sum(x[4] or 1 for x in rows),
+            'fields': MFIELDS, 'types': [[k, n, g, kinds.get(k, 0)] for g, items in M.TAX['machine_kinds'] for k, n in items],
+            'makers': [[k, n] for k, n in Counter(x[2] for x in rows if x[2]).most_common()],
+            'note': 'type = machine kind (taxonomy machine_kinds). count null = not stated (one or more). Prices are USD '
+                    'estimates per machine, never quotes: basis list price / dealer / used market / class estimate, '
+                    'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
+                    'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
+            'price_srcs': [r['src'] for r in M.PRICE_TABLE]}
+    rec = [dict(zip(MFIELDS, x)) for x in rows]
+    json.dump({'meta': meta, 'machines': rec}, open(os.path.join(HERE, 'data', 'machines.json'), 'w'), separators=(',', ':'))
 
 
 def write_searched(searched, blocked):

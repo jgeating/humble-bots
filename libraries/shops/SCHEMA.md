@@ -29,6 +29,7 @@ or submit a quote form. Derived data only.
    "materials": ["aluminium", "steel", "stainless", "titanium", "plastics", "..."],
    "machines": [{"make": "Haas", "model": "UMC-750", "type": "cnc_mill_5ax", "count": 2,
                  "axes": 5, "travel_mm": [762, 508, 508], "max_part_mm": null, "bar_mm": null,
+                 "year": null, "spindle_rpm": null, "tonnage_t": null, "laser_kw": null,
                  "stated": "30 x 20 x 20 in", "page": "https://.../equipment"}],
    "machine_list_url": "https://.../equipment", "machine_list_status": "full | partial | none_public | not_checked",
    "industries": ["aerospace", "defense", "medical", "semiconductor", "robotics", "automotive", "energy",
@@ -63,3 +64,47 @@ or submit a quote form. Derived data only.
 - Built extras: `km` from Boston City Hall, `n_machines`, `n_5ax`, `makes`, `max_mill_mm` (largest mill travel,
   sorted), `fit` 0-100 with `fit_why`. The page measures distance from any town and filters by part size.
 - `make_basemap.py` builds `data/basemap.json` from US Census 2023 cartographic boundaries (towns MA/NH/RI).
+
+## Machines (owner 2026-12-16: see machines, search them, estimate what they cost)
+
+`machines.py` turns each drop machine into a structured one; `prices.json` holds the cited price table;
+`taxonomy.json` → `machine_kinds` lists the kinds (grouped, with labels). The drop's own text is never changed.
+
+Per machine in `shops.json` (`shops[].machines[]`), besides the drop fields `model`, `type` (process id), `count`,
+`travel_mm`, `max_part_mm`, `bar_mm`, `stated` (the shop's words, kept raw) and `page` (where it was read):
+
+| field | meaning |
+|---|---|
+| `maker` | one spelling per maker (Haas, DMG MORI, Mori Seiki for pre-2013 machines, Mazak, Okuma, Fanuc, Citizen, Star, GF AgieCharmilles, ProtoTRAK, LVD Strippit ...); null when not stated |
+| `maker_stated` | the shop's own spelling, only when it differs; `make` repeats `maker` until the page moves to `maker` |
+| `kind` | machine kind id from `machine_kinds` (vmc, drill_tap, mill_5ax, hmc, lathe, mill_turn, swiss, edm_wire, cmm, laser_cutter, press_brake, printer_fdm ...); `accessory` (rotary tables, loaders, presetters) is kept but not counted or priced |
+| `axes` + `axes_basis` | stated, or `kind` (5 for a 5-axis mill) |
+| `x_mm`, `y_mm`, `z_mm` | travels in mm as stated (inches x 25.4), else null |
+| `year`, `spindle_rpm`, `tonnage`, `laser_kw` | the drop's field, else only when the stated text says it outright (`tonnage` as the shop wrote it, US ton or tonne) |
+| `price_usd_low`, `price_usd_high` | estimated price of one machine, USD. Never a quote |
+| `price_basis` | `list price` (maker's price), `dealer`, `used market` (out-of-production makes: Fadal, Mori Seiki, Bridgeport, older Matsuura and Hardinge ...), `class estimate` |
+| `price_tier` | what matched: `model` (maker + model family), `maker` (maker + kind), `kind` (class range only) |
+| `price_quality` | `good` a published price for that model, `fair` a sibling model or dealer range, `rough` a class estimate (every `kind`-tier match is rough) |
+| `price_rule` | index into `meta.price_rules` (`why`: one sentence naming the number and where it came from; `src`: the page read) |
+
+Per shop: `capital_usd` (sum over priced machines of count x midpoint, rounded to $1k), `capital_usd_low`, `capital_usd_high`,
+`capital_units` (machines priced; a machine line with no count counts as one), `capital_basis` (plain sentence: share priced by
+model / maker / class, how many at used prices, and "lower bound" when the list is not `full`), `capital_quality`
+(`fair` when at least 60 % of units are priced by model or maker, else `rough`). It says how heavy a shop is, not what it is worth.
+
+### data/machines.json (flat table for the machine view and search)
+
+`{meta, machines: [{shop_id, type, maker, model, count, axes, x_mm, y_mm, z_mm, year, price_low_usd, price_high_usd,
+price_basis, price_quality, price_why, price_rule, source_url}]}`: one row per machine line, closed and not-shop records and
+accessories left out. `type` is the machine kind; `count` null = not stated (one or more); `source_url` is the shop page
+that lists it; `price_why` names the price source and `meta.price_srcs[price_rule]` links it. `meta.types` = `[id, label,
+group, rows]` in display order, `meta.makers` = `[maker, rows]`, `meta.fields`, `meta.note`. Join `shop_id` to `shops.json`
+for name, town and km. Keep it under about 1 MB raw.
+
+### Prices (`prices.json`)
+
+Rules in order, first match wins: maker + `model_re` (case-insensitive regex on the model), then maker + kind, then the
+kind's class range (one per kind). A rule applies only to its own kind. Researched 2026-12-15: Haas list prices (via a
+published copy of the Haas list; haascnc.com refused the fetch), dealer listings, used listings, and for most Japanese
+and European makers machinetoolindex.com estimates, which that site labels as estimates; those rules are `rough`.
+Machine size moves real prices more than the maker does, and no rule scales with size yet.
