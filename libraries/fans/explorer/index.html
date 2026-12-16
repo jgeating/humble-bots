@@ -5,6 +5,7 @@
 <title>Humble Bots cooling fans</title>
 <meta name="claude:search" content="An interactive explorer of cooling fans and blowers: max airflow against frame size coloured by noise, pressure and power charts, a table and a sources tab listing where every value came from.">
 <link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="mobile.css">
 <!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
 <div class="app">
@@ -41,6 +42,14 @@ window.CFG = {
               order: ["40+ m³/h per W", "25–40", "15–25", "8–15", "under 8", "power unknown"],
               colors: { "40+ m³/h per W": GR[0], "25–40": GR[1], "15–25": GR[2], "8–15": GR[3], "under 8": GR[4], "power unknown": "#b8bec7" } },
             { label: "Form factor", get: (r) => r.form_factor }, { label: "Bearing", get: (r) => r.bearing || "unknown" }, { label: "Seller", get: (r) => r.seller_role || "unknown" }, { label: "Level", get: (r) => "L" + r.level }],
+  gallery: { noun: "fans", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TH && TH.by_id[r.id] ? { html: `<img loading="lazy" decoding="async" src="img/${TH.by_id[r.id]}.webp" alt="">` } : null,
+             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
+             lines: (r) => { const b = CFG.buy(r); return [`${CFG.form(r)} · ${n(r.size_mm, "mm")}`, `${n(r.airflow_max_m3h, "m³/h")} · ${n(r.noise_dBA, "dB(A)")}`, `${b.price != null ? "$" + n(b.price) : "no price"} · ${E(b.route)}`]; },
+             famLines: (g) => { const z = [...new Set(g.map((x) => x.size_mm).filter((v) => v != null))].sort((a, b) => a - b), f = [...new Set(g.map((x) => x.form_factor))];
+                                return [E(f.slice(0, 2).join(", ")), `${g.length} models${z.length ? ` · ${z.length > 1 ? n(z[0]) + "–" + n(z[z.length - 1]) : n(z[0])} mm` : ""}`]; },
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.form_factor || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.size_mm || 0) - (b.size_mm || 0) },
   noun: "fans",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
@@ -64,4 +73,5 @@ window.CFG = {
 };
 </script>
 <script src="scatter.js"></script>
+<script src="gallery.js"></script>
 <script src="mobile.js"></script>
