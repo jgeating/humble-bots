@@ -93,7 +93,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 | H8 | Edge distance | Hole centre ≥ 1.5 × hole Ø from an edge; tapped: ≥ 1 d of wall outside the major Ø | 1 × hole Ø; a breakout is a blocker | Distance from hole axis to the nearest outside face |
 | H9 | Holes in sloped or curved faces | Spot-face a flat first, or drill normal to the surface | Drilling into a slope walks the drill (costly) | Face at the hole entry is a floor-type plane |
 | H10 | Dowel holes | Reamed H7, through where possible; blind depth = pin + 1 D for the reamer | Two-pin location: one round, one slotted or diamond, so the pair isn't over-constrained | — |
-| H11 | Thread making | Rigid tapping M2.5–M6 if the machine supports it; thread mill otherwise (shop profile) | Tapping by hand after machining is fine for one-offs, costly for a batch | — |
+| H11 | Thread making | Rigid tapping M2.5–M6 if the machine supports it. Without it: through holes hand-tapped with the tap held square by the spindle (a tap guide or spring centre in the collet, spindle off), form or spiral-point taps | Thread milling needs a machine that cuts round circles: cut a test circle and compare the X and Y diameters first. Blind hand-tapped holes need the full 3 P lead | Through or blind; the thread size against the shop's thread method |
 | H12 | Small threads that are assembled often | Use inserts below M4 when the joint opens more than about 10 times | — | — |
 
 ## 7. Setups and workholding (S)
