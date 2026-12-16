@@ -79,7 +79,8 @@ if (cmd === 'publish') {
   const st = JSON.parse(readFileSync(join(dir, 'state.json'), 'utf8')), vf = join(dir, 'VERDICT.md');
   if (!existsSync(vf)) stop(`No verdict yet. Give a fresh subagent this one line:\n  Read ${join(dir, 'REVIEW.md')} and do what it says.`);
   const verdict = readFileSync(vf, 'utf8').trim();
-  if (!/^PASS\b/.test(verdict)) stop(`The reviewer did not pass it. Fix, commit, and run the release again:\n\n${verdict}`);
+  if (!/^[\s*_#`]*PASS\b/.test(verdict)) // the first word, bold or not
+    stop(`The reviewer did not pass it. Fix, commit, and run the release again:\n\n${verdict}`);
 
   if (st.base !== live || !(ok('merge-base', '--is-ancestor', 'origin/main', st.sha) || ok('merge-base', '--is-ancestor', st.sha, 'origin/main'))) {
     if (!st.hashes) stop('Someone published since this was reviewed. Run the release again.');
