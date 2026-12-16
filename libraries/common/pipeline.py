@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 
-from . import records as rec, levels, flag_text
+from . import records as rec, levels, flag_text, privacy
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
 VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js")  # copied beside every library page; common/explorer/ is the truth
@@ -202,6 +202,7 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
                 r["notes"], r["work_notes"] = flag_text.reader_notes(r["notes"])
     if detail and "flags" in detail:
         detail = tuple(detail) + ("doubts", "work_notes")
+    privacy.check(rows, name)   # no email that names a person (public repo)
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)

@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import records as rec, searchlog  # noqa: E402  (shared with the arms library)
+from common import records as rec, searchlog, privacy  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 import lineage  # noqa: E402
 import links  # noqa: E402
@@ -290,6 +290,7 @@ def build(check=False):
             "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
             "motor_source": "Gemini motor base v3.1 (2026-11-06), read as-is: T5, not re-verified by Claude"}
     os.makedirs(OUT, exist_ok=True)
+    privacy.check(acts, "actuators")   # no email that names a person (public repo)
     json.dump({"meta": meta, "actuators": acts}, open(os.path.join(OUT, "actuators.json"), "w"),
               ensure_ascii=False, indent=0)
     json.dump(motors, open(os.path.join(OUT, "motors_compact.json"), "w"), ensure_ascii=False)

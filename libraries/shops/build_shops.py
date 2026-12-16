@@ -12,6 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
 import machine_checks as MC  # noqa: E402  one kind and price per model; prices agree with their reasons
 import model_names as MN  # noqa: E402  one spelling per maker + model
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from common import privacy  # noqa: E402
 import notes_text as NT  # noqa: E402  collectors' working notes out of what readers see
 REWRITE = NT.load_rewrites(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notes_rewrite.json'))
 
@@ -269,6 +271,7 @@ def main():
     meta['checks'] = {'harmonised': n_harm, 'spellings_unified': n_spell, 'type_conflicts': chk.get('type', []), 'price_soft': chk['soft'],
                       'about': 'price_soft: price range outside every dollar figure its reason gives; review'}
     meta['machine_kinds'] = M.TAX['machine_kinds']
+    privacy.check(out, 'shops')   # no email that names a person
     json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
     with open(os.path.join(HERE, 'data', 'shops.csv'), 'w', newline='') as f:
         w = csv.writer(f)
