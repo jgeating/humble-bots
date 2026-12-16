@@ -43,7 +43,9 @@ def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
 
 
 def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = "mm", views: list | None = None,
-           meta: dict | None = None, note: str = "", time: str = "", version: int | None = None) -> bytes:
+           meta: dict | None = None, note: str = "", time: str = "", version: int | None = None, level: int = 1) -> bytes:
+    """level: gzip level. 1 (default) is within about 1 % of 9 in size on meshes and several times faster;
+    0 writes the file uncompressed (the viewer reads both), for local renders where size does not matter."""
     blob, hm = bytearray(), []
 
     def put(arr: np.ndarray) -> list[int]:
@@ -93,7 +95,7 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
     if version is not None: head["v"] = version
     hj = json.dumps(head, separators=(",", ":")).encode()
     raw = b"CVZ1" + struct.pack("<I", len(hj)) + hj + b"\0" * ((4 - len(hj) % 4) % 4) + bytes(blob)
-    return gzip.compress(raw, 9, mtime=0)
+    return gzip.compress(raw, level, mtime=0) if level else raw
 
 
 def decode(data: bytes) -> dict:
