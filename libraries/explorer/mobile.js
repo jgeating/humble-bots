@@ -14,9 +14,10 @@
   if (rail) {
     const main = rail.parentElement, b = document.createElement("button");
     b.type = "button"; b.className = "m-toggle"; b.setAttribute("aria-controls", rail.id || "");
-    const label = () => { const hid = main.classList.contains("m-hide-rail"); b.innerHTML = `<span>Filters &amp; axes</span><span>${hid ? "Show ▾" : "Hide ▴"}</span>`; b.setAttribute("aria-expanded", String(!hid)); };
+    const label = () => { const hid = main.classList.contains("m-hide-rail"); b.innerHTML = `<span>${location.hash === "#gallery" ? "Filters" : "Filters &amp; axes"}</span><span>${hid ? "Show ▾" : "Hide ▴"}</span>`; b.setAttribute("aria-expanded", String(!hid)); };
     main.classList.add("m-hide-rail"); label(); rail.before(b);
     b.onclick = () => { main.classList.toggle("m-hide-rail"); label(); };
+    addEventListener("hashchange", label);
   }
   const Q = window.MQUICK || [];
   if (rail && Q.length) {
