@@ -90,6 +90,25 @@ it, or its computed kg/m is within 3 % of the maker's published `mass_kg_m` (`se
 are drawn and plotted, ringed red. A published area, mass or Ix more than 10 % from the section is flagged
 `check:<field>`. The raw drawing or CAD file stays in the private repository under Git LFS; only the outline lands here.
 
+## Re-drawn sections (`recad/`, 2026-12-16)
+
+Owner 2026-12-16: "work out the process, and then swap out images with these re-cadded views". A re-drawn section
+("re-CAD") is the maker's dimensioned drawing rebuilt as a small parametric sketch: one file per profile,
+`recad/<record id>.json`, written by an agent and compiled by `tools/recad.py` (shapely). Format, checks and the
+step-by-step process: [`prompts/recad_brief.md`](prompts/recad_brief.md).
+
+- Every parameter carries where it came from: `dim` (printed), `table`, `scaled` (measured off the drawing), `std`, `derived`.
+- `tools/recad.py` writes a `compiled` block: the loops, a hash of the sketch, and the checks (envelope exact, area,
+  kg/m against the maker's or a same-die `reference`, thinnest wall round the bore). `tools/recad_overlay.py` lays the
+  section on the maker's drawing and stores the mismatch (`overlay`).
+- The build (no shapely needed) turns a compiled file into `section.basis = "redrawn_drawing"`, refuses it when the
+  sketch changed since it was compiled (flag `recad:`), and prefers it to any section but the maker's own CAD. Its
+  picture is drawn in the house style (`section_svg.py`: hatched, outlined, overall sizes, "re-drawn from <maker>
+  drawing" in the caption) and becomes the profile's picture everywhere, ahead of the supplier photo.
+- Checked as any section: within 3 % of the maker's published kg/m, or re-derived by a second agent. A same-die
+  reference kg/m and the overlay are shown, but do not tick it.
+- The maker's drawing itself stays in the private repository; the file cites its URL.
+
 ## Derived (computed by `build_extrusions.py`, never entered)
 
 | Quantity | Formula |

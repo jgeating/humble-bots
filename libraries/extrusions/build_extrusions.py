@@ -18,6 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
 import section  # noqa: E402
+import recad_io  # noqa: E402
+import section_svg  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 SVG = os.path.join(HERE, "svg")
@@ -90,6 +92,8 @@ def compute(r):
     c["checked"] = section.checked(s, c["mass_kg_m_calc"], r.get("mass_kg_m"))
     c["geometry"] = f"{s['basis']} by {s['by']}" + (f", checked by {s['checked_by']}" if s.get("checked_by") else "") + \
         ("" if c["checked"] else ", not checked yet")
+    if s["basis"] in section.REDRAWN_BASES:
+        c.update(recad_calc(r, s, c))
     c["density_g_cm3"] = rho
     for f in ("area_mm2", "mass_kg_m", "Ix_mm4", "Iy_mm4", "Wx_mm3", "Wy_mm3"):
         pub, calc = r.get(f), c.get(f + "_calc")
@@ -99,9 +103,38 @@ def compute(r):
     c["EI_per_kg_m"] = round(c["EI_x_Nm2"] / c["mass_kg_m_calc"], 1)
     if r.get("price_usd_m"):
         c["usd_per_kg"] = round(r["price_usd_m"] / c["mass_kg_m_calc"], 2)
-    open(os.path.join(SVG, r["id"] + ".svg"), "w").write(section.svg(r, s))
+    pic = section_svg.house(r, s, c["recad_status"]) if s["basis"] in section.REDRAWN_BASES else section.svg(r, s)
+    open(os.path.join(SVG, r["id"] + ".svg"), "w").write(pic)
     c["svg"] = f"svg/{r['id']}.svg"
     return c
+
+
+def recad_calc(r, s, c):
+    """What the re-drawn section says about itself: where it came from, its checks, and the picture's label."""
+    ck, pub, ref = s.get("checks") or {}, r.get("mass_kg_m"), s.get("reference") or {}
+    if pub:
+        st = f"kg/m {c['mass_kg_m_calc'] / pub - 1:+.1%} vs maker's" + ("" if c["checked"] else ", unchecked")
+    elif ck.get("mass_vs_reference"):
+        st = f"same-die kg/m {ck['mass_vs_reference'].split(' ')[0]}, unchecked"
+    else:
+        st = "unchecked: maker prints no kg/m"
+    ov = ck.get("overlay") or {}
+    return {"recad_file": s["file"], "recad_status": st, "recad_checks": ck, "recad_reference": ref.get("id"),
+            "pic_label": f"re-drawn from {s.get('maker') or r['supplier'].split(' ')[0]} drawing, to scale",
+            "geometry": f"re-drawn from the {s.get('maker') or 'maker'} drawing by {s['by']} ({s['file']}); {st}"
+                        + (f"; overlay on the drawing: {ov['xor_beyond_tol']:.1%} off by more than {ov['tol_mm']} mm" if ov else "")}
+
+
+def attach_recads(rows):
+    """Re-drawn sections replace any section except the maker's own CAD; a file that cannot be used becomes a flag."""
+    by_id = {i: r for r in rows for i in r["ids"]}
+    for rid, (sec, probs) in recad_io.load(os.path.join(HERE, "recad")).items():
+        r = by_id.get(rid)
+        if r is None:
+            continue
+        r["flags"] += probs
+        if sec and (r.get("section") or {}).get("basis") != "maker_cad":
+            r["section"] = sec
 
 
 def envelope_check(r):
@@ -131,6 +164,7 @@ def build(check=False):
     shutil.rmtree(SVG, ignore_errors=True)
     os.makedirs(SVG, exist_ok=True)
     pl.unique_ids(rows)
+    attach_recads(rows)
     for r in rows:
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         r["alloy_group"] = alloy_group(r)

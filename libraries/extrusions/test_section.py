@@ -45,7 +45,7 @@ def test_fillets_are_true_arcs():
 def test_svg_draws_arcs_not_chords():
     s = {"outer": rounded_square(40, 4), "basis": "maker_cad", "source": SRC, "by": "gemini", "checked_by": "chatgpt"}
     out = section.svg({}, s)
-    assert out.count(" A") == 4 and "exact, maker CAD" in out
+    assert out.count(" A") == 4 and "maker CAD" in out  # caption: "<w>×<h> mm · maker CAD"
 
 
 def test_checked_by_second_agent_or_mass():

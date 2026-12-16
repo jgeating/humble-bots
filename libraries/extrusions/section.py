@@ -18,7 +18,8 @@ from urllib.parse import urlparse
 
 EXACT_BASES = ("maker_cad", "maker_dimensioned_drawing")
 TRACED_BASES = ("traced_drawing",)   # owner 2026-12-15: traced from the maker's datasheet drawing when no CAD exists
-BASES = EXACT_BASES + TRACED_BASES
+REDRAWN_BASES = ("redrawn_drawing",)   # 2026-12-16: re-drawn from the maker's drawing as a parametric sketch (recad/, tools/recad.py)
+BASES = EXACT_BASES + TRACED_BASES + REDRAWN_BASES
 BBOX_TOL_MM = 0.05
 ARC_SAG_MM = 1e-4
 
