@@ -44,6 +44,9 @@ def clean(raw, drop):
         if v is not None and r.get(met) is None:
             r[met] = round(v * k, 2)
             r["flags"].append(f"converted_units:{imp}")
+    if r.get("family"):   # a page scrape can run the dealer's name and address into the series name (Orion, 2026-12-15)
+        f = re.sub(r"\s*\b(?:[A-Z][A-Za-z&.'-]* )?[A-Z][A-Za-z&.'-]*,? (Inc|Ltd|LLC|Corp|GmbH)\b.*$", "", r["family"]).strip()
+        r["family"] = f or None
     return r, probs + pl.enum(r, "category", CATEGORIES, "other")
 
 
