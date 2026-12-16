@@ -46,7 +46,7 @@ export const KEYS = [
   ['Parts', [['H', 'hide the selected parts'], ['O', 'show only the selected parts'], ['A', 'show all parts']]],
   ['Section', [['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['[ ]', 'older / newer version']]],
-  ['Other', [['K', 'snapshot to sketch on'], ['?', 'this list']]],
+  ['Other', [['K', 'snapshot to sketch on'], ['Shift+K', 'send the view to the sketchpad'], ['?', 'this list']]],
 ];
 const MOUSE = 'Right-drag or left-drag turns (no fixed up, as in CAD). Middle-drag, Shift-drag or Ctrl + right-drag pans. The wheel zooms at the pointer. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
@@ -73,15 +73,16 @@ export function mountApp(host, o = {}) {
   const mpts = [], docs = new Map(), B = {};
 
   // ---- frame: header (title, models, versions), parts panel, and the view with its toolbar
-  let h1, tabs, verBox, ver, verOut, chg, stamp, side, tree, search;
+  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search;
   const bar = el('div', { class: 'cv-tools', role: 'toolbar', 'aria-label': 'View tools' });
   const corner = el('div', { class: 'cv-corner' });
   if (ui === 'full') {
     h1 = el('h1', { text: title || ' ' });
     tabs = el('div', { class: 'cv-tabs', role: 'group', 'aria-label': 'Model', hidden: true });
-    ver = el('input', { type: 'range', min: 1, max: 1, step: 1, value: 1, 'aria-label': 'Version' });
-    verOut = el('output', { text: '–' });
-    verBox = el('label', { class: 'cv-sl cv-ver', hidden: true, 'data-tip': 'Older and newer versions of this model', 'data-key': '[ ]' }, 'Version ', ver, verOut);
+    ver = el('select', { 'aria-label': 'Version', 'data-tip': 'Pick a version: the view, the section and the hidden parts stay as they are' });
+    verPrev = btn('‹', 'Older version', { label: 'Older version', 'data-key': '[', onclick: () => stepVersion(-1) });
+    verNext = btn('›', 'Newer version', { label: 'Newer version', 'data-key': ']', onclick: () => stepVersion(1) });
+    verBox = el('div', { class: 'cv-ver', role: 'group', 'aria-label': 'Versions', hidden: true }, verPrev, ver, verNext);
     chg = btn('Changes', 'Colour what changed since the version before: new or altered parts green, what they replaced red', { 'data-key': 'C', 'aria-pressed': 'false', hidden: true });
     B.parts = btn('☰', 'Parts list', { class: 'cv-partsbtn', label: 'Parts list', 'aria-pressed': 'false' });
     stamp = el('div', { class: 'cv-stamp' });
@@ -196,10 +197,11 @@ export function mountApp(host, o = {}) {
   const sBg = radio('Background', [['#ffffff', 'White'], ['transparent', 'None']], '#ffffff');
   const sOrtho = el('input', { type: 'checkbox', checked: true });
   const sSave = btn('Download PNG', 'Save the picture'), sCopy = btn('Copy', 'Copy the picture to the clipboard'), sNote = el('div', { class: 'cv-note' });
+  const sPad = btn('Send to sketchpad', 'Open this picture in the sketchpad as a new sheet to draw on; a parallel view keeps its scale, so the strokes read back in mm', { 'data-key': '⇧K', class: 'cv-primary', hidden: !o.sketchpad });
   shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot to sketch on' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
     el('div', { class: 'cv-row' }, el('span', { text: 'Style' }), sStyle), el('div', { class: 'cv-row' }, el('span', { text: 'Size' }), sScale),
     el('div', { class: 'cv-row' }, el('span', { text: 'Background' }), sBg),
-    el('label', { class: 'cv-row', 'data-tip': 'To scale: the panel says how many pixels make a millimetre' }, sOrtho, el('span', { text: 'Parallel projection, with a scale bar' })), el('div', { class: 'cv-row' }, sSave, sCopy), sNote);
+    el('label', { class: 'cv-row', 'data-tip': 'To scale: the panel says how many pixels make a millimetre' }, sOrtho, el('span', { text: 'Parallel projection, with a scale bar' })), el('div', { class: 'cv-row' }, sSave, sCopy, sPad), sNote);
   view.append(shotPanel);
   const val = (g) => [...g.children].find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.v;
   async function takeShot() {
@@ -217,6 +219,32 @@ export function mountApp(host, o = {}) {
     try { const s = await takeShot(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': s.blob })]); sNote.textContent += ' · copied'; }
     catch (e) { sNote.textContent = 'Copy is not allowed here: use Download. (' + e.message + ')'; }
   };
+  // Send to sketchpad: POST the picture and where it is (underlay.py's sidecar fields) to the pad. An open sketchpad page
+  // switches to the new sheet by itself and the pad opens one if none is open, so this page opens nothing.
+  async function sendToPad() {
+    if (!o.sketchpad || !v.model) return;
+    if (shotPanel.hidden) toggleShot(true);
+    try {
+      const s = await takeShot(), f = s.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const bytes = new Uint8Array(await s.blob.arrayBuffer()); let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      const name = [title || 'model', doc?.v ? 'v' + doc.v : '', new Date().toTimeString().slice(0, 8).replace(/:/g, '')].filter(Boolean).join('_').replace(/[^\w.-]+/g, '_');
+      const body = { source: 'cadview', name, view: 'cadview', image_png_b64: btoa(bin), width_px: s.width, height_px: s.height, to_scale: !!s.pxPerUnit,
+        px_per_mm: s.pxPerUnit || null, right: f.right, up: f.up, look: f.look, center_uv_mm: [dot(f.centre, f.right), dot(f.centre, f.up)], plane_point_mm: f.centre,
+        units: U(), model: title || '', version: doc?.v ?? null, version_name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '', hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
+        section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
+      sNote.textContent = 'Sending to the sketchpad…';
+      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'the sketchpad answered ' + r.status);
+      const url = new URL(j.open || '/', o.sketchpad).href;
+      sNote.textContent = `Sent as ${j.view || 'a new sheet'}: ${s.width} × ${s.height} px` + (s.pxPerUnit ? `, ${s.pxPerUnit.toFixed(2)} px per ${U()} (to scale). ` : ', perspective: for orientation only. ');
+      sNote.append(el('a', { href: url, target: 'sketchpad', text: 'Open the sketchpad' }));
+    } catch (e) {
+      sNote.textContent = /fetch|network|load failed/i.test(e.message) ? `The sketchpad is not running at ${o.sketchpad}. Start it (its shots server), or use Download PNG.` : 'Not sent: ' + e.message;
+    }
+  }
+  sPad.onclick = sendToPad;
   function toggleShot(on = shotPanel.hidden) { shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
 
   // ---- triad
@@ -483,16 +511,25 @@ export function mountApp(host, o = {}) {
     for (const m of index.models) tabs.append(btn(m.title || m.id, 'Open ' + (m.title || m.id), { 'data-id': m.id, 'aria-pressed': 'false', onclick: () => show(m.id) }));
   }
   async function show(id, vNum) {
-    const m = index.models.find((x) => x.id === id) || index.models[0], same = entry === m, vs = m.versions || [{ v: 1, file: m.file }];
+    const m = index.models.find((x) => x.id === id) || index.models[0], same = !!entry && entry.id === m.id, vs = m.versions || [{ v: 1, file: m.file }];
     const e = vs.find((x) => x.v === vNum) || vs[vs.length - 1], seq = ++loadSeq; busy();
     try {
       const d = await fetchDoc(resolve(e.file, index.base)); if (seq !== loadSeq) return;
+      const keep = same ? v.selection.map((r) => ({ ...r, n: v.items[r.k]?.p.n })) : [];
       entry = m; d.v = d.v ?? e.v; d.note = d.note || e.note || ''; d.time = d.time || e.time || '';
       setModel(d, same || (!!readHash() && !doc));
-      if (ver) { ver.min = vs[0].v; ver.max = vs[vs.length - 1].v; ver.value = e.v; verBox.hidden = vs.length < 2; chg.hidden = vs.length < 2; if (cChg) cChg.hidden = vs.length < 2; verOut.textContent = 'v' + e.v + ' of ' + vs[vs.length - 1].v; }
+      if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
+      if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
       if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); p.delete('view'); location.hash = p.toString(); }
     } catch (x) { if (seq === loadSeq) fail('This model could not be loaded: ' + x.message); }
+  }
+  function drawVersions(vs, cur) {
+    ver.textContent = '';
+    vs.forEach((x, i) => ver.append(el('option', { value: x.v, text: `v${x.v}` + (x.name ? ' · ' + x.name : '') + (x.v === vs[vs.length - 1].v && vs.length > 1 ? ' (newest)' : '') })));
+    ver.value = cur; const i = vs.findIndex((x) => x.v === cur); verPrev.disabled = i <= 0; verNext.disabled = i >= vs.length - 1;
+    const sel = vs[i]; ver.dataset.tip = (sel?.note ? sel.note + ' · ' : '') + (sel?.time ? sel.time + ' · ' : '') + 'pick a version: the view, the section and the hidden parts stay';
+    verBox.hidden = vs.length < 2; chg.hidden = vs.length < 2; if (cChg) cChg.hidden = vs.length < 2;
   }
   const stepVersion = (k) => { if (!entry?.versions) return; const vs = entry.versions, i = vs.findIndex((e) => e.v === doc.v) + k; if (i >= 0 && i < vs.length) show(entry.id, vs[i].v); };
   async function markChanges() {
@@ -509,6 +546,13 @@ export function mountApp(host, o = {}) {
     const es = new EventSource(url); let n = 0;
     es.addEventListener('model', async (e) => {
       const info = JSON.parse(e.data); n++;
+      let list = null;                                // a server that lists its versions: step through them like an index
+      try { const r = await fetch(resolve('versions', resolve(url)), { cache: 'no-store' }); if (r.ok) list = await r.json(); } catch (x) { /* an older server */ }
+      if (Array.isArray(list) && list.length && ui === 'full') {
+        docs.delete(resolve(info.file, resolve(url)));        // the version announced may be one re-pushed under its name: new bytes
+        index = { models: [{ id: 'live', title: o.title || '', versions: list }], base: resolve(url) };
+        errBox.hidden = true; return show('live', info.v);
+      }
       const m = await fetchDoc(resolve(info.file)); prevDoc = doc;
       m.v = info.v; m.time = info.time; m.note = info.note || m.note;
       const keep = v.selection.map((r) => ({ ...r, n: v.items[r.k]?.p.n }));
@@ -524,7 +568,7 @@ export function mountApp(host, o = {}) {
 
   // ---- wiring
   if (ui === 'full') {
-    ver.oninput = () => entry && show(entry.id, +ver.value); chg.onclick = toggleChanges;
+    ver.onchange = () => { if (entry) show(entry.id, +ver.value); ver.blur(); }; chg.onclick = toggleChanges;
     B.showAll.onclick = showAll;
     B.expand.onclick = () => { const open = !nodes.slice(1).every((n) => n.open); for (const n of nodes) if (n !== rootNode) setOpen(n, open); B.expand.textContent = open ? 'Collapse' : 'Expand'; };
     search.oninput = () => filterTree(search.value);
@@ -544,7 +588,7 @@ export function mountApp(host, o = {}) {
     else if (/^[1-9]$/.test(k) && v.model?.views?.[+k - 1]) act = () => v.preset(+k - 1);
     else act = {
       f: () => v.fit(), i: () => v.view(sh ? 'iso-back' : 'iso'), t: () => v.view(sh ? 'bottom' : 'top'), r: () => v.view(sh ? 'left' : 'right'), v: () => v.view(sh ? 'back' : 'front'),
-      n: normalTo, s: () => v.snap(), p: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), k: () => toggleShot(),
+      n: normalTo, s: () => v.snap(), p: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), k: () => (sh ? sendToPad() : toggleShot()),
       z: () => v.zoom(sh ? 0.8 : 1.25), m: () => ui === 'full' && toggleMeasure(),
       a: showAll, h: () => { const s = new Set(v.selection.map((r) => r.k)); if (!s.size) return; for (const k2 of s) v.items[k2].on = false; sync(); },
       o: () => { const s = new Set(v.selection.map((r) => r.k)); if (!s.size) return; for (const it of v.items) it.on = s.has(it.k); sync(); v.fit(); },

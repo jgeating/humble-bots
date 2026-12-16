@@ -32,6 +32,22 @@ python -m cadview open part.step            # one STEP, STL or .cvz file, reload
 python -m cadview convert part.step part.cvz
 ```
 
+### Versions to flip through
+
+Keep each version as a file and the server keeps them all, across restarts:
+
+```bash
+python -m cadview watch model.py --versions out/versions     # or: serve --versions DIR
+```
+
+`DIR/index.json` is a list, oldest first: `{"file": "03_s4_b2.cvz", "name": "s4 b2", "note": "...", "time": "..."}`
+(without it, every `.cvz` in the folder by file name). The server reads it at start and again when it or a `.cvz`
+changes. A version is known by its name: writing the folder and also pushing with the same `name` makes one version,
+not two. The page jumps to each new version and lists them all in the bar at the top, with ‹ › beside the list (keys
+[ and ]). Flipping keeps the camera, the section, the hidden parts and the selection, so two versions compare by
+going back and forth; **Changes** (C) colours what differs from the version before. Without `--versions` the server
+keeps the last 20 pushes in memory only.
+
 What goes in: any build123d `Shape`. A `Compound` with children is an assembly: labels become the parts tree,
 `color` the colour. A dict adds settings for one item: `name`, `color`, `alpha`, `group` ("Arm/Wrist"),
 `explode` ([dx, dy, dz] at full explode; otherwise parts move away from the middle), `mat` (steel, aluminium,
@@ -122,6 +138,12 @@ background, Download or Copy. With *Parallel projection* ticked the picture is t
 and the panel says how many pixels make a millimetre. Outlines are found in the image, so they keep one width at
 any size; neighbouring cut faces hatch in opposite directions.
 
+**Send to sketchpad** (Shift+K, in the Snapshot panel) sends the picture to the concept-seed sketchpad as a new
+sheet: an open sketchpad page switches to it within a few seconds, and the pad opens one if none is. A parallel view goes to scale, with the sidecar fields `underlay.py`
+writes (`px_per_mm`, `right`, `up`, `look`, `center_uv_mm`, `plane_point_mm`), so strokes read back in mm; a
+perspective view goes as orientation only. The button shows on pages served from this computer (127.0.0.1); the pad's
+address defaults to http://127.0.0.1:8779 (`?sketchpad=URL` changes it, `0` hides the button). The request is described in `AGENTS.md`.
+
 Without a browser window:
 
 ```bash
@@ -178,8 +200,8 @@ From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadv
 the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
 
 Several versions of several models: give `src` an index file,
-`{"models": [{"id", "title", "versions": [{"v", "file", "note", "time"}]}]}`; the page shows a tab per model and a
-version slider.
+`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time"}]}]}`; the page shows a tab per model and a
+list of versions with ‹ › to step through them (the view stays put).
 
 ## Size
 

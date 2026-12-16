@@ -16,9 +16,9 @@ from pathlib import Path
 from . import DEFAULT_PORT
 
 
-def _serve(port: int, files=None, open_page=True):
+def _serve(port: int, files=None, open_page=True, versions=None):
     from .server import make_server
-    srv, hub = make_server(port=port, files=files)
+    srv, hub = make_server(port=port, files=files, versions=versions)
     url = f"http://127.0.0.1:{srv.server_address[1]}"
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     print(f"cadview: viewer at {url}  (Ctrl-C stops)")
@@ -45,6 +45,8 @@ def main(argv=None):
     w = sub.add_parser("watch"); w.add_argument("script", type=Path); w.add_argument("--port", type=int, default=DEFAULT_PORT); w.add_argument("--no-open", action="store_true")
     w.add_argument("--python", default=None, help="interpreter for the script (default: this one)")
     o = sub.add_parser("open"); o.add_argument("file", type=Path); o.add_argument("--port", type=int, default=DEFAULT_PORT); o.add_argument("--no-open", action="store_true")
+    for x in (s, w, o):
+        x.add_argument("--versions", type=Path, default=None, help="a folder of versions (index.json + .cvz) to load at start and follow: kept across restarts")
     c = sub.add_parser("convert"); c.add_argument("src", type=Path); c.add_argument("out", type=Path)
     for x in (o, c):
         x.add_argument("--detail", default="normal", choices=["coarse", "normal", "fine"], help="meshing of STEP files: coarse for the site and big assemblies")
@@ -59,20 +61,20 @@ def main(argv=None):
     sys.stdout.reconfigure(line_buffering=True)        # progress lines show at once, also when piped
 
     if a.cmd == "serve":
-        srv, hub, url = _serve(a.port, open_page=not a.no_open)
+        srv, hub, url = _serve(a.port, open_page=not a.no_open, versions=a.versions)
         threading.Event().wait()
     elif a.cmd == "watch":
         import sys
         from .server import run_script, watch_files
         script = a.script.resolve()
-        srv, hub, url = _serve(a.port, open_page=not a.no_open)
+        srv, hub, url = _serve(a.port, open_page=not a.no_open, versions=a.versions)
         go = lambda: run_script(script, url, hub, a.python or sys.executable)
         go()
         watch_files([script], go)
     elif a.cmd == "open":
         from .server import watch_files
         f = a.file.resolve()
-        srv, hub, url = _serve(a.port, open_page=False)
+        srv, hub, url = _serve(a.port, open_page=False, versions=a.versions)
         push = lambda: hub.push(_load_any(f, a.detail), f.stem)
         push()
         if not a.no_open:

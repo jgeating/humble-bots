@@ -1,7 +1,8 @@
 // Pictures of the current view, made to be drawn on.
 //
 //   const shot = await snapshot(viewer, { style: 'light', scale: 3, background: '#ffffff' });
-//   shot.blob (PNG), shot.width, shot.height, shot.pxPerUnit (parallel views only: pixels per mm at the view plane)
+//   shot.blob (PNG), shot.width, shot.height, shot.pxPerUnit (parallel views only: pixels per mm at the view plane),
+//   shot.frame {right, up, look, centre}: the camera's axes and the point at the picture's centre (model units)
 //
 // style  'shaded'  the view as on screen, inked
 //        'light'   pale shading, black ink, hatched cut faces: the default for sketching over
@@ -174,12 +175,19 @@ export async function snapshot(v, o = {}) {
 
   // 6. scale bar and label (parallel views: the picture is to scale at the view plane)
   const ortho = cam.isOrthographicCamera, pxPerUnit = ortho ? H / (cam.top - cam.bottom) : null;
+  // where the picture is: the camera's axes (look = from the eye into the scene) and a point on its axis at the
+  // depth of the view's centre, so pixel (x, y) of a parallel view is centre + ((x - W/2) right - (y - H/2) up) / pxPerUnit
+  cam.updateMatrixWorld();
+  const col = (i) => new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, i).normalize(), look = col(2).negate();
+  const centre = cam.position.clone(), aim = o.ortho ? new THREE.Vector3(...o.ortho.center) : (v.cam?.target || centre);
+  centre.addScaledVector(look, aim.clone().sub(centre).dot(look));
+  const frame = { right: col(0).toArray(), up: col(1).toArray(), look: look.toArray(), centre: centre.toArray() };
   if ((o.scaleBar ?? true) && ortho) scaleBar(ctx, W, H, pxPerUnit, scale, v.model?.units || 'mm');
   if (o.label) { ctx.font = `${Math.round(12 * scale)}px system-ui, sans-serif`; ctx.fillStyle = '#333'; ctx.fillText(o.label, 14 * scale, 22 * scale); }
 
   const blob = await new Promise((r) => out.toBlob(r, 'image/png')); lap('png');
   // ids (o.ids): which part each pixel shows, rows top-down: 0 background, k + 1 for part k; cut faces also carry 0x800000
-  return { blob, width: W, height: H, pxPerUnit, canvas: out, ids: o.ids ? idAt : undefined, timing: tm };
+  return { blob, width: W, height: H, pxPerUnit, frame, canvas: out, ids: o.ids ? idAt : undefined, timing: tm };
 }
 
 // Coplanar faces of two parts (a part sitting flush on another) fight for the same pixels and leave islands of a
