@@ -15,7 +15,9 @@ Header:
 {
   "format": "cvz", "version": 1, "title": "Joint", "units": "mm", "note": "wall 3 mm", "time": "2026-12-15 23:27", "v": 3,
   "meshes": [{ "bb": [x0, y0, z0, x1, y1, z1], "nv": 340, "nt": 680,
-               "p": [offset, bytes], "i": [offset, bytes], "w": 2, "e": [offset, bytes], "s": [offset, bytes] }],
+               "p": [offset, bytes], "i": [offset, bytes], "w": 2, "e": [offset, bytes], "s": [offset, bytes],
+               "f": [[96, "c", 94.25, 0, 0, -2.5, 0, 0, 1, 3, 1], [107, "p", 170.87, 0, 0, 2.5, 0, 0, 1]],
+               "g": [[28, "c", 18.85, 0, 0, 2.5, 0, 0, 1, 3], [1, "l", 8, -10, -4, 2.5, -10, 4, 2.5]] }],
   "parts":  [{ "n": "Screw M3 #1", "g": "Joint/Screws", "c": "#6f747a", "a": 1, "m": 4,
                "x": [16 numbers, row-major], "e": [dx, dy, dz], "mat": "steel", "h": "3f2a9c01de", "o": 0, "t": 1 }],
   "views":  [{ "n": "Through the axis", "normal": [0, 1, 0], "at": 0, "flip": false }],
@@ -30,6 +32,21 @@ Meshes (shared by any number of parts):
 - `e`: optional CAD edges as segments, two quantized points each (uint16 ×6), same box. Without them the viewer
   draws creases sharper than 30°.
 - `s`: optional tangent edges (where two faces meet smoothly), drawn faintly.
+- `f`: optional CAD faces, for picking and measuring. The triangles are stored face by face; each entry is
+  `[triangles, type, area, ...]`, so face *k* is the run of triangles after those of faces 0 … *k*−1. In the mesh's
+  own coordinates (before `x`); normals point out of the material:
+
+  | type | values after the area |
+  |---|---|
+  | `p` plane | a point on it, the normal |
+  | `c` cylinder | a point on the axis, the axis direction, radius, inner (1: a hole) |
+  | `k` cone | apex, axis direction, half-angle (radians), inner |
+  | `s` sphere | centre, radius, inner |
+  | `t` torus | centre, axis direction, major radius, minor radius |
+  | `o` other | none |
+
+- `g`: optional CAD edges, `[segments, type, length, ...]`, counted over the segments of `e` and then `s`:
+  `l` line (two end points), `c` circle or arc (centre, axis direction, radius), `o` other.
 
 No normals: the viewer averages the faces round each point that lie within 35° of each other, so flat faces stay
 flat and faceted cylinders read as round. Points shared by neighbouring faces must be welded (one index) for that.

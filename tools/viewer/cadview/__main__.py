@@ -27,14 +27,14 @@ def _serve(port: int, files=None, open_page=True):
     return srv, hub, url
 
 
-def _load_any(path: Path) -> bytes:
+def _load_any(path: Path, detail: str = "normal") -> bytes:
     if path.suffix.lower() in (".cvz", ".stl", ".json"):
         return path.read_bytes()
     if path.suffix.lower() in (".step", ".stp", ".brep"):
         from build123d import import_brep, import_step
         from . import to_cvz
         shape = import_step(str(path)) if path.suffix.lower() != ".brep" else import_brep(str(path))
-        return to_cvz([shape], title=path.stem)
+        return to_cvz([shape], title=path.stem, detail=detail)
     raise SystemExit(f"cadview: cannot read {path.suffix} files")
 
 
@@ -46,6 +46,8 @@ def main(argv=None):
     w.add_argument("--python", default=None, help="interpreter for the script (default: this one)")
     o = sub.add_parser("open"); o.add_argument("file", type=Path); o.add_argument("--port", type=int, default=DEFAULT_PORT); o.add_argument("--no-open", action="store_true")
     c = sub.add_parser("convert"); c.add_argument("src", type=Path); c.add_argument("out", type=Path)
+    for x in (o, c):
+        x.add_argument("--detail", default="normal", choices=["coarse", "normal", "fine"], help="meshing of STEP files: coarse for the site and big assemblies")
     n = sub.add_parser("snap", help="python -m cadview snap model.cvz out.png --view iso --style light --size 1600x1000 --scale 2 [--section x:0]")
     n.add_argument("model", type=Path); n.add_argument("out", type=Path)
     n.add_argument("--view", default="iso", help="iso, front, back, left, right, top, bottom, iso-back, preset-1, section-x ...")
@@ -71,13 +73,13 @@ def main(argv=None):
         from .server import watch_files
         f = a.file.resolve()
         srv, hub, url = _serve(a.port, open_page=False)
-        push = lambda: hub.push(_load_any(f), f.stem)
+        push = lambda: hub.push(_load_any(f, a.detail), f.stem)
         push()
         if not a.no_open:
             webbrowser.open(url)
         watch_files([f] if f.suffix != ".py" else [f], push)
     elif a.cmd == "convert":
-        data = _load_any(a.src)
+        data = _load_any(a.src, a.detail)
         a.out.write_bytes(data)
         print(f"cadview: {a.out} ({len(data) / 1024:.0f} kB)")
     elif a.cmd == "snap":

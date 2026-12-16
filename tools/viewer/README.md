@@ -1,6 +1,6 @@
 # cadview: a light 3-D viewer for CAD work
 
-One JavaScript file (`dist/cadview.js`, 146 kB gzipped, three.js included) and a small Python package. It does three jobs:
+One JavaScript file (`dist/cadview.js`, 166 kB gzipped, three.js included) and a small Python package. It does three jobs:
 
 | Job | How |
 |---|---|
@@ -41,20 +41,78 @@ creases; tangent edges (fillet boundaries) are fainter.
 
 ## In the viewer
 
-Drag turns freely (no fixed up, as in CAD packages); drag in the band at the edge of the view, or Alt-drag, spins
-about the page axis; right-drag or Shift-drag pans; the wheel zooms at the pointer; two fingers pinch, pan and twist.
-A click names a part. **Keys** lists the shortcuts.
+It behaves like Onshape where Onshape has a habit; `?` (or the **?** button in the corner) lists every shortcut.
 
-- Views: Iso, Front, Top, Right, Fit, Square (snap to the nearest straight-on view), Parallel or perspective.
-- Sections along X, Y, Z or the presets the file brings, with filled cut faces and the true cut outline; the slider
-  moves the plane, a double-click flips it. A section keeps the side its normal points to and looks at it from the
-  other side, in parallel projection (a Z section looks down from above).
-- Parts tree with show, hide and "only"; Explode; Edges; Photo (physical materials, studio lighting, shadows).
-- Measure: two clicks, snapped to corners and to the section outline; Shift-click for a free point.
+**Mouse.** Right-drag turns, as in Onshape; left-drag turns too (trackpads, touch, most web viewers). Middle-drag,
+Shift-drag or Ctrl + right-drag pans. The wheel zooms at the pointer. No fixed up, as in CAD packages: drag in the
+band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist.
+
+**Selecting and measuring.** The face, edge or corner under the pointer lights up; a click adds it to the selection,
+a second click takes it out, Space (or a click on empty space) clears it. The panel at the bottom right measures
+what is selected:
+
+| Selected | Shows |
+|---|---|
+| a flat face | area |
+| a cylinder (shaft or hole), cone, sphere | diameter (half-angle for a cone), area, length along the axis |
+| an edge | length; diameter and radius for a circle, arc length for an arc |
+| a corner | x, y, z |
+| a whole part (tree, or right-click › Select the whole part) | volume, surface area, size |
+| two parallel faces | the distance between them; not parallel: the angle |
+| two round things on parallel axes (holes, shafts, circles) | minimum, centre and maximum distance, axial gap |
+| a round thing and a face its axis runs along | minimum, centre and maximum distance |
+| a point and an axis or a face | distance (minimum and maximum for an axis) |
+| anything else | minimum distance (from the mesh, within the meshing tolerance), Δx Δy Δz |
+| three or more | total area of the faces, total length of the edges |
+
+The shortest distance is drawn in the view. **Copy** puts the values on the clipboard. **Measure** (M) is a separate
+point-to-point tool that also snaps to the section outline, for sizes across a cut. Measuring needs the face data
+that `cadview` writes (from build123d or STEP); for STL and older files, faces are regions between creases (a flat
+one counts as a plane), and edges cannot be picked.
+
+**Right-click** on the model: hide, show only, select the whole part, section through this face, look at this face.
+
+**Toolbar** over the view: **View** (standard views, fit, look at the selected face, square up, parallel),
+**Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's presets),
+**Display** (edges, photo rendering, changes, explode), **Measure**, **Snapshot**. In the corner: hover tips on/off
+(remembered by the browser) and the shortcuts. Tips explain each button and, when the pointer rests on the model,
+say what is under it.
+
+**Parts tree** (left; ☰ on a phone): every level of the assembly, from the Compound labels in build123d. The eye
+shows or hides a part or a whole subassembly; a half-open eye means some of it is hidden. A click on a name selects
+it (Shift-click adds), hovering lights it up in the view, **only** shows just that. Repeated names are numbered
+`<1>`, `<2>`, as in Onshape. Levels are drawn only when opened, and a search box appears on bigger assemblies, so
+thousands of parts stay quick.
+
+- Sections keep the side the normal points to and look at it from the other side, in parallel projection, with filled
+  cut faces and the cut outline drawn heavier than the edges.
 - Changes: what is new or different from the version before, green; what it replaced, red. Works across live
   versions and across the versions listed in an index file.
+- Photo (G): physical materials, studio lighting, shadows. Explode moves parts apart (along `explode` vectors from
+  the file, else away from the middle).
 - The address keeps the view (`#view=...`): copy it to send someone exactly what you see.
 - Drop a `.cvz`, `.stl` or `.json` file on the view to open it.
+
+## Big models
+
+Nothing is refused: a model of a few million triangles loads and turns. But the defaults lean light, and the tools
+say when a model is heavy:
+
+- `detail="coarse" | "normal" | "fine"` (Python, and `--detail` for `open` and `convert`): chord error and facet
+  angle presets. Coarse has about a quarter of the triangles of normal and is the one for the site.
+- Past 1.5 million triangles or 15 MB, `save()` / `show()` print a note naming the heaviest parts and what to do
+  (coarse detail, hide fasteners and other finely detailed bought parts, send only the parts that matter). The page
+  shows the same note.
+- On a page, `<cad-view>` does not download a model over 15 MB until the reader clicks a button that gives the size
+  (`max-mb="40"` changes the limit; `max-mb="0"` turns it off). Big downloads show their progress.
+- In the browser, points are shared between triangles and copied only at creases (about a quarter of the memory of
+  three corners per triangle), crease lines of files without CAD edges are found only when edges are first shown,
+  and highlighting under the pointer is switched off above 10 million triangles (clicking still selects).
+
+Measured on an M-series Mac in Chrome, 300 different parts: at 1.3 million triangles (8.6 MB) the page is ready in
+about 2 s, a frame takes 2 to 3 ms and picking 2 ms; at 7.9 million triangles (51 MB, from a local server) about 2 s,
+460 MB of browser memory, 7 ms to pick. Meshing in Python is mostly Open CASCADE's own time (BRepMesh): the same 300
+parts take 4 s at coarse, 8 s at normal, 1 minute for 7.9 million triangles and 3 minutes for 16 million.
 
 ## Snapshots to sketch on
 
@@ -101,18 +159,20 @@ index.html?src=model.cvz&ui=none&view=preset-1
 ```
 
 Other options: `title`, `view` (as for snap, or `section-x`), `edges=0`, `model` (in an index), `wheel=ctrl`
-(a plain wheel scrolls the page). Inside an article, without a frame:
+(a plain wheel scrolls the page), `max-mb` (see Big models), `hover=0` (no highlighting under the pointer).
+Inside an article, without a frame:
 
 ```html
 <script type="module" src="/viewer/dist/cadview.js"></script>
 <cad-view src="joint.cvz" view="iso" style="height: 380px"></cad-view>
 ```
 
-`examples/widget.html` shows two in a page. The widget defaults to `ui="min"` and leaves the wheel to the page.
+`examples/widget.html` shows two in a page. The widget defaults to `ui="min"` (three round buttons, tips, shortcuts;
+selecting and measuring work as on the full page) and leaves the wheel to the page.
 
 Framed, the parent page can drive it with `postMessage({cadview: {id, do, arg}})`: `view`, `section`, `explode`,
-`edges`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `snapshot` (answers with the PNG).
-The frame posts `{cadview: {event: 'load' | 'select', ...}}` back.
+`edges`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `selection`, `measure` (the rows the
+panel shows), `snapshot` (answers with the PNG). The frame posts `{cadview: {event: 'load' | 'select' | 'selection', ...}}` back.
 
 From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadview.js'`. `createViewer(element)` is
 the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
@@ -135,13 +195,15 @@ npm run watch                                          # while working on src/
 ```
 
 `src/three.js` lists the parts of three.js the viewer uses; add to it when you use another. Python: build123d,
-numpy; Playwright for `snap`. Tests: `python -m pytest tools/viewer/tests`.
+numpy; Playwright for `snap`. Tests: `npm test` (measuring) and `python -m pytest tools/viewer/tests` (file, faces).
+Before changing anything, read `AGENTS.md`: what each use needs, and the traps already found.
 
 | File | What |
 |---|---|
-| `src/viewer.js` | the engine: scene, CAD camera, sections, picking, measuring, explode, photo, compare |
+| `src/viewer.js` | the engine: scene, CAD camera, sections, lines, picking faces/edges/corners, selection, explode, photo, compare |
+| `src/measure.js` | what a selection measures (pure geometry, tested in `tests/measure.test.mjs`) |
 | `src/snapshot.js` | pictures: id and normal passes, ink, hatching, scale bar |
-| `src/ui.js` | the controls, parts tree, keys, live updates, postMessage |
+| `src/ui.js` | the controls: toolbar and menus, tips, shortcuts, measure panel, right-click menu, parts tree, live updates, postMessage |
 | `src/format.js` | reading .cvz, index .json, the older base64 .json, STL |
 | `src/main.js` | the entry: `<cad-view>`, the page, exports |
 | `cadview/` | Python: `tess.py` (build123d to meshes and edges), `cvz.py` (the file), `server.py` (live), `snap.py` |

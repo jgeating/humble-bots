@@ -39,3 +39,25 @@ def test_build123d_instances():
     assert len(parts) == 3 and len(meshes) == 2                         # the two cylinders share one mesh
     assert parts[0].group == "pair" and parts[0].matrix[3] == pytest.approx(10)
     assert meshes[0].edges is not None and len(meshes[0].edges) > 0     # the circles, not the seam
+
+
+def test_faces_and_edges():
+    """Each CAD face is a run of triangles with its type; holes are flagged; edges carry line/circle data."""
+    b3d = pytest.importorskip("build123d")
+    from cadview.tess import collect
+    part = b3d.Box(20, 10, 5) - b3d.Cylinder(3, 5)
+    meshes, parts = collect([part])
+    m = meshes[0]
+    assert sum(f[0] for f in m.faces) == len(m.tri)                      # the runs cover every triangle
+    kinds = sorted(f[1] for f in m.faces)
+    assert kinds == ["c"] + ["p"] * 6
+    hole = next(f for f in m.faces if f[1] == "c")
+    assert hole[2] == pytest.approx(2 * 3.14159265 * 3 * 5, rel=1e-4)    # area
+    assert hole[9] == pytest.approx(3) and hole[10] == 1                 # radius, inner (a hole)
+    top = next(f for f in m.faces if f[1] == "p" and f[5] == pytest.approx(2.5))
+    assert top[8] == pytest.approx(1) and top[2] == pytest.approx(200 - 3.14159265 * 9, rel=1e-4)   # normal +z, area
+    assert sum(e[0] for e in m.edge_info) == len(m.edges) + (0 if m.soft is None else len(m.soft))
+    circles = [e for e in m.edge_info if e[1] == "c"]
+    assert len(circles) == 2 and all(e[9] == pytest.approx(3) for e in circles)
+    d = decode(encode(meshes, parts))
+    assert d["meshes"][0]["faces"] == m.faces

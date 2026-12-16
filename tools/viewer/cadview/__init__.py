@@ -19,15 +19,44 @@ from pathlib import Path
 from .cvz import Mesh, Part, decode, encode
 
 DEFAULT_PORT = 8790
-__all__ = ["show", "save", "to_cvz", "encode", "decode", "Mesh", "Part", "DEFAULT_PORT"]
+__all__ = ["show", "save", "to_cvz", "encode", "decode", "Mesh", "Part", "DEFAULT_PORT", "DETAIL"]
 
 
-def to_cvz(items, title: str = "", note: str = "", units: str = "mm", views: list | None = None, tol: float = 0.02,
-           ang: float = 0.25, edges: bool = True, meta: dict | None = None, level: int = 1) -> bytes:
-    """The model as .cvz bytes. views: section presets, e.g. [{"n": "Mid", "normal": [1, 0, 0], "at": 0}]."""
+# Meshing presets: chord error (model units) and angle between facets (radians). "normal" is the default; "coarse"
+# is for the site and for big assemblies (about a quarter of the triangles); "fine" for close-ups and renders.
+DETAIL = {"coarse": (0.1, 0.5), "normal": (0.02, 0.25), "fine": (0.005, 0.12)}
+BIG_TRIANGLES, BIG_BYTES = 1_500_000, 15 * 1024 * 1024        # past these, the viewer is slow on small computers and heavy for a page
+
+
+def to_cvz(items, title: str = "", note: str = "", units: str = "mm", views: list | None = None, tol: float | None = None,
+           ang: float | None = None, edges: bool = True, meta: dict | None = None, level: int = 1, detail: str = "normal",
+           faces: bool = True, quiet: bool = False) -> bytes:
+    """The model as .cvz bytes. views: section presets, e.g. [{"n": "Mid", "normal": [1, 0, 0], "at": 0}].
+    detail: "coarse", "normal" or "fine" (tol and ang, when given, win). faces=False leaves out the face and edge data
+    that picking and measuring use (a little smaller). Big models are fine; a note says how to make them lighter."""
     from .tess import collect
-    meshes, parts = collect(items, tol=tol, ang=ang, edges=edges)
-    return encode(meshes, parts, title=title, units=units, views=views, note=note, meta=meta, time=time.strftime("%Y-%m-%d %H:%M"), level=level)
+    t0, a0 = DETAIL[detail]
+    meshes, parts = collect(items, tol=t0 if tol is None else tol, ang=a0 if ang is None else ang, edges=edges, faces=faces)
+    data = encode(meshes, parts, title=title, units=units, views=views, note=note, meta=meta, time=time.strftime("%Y-%m-%d %H:%M"), level=level)
+    if not quiet:
+        nudge(meshes, parts, len(data), detail)
+    return data
+
+
+def nudge(meshes, parts, size: int, detail: str = "normal") -> None:
+    """Say so when a model is heavy, and what makes it lighter. Nothing is refused: big models load, only slower."""
+    tris = sum(len(meshes[p.mesh].tri) for p in parts)
+    if tris < BIG_TRIANGLES and size < BIG_BYTES:
+        return
+    per = {}
+    for p in parts:
+        per[p.name] = per.get(p.name, 0) + len(meshes[p.mesh].tri)
+    top = sorted(per.items(), key=lambda kv: -kv[1])[:3]
+    tips = [] if detail == "coarse" else ['detail="coarse" (about a quarter of the triangles)']
+    tips += ["hide or leave out fasteners and bought parts with fine detail (threads, knurls, text)", "send only the parts that matter"]
+    print(f"cadview: large model, {tris / 1e6:.1f} M triangles, {size / 1048576:.0f} MB. It loads, but turns slowly on small "
+          f"computers and is heavy for a web page. Most triangles: " + ", ".join(f"{n} {t / 1e3:.0f} k" for n, t in top)
+          + ". Lighter: " + "; ".join(tips) + ".")
 
 
 def save(items, path, title: str = "", **kw) -> Path:

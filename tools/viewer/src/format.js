@@ -12,13 +12,18 @@ async function gunzip(buf) {
   return new Response(s).arrayBuffer();
 }
 
-export async function bytesOf(src) {
+// onProgress(bytes so far, total or 0) while a URL downloads: big models take a while.
+export async function bytesOf(src, onProgress) {
   if (src instanceof ArrayBuffer) return src;
   if (ArrayBuffer.isView(src)) return src.buffer.slice(src.byteOffset, src.byteOffset + src.byteLength);
   if (typeof Blob !== 'undefined' && src instanceof Blob) return src.arrayBuffer();
   const res = await fetch(src, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${src}: ${res.status} ${res.statusText}`);
-  return res.arrayBuffer();
+  if (!onProgress || !res.body) return res.arrayBuffer();
+  const total = +res.headers.get('content-length') || 0, parts = [], rd = res.body.getReader(); let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress(got, total); }
+  const out = new Uint8Array(got); let k = 0; for (const c of parts) { out.set(c, k); k += c.length; }
+  return out.buffer;
 }
 
 // Returns {kind: 'model', model} or {kind: 'index', index}.
@@ -55,9 +60,17 @@ function cvz(buf) {
       idx: raw instanceof Uint32Array ? raw.slice() : Uint32Array.from(raw),
       edges: m.e ? deq(view(m.e, Uint16Array), m.bb) : null,
       soft: m.s ? deq(view(m.s, Uint16Array), m.bb) : null,
+      faces: m.f ? runs(m.f) : null,           // CAD faces: {t0, n, type, size (area), v}, triangles t0 .. t0+n-1
+      edgeInfo: m.g ? runs(m.g) : null,        // CAD edges: {t0, n, type, size (length), v}, segments t0 .. (sharp edges, then soft)
     };
   });
   return model(h, meshes);
+}
+
+// [[count, type, size, ...values]] to runs {t0, n, type, size, v} with their starts.
+function runs(list) {
+  let t0 = 0;
+  return list.map(([n, type, size, ...v]) => { const r = { t0, n, type, size, v }; t0 += n; return r; });
 }
 
 // The older document: meshes as base64 float32 points and uint16/uint32 indices.

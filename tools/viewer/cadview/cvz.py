@@ -21,6 +21,8 @@ class Mesh:
     tri: np.ndarray                    # (m, 3) int
     edges: np.ndarray | None = None    # (k, 2, 3) sharp CAD edges as segments
     soft: np.ndarray | None = None     # (k, 2, 3) tangent edges (fillet boundaries), drawn faintly
+    faces: list | None = None          # per CAD face, in triangle order: [triangles, type, area, ...] (FORMAT.md)
+    edge_info: list | None = None      # per CAD edge, sharp then soft, in segment order: [segments, type, length, ...]
 
 
 @dataclass
@@ -72,6 +74,10 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
             rec["e"] = put(_quant(np.asarray(m.edges), lo, ext))
         if m.soft is not None and len(m.soft):
             rec["s"] = put(_quant(np.asarray(m.soft), lo, ext))
+        if m.faces:
+            rec["f"] = m.faces
+        if m.edge_info:
+            rec["g"] = m.edge_info
         hm.append(rec)
 
     hp = []
@@ -115,5 +121,6 @@ def decode(data: bytes) -> dict:
         lo, hi = np.array(m["bb"][:3]), np.array(m["bb"][3:])
         deq = lambda r: lo + arr(r, "<u2").reshape(-1, 3) / 65535 * (hi - lo)
         out.append({"pos": deq(m["p"]), "tri": arr(m["i"], "<u2" if m["w"] == 2 else "<u4").reshape(-1, 3),
-                    "edges": deq(m["e"]).reshape(-1, 2, 3) if "e" in m else None})
+                    "edges": deq(m["e"]).reshape(-1, 2, 3) if "e" in m else None,
+                    "faces": m.get("f"), "edge_info": m.get("g")})
     return {"head": head, "meshes": out}

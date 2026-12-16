@@ -21,7 +21,12 @@ PALETTE = ["#9aa7b4", "#c8a26b", "#7d9e86", "#b48a8a", "#8c8fb8", "#a3a3a3", "#c
 
 def _occ():
     from OCP.BRep import BRep_Tool
-    from OCP.BRepAdaptor import BRepAdaptor_Curve
+    from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
+    from OCP.BRepGProp import BRepGProp, BRepGProp_Face
+    from OCP.GCPnts import GCPnts_AbscissaPoint
+    from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane, GeomAbs_Sphere, GeomAbs_Torus
+    from OCP.GProp import GProp_GProps
+    from OCP.gp import gp_Pnt, gp_Vec
     from OCP.BRepLib import BRepLib
     from OCP.BRepMesh import BRepMesh_IncrementalMesh
     from OCP.BRepTools import BRepTools
@@ -40,19 +45,87 @@ def _as(o, kind):
     return getattr(t, kind + "_s", None) or getattr(t, kind)
 
 
-def mesh_shape(topo, tol: float = 0.02, ang: float = 0.25, edges: bool = True) -> Mesh:
+R = lambda v, n=5: round(float(v), n)
+_xyz = lambda p: [R(p.X()), R(p.Y()), R(p.Z())]
+
+
+def _face_info(face, o) -> list:
+    """What a face is, for picking and measuring in the viewer: [type, area, ...]. Normals point out of the material.
+      p plane     [ox, oy, oz, nx, ny, nz]
+      c cylinder  [ox, oy, oz, dx, dy, dz, r, inner]      inner 1: a hole (material outside the surface)
+      k cone      [apex xyz, axis xyz, half-angle (rad), inner]
+      s sphere    [cx, cy, cz, r, inner]
+      t torus     [cx, cy, cz, dx, dy, dz, R, r]
+      o other     []"""
+    pr = o["GProp_GProps"]()
+    o["BRepGProp"].SurfaceProperties_s(face, pr)
+    area = R(pr.Mass(), 4)
+    try:
+        s = o["BRepAdaptor_Surface"](face, True)
+        t = s.GetType()
+        gf = o["BRepGProp_Face"](face)
+        u0, u1, v0, v1 = gf.Bounds()
+        pnt, nrm = o["gp_Pnt"](), o["gp_Vec"]()
+        gf.Normal((u0 + u1) / 2, (v0 + v1) / 2, pnt, nrm)         # respects the face's orientation: out of the material
+        nl = nrm.Magnitude() or 1.0
+        n = [nrm.X() / nl, nrm.Y() / nl, nrm.Z() / nl]
+        if t == o["GeomAbs_Plane"]:
+            return ["p", area, *_xyz(pnt), *(R(v, 7) for v in n)]
+        if t in (o["GeomAbs_Cylinder"], o["GeomAbs_Cone"], o["GeomAbs_Sphere"]):
+            g = s.Cylinder() if t == o["GeomAbs_Cylinder"] else s.Cone() if t == o["GeomAbs_Cone"] else s.Sphere()
+            c = g.Location()
+            radial = [pnt.X() - c.X(), pnt.Y() - c.Y(), pnt.Z() - c.Z()]
+            if t != o["GeomAbs_Sphere"]:
+                d = g.Axis().Direction()
+                dd = [d.X(), d.Y(), d.Z()]
+                k = sum(a * b for a, b in zip(radial, dd))
+                radial = [a - k * b for a, b in zip(radial, dd)]
+            inner = int(sum(a * b for a, b in zip(radial, n)) < 0)
+            if t == o["GeomAbs_Cylinder"]:
+                return ["c", area, *_xyz(c), *(R(v, 7) for v in dd), R(g.Radius()), inner]
+            if t == o["GeomAbs_Cone"]:
+                return ["k", area, *_xyz(g.Apex()), *(R(v, 7) for v in dd), R(g.SemiAngle(), 7), inner]
+            return ["s", area, *_xyz(c), R(g.Radius()), inner]
+        if t == o["GeomAbs_Torus"]:
+            g = s.Torus()
+            d = g.Axis().Direction()
+            return ["t", area, *_xyz(g.Location()), R(d.X(), 7), R(d.Y(), 7), R(d.Z(), 7), R(g.MajorRadius()), R(g.MinorRadius())]
+    except Exception:
+        pass
+    return ["o", area]
+
+
+def _edge_info(c, o) -> list:
+    """[type, length, ...] of an edge: l line [ax, ay, az, bx, by, bz]; c circle or arc [cx, cy, cz, dx, dy, dz, r];
+    o other []."""
+    try:
+        length = R(o["GCPnts_AbscissaPoint"].Length_s(c), 5)
+    except Exception:
+        length = 0.0
+    t = c.GetType()
+    if t == o["GeomAbs_Line"]:
+        return ["l", length, *_xyz(c.Value(c.FirstParameter())), *_xyz(c.Value(c.LastParameter()))]
+    if t == o["GeomAbs_Circle"]:
+        ci = c.Circle()
+        d = ci.Axis().Direction()
+        return ["c", length, *_xyz(ci.Location()), R(d.X(), 7), R(d.Y(), 7), R(d.Z(), 7), R(ci.Radius())]
+    return ["o", length]
+
+
+def mesh_shape(topo, tol: float = 0.02, ang: float = 0.25, edges: bool = True, faces: bool = True) -> Mesh:
     """Triangles of an OCP TopoDS_Shape, welded, and its edges as polyline segments. tol: chord error in model
-    units; ang: angle between neighbouring facets in radians (0.25: 25 facets round a circle)."""
+    units; ang: angle between neighbouring facets in radians (0.25: 25 facets round a circle). faces: keep which
+    triangles belong to which CAD face, and what each face and edge is (plane, cylinder...), for picking and measuring."""
     o = _occ()
     o["BRepTools"].Clean_s(topo)
     o["BRepMesh_IncrementalMesh"](topo, tol, False, ang, True)
-    P, T, base = [], [], 0
+    P, T, F, info, base = [], [], [], [], 0
     ex = o["TopExp_Explorer"](topo, o["TopAbs_FACE"])
     while ex.More():
         face = _as(o, "Face")(ex.Current())
         loc = o["TopLoc_Location"]()
         tri = o["BRep_Tool"].Triangulation_s(face, loc)
-        if tri is not None:
+        if tri is not None and tri.NbTriangles():
             tr = loc.Transformation()
             n = tri.NbNodes()
             pts = np.empty((n, 3))
@@ -69,30 +142,38 @@ def mesh_shape(topo, tol: float = 0.02, ang: float = 0.25, edges: bool = True) -
                 tt = tt[:, [0, 2, 1]]
             P.append(pts)
             T.append(tt + base)
+            F.append(np.full(m, len(info)))
+            info.append(_face_info(face, o) if faces else None)
             base += n
         ex.Next()
     if not P:
         return Mesh(np.zeros((0, 3)), np.zeros((0, 3), np.int64))
-    pos, tri = np.concatenate(P), np.concatenate(T)
+    pos, tri, fid = np.concatenate(P), np.concatenate(T), np.concatenate(F)
     # weld points shared by neighbouring faces so the viewer can smooth across tangent faces
     key = np.round(pos / max(tol * 1e-3, 1e-7)).astype(np.int64)
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     pos, tri = pos[first], inv.reshape(-1)[tri]
-    tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 2] != tri[:, 0])]
-    sharp, soft = (_edges(topo, tol, ang, o) if edges else (None, None))
-    return Mesh(pos.astype(np.float32), tri, sharp, soft)
+    keep = (tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 2] != tri[:, 0])
+    tri, fid = tri[keep], fid[keep]
+    sharp, soft, einfo = (_edges(topo, tol, ang, o, faces) if edges else (None, None, None))
+    fl = None
+    if faces:                       # triangles stay in face order: each face is a run of triangles
+        counts = np.bincount(fid, minlength=len(info))
+        fl = [[int(k), *f] for k, f in zip(counts, info)]
+    return Mesh(pos.astype(np.float32), tri, sharp, soft, fl, einfo)
 
 
-def _edges(topo, tol, ang, o):
+def _edges(topo, tol, ang, o, info=True):
     """Each edge as segments; seams of closed faces and degenerate edges left out; edges where the two faces meet
-    tangentially (fillet boundaries) apart, as `soft`."""
+    tangentially (fillet boundaries) apart, as `soft`. With info: [segments, type, length, ...] per edge, sharp
+    edges first, then soft ones, in the order of their segments."""
     from build123d import Shape
     o["BRepLib"].EncodeRegularity_s(topo, 1e-3)
     owners: dict = {}                                   # edge -> the faces it bounds (hash ignores orientation)
     for f in Shape.cast(topo).faces():
         for e in f.edges():
             owners.setdefault(hash(e), (e, []))[1].append(f.wrapped)
-    sharp, soft = [], []
+    sharp, soft, si, oi = [], [], [], []
     for e_, fl in owners.values():
         e = e_.wrapped
         if o["BRep_Tool"].Degenerated_s(e):
@@ -111,8 +192,10 @@ def _edges(topo, tol, ang, o):
             continue
         seg = np.stack([pts[:-1], pts[1:]], 1)
         (soft if smooth else sharp).append(seg)
+        if info:
+            (oi if smooth else si).append([len(seg), *_edge_info(c, o)])
     cat = lambda L: np.concatenate(L).astype(np.float32) if L else None
-    return cat(sharp), cat(soft)
+    return cat(sharp), cat(soft), (si + oi if info else None)
 
 
 def _hex(color) -> str | None:
@@ -164,7 +247,7 @@ def _leaves(obj, group="", inherited=None):
         yield obj, label, group, color
 
 
-def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, instance: bool = True):
+def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, instance: bool = True, faces: bool = True):
     """Meshes and parts for encode(). Returns (meshes, parts)."""
     from build123d import Location, Shape
 
@@ -196,7 +279,7 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
             base = Shape.cast(shape.wrapped.Located(Location().wrapped))
             key = _fingerprint(base) if instance else f"_{len(parts)}"
             if key not in cache:
-                cache[key] = add_mesh(mesh_shape(base.wrapped, spec.get("tol", tol), spec.get("ang", ang), edges))
+                cache[key] = add_mesh(mesh_shape(base.wrapped, spec.get("tol", tol), spec.get("ang", ang), edges, faces))
             mi = cache[key]
             matrix = _matrix(loc) if loc is not None else None
             if matrix and np.allclose(matrix, np.eye(4).reshape(-1)):

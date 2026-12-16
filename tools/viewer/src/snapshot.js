@@ -44,6 +44,7 @@ export async function snapshot(v, o = {}) {
   const items = v.items, hid = [];
   const hide = (o3) => { if (o3 && o3.visible) { o3.visible = false; hid.push(o3); } };
   for (const it of items) { hide(it.line); hide(it.soft); }
+  for (const o3 of v.marks || []) hide(o3);
   hide(v.cutLines);
   const bgWas = scene.background, tmWas = renderer.toneMapping, csWas = renderer.outputColorSpace;
 
