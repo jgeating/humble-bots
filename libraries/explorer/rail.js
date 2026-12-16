@@ -1,0 +1,143 @@
+// Filter rail and panes. Same structure, look and behaviour as the shared rail of the scatter pages
+// (common/explorer/scatter.js, which copies the vendor master's filter pane): collapse button + search on top,
+// collapsible sections whose open state is remembered, option rows with counts on the right, checkbox lists
+// with counts, "Clear filters" only while a filter is on; the left and right panes collapse to a 46 px strip
+// and resize by the drag handles between panes. All of it is kept in localStorage.
+// Speed: the rail is rebuilt only when its structure changes (tab, axes, colour, ranges); every other click
+// patches it in place (syncRail). Loaded after app.js, before sidebar.js and panels.js.
+"use strict";
+const UIK = "hb-explorer-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
+const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
+const OPEN = UI.open || (UI.open = { view: 1, axes: 1, colour: 1, type: 1, buy: 1, drv: 1, hol: 1, enc: 1, show: 1 });
+const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+
+// ---------- static counts per tab (whole data set, like the scatter pages) ----------
+const TYPES = {}; // tab -> [[type key, count], ...] for the types present
+const CNT = {}; // tab -> { s: [n at least 0..3], drv: {...}, hol: {...}, enc: {...} }
+function counts() {
+  const t = T(), D = t.data();
+  if (!TYPES[S.tab]) { const n = new Map(); D.forEach((r) => { const k = t.type.key(r); n.set(k, (n.get(k) || 0) + 1); });
+    TYPES[S.tab] = [...new Set([...t.type.all, ...n.keys()])].filter((k) => n.has(k)).map((k) => [k, n.get(k)]); }
+  if (!CNT[S.tab]) { const tri = (f) => { const c = { any: D.length, yes: 0, no: 0, unk: 0 }; D.forEach((r) => c[f(r) == null ? "unk" : f(r) ? "yes" : "no"]++); return c; };
+    CNT[S.tab] = { s: [0, 1, 2, 3].map((s) => D.filter((r) => r.derived.sourceability >= s).length), drv: tri((r) => r.derived.driver), hol: tri((r) => r.derived.hollow), enc: tri((r) => r.derived.enc2) }; }
+  return CNT[S.tab];
+}
+
+// ---------- building blocks ----------
+const sec = (k, title, body) => `<details data-k="${k}"${OPEN[k] ? " open" : ""}><summary>${esc(title)} <em data-b="${k}"></em></summary>${body}</details>`;
+const pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, tip]) => `<button data-${attr}="${esc(v)}" data-n="${n ?? ""}"${tip ? ` title="${esc(tip)}"` : ""}><span>${label}</span></button>`).join("")}</div>`;
+const ck = (id, label, tip, n = "") => `<label class="ck"${tip ? ` title="${esc(tip)}"` : ""}><input type="checkbox" id="${id}"><span>${label}</span><span>${n}</span></label>`;
+const TRI3 = (c, labels) => [["any", "Any", c.any], ["yes", labels[0], c.yes], ["no", labels[1], c.no], ["unk", "Not stated", c.unk]];
+const logBtn = (id) => `<button id="${id}" title="log scale">log</button>`;
+
+function filtersHTML() {
+  const v = V[S.tab], t = T(), F = t.F, { xk, yk } = axes(), ty = t.type, c = counts();
+  const opt = (sel) => fieldOptions(F, (k) => k, sel);
+  return `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${ICON}</button><input type="search" id="q" placeholder="Search brand or model" value="${esc(v.q)}"></div>
+  ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0])])))}
+  ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${rngHTML(xk, F)}`)}
+  ${sec("colour", "Colour", colorSel(t.cats, F, v))}
+  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n}</span></label>`).join("")}</div>`)}
+  ${sec("buy", "How to buy", pre("s", [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any", c.s[s], +s ? "at least: " + BUY_TIP[s] : "everything"])))}
+  ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
+  ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
+  ${S.tab === "actuators" ? sec("enc", "Second encoder", pre("enc", TRI3(c.enc, ["Output", "Motor only"]))) : ""}
+  ${sec("show", "Show", ck("focus", "Ø40–130 only", t.hint) + ck("hasKm", "Has Km", `only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)`)
+    + ck("useEst", "◌ Estimates", `values estimated from similar ${t.noun}; drawn dashed, hover for how`) + ck("refd", "◇ Reference", "your reference design (reference.local.json), unvalidated")
+    + (S.tab === "motors" ? ck("reflect", "○ Actuators ÷ N", "actuator torque and Km ÷ gear ratio") : ""))}
+  ${S.tab === "motors" ? `<span class="pill warn" title="${esc(S.meta.motor_source || "")}">T5 data</span>` : ""}
+  <button id="reset" hidden>Clear filters</button>`;
+}
+const FCOUNT = new WeakMap(); // rows array -> per-field counts (the Y, X and colour lists share one count)
+// owner 2026-11-26: show how many rows (under the other filters) have each field, most common first
+function fieldOptions(F, val, sel) {
+  const rs = rows(), n = rs.length || 1;
+  let c = FCOUNT.get(rs);
+  if (!c) FCOUNT.set(rs, (c = Object.entries(F).map(([k, f]) => [k, f, rs.reduce((a, r) => a + (f[2](r) != null), 0)]).sort((a, b) => b[2] - a[2])));
+  const o = ([k, f, m]) => `<option value="${val(k)}"${val(k) === sel ? " selected" : ""}>${f[0]} (${m})</option>`;
+  const common = c.filter((x) => x[2] >= n / 2), rare = c.filter((x) => x[2] < n / 2);
+  return (common.length ? `<optgroup label="Common · half or more of ${rs.length}">${common.map(o).join("")}</optgroup>` : "") +
+    (rare.length ? `<optgroup label="Uncommon">${rare.map(o).join("")}</optgroup>` : "");
+}
+// owner 2026-11-26: every axis can be limited to a range (e.g. diameter < 50 mm, or 20-75 mm); kept per field
+function rngHTML(k, F) {
+  const r = V[S.tab].rng[k] || [], u = F[k][1];
+  const box = (i, ph) => `<input class="rng" type="number" step="any" data-rk="${k}" data-ri="${i}" placeholder="${ph}" value="${r[i] ?? ""}" title="${i ? "max" : "min"} ${esc(F[k][0])} [${esc(u)}]">`;
+  return `<div class="rngrow">${box(0, "min")}<span>–</span>${box(1, "max")}<span class="u">${esc(u)}</span>${r[0] != null || r[1] != null ? `<button data-rclear="${k}" title="clear range">×</button>` : ""}</div>`;
+}
+const colorOpts = (cats, F, v) => `<optgroup label="Category">${cats.map(([k, l]) => `<option value="${k}"${k === v.color ? " selected" : ""}>${l}</option>`).join("")}</optgroup>${fieldOptions(F, (k) => "n:" + k, v.color)}`;
+const colorSel = (cats, F, v) => `<div class="ax" style="grid-template-columns:1fr auto"><select id="color">${colorOpts(cats, F, v)}</select><button id="lc" title="log colour scale"${v.color.startsWith("n:") ? "" : " hidden"}>log</button></div>`;
+
+// ---------- state <-> rail ----------
+const DEF = (t) => vDefault(t);
+function activeFilters() { // per section: how many filters are on (badges, "Clear filters")
+  const v = V[S.tab], d = DEF(S.tab), all = TYPES[S.tab] || [], h = HIDE[S.tab];
+  const offT = all.filter(([k]) => !v.types.has(k)).length;
+  return { type: offT ? `${all.length - offT} of ${all.length}` : "", buy: v.minSrc ? "1" : "", drv: v.drv !== "any" ? "1" : "", hol: v.hol !== "any" ? "1" : "",
+    enc: v.enc !== "any" ? "1" : "", axes: Object.keys(v.rng).length ? String(Object.keys(v.rng).length) : "",
+    show: String(["focus", "hasKm"].filter((k) => v[k] !== d[k]).length || ""), q: v.q ? "1" : "", hid: Object.values(h).some((s) => s.size) ? "1" : "" };
+}
+function syncRail() { // patch the rail to the state without rebuilding it
+  const R = $("filters"), v = V[S.tab], a = axes(), on = (el, x) => { el.classList.toggle("on", !!x); el.setAttribute("aria-pressed", String(!!x)); };
+  R.querySelectorAll("[data-p]").forEach((b) => on(b, +b.dataset.p === v.p));
+  R.querySelectorAll("[data-s]").forEach((b) => on(b, +b.dataset.s === v.minSrc));
+  ["drv", "hol", "enc"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
+  R.querySelectorAll("[data-ty]").forEach((b) => (b.checked = v.types.has(b.dataset.ty)));
+  ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); $("useEst").checked = S.useEst;
+  on($("lx"), a.lx); on($("ly"), a.ly);
+  if (S.railRows !== rows()) { // field counts in the axis / colour lists follow the other filters
+    const t = T(), F = t.F; S.railRows = rows();
+    $("yk").innerHTML = fieldOptions(F, (k) => k, a.yk); $("xk").innerHTML = fieldOptions(F, (k) => k, a.xk); $("color").innerHTML = colorOpts(t.cats, F, v);
+  }
+  const f = activeFilters(); R.querySelectorAll("[data-b]").forEach((em) => (em.textContent = f[em.dataset.b] || ""));
+  $("reset").hidden = !Object.values(f).some(Boolean);
+}
+const railKey = () => { const v = V[S.tab], a = axes(); return [S.tab, a.xk, a.yk, v.color, JSON.stringify(v.rng)].join("¦"); };
+function rail() { // rebuild when the structure changed, else patch
+  const k = railKey();
+  if (S.railKey !== k || !$("q")) { S.railKey = k; S.railRows = rows(); $("filters").innerHTML = filtersHTML(); bindFilters(); }
+  syncRail();
+}
+function bindFilters() {
+  const v = V[S.tab], R = $("filters"), on = (id, ev, fn) => $(id) && $(id).addEventListener(ev, fn), again = () => render(true);
+  const each = (sel, fn) => R.querySelectorAll(sel).forEach((b) => (b.onclick = () => { fn(b); again(); }));
+  R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { OPEN[d.dataset.k] = d.open ? 1 : 0; saveUI(); }));
+  each("[data-p]", (b) => { v.p = +b.dataset.p; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); });
+  ["xk", "yk"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.value; v.p = -1; again(); }));
+  ["lx", "ly"].forEach((k) => on(k, "click", () => { v[k] = !axes()[k]; again(); }));
+  on("q", "input", (e) => { v.q = e.target.value; draw(); syncRail(); });
+  R.querySelectorAll("[data-rk]").forEach((el) => el.onchange = () => { const k = el.dataset.rk, cur = v.rng[k] || [null, null];
+    cur[+el.dataset.ri] = el.value === "" ? null : +el.value; v.rng[k] = cur; if (cur[0] == null && cur[1] == null) delete v.rng[k]; again(); });
+  each("[data-rclear]", (b) => delete v.rng[b.dataset.rclear]);
+  on("color", "change", (e) => { v.color = e.target.value; v.lc = null; S.thr = { thr: null, held: false }; again(); });
+  on("lc", "click", () => { v.lc = !(S.cs && S.cs.log); S.thr = { thr: null, held: false }; draw(); });
+  each("[data-hol]", (b) => (v.hol = b.dataset.hol));
+  each("[data-drv]", (b) => (v.drv = b.dataset.drv));
+  each("[data-enc]", (b) => (v.enc = b.dataset.enc));
+  each("[data-s]", (b) => (v.minSrc = +b.dataset.s));
+  R.querySelectorAll("[data-ty]").forEach((b) => (b.onchange = () => { const c = b.dataset.ty; b.checked ? v.types.add(c) : v.types.delete(c); again(); }));
+  on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
+  ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
+  on("reset", "click", () => { const d = DEF(S.tab); ["q", "minSrc", "drv", "hol", "enc", "focus", "hasKm", "types", "rng"].forEach((k) => (v[k] = d[k]));
+    const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); $("q").value = ""; again(); });
+}
+
+// ---------- panes: collapse to a strip, resize by dragging the handles ----------
+// The side pane also opens while a record is selected (its details live there) and folds again on "← Filters".
+function panes() {
+  const m = $("main"), chartTab = !!TAB[S.tab], was = m.className;
+  m.classList.toggle("nofilt", chartTab && !!UI.nofilt); m.classList.toggle("noside", chartTab && !!UI.noside && !S.sel);
+  if (UI.wf) m.style.setProperty("--wf", UI.wf + "px"); if (UI.wr) m.style.setProperty("--wr", UI.wr + "px");
+  $("hz1").hidden = $("hz2").hidden = !chartTab;
+  return was !== m.className;
+}
+$("stog").innerHTML = ICON;
+$("stog").onclick = () => { UI.noside = !UI.noside; saveUI(); if (UI.noside && S.sel) { S.sel = null; render(true); return; } if (panes() && TAB[S.tab]) draw(); };
+$("main").addEventListener("click", (e) => { if (e.target.closest("#ftog")) { UI.nofilt = !UI.nofilt; saveUI(); if (panes() && TAB[S.tab]) draw(); } });
+for (const [id, k, sgn] of [["hz1", "wf", 1], ["hz2", "wr", -1]]) $(id).onpointerdown = (e) => {
+  const h = $(id), x0 = e.clientX, w0 = $(k === "wf" ? "filters" : "side").getBoundingClientRect().width; let raf = 0;
+  h.setPointerCapture(e.pointerId); h.classList.add("on");
+  h.onpointermove = (ev) => { UI[k] = Math.round(Math.max(180, Math.min(560, w0 + sgn * (ev.clientX - x0)))); panes();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => TAB[S.tab] && draw()); };
+  h.onpointerup = () => { h.onpointermove = null; h.classList.remove("on"); saveUI(); };
+};

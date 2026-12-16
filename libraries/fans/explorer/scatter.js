@@ -9,7 +9,7 @@
 // loads this file. Retina canvas, value under the cursor, click to pin a record, tabs: chart / table / sources.
 // Phones: a tap snaps to the nearest point (28 px) and pins it; pair with mobile.css + mobile.js for the layout.
 "use strict";
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120 };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
@@ -22,7 +22,7 @@ function buyHTML(r) { // price, route and shop, first-order on every view
   return `<div class="buy"><b class="pr">${b.price != null ? money(b.price) + (b.unit ? `<small>${esc(b.unit)}</small>` : "") : "no price"}</b><span class="rt" style="--rt:${rt[1]}">${rt[0]}</span>`
     + `${host ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(host)} ↗</a>` : ""}${b.note ? `<small class="bn">${esc(b.note)}</small>` : ""}</div>`;
 }
-const tipOf = (r) => buyHTML(r) + CFG.tip(r);
+const tipOf = (r) => buyHTML(r) + CFG.tip(r) + (r.checked === false ? `<div class="tv ckl"><i></i>Not checked yet</div>` : "");
 const det = (r) => { const d = CFG.detail(r), b = buyHTML(r), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
 const gv = (r) => String(G().get(r) ?? "unknown");
 function col(v) { // the grouping's own colour, else a fixed palette by frequency (rarest beyond nine: grey)
@@ -38,9 +38,58 @@ const fmt = (v) => v == null ? "–" : typeof v !== "number" ? esc(v) : Math.abs
 const F = (k) => CFG.fields[k];
 const val = (r, k) => { const v = F(k)[2](r); return typeof v === "number" && Number.isFinite(v) ? v : null; };
 
+// ---------- loading: the chart area says what is coming and how far it got ----------
+async function _load(url) {
+  const plot = document.querySelector(".plot"), el = document.createElement("div"); el.className = "loading";
+  el.innerHTML = `<b>Loading ${esc(CFG.noun || "records")}…</b><span></span><i><i></i></i>`; plot && plot.appendChild(el);
+  try {
+    const res = await fetch(url, { cache: "no-cache" }), tot = +res.headers.get("Content-Length") || 0;
+    if (!res.body || !res.body.getReader) return await res.json();
+    const rd = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
+      el.querySelector("span").textContent = (got / 1e6).toFixed(1) + (tot ? ` of ${(tot / 1e6).toFixed(1)} MB` : " MB");
+      if (tot) el.querySelector("i i").style.width = Math.min(100, 100 * got / tot) + "%"; }
+    el.querySelector("span").textContent = "Drawing…"; await new Promise((r) => setTimeout(r));
+    const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+    return JSON.parse(new TextDecoder().decode(buf));
+  } finally { el.remove(); }
+}
+// ---------- panes: collapsible filter pane (left) and detail pane (right), both resizable; kept per library ----------
+const _UIK = "lib-ui-" + (CFG.rows || "x"), _UI = (() => { try { return JSON.parse(localStorage.getItem(_UIK)) || {}; } catch (e) { return {}; } })();
+const _saveUI = () => { try { localStorage.setItem(_UIK, JSON.stringify(_UI)); } catch (e) {} };
+function _panes() {
+  const m = $("v-chart"), rail = $("rail"), side = $("side"), plot = document.querySelector(".plot"); if (!m || !rail || !side) return;
+  const c = document.createElement("div"); c.id = "sidec"; while (side.firstChild) c.appendChild(side.firstChild);
+  side.innerHTML = `<button class="ptog" id="stog" title="Collapse or expand the detail pane" aria-label="Collapse or expand the detail pane">${_ICON}</button>`; side.appendChild(c);
+  const hz = (id) => { const h = document.createElement("div"); h.className = "hz"; h.id = id; h.title = "Drag to resize"; return h; };
+  m.insertBefore(hz("hz1"), plot); m.insertBefore(hz("hz2"), side);
+  const apply = () => { m.classList.toggle("nofilt", !!_UI.nofilt); m.classList.toggle("noside", !!_UI.noside);
+    if (_UI.wf) m.style.setProperty("--wf", _UI.wf + "px"); if (_UI.wr) m.style.setProperty("--wr", _UI.wr + "px"); };
+  apply();
+  $("stog").onclick = () => { _UI.noside = !_UI.noside; _saveUI(); apply(); draw(); };
+  m.addEventListener("click", (e) => { if (e.target.closest("#ftog")) { _UI.nofilt = !_UI.nofilt; _saveUI(); apply(); draw(); } });
+  for (const [id, k, sgn] of [["hz1", "wf", 1], ["hz2", "wr", -1]]) $(id).onpointerdown = (e) => {
+    const h = $(id), x0 = e.clientX, w0 = (k === "wf" ? rail : side).getBoundingClientRect().width; h.setPointerCapture(e.pointerId); h.classList.add("on");
+    h.onpointermove = (ev) => { _UI[k] = Math.max(180, Math.min(560, w0 + sgn * (ev.clientX - x0))); apply(); draw(); };
+    h.onpointerup = () => { h.onpointermove = null; h.classList.remove("on"); _saveUI(); }; };
+}
+const _ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if (_UI.noside && h) { _UI.noside = false; _saveUI(); $("v-chart").classList.remove("noside"); draw(); } };
+
+// ---------- detail shards: heavy keys (sources, notes, ...) load when a record is opened; meta.detail = {dir, n} ----------
+const _SH = {};
+function _open(r) {
+  _sideSet(det(r)); const dd = S.meta && S.meta.detail; if (!dd || r._full) return;
+  const k = Math.floor(r._i / dd.n);
+  (_SH[k] = _SH[k] || fetch(`${dd.dir}/${String(k).padStart(3, "0")}.json`).then((x) => x.json()))
+    .then((a) => { Object.assign(r, a[r._i % dd.n] || {}); r._full = true; if (S.sel === r) _sideSet(det(r)); })
+    .catch(() => { delete _SH[k]; });
+}
+
 async function boot() {
-  const d = await fetch(CFG.data, { cache: "no-store" }).then((r) => r.json());
-  S.rows = d[CFG.rows]; S.meta = d.meta;
+  _panes();
+  const d = await _load(CFG.data);
+  S.rows = d[CFG.rows]; S.meta = d.meta; S.rows.forEach((r, i) => (r._i = i));
   $("stamp").textContent = CFG.stamp(d.meta);
   setPreset(0);
   window.addEventListener("resize", draw); window.addEventListener("hashchange", route);
@@ -55,28 +104,42 @@ function route() {
 }
 function visible() {
   const q = S.q.toLowerCase();
-  return S.rows.filter((r) => !S.off.has(gv(r)) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
+  return S.rows.filter((r) => !S.off.has(gv(r)) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
+const _OPEN = _UI.open || (_UI.open = { view: 1, axes: 1, buy: 1, colour: 1, group: 1, checked: 1 });
+const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
+const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${n ?? ""}</span></button>`).join("")}</div>`;
 function rail() {
-  const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.rows.filter((r) => val(r, k) != null).length})</option>`).join("");
+  const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.cnt[k]})</option>`).join("");
+  if (!S.cnt) { S.cnt = {}; for (const k of Object.keys(CFG.fields)) S.cnt[k] = S.rows.filter((r) => val(r, k) != null).length; }
   const cnt = {}; S.rows.forEach((r) => (cnt[gv(r)] = (cnt[gv(r)] || 0) + 1)); const groups = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
-  $("rail").innerHTML = `<input id="q" type="search" placeholder="Search maker or model" value="${esc(S.q)}">
-    <h3>View</h3><div class="seg">${CFG.presets.map((p, i) => `<button data-p="${i}" class="${i === S.p ? "on" : ""}">${esc(p[0])}</button>`).join("")}</div>
-    <h3>Axes</h3><label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}">log</button></label>
-    <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}">log</button></label>
-    ${CFG.buy ? (() => { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
-      return `<h3>Buy</h3><div class="seg"><button data-r="" class="${S.rt ? "" : "on"}">All</button>${Object.keys(ROUTES).filter((k) => n[k]).map((k) =>
-        `<button data-r="${k}" class="${S.rt === k ? "on" : ""}">${ROUTES[k][0]} (${n[k]})</button>`).join("")}</div>`; })() : ""}
-    ${GS().length > 1 ? `<h3>Colour by</h3><div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}">${esc(g.label)}</button>`).join("")}</div>` : ""}
-    <h3>${esc(G().label)} <small>(tap to hide)</small></h3><div class="chips">${groups.map((g) => `<button data-g="${esc(g)}" class="chip${S.off.has(g) ? " off" : ""}"><i style="background:${col(g)}"></i>${esc(g)} (${cnt[g]})</button>`).join("")}</div>
-    <p class="legend">${CFG.legend || ""}${S.rows.some((r) => r.checked === false) ? ` <span style="color:#d61f2c">Red ring = not checked yet (${S.rows.filter((r) => r.checked === false).length}).</span>` : ""}</p>`;
+  const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
+  const active = !!(S.q || S.off.size || S.rt || S.ck || S.fam);
+  let buy = "";
+  if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
+    buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
+  $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search maker or model" value="${esc(S.q)}"></div>
+    ${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
+    ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
+      <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
+    ${buy}
+    ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
+    ${_sec("group", G().label, `<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${cnt[g]}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
+    ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]) + `<label class="ck"><input type="checkbox" id="mark"${_UI.nomark ? "" : " checked"}><span>Small red dot on unchecked points</span><span></span></label>`, S.ck ? "1" : "") : ""}
+    ${active ? `<button id="reset">Clear filters</button>` : ""}
+    <p class="legend">${CFG.legend || ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden.</span>` : ""}</p>`;
+  const R = $("rail"), redo = () => { rail(); draw(); };
+  R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
   $("ys").onchange = (e) => { S.y = e.target.value; draw(); }; $("xs").onchange = (e) => { S.x = e.target.value; draw(); };
-  $("lyb").onclick = () => { S.ly = !S.ly; rail(); draw(); }; $("lxb").onclick = () => { S.lx = !S.lx; rail(); draw(); };
-  $("rail").querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); rail(); draw(); }));
-  $("rail").querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; rail(); draw(); }));
-  $("rail").querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off.clear(); rail(); draw(); }));
-  $("rail").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { const g = b.dataset.g; S.off.has(g) ? S.off.delete(g) : S.off.add(g); rail(); draw(); }));
+  $("lyb").onclick = () => { S.ly = !S.ly; redo(); }; $("lxb").onclick = () => { S.lx = !S.lx; redo(); };
+  R.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); redo(); }));
+  R.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; redo(); }));
+  R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
+  R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off.clear(); redo(); }));
+  R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
+  $("mark") && ($("mark").onchange = (e) => { _UI.nomark = !e.target.checked; _saveUI(); draw(); });
+  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
@@ -93,7 +156,8 @@ function ticks(s) {
 function draw() {
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   $("count").textContent = `${rs.length} of ${S.rows.length} shown (rest lack ${F(S.y)[0]} or ${F(S.x)[0]}, or are filtered)`; // before sizing: the count line's height sets the canvas box
-  const cv = $("cv"), box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
+  const cv = $("cv"); cv.style.height = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
   const g = cv.getContext("2d"); g.scale(dpr, dpr); const W = box.width, H = box.height, L = 64, R = 16, T = 14, B = 44;
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink"), mut = css.getPropertyValue("--muted"), line = css.getPropertyValue("--line");
@@ -117,7 +181,7 @@ function draw() {
     else g.arc(p.x, p.y, z, 0, 7);
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
-    if (p.r.checked === false) { g.beginPath(); g.arc(p.x, p.y, z + 3, 0, 7); g.lineWidth = 1.5; g.strokeStyle = "#d61f2c"; g.stroke(); }
+    if (p.r.checked === false && !_UI.nomark) { g.beginPath(); g.arc(p.x + z * 0.75, p.y - z * 0.75, 1.3, 0, 7); g.globalAlpha = 0.75; g.fillStyle = "#d61f2c"; g.fill(); g.globalAlpha = 1; }
   }
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
@@ -130,9 +194,8 @@ function draw() {
   cv.onpointerdown = (e) => { S.touch = e.pointerType !== "mouse"; S.td = S.touch ? { x: e.clientX, y: e.clientY } : null; };
   cv.onclick = (e) => {
     if (S.td) { const t = S.td; S.td = null; if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
-      const best = near(e.clientX, e.clientY, 28); show(best, e); if (best) { S.sel = best.r; $("side").innerHTML = det(S.sel); } draw(); return; }
-    if (S.hov) { S.sel = S.hov; $("side").innerHTML = det(S.sel); draw(); } };
-  strip();
+      const best = near(e.clientX, e.clientY, 28); show(best, e); if (best) { S.sel = best.r; _open(S.sel); } draw(); return; }
+    if (S.hov) { S.sel = S.hov; _open(S.sel); draw(); } };
 }
 function strip() { // cards of the filtered records in x-axis order: scroll through what the filters left
   if (!CFG.card) return;
@@ -142,14 +205,15 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   S.strow = fams ? [...by.values()] : rs; const keep = el.querySelector(".sl") ? el.querySelector(".sl").scrollLeft : 0;
   el.innerHTML = `<div class="sh"><b>${fams ? by.size + " families" : rs.length + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
-    <div class="sl">${S.strow.map((x, i) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
+    <div class="sl">${S.strow.slice(0, Math.max(S.stn, S.strow.indexOf(S.sel) + 20)).map((x, i) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}</button>`).join("")}</div>`;
-  const sl = el.querySelector(".sl"); sl.scrollLeft = keep;
+  const sl = el.querySelector(".sl"); sl.scrollLeft = keep; // cards render in pages: more as the strip scrolls to its end
+  sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); } };
   el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; strip(); }));
   el.querySelectorAll("[data-fx]").forEach((b) => (b.onclick = () => { S.fam = null; S.sm = "fam"; draw(); }));
   el.querySelectorAll(".sc").forEach((b) => (b.onclick = () => { const x = S.strow[+b.dataset.k];
     if (fams) { S.fam = CFG.family(x[0]); S.sm = "each"; draw(); el.querySelector(".sl").scrollLeft = 0; return; }
-    S.sel = x; $("side").innerHTML = det(x); S.stsel = x; draw();
+    S.sel = x; _open(x); S.stsel = x; draw();
     if (matchMedia("(max-width: 760px)").matches) { const tip = $("tip"); tip.innerHTML = tipOf(x); tip.hidden = false; } }));
   const on = sl.querySelector(".sc.on"); // a point picked on the chart brings its card into view
   if (on && S.sel !== S.stsel) { sl.scrollLeft = on.offsetLeft - sl.offsetLeft - (sl.clientWidth - on.offsetWidth) / 2; S.stsel = S.sel; }

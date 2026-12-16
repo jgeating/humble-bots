@@ -4,8 +4,10 @@
 // Load order: colorscale, fields, app, sidebar, panels.
 "use strict";
 const $ = (id) => document.getElementById(id);
-const S = { tab: "actuators", sel: null, sort: null, ghost: null, A: [], M: [], meta: {}, img: { by_id: {}, img: {} }, cs: null, pts: [], thr: { thr: null, held: false }, useEst: true };
-const cssv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const S = { tab: "actuators", sel: null, sort: null, ghost: null, A: [], M: [], meta: {}, img: { by_id: {}, img: {} }, byId: new Map(), idx: new Map(), full: new WeakSet(), twins: {}, more: null, cs: null, pts: [], thr: { thr: null, held: false }, useEst: true };
+// CSS variables are read thousands of times per draw (one per point); cache them, drop the cache when the theme changes
+const CSSV = new Map();
+const cssv = (v) => { let x = CSSV.get(v); if (x === undefined) CSSV.set(v, (x = getComputedStyle(document.documentElement).getPropertyValue(v).trim())); return x; };
 const fmt = (v, d = 3) => v == null || Number.isNaN(v) ? "—" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString() : Number(v.toPrecision(d)).toString();
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const F_ = (label, unit, get, short) => [label, unit, get, short || label];
@@ -41,7 +43,7 @@ const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
 const madeKey = (r) => { const m = r.made_in || "", cc = (m.match(/\b(CN|US|DE|KR|JP|CA|SK|BY|CH|TW)\b/) || [""])[0]; return `${m.split(/[,;(/]| and /)[0].trim()}${cc ? ", " + cc : ""}`; };
 const imgOf = (r) => r && r.id ? S.img.img[S.img.by_id[isMotor(r) ? "m:" + r.id : r.id]] || null : null;
-const thumb = (r, cls = "") => { const i = imgOf(r); return i ? `<img class="${cls}" src="${i}" alt="">` : `<span class="noim ${cls}"></span>`; };
+const thumb = (r, cls = "") => { const i = imgOf(r); return i ? `<img class="${cls}" src="${i}" alt="" loading="lazy" decoding="async">` : `<span class="noim ${cls}"></span>`; };
 
 // ---------- field tables: key -> [label, unit, getter, short label] ----------
 const own = (k) => (r) => r[k];
@@ -106,8 +108,12 @@ const TAB = {
 };
 const COL_LABEL = { ratio: "N", OD_mm: "Ø mm", L_mm: "L mm", mass_g: "g", T_peak_Nm: "Peak N·m", T_rated_Nm: "Rated N·m", Tpk_per_kg: "N·m/kg", price_usd: "USD",
   usd_per_Nm: "$/N·m", Km_out: "Km out", Km: "Km", Km_per_kg: "Km/kg", FoM1: "FoM1", n_fields: "Specs", src: "Buy", drv: "Driver", hol: "Bore", enc: "2nd enc", made: "Made in", name: "Model" };
-const groupName = (g) => { const m = S.A.filter((x) => x.lineage_group === g).map((x) => x.vendor); return [...new Set(m)].slice(0, 3).join(" = ") || g; };
-const nameOf = (id) => { const r = S.A.find((x) => x.id === id); return r ? `${r.vendor} ${r.name}` : String(id).replace(/^vendor:/, "brand "); };
+// lookups by id / group, built once after load (were a scan of every row per call: O(n²) when colouring by clone group)
+const GN = new Map();
+const groupName = (g) => { if (!GN.size) S.A.forEach((x) => x.lineage_group && (GN.get(x.lineage_group) || GN.set(x.lineage_group, new Set()).get(x.lineage_group)).add(x.vendor));
+  const m = GN.get(g); return (m && [...m].slice(0, 3).join(" = ")) || g; };
+const byId = (id) => S.byId.get(id);
+const nameOf = (id) => { const r = byId(id); return r ? `${r.vendor} ${r.name}` : String(id).replace(/^vendor:/, "brand "); };
 // hide / show whole groups from the sidebar (sidebar.js)
 const GROUPS = {
   actuators: [["vendor", "Vendor", (r) => r.vendor], ["type", "Gear", (r) => CLASS_TXT[r.derived.class]], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
@@ -115,6 +121,7 @@ const GROUPS = {
   motors: [["vendor", "Vendor", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
+const vDefault = (t) => ({ p: 0, color: t === "motors" ? "tq" : "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
+  refd: true, hasKm: t === "motors", reflect: t === "motors", rng: {} }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
-Object.keys(TAB).forEach((t) => (V[t] = { p: 0, color: t === "motors" ? "tq" : "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
-  refd: true, hasKm: t === "motors", reflect: t === "motors", rng: {} }));
+Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

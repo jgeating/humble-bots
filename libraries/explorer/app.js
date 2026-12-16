@@ -5,14 +5,58 @@
 "use strict";
 const T = () => TAB[S.tab], FT = () => TAB[S.tab].F;
 
+// fetch JSON, reporting bytes received to onBytes(got, total|null); total is known when the server sends an
+// uncompressed Content-Length (a gzip one counts compressed bytes, so it is not a total for the stream)
+async function fetchJSON(url, onBytes) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  const len = +r.headers.get("content-length") || null, total = r.headers.get("content-encoding") ? null : len;
+  if (!r.body || !window.TextDecoder) return r.json();
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onBytes(got, total); }
+  const buf = new Uint8Array(got); let o = 0; parts.forEach((p) => { buf.set(p, o); o += p.length; });
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function loadingHTML(pct, txt) {
+  return `<div class="card chart loading" id="loading" role="status" aria-live="polite"><div class="ld"><b>${txt}</b><div class="ldbar"><i style="width:${pct == null ? 100 : pct}%"${pct == null ? ' class="ind"' : ""}></i></div><span id="ldn">${pct == null ? "" : pct + " %"}</span></div></div>`;
+}
 async function load() {
-  const [a, m] = await Promise.all([fetch("actuators.json", { cache: "no-store" }).then((r) => r.json()), fetch("motors_compact.json", { cache: "no-store" }).then((r) => r.json())]);
-  S.A = a.actuators; S.meta = a.meta; S.M = m;
+  const what = SHOWN[0] === "motors" ? "motors" : "actuators", got = {}, tot = {};
+  $("center").innerHTML = loadingHTML(0, `Loading ${what}…`);
+  const prog = (k) => (g, t) => { got[k] = g; tot[k] = t; const G = got.a + (got.m || 0), T = tot.a && tot.m ? tot.a + tot.m : null, el = $("loading");
+    if (!el) return; const pct = T ? Math.min(99, Math.round((100 * G) / T)) : null;
+    el.querySelector("i").style.width = (pct ?? 100) + "%"; el.querySelector("i").classList.toggle("ind", pct == null);
+    $("ldn").textContent = `${pct != null ? pct + " % · " : ""}${(G / 1e6).toFixed(1)}${T ? " of " + (T / 1e6).toFixed(1) : ""} MB`; };
+  got.a = 0;
+  const [a, m] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors_compact.json", prog("m"))]);
+  S.A = a.actuators; S.meta = a.meta; S.M = m; performance.mark("x:data");
+  S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
+  if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
   $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
-  window.addEventListener("hashchange", route); window.addEventListener("resize", () => draw());
+  window.addEventListener("hashchange", route);
+  let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => TAB[S.tab] && draw()); });
+  const theme = () => { CSSV.clear(); if (TAB[S.tab]) draw(); }; // colours are baked into the chart: redraw on a theme switch
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", theme);
+  new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   route();
   fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
+}
+// the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens
+const SHARDS = {};
+function loadDetail(r) {
+  if (!isAct(r) || S.full.has(r) || !S.meta.detail || !S.idx.has(r)) return Promise.resolve(r);
+  const D = S.meta.detail, s = Math.floor(S.idx.get(r) / D.shard), f = `${D.dir}/${String(s).padStart(3, "0")}.json`;
+  SHARDS[s] = SHARDS[s] || fetch(f).then((x) => x.json()).then((j) => {
+    j.recs.forEach((d, k) => { const o = S.A[s * D.shard + k]; if (o) { Object.assign(o, d); S.full.add(o); } });
+    Object.assign(S.twins, j.twins || {});
+  }).catch((e) => { delete SHARDS[s]; throw e; });
+  return SHARDS[s].then(() => r);
+}
+// drops and lineage links for the Sources tab
+function loadMore() {
+  if (S.more) return Promise.resolve(S.more);
+  return (S.moreP = S.moreP || fetch("actuators_more.json").then((x) => x.json()).then((j) => (S.more = j)));
 }
 // window.TABS: the tabs this page shows, first is the default ("actuators,link,sources" on the actuators page,
 // "motors,sources" on the motors page, which loads this code through <base>). A cross-link may still open a hidden tab.
@@ -24,68 +68,7 @@ function route() {
   S.sel = null; S.sort = null; render();
 }
 
-// ---------- filter rail ----------
-const seg = (k, cur, opts, tip = () => "") => `<div class="seg">${opts.map(([v, l]) => `<button data-${k}="${v}" class="${String(v) === String(cur) ? "on" : ""}" title="${tip(v)}">${l}</button>`).join("")}</div>`;
-function filtersHTML() {
-  const v = V[S.tab], t = T(), F = t.F, { xk, yk, lx, ly } = axes(), ty = t.type;
-  const opt = (sel) => fieldOptions(F, (k) => k, sel);
-  const tg = (id, on, tt = "log scale") => `<button class="tg${on ? " on" : ""}" id="${id}" title="${tt}">log</button>`;
-  const types = [...new Set([...ty.all, ...t.data().map(ty.key)])].filter((k) => t.data().some((r) => ty.key(r) === k));
-  return `<input class="in" type="search" id="q" placeholder="Search brand or model" value="${esc(v.q)}">
-  <div><h3>View</h3><div class="seg">${t.presets.map((p, i) => `<button data-p="${i}" class="${i === v.p ? "on" : ""}">${p[0]}</button>`).join("")}</div></div>
-  <div><h3>Axes</h3><div class="ax">Y<select id="yk">${opt(yk)}</select>${tg("ly", ly)}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${tg("lx", lx)}</div>${rngHTML(xk, F)}</div>
-  ${colorSel(t.cats, F, v)}
-  <div><h3>${ty.label}</h3><div class="chips">${types.map((c) => `<button class="chip${v.types.has(c) ? " on" : " off"}" data-ty="${esc(c)}"><span class="dot" style="background:var(${ty.col(c)})"></span>${esc(ty.txt(c))}</button>`).join("")}</div></div>
-  <div><h3>Buy</h3>${seg("s", v.minSrc, [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any"]), (s) => (+s ? "at least: " + BUY_TIP[s] : "everything"))}</div>
-  <div><h3>Motor driver</h3>${seg("drv", v.drv, [["any", "Any"], ["yes", "Built in"], ["no", "None"], ["unk", "?"]])}</div>
-  <div><h3>Hollow bore</h3>${seg("hol", v.hol, [["any", "Any"], ["yes", "Hollow"], ["no", "Solid"], ["unk", "?"]])}</div>
-  ${S.tab === "actuators" ? `<div><h3>Second encoder</h3>${seg("enc", v.enc, [["any", "Any"], ["yes", "Output"], ["no", "Motor only"], ["unk", "?"]])}</div>` : ""}
-  <div class="chips"><button class="chip${v.focus ? " on" : ""}" id="focus" title="${t.hint}">Ø40–130</button><button class="chip${v.hasKm ? " on" : ""}" id="hasKm" title="only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)">Has Km</button>
-    <button class="chip${S.useEst ? " on" : ""}" id="useEst" title="values estimated from similar ${t.noun}; drawn dashed, hover for how">◌ Estimates</button><button class="chip${v.refd ? " on" : ""}" id="refd" title="your reference design (reference.local.json), unvalidated">◇ Reference</button>
-    ${S.tab === "motors" ? `<button class="chip${v.reflect ? " on" : ""}" id="reflect" title="actuator torque and Km ÷ gear ratio">○ Actuators ÷ N</button>` : ""}</div>
-  ${S.tab === "motors" ? `<span class="pill warn" title="${esc(S.meta.motor_source || "")}">T5 data</span>` : ""}`;
-}
-// owner 2026-11-26: show how many rows (under the other filters) have each field, most common first
-function fieldOptions(F, val, sel) {
-  const rs = rows(), n = rs.length || 1;
-  const c = Object.entries(F).map(([k, f]) => [k, f, rs.reduce((a, r) => a + (f[2](r) != null), 0)]).sort((a, b) => b[2] - a[2]);
-  const o = ([k, f, m]) => `<option value="${val(k)}"${val(k) === sel ? " selected" : ""}>${f[0]} (${m})</option>`;
-  const common = c.filter((x) => x[2] >= n / 2), rare = c.filter((x) => x[2] < n / 2);
-  return (common.length ? `<optgroup label="Common · half or more of ${rs.length}">${common.map(o).join("")}</optgroup>` : "") +
-    (rare.length ? `<optgroup label="Uncommon">${rare.map(o).join("")}</optgroup>` : "");
-}
-// owner 2026-11-26: every axis can be limited to a range (e.g. diameter < 50 mm, or 20-75 mm); kept per field
-function rngHTML(k, F) {
-  const r = V[S.tab].rng[k] || [], u = F[k][1];
-  const box = (i, ph) => `<input class="in rng" type="number" step="any" data-rk="${k}" data-ri="${i}" placeholder="${ph}" value="${r[i] ?? ""}" title="${i ? "max" : "min"} ${esc(F[k][0])} [${esc(u)}]">`;
-  return `<div class="rngrow">${box(0, "min")}<span>–</span>${box(1, "max")}<span class="u">${esc(u)}</span>${r[0] != null || r[1] != null ? `<button class="tg" data-rclear="${k}" title="clear range">×</button>` : ""}</div>`;
-}
 const inRange = (v, r) => !r || ((r[0] == null || (v != null && v >= r[0])) && (r[1] == null || (v != null && v <= r[1])));
-function colorSel(cats, F, v) {
-  const o = (k, l) => `<option value="${k}"${k === v.color ? " selected" : ""}>${l}</option>`;
-  return `<div><h3>Colour</h3><div class="ax" style="grid-template-columns:1fr auto"><select id="color"><optgroup label="Category">${cats.map(([k, l]) => o(k, l)).join("")}</optgroup>
-    ${fieldOptions(F, (k) => "n:" + k, v.color)}</select><button class="tg" id="lc" title="log colour scale"${v.color.startsWith("n:") ? "" : " hidden"}>log</button></div></div>`;
-}
-function bindFilters() {
-  const v = V[S.tab], on = (id, ev, fn) => $(id) && $(id).addEventListener(ev, fn), again = () => render(true);
-  const each = (sel, fn) => document.querySelectorAll(sel).forEach((b) => (b.onclick = () => { fn(b); again(); }));
-  each("[data-p]", (b) => { v.p = +b.dataset.p; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); });
-  ["xk", "yk"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.value; v.p = -1; again(); }));
-  ["lx", "ly"].forEach((k) => on(k, "click", () => { v[k] = !axes()[k]; again(); }));
-  on("q", "input", (e) => { v.q = e.target.value; draw(); });
-  document.querySelectorAll("[data-rk]").forEach((el) => el.onchange = () => { const k = el.dataset.rk, cur = v.rng[k] || [null, null];
-    cur[+el.dataset.ri] = el.value === "" ? null : +el.value; v.rng[k] = cur; if (cur[0] == null && cur[1] == null) delete v.rng[k]; again(); });
-  each("[data-rclear]", (b) => delete v.rng[b.dataset.rclear]);
-  on("color", "change", (e) => { v.color = e.target.value; v.lc = null; S.thr = { thr: null, held: false }; again(); });
-  on("lc", "click", () => { v.lc = !(S.cs && S.cs.log); S.thr = { thr: null, held: false }; draw(); });
-  each("[data-hol]", (b) => (v.hol = b.dataset.hol));
-  each("[data-drv]", (b) => (v.drv = b.dataset.drv));
-  each("[data-enc]", (b) => (v.enc = b.dataset.enc));
-  each("[data-s]", (b) => (v.minSrc = +b.dataset.s));
-  each("[data-ty]", (b) => { const c = b.dataset.ty; v.types.has(c) ? v.types.delete(c) : v.types.add(c); });
-  on("useEst", "click", () => { S.useEst = !S.useEst; again(); });
-  ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "click", () => { v[k] = !v[k]; again(); }));
-}
 function axes() {
   const v = V[S.tab], P = T().presets[Math.max(v.p, 0)];
   return { xk: v.xk || P[1], yk: v.yk || P[2], lx: v.lx ?? !!P[3], ly: v.ly ?? !!P[4] };
@@ -94,7 +77,18 @@ function axes() {
 const HIDE = { actuators: { ids: new Set() }, motors: { ids: new Set() } };
 const hiddenOut = (r, skip) => { const h = HIDE[S.tab]; return h.ids.has(r.id) || GROUPS[S.tab].some(([k, , f]) => k !== skip && h[k] && h[k].has(f(r))); };
 const TRI = { yes: true, no: false, unk: null };
+// rows() runs several times per render (field counts, colour options, sidebar counts, chart): memoised on every
+// input that can change the answer
+const ROWS = new Map();
 function rows(skip) {
+  const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
+  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, S.useEst, xk, yk, JSON.stringify(v.rng),
+    Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
+  let out = ROWS.get(key);
+  if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
+  return out;
+}
+function rowsNow(skip) {
   const v = V[S.tab], t = T(), F = t.F, q = v.q.trim().toLowerCase(), { xk, yk } = axes();
   const ranged = (r) => [xk, yk].every((k) => !v.rng[k] || inRange(F[k][2](r), v.rng[k]));
   return t.data().filter((r) => { const d = r.derived, ty = t.type.key(r);
@@ -179,15 +173,16 @@ function draw() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
   S.pts = pts; $("legend").innerHTML = legendHTML(rs);
   if (S.cs && S.cs.n) bindColorBar(S.cs, S.thr, applyThr, fmt); else S.thr = { thr: null, held: false };
-  const tip = $("tip");
-  svg.onmousemove = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) { tip.hidden = true; return; } const p = pts[+i];
-    tip.innerHTML = tipHTML(p, xk, yk, ck); tip.hidden = false;
+  const tip = $("tip"); let shown = null; // rebuild the card only when the point under the cursor changes
+  svg.onmousemove = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) { tip.hidden = true; shown = null; return; } const p = pts[+i];
+    if (shown !== p) { tip.innerHTML = tipHTML(p, xk, yk, ck); shown = p; } tip.hidden = false;
     const cb = $("chart").getBoundingClientRect(), tw = 220, th = tip.offsetHeight; let x = e.clientX - cb.left + 14, y = e.clientY - cb.top + 14;
     if (x + tw > cb.width - 6) x = e.clientX - cb.left - tw - 14; if (y + th > cb.height - 6) y = Math.max(6, cb.height - th - 6);
     tip.style.left = x + "px"; tip.style.top = y + "px"; };
-  svg.onmouseleave = () => (tip.hidden = true);
+  svg.onmouseleave = () => { tip.hidden = true; shown = null; };
   svg.onclick = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) return; const p = pts[+i]; if (p.ref) return; p.hollow ? openOther(p.r) : select(p.r); };
   applyThr(); table(rs);
+  if (!S.drawn) { S.drawn = 1; void document.body.offsetHeight; performance.mark("x:chart"); } // first chart on screen (measured in the perf notes)
 }
 function tipHTML(p, xk, yk, ck) {
   const r = p.r, F = FT(), im = p.ref ? null : imgOf(r), row = (k) => { const v = k === xk ? p.x : k === yk ? p.y : F[k][2](r), e = isEst(r, k) ? r.est[k] : null;
@@ -224,15 +219,35 @@ function cellHTML(r, k) {
   if (isNumCol(k)) { const e = isEst(r, k); return `<td class="n${e ? " est" : ""}"${e ? ` title="${esc(r.est[k].how)}"` : ""}>${v == null ? "—" : (e ? "≈" : "") + fmt(v)}</td>`; }
   return `<td>${esc(v ?? "—")}</td>`;
 }
+// The table holds thousands of rows; it renders the first TCHUNK and appends more as the pane scrolls near its
+// end (one table of every row was ~100k DOM nodes and most of the cost of every click)
+const TCHUNK = 40; // ~0.5 ms of layout per row (17 cells of text): render about two screens, append on scroll
 function table(rs) {
   const cols = T().cols, label = (k) => (k === "img" ? "" : k === "type" ? T().type.label : COL_LABEL[k] || FT()[k][3]);
-  let data = rs.slice();
-  if (S.sort) { const [k, d] = S.sort; data.sort((a, b) => { const x = colVal(a, k), y = colVal(b, k); return (x == null) - (y == null) || (x < y ? -d : x > y ? d : 0); }); }
-  $("tbl").innerHTML = `<thead><tr>${cols.map((k) => `<th data-k="${k}"${isNumCol(k) ? ' class="n"' : ""}>${label(k)}${S.sort && S.sort[0] === k ? (S.sort[1] > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>` +
-    data.map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("") + "</tbody>";
-  $("tbl").querySelectorAll("th").forEach((th) => th.onclick = () => { const k = th.dataset.k; if (k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); });
-  $("tbl").querySelectorAll("tbody tr").forEach((tr) => tr.onclick = () => select(T().data().find((r) => r.id === tr.dataset.id)));
+  const tb = $("tbl"), pane = $("tablepane"), same = S.tbl && S.tbl.rs === rs && S.tbl.sort === S.sort && S.tbl.tab === S.tab && S.tbl.img === S.img && tb.tBodies.length;
+  if (same && S.tbl.useEst === S.useEst) { // same rows, same order: only the highlighted row moves
+    tb.querySelectorAll("tbody tr.sel").forEach((tr) => tr.classList.remove("sel"));
+    if (S.sel) { const tr = tb.querySelector(`tbody tr[data-id="${CSS.escape(S.sel.id)}"]`); if (tr) tr.classList.add("sel"); }
+    return;
+  }
+  let data = rs;
+  if (S.sort) { const [k, d] = S.sort; data = rs.map((r) => [colVal(r, k), r]).sort(([x], [y]) => (x == null) - (y == null) || (x < y ? -d : x > y ? d : 0)).map((e) => e[1]); }
+  const n = same ? Math.max(S.tbl.n, TCHUNK) : TCHUNK, keep = same ? pane.scrollTop : 0;
+  S.tbl = { rs, data, sort: S.sort, tab: S.tab, img: S.img, useEst: S.useEst, n: Math.min(n, data.length), cols };
+  tb.innerHTML = `<thead><tr>${cols.map((k) => `<th data-k="${k}"${isNumCol(k) ? ' class="n"' : ""}>${label(k)}${S.sort && S.sort[0] === k ? (S.sort[1] > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead><tbody>${rowsHTML(0, S.tbl.n)}</tbody>`;
+  pane.scrollTop = keep;
+  tb.onclick = (e) => { const th = e.target.closest("th"), tr = e.target.closest("tbody tr");
+    if (th) { const k = th.dataset.k; if (k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
+    if (tr && tr.dataset.id) select(T().data().find((r) => r.id === tr.dataset.id)); };
+  pane.onscroll = moreRows; moreRows();
 }
-function select(r) { S.sel = r; detail(r); draw(); }
+const rowsHTML = (a, b) => S.tbl.data.slice(a, b).map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${S.tbl.cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("");
+function moreRows() { // append the next chunk while the last rendered row is within a screen of the bottom
+  const pane = $("tablepane"), t = S.tbl; if (!t || !pane) return;
+  if (t.n < t.data.length && pane.scrollTop + pane.clientHeight * 2 > pane.scrollHeight) {
+    const b = Math.min(t.n + TCHUNK, t.data.length); $("tbl").tBodies[0].insertAdjacentHTML("beforeend", rowsHTML(t.n, b)); t.n = b;
+    if (pane.scrollTop + pane.clientHeight * 2 > pane.scrollHeight) moreRows(); }
+}
+function select(r) { S.sel = r; panes(); detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)
 function openOther(r) { if (!r) return; const t = tabOf(r); if (t !== S.tab) { history.replaceState(null, "", location.pathname + location.search + "#" + t); route(); } select(r); }
