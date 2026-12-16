@@ -321,3 +321,14 @@ Traps on the way:
 - **Isolate can block mate picks on the isolated part.** The transparent parts in front swallow the clicks. Hide the parts in front instead: select their rows with cmd-click, press `y`, and press shift+y to show them again.
 - **A section view in an assembly with no planes:** click a cylindrical part face (the housing OD). The section then cuts through that face's axis.
 - **ISO 10642 M2 from the far side of a 1.5 plate:** flip the primary axis, then set the Z offset to −2.0 against the countersink's outer edge for a flush head (as on the RP90L).
+
+## FeatureScript reading a derived skeleton (2026-12-16, EYOU RP50H V2)
+
+- **Derived sketch entities have no usable names:** `getProperty(NAME)` fails on them, and each circle or line comes in as its own wire or point body. Find each value by geometry instead: lines on a given plane, circles of a given diameter on a face plane, mate connectors on the axis.
+- **`qEverything(BODY)` also returns the default planes as sheet bodies, with ±75 mm edges.** Subtract sheets as well as solids and composites before reading the skeleton.
+- **`as` is a reserved word**, like `box`.
+- **A throwaway probe feature shows what a derive brings in.** Have it `println` every body's circles, lines, isolated points and mate connectors. The output appears in the FeatureScript notices panel, which get_page_text can read.
+- **Drag a Derive feature above a FeatureScript feature in the list** so the script sees the skeleton.
+- **Moving a sketch pattern seed onto a new pitch circle:** the seed and its copies often carry hidden coincidents with the old construction circle, and adding a dimension then makes the sketch fail to solve. Deleting the seed and its copies is quicker: redraw one circle, add vertical-to-origin or coincident-to-a-construction-line plus a distance, then make a new sketch Circular pattern. In that tool, click the centre, then click empty space to commit; Return or Escape cancels the preview.
+- **To make a dense sketch readable**, hide the other sketches (select the rows, right-click › Hide) and press `f`. The scroll wheel barely zooms.
+- **A circle centre placed near a construction line may not snap to it.** Read the angle back, for example from the FeatureScript output, and add the coincident explicitly.
