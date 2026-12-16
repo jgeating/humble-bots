@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
+import machine_checks as MC  # noqa: E402  one kind and price per model; prices agree with their reasons
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAX = json.load(open(os.path.join(HERE, 'taxonomy.json')))
@@ -231,11 +232,20 @@ def main():
             r['kind'] = 'not_shop'
             r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'Not a machine shop: ' + rv['not_shop'][sid]
         r['fit'], r['fit_why'] = fit(r)
-        cap = M.capital(ms, r['machine_list_status'])
-        r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
-                         'capital_quality': None, 'capital_units': None})
         out.append(r)
     out.sort(key=lambda r: -r['fit'])
+    allm = [m for r in out for m in r['machines']]
+    n_harm = MC.harmonise(allm)
+    chk = MC.checks(allm)
+    for r in out:
+        cap = M.capital(r['machines'], r['machine_list_status'])
+        r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
+                         'capital_quality': None, 'capital_units': None})
+    print(f"machines: {n_harm} set to their model's one kind and price; checks: {len(chk['hard'])} hard, {len(chk['soft'])} soft")
+    for x in chk['hard'][:30]:
+        print('  HARD', x)
+    if chk['hard']:
+        sys.exit('build stopped: price checks failed (machine_checks.py); nothing written')
     meta = {'built': __import__('datetime').date.today().isoformat(), 'home': {'name': 'Boston', 'lat': HOME[0], 'lon': HOME[1]},
             'drops': [os.path.basename(p)[:-5] for p in drops], 'n': len(out),
             'kinds': Counter(r['kind'] for r in out), 'problems': problems[:400], 'n_problems': len(problems),
@@ -246,6 +256,8 @@ def main():
         for m in r['machines']:
             m.pop('price_why', None), m.pop('price_src', None)
     meta['price_rules'] = M.PRICE_TABLE
+    meta['checks'] = {'harmonised': n_harm, 'price_soft': chk['soft'],
+                      'about': 'price_soft: price range outside every dollar figure its reason gives; review'}
     meta['machine_kinds'] = M.TAX['machine_kinds']
     json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
     with open(os.path.join(HERE, 'data', 'shops.csv'), 'w', newline='') as f:
