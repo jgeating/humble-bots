@@ -139,9 +139,9 @@ def svg(r, s, px_per_mm=2.0):
     circles = "".join(f'<circle cx="{X(c[0]):.2f}" cy="{Y(c[1]):.2f}" r="{c[2] / 2 * k:.2f}" fill="#fff" stroke="#33475b"/>'
                       for c in (hh["circle"] for hh in s.get("holes") or [] if isinstance(hh, dict)))
     host = urlparse(s["source"]["url"]).netloc.replace("www.", "")
-    basis = "maker CAD" if s["basis"] == "maker_cad" else "maker dimensioned drawing"
+    basis = "maker CAD" if s["basis"] == "maker_cad" else "maker drawing"
     t = '<text x="4" y="{:.0f}" font-size="10" font-family="sans-serif" fill="#33475b">{}</text>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}">'
             f'<path d="{d}" fill="#9fb3c8" fill-rule="evenodd" stroke="#33475b"/>{circles}'
-            + t.format(H - 16, f"{w:g}×{h:g} mm · exact, {basis} ({host})")
-            + t.format(H - 4, f"checked by {s['checked_by']} · to scale, 1 mm = {k:g} px") + "</svg>")
+            + t.format(H - 16, f"{round(w, 1):g}×{round(h, 1):g} mm · {basis}")
+            + t.format(H - 4, host) + "</svg>")

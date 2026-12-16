@@ -41,9 +41,6 @@ window.CFG = {
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["mass_kg", "size_mm", "price_usd", "usd_per_kg"],
-  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
-    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
-    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Open leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.length}</td></tr>`).join("")}</table>`,
 };
 </script>
 <script src="scatter.js"></script>

@@ -3,7 +3,7 @@
 // window.CFG = {data, rows, stamp(meta), fields: {key: [label, unit, get]}, presets: [[name, x, y, logx, logy]],
 // group: {get, label, colors: {value: css}, order: [values, best first]}, colorBy: [more groups the colour can switch to],
 // facet: {label, get} (a first-order filter shown above the rest, independent of the colour), hollow(r),
-// shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], sources(meta),
+// shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], sources(meta) only to replace the shared makers table,
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
 // buy, shown first on every card, hover card, detail and table row, and a "How to buy" colour} and
@@ -96,12 +96,21 @@ async function boot() {
   window.addEventListener("resize", draw); window.addEventListener("hashchange", route);
   route();
 }
+// Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
+function makers() {
+  const by = new Map(), name = (r) => r.vendor || r.supplier || "Not stated";
+  S.rows.forEach((r) => { const k = name(r), m = by.get(k) || by.set(k, { n: 0, c: 0, co: "" }).get(k); m.n++; m.c += r.checked === true; m.co = m.co || r.country || ""; });
+  const co = [...by.values()].some((m) => m.co);
+  return `<h3>Makers and sellers</h3><p>Open a record to see each value with a link to the page it came from.</p>
+    <table><tr><th>Name</th>${co ? "<th>Country</th>" : ""}<th>Records</th><th>Checked</th></tr>${[...by].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))
+      .map(([k, m]) => `<tr><td>${esc(k)}</td>${co ? `<td>${esc(m.co || "–")}</td>` : ""}<td>${m.n.toLocaleString("en-US")}</td><td>${m.c ? m.c.toLocaleString("en-US") : "–"}</td></tr>`).join("")}</table>`;
+}
 function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.ly] = p; }
 function route() {
   const t = (location.hash || "#chart").slice(1);
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === t));
   ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t));
-  if (t === "table") table(); else if (t === "sources") $("v-sources").innerHTML = CFG.sources(S.meta); else rail(), draw();
+  if (t === "table") table(); else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
 }
 function visible() {
   const q = S.q.toLowerCase();

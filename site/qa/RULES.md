@@ -19,6 +19,8 @@ and the deploy both run it: a new violation stops them and the live site stays a
 | **budget** | Before the page is usable: at most 1,500 kB downloaded (text counted compressed, as the host sends it) and at most 8,000 kB of JSON to parse. The list file carries only what the chart, table and filters use; sources, notes, lineage and other per-record detail go in shards fetched when a record is opened. Pictures are never packed into the main data: `thumbs.json` is unpacked into image files by the site build. |
 | **load** | The "Loading…" veil clears within 15 s. |
 | **errors / requests** | No script errors, no failed requests. |
+| **links** | A `#hash` in the address bar opens that part of an embedded page, moving inside the page updates the address bar, and Back steps through the views. The shell does this for any page that routes on `location.hash`. |
+| **reset** | Every embedded page shows one small "Reset view" button in its `<header>`, which returns filters, sort, tab and layout to how the page first opened. The site adds it; do not build one. Keep remembered view settings under a storage key containing `-ui`, and nothing else there: stars and checklists must survive a reset. |
 | **overflow** | Nothing wider than the screen, desktop (1280) and phone (390). |
 | **a11y** | `lang` on `<html>`, alt text on images, a name on every button. |
 

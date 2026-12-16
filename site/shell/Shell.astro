@@ -49,7 +49,25 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     {embed
       ? <div class="embed-wrap"><div class="hb-loading" role="status"><span class="hb-spin"></span>Loading…</div>
           <iframe class="embed" src={embed} title={heading ?? title} loading="eager"
-            onload="this.previousElementSibling?.remove()"></iframe></div>
+            onload="this.previousElementSibling?.remove()"></iframe>
+          <script is:inline>
+            // The address bar and the framed page share one #hash, so a board, phase or view can be linked to.
+            (() => {
+              const f = document.currentScript.previousElementSibling, src = f.getAttribute('src'), w = () => f.contentWindow;
+              const home = new URL(src, location.href).pathname.replace(/index\.html$/, '');
+              if (location.hash) f.src = src + location.hash;
+              const inPage = () => { try { return w().location.pathname.replace(/index\.html$/, '') === home; } catch { return false; } };
+              const up = () => { if (inPage() && w().location.hash !== location.hash) history.replaceState(history.state, '', w().location.hash || location.pathname + location.search); };
+              f.addEventListener('load', () => {
+                if (!inPage()) return;
+                w().addEventListener('hashchange', up);
+                const h = w().history, put = h.replaceState; // some pages record the open record this way, which fires no event
+                h.replaceState = function (...a) { put.apply(h, a); up(); };
+              });
+              // the full address: a bare hash would resolve against this page and load the site inside the frame
+              addEventListener('hashchange', () => { if (inPage() && w().location.hash !== location.hash) w().location.replace(w().location.href.split('#')[0] + (location.hash || '#')); });
+            })();
+          </script></div>
       : <div class="content"><slot /></div>}
   </main>
   <script is:inline>

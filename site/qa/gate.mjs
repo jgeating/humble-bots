@@ -125,6 +125,7 @@ for (const path of pages) {
           // the page's name: [data-hb-title] if the page marks one (a content site with article headings), else its h1
           h1: (document.querySelector('[data-hb-title]') ? [document.querySelector('[data-hb-title]')] : [...document.querySelectorAll('h1')].filter(vis)).map((h) => h.textContent.replace(/\s+/g, ' ').trim()),
           navs: navs.length, navLabels: navs.map((n) => n.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)),
+          resets: [...document.querySelectorAll('.hb-reset')].filter(vis).length,
           siteLinks: head ? [...head.querySelectorAll('a[href]')].filter(vis).map((a) => a.getAttribute('href')).filter((h) => !h.startsWith('#')) : [],
           overflow: document.documentElement.scrollWidth - innerWidth, lang: document.documentElement.lang,
           bg: (() => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; })(), font: getComputedStyle(document.body).fontFamily.split(',')[0].trim(),
@@ -135,6 +136,7 @@ for (const path of pages) {
       });
       // R-layers: besides the sidebar a page has one bar: its name and its own views
       if (f.navs > 1) flag(path, view.name, 'layers', `${f.navs} navigation bars in the page: ${f.navLabels.join(' | ')}`);
+      if (f.resets !== 1) flag(path, view.name, 'reset', `${f.resets} Reset view buttons (the site adds one to the page's <header>)`);
       if (f.siteLinks.length) flag(path, view.name, 'layers', `page header links away from the page: ${f.siteLinks.slice(0, 3).join(', ')}`);
       // R-title: one heading, the same words as the sidebar
       if (f.h1.length !== 1) flag(path, view.name, 'title', `${f.h1.length} page names in the page (one h1, or one [data-hb-title])`);
@@ -165,6 +167,22 @@ for (const path of pages) {
     if (SHOTS) { mkdirSync(join(here, 'out'), { recursive: true }); await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_${view.name}.png`) }); }
     await ctx.close();
   }
+}
+// R-links: the address bar and a framed page share one #hash (the shell does this; one page proves it)
+if (pages.includes('/workflows/ecad/')) {
+  const path = '/workflows/ecad/', pg = await browser.newPage(), hash = () => pg.evaluate(() => [location.hash, document.querySelector('iframe.embed').contentWindow.location.hash]);
+  const same = (h) => pg.waitForFunction((x) => location.hash === x && document.querySelector('iframe.embed')?.contentWindow.location.hash === x, h, { timeout: 5000 }).then(() => true, () => false);
+  await pg.goto(`${origin}${path}#phase-2`, { waitUntil: 'load' });
+  if (!(await same('#phase-2'))) flag(path, 'desktop', 'links', `opened at #phase-2, address bar and frame show ${await hash()}`);
+  await pg.evaluate(() => { document.querySelector('iframe.embed').contentWindow.location.hash = 'phase-3'; });
+  if (!(await same('#phase-3'))) flag(path, 'desktop', 'links', `moved to #phase-3 in the frame, address bar and frame show ${await hash()}`);
+  await pg.goBack();
+  if (!(await same('#phase-2'))) flag(path, 'desktop', 'links', `Back from #phase-3 leads to ${await hash().catch(() => 'another page')}`);
+  await pg.evaluate(() => { location.hash = 'start'; });
+  if (!(await same('#start')) || !(await pg.evaluate(() => document.querySelector('iframe.embed').contentWindow.location.pathname.startsWith('/embed/')))) flag(path, 'desktop', 'links', 'typing #start in the address bar does not open that part of the page');
+  await Promise.all([pg.waitForEvent('framenavigated'), pg.frameLocator('iframe.embed').locator('.hb-reset').click()]);
+  if (!(await same(''))) flag(path, 'desktop', 'reset', `after Reset view, address bar and frame show ${await hash()}`);
+  await pg.close();
 }
 await browser.close(); server.close();
 

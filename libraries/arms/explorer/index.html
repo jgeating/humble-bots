@@ -23,7 +23,7 @@ const pic = (r) => TH && TH.by_id[r.id] ? `<img alt="" src="${TH.img[TH.by_id[r.
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 window.CFG = {
   data: "arms.json", rows: "arms",
-  stamp: (m) => `${m.n_arms} arms · ${m.n_vendors} makers · ${m.n_search_summary} from search summaries · built ${m.built}`,
+  stamp: (m) => `${m.n_arms.toLocaleString("en-US")} arms · ${m.n_vendors} makers · ${m.n_search_summary} from search summaries · built ${m.built}`,
   fields: {
     reach_mm: ["Reach", "mm", (r) => r.reach_mm], payload_kg: ["Payload", "kg", (r) => r.payload_kg], mass_kg: ["Arm mass", "kg", (r) => r.mass_kg],
     payload_to_mass: ["Payload / mass", "kg/kg", D("payload_to_mass")], reach_x_payload: ["Reach × payload", "kg·m", D("reach_x_payload_kgm")],
@@ -63,10 +63,6 @@ window.CFG = {
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["dof", "reach_mm", "payload_kg", "mass_kg", "repeatability_mm", "payload_to_mass", "price_usd", "usd_per_payload_kg"],
-  sources: (m) => `<h3>Search coverage</h3><p>${E(m.coverage.rule)}</p><table><tr><th>Space</th><th>Status</th><th>Nights</th><th>New records</th><th>What</th></tr>
-    ${m.coverage.spaces.map((s) => `<tr><td>${E(s.space)}</td><td>${E(s.status)}</td><td>${s.nights}</td><td>${s.records}</td><td>${E(s.what)}</td></tr>`).join("")}</table>
-    <h3>Drops</h3><table><tr><th>Drop</th><th>Records</th><th>Blocked</th><th>Open leads</th></tr>${m.drops.map((d) => `<tr><td>${E(d.drop)}</td><td>${d.n}</td><td>${d.blocked.map(E).join("<br>")}</td><td>${d.leads.length}</td></tr>`).join("")}</table>
-    <h3>Actuator links</h3><p>${E(JSON.stringify(m.actuator_links))}</p>`,
 };
 </script>
 <script src="scatter.js"></script>
