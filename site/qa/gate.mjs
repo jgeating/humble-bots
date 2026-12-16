@@ -154,6 +154,7 @@ for (const path of pages) {
         await pg.reload({ waitUntil: 'load' });
         const fr2 = await (await pg.$('iframe.embed')).contentFrame();
         await fr2.waitForFunction(() => document.readyState === 'complete' && !document.querySelector('.hb-loading'), null, { timeout: 15000 }).catch(() => {});
+        await fr2.waitForFunction(() => !/Loading/.test(document.body.innerText.slice(0, 600)), null, { timeout: 6000 }).catch(() => {}); // the picture must show the page, not its loading line
         const BG = () => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; };
         const light = await fr2.evaluate(BG), siteLight = await pg.evaluate(BG);
         if (light === f.bg) flag(path, view.name, 'theme', 'does not follow the light/dark switch');

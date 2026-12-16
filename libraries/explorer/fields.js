@@ -130,7 +130,7 @@ const GROUPS = {
   motors: [["vendor", "Vendor", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
-const vDefault = (t) => ({ p: 0, color: t === "motors" ? "tq" : "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
+const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
   refd: true, hasKm: t === "motors", reflect: t === "motors", rng: {} }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

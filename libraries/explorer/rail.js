@@ -27,7 +27,7 @@ function counts() {
 
 // ---------- building blocks ----------
 const sec = (k, title, body) => `<details data-k="${k}"${OPEN[k] ? " open" : ""}><summary>${esc(title)} <em data-b="${k}"></em></summary>${body}</details>`;
-const pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, tip]) => `<button data-${attr}="${esc(v)}" data-n="${n ?? ""}"${tip ? ` title="${esc(tip)}"` : ""}><span>${label}</span></button>`).join("")}</div>`;
+const pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, tip]) => `<button data-${attr}="${esc(v)}" data-n="${n == null ? "" : n.toLocaleString("en-US")}"${tip ? ` title="${esc(tip)}"` : ""}><span>${label}</span></button>`).join("")}</div>`;
 const ck = (id, label, tip, n = "") => `<label class="ck"${tip ? ` title="${esc(tip)}"` : ""}><input type="checkbox" id="${id}"><span>${label}</span><span>${n}</span></label>`;
 const TRI3 = (c, labels) => [["any", "Any", c.any], ["yes", labels[0], c.yes], ["no", labels[1], c.no], ["unk", "Not stated", c.unk]];
 const logBtn = (id) => `<button id="${id}" title="log scale">log</button>`;
@@ -39,7 +39,7 @@ function filtersHTML() {
   ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0])])))}
   ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${rngHTML(xk, F)}`)}
   ${sec("colour", "Colour", colorSel(t.cats, F, v))}
-  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n}</span></label>`).join("")}</div>`)}
+  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n.toLocaleString("en-US")}</span></label>`).join("")}</div>`)}
   ${sec("buy", "How to buy", pre("s", [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any", c.s[s], +s ? "at least: " + BUY_TIP[s] : "everything"])))}
   ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
   ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
