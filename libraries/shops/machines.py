@@ -52,8 +52,9 @@ RULES = [
     (None, r'screw machine|ultramatic|davenport|acme|multi-?spindle|#\d+ automatic|\b0?0g\b', 'screw_machine'),
     (None, r'\bvtl\b|vertical (turret|boring|turning)|vertical lathe|megaturn|\bvt-?\d', 'vtl'),
     (None, r'centerless|centreless', 'grinder_centerless'),
+    (None, r'universal.*grind|cylindrical|\bi\.?d\.?\s?[-/&]\s?o\.?d\b|\bo\.?d\.?\s?[-/&]\s?i\.?d\b', 'grinder_cyl'),
     (None, r'jig ?grind', 'grinder_other'), (None, r'jig ?bor', 'jig_borer'),
-    (None, r'\bcmm\b|coordinate meas|crysta|contura|eclipse|duramax|global s|xcel|romer|faro|scanning arm|absolute arm', 'cmm'),
+    (None, r'\bcmm\b|coordinate meas|crysta|contura|eclipse|duramax|global s|\bxcel|romer|faro|scanning arm|absolute arm', 'cmm'),
     (None, r'comparator|vision|smartscope|optical meas|keyence ?(im|xm)|\bim-?\d|\bxm-?\d|micro-?vu|quick ?vision|profile proj', 'vision_measure'),
     (None, r'press ?brake|\bbrake\b|trubend', 'press_brake'),
     (None, r'turret punch|punch press|trupunch|trumatic|\bpunch', 'punch'),
@@ -120,7 +121,7 @@ RULES = [
     ('Studer|Kellenberger|Toyoda|Shigiya|Landis|Okamoto', r'cylind|\bod\b|\bid\b|universal|igm|ogm|\bs\d{2}', 'grinder_cyl'),
     ('Okamoto|Chevalier|Kent|Mitsui|Boyar-Schultz|Reid|Supertec|Blanchard|Covel|Hamill|Harig|Jones & Shipman|Brown & Sharpe|DoALL|Clausing',
      r'surface|\d+ ?x ?\d+|grind', 'grinder_surface'),
-    ('Agathon|Moore', r'', 'grinder_other'),
+    ('Agathon|Moore', r'surface', 'grinder_surface'), ('Agathon|Moore', r'', 'grinder_other'),
     ('Miller|Lincoln|Thermal Arc|OTC Daihen|ESAB|Hobart|Fronius|Jetline|Unitek Miyachi|Sciaky', r'', 'welder'),
     ('Universal Robots|Motoman|ABB / Fronius|C-Rob', r'', 'weld_robot'),
 ]
@@ -261,59 +262,84 @@ NOPRICE = {'accessory'}
 
 
 def price(mk, model, k):
-    """First rule for this maker + model and kind, then maker + kind, then the kind's class range."""
+    """Rules in order for this maker + model and kind, then maker + kind, then the kind's class range. A rule whose
+    reason gives several models' ranges prices only the models it names (with that model's range); the others move on.
+    Returns (tier, rule, low, high) or None."""
     if k in NOPRICE:
         return None
     mo = str(model or '')
     for tier, test in (('model', lambda r: mk and r['maker'] == mk and r['rx'] and r['rx'].search(mo)),
                        ('maker', lambda r: mk and r['maker'] == mk and not r['rx']), ('kind', lambda r: not r['maker'])):
-        r = next((r for r in PRICES if r['kind'] == k and test(r)), None)
-        if r:
-            return tier, r
+        for r in (r for r in PRICES if r['kind'] == k and test(r)):
+            if tier != 'kind' and len(why_ranges(r['why'])) > 1:
+                nr = named_range(model, r['why'])
+                if nr:
+                    return tier, r, nr[0], nr[1]
+                continue
+            return tier, r, r['low'], r['high']
     return None
-
 
 TOKEN = re.compile(r'[A-Za-z0-9][A-Za-z0-9.\-/]*')
 
 
 def norm_model(t):
-    """Model spelling for comparing: no bracketed notes, alpha = A, letters and digits only, upper case."""
-    t = re.sub(r'\(.*?\)', ' ', str(t or '')).replace('α', 'a').replace('Α', 'A')
-    return re.sub(r'[^A-Z0-9]', '', t.upper())
+    """Model spelling for comparing: no bracketed notes; alpha, α or a before a T/D model number dropped (Robodrill
+    αT-14iB = aT14iB = T14iB); the word Robodrill dropped; letters and digits only, upper case."""
+    t = re.sub(r'\(.*?\)', ' ', str(t or ''))
+    t = re.sub(r'robo ?drill', ' ', t, flags=re.I)
+    t = re.sub(r'(?:α|\b(?i:alpha)\b|(?<![A-Za-z0-9])a|(?<![A-Za-z0-9])A(?=-))[\s\-.]*(?=[TD][\s\-.]?\d)', ' ', t)
+    return re.sub(r'[^A-Z0-9]', '', t.replace('α', 'A').upper())
+
+
+def _words(win):
+    """Word lists of a clause, one per reading of a slashed pair (DBC 110/130 -> DBC 110 and DBC 130)."""
+    ws = [[]]
+    for w in win.split():
+        alts = w.split('/') if re.fullmatch(r'\d+(/\d+)+', w) else [w]
+        ws = [x + [a] for x in ws for a in alts]
+    return ws
 
 
 def named_range(model, why):
-    """The range the reason gives for this very model (a model-like token of the row equals one just before the
-    range in the reason), else None."""
-    mine = {norm_model(x) for x in TOKEN.findall(str(model or '')) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)}
-    mine |= {norm_model(model)} if model else set()
+    """The range the reason gives for this very model, else None. A model is named when consecutive words just before
+    the range spell it (spacing and dashes aside), or a lettered model number of the row is written there (SC-200 for
+    SC-200II, 3Xi for 3XiG)."""
+    if not model:
+        return None
+    full = norm_model(model)
+    mine = {norm_model(x) for x in TOKEN.findall(str(model)) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)}
     mine = {x for x in mine if len(x) >= 3}
     prev = 0
     for g in RANGE.finditer(why or ''):
         win = (why[prev:g.start()].split(';')[-1]).split(',')[-1]
         prev = g.end()
-        toks = {norm_model(x) for x in TOKEN.findall(win) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)}
-        gen = {t[:-len(x)] for t in toks for x in ('III', 'II', 'IV', 'G') if t.endswith(x)}   # SC-200II, 3XiG
-        if mine & (toks | gen):
+        hit = False
+        for ws in _words(win):
+            n = [norm_model(w) for w in ws]
+            for i in range(len(n)):
+                for j in range(i + 1, len(n) + 1):
+                    later = [w for w in ws[j:] if re.search(r'\d', w) and re.search(r'[A-Za-z]', w)]
+                    if ''.join(n[i:j]) == full and len(n) - j <= 5 and not later:
+                        hit = True
+        last = [x for x in TOKEN.findall(win) if re.search(r'\d', x) and re.search(r'[A-Za-z]', x)][-1:]
+        toks = {norm_model(x) for x in last}
+        gen = {t[:-len(x)] for t in toks for x in ('III', 'II', 'IV', 'G') if t.endswith(x)}
+        if hit or mine & (toks | gen):
             return why_ranges(g.group(0))[0]
     return None
 
 
 def set_price(m, k):
-    """Price estimate for machine m as kind k. When the reason names this model with a range, that range is used."""
+    """Price estimate for machine m as kind k (see price)."""
     p = price(m['maker'], m.get('model'), k)
-    if not p or p[1]['low'] is None:
+    if not p or p[2] is None:
         m.update(price_usd_low=None, price_usd_high=None, price_basis=None, price_tier=None, price_quality=None,
                  price_why=None, price_src=None, price_rule=None)
         return m
-    tier, r = p
-    lo, hi = r['low'], r['high']
-    nr = named_range(m.get('model'), r['why'])
-    if nr:
-        lo, hi = nr
+    tier, r, lo, hi = p
     m.update(price_usd_low=lo, price_usd_high=hi, price_basis=r['basis'], price_tier=tier,
              price_quality=r['quality'] if tier != 'kind' else 'rough',
-             price_why=r['why'] if tier != 'kind' else f"Class range: {r['why']}", price_src=r.get('src'),
+             price_why=r['why'], price_src=r.get('src'),
              price_rule=PRICES.index(r))
     return m
 
