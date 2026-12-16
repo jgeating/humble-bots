@@ -1,6 +1,6 @@
 # Running trade: three ways to build actuator parts in Onshape
 
-The owner asked for a running comparison of three ways to build parts. Rounds 1 and 2 were measured on the EYOU RP line (RP90L, RP70H, RP50H) on 2026-12-16. Every method uses the same skeleton: a native Onshape Part Studio of sketches that the parts derive from.
+The owner asked for a running comparison of three ways to build parts. Rounds 1, 2 and 2b were measured on the EYOU RP line (RP90L, RP70H, RP50H) on 2026-12-16. Every method uses the same skeleton: a native Onshape Part Studio of sketches that the parts derive from.
 
 | | 1. Python / build123d, then STEP into Onshape | 2. FeatureScript pasted through the browser | 3. Native Onshape, driven through the browser |
 |---|---|---|---|
@@ -27,10 +27,26 @@ The owner asked for a running comparison of three ways to build parts. Rounds 1 
 - **Cost:** about 25 browser calls for the code (one probe feature to see what the derived skeleton holds, two compile fixes: `as` is reserved, and the default planes count as sheet bodies). The two skeleton sketch edits cost about 45 calls, mostly constraint surgery; redrawing a pattern seed was cheaper than editing it.
 - **What it changes in the trade:** method 2 now keeps the skeleton link, and editing it stays cheap. The internal design values (CRB seat, web, gear-stage parts) are still table numbers. They are not in the skeleton, which holds only the external interfaces.
 
+## Round 2b: the edit loop, timed (2026-12-16)
+
+One existing value changed in each method (a carrier post diameter), timed from the start of the edit to a clean, saved Onshape version. The clock is the session's wall clock; calls are tool round trips (one browser batch counts as one).
+
+| | 1. build123d, then STEP Update | 2. Pasted FeatureScript (table value) | 3. Native (sketch dimension) |
+|---|---|---|---|
+| Edit | RP50H carrier posts Ø4.8 → Ø5.0 in [`trade/rp50h_carrier_b123.py`](trade/rp50h_carrier_b123.py) | RP50H carrier posts Ø4.5 → Ø4.8 in the table | RP70H carrier posts Ø6 → Ø6.2 (double-click the dimension) |
+| Calls | 17 (about 6 once the route is known: rebuild, tab manager › CAD Imports › Update, upload, Mass properties, version) | 4 (edit file, paste + Commit, check regeneration, version) | 5 (open sketch, edit dimension, close, check, version) |
+| Wall time | 104 s | 36 s | 49 s |
+| Check | Mass properties: 8308.723 mm³ against the script's 8308.7 | Regeneration complete, 9 parts | No feature errors |
+
+- **For a value that is already a dimension, native and FeatureScript cost the same.** The big difference between them is in creating features (round 1: about 100 calls against 35), not in editing them.
+- **build123d is the slowest loop in Onshape** because every edit is a round trip: rebuild, export, Update, then a volume check, which the gotchas require because imports can go wrong. It stays the fastest way to rebuild geometry locally (about 2.5 s).
+- **A value that is not yet a dimension** (a hole position picked by clicking, say) costs native much more: re-picking points runs to 10 to 20 calls (see round 1). FeatureScript edits it as one table cell.
+- **The hybrid split is what RP50H already is:** a native skeleton and assembly, raw parts from one pasted feature that reads the skeleton. Round 2 shows it works. The assembly (revolute, screws) is the part not yet tried.
+
 ## Next round to try
 
 1. **Name the skeleton values.** A Variable Studio, or names on the skeleton sketches, would let the feature look values up rather than search by geometry, which a large skeleton edit could break.
 2. **A hybrid split.** Keep the skeleton and the assembly native. Build the raw parts with one pasted feature per product, and leave detail features native wherever the owner wants to edit by hand.
-3. **Measure the edit loop.** Change one value (a bolt circle, say) in each method and count the calls and minutes until a clean version is saved.
+3. **Finish the hybrid on the RP50H**: a native assembly with a revolute and screws on the FeatureScript parts. Then check that a skeleton edit flows through to the mates.
 
 The code for method 2 is [`featurescript/FS_EYOU_RP50H_PARTS.fs`](featurescript/FS_EYOU_RP50H_PARTS.fs), pasted with [`featurescript/FS_CROSSED_ROLLER_BEARING.fs`](featurescript/FS_CROSSED_ROLLER_BEARING.fs) appended.
