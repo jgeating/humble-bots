@@ -1,0 +1,4039 @@
+{
+ "drop": "claude_n_manual-rmdx-ak-mab-motorevo_20261215",
+ "author": "claude-subagent",
+ "date": "2026-12-15",
+ "space": "completeness",
+ "searched": [
+  "MyActuator 2025 product manual (squarespace PDF): RMD-X V4 pages X2-7, X4-10, X4-36, X6-8, X6-60, X8-32, X8-50, X8-120, X12-320, X15-450",
+  "myactuator.us /products/rmd-x-series and 9 RMD-X product pages (spec tables + embedded cdn.sanity.io PDF links)",
+  "cdn.sanity.io MyActuator files: 38 PDFs linked from myactuator.us pages; read V1.0 PRODUCT SPECIFICATIONs for RMD-X10-P20-200-E, RMD-X4-P36-36-E-L, RMD-X8-P20-150-E-03 and drawing sheets for X2-P28-7, X4-P12.5-10, X6-P20-60, X8-P9-32-R, X8-P20-120, X12-P20-320",
+  "raw.githubusercontent.com zj-motor/dynamic-robot-joint-actuators 12_脉塔_XV4 (CN RMD-X V4 sheet mirror) and 13_泉智博_Motorevo (image PDF, RR-PA/RR-HA tables)",
+  "cubemars.com: 26 AK/AKA/AKE/AKH product pages (one per registry row), AK Series Module Driver Manual V1.0.18, AKA Series Module Product Manual V3.0.0, 2023 product catalog PDF",
+  "WebSearch: CubeMars AK series module manual PDF torque constant phase resistance line AK80-9",
+  "mabrobotics.pl: home, /ma-actuators, 10 MA-p product pages (Wix descriptions), 3 linked _files/ugd PDFs (MA-D doc, MA-H doc, ISO 9001 certificate)",
+  "raw.githubusercontent.com mabrobotics/motor_configs: TEMPLATE.cfg, MAB/MA-P-110, MA-P-45-35, MA-P_100_KV100, MA-P_100_KV60, MA-P_80 (plus ~20 guessed MA-P filenames, all 404)",
+  "mabrobotics.github.io MD80-x-CANdle docs: config_calibration, ConfigurationFiles, measurements, canopen units, canopen setting_up_new_motor, FAQ, motion, fdcan",
+  "WebSearch: \"MA-p\" MAB Robotics planetary actuator technical documentation torque constant rotor inertia",
+  "aifitlab.com: 14 Motorevo PA product pages (spec tables) + Motorevo CANFD/CAN Protocol Module User Manual (Shopify CDN PDF, 72 pp)",
+  "emboparts.com Motorevo PA43-10-25 page (no Kt/R)",
+  "worldrobotconference.com A108 Motorevo brochure PDF (image; PA table has OD/mass/peak torque/speed only)",
+  "www.motorevo.cn index + product.html?series=pa (JS-rendered; product data not in HTML)"
+ ],
+ "blocked": [
+  "github.com (HTML tree pages): HTTP 403 from this session; raw.githubusercontent.com worked",
+  "api.github.com contents API: HTTP 403",
+  "http://www.motorevo.cn/: HTTP 503 (https worked for static pages)",
+  "www.motorevo.cn /api product endpoints: not fetched (this session's own policy refused the probe; not a site refusal, not retried)"
+ ],
+ "leads": [
+  {
+   "name": "MAB MA-p-110 = CubeMars AKE90-8 KV35 motor?",
+   "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-110.cfg",
+   "why_not_ingested": "lineage, not a product field: MA-P-110.cfg has kv 35, torque constant 0.272, rated current 21, max current 72, gear ratio 0.125 (8:1), pole pairs 21 — the same Kt/currents/ratio/KV as cubemars.com AKE90-8 KV35 (Kt 0.272, 21/72 ADC, 8:1). R differs (0.1915 ohm phase vs 164 mΩ phase-to-phase). Needs a lineage drop; matching specs alone = suspected."
+  },
+  {
+   "name": "MAB MA-p-45-36 = CubeMars AK45-36 KV80 motor?",
+   "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-45-35.cfg",
+   "why_not_ingested": "lineage: cfg Kt 0.11, rated 2 A, R 0.9 ohm phase (= 1.8 ohm / 2), L 0.55 mH (= 1.1 / 2), KV 80, pp 14, 36:1 all match the AK45-36 KV80 page. Suspected only."
+  },
+  {
+   "name": "MAB MA-p-40-10 / 45-10 / 60 / 100-30 / 105-18 Kt, R",
+   "url": "https://www.mabrobotics.pl/product-page/ma-p-40-10",
+   "why_not_ingested": "no cfg file found in mabrobotics/motor_configs under guessed names (repo listing blocked by github.com 403); store pages print only voltage, mass, torque, speed, ratio, backlash. Ask-free route left: a readable listing of the motor_configs repo."
+  },
+  {
+   "name": "Motorevo maker spec sheets",
+   "url": "https://www.motorevo.cn/product.html?series=pa",
+   "why_not_ingested": "maker site renders products from its /api; not fetched. Distributor (aifitlab) tables used, flagged secondary_source. Inertia not published anywhere read."
+  },
+  {
+   "name": "MyActuator RMD-X12-P20-320 drawing inertia",
+   "url": "https://cdn.sanity.io/files/7rgy42zg/production/ced8e326890d02e78deabf2ba71db84b30383225.pdf",
+   "why_not_ingested": "text layer scrambled; the 'Rotor Inertia (Kg*cm2)' value cannot be paired reliably. Render the sheet as an image to read it."
+  },
+  {
+   "name": "MyActuator sanity CDN PDFs for other RMD-X store pages",
+   "url": "https://www.myactuator.us/products/rmd-x-series",
+   "why_not_ingested": "38 PDFs on the store; only RMD-X ones were read tonight. Others (RMD-L 4005/4010/4015/5010/5015/7015/9015 drawings etc.) belong to families done last night."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "MyActuator RMD-X manual + store + V1.0 specs",
+    "CubeMars AK pages + driver manual",
+    "MAB MA-p cfgs + MD docs",
+    "Motorevo PA distributor tables + protocol manual"
+   ],
+   "pages_read": 118,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Completeness hunt for Km: 78 observations on existing ids (0 new rows). Kt current basis now quoted for RMD-X (V1.0 sheets and 3 store pages print N.m/A(rms) explicitly; manual and other pages print N.m/A beside A(rms) currents) and Motorevo PA (A(rms) current rows). CubeMars and MAB do not state rms/peak anywhere read: CubeMars defines Torque = Iq × KT and prints currents as ADC, but publishes Km (Nm/√W) on 11 pages; MAB defines Kt only as Nm/A. R-1214-1 is filed as separate store vs V1.0 observations, not resolved. Not saturated: MA-p rows without cfgs, Motorevo maker sheets, inertia for all Motorevo and MA-p rows remain open. new_fields counted 0 here because the builder decides what is new."
+  }
+ ],
+ "makers": [
+  {
+   "maker": "MyActuator (苏州脉塔智能科技有限公司)",
+   "found_via": "registry family",
+   "own_site": "https://www.myactuator.us/",
+   "chased": "store pages + sanity CDN PDFs + 2025 manual"
+  },
+  {
+   "maker": "CubeMars",
+   "found_via": "registry family",
+   "own_site": "https://www.cubemars.com/",
+   "chased": "product pages + manuals"
+  },
+  {
+   "maker": "MAB Robotics",
+   "found_via": "registry family",
+   "own_site": "https://www.mabrobotics.pl/",
+   "chased": "store, docs, motor_configs repo"
+  },
+  {
+   "maker": "Motorevo (无锡泉智博科技有限公司)",
+   "found_via": "registry family",
+   "own_site": "https://www.motorevo.cn/",
+   "chased": "distributor tables (aifitlab), protocol manual, WRC brochure"
+  }
+ ],
+ "records": [
+  {
+   "id": "myactuator_rmd_x2_p28_7",
+   "vendor": "MyActuator",
+   "name": "RMD-X2-P28-7",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.61,
+   "R_basis": "phase",
+   "L_mH": 0.13,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 1.7e-05,
+   "I_rated_A": 3,
+   "I_peak_A": 8.1,
+   "I_basis": "rms",
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 7,
+   "mass_g": 260.0,
+   "backlash_arcmin": 12,
+   "speed_rated_rpm": 142,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 4.3,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "conflict_note:CN XV4 mirror prints 模组扭矩常数 0.047 N.m/A for X2-7 vs 0.8 in the 2025 EN manual and US store",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X2-7 page: 'Module Torque Constant N.m/A 0.8'; 'Rated Phase Current A(rms) 3'; 'Peak Phase Current A(rms) 8.1'; 'Motor Phase Resistance Ω 0.61'; 'Motor Phase Inductance mH 0.13'; 'Pole Pair 13'; 'Inertia Kg.cm² 0.17' = 0.17e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 0.83 (Kt 0.8), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_10_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.32,
+   "R_basis": "phase",
+   "L_mH": 0.14,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 2.5e-05,
+   "I_rated_A": 7.8,
+   "I_peak_A": 19.5,
+   "I_basis": "rms",
+   "T_rated_Nm": 4,
+   "T_peak_Nm": 10,
+   "mass_g": 330.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 238,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 6,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X4-10 page: 'Module Torque Constant N.m/A 0.8'; 'Rated Phase Current A(rms) 7.8'; 'Peak Phase Current A(rms) 19.5'; 'Motor Phase Resistance Ω 0.32'; 'Motor Phase Inductance mH 0.14'; 'Pole Pair 13'; 'Inertia Kg.cm² 0.25' = 0.25e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 0.51 (Kt 0.8), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x4_p36_36_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.9,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.35,
+   "R_basis": "phase",
+   "L_mH": 0.17,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 3e-05,
+   "I_rated_A": 6.1,
+   "I_peak_A": 21.5,
+   "I_basis": "rms",
+   "T_rated_Nm": 10.5,
+   "T_peak_Nm": 34,
+   "mass_g": 360.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 83,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 6,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X4-36 page: 'Module Torque Constant N.m/A 1.9'; 'Rated Phase Current A(rms) 6.1'; 'Peak Phase Current A(rms) 21.5'; 'Motor Phase Resistance Ω 0.35'; 'Motor Phase Inductance mH 0.17'; 'Pole Pair 13'; 'Inertia Kg.cm² 0.3' = 0.3e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 1.72 (Kt 1.9), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x6_p8_8_c",
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P8-8-C",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 1.1,
+   "R_basis": "phase",
+   "L_mH": 0.57,
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 6.1e-05,
+   "I_rated_A": 3.6,
+   "I_peak_A": 7.2,
+   "I_basis": "rms",
+   "T_rated_Nm": 4.5,
+   "T_peak_Nm": 8,
+   "mass_g": 490.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 310,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.4,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X6-8 page: 'Module Torque Constant N.m/A 1.3'; 'Rated Phase Current A(rms) 3.6'; 'Peak Phase Current A(rms) 7.2'; 'Motor Phase Resistance Ω 1.1'; 'Motor Phase Inductance mH 0.57'; 'Pole Pair 14'; 'Inertia Kg.cm² 0.61' = 0.61e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 1.25 (Kt 1.3), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x6_p20_60_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.1,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.41,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 6.6e-05,
+   "I_rated_A": 9.5,
+   "I_peak_A": 29.1,
+   "I_basis": "rms",
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 60,
+   "mass_g": 820.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 153,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 16,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X6-60 page: 'Module Torque Constant N.m/A 2.1'; 'Rated Phase Current A(rms) 9.5'; 'Peak Phase Current A(rms) 29.1'; 'Motor Phase Resistance Ω 0.41'; 'Motor Phase Inductance mH 0.51'; 'Pole Pair 10'; 'Inertia Kg.cm² 0.66' = 0.66e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 2.11 (Kt 2.1), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x8_p9_32_r",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-32-R",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.13,
+   "R_basis": "phase",
+   "L_mH": 0.081,
+   "pole_pairs": 21,
+   "J_rotor_kgm2": 0.000143,
+   "I_rated_A": 6.2,
+   "I_peak_A": 30,
+   "I_basis": "rms",
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 32,
+   "mass_g": 550.0,
+   "backlash_arcmin": 8,
+   "speed_rated_rpm": 244,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 10.9,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X8-32 page: 'Module Torque Constant N.m/A 1.3'; 'Rated Phase Current A(rms) 6.2'; 'Peak Phase Current A(rms) 30'; 'Phase Resistance Ω 0.13'; 'Motor Phase Inductance mH 0.081'; 'Pole Pair 21'; 'Inertia Kg.cm² 1.43' = 1.43e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 1.29 (Kt 1.3), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x8_p9_50_c",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-50-C",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 4.7,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.28,
+   "R_basis": "phase",
+   "L_mH": 0.34,
+   "pole_pairs": 21,
+   "J_rotor_kgm2": 8.7e-05,
+   "I_rated_A": 3.2,
+   "I_peak_A": 16,
+   "I_basis": "rms",
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 50,
+   "mass_g": 720.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 110,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 48.5,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X8-50 page: 'Module Torque Constant N.m/A 4.7'; 'Rated Phase Current A(rms) 3.2'; 'Peak Phase Current A(rms) 16'; 'Motor Phase Resistance Ω 0.28'; 'Motor Phase Inductance mH 0.34'; 'Pole Pair 21'; 'Inertia Kg.cm² 0.87' = 0.87e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 4.69 (Kt 4.7), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x8_p9_50_r",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-50-R",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 4.7,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.28,
+   "R_basis": "phase",
+   "L_mH": 0.34,
+   "pole_pairs": 21,
+   "J_rotor_kgm2": 8.7e-05,
+   "I_rated_A": 3.2,
+   "I_peak_A": 16,
+   "I_basis": "rms",
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 50,
+   "mass_g": 720.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 110,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 48.5,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X8-50 page: 'Module Torque Constant N.m/A 4.7'; 'Rated Phase Current A(rms) 3.2'; 'Peak Phase Current A(rms) 16'; 'Motor Phase Resistance Ω 0.28'; 'Motor Phase Inductance mH 0.34'; 'Pole Pair 21'; 'Inertia Kg.cm² 0.87' = 0.87e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 4.69 (Kt 4.7), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x8_p20_120_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.18,
+   "R_basis": "phase",
+   "L_mH": 0.31,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.00015,
+   "I_rated_A": 17.6,
+   "I_peak_A": 43.8,
+   "I_basis": "rms",
+   "T_rated_Nm": 43,
+   "T_peak_Nm": 120,
+   "mass_g": 1400.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 127,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 19.2,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X8-120 page: 'Module Torque Constant N.m/A 2.4'; 'Rated Phase Current A(rms) 17.6'; 'Peak Phase Current A(rms) 43.8'; 'Motor Phase Resistance Ω 0.18'; 'Motor Phase Inductance mH 0.31'; 'Pole Pair 10'; 'Inertia Kg.cm² 1.5' = 1.5e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 2.44 (Kt 2.4), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x12_p20_320_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X12-P20-320-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 3.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.12,
+   "R_basis": "phase",
+   "L_mH": 0.05,
+   "pole_pairs": 20,
+   "J_rotor_kgm2": 0.00129,
+   "I_rated_A": 30,
+   "I_peak_A": 100,
+   "I_basis": "rms",
+   "T_rated_Nm": 85,
+   "T_peak_Nm": 320,
+   "mass_g": 2370.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 100,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 17.9,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X12-320 page: 'Module Torque Constant N.m/A 3.3'; 'Rated Phase Current A(rms) 30'; 'Peak Phase Current A(rms) 100'; 'Motor Phase Resistance Ω 0.12'; 'Motor Phase Inductance mH 0.05'; 'Pole Pair 20'; 'Inertia Kg.cm² 12.9' = 12.9e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 2.83 (Kt 3.3), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x15_p20_450_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X15-P20-450-E",
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator+2025+product+manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 5.8,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.14,
+   "pole_pairs": 20,
+   "J_rotor_kgm2": 0.00316,
+   "I_rated_A": 25,
+   "I_peak_A": 69.2,
+   "I_basis": "rms",
+   "T_rated_Nm": 145,
+   "T_peak_Nm": 450,
+   "mass_g": 3500.0,
+   "backlash_arcmin": 10,
+   "speed_rated_rpm": 98,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 29.9,
+     "unit": "Vdc/krpm",
+     "basis": "motor, as printed",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_g": 0,
+    "backlash_arcmin": 0,
+    "speed_rated_rpm": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:sheet prints 'Inertia Kg.cm2'; filed as J_rotor (the family drawings print 'Rotor Inertia')",
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "peak_basis_unknown",
+    "R-1214-1:observation_2025_manual(phase); CN XV4 sheet mirror says 电机线电阻 (line) except X8-32 (相电阻); not resolved here",
+    "conflict_note:L 0.14 mH here vs 0.1 mH in CN XV4 mirror (电机线电感)",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "MyActuator 2025 product manual, X15-450 page: 'Module Torque Constant N.m/A 5.8'; 'Rated Phase Current A(rms) 25'; 'Peak Phase Current A(rms) 69.2'; 'Motor Phase Resistance Ω 0.08'; 'Motor Phase Inductance mH 0.14'; 'Pole Pair 20'; 'Inertia Kg.cm² 31.6' = 31.6e-4 kg·m². Kt unit is printed as N.m/A only; current rows are A(rms) and rated torque / rated current = 5.80 (Kt 5.8), so out_Arms is filed with the flag. Km input only; no Km computed here."
+  },
+  {
+   "id": "myactuator_rmd_x2_p28_7",
+   "vendor": "MyActuator",
+   "name": "RMD-X2-P28-7",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x2-p28-7",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/7bf1cba10f0d884feef6a1322179a2a29feebe99.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.61,
+   "R_basis": "phase",
+   "L_mH": 0.13,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 1.7e-05,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 0.8 N.m/A'; currents 3 A / 8.1 A (units 'A'); 'Motor Phase Resistance 0.61 Ω'; 'Motor Phase Inductance 0.13 mH'; 'Pole Pair 13'; 'Inertia 0.17 Kg.cm²' = 0.17e-4 kg·m². Store-linked drawing sheet: Rotor Inertia(Kg*cm2) 0.17; Phase Resistance (Ω) 0.61."
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_5_10",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12.5-10",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x4-p12-5-10",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/ffd33eeff32d690a22a5c22867dd9a1af97d6e8a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 0.8,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.32,
+   "R_basis": "phase",
+   "L_mH": 0.14,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 2.5e-05,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 0.8 N.m/A'; currents 7.8 A / 19.5 A; stall table 'Phase Current' in Arms; 'Motor Phase Resistance 0.32 Ω'; 'Motor Phase Inductance 0.14 mH'; 'Pole Pair 13'; 'Inertia 0.25 Kg.cm²' = 0.25e-4 kg·m². Store-linked drawing sheet: Rotor Inertia (Kg*cm2) 0.25."
+  },
+  {
+   "id": "myactuator_rmd_x4_p36_36",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x4-p36-36",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.9,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.35,
+   "R_basis": "phase",
+   "L_mH": 0.17,
+   "pole_pairs": 13,
+   "J_rotor_kgm2": 3e-05,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "J_basis_unstated:store prints 'Inertia Kg.cm²'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 1.9 N.m/A'; currents Rated Current 6.1 A(rms); Peak Current 21.5 A(rms); 'Motor Phase Resistance 0.35 Ω'; 'Motor Phase Inductance 0.17 mH'; 'Pole Pair 13'; 'Inertia 0.3 Kg.cm²' = 0.3e-4 kg·m²."
+  },
+  {
+   "id": "myactuator_rmd_x6_p20_60",
+   "vendor": "MyActuator",
+   "name": "RMD-X6-P20-60",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x6-p20-60",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/a1efa5609d98decbd3a05118e031fdbc55d58a57.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.1,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.41,
+   "R_basis": "phase",
+   "L_mH": 0.51,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 6.6e-05,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "conflict_note:store page Peak Torque 50 N.m and weight 0.78 kg vs drawing and 2025 manual 60 N.m / 0.82 kg",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 2.1 N.m/A'; currents 9.5 A / 29.1 A; stall table Arms; 'Motor Phase Resistance 0.41 Ω'; 'Motor Phase Inductance 0.51 mH'; 'Pole Pair 10'; 'Inertia 0.66 Kg.cm²' = 0.66e-4 kg·m². Store-linked drawing sheet: Rotor Inertia (Kg*cm2) 0.66; Phase Resistance (Ω) 0.41; Peak Torque (N.m) 60."
+  },
+  {
+   "id": "myactuator_rmd_x8_p20_120",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-120",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x8-p20-120",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/f4646a25e80a6f6471855e1a8aeb0e60f0060d69.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.18,
+   "R_basis": "phase",
+   "L_mH": 0.31,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.00015,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "conflict:R_basis: store page 'Motor Phase Resistance' vs store-linked CN drawing '线电阻' (line); filed phase from the page, drawing quoted, not resolved",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 2.4 N.m/A'; currents Rated Current 17.6 A(rms); Peak Current 43.8 A(rms); 'Motor Phase Resistance 0.18 Ω'; 'Motor Phase Inductance 0.31 mH'; 'Pole Pair 10'; 'Inertia 1.5 Kg.cm²' = 1.5e-4 kg·m². Store-linked drawing sheet: CN drawing: 线电阻 (Ω) 0.18 [line]; 电机端转动惯量（Kg.cm2）1.5 [motor-side inertia]."
+  },
+  {
+   "id": "myactuator_rmd_x8_p9_32_r",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P9-32-R",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x8-p9-32-r",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/e90049021b6ffd91c67131c39c0603c31bae9606.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.13,
+   "R_basis": "phase",
+   "L_mH": 0.081,
+   "pole_pairs": 21,
+   "J_rotor_kgm2": 0.000143,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "Kt_current_basis_from_sheet_current_rows:A(rms)",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 1.3 N.m/A'; currents 6.2 A / 30 A; 'Motor Phase Resistance 0.13 Ω'; 'Motor Phase Inductance 0.081 mH'; 'Pole Pair 21'; 'Inertia 1.43 Kg.cm²' = 1.43e-4 kg·m². Store-linked drawing sheet: Rotor Inertia (Kg*cm2) 1.43; Phase Resistance (Ω) 0.13; Wiring △."
+  },
+  {
+   "id": "myactuator_rmd_x4_p36_36_e_l",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36-E-L",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x4-p36-36-e-l",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.8,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.4,
+   "R_basis": "phase",
+   "L_mH": 0.18,
+   "pole_pairs": 11,
+   "J_rotor_kgm2": 8.2e-06,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "J_basis_unstated:store prints 'Inertia Kg.cm²'",
+    "R-1214-1:observation_store; the V1.0 PDF (separate record in this drop) says Motor Line Resistance and prints inertia in kg·m² 10x larger"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 1.8 N.m/A(rms)'; currents 6.1 A / 21.2 A; 'Motor Phase Resistance 0.4 Ω'; 'Motor Phase Inductance 0.18 mH'; 'Pole Pair 11'; 'Inertia 0.082 Kg.cm²' = 0.082e-4 kg·m²."
+  },
+  {
+   "id": "myactuator_rmd_x8_p20_150_e_03",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-150-E-03",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x8-p20-150-e-03",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.97,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.18,
+   "R_basis": "phase",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.0001023,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "J_basis_unstated:store prints 'Inertia Kg.cm²'",
+    "R-1214-1:observation_store; the V1.0 PDF (separate record in this drop) says Motor Line Resistance and prints inertia in kg·m² 10x larger"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 2.97 N.m/A(rms)'; currents 17.6 A / 67.18 A; 'Motor Phase Resistance 0.18 Ω'; 'Motor Phase Inductance 0.33 mH'; 'Pole Pair 10'; 'Inertia 1.023 Kg.cm²' = 1.023e-4 kg·m²."
+  },
+  {
+   "id": "myactuator_rmd_x10_p20_200_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P20-200-E",
+   "sources": [
+    {
+     "url": "https://www.myactuator.us/products/rmd-x-series/rmd-x10-p20-200-e",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 5.1,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.217,
+   "R_basis": "phase",
+   "L_mH": 0.304,
+   "pole_pairs": 20,
+   "J_rotor_kgm2": 0.0003387,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "unit_converted:J_kgcm2_to_kgm2 (x1e-4)",
+    "J_basis_unstated:store prints 'Inertia Kg.cm²'",
+    "R-1214-1:observation_store; the V1.0 PDF (separate record in this drop) says Motor Line Resistance and prints inertia in kg·m² 10x larger"
+   ],
+   "notes": "myactuator.us store page: 'Module Torque Constant 5.1 N.m/A(rms)'; currents 12.7 A / 56.6 A; 'Motor Phase Resistance 0.217 Ω'; 'Motor Phase Inductance 0.304 mH'; 'Pole Pair 20'; 'Inertia 3.387 Kg.cm²' = 3.387e-4 kg·m²."
+  },
+  {
+   "id": "myactuator_rmd_x10_p20_200_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X10-P20-200-E",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/8f3a4619f4caada5b453e376d5bfc5e589ce9b1e.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 5.1,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.217,
+   "R_basis": "LL",
+   "L_mH": 0.304,
+   "pole_pairs": 20,
+   "J_rotor_kgm2": 0.003387,
+   "I_rated_A": 12.7,
+   "I_basis": "rms",
+   "T_rated_Nm": 60,
+   "T_peak_Nm": 170,
+   "T_stall_Nm": 200,
+   "voltage_V": 48,
+   "speed_noload_rpm": 80,
+   "speed_rated_rpm": 74,
+   "T_backdrive_Nm": 1,
+   "backlash_arcmin": 15,
+   "efficiency_pct": 80,
+   "specs_extra": [
+    {
+     "key": "Kt_out_per_A_peak",
+     "value": 3.6,
+     "unit": "N·m/A(peak)",
+     "basis": "output, per phase-current peak, as printed",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current_peak",
+     "value": 17.9,
+     "unit": "A(peak)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "stall_phase_current",
+     "value": 56.6,
+     "unit": "A(rms)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 24.9,
+     "unit": "Vdc/krpm",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_axial_load_C",
+     "value": 1600,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating C",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_radial_load_Cr",
+     "value": 2100,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating Cr",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_stall_Nm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "efficiency_pct": 0
+   },
+   "flags": [
+    "R-1214-1:observation_V1.0_PDF (Motor Line Resistance); store page says Motor Phase Resistance (separate record); never averaged",
+    "J_basis_unstated:'转动惯量 / Moment of Inertia Kg∙m²'; filed as J_rotor per catalog convention; 10x larger than the store's 'Inertia Kg.cm²' value",
+    "T_peak_is_maker_'Peak Torque*' at rated voltage, 10 rpm; T_stall separate"
+   ],
+   "notes": "MyActuator PRODUCT SPECIFICATION V1.0 (2026-08-08): '模组扭矩常数* Module Torque Constant* N∙m/A(rms) 5.1' and 'N∙m/A(peak) 3.6'; '电机线电阻 Motor Line Resistance Ω 0.217'; '电机线电感 Motor Line Inductance mH 0.304'; 'Pole Pairs 20'; '额定相电流 Rated Phase Current A(rms) 12.7 / A(peak) 17.9'; '转动惯量 Moment of Inertia Kg∙m² 0.003387'. Axial/radial loads printed in kN, stored in N."
+  },
+  {
+   "id": "myactuator_rmd_x4_p36_36_e_l",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P36-36-E-L",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/3c195724e1cf66a99c947f146565051eec2bfc4a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.8,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.4,
+   "R_basis": "LL",
+   "L_mH": 0.18,
+   "pole_pairs": 11,
+   "J_rotor_kgm2": 8.2e-05,
+   "I_rated_A": 6.1,
+   "I_basis": "rms",
+   "T_rated_Nm": 10.5,
+   "T_peak_Nm": 30,
+   "T_stall_Nm": 36,
+   "voltage_V": 24,
+   "speed_noload_rpm": 111,
+   "speed_rated_rpm": 83,
+   "T_backdrive_Nm": 0.2,
+   "backlash_arcmin": 15,
+   "efficiency_pct": 64.7,
+   "specs_extra": [
+    {
+     "key": "Kt_out_per_A_peak",
+     "value": 1.3,
+     "unit": "N·m/A(peak)",
+     "basis": "output, per phase-current peak, as printed",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current_peak",
+     "value": 8.6,
+     "unit": "A(peak)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "stall_phase_current",
+     "value": 21.2,
+     "unit": "A(rms)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 4.3,
+     "unit": "Vdc/krpm",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_axial_load_C",
+     "value": 1000,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating C",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_radial_load_Cr",
+     "value": 1300,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating Cr",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_stall_Nm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "efficiency_pct": 0
+   },
+   "flags": [
+    "R-1214-1:observation_V1.0_PDF (Motor Line Resistance); store page says Motor Phase Resistance (separate record); never averaged",
+    "J_basis_unstated:'转动惯量 / Moment of Inertia Kg∙m²'; filed as J_rotor per catalog convention; 10x larger than the store's 'Inertia Kg.cm²' value",
+    "T_peak_is_maker_'Peak Torque*' at rated voltage, 10 rpm; T_stall separate"
+   ],
+   "notes": "MyActuator PRODUCT SPECIFICATION V1.0 (2026-08-08): '模组扭矩常数* Module Torque Constant* N∙m/A(rms) 1.8' and 'N∙m/A(peak) 1.3'; '电机线电阻 Motor Line Resistance Ω 0.4'; '电机线电感 Motor Line Inductance mH 0.18'; 'Pole Pairs 11'; '额定相电流 Rated Phase Current A(rms) 6.1 / A(peak) 8.6'; '转动惯量 Moment of Inertia Kg∙m² 8.2e-05'. Axial/radial loads printed in kN, stored in N."
+  },
+  {
+   "id": "myactuator_rmd_x8_p20_150_e_03",
+   "vendor": "MyActuator",
+   "name": "RMD-X8-P20-150-E-03",
+   "sources": [
+    {
+     "url": "https://cdn.sanity.io/files/7rgy42zg/production/23ed90a13d44c695eb505bbd0038e526c20fd3dc.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.97,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 0.18,
+   "R_basis": "LL",
+   "L_mH": 0.33,
+   "pole_pairs": 10,
+   "J_rotor_kgm2": 0.001023,
+   "I_rated_A": 17.6,
+   "I_basis": "rms",
+   "T_rated_Nm": 43,
+   "T_peak_Nm": 120,
+   "T_stall_Nm": 150,
+   "voltage_V": 48,
+   "speed_noload_rpm": 158,
+   "speed_rated_rpm": 127,
+   "T_backdrive_Nm": 0.34,
+   "backlash_arcmin": 15,
+   "efficiency_pct": 75,
+   "specs_extra": [
+    {
+     "key": "Kt_out_per_A_peak",
+     "value": 2.1,
+     "unit": "N·m/A(peak)",
+     "basis": "output, per phase-current peak, as printed",
+     "src": 0
+    },
+    {
+     "key": "rated_phase_current_peak",
+     "value": 24.89,
+     "unit": "A(peak)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "stall_phase_current",
+     "value": 67.18,
+     "unit": "A(rms)",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 13.74,
+     "unit": "Vdc/krpm",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_axial_load_C",
+     "value": 1400,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating C",
+     "src": 0
+    },
+    {
+     "key": "output_bearing_radial_load_Cr",
+     "value": 1900,
+     "unit": "N",
+     "basis": "printed kN, dynamic rating Cr",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_stall_Nm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_backdrive_Nm": 0,
+    "backlash_arcmin": 0,
+    "efficiency_pct": 0
+   },
+   "flags": [
+    "R-1214-1:observation_V1.0_PDF (Motor Line Resistance); store page says Motor Phase Resistance (separate record); never averaged",
+    "J_basis_unstated:'转动惯量 / Moment of Inertia Kg∙m²'; filed as J_rotor per catalog convention; 10x larger than the store's 'Inertia Kg.cm²' value",
+    "T_peak_is_maker_'Peak Torque*' at rated voltage, 10 rpm; T_stall separate"
+   ],
+   "notes": "MyActuator PRODUCT SPECIFICATION V1.0 (2026-08-08): '模组扭矩常数* Module Torque Constant* N∙m/A(rms) 2.97' and 'N∙m/A(peak) 2.1'; '电机线电阻 Motor Line Resistance Ω 0.18'; '电机线电感 Motor Line Inductance mH 0.33'; 'Pole Pairs 10'; '额定相电流 Rated Phase Current A(rms) 17.6 / A(peak) 24.89'; '转动惯量 Moment of Inertia Kg∙m² 0.001023'. Axial/radial loads printed in kN, stored in N."
+  },
+  {
+   "id": "cubemars_ak40_10_kv170",
+   "vendor": "CubeMars",
+   "name": "AK40-10 KV170",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak40-10-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.056,
+   "Kt_basis": "motor",
+   "R_ohm": 0.978,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 9.735e-06,
+   "I_rated_A": 2.7,
+   "I_peak_A": 7.3,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.056'; 'Phase to phase resistance (mΩ) 978.0'; 'Rotor Inertia (gcm²) 97.35' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak40_10_v3_0_kv170",
+   "vendor": "CubeMars",
+   "name": "AK40-10 V3.0 KV170",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak40-10-v3-0-kv170-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.056,
+   "Kt_basis": "motor",
+   "R_ohm": 0.978,
+   "R_basis": "phase",
+   "J_rotor_kgm2": 9.735e-06,
+   "I_rated_A": 2.7,
+   "I_peak_A": 7.3,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "label_conflict_across_cubemars_pages:V3-style pages print 'Phase Resistance' with the same value the older page for the same frame prints as 'Phase to phase resistance'",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Torque Constant N·m/A 0.056'; 'Phase Resistance mΩ 978.0'; 'Rotor Inertia g·cm² 97.35' = x1e-7 kg·m²; currents printed in 'A'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ake40_6_kv90",
+   "vendor": "CubeMars",
+   "name": "AKE40-6 KV90",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ake40-6-kv90-quasi-direct-drive-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.12,
+   "Kt_basis": "motor",
+   "R_ohm": 1.66,
+   "R_basis": "phase",
+   "J_rotor_kgm2": 1.8878e-05,
+   "I_rated_A": 2.5,
+   "I_peak_A": 8.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "label_conflict_across_cubemars_pages:V3-style pages print 'Phase Resistance' with the same value the older page for the same frame prints as 'Phase to phase resistance'",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Torque Constant N·m/A 0.12'; 'Phase Resistance mΩ 1660.0'; 'Rotor Inertia g·cm² 188.78' = x1e-7 kg·m²; currents printed in 'A'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak45_10_kv75",
+   "vendor": "CubeMars",
+   "name": "AK45-10 KV75",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/AK45-10-robotic-actuatuor.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.127,
+   "Kt_basis": "motor",
+   "R_ohm": 2.2,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.5733e-05,
+   "I_rated_A": 2.1,
+   "I_peak_A": 5.0,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.127'; 'Phase to phase resistance (mΩ) 2200.0'; 'Rotor Inertia (gcm²) 157.33' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak45_10_v3_0_kv75",
+   "vendor": "CubeMars",
+   "name": "AK45-10 V3.0 KV75",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.127,
+   "Kt_basis": "motor",
+   "R_ohm": 2.2,
+   "R_basis": "phase",
+   "J_rotor_kgm2": 1.5733e-05,
+   "I_rated_A": 1.9,
+   "I_peak_A": 5.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "label_conflict_across_cubemars_pages:V3-style pages print 'Phase Resistance' with the same value the older page for the same frame prints as 'Phase to phase resistance'",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Torque Constant N·m/A 0.127'; 'Phase Resistance mΩ 2200.0'; 'Rotor Inertia g·cm² 157.33' = x1e-7 kg·m²; currents printed in 'A'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ake50_8_kv110",
+   "vendor": "CubeMars",
+   "name": "AKE50-8 KV110",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ake50-8-kv110-quasi-direct-drive-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.104,
+   "Kt_basis": "motor",
+   "R_ohm": 0.792,
+   "R_basis": "phase",
+   "J_rotor_kgm2": 1.5381e-05,
+   "I_rated_A": 3.0,
+   "I_peak_A": 9.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "label_conflict_across_cubemars_pages:V3-style pages print 'Phase Resistance' with the same value the older page for the same frame prints as 'Phase to phase resistance'",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Torque Constant N·m/A 0.104'; 'Phase Resistance mΩ 792.0'; 'Rotor Inertia g·cm² 153.81' = x1e-7 kg·m²; currents printed in 'A'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak60_6_v3_0_kv80",
+   "vendor": "CubeMars",
+   "name": "AK60-6 V3.0 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.135,
+   "Kt_basis": "motor",
+   "R_ohm": 0.595,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.435e-05,
+   "I_rated_A": 3.8,
+   "I_peak_A": 10.3,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.135'; 'Phase to phase Resistance mΩ 595.0'; 'Rotor Inertia (gcm²) 243.5' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_aka60_6_kv80",
+   "vendor": "CubeMars",
+   "name": "AKA60-6 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/aka60-6-kv80-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.11937,
+   "Kt_basis": "motor",
+   "R_ohm": 0.595,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.3191e-05,
+   "I_rated_A": 4.0,
+   "I_peak_A": 11.2,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.1541,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt 0.11937'; 'Phase To Phase Resistance mΩ 595.0'; 'Inertia gcm² 331.91' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.1541'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak60_6_v1_1_kv140",
+   "vendor": "CubeMars",
+   "name": "AK60-6 V1.1 KV140",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.078,
+   "Kt_basis": "motor",
+   "R_ohm": 0.202,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.435e-05,
+   "I_rated_A": 6.5,
+   "I_peak_A": 22.7,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.17,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.078'; 'Phase to Phase resistance (mΩ) 202.0'; 'Inertia (gcm²) 243.5' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.17'; winding 'delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak80_6_kv100",
+   "vendor": "CubeMars",
+   "name": "AK80-6 KV100",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak80-6-kv100-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.105,
+   "Kt_basis": "motor",
+   "R_ohm": 0.17,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 6.07e-05,
+   "I_rated_A": 9.7,
+   "I_peak_A": 20.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.25,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.105'; 'Phase to Phase resistance (mΩ) 170.0'; 'Inertia (gcm²) 607.0' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.25'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ake60_8_kv80",
+   "vendor": "CubeMars",
+   "name": "AKE60-8 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ake60-8-kv80-quasi-direct-drive-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.13,
+   "Kt_basis": "motor",
+   "R_ohm": 0.577,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 6.4739e-05,
+   "I_rated_A": 4.8,
+   "I_peak_A": 12.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.15,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.13'; 'Phase to Phase resistance (mΩ) 577.0'; 'Inertia (gcm²) 647.39' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.15'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak80_9_v3_0_kv100",
+   "vendor": "CubeMars",
+   "name": "AK80-9 V3.0 KV100",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.095,
+   "Kt_basis": "motor",
+   "R_ohm": 0.16,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00011183238,
+   "I_rated_A": 12.0,
+   "I_peak_A": 28.0,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.095'; 'Phase to phase resistance (mΩ) 160.0'; 'Rotor Inertia (gcm²) 1118.3238' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak45_36_v3_0_kv80",
+   "vendor": "CubeMars",
+   "name": "AK45-36 V3.0 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.11,
+   "Kt_basis": "motor",
+   "R_ohm": 1.8,
+   "R_basis": "phase",
+   "J_rotor_kgm2": 1.819e-05,
+   "I_rated_A": 2.0,
+   "I_peak_A": 6.5,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "label_conflict_across_cubemars_pages:V3-style pages print 'Phase Resistance' with the same value the older page for the same frame prints as 'Phase to phase resistance'",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Torque Constant N·m/A 0.11'; 'Phase Resistance mΩ 1800.0'; 'Rotor Inertia g·cm² 181.9' = x1e-7 kg·m²; currents printed in 'A'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak45_36_kv80",
+   "vendor": "CubeMars",
+   "name": "AK45-36 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/AK45-36.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.11,
+   "Kt_basis": "motor",
+   "R_ohm": 1.8,
+   "R_basis": "unknown",
+   "J_rotor_kgm2": 1.819e-05,
+   "I_rated_A": 2.0,
+   "I_peak_A": 6.5,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.11'; 'Coil resistance (Ω) 1.8'; 'Rotor Inertia (gcm²) 181.9' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak70_10_kv100",
+   "vendor": "CubeMars",
+   "name": "AK70-10 KV100",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.123,
+   "Kt_basis": "motor",
+   "R_ohm": 0.272,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 7.534788e-05,
+   "I_rated_A": 7.2,
+   "I_peak_A": 23.2,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.24,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.123'; 'Phase to Phase resistance (mΩ) 272.0'; 'Inertia (gcm²) 753.4788' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.24'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak80_8_kv60",
+   "vendor": "CubeMars",
+   "name": "AK80-8 KV60",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak80-8-kv60-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.199,
+   "Kt_basis": "motor",
+   "R_ohm": 0.43,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00012326191,
+   "I_rated_A": 6.9,
+   "I_peak_A": 21.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.3,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.199'; 'Phase to Phase resistance (mΩ) 430.0'; 'Inertia (gcm²) 1232.6191' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.3'; winding 'Star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak70_9_v3_0_kv60",
+   "vendor": "CubeMars",
+   "name": "AK70-9 V3.0 KV60",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak70-9-v3-0-kv60-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.159,
+   "Kt_basis": "motor",
+   "R_ohm": 0.475,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.66307e-05,
+   "I_rated_A": 6.25,
+   "I_peak_A": 23.8,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(N·m/A) 0.159'; 'Phase to Phase Resistance (Ω) 0.475'; 'Rotor Inertia (gcm²) 866.307' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ake80_8_kv30",
+   "vendor": "CubeMars",
+   "name": "AKE80-8 KV30",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ake80-8-kv30-quasi-direct-drive-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.32,
+   "Kt_basis": "motor",
+   "R_ohm": 0.87,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000147175,
+   "I_rated_A": 4.8,
+   "I_peak_A": 12.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.34,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.32'; 'Phase to Phase resistance (mΩ) 870.0'; 'Inertia (gcm²) 1471.75' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.34'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak10_9_v2_0_kv60",
+   "vendor": "CubeMars",
+   "name": "AK10-9 V2.0 KV60",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak10-9-v2-0-kv60-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "R_ohm": 0.195,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0001002,
+   "I_rated_A": 10.6,
+   "I_peak_A": 29.8,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.45,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.198'; 'Phase to Phase resistance (mΩ) 195.0'; 'Inertia (gcm²) 1002.0' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.45'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak10_9_v3_0_kv60",
+   "vendor": "CubeMars",
+   "name": "AK10-9 V3.0 KV60",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak10-9-v3-0-kv60-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.16,
+   "Kt_basis": "motor",
+   "R_ohm": 0.248,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0001002,
+   "I_rated_A": 10.7,
+   "I_peak_A": 31.9,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.16'; 'Phase to phase resistance mΩ 248.0'; 'Rotor Inertia (gcm²) 1002.0' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_aka10_9_kv60",
+   "vendor": "CubeMars",
+   "name": "AKA10-9 KV60",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/aka10-9-kv60-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.16,
+   "Kt_basis": "motor",
+   "R_ohm": 0.248,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0001002,
+   "I_rated_A": 10.6,
+   "I_peak_A": 32.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.32,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt 0.16'; 'Phase To Phase Resistance mΩ 248.0'; 'Inertia gcm² 1002.0' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.32'; winding 'star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak60_39_v3_0_kv80",
+   "vendor": "CubeMars",
+   "name": "AK60-39 V3.0 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.12,
+   "Kt_basis": "motor",
+   "R_ohm": 0.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.05e-05,
+   "I_rated_A": 4.5,
+   "I_peak_A": 17.0,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(Nm/A) 0.12'; 'Phase to phase resistance (mΩ) 600.0'; 'Rotor Inertia (gcm²) 305.0' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Star'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_akh70_16_v1_0_kv41",
+   "vendor": "CubeMars",
+   "name": "AKH70-16 V1.0 KV41",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/akh70-16-v-1-0-kv41-hollow-shaft-planetary-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.23,
+   "Kt_basis": "motor",
+   "R_ohm": 0.56,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000117,
+   "I_rated_A": 6.5,
+   "I_peak_A": 19.5,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(N·m/A) 0.23'; 'Phase to Phase Resistance (Ω) 0.56'; 'Rotor Inertia (gcm²) 1170.0' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ak80_64_kv80",
+   "vendor": "CubeMars",
+   "name": "AK80-64 KV80",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.136,
+   "Kt_basis": "motor",
+   "R_ohm": 0.22,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 5.645e-05,
+   "I_rated_A": 7.0,
+   "I_peak_A": 19.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.29,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.136'; 'Phase to Phase resistance (mΩ) 220.0'; 'Inertia (gcm²) 564.5' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.29'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_ake90_8_kv35",
+   "vendor": "CubeMars",
+   "name": "AKE90-8 KV35",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ake90-8-kv35-quasi-direct-drive-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.272,
+   "Kt_basis": "motor",
+   "R_ohm": 0.164,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000337708,
+   "I_rated_A": 21.0,
+   "I_peak_A": 72.0,
+   "I_basis": "dc",
+   "specs_extra": [
+    {
+     "key": "Km_motor_published",
+     "value": 0.67372,
+     "unit": "Nm/√W",
+     "basis": "maker-published motor constant, as printed (basis of R and current unstated)",
+     "src": 0
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_typo_on_page:resistance printed '(MΩ) 164', read as mΩ",
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "J_basis_unstated:page prints 'Inertia (gcm²)' without saying rotor; filed as J_rotor",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: 'Kt (Nm/A) 0.272'; 'Phase to Phase resistance (MΩ) 164.0'; 'Inertia (gcm²) 3377.08' = x1e-7 kg·m²; currents printed in 'ADC'; 'Km (Nm/√W) 0.67372'; winding 'delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "cubemars_akh70_48_v1_0_kv41",
+   "vendor": "CubeMars",
+   "name": "AKH70-48 V1.0 KV41",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/akh70-48-v-1-0-kv41-hollow-shaft-planetary-actuator.html",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202605/ak-series-driver-manual-v1-0-18-for-ak-2-0-robotic-actuator.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.23,
+   "Kt_basis": "motor",
+   "R_ohm": 0.56,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000117,
+   "I_rated_A": 6.0,
+   "I_peak_A": 18.0,
+   "I_basis": "dc",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "J_rotor_kgm2": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "unit_converted:J_gcm2_to_kgm2 (x1e-7)",
+    "I_basis:page prints phase-current ratings as 'ADC'; rms vs peak not stated",
+    "Kt_current_basis_unstated:manual defines Torque = Iq × KT (dq-frame Iq); A rms vs A peak not stated"
+   ],
+   "notes": "cubemars.com product page: '(N·m/A) 0.23'; 'Phase to Phase Resistance (Ω) 0.56'; 'Rotor Inertia (gcm²) 1170.0' = x1e-7 kg·m²; currents printed in 'ADC'; winding 'Delta'. AK Series Module Driver Manual V1.0.18 §5.1: 'Current Loop Mode: Sets a specified Iq current for the motor. Since the output torque is Torque = Iq × KT, this mode can be used as a torque control loop.' (AKA manual V3.0.0 says the same: 'motor output torque = iq*KT ... KT data can be referenced on the official website'). Neither manual says whether Iq/KT are per A rms or per A peak, so Km stays withheld unless the builder accepts the published Km."
+  },
+  {
+   "id": "mab_robotics_ma_p_80_ip66_9_1",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.058,
+   "pole_pairs": 21,
+   "I_rated_A": 12.0,
+   "I_peak_A": 20.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_80.cfg: 'torque constant = 0.091', 'resistance = 0.08', 'inductance = 5.8e-05' (H), 'pole pairs = 21', 'rated current = 12.0', 'max current = 20.0', 'rated torque = 9.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_80_ip66_9_1_48_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1 48 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.058,
+   "pole_pairs": 21,
+   "I_rated_A": 12.0,
+   "I_peak_A": 20.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_80.cfg: 'torque constant = 0.091', 'resistance = 0.08', 'inductance = 5.8e-05' (H), 'pole pairs = 21', 'rated current = 12.0', 'max current = 20.0', 'rated torque = 9.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_80_ip66_9_1_60_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-80-IP66 9:1 60 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_80.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.091,
+   "Kt_basis": "motor",
+   "R_ohm": 0.08,
+   "R_basis": "phase",
+   "L_mH": 0.058,
+   "pole_pairs": 21,
+   "I_rated_A": 12.0,
+   "I_peak_A": 20.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_80.cfg: 'torque constant = 0.091', 'resistance = 0.08', 'inductance = 5.8e-05' (H), 'pole pairs = 21', 'rated current = 12.0', 'max current = 20.0', 'rated torque = 9.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_45_36",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-45-36",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-45-35.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.11,
+   "Kt_basis": "motor",
+   "R_ohm": 0.9,
+   "R_basis": "phase",
+   "L_mH": 0.55,
+   "pole_pairs": 14,
+   "I_rated_A": 2.0,
+   "I_peak_A": 15.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P-45-35.cfg: 'torque constant = 0.11', 'resistance = 0.9', 'inductance = 0.00055' (H), 'pole pairs = 14', 'rated current = 2.0', 'max current = 15.0', 'rated torque = 8.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_v2_0_kv100_9_1",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 v2.0 KV100 9:1",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "L_mH": 0.03,
+   "pole_pairs": 21,
+   "I_rated_A": 16.2,
+   "I_peak_A": 22.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV100.cfg: 'torque constant = 0.114', 'resistance = 0.03275', 'inductance = 3e-05' (H), 'pole pairs = 21', 'rated current = 16.2', 'max current = 22.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_48_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 100 rpm per V 48 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "L_mH": 0.03,
+   "pole_pairs": 21,
+   "I_rated_A": 16.2,
+   "I_peak_A": 22.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV100.cfg: 'torque constant = 0.114', 'resistance = 0.03275', 'inductance = 3e-05' (H), 'pole pairs = 21', 'rated current = 16.2', 'max current = 22.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_60_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 100 rpm per V 60 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.114,
+   "Kt_basis": "motor",
+   "R_ohm": 0.03275,
+   "R_basis": "phase",
+   "L_mH": 0.03,
+   "pole_pairs": 21,
+   "I_rated_A": 16.2,
+   "I_peak_A": 22.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV100.cfg: 'torque constant = 0.114', 'resistance = 0.03275', 'inductance = 3e-05' (H), 'pole pairs = 21', 'rated current = 16.2', 'max current = 22.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_v2_0_kv60_9_1",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 v2.0 KV60 9:1",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "L_mH": 0.0905,
+   "pole_pairs": 21,
+   "I_rated_A": 10.6,
+   "I_peak_A": 28.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV60.cfg: 'torque constant = 0.198', 'resistance = 0.0975', 'inductance = 9.05e-05' (H), 'pole pairs = 21', 'rated current = 10.6', 'max current = 28.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_48_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 60 rpm per V 48 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "L_mH": 0.0905,
+   "pole_pairs": 21,
+   "I_rated_A": 10.6,
+   "I_peak_A": 28.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV60.cfg: 'torque constant = 0.198', 'resistance = 0.0975', 'inductance = 9.05e-05' (H), 'pole pairs = 21', 'rated current = 10.6', 'max current = 28.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_60_v_limit",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-100-IP66 revision 2.0 winding 60 rpm per V 60 V limit",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P_100_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.198,
+   "Kt_basis": "motor",
+   "R_ohm": 0.0975,
+   "R_basis": "phase",
+   "L_mH": 0.0905,
+   "pole_pairs": 21,
+   "I_rated_A": 10.6,
+   "I_peak_A": 28.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P_100_KV60.cfg: 'torque constant = 0.198', 'resistance = 0.0975', 'inductance = 9.05e-05' (H), 'pole pairs = 21', 'rated current = 10.6', 'max current = 28.0', 'rated torque = 18.0'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "mab_robotics_ma_p_110_ip66",
+   "vendor": "MAB Robotics",
+   "name": "MA-p-110-IP66",
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-P-110.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/TEMPLATE.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/config_calibration.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_motor_NmA": 0.272,
+   "Kt_basis": "motor",
+   "R_ohm": 0.1914983,
+   "R_basis": "phase",
+   "L_mH": 0.2228233,
+   "pole_pairs": 21,
+   "I_rated_A": 21.0,
+   "I_peak_A": 72.0,
+   "I_basis": "unknown",
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "Kt_current_basis_unstated:MAB docs say only 'motor torque constant in Nm/A'; rms vs peak not stated",
+    "R_basis_confirmed_phase:TEMPLATE.cfg 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets'",
+    "secondary_source:maker GitHub config (mabrobotics/motor_configs, read via raw.githubusercontent.com)",
+    "J_not_published"
+   ],
+   "notes": "MAB motor config MAB/MA-P-110.cfg: 'torque constant = 0.272', 'resistance = 0.1914983', 'inductance = 0.000222823' (H), 'pole pairs = 21', 'rated current = 21.0', 'max current = 72.0', 'rated torque = 45.7'. TEMPLATE.cfg defines resistance as 'Phase resistance [ohm], per phase (star equivalent), half of the phase-to-phase value in datasheets' and inductance likewise; 'max current' = 'Maximum phase current [A]'. MD docs (config & calibration) give 'torque constant ... motor torque constant in Nm/A' and the CANopen page says writing KV 'recomputes the torque constant from it, as 60 divided by 2 pi times KV'. No A rms / A peak statement found; no rotor inertia published."
+  },
+  {
+   "id": "motorevo_pa43_10_25",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA43-10-25",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa43-10-25-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 4.71,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 2.09,
+   "R_basis": "phase",
+   "L_mH": 1.1,
+   "pole_pairs": 14.0,
+   "I_rated_A": 1.46,
+   "I_peak_A": 3.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 6.0,
+   "T_peak_Nm": 18.0,
+   "speed_rated_rpm": 100.0,
+   "speed_max_rpm": 140.0,
+   "ratio": 25.0,
+   "backlash_arcmin": 6.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_1_of_2_unlabelled ('Parameter | Value | Value'); column 1 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA43-10-25 spec table: 'Torque Constant | 4.71 Nm/A'; 'Rated Current | 1.46 A(rms)'; 'Peak Current | 3 A(rms)'; 'Phase Resistance | 2.09 Ω'; 'Phase Inductance | 1.1 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 4.11, T_peak/I_peak = 6.00 N·m/A vs printed Kt 4.71."
+  },
+  {
+   "id": "motorevo_motorevo_pa43_10_5_5_1_column",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA43-10-5 (5:1 column)",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa43-10-25-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 0.94,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 2.09,
+   "R_basis": "phase",
+   "L_mH": 1.1,
+   "pole_pairs": 14.0,
+   "I_rated_A": 1.46,
+   "I_peak_A": 3.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 1.2,
+   "T_peak_Nm": 3.6,
+   "speed_rated_rpm": 500.0,
+   "speed_max_rpm": 700.0,
+   "ratio": 5.0,
+   "backlash_arcmin": 6.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_2_of_2_unlabelled ('Parameter | Value | Value'); column 2 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA43-10-25 spec table: 'Torque Constant | 0.94 Nm/A'; 'Rated Current | 1.46 A(rms)'; 'Peak Current | 3 A(rms)'; 'Phase Resistance | 2.09 Ω'; 'Phase Inductance | 1.1 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 0.82, T_peak/I_peak = 1.20 N·m/A vs printed Kt 0.94."
+  },
+  {
+   "id": "motorevo_pa43_10_40",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA43-10-40",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa43-10-40-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 7.4,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 2.09,
+   "R_basis": "phase",
+   "L_mH": 1.1,
+   "pole_pairs": 14.0,
+   "I_rated_A": 1.3,
+   "I_peak_A": 4.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 10.0,
+   "T_peak_Nm": 30.0,
+   "speed_rated_rpm": 31.0,
+   "speed_max_rpm": 88.0,
+   "Kv_rpm_per_V": 73.0,
+   "ratio": 40.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA43-10-40 spec table: 'Torque Constant | 7.4 Nm/A'; 'Rated Current | 1.3 A(rms)'; 'Peak Current | 4.0 A(rms)'; 'Phase Resistance | 2.09 Ω'; 'Phase Inductance | 1.1 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 7.69, T_peak/I_peak = 7.50 N·m/A vs printed Kt 7.4."
+  },
+  {
+   "id": "motorevo_pa60_13_36",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA60-13-36",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa60-13-36-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.29,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.62,
+   "R_basis": "phase",
+   "L_mH": 0.46,
+   "pole_pairs": 7.0,
+   "I_rated_A": 7.0,
+   "I_peak_A": 20.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 16.0,
+   "T_peak_Nm": 50.0,
+   "speed_rated_rpm": 50.0,
+   "speed_max_rpm": 67.0,
+   "Kv_rpm_per_V": 50.0,
+   "ratio": 36.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA60-13-36 spec table: 'Torque Constant | 2.29 Nm/A'; 'Rated Current | 7 A(rms)'; 'Peak Current | 20 A(rms)'; 'Phase Resistance | 0.62 Ω'; 'Phase Inductance | 0.46 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 2.29, T_peak/I_peak = 2.50 N·m/A vs printed Kt 2.29."
+  },
+  {
+   "id": "motorevo_pa43_15_36",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA43-15-36",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa43-15-36-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.93,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.9,
+   "R_basis": "phase",
+   "L_mH": 0.41,
+   "pole_pairs": 14.0,
+   "I_rated_A": 7.0,
+   "I_peak_A": 25.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 20.0,
+   "T_peak_Nm": 70.0,
+   "speed_rated_rpm": 80.0,
+   "speed_max_rpm": 117.0,
+   "Kv_rpm_per_V": 87.0,
+   "ratio": 36.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA43-15-36 spec table: 'Torque Constant | 2.93 Nm/A'; 'Rated Current | 7 A(rms)'; 'Peak Current | 25 A(rms)'; 'Phase Resistance | 0.9 Ω'; 'Phase Inductance | 0.41 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 2.86, T_peak/I_peak = 2.80 N·m/A vs printed Kt 2.93."
+  },
+  {
+   "id": "motorevo_pa60_10_39",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA60-10-39",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa60-10-39-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 3.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.7,
+   "R_basis": "phase",
+   "L_mH": 0.64,
+   "pole_pairs": 14.0,
+   "I_rated_A": 7.5,
+   "I_peak_A": 25.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 25.0,
+   "T_peak_Nm": 76.0,
+   "speed_rated_rpm": 80.0,
+   "speed_max_rpm": 100.0,
+   "Kv_rpm_per_V": 81.0,
+   "ratio": 39.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA60-10-39 spec table: 'Torque Constant | 3.3 Nm/A'; 'Rated Current | 7.5 A(rms)'; 'Peak Current | 25 A(rms)'; 'Phase Resistance | 0.7 Ω'; 'Phase Inductance | 0.64 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 3.33, T_peak/I_peak = 3.04 N·m/A vs printed Kt 3.3."
+  },
+  {
+   "id": "motorevo_pa72_10_36",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA72-10-36",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa72-10-36-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 5.0,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.87,
+   "R_basis": "phase",
+   "L_mH": 0.63,
+   "pole_pairs": 21.0,
+   "I_rated_A": 7.0,
+   "I_peak_A": 17.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 27.0,
+   "T_peak_Nm": 82.0,
+   "speed_rated_rpm": 30.0,
+   "speed_max_rpm": 64.0,
+   "Kv_rpm_per_V": 50.0,
+   "ratio": 36.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_1_of_2_unlabelled ('Parameter | Value | Value'); column 1 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA72-10-36 spec table: 'Torque Constant | 5 Nm/A'; 'Rated Current | 7 A(rms)'; 'Peak Current | 17 A(rms)'; 'Phase Resistance | 0.87 Ω'; 'Phase Inductance | 0.63 mH'; 'Winding Connection | Star'; 'Moment of Inertia | - g.cm²'. Consistency: T_rated/I_rated = 3.86, T_peak/I_peak = 4.82 N·m/A vs printed Kt 5.0."
+  },
+  {
+   "id": "motorevo_motorevo_pa72_10_36_high_speed_winding",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA72-10-36 high-speed winding",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa72-10-36-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.03,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.17,
+   "R_basis": "phase",
+   "L_mH": 0.085,
+   "pole_pairs": 21.0,
+   "I_rated_A": 12.0,
+   "I_peak_A": 30.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 18.0,
+   "T_peak_Nm": 60.0,
+   "speed_rated_rpm": 70.0,
+   "speed_max_rpm": 133.0,
+   "Kv_rpm_per_V": 100.0,
+   "ratio": 36.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_2_of_2_unlabelled ('Parameter | Value | Value'); column 2 winding 'Delta'",
+    "matched_high_speed_row_by:Delta winding column with higher speed constant; store variant selector offers only Star",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA72-10-36 spec table: 'Torque Constant | 2.03 Nm/A'; 'Rated Current | 12 A(rms)'; 'Peak Current | 30 A(rms)'; 'Phase Resistance | 0.17 Ω'; 'Phase Inductance | 0.085 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | - g.cm²'. Consistency: T_rated/I_rated = 1.50, T_peak/I_peak = 2.00 N·m/A vs printed Kt 2.03."
+  },
+  {
+   "id": "motorevo_pa81_12_18_33",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA81-12-18.33",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa81-12-18-33-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.785,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.282,
+   "R_basis": "phase",
+   "L_mH": 0.217,
+   "pole_pairs": 14.0,
+   "I_rated_A": 16.0,
+   "I_peak_A": 57.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 30.0,
+   "T_peak_Nm": 90.0,
+   "speed_rated_rpm": 150.0,
+   "speed_max_rpm": 190.0,
+   "Kv_rpm_per_V": 71.0,
+   "ratio": 18.33,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA81-12-18-33 spec table: 'Torque Constant | 1.785 Nm/A'; 'Rated Current | 16 A(rms)'; 'Peak Current | 57 A(rms)'; 'Phase Resistance | 0.282 Ω'; 'Phase Inductance | 0.217 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 1.88, T_peak/I_peak = 1.58 N·m/A vs printed Kt 1.785."
+  },
+  {
+   "id": "motorevo_pa85_17_18",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA85-17-18",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa85-17-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 3.06,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.28,
+   "R_basis": "phase",
+   "L_mH": 0.27,
+   "pole_pairs": 14.0,
+   "I_rated_A": 11.0,
+   "I_peak_A": 42.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 33.0,
+   "T_peak_Nm": 110.0,
+   "speed_rated_rpm": 100.0,
+   "speed_max_rpm": 160.0,
+   "Kv_rpm_per_V": 60.0,
+   "ratio": 18.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA85-17-18 spec table: 'Torque Constant | 3.06 Nm/A'; 'Rated Current | 11 A(rms)'; 'Peak Current | 42 A(rms)'; 'Phase Resistance | 0.28 Ω'; 'Phase Inductance | 0.27 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 3.00, T_peak/I_peak = 2.62 N·m/A vs printed Kt 3.06."
+  },
+  {
+   "id": "motorevo_pa100_20_10",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA100-20-10",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa100-20-10-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.86,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.208,
+   "R_basis": "phase",
+   "L_mH": 0.34,
+   "pole_pairs": 21.0,
+   "I_rated_A": 22.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 40.0,
+   "T_peak_Nm": 170.0,
+   "speed_rated_rpm": 120.0,
+   "speed_max_rpm": 192.0,
+   "Kv_rpm_per_V": 40.0,
+   "ratio": 10.0,
+   "backlash_arcmin": 6.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_1_of_2_unlabelled ('Parameter | Value | Value'); column 1 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA100-20-10 spec table: 'Torque Constant | 1.86 Nm/A'; 'Rated Current | 22 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.208 Ω'; 'Phase Inductance | 0.34 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 1.82, T_peak/I_peak = 1.70 N·m/A vs printed Kt 1.86."
+  },
+  {
+   "id": "motorevo_motorevo_pa100_20_10_high_speed_winding",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA100-20-10 high-speed winding",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa100-20-10-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.11,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.07,
+   "R_basis": "phase",
+   "L_mH": 0.06,
+   "pole_pairs": 21.0,
+   "I_rated_A": 20.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 23.0,
+   "T_peak_Nm": 100.0,
+   "speed_rated_rpm": 150.0,
+   "speed_max_rpm": 280.0,
+   "Kv_rpm_per_V": 60.0,
+   "ratio": 10.0,
+   "backlash_arcmin": 6.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_2_of_2_unlabelled ('Parameter | Value | Value'); column 2 winding 'Delta'",
+    "matched_high_speed_row_by:Delta winding column with higher speed constant; store variant selector offers only Star",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA100-20-10 spec table: 'Torque Constant | 1.11 Nm/A'; 'Rated Current | 20 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.07 Ω'; 'Phase Inductance | 0.06 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 1.15, T_peak/I_peak = 1.00 N·m/A vs printed Kt 1.11."
+  },
+  {
+   "id": "motorevo_motorevo_pa100_20_18",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA100-20-18",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa100-20-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 3.3,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.208,
+   "R_basis": "phase",
+   "L_mH": 0.34,
+   "pole_pairs": 21.0,
+   "I_rated_A": 17.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 60.0,
+   "T_peak_Nm": 300.0,
+   "speed_rated_rpm": 60.0,
+   "speed_max_rpm": 106.0,
+   "Kv_rpm_per_V": 40.0,
+   "ratio": 18.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_1_of_2_unlabelled ('Parameter | Value | Value'); column 1 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA100-20-18 spec table: 'Torque Constant | 3.3 Nm/A'; 'Rated Current | 17 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.208 Ω'; 'Phase Inductance | 0.34 mH'; 'Winding Connection | Star'; 'Moment of Inertia | - g.cm²'. Consistency: T_rated/I_rated = 3.53, T_peak/I_peak = 3.00 N·m/A vs printed Kt 3.3."
+  },
+  {
+   "id": "motorevo_motorevo_pa100_20_18_high_speed_winding",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA100-20-18 high-speed winding",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa100-20-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.0,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.07,
+   "R_basis": "phase",
+   "L_mH": 0.06,
+   "pole_pairs": 21.0,
+   "I_rated_A": 20.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 41.0,
+   "T_peak_Nm": 180.0,
+   "speed_rated_rpm": 80.0,
+   "speed_max_rpm": 156.0,
+   "Kv_rpm_per_V": 60.0,
+   "ratio": 18.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_2_of_2_unlabelled ('Parameter | Value | Value'); column 2 winding 'Delta'",
+    "matched_high_speed_row_by:Delta winding column with higher speed constant; store variant selector offers only Star",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA100-20-18 spec table: 'Torque Constant | 2.0 Nm/A'; 'Rated Current | 20 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.07 Ω'; 'Phase Inductance | 0.06 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | - g.cm²'. Consistency: T_rated/I_rated = 2.05, T_peak/I_peak = 1.80 N·m/A vs printed Kt 2.0."
+  },
+  {
+   "id": "motorevo_motorevo_pa60_10_16_zhk",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA60-10-16-ZHK",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa60-10-16-zhk-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 1.96,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 1.7,
+   "R_basis": "phase",
+   "L_mH": 2.01,
+   "pole_pairs": 7.0,
+   "I_rated_A": 5.0,
+   "I_peak_A": 13.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 10.0,
+   "T_peak_Nm": 25.0,
+   "speed_rated_rpm": 130.0,
+   "speed_max_rpm": 174.0,
+   "Kv_rpm_per_V": 58.0,
+   "ratio": 16.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA60-10-16-ZHK spec table: 'Torque Constant | 1.96 Nm/A'; 'Rated Current | 5 A(rms)'; 'Peak Current | 13 A(rms)'; 'Phase Resistance | 1.7 Ω'; 'Phase Inductance | 2.01 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 2.00, T_peak/I_peak = 1.92 N·m/A vs printed Kt 1.96."
+  },
+  {
+   "id": "motorevo_motorevo_pa76_15_25_zhk",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA76-15-25-ZHK",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa76-15-25-zhk-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 3.9,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 1.26,
+   "R_basis": "phase",
+   "L_mH": 1.52,
+   "pole_pairs": 10.0,
+   "I_rated_A": 8.0,
+   "I_peak_A": 25.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 30.0,
+   "T_peak_Nm": 90.0,
+   "speed_rated_rpm": 50.0,
+   "speed_max_rpm": 88.0,
+   "Kv_rpm_per_V": 45.0,
+   "ratio": 25.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA76-15-25-ZHK spec table: 'Torque Constant | 3.9 Nm/A'; 'Rated Current | 8 A(rms)'; 'Peak Current | 25 A(rms)'; 'Phase Resistance | 1.26 Ω'; 'Phase Inductance | 1.52 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 3.75, T_peak/I_peak = 3.60 N·m/A vs printed Kt 3.9."
+  },
+  {
+   "id": "motorevo_motorevo_pa105_27_18",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA105-27-18",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa105-27-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 4.17,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.21,
+   "R_basis": "phase",
+   "L_mH": 0.477,
+   "pole_pairs": 14.0,
+   "I_rated_A": 20.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 80.0,
+   "T_peak_Nm": 400.0,
+   "speed_rated_rpm": 50.0,
+   "speed_max_rpm": 80.0,
+   "Kv_rpm_per_V": 27.0,
+   "ratio": 18.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_1_of_2_unlabelled ('Parameter | Value | Value'); column 1 winding 'Star'",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA105-27-18 spec table: 'Torque Constant | 4.17 Nm/A'; 'Rated Current | 20 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.21 Ω'; 'Phase Inductance | 0.477 mH'; 'Winding Connection | Star'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 4.00, T_peak/I_peak = 4.00 N·m/A vs printed Kt 4.17."
+  },
+  {
+   "id": "motorevo_motorevo_pa105_27_18_high_speed_winding",
+   "vendor": "Motorevo",
+   "name": "Motorevo PA105-27-18 high-speed winding",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motorevo-pa105-27-18-motor",
+     "kind": "store",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/Motorevo_CANFD_CAN_Protocol_Module_User_Manual.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "Kt_out_NmA": 2.72,
+   "Kt_basis": "out_unknown_current_basis",
+   "R_ohm": 0.16,
+   "R_basis": "phase",
+   "L_mH": 0.165,
+   "pole_pairs": 14.0,
+   "I_rated_A": 20.0,
+   "I_peak_A": 100.0,
+   "I_basis": "rms",
+   "T_rated_Nm": 54.0,
+   "T_peak_Nm": 250.0,
+   "speed_rated_rpm": 90.0,
+   "speed_max_rpm": 133.0,
+   "Kv_rpm_per_V": 50.0,
+   "ratio": 18.0,
+   "backlash_arcmin": 10.0,
+   "J_out_kgm2": null,
+   "J_rotor_kgm2": null,
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kv_rpm_per_V": 0,
+    "ratio": 0,
+    "backlash_arcmin": 0
+   },
+   "flags": [
+    "Kt_current_basis_from_sheet_current_rows:A(rms) (distributor table prints 'Torque Constant Nm/A' and currents as 'A(rms)')",
+    "secondary_source:aifitlab distributor spec table (maker sheet not reachable)",
+    "J_not_published:table prints 'Moment of Inertia -'",
+    "peak_duration_>3s_as_printed",
+    "Kt_side_output:Motorevo CAN-FD protocol manual defines Torque Constant as 'the magnitude of torque generated on the output shaft by a current of 1 ampere ... determined jointly by the motor and the reducer'",
+    "table_column_2_of_2_unlabelled ('Parameter | Value | Value'); column 2 winding 'Delta'",
+    "matched_high_speed_row_by:Delta winding column with higher speed constant; store variant selector offers only Star",
+    "Kt_basis_withheld_by_review:the Kt cell itself does not say A rms or A peak; adjacent current rows are not a basis (manual_hunt rule 4)"
+   ],
+   "notes": "aifitlab Motorevo PA105-27-18 spec table: 'Torque Constant | 2.72 Nm/A'; 'Rated Current | 20 A(rms)'; 'Peak Current | 100 A(rms)'; 'Phase Resistance | 0.16 Ω'; 'Phase Inductance | 0.165 mH'; 'Winding Connection | Delta'; 'Moment of Inertia | -'. Consistency: T_rated/I_rated = 2.70, T_peak/I_peak = 2.50 N·m/A vs printed Kt 2.72."
+  }
+ ]
+}

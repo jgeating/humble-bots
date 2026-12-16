@@ -1,0 +1,197 @@
+{
+ "drop": "claude_n_west-forums_20261216",
+ "author": "claude-subagent",
+ "date": "2026-12-16",
+ "searched": [
+  "WebSearch: hackaday.com robot actuator Nov/Dec 2026 planetary cycloidal BLDC bought",
+  "WebSearch: discourse.openrobotics.org actuator joint motor robstride damiao driver ROS 2 2026",
+  "WebSearch: youtube actuator test measured torque cheap aliexpress 2026 Skyentific / Aaed Musa / James Bruton",
+  "WebSearch: news.ycombinator.com robot actuator bought robstride/damiao/steadywin/myactuator price",
+  "WebSearch: medium/substack review bought joint actuator measured backlash torque constant",
+  "WebSearch: chiefdelphi.com integrated actuator brushless gearbox humanoid offseason",
+  "WebSearch: endless-sphere.com robot actuator planetary/cycloidal for sale thread",
+  "WebSearch: rcgroups.com robot joint actuator brushless planetary integrated driver CAN review",
+  "WebSearch: measured phase resistance CyberGear / DM-J4310 / GIM6010-8 / RobStride 02 forum",
+  "WebSearch: actuator backlash measured arcmin RobStride/DAMIAO/CubeMars/MyActuator user test blog",
+  "WebSearch (extended): new robot joint actuator launched preorder price N*m hobbyist humanoid Nov-Dec 2026",
+  "WebSearch: Kinco iFMH74 planetary 74 mm 17.2 / 60 N*m weight ratio price",
+  "WebSearch: Petoi P1S/P1L/P2K servo specs; petoi.com products.json",
+  "WebSearch: forum.linuxcnc.org robot arm joint module harmonic EtherCAT bought",
+  "WebSearch: eevblog / electronics.stackexchange teardown RobStride / CyberGear / DM-J4310 winding",
+  "WebFetch: ycombinator.com/launches hlabs (A1/A1m: no numbers)",
+  "WebFetch: hackaday.com/tag/actuator (2024-2026 articles: DIY only)",
+  "WebFetch: gephr.com (G1-G3 re-read: nothing new), kineticrobotic.com/docs (Myo-20)",
+  "WebFetch: berkeley-humanoid-lite.gitbook.io motor-characterization (already in registry)",
+  "actuatorlist.com (new community catalog, data 2026-12-15): llms.txt + REST /api/v1/actuators (87 entries) + /api/v1/robots (32 robots, Asimov 1 joint list) fully diffed against registry",
+  "WebFetch: akizukidenshi.com Feetech STS3215 spec PDF (lead from actuatorlist)",
+  "WebFetch: jeffliulab.github.io ai-notes actuator / teardown pages (404)"
+ ],
+ "blocked": [
+  "https://jeffliulab.github.io/ai-notes/en/Robot_Engineering/11_Integration/%E5%85%B8%E5%9E%8B%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8B%86%E8%A7%A3/: HTTP 404 (dead link, not a refusal)",
+  "reddit.com, hackaday.io, discourse.odriverobotics.com, mjbots.com, community.simplefoc.com, groups.google.com, github.com, openelab.io, kincorobotics.com, simplexitypd.com, docs.google.com: on SEARCHED.md blocked list, not touched tonight"
+ ],
+ "leads": [
+  {
+   "name": "actuatorlist.com community catalog (REST API, MCP, price history per actuator)",
+   "url": "https://actuatorlist.com/api/v1/actuators?limit=100",
+   "why_not_ingested": "Fully diffed: all entries already in registry. Fields it holds that registry rows lack are cited to blocked hosts (github.com dmBots DM-J4310-2EC manual: 306 g, 3 N*m rated, 7.5 A peak; spinea.com DS110 backlash 1 arcmin; harmonicdrive.net FHA-14C-100 rated 6.8 N*m / zero backlash; robotis XH540-W270 4.9 A): not copied from the aggregator. Re-diff on later nights (data dated 2026-12-15); /api/v1/prices/{id} gives dated price history."
+  },
+  {
+   "name": "Kinco iFMH74 planetary joint actuator full spec (ratio, mass, length, Kt, R)",
+   "url": "https://kincorobotics.com/product/ifmh74-mm-robot-joint-actuator-with-planetary-gearbox-for-arms-waists-shoulders/",
+   "why_not_ingested": "Filed summary_only from the search title; host on blocked list. Needs a session where kincorobotics.com is readable."
+  },
+  {
+   "name": "Petoi Bittle/Nybble servos (Lite feedback 10-pack USD 107.99; Alloy servos in arm kit)",
+   "url": "https://www.petoi.com/products.json?limit=250",
+   "why_not_ingested": "Store JSON publishes no torque, speed, voltage or mass; sold as 10-packs; dead end until Petoi publishes specs."
+  },
+  {
+   "name": "physicalailab.io RobStride 02 'USD 699' and ui44.com humanoid actuator guide",
+   "url": "https://physicalailab.io/en/robstride-02-price-specs-qdd-actuator-lineup/",
+   "why_not_ingested": "Secondary blogs; RobStride 02 already priced from official routes; snippet price far above store prices, not a cheaper route."
+  },
+  {
+   "name": "HLabs A1/A1m YC launch",
+   "url": "https://www.ycombinator.com/launches/PfX-hlabs-us-made-robot-actuators-and-electronics",
+   "why_not_ingested": "CLOSED: no numbers on the launch page; registry rows A1045/A1095 already carry store-API data."
+  },
+  {
+   "name": "Gephr Labs G1-G3 re-read",
+   "url": "https://gephr.com/",
+   "why_not_ingested": "CLOSED: page unchanged, every number already on the rows (dimensions unlabeled)."
+  },
+  {
+   "name": "Kinco iFMH74 (74 mm planetary joint actuator)",
+   "url": "https://kincorobotics.com/product/ifmh74-mm-robot-joint-actuator-with-planetary-gearbox-for-arms-waists-shoulders/",
+   "why_not_ingested": "withdrawn by the reviewer: the numbers came from a search snippet of kincorobotics.com, a host on the blocked list; blocked hosts are not read another way. Needs a readable non-blocked source."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "west-forums",
+   "queries": [
+    "WebSearch: hackaday.com robot actuator Nov/Dec 2026 planetary cycloidal BLDC bought",
+    "WebSearch: discourse.openrobotics.org actuator joint motor robstride damiao driver ROS 2 2026",
+    "WebSearch: youtube actuator test measured torque cheap aliexpress 2026 Skyentific / Aaed Musa / James Bruton",
+    "WebSearch: news.ycombinator.com robot actuator bought robstride/damiao/steadywin/myactuator price",
+    "WebSearch: medium/substack review bought joint actuator measured backlash torque constant",
+    "WebSearch: chiefdelphi.com integrated actuator brushless gearbox humanoid offseason",
+    "WebSearch: endless-sphere.com robot actuator planetary/cycloidal for sale thread",
+    "WebSearch: rcgroups.com robot joint actuator brushless planetary integrated driver CAN review",
+    "WebSearch: measured phase resistance CyberGear / DM-J4310 / GIM6010-8 / RobStride 02 forum",
+    "WebSearch: actuator backlash measured arcmin RobStride/DAMIAO/CubeMars/MyActuator user test blog",
+    "WebSearch (extended): new robot joint actuator launched preorder price N*m hobbyist humanoid Nov-Dec 2026",
+    "WebSearch: Kinco iFMH74 planetary 74 mm 17.2 / 60 N*m weight ratio price",
+    "WebSearch: Petoi P1S/P1L/P2K servo specs; petoi.com products.json",
+    "WebSearch: forum.linuxcnc.org robot arm joint module harmonic EtherCAT bought",
+    "WebSearch: eevblog / electronics.stackexchange teardown RobStride / CyberGear / DM-J4310 winding",
+    "WebFetch: ycombinator.com/launches hlabs (A1/A1m: no numbers)",
+    "WebFetch: hackaday.com/tag/actuator (2024-2026 articles: DIY only)",
+    "WebFetch: gephr.com (G1-G3 re-read: nothing new), kineticrobotic.com/docs (Myo-20)",
+    "WebFetch: berkeley-humanoid-lite.gitbook.io motor-characterization (already in registry)",
+    "actuatorlist.com (new community catalog, data 2026-12-15): llms.txt + REST /api/v1/actuators (87 entries) + /api/v1/robots (32 robots, Asimov 1 joint list) fully diffed against registry",
+    "WebFetch: akizukidenshi.com Feetech STS3215 spec PDF (lead from actuatorlist)",
+    "WebFetch: jeffliulab.github.io ai-notes actuator / teardown pages (404)"
+   ],
+   "pages_read": 24,
+   "new_records": 0,
+   "new_fields": 2,
+   "saturated": false,
+   "notes": "Forum hosts that matter (reddit.com, hackaday.io, discourse.odriverobotics.com, mjbots.com, community.simplefoc.com, groups.google.com, github.com) are on SEARCHED.md's blocked list and were not touched; WebSearch still surfaces no Reddit or forum threads, only vendor pages. New this night: actuatorlist.com, an independent community actuator catalog with a free REST API (87 actuators, 32 robots, updated 2026-12-15); every one of its 54 actuator (non-frameless, non-reducer) entries maps to an existing registry row, and its robots' joint lists (e.g. Menlo Asimov 1 = ENCOS EC-A6416/A5013/A3814/A4315/A4310) are all ENCOS/DAMIAO/Dynamixel rows already held. One summary-only new row (Kinco iFMH74 planetary, kincorobotics.com blocked) and 3 fields (Feetech STS3215-C001 Kt and terminal R from the maker PDF via Akizuki; Kinetic Myo-20 control rate). Not saturated: the new row came from the extended search late in the night, and the forum hosts themselves remain unreadable. Reviewer withdrew the Kinco iFMH74 record (search snippet of a blocked host) to leads."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "vendor": "Feetech",
+   "name": "STS3215-C001 (7.4 V)",
+   "Kt_out_NmA": 0.7845,
+   "Kt_basis": "unknown",
+   "R_ohm": 2.5,
+   "R_basis": "unknown",
+   "specs_extra": [
+    {
+     "key": "Kt_as_printed",
+     "value": 8,
+     "unit": "kg*cm/A",
+     "basis": "'Kt常数' row of the Feetech STS3215 A/0 sheet (2020-04-10); converted at 0.0980665 N*m per kgf*cm",
+     "src": 0
+    },
+    {
+     "key": "terminal_resistance",
+     "value": 2.5,
+     "unit": "ohm",
+     "basis": "'电机内阻 Terminal resistance' of the core (brushed DC) motor",
+     "src": 0
+    },
+    {
+     "key": "rated_current_6V",
+     "value": 0.5,
+     "unit": "A",
+     "basis": "rated current at 6 V (650 mA at 7.4 V)",
+     "src": 0
+    },
+    {
+     "key": "stall_current_7V4",
+     "value": 2.5,
+     "unit": "A",
+     "basis": "stall current at 7.4 V (2 A at 6 V)",
+     "src": 0
+    },
+    {
+     "key": "overheat_cutoff",
+     "value": 70,
+     "unit": "C",
+     "basis": "torque output off above 70 C",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://akizukidenshi.com/goodsaffix/STS3215-C001%20SEPC.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16",
+     "note": "Feetech STS3215 product specification A/0 (2020-04-10) hosted by distributor Akizuki; lead from actuatorlist.com feetech-sts3215-c001 entry"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "R_ohm": 0
+   },
+   "flags": [
+    "Kt_converted_from_kgf_cm_per_A",
+    "brushed_core_motor_terminal_resistance",
+    "source_distributor_copy_of_maker_pdf",
+    "out_of_focus"
+   ],
+   "notes": "Maker sheet prints Kt 8 kg.cm/A (output side by context: servo output torque per motor current, DC) and terminal resistance 2.5 ohm; also ratio 1/345, backlash <=0.5 deg, 55 g, stall 19.5 kg.cm / 2.5 A at 7.4 V, all already on the row."
+  },
+  {
+   "vendor": "Kinetic Robotics",
+   "name": "Myo-20",
+   "control_rate_kHz": 8,
+   "specs_extra": [
+    {
+     "key": "foc_switching_rate",
+     "value": 24,
+     "unit": "kHz",
+     "basis": "FOC at 24 kHz; speed/torque/position loops at 8 kHz",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kineticrobotic.com/docs",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "control_rate_kHz": 0
+   },
+   "flags": [],
+   "notes": "Control loop 8 kHz (speed, torque, position), FOC 24 kHz, per maker docs."
+  }
+ ]
+}

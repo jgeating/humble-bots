@@ -1,0 +1,422 @@
+{
+ "drop": "claude_n_trade-shows_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "WRC 2026 expo: all 314 exhibitor pages worldrobotconference.com/expo/company/391-890 (every listed id), keyword filter 关节/执行器/伺服/电机/减速/舵机, 85 joint-related exhibitors",
+  "WRC 2026 brochures: 101 PDFs of motion-related exhibitors text-extracted; new-to-SEARCHED ones read: A002 Kaite Auto, A569 KingKong, A882 YESENSE, A095 Newstart, A289 Yuanqidian, A923 Jingchu, A356 Xuanji, A229 HCFA, A254 Laifual, A559 RoboParty, A829 Unitree, A212 Nanchang Kude, A012 Qiling, A434 Harmonic Drive Shanghai, A348 CETC-21, A104 Galileo, A089 Juli",
+  "WRC 2026 exhibit pages /expo/product/: 1554 1162 1163 192 193 1237 1238 1405-1412 1427 1153 1215 863 713 457",
+  "Humanoids Summit Silicon Valley 2026 attending companies (550+, updated 2026-11-30) + London 2025 agenda",
+  "Robotics Summit & Expo: 2027 floorplan exhibitor JSON (arrowfly embed, 85 booths); 2026 exhibitor news search",
+  "CIIF API webExhibit/webExhibitDirectory: RS2026, RS2025, IAS2026 exhibitor lists (keyword filter on ~1,300 names)",
+  "WAIC 2026 site API official/website/ExhibitionMerchantDirectories (302 exhibitors)",
+  "CES 2027 exhibitor search (mapyourshow remote-proxy): actuator, joint, robot joint, joint module, gearbox, harmonic, reducer, planetary, humanoid, BLDC, frameless, torque, quadruped, servo",
+  "Hannover Messe 2027 search: joint module, actuator, Gelenkmodul, humanoid, robot joint, rotary actuator, harmonic, servo motor, gearbox",
+  "web: CES 2026 robot joint actuator exhibitor; Robotics Summit 2026 exhibitor list actuator; YESENSE YS-J130-100; 纽氏达特 NSPG; 成都乐恩 LESG LEPG; 赫步旋转关节; 四横机器人动力; 云枢哲创; 微摆线 摆线关节; Faraday Dynamics; Nexforce; UnionAI; 南昌思泰微; Hengbot; Inntorque; ScaleDrive; ETM Graco; Sino Dynamics; PMD Motion/Field Motion/Bimotal; Wuxi Crabnova"
+ ],
+ "blocked": [
+  "rsedtb2026.mapyourshow.com (Robotics Summit 2026 exhibitor list/floorplan): 403",
+  "www.therobotreport.com (2026 Robotics Summit guide): 403 to WebFetch",
+  "exhibitors.automatica-munich.com: 403",
+  "api.ciif-expo.com webExhibitDataDownload without POST body: 9999 error (directory endpoint worked)",
+  "www.hannovermesse.de/de/product/... detail page: HTTP 500 (search pages work, HM 2026 lists no longer online, 2027 list partial)"
+ ],
+ "leads": [
+  {
+   "name": "Newstart (纽氏达特) NSPG planetary joint modules 55/70/80/90/110/120",
+   "url": "https://www.worldrobotconference.com/expo/product/1238.html",
+   "why_not_ingested": "WRC 2026 exhibit gives series ranges only (ratio 19.4-24, 48 VDC, rated power 85-1360 W, rated current 4-35 A); no per-model torque, mass or dimensions; company brochure A095 covers bare planetary reducers. Need NSPG datasheet (newstart site / sales)."
+  },
+  {
+   "name": "Guangdong Huilun (广东慧仑, GAC spin-off) planetary axial-flux rotary joint and harmonic rotary joint",
+   "url": "https://www.worldrobotconference.com/expo/product/192.html",
+   "why_not_ingested": "WRC exhibit text only: planetary axial-flux joint 'up to 1100 N·m', 200 N·m/kg; harmonic joint 'min output torque 10 N·m, 300 g', single/dual encoder. No model names or per-model tables."
+  },
+  {
+   "name": "Hubei Kaite Auto Electric (开特股份 920978) RJH-20/25/32/40 harmonic joints and Kait MINI Joint",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/08/10/20260810141824000427_20260810141824A002.pdf#page=27",
+   "why_not_ingested": "Table under 一体化关节 lists 关节型号 RJH-20/25/32/40 with ratio 101/101/121/121, start-stop peak 102/194/436/762 N·m, avg-load max 61/133/237/557, rated torque at 2000 rpm 50/84/169/363, rated speed 36/35/12/12 rpm; but the page heading says 通用谐波减速器 Harmonic Reducer and photos show bare gearsets, columns are reducer-catalogue ratings. Unclear whether these are integrated joints; no mass/OD. Needs a joint datasheet to confirm."
+  },
+  {
+   "name": "Chengdu Leen Automation (成都乐恩) LESG harmonic / LEPG planetary / LERV cycloid joint modules, 20+ models",
+   "url": "https://www.worldrobotconference.com/expo/product/1162.html",
+   "why_not_ingested": "Series names and photos only (WRC 2026 booth C116); defence/special-equipment oriented; no public model table found by search."
+  },
+  {
+   "name": "Beijing Yuanqidian (北京源奇点) self-developed joint modules",
+   "url": "https://www.worldrobotconference.com/expo/company/790.html",
+   "why_not_ingested": "WRC text only (5 Mbps FDCAN driver board, exoskeleton 32 N·m per leg); brochure A289 is a CAD render with no data."
+  },
+  {
+   "name": "Yuejia Lingdong (越甲灵动) in-house joint modules for YJ30 quadrupeds",
+   "url": "https://www.worldrobotconference.com/expo/company/798.html",
+   "why_not_ingested": "Joint modules used in own robots, not sold as a catalogue part; brochure A213 gives robot-level data only."
+  },
+  {
+   "name": "Shanghai Nexforce Robotics (新奇机器人) rotary joint modules (CES 2027 exhibitor)",
+   "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp0000281e4HIAQ",
+   "why_not_ingested": "CES directory blurb only; search finds no model table (also searched 2026-11-28 without result)."
+  },
+  {
+   "name": "UnionAI (Singapore) robotic joint modules (CES 2027 exhibitor)",
+   "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp0000210oJOIAY",
+   "why_not_ingested": "CES blurb only; no product page found."
+  },
+  {
+   "name": "Faraday Dynamics muscle-inspired servo actuators (CES 2027 exhibitor)",
+   "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001MYgeBIAT",
+   "why_not_ingested": "CES blurb only ('torque density more than twice existing'); company site not found by search."
+  },
+  {
+   "name": "Hengzhi Future / Hengbot robot actuators (CES 2027 exhibitor)",
+   "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00000FuejnIAB",
+   "why_not_ingested": "CES blurb only; no actuator datasheet found."
+  },
+  {
+   "name": "Shenzhen Nous Robot (CES 2027) robotic joints",
+   "url": "https://exhibitors.ces.tech/8_0/exhibitor/exhibitor-details.cfm?exhid=001Pp00001PTyZmIAL",
+   "why_not_ingested": "CES blurb only; unclear whether it sells complete joints or components."
+  },
+  {
+   "name": "Silver Magnetic Technology modular joint actuators",
+   "url": "https://humanoid.guide/?p=3447",
+   "why_not_ingested": "Profile gives only marketing figures (450 N·m/cm^3 frameless, ±0.003°, 17-bit); no model names, no website."
+  },
+  {
+   "name": "Electric Torque Machines (Graco) transverse-flux robotics actuators (Humanoids Summit SV 2026 attendee)",
+   "url": "https://www.therobotreport.com/etm-brings-its-transverse-flux-motor-technology-to-robotics/",
+   "why_not_ingested": "Licensing / motor technology announcement, no catalogue actuator with numbers; therobotreport.com refuses WebFetch (403)."
+  },
+  {
+   "name": "CIIF 2026 RS/IAS hall exhibitors with no public data: 深圳赫步旋转关节技术, 杭州四横机器人动力技术, 江苏云枢哲创动力, 浙江如川谐波, 宁波博银谐波, 阿尔帕动力, 易元驱动, 润孚动力, 微摆线(广东)",
+   "url": "https://static.ciif-expo.com/annex/2026-09-30/072930/IAS 2026展商名单0929.pdf",
+   "why_not_ingested": "Names only in the exhibitor lists; one search each (赫步, 四横, 云枢哲创, 微摆线) found no product pages; others not yet chased."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "trade-shows",
+   "queries": [
+    "WRC 2026 expo: all 314 exhibitor pages worldrobotconference.com/expo/company/391-890 (every listed id), keyword filter 关节/执行器/伺服/电机/减速/舵机, 85 joint-related exhibitors",
+    "WRC 2026 brochures: 101 PDFs of motion-related exhibitors text-extracted; new-to-SEARCHED ones read: A002 Kaite Auto, A569 KingKong, A882 YESENSE, A095 Newstart, A289 Yuanqidian, A923 Jingchu, A356 Xuanji, A229 HCFA, A254 Laifual, A559 RoboParty, A829 Unitree, A212 Nanchang Kude, A012 Qiling, A434 Harmonic Drive Shanghai, A348 CETC-21, A104 Galileo, A089 Juli",
+    "WRC 2026 exhibit pages /expo/product/: 1554 1162 1163 192 193 1237 1238 1405-1412 1427 1153 1215 863 713 457",
+    "Humanoids Summit Silicon Valley 2026 attending companies (550+, updated 2026-11-30) + London 2025 agenda",
+    "Robotics Summit & Expo: 2027 floorplan exhibitor JSON (arrowfly embed, 85 booths); 2026 exhibitor news search",
+    "CIIF API webExhibit/webExhibitDirectory: RS2026, RS2025, IAS2026 exhibitor lists (keyword filter on ~1,300 names)",
+    "WAIC 2026 site API official/website/ExhibitionMerchantDirectories (302 exhibitors)",
+    "CES 2027 exhibitor search (mapyourshow remote-proxy): actuator, joint, robot joint, joint module, gearbox, harmonic, reducer, planetary, humanoid, BLDC, frameless, torque, quadruped, servo",
+    "Hannover Messe 2027 search: joint module, actuator, Gelenkmodul, humanoid, robot joint, rotary actuator, harmonic, servo motor, gearbox",
+    "web: CES 2026 robot joint actuator exhibitor; Robotics Summit 2026 exhibitor list actuator; YESENSE YS-J130-100; 纽氏达特 NSPG; 成都乐恩 LESG LEPG; 赫步旋转关节; 四横机器人动力; 云枢哲创; 微摆线 摆线关节; Faraday Dynamics; Nexforce; UnionAI; 南昌思泰微; Hengbot; Inntorque; ScaleDrive; ETM Graco; Sino Dynamics; PMD Motion/Field Motion/Bimotal; Wuxi Crabnova"
+   ],
+   "pages_read": 470,
+   "new_records": 3,
+   "new_fields": 30,
+   "saturated": false,
+   "notes": "WRC 2026 is now read exhibitor by exhibitor (all 314 pages, every brochure of a motion-related exhibitor); only 2 new vendors-with-numbers left there (YESENSE, plus KingKong's WRC model names), and 6 vendors with no per-model data (leads). Not saturated: Robotics Summit 2026 directory (mapyourshow 403), Automatica 2025 directory (403), WAIC 2026 list is the AI-heavy hall list (302 names, all actuator makers already known), CES 2027 hits not all chased to own sites, CIIF IAS 2026 names (9) unchased beyond one search each. ROSCon and iREX not retried (blocked before). Nanchang Sitaiwei (CES 2027) = SteadyWin (江西伺泰威), Wuxi Crabnova = JUXIE; both known."
+  }
+ ],
+ "makers": [
+  {
+   "maker": "YESENSE",
+   "maker_local": "武汉元生创新科技有限公司",
+   "found_via": "WRC 2026 exhibitor 867",
+   "own_site": "www.YESENSE.com (from brochure; not fetched)",
+   "status": "ingested 1 record (peak torque only)"
+  },
+  {
+   "maker": "KingKong Technology",
+   "maker_local": "北京金钢科技有限公司",
+   "found_via": "WRC 2026 exhibitor 597",
+   "own_site": "kingkong.tech",
+   "status": "known vendor; 2 WRC model names filed"
+  },
+  {
+   "maker": "Newstart",
+   "maker_local": "纽氏达特行星传动系统技术（淄博）股份有限公司",
+   "found_via": "WRC 2026 exhibitor 803; CIIF RS2025",
+   "status": "lead, series only"
+  },
+  {
+   "maker": "Huilun",
+   "maker_local": "广东慧仑科技有限公司",
+   "found_via": "WRC 2026 exhibitor 408",
+   "status": "lead"
+  },
+  {
+   "maker": "Kaite Auto Electric",
+   "maker_local": "湖北开特汽车电子电器系统股份有限公司",
+   "found_via": "WRC 2026 exhibitor 872",
+   "status": "lead (RJH table ambiguous)"
+  },
+  {
+   "maker": "Leen Automation",
+   "maker_local": "成都乐恩自动化技术有限公司",
+   "found_via": "WRC 2026 exhibitor 851",
+   "status": "lead"
+  },
+  {
+   "maker": "Nanchang Sitaiwei",
+   "maker_local": "江西伺泰威 / SteadyWin",
+   "found_via": "CES 2027",
+   "status": "known vendor (SteadyWin)"
+  },
+  {
+   "maker": "Shanghai Nexforce Robotics",
+   "maker_local": "新奇机器人",
+   "found_via": "CES 2027",
+   "status": "lead"
+  },
+  {
+   "maker": "UnionAI",
+   "found_via": "CES 2027",
+   "status": "lead"
+  },
+  {
+   "maker": "Faraday Dynamics",
+   "found_via": "CES 2027",
+   "status": "lead"
+  }
+ ],
+ "records": [
+  {
+   "id": "kingkong_technology_ts20_50",
+   "name": "TS20-50",
+   "vendor": "KingKong Technology",
+   "vendor_local": "北京金钢科技有限公司",
+   "country": "CN",
+   "gear": "strain_wave",
+   "ratio": 50,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 20,
+   "L_mm": 35,
+   "mass_g": 35,
+   "T_rated_Nm": 0.7,
+   "T_peak_Nm": 2.0,
+   "T_peak_duration_s": 0.3,
+   "speed_noload_rpm": 299.85,
+   "encoder_motor_bits": 24,
+   "encoder_out_bits": 24,
+   "backlash_arcmin": null,
+   "price_usd": null,
+   "price_route": null,
+   "buy": null,
+   "specs_extra": [
+    {
+     "key": "no_load_speed_original",
+     "value": 31.4,
+     "unit": "rad/s",
+     "basis": "maker table 最大空载转速, same value printed for both ratios; rpm = 31.4*60/(2*pi) = 299.85",
+     "src": 0
+    },
+    {
+     "key": "backlash_upper_bound",
+     "value": 20,
+     "unit": "arcsec",
+     "basis": "company profile: 背隙<20角秒 (series statement)",
+     "src": 1
+    },
+    {
+     "key": "overload_factor",
+     "value": "3-4",
+     "unit": "x",
+     "basis": "brochure: 可支持3~4倍过载",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722143958000234_20260722143958A569.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/expo/company/597.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_peak_duration_s": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "gear": 1
+   },
+   "flags": [
+    "out_of_focus",
+    "possible_earlier_revision_of_existing_TS20-49C_TS20-99C_rows",
+    "conflict:WRC2026 brochure peak 2/4 N.m @300ms vs store peak 3/6 N.m for 49C/99C",
+    "no_load_speed_same_for_both_ratios_as_printed",
+    "price_unknown_at_this_model_name"
+   ],
+   "notes": "World Robot Conference 2026 booth A431 brochure (触觉舵机 Tactile Servo), technical table columns TS20-50 and TS20-100. Gear: company page says 谐波传动 (harmonic). Backdrivable (反驱 支持). Registry already holds TS20-49C/TS20-99C from the maker's store; ratios differ (50/100 vs 49/99), so filed as separate names for the builder to reconcile."
+  },
+  {
+   "id": "kingkong_technology_ts20_100",
+   "name": "TS20-100",
+   "vendor": "KingKong Technology",
+   "vendor_local": "北京金钢科技有限公司",
+   "country": "CN",
+   "gear": "strain_wave",
+   "ratio": 100,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "voltage_V": 24,
+   "OD_mm": 20,
+   "L_mm": 35,
+   "mass_g": 35,
+   "T_rated_Nm": 1.5,
+   "T_peak_Nm": 4.0,
+   "T_peak_duration_s": 0.3,
+   "speed_noload_rpm": 299.85,
+   "encoder_motor_bits": 24,
+   "encoder_out_bits": 24,
+   "backlash_arcmin": null,
+   "price_usd": null,
+   "price_route": null,
+   "buy": null,
+   "specs_extra": [
+    {
+     "key": "no_load_speed_original",
+     "value": 31.4,
+     "unit": "rad/s",
+     "basis": "maker table 最大空载转速, same value printed for both ratios; rpm = 31.4*60/(2*pi) = 299.85",
+     "src": 0
+    },
+    {
+     "key": "backlash_upper_bound",
+     "value": 20,
+     "unit": "arcsec",
+     "basis": "company profile: 背隙<20角秒 (series statement)",
+     "src": 1
+    },
+    {
+     "key": "overload_factor",
+     "value": "3-4",
+     "unit": "x",
+     "basis": "brochure: 可支持3~4倍过载",
+     "src": 0
+    }
+   ],
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": ""
+   },
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722143958000234_20260722143958A569.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/expo/company/597.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "voltage_V": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_peak_duration_s": 0,
+    "speed_noload_rpm": 0,
+    "encoder_motor_bits": 0,
+    "encoder_out_bits": 0,
+    "gear": 1
+   },
+   "flags": [
+    "out_of_focus",
+    "possible_earlier_revision_of_existing_TS20-49C_TS20-99C_rows",
+    "conflict:WRC2026 brochure peak 2/4 N.m @300ms vs store peak 3/6 N.m for 49C/99C",
+    "no_load_speed_same_for_both_ratios_as_printed",
+    "price_unknown_at_this_model_name"
+   ],
+   "notes": "World Robot Conference 2026 booth A431 brochure (触觉舵机 Tactile Servo), technical table columns TS20-50 and TS20-100. Gear: company page says 谐波传动 (harmonic). Backdrivable (反驱 支持). Registry already holds TS20-49C/TS20-99C from the maker's store; ratios differ (50/100 vs 49/99), so filed as separate names for the builder to reconcile."
+  },
+  {
+   "id": "yesense_ys_j130_100",
+   "name": "YS-J130-100",
+   "vendor": "YESENSE",
+   "vendor_local": "武汉元生创新科技有限公司",
+   "country": "CN",
+   "gear": "other",
+   "ratio": null,
+   "integration": [
+    "driver",
+    "encoder_motor",
+    "encoder_output",
+    "ethercat",
+    "can"
+   ],
+   "T_peak_Nm": 300,
+   "bore_mm": 9,
+   "hollow": true,
+   "comm": "EtherCAT, CAN",
+   "price_usd": null,
+   "price_route": "rfq",
+   "buy": "rfq",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "none",
+    "note": "frameless motor, maker not named"
+   },
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/1554.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/expo/company/867.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/08/04/20260804171638000624_20260804171638A048.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "comm": 0
+   },
+   "flags": [
+    "peak_basis_unknown",
+    "gear_type_unstated",
+    "name_suffix_100_may_be_ratio_not_stated",
+    "name_130_may_be_OD_not_stated",
+    "no_mass_no_dimensions_published",
+    "new_vendor"
+   ],
+   "notes": "WRC 2026 exhibitor (booth C115, Wuhan pavilion). Exhibit text: 一体化关节模组集成无框电机、减速器、双编码器与驱动器, 峰值扭矩 300 N·m, 9 mm 中空走线, 支持 EtherCAT/CAN. Booth photo shows two joint modules (one finned). Company 12-page brochure (A882 PDF) covers IMUs only. No datasheet, price or own-site product page found."
+  }
+ ]
+}
