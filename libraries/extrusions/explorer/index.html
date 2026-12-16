@@ -25,10 +25,12 @@ const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleStri
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
-const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${r.svg_markup}</div>` :
+const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${ownIds(r.svg_markup)}</div>` :
   ph(r) ? `<img alt="" src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
   `<p class="warn">No drawing yet${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
 const words = (t) => ({ cylinder_barrel: "cylinder barrel", rfq: "quote only", credit_card: "card checkout" })[t] || (/^https?:/.test(t || "") ? t : String(t ?? "").replace(/_/g, " "));
+// every drawing on the page needs its own pattern ids, or a hidden copy takes the hatching away
+let _ids = 0; const ownIds = (svg) => { const k = `-${++_ids}`; return svg.replace(/(id="|url\(#)([\w-]+)/g, `$1$2${k}`); };
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
   stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
@@ -46,12 +48,12 @@ window.CFG = {
   group: { label: "Alloy", get: (r) => r.alloy_group, colors: AL },
   colorBy: [{ label: "Supplier", get: (r) => r.supplier.split(" ")[0] }, { label: "Standard", get: (r) => (r.standard || "none stated").replace(/ \(.*\)/, "") }],
   gallery: { noun: "profiles", famNoun: "cross-section types", wait: () => TH, none: "No exact drawing or supplier picture yet",
-             pic: (r) => r.svg_markup ? { html: r.svg_markup, k: (r.calc && r.calc.pic_label) || "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
+             pic: (r) => r.svg_markup ? { html: ownIds(r.svg_markup), k: r.calc && r.calc.pic_label ? "" : "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
              rank: (r) => (r.outer_w_mm == null ? 3 : r.svg_markup ? 0 : ph(r) ? 1 : 2), // no dimensions: last
              title: (r) => { const s = r.supplier.split(" ")[0], p = r.part_number || r.name; return E(p.startsWith(s) ? p : `${s} ${p}`); },
              lines: (r) => [`${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}`,
                             `${r.price_usd_m ? "$" + n(r.price_usd_m) + "/m" : "no price"} · ${E(CFG.buy(r).route)}`],
-             famLines: (g) => { const z = [...new Set(g.filter((x) => x.outer_w_mm != null).map((x) => n(x.outer_w_mm)))]; return [`${g.length} profiles: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
+             famLines: (g) => { const z = [...new Set(g.filter((x) => x.outer_w_mm != null).sort((a, b) => a.outer_w_mm - b.outer_w_mm).map((x) => n(x.outer_w_mm)))]; return [`${g.length} profiles: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
              search: (r) => `${r.supplier} ${r.part_number || ""} ${r.name || ""} ${CFG.family(r)}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.outer_w_mm || 0) - (b.outer_w_mm || 0) },
   maker: (r) => ({ "Chalco Aluminum": "Chalco", "HTS Aluminium": "HTS Alu" })[r.supplier] || r.supplier.replace(/ \(name not.*/, ""),
@@ -59,7 +61,7 @@ window.CFG = {
   buy: (r) => ({ price: r.price_usd_m, unit: "/m", url: ((r.sources || [])[0] || {}).url,
     route: ({ credit_card: "card", both: "card", distributor: "distributor", rfq: "quote" })[r.purchase_route] || "none",
     note: [r.moq ? `MOQ ${n(r.moq)} ${r.moq_unit || ""}` : "", r.ship_region ? "ships " + [].concat(r.ship_region).join(", ") : ""].filter(Boolean).join(" · ") }),
-  card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
+  card: (r) => `${(r.svg_markup && ownIds(r.svg_markup)) || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
   family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
   shape: (r) => ROUTE[r.purchase_route] || "circle",
   hollow: (r) => !(r.calc && r.calc.svg) || !!r.calc.approx,
