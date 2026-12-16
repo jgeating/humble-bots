@@ -330,7 +330,7 @@ def fit(r):
 
 
 MFIELDS = ['shop_id', 'type', 'maker', 'model', 'count', 'axes', 'x_mm', 'y_mm', 'z_mm', 'year',
-           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url', 'model_stated']
+           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url', 'model_stated', 'price_src']
 
 
 def write_machines(shops, built):
@@ -344,13 +344,15 @@ def write_machines(shops, built):
                 continue
             rows.append([r['id'], m['kind'], m['maker'], m['model'], m['count'], m['axes'], m['x_mm'], m['y_mm'], m['z_mm'],
                          m['year'], m['price_usd_low'], m['price_usd_high'], m['price_basis'], m['price_quality'],
-                         m['price_why'], m['price_rule'], m['page'], m.get('model_stated')])
+                         m['price_why'], m['price_rule'], m['page'], m.get('model_stated'),
+                         m.get('price_src') if m['price_basis'] == 'model estimate' else None])
     kinds = Counter(x[1] for x in rows)
     meta = {'built': built, 'n': len(rows), 'units': sum(x[4] or 1 for x in rows),
             'fields': MFIELDS, 'types': [[k, n, g, kinds.get(k, 0)] for g, items in M.TAX['machine_kinds'] for k, n in items],
             'makers': [[k, n] for k, n in Counter(x[2] for x in rows if x[2]).most_common()],
             'note': 'type = machine kind (taxonomy machine_kinds). count null = not stated (one or more). Prices are USD '
-                    'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate, '
+                    'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate / '
+                    'model estimate (price_src links it) / none (show no price), '
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
             'price_srcs': [r['src'] for r in M.PRICE_TABLE], 'type_prices': M.TYPE_PRICES}

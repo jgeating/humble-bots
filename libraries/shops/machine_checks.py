@@ -137,7 +137,8 @@ def size_faults(ms):
     a bigger number must not be cheaper."""
     ser = defaultdict(dict)
     for m in ms:
-        if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker'):
+        if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker') \
+                or m.get('price_basis') == 'model estimate':      # the index's own figures, quoted as listed
             continue
         g = SERIES.fullmatch(re.sub(r'[^A-Z0-9 -]', '', STRIP.sub('', str(m['model'])).upper().replace('/', ' ')).strip())
         if not g:

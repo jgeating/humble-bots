@@ -282,7 +282,7 @@ PRICE_TABLE = [{k: r.get(k) for k in ('maker', 'model_re', 'kind', 'low', 'high'
 NOPRICE = {'accessory'}
 # what the page shows for a machine without a list price: the kind's range, only when the kind has a source whose
 # machines are in the state the range is for ('state' in prices.json: new or used; no state = no price shown)
-TYPE_PRICES = {r['kind']: {'low': r['low'], 'high': r['high'], 'state': r['state'], 'src': r['src'], 'n': r.get('n')}
+TYPE_PRICES = {r['kind']: {'low': r['low'], 'high': r['high'], 'state': r['state'], 'src': r['src'], 'n': r.get('n'), 'note': r.get('note')}
                for r in PRICES if not r['maker'] and r.get('state') and r.get('src')}
 
 
@@ -354,7 +354,35 @@ def named_range(model, why):
     return None
 
 
+def _load_models():
+    """(maker, model) -> MachineToolIndex's estimate for that very model (type_prices.py)."""
+    p = os.path.join(HERE, 'index_prices.json')
+    return {(x['maker'], x['model']): x for x in json.load(open(p))['models']} if os.path.exists(p) else {}
+
+
+MODEL_PRICES = _load_models()
+# gantry and bridge mills: the index files vertical-spindle ones with the VMCs, so neither range fits
+NO_TYPE_PRICE = re.compile(r'bridge|gantry|^(SF|VB)\d', re.I)
+
+
 def set_price(m, k):
+    """The price the page shows: a list price, else the index's estimate for this very model, else the type's range
+    (basis 'none': no price at all, not even the type's). The other rules' prices stay in the data."""
+    _rule_price(m, k)
+    if m['price_basis'] == 'list price' or k in NOPRICE:
+        return m
+    x = MODEL_PRICES.get((m['maker'], m.get('model')))
+    if x and x['low']:
+        m.update(price_usd_low=x['low'], price_usd_high=x['high'], price_basis='model estimate', price_tier='model',
+                 price_quality='fair', price_src=x['src'], price_rule=None,
+                 price_why=f"MachineToolIndex estimates this model at ${x['low']:,}-${x['high']:,} new.")
+    elif x or k == 'large_mill' and NO_TYPE_PRICE.search(str(m.get('model') or '')):
+        m.update(price_usd_low=None, price_usd_high=None, price_basis='none', price_tier='model', price_quality=None,
+                 price_why=None, price_src=None, price_rule=None)
+    return m
+
+
+def _rule_price(m, k):
     """Price estimate for machine m as kind k (see price)."""
     p = price(m['maker'], m.get('model'), k)
     if not p or p[2] is None:

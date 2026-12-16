@@ -162,12 +162,12 @@ const fits=s=>{const p=F.part.filter(x=>x>0).sort((a,b)=>b-a);if(!p.length)retur
 // machines view: one row per machine a shop lists (data/machines.json, loaded when the view is first opened)
 let mode='shops',M=null,MV=[],SI={},TN={},msel=null,msort={k:'price',d:-1};
 const PSTEP=[0,10e3,25e3,50e3,100e3,150e3,250e3,400e3,600e3,1e6,Infinity];
-const usd=v=>v>=1e6?'$'+(v/1e6).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
+const usd=v=>v>=1e6?'$'+(Math.round(v/1e5)/10).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
 const rng=m=>m.price_low_usd==null?'':usd(m.price_low_usd)===usd(m.price_high_usd)?usd(m.price_low_usd):usd(m.price_low_usd)+'–'+usd(m.price_high_usd);
 // two kinds of price: the maker's published list price for that model, else the normal range for the machine's type
 let TP={}; // kind -> {low, high, state, src}: only kinds with a source, so every price on the page can be checked
-const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
-const BASIS={list:'From list price',type:'Typical for its type, new',used:'Typical for its type, used'};
+const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:basis==='model estimate'?{lo,hi,b:'model'}:basis==='none'?null:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
+const BASIS={list:'From list price',model:'Estimate for this model, new',type:'Typical for its type, new',used:'Typical for its type, used'};
 const mid=m=>((m.price_low_usd||0)+(m.price_high_usd||0))/2,mname=m=>m.model?[m.maker,m.model].filter(Boolean).join(' '):m.maker?m.maker+' '+TN[m.type].toLowerCase():TN[m.type];
 const MCOL={
  name:['Machine',m=>mname(m).toLowerCase(),m=>`<b>${esc(m.maker||'')}</b> ${esc(m.model||(m.maker?TN[m.type].toLowerCase():TN[m.type]))}`,'wide'],
@@ -178,7 +178,7 @@ const MCOL={
  n:['Qty',m=>-(m.count||1),m=>m.count||'1+','n'],
  axes:['Axes',m=>-(m.axes||0),m=>m.axes||'','n'],
  travel:['Travel mm',m=>-((m.x_mm||0)*(m.y_mm||1)*(m.z_mm||1)),m=>esc([m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join('×')),'mute'],
- basis:['Based on',m=>Object.keys(BASIS).indexOf(m.price_basis),m=>rng(m)?`<span class="tg q-${m.price_basis==='list'?'good':'rough'}">${esc(BASIS[m.price_basis]||'')}</span>`:'','']};
+ basis:['Based on',m=>Object.keys(BASIS).indexOf(m.price_basis),m=>rng(m)?`<span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis]||'')}</span>`:'','']};
 const holds=(m,p)=>{if(!p.length)return true;const t=[m.x_mm,m.y_mm,m.z_mm];if(t.some(x=>x==null))return false;t.sort((a,b)=>b-a);return p.every((x,i)=>t[i]>=x)};
 function mpass(m,skip){
  if(F.q){const t=(mname(m)+' '+m.also+' '+TN[m.type]+' '+SI[m.shop_id].name).toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))return false}
@@ -204,7 +204,7 @@ function machinePane(){
  const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
  return `<h2>${esc(mname(m))}</h2><p><span class="tg">${esc(TN[m.type]||m.type)}</span>${m.count>1?` <span class="mute">${m.count} of them</span>`:''}</p>
  <dl class="kv">${[['Axes',m.axes],['Travel',[m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join(' × ')+(m.x_mm?' mm':'')],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
- <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='used'?'What used machines of this type usually sell for. This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='list'?'price source':'prices this rests on'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
+ <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?'What used machines of this type usually sell for. This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
  <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s)} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
  ${others.length?`<h3>Also at</h3><p>${others.map(x=>`<button data-shop="${esc(x.shop_id)}">${esc(SI[x.shop_id].name)}</button>`).join(' ')}</p>`:''}`}
 function machineNum(){
@@ -212,7 +212,7 @@ function machineNum(){
  const top=(o,f,l)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,l).map(([a,b])=>[f(a),b]);
  return `<div class="kpis"><div><b>${MV.reduce((a,m)=>a+(m.count||1),0).toLocaleString('en-US')}</b><span>machines</span></div><div><b>${V.length}</b><span>shops</span></div><div><b>${usd(lo)}–${usd(hi)}</b><span>to buy those with a price</span></div></div><h3>Machine type</h3>${bars(top(t,x=>TN[x]||x,16))}<h3>Maker</h3>${bars(top(k,x=>x,16))}`}
 // once both files are here: rows of known shops only, each with one of the two kinds of price
-function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of M.machines){const e=est(m.price_basis,m.type,m.price_low_usd,m.price_high_usd);m.price_low_usd=e?e.lo:null;m.price_high_usd=e?e.hi:null;m.price_basis=e?e.b:null;m.psrc=e&&e.src}const k=m=>m.maker+'|'+m.model,O={};for(const m of M.machines)if(m.model_stated)(O[k(m)]=O[k(m)]||new Set()).add(m.model_stated);for(const m of M.machines)m.also=m.model&&O[k(m)]?[...O[k(m)]].join(' '):''}
+function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of M.machines){const e=est(m.price_basis,m.type,m.price_low_usd,m.price_high_usd);m.price_low_usd=e?e.lo:null;m.price_high_usd=e?e.hi:null;m.price_basis=e?e.b:null;m.psrc=e&&(e.src||m.price_src)}const k=m=>m.maker+'|'+m.model,O={};for(const m of M.machines)if(m.model_stated)(O[k(m)]=O[k(m)]||new Set()).add(m.model_stated);for(const m of M.machines)m.also=m.model&&O[k(m)]?[...O[k(m)]].join(' '):''}
 function setMode(){
  mode=location.hash==='#machines'?'machines':'shops';const on=mode==='machines';document.body.classList.toggle('mm',on);
  for(const a of $$('#views a'))a.classList.toggle('on',a.dataset.view===mode);
