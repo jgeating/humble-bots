@@ -70,7 +70,7 @@ def alloy_group(r):
         return "6061/6063 (either)"  # the source states the alloy for the whole range only
     a = str(r.get("alloy") or "")
     return "6061" if "6061" in a and "6063" not in a else "6063" if "6063" in a and "6061" not in a else \
-        "unstated" if not a else "other" if not re.search(r"6061|6063", a) else "6061/6063 (either)"
+        "not stated" if not a else "other" if not re.search(r"6061|6063", a) else "6061/6063 (either)"
 
 
 def compute(r):
