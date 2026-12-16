@@ -14,6 +14,10 @@ from pathlib import Path
 
 from .server import make_server
 
+# The machine's GPU when headless Chrome can use it; SwiftShader (software) only as Chrome's own fallback.
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+GL_ARGS = ["--enable-gpu", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"]
+
 
 def snap(model, out, view: str = "iso", style: str = "light", size=(1400, 900), scale: float = 2, section: str | None = None,
          ortho: bool | None = None, background: str = "#ffffff", hide: list[str] | None = None, only: list[str] | None = None,
@@ -26,7 +30,7 @@ def snap(model, out, view: str = "iso", style: str = "light", size=(1400, 900), 
     url = f"http://127.0.0.1:{srv.server_address[1]}/index.html?ui=none&src=/file/{model.name}"
     try:
         with sync_playwright() as p:
-            args = ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader"]
+            args = GL_ARGS
             try:
                 b = p.chromium.launch(channel="chrome", args=args)
             except Exception:
@@ -65,7 +69,7 @@ def snap(model, out, view: str = "iso", style: str = "light", size=(1400, 900), 
 
 
 def ortho(model, views: list[dict], style: str = "light", background: str = "#ffffff", ink: float = 1.5, hatch: bool | None = None,
-          scale_bar: bool = False, ids: bool = True, timeout: float = 120) -> dict:
+          scale_bar: bool = False, ids: bool = True, timeout: float = 600) -> dict:
     """Exact-scale drawing views, several in one browser session.
 
         out = ortho("arm.cvz", [{"name": "front", "width": W, "height": H, "center": [x, y, z],
@@ -76,41 +80,47 @@ def ortho(model, views: list[dict], style: str = "light", background: str = "#ff
     Pixel (x, y) is at center + ((x + 0.5 - W/2) * right - (y + 0.5 - H/2) * up) / px_per_mm. `model` is a .cvz file
     (cadview.save / cadview.encode) or the older base64 JSON mesh document. style: light, lines or shaded.
     """
+    import json as _json
+    import shutil
+    import subprocess
+    import tempfile
+
     import numpy as np
-    from playwright.sync_api import sync_playwright
 
     model = Path(model).resolve()
-    srv, _ = make_server(port=0, files={model.name: model})
+    srv, hub = make_server(port=0, files={model.name: model})
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{srv.server_address[1]}/index.html?ui=none&src=/file/{model.name}"
-    out = {}
+    named = [{**v, "name": v.get("name", f"view{k}")} for k, v in enumerate(views)]
+    hub.served["job.json"] = _json.dumps({"src": f"/file/{model.name}", "views": named, "options": {
+        "style": style, "background": background, "ink": ink, "hatch": hatch, "scaleBar": scale_bar, "ids": ids}}).encode()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/render.html"
+    chrome = next((c for c in (CHROME, shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chrome")) if c and Path(c).exists()), None)
+    if not chrome:
+        raise RuntimeError("Google Chrome not found")
     try:
-        with sync_playwright() as p:
-            args = ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader"]
+        with tempfile.TemporaryDirectory() as prof:
+            proc = subprocess.Popen([chrome, "--headless=new", f"--user-data-dir={prof}", "--no-first-run", "--no-default-browser-check",
+                                     *GL_ARGS, "--force-device-scale-factor=1", "--window-size=800,600", url],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             try:
-                b = p.chromium.launch(channel="chrome", args=args)
-            except Exception:
-                b = p.chromium.launch(args=args)
-            pg = b.new_page(viewport={"width": 800, "height": 600}, device_scale_factor=1)
-            errors = []
-            pg.on("pageerror", lambda e: errors.append(str(e)))
-            pg.goto(url)
-            pg.wait_for_function("window.cadview && window.cadview.viewer.model", timeout=timeout * 1000)
-            if errors:
-                raise RuntimeError("; ".join(errors))
-            for v in views:
-                r = pg.evaluate("""async (o) => {
-                    const s = await window.cadview.snapshot({ style: o.style, scale: 1, width: o.v.width, height: o.v.height,
-                      background: o.background, ink: o.ink, hatch: o.hatch, scaleBar: o.scaleBar, ids: o.ids,
-                      ortho: { center: o.v.center, right: o.v.right, up: o.v.up, look: o.v.look, pxPerUnit: o.v.px_per_mm } });
-                    const enc = (u8) => { let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(bin); };
-                    return { png: enc(new Uint8Array(await s.blob.arrayBuffer())), ids: s.ids ? enc(new Uint8Array(s.ids.buffer)) : null, w: s.width, h: s.height };
-                }""", {"v": v, "style": style, "background": background, "ink": ink, "hatch": hatch, "scaleBar": scale_bar, "ids": ids})
-                rec = {"png": base64.b64decode(r["png"]), "width": r["w"], "height": r["h"]}
-                if r["ids"]:
-                    rec["ids"] = np.frombuffer(base64.b64decode(r["ids"]), "<i4").reshape(r["h"], r["w"]).copy()
-                out[v.get("name", f"view{len(out)}")] = rec
-            b.close()
+                ok = hub.done.wait(timeout)
+            finally:
+                proc.terminate()
+                try:
+                    proc.wait(10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
     finally:
         srv.shutdown()
+    status = hub.outputs.get("done", b"").decode()
+    if not ok or status != "ok":
+        raise RuntimeError(f"cadview render failed: {status or 'timed out'}")
+    info = _json.loads(hub.outputs["info.json"])
+    out = {}
+    for v in named:
+        n, i = v["name"], info[v["name"]]
+        rec = {"png": hub.outputs[n + ".png"], "width": i["width"], "height": i["height"], "timing_ms": i["timing"]}
+        if ids:
+            rec["ids"] = np.frombuffer(hub.outputs[n + ".ids"], "<i4").reshape(i["height"], i["width"]).copy()
+        out[n] = rec
     return out

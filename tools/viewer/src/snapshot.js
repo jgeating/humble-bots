@@ -63,6 +63,7 @@ export async function snapshot(v, o = {}) {
   const made = [];
   const keep = (m) => { made.push(m); return m; };
 
+  const tm = {}, t0 = performance.now(); let tl = t0; const lap = (k) => { const t = performance.now(); tm[k] = Math.round(t - tl); tl = t; };
   // 1. which part is under each pixel (opaque parts only; ghosts are drawn but not inked)
   const ids = read((it, k) => (it.p.a < 1 ? null : keep(new THREE.MeshBasicMaterial({ color: k + 1, toneMapped: false, ...clipOpts }))),
     (it, k) => keep(capLike(it, ID_FLAG_CAP | (k + 1))), 0x000000);
@@ -71,8 +72,25 @@ export async function snapshot(v, o = {}) {
   const capNc = new THREE.Color(capN.x * 0.5 + 0.5, capN.y * 0.5 + 0.5, capN.z * 0.5 + 0.5);
   const nor = read((it) => (it.p.a < 1 ? null : keep(new THREE.MeshNormalMaterial(clipOpts))), (it) => keep(capLike(it, capNc)), 0x000000);
   rt.dispose();
+  // 3. how far away each pixel is (a float target holds 1 - depth exactly): steps inside one part, such as a wall
+  // standing on a flange seen square on, change neither the part nor the facing, only the depth
+  let dep = null;
+  try {
+    const rtf = new THREE.WebGLRenderTarget(W, H, { stencilBuffer: true, depthBuffer: true, type: THREE.FloatType });
+    const capDepth = (it) => { const c = it.capMat, m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
+      for (const k of ['stencilWrite', 'stencilRef', 'stencilFunc', 'stencilFail', 'stencilZFail', 'stencilZPass', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits']) m[k] = c[k];
+      return keep(m); };
+    const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material), vis = items.map((it) => it.mesh.visible);
+    items.forEach((it) => { if (it.p.a < 1) it.mesh.visible = false; else it.mesh.material = keep(new THREE.MeshDepthMaterial(clipOpts)); it.cap.material = capDepth(it); });
+    scene.background = new THREE.Color(0x000000);
+    renderer.setRenderTarget(rtf); renderer.clear(); renderer.render(scene, cam);
+    const f = new Float32Array(W * H * 4); renderer.readRenderTargetPixels(rtf, 0, 0, W, H, f); renderer.setRenderTarget(null);
+    items.forEach((it, k) => { it.mesh.material = mw[k]; it.cap.material = cw2[k]; it.mesh.visible = vis[k]; });
+    rtf.dispose(); dep = f;
+  } catch (e) { dep = null; }               // no float targets here: outlines from parts and facing only
+  lap('id, normal and depth passes');
 
-  // 3. the shading
+  // 4. the shading
   const out = document.createElement('canvas'); out.width = W; out.height = H;
   const ctx = out.getContext('2d', { willReadFrequently: true });
   scene.background = new THREE.Color(transparent ? '#ffffff' : bg); renderer.toneMapping = tmWas;
@@ -98,7 +116,8 @@ export async function snapshot(v, o = {}) {
   else { Object.assign(cam, { left: saved.l, right: saved.r, top: saved.t, bottom: saved.b }); if (saved.a) cam.aspect = saved.a; cam.updateProjectionMatrix(); }
   v.redraw();
 
-  // 4. ink: find the lines, widen them, soften their edges, lay them over with hatching on the cut faces
+  lap('shading');
+  // 5. ink: find the lines, widen them, soften their edges, lay them over with hatching on the cut faces
   const img = ctx.getImageData(0, 0, W, H), D = img.data, N = W * H;
   const idAt = new Int32Array(N), nx = new Float32Array(N), ny = new Float32Array(N), nz = new Float32Array(N);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -106,12 +125,31 @@ export async function snapshot(v, o = {}) {
     idAt[i] = (ids[s] << 16) | (ids[s + 1] << 8) | ids[s + 2];
     nx[i] = nor[s] / 127.5 - 1; ny[i] = nor[s + 1] / 127.5 - 1; nz[i] = nor[s + 2] / 127.5 - 1;
   }
+  despeckle(idAt, W, H);
   const line = new Uint8Array(N);
   const edge = (i, j) => idAt[i] !== idAt[j] || (idAt[i] && (nx[i] * nx[j] + ny[i] * ny[j] + nz[i] * nz[j]) < crease);
+  // depth steps: distance along the view in model units, a step marked on its near side when the second
+  // difference of the distance is over a few pixels' worth (smooth slopes, even steep ones, change gradually)
+  let dist = null, stepAt = 0;
+  if (dep) {
+    dist = new Float32Array(N); const n = cam.near, f = cam.far, orthoCam = cam.isOrthographicCamera;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const z = 1 - dep[((H - 1 - y) * W + x) * 4];            // depth buffer value, 0 near to 1 far
+      dist[y * W + x] = orthoCam ? n + z * (f - n) : n * f / (f - z * (f - n));
+    }
+    stepAt = orthoCam ? 4 * (cam.top - cam.bottom) / H : 4 * 2 * Math.tan(cam.fov * Math.PI / 360) / H;   // perspective: times the distance
+  }
+  const step = (i, a, b) => {
+    if (!dist || !idAt[i] || !idAt[a] || !idAt[b]) return false;
+    const z = dist[i], t = cam.isOrthographicCamera ? stepAt : stepAt * z;
+    return Math.abs(dist[a] - 2 * z + dist[b]) > t && z <= Math.min(dist[a], dist[b]);
+  };
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x;
     if (x + 1 < W && edge(i, i + 1)) line[i] = 1;
     if (y + 1 < H && edge(i, i + W)) line[i] = 1;
+    if (x > 0 && x + 1 < W && step(i, i - 1, i + 1)) line[i] = 1;
+    if (y > 0 && y + 1 < H && step(i, i - W, i + W)) line[i] = 1;
   }
   const cover = widen(line, W, H, ink);
   const hatch = o.hatch ?? style !== 'shaded', gap = Math.max(5, 7 * scale), hw = Math.max(0.6, 0.45 * scale);
@@ -128,16 +166,33 @@ export async function snapshot(v, o = {}) {
     if (a > 0) for (let c = 0; c < 3; c++) D[p + c] = D[p + c] * (1 - a) + inkRGB[c] * a;
     if (transparent) D[p + 3] = id || cover[i] ? 255 : 0;
   }
-  ctx.putImageData(img, 0, 0);
+  ctx.putImageData(img, 0, 0); lap('ink');
 
-  // 5. scale bar and label (parallel views: the picture is to scale at the view plane)
+  // 6. scale bar and label (parallel views: the picture is to scale at the view plane)
   const ortho = cam.isOrthographicCamera, pxPerUnit = ortho ? H / (cam.top - cam.bottom) : null;
   if ((o.scaleBar ?? true) && ortho) scaleBar(ctx, W, H, pxPerUnit, scale, v.model?.units || 'mm');
   if (o.label) { ctx.font = `${Math.round(12 * scale)}px system-ui, sans-serif`; ctx.fillStyle = '#333'; ctx.fillText(o.label, 14 * scale, 22 * scale); }
 
-  const blob = await new Promise((r) => out.toBlob(r, 'image/png'));
+  const blob = await new Promise((r) => out.toBlob(r, 'image/png')); lap('png');
   // ids (o.ids): which part each pixel shows, rows top-down: 0 background, k + 1 for part k; cut faces also carry 0x800000
-  return { blob, width: W, height: H, pxPerUnit, canvas: out, ids: o.ids ? idAt : undefined };
+  return { blob, width: W, height: H, pxPerUnit, canvas: out, ids: o.ids ? idAt : undefined, timing: tm };
+}
+
+// Coplanar faces of two parts (a part sitting flush on another) fight for the same pixels and leave islands of a
+// pixel or two of the wrong part, which would ink as specks. A pixel that at most one of its four neighbours
+// shares takes the id at least three of them agree on. Two passes clear islands of up to two pixels; a real
+// feature only loses a pixel or two at the tip of a one-pixel-wide line.
+function despeckle(id, W, H) {
+  for (let pass = 0; pass < 2; pass++) {
+    const fix = [];
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x, c = id[i], a = id[i - 1], b = id[i + 1], u = id[i - W], d = id[i + W];
+      if ((a === c) + (b === c) + (u === c) + (d === c) > 1) continue;
+      for (const q of [a, b, u, d]) if (q !== c && (a === q) + (b === q) + (u === q) + (d === q) >= 3) { fix.push(i, q); break; }
+    }
+    if (!fix.length) break;
+    for (let k = 0; k < fix.length; k += 2) id[fix[k]] = fix[k + 1];
+  }
 }
 
 function hexRGB(h) { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }

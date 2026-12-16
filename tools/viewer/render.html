@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cadview render job</title>
+<style>html, body { margin: 0; height: 100%; } #cadview { width: 800px; height: 600px; }</style>
+</head>
+<body>
+<!-- Driven by cadview/snap.py in headless Chrome, with no automation layer: GET job.json, open the model, make each
+     view, POST its PNG and part ids back to /out/, then POST /done. No interaction. -->
+<div id="cadview"></div>
+<script type="module">
+import { mountApp, snapshot } from './dist/cadview.js';
+const post = (k, body) => fetch('/out/' + encodeURIComponent(k), { method: 'POST', body });
+try {
+  const job = await (await fetch('/job.json')).json();
+  const app = mountApp(document.getElementById('cadview'), { ui: 'none' });
+  await app.open(job.src);
+  const v = app.viewer;
+  if (!v.model) throw new Error('the model did not load');
+  const info = {};
+  for (const w of job.views) {
+    const s = await snapshot(v, { ...job.options, scale: 1, width: w.width, height: w.height,
+      ortho: { center: w.center, right: w.right, up: w.up, look: w.look, pxPerUnit: w.px_per_mm } });
+    await post(w.name + '.png', s.blob);
+    if (s.ids) await post(w.name + '.ids', s.ids);
+    info[w.name] = { width: s.width, height: s.height, timing: s.timing };
+  }
+  await post('info.json', JSON.stringify(info));
+  await post('done', 'ok');
+} catch (e) { await post('done', 'error: ' + (e && e.message || e)); }
+</script>
+</body>
+</html>

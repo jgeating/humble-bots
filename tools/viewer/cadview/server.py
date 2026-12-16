@@ -27,6 +27,9 @@ class Hub:
     def __init__(self):
         self.versions: list[dict] = []
         self.clients: list[queue.Queue] = []
+        self.outputs: dict[str, bytes] = {}
+        self.served: dict[str, bytes] = {}           # extra files to GET, such as a render job
+        self.done = threading.Event()
         self.lock = threading.Lock()
 
     def push(self, data: bytes, name: str = "", note: str = "") -> dict:
@@ -78,6 +81,8 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
                 if first and hub.versions:
                     q = "?live=/events"
                 return self._send(302, b"", extra={"Location": "/index.html" + q})
+            if p.lstrip("/") in hub.served:
+                return self._send(200, hub.served[p.lstrip("/")], "application/json")
             if p == "/events":
                 return self._events()
             if p.startswith("/models/"):
@@ -97,6 +102,13 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
 
         def do_POST(self):
             u = urllib.parse.urlparse(self.path)
+            if u.path.startswith("/out/"):                 # pictures posted back by a headless page (snap.py)
+                k = urllib.parse.unquote(u.path[5:])
+                hub.outputs[k] = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                self._send(200, b"ok")
+                if k == "done":
+                    hub.done.set()
+                return
             if u.path != "/push":
                 return self._send(404, b"")
             q = urllib.parse.parse_qs(u.query)
