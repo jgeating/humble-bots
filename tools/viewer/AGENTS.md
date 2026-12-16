@@ -1,0 +1,86 @@
+# cadview: notes for agents
+
+Read this before changing the viewer. `README.md` says how to use it; `FORMAT.md` is the file layout. This file says
+what it is for, where each feature lives, and what has already gone wrong once.
+
+## One viewer, several uses
+
+Every change has to keep all of them working. Check each one that your change can touch.
+
+| Use | Entry | What it needs |
+|---|---|---|
+| Looking at build123d work while writing it | `python -m cadview watch model.py`, `show()` | live reload that keeps the view and the selection, errors over the view, full UI |
+| Public widgets on humblehustle.dev | `<cad-view>` (`ui="min"`), `index.html?src=…` | small bundle, no outside hosts, light/dark from the page, phone width, wheel left to the article, big files behind a click |
+| Pictures to sketch on | Snapshot panel, `python -m cadview snap`, `cadview.snap.ortho()` | exact pixels per mm, ink from the image (not from edge lines), nothing from the UI in the picture |
+| Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
+| Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
+
+Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, Space, F, N, Shift+1…7, the measure
+panel bottom right). The owner works in Onshape; don't invent a different convention where one exists.
+
+## Where things are
+
+| Feature | File, function |
+|---|---|
+| build123d → meshes, CAD edges, face and edge data | `cadview/tess.py` `mesh_shape`, `_face_info`, `_edge_info`, `collect` |
+| the file | `cadview/cvz.py` `encode`/`decode`; reader `src/format.js` `cvz`, `runs` |
+| detail presets, the big-model note | `cadview/__init__.py` `DETAIL`, `nudge` |
+| shading (indexed, split at creases) | `src/viewer.js` `shaded` |
+| faces of STL / older files (crease regions) | `src/viewer.js` `facesOf` |
+| edge lines, cut outline (real width) | `src/viewer.js` `lineMat`, `lines`, `outline` |
+| picking a face, edge or corner; hover; selection; highlights | `src/viewer.js` `pickAt`, `hover`, `toggle`, `setSelection`, `markOf`, `drawMarks` |
+| a selection as geometry in model space | `src/viewer.js` `entity` |
+| what a selection measures | `src/measure.js` `measure` (pure; tests in `tests/measure.test.mjs`) |
+| camera, views, fit, sections | `src/viewer.js` `place`, `view`, `fitBox`, `faceCut`, `section`, `preset` |
+| toolbar, menus, tips, shortcuts list, measure panel, right-click menu, tree, gate for big files, keys | `src/ui.js` (the list at its top) |
+| pictures | `src/snapshot.js`; headless jobs `render.html` + `cadview/snap.py` |
+| colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
+
+New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)
+and in `onKey`. New buttons get a `data-tip` (and `data-key` if there is a key), never a `title`: the tips switch
+off as one, and a `title` would show anyway.
+
+## Traps already found
+
+- **Lines.** WebGL draws lines one device pixel wide: on a Retina screen half a pixel, nearly invisible (sections
+  looked edgeless). Edges, the cut outline and highlighted edges are `LineSegments2` with `LineMaterial`. They must be
+  opaque (each segment is its own quad; half-transparent ones darken where neighbours overlap: dotted lines), drawn
+  after the faces (`renderOrder = 1`) and pulled towards the eye by `lineBias` in the shader (edge polylines and the
+  faceted faces are sampled at different points, so a line would dip into its face). Widths are in CSS pixels times
+  the pixel ratio, set in `resize`.
+- **Geometry is indexed.** `shaded()` shares points and copies them only at creases. Anything that reads triangles of
+  the drawn geometry (face highlights, picking) must go through the index; `raycast` `faceIndex` is the triangle
+  number, the same as in the file.
+- **Faces are runs.** `tess.py` keeps the triangles face by face, also after welding and dropping degenerate
+  triangles, so face *k* is a run. Face and edge values are in the mesh's own coordinates; `entity()` applies the
+  part's matrix and explode offset. Edge runs count segments of `e` then `s`.
+- **Highlights share the part's buffers.** A face highlight is a geometry with the part's position and normal
+  attributes and its own index. Before disposing it, delete those attributes, or three.js frees the part's buffers.
+- **Snapshots** hide lines, the cut outline and highlights (`v.marks`) and swap materials; anything new drawn over
+  the model must be hidden there too, or it ends up in the ids and the ink.
+- **Widget sizing.** `<cad-view>` is `display: block`; its view is absolutely positioned to fill it. Sized by flow,
+  the canvas and the view fed each other's height and the widget grew.
+- **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.
+- **Picking cost.** `pickAt` raycasts only the parts the ray reaches and tests the hit part's edges in screen space.
+  Hover runs it once per frame at most and stops above 10 M triangles.
+- **Python time** on big models is BRepMesh's own: the remedy is coarser detail, not code. Writing at gzip level 9
+  once cost 30 s on a big file; level 1 is the default, `level=0` for local renders.
+
+## Rules of this repository
+
+Public: no private project detail, no A0, no personal data, no `/Users/...` paths, in code, examples or docs.
+Examples are made up (`examples/joint.py`). The bundle loads nothing from other hosts (site rule). `dist/cadview.js`
+is committed: run `npm run build` and commit it with the sources. Commit only your own files, by path; publishing on
+the site goes through the site manager and the owner's release (`../../AGENTS.md`).
+
+## Checking a change
+
+```bash
+cd tools/viewer && npm run build && npm test
+python -m pytest tests            # or any Python with build123d
+```
+
+Then in a browser (`python -m http.server 8780 -d tools/viewer`): `index.html?src=examples/joint.cvz` and
+`examples/widget.html`, light and dark, a phone width; click faces and check the numbers against `examples/joint.py`;
+a section (Alt+Y) has its outline and edges; Snapshot; and `python -m cadview snap examples/joint.cvz out.png
+--section y:0` for the headless path. For size or speed changes, try a model of a few million triangles.

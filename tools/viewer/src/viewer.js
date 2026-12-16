@@ -4,12 +4,15 @@
 //   const v = createViewer(hostElement, { background: '#dfe3e8' });
 //   await v.load(model);  v.view('iso');  v.section({ axis: 'x', at: 0 });  const png = await v.snapshot({ style: 'light' });
 import * as THREE from './three.js';
+import { meshProps } from './measure.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
 const FOV = 30 * PI / 180;
 
-// Smooth shading that keeps real edges sharp: a corner's normal averages only the neighbouring faces within 35
-// degrees of its own face. Flat faces stay flat; a cylinder meshed as facets reads as round.
+// Smooth shading that keeps real edges sharp: the triangles round a point are grouped by direction (within 35 degrees
+// of the group's first), and each group gets its own copy of the point with their averaged normal. Flat faces stay
+// flat, a cylinder meshed as facets reads as round, and points are copied only at creases, so the geometry stays
+// indexed and small (about a quarter of the memory of three corners per triangle: big assemblies fit).
 export function shaded(P, I) {
   const nt = I.length / 3, nv = P.length / 3, fn = new Float32Array(nt * 3), un = new Float32Array(nt * 3), COS = Math.cos(35 * PI / 180);
   for (let t = 0; t < nt; t++) {
@@ -20,28 +23,37 @@ export function shaded(P, I) {
   }
   const start = new Uint32Array(nv + 1); for (let k = 0; k < I.length; k++) start[I[k] + 1]++;
   for (let v = 0; v < nv; v++) start[v + 1] += start[v];
-  const fill = start.slice(0, nv), adj = new Uint32Array(I.length);
-  for (let k = 0; k < I.length; k++) adj[fill[I[k]]++] = (k / 3) | 0;
-  const pos = new Float32Array(nt * 9), nor = new Float32Array(nt * 9);
-  for (let t = 0; t < nt; t++) for (let c = 0; c < 3; c++) {
-    const v = I[3 * t + c], o = 9 * t + 3 * c; let x = 0, y = 0, z = 0;
+  const fill = start.slice(0, nv), adj = new Uint32Array(I.length);          // corners (3t + c) round each point
+  for (let k = 0; k < I.length; k++) adj[fill[I[k]]++] = k;
+  const out = new Uint32Array(I.length), seed = [], sum = [];
+  let pos = new Float32Array(Math.max(9, nv * 3 * 1.5) | 0), nor = new Float32Array(pos.length), n = 0;
+  for (let v = 0; v < nv; v++) {
+    seed.length = 0; sum.length = 0; const first = n;
     for (let q = start[v]; q < start[v + 1]; q++) {
-      const f = adj[q] * 3;
-      if (un[f] * un[3 * t] + un[f + 1] * un[3 * t + 1] + un[f + 2] * un[3 * t + 2] >= COS) { x += fn[f]; y += fn[f + 1]; z += fn[f + 2]; }
+      const k = adj[q], t = (k / 3) | 0; let g = 0;
+      for (; g < seed.length; g++) { const s = seed[g]; if (un[3 * t] * un[3 * s] + un[3 * t + 1] * un[3 * s + 1] + un[3 * t + 2] * un[3 * s + 2] >= COS) break; }
+      if (g === seed.length) { seed.push(t); sum.push(0, 0, 0); }
+      sum[3 * g] += fn[3 * t]; sum[3 * g + 1] += fn[3 * t + 1]; sum[3 * g + 2] += fn[3 * t + 2]; out[k] = first + g;
     }
-    const l = Math.hypot(x, y, z) || 1;
-    pos[o] = P[3 * v]; pos[o + 1] = P[3 * v + 1]; pos[o + 2] = P[3 * v + 2]; nor[o] = x / l; nor[o + 1] = y / l; nor[o + 2] = z / l;
+    if ((n + seed.length) * 3 > pos.length) { const grow = (a) => { const b = new Float32Array(a.length * 2); b.set(a); return b; }; pos = grow(pos); nor = grow(nor); }
+    for (let g = 0; g < seed.length; g++) {
+      const x = sum[3 * g], y = sum[3 * g + 1], z = sum[3 * g + 2], l = Math.hypot(x, y, z) || 1, o = 3 * n++;
+      pos[o] = P[3 * v]; pos[o + 1] = P[3 * v + 1]; pos[o + 2] = P[3 * v + 2]; nor[o] = x / l; nor[o + 1] = y / l; nor[o + 2] = z / l;
+    }
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.setAttribute('position', new THREE.BufferAttribute(pos.slice(0, 3 * n), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor.slice(0, 3 * n), 3));
+  g.setIndex(new THREE.BufferAttribute(n > 65535 ? out : Uint16Array.from(out), 1));
   g.computeBoundingSphere();
   return g;
 }
 
-function lines(arr) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(arr, 3)); return g; }
+// Lines are drawn as thin quads (LineSegments2) so they keep a real width on high-density screens, where WebGL's
+// own lines are one device pixel: half a pixel or less to the eye.
+function lines(arr) { return new THREE.LineSegmentsGeometry().setPositions(arr); }
 
-const EMPTY = new THREE.BufferGeometry();
+const EMPTY = new THREE.LineSegmentsGeometry();
 
 function geometries(model) {
   if (model._g) return model._g;
@@ -49,10 +61,43 @@ function geometries(model) {
     // mesh creases (when the file has no CAD edges) are found only when edges are first shown: slow on big meshes
     let edges = m.edges ? lines(m.edges) : null;
     const edgesOf = () => edges || (edges = (() => { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-      flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); return new THREE.EdgesGeometry(flat, 30); })());
+      flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); m.crease = new THREE.EdgesGeometry(flat, 30).attributes.position.array; return lines(m.crease); })());
     return { geom: shaded(m.pos, m.idx), edgesOf, soft: m.soft ? lines(m.soft) : null };
   }));
 }
+
+// The faces of a mesh for picking: the file's CAD faces, or (STL, older files) regions of the mesh bounded by
+// creases sharper than 30 degrees, a flat region counting as a plane. tri: face of each triangle.
+export function facesOf(m) {
+  if (m._faces) return m._faces;
+  const nt = m.idx.length / 3, tri = new Int32Array(nt);
+  if (m.faces) { m.faces.forEach((f, k) => tri.fill(k, f.t0, f.t0 + f.n)); return (m._faces = { list: m.faces, tri, cad: true }); }
+  const P = m.pos, I = m.idx, nrm = new Float32Array(nt * 3), area = new Float32Array(nt);
+  for (let t = 0; t < nt; t++) {
+    const a = I[3 * t] * 3, b = I[3 * t + 1] * 3, c = I[3 * t + 2] * 3;
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1;
+    nrm[3 * t] = x / l; nrm[3 * t + 1] = y / l; nrm[3 * t + 2] = z / l; area[t] = l / 2;
+  }
+  const edge = new Map();               // undirected edge -> triangles
+  for (let t = 0; t < nt; t++) for (let k = 0; k < 3; k++) { const a = I[3 * t + k], b = I[3 * t + (k + 1) % 3], key = a < b ? a * 4294967296 + b : b * 4294967296 + a;
+    const l = edge.get(key); if (l) l.push(t); else edge.set(key, [t]); }
+  tri.fill(-1); const list = [], COS = Math.cos(30 * PI / 180), stack = [];
+  for (let s0 = 0; s0 < nt; s0++) {
+    if (tri[s0] >= 0) continue;
+    const k = list.length, own = []; let flat = true, ar = 0; tri[s0] = k; stack.push(s0);
+    while (stack.length) {
+      const t = stack.pop(); own.push(t); ar += area[t];
+      if (nrm[3 * t] * nrm[3 * s0] + nrm[3 * t + 1] * nrm[3 * s0 + 1] + nrm[3 * t + 2] * nrm[3 * s0 + 2] < 0.99995) flat = false;
+      for (let e = 0; e < 3; e++) { const a = I[3 * t + e], b = I[3 * t + (e + 1) % 3], key = a < b ? a * 4294967296 + b : b * 4294967296 + a;
+        for (const u of edge.get(key)) if (tri[u] < 0 && nrm[3 * t] * nrm[3 * u] + nrm[3 * t + 1] * nrm[3 * u + 1] + nrm[3 * t + 2] * nrm[3 * u + 2] >= COS) { tri[u] = k; stack.push(u); } }
+    }
+    const a = I[3 * s0] * 3;
+    list.push(flat ? { tris: Uint32Array.from(own), type: 'p', size: ar, v: [P[a], P[a + 1], P[a + 2], nrm[3 * s0], nrm[3 * s0 + 1], nrm[3 * s0 + 2]] } : { tris: Uint32Array.from(own), type: 'o', size: ar, v: [] });
+  }
+  return (m._faces = { list, tri, cad: false });
+}
+function eachTri(f, fn) { if (f.tris) for (const t of f.tris) fn(t); else for (let t = f.t0; t < f.t0 + f.n; t++) fn(t); }
 
 // Physical look for photo mode: the part's own `mat`, else the first word rule that matches its name.
 const MATS = {
@@ -87,17 +132,35 @@ export function createViewer(host, opts = {}) {
   const root = new THREE.Group(), capRoot = new THREE.Group(), ghostRoot = new THREE.Group(); scene.add(root, capRoot, ghostRoot);
   const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.08, roughness: 0.72, side: THREE.DoubleSide, clippingPlanes: [clip],
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, o));
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38, clippingPlanes: [clip] });
-  const softMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12, clippingPlanes: [clip] });
-  const hiMat = std({ color: 0xffd84d, emissive: 0x332200 }), addMat = std({ color: 0x2fb35a }), delMat = std({ color: 0xe0403a, transparent: true, opacity: 0.3, depthWrite: false });
+  const dpr = () => renderer.getPixelRatio();
+  // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
+  // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: lineBias, in model units,
+  // set from the model's size in place().
+  const lineBias = { value: 0 };
+  const lineMat = (o) => {
+    const m = new THREE.LineMaterial(Object.assign({ color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
+    m.onBeforeCompile = (sh) => { sh.uniforms.lineBias = lineBias; sh.vertexShader = 'uniform float lineBias;\n' + sh.vertexShader.replace(
+      'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );', 'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 ); start.z += lineBias; end.z += lineBias;'); };
+    return m;
+  };
+  // opaque: each segment is its own quad, and half-transparent ones would darken where neighbours overlap (dotted lines)
+  const edgeMat = lineMat({ transparent: false }), softMat = lineMat({ transparent: false });
+  const lineMats = [edgeMat, softMat];      // their width is in device pixels: set on resize
+  const addMat = std({ color: 0x2fb35a }), delMat = std({ color: 0xe0403a, transparent: true, opacity: 0.3, depthWrite: false });
   // Section: stencil passes mark where the cut goes through a solid, a plane fills it in the part's colour, and the
   // true outline of the cut is drawn black.
   const stencil = (side, op) => new THREE.MeshBasicMaterial({ depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true,
     stencilFunc: THREE.AlwaysStencilFunc, side, clippingPlanes: [clip], stencilFail: op, stencilZFail: op, stencilZPass: op });
   const stBack = stencil(THREE.BackSide, THREE.IncrementWrapStencilOp), stFront = stencil(THREE.FrontSide, THREE.DecrementWrapStencilOp);
   let capGeom = new THREE.PlaneGeometry(1, 1);
-  const cutLines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x000000 }));
+  const cutMat = lineMat({ transparent: false, depthWrite: true, clippingPlanes: [] }); lineMats.push(cutMat);
+  const cutLines = new THREE.LineSegments2(new THREE.LineSegmentsGeometry(), cutMat);
   cutLines.renderOrder = 1e7; cutLines.frustumCulled = false; cutLines.visible = false; scene.add(cutLines);
+  // what the pointer is over and what is selected, drawn over the part (Onshape's pre-highlight and selection colours)
+  const markRoot = new THREE.Group(); scene.add(markRoot);
+  const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45);
+  const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
   const S = {           // everything a view link or a reset needs
     edges: opts.edges !== false, photo: false, ortho: false, explode: 0,
@@ -114,7 +177,7 @@ export function createViewer(host, opts = {}) {
   function theme() {
     const css = getComputedStyle(host), get = (n, d) => css.getPropertyValue(n).trim() || d;
     scene.background = new THREE.Color(opts.background || get('--cv-view', '#dfe3e8'));
-    edgeMat.color.set(get('--cv-edge', '#000000')); softMat.color.copy(edgeMat.color); dirty = true;
+    edgeMat.color.set(get('--cv-edge', '#2b3033')); softMat.color.set(get('--cv-soft-edge', '#9aa3a8')); cutMat.color.set(get('--cv-cut', '#000000')); dirty = true;
   }
   theme();
 
@@ -143,7 +206,7 @@ export function createViewer(host, opts = {}) {
     scene.environment = on ? envTex : null; sun.castShadow = on; sun.intensity = on ? 1.5 : 0.55 * PI; hemi.intensity = on ? 0.25 : 0.85 * PI;     // photo: the studio environment does most of the lighting
     for (const it of items) {
       if (on && !it.pm) it.pm = photoMat(it.p);
-      it.base = on ? it.pm : it.sm; if (it.mat !== addMat) it.mat = it.base; if (it !== picked) it.mesh.material = it.mat;
+      it.base = on ? it.pm : it.sm; if (it.mat !== addMat) it.mat = it.base; it.mesh.material = it.mat;
       it.mesh.castShadow = it.mesh.receiveShadow = on && it.p.a >= 1;
       it.capMat.color.copy(it.capSrgb); if (on) it.capMat.color.convertSRGBToLinear();
     }
@@ -162,6 +225,7 @@ export function createViewer(host, opts = {}) {
     if (S.ortho) Object.assign(ocam, { left: -half * asp, right: half * asp, top: half, bottom: -half, near: 0.01, far: D + 4 * R });
     else Object.assign(pcam, { aspect: asp, near: D > 3.2 * R ? D - 3 * R : Math.max(0.05, D / 300), far: D + 4 * R });
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    lineBias.value = 0.004 * R;
     sun.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), -0.4 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), 0.6 * D);
     sun.target.position.copy(cam.target); sun.target.updateMatrixWorld();
     if (S.photo) { const s = sun.shadow.camera; s.left = s.bottom = -1.3 * R; s.right = s.top = 1.3 * R; s.near = 0.1; s.far = 2 * D + 6 * R; s.updateProjectionMatrix(); }
@@ -205,15 +269,25 @@ export function createViewer(host, opts = {}) {
     if (box.isEmpty()) box.setFromObject(root);
     if (box.isEmpty()) box.set(new V3(-50, -50, -50), new V3(50, 50, 50));
     cam.target.copy(box.getCenter(new V3())); cam.R = box.getSize(new V3()).length() / 2 || 50;
-    const asp = (host.clientWidth || 1) / (host.clientHeight || 1);
-    cam.dist = cam.R / Math.sin(FOV / 2) * (asp < 1 ? 1 / asp : 1) * 0.86; place();
+    // the box's corners as seen from this direction: fit their spread across and up the screen, with a margin
+    const asp = (host.clientWidth || 1) / (host.clientHeight || 1), m = new THREE.Matrix4().makeRotationFromQuaternion(cam.q);
+    const rx = new V3().setFromMatrixColumn(m, 0), ry = new V3().setFromMatrixColumn(m, 1), rz = new V3().setFromMatrixColumn(m, 2);
+    // parallel: the widest corner sets the half-height; perspective: each corner must be inside the cone from where
+    // the eye is, nearer corners needing more room (|y| <= (D - z) tan(fov / 2))
+    const tan = Math.tan(FOV / 2), M = 1.08, c = new V3(); let D = 0;
+    for (let i = 0; i < 8; i++) {
+      c.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(cam.target);
+      const spread = Math.max(Math.abs(c.dot(ry)), Math.abs(c.dot(rx)) / asp) * M;
+      D = Math.max(D, S.ortho ? spread / tan : spread / tan + c.dot(rz));
+    }
+    cam.dist = Math.max(D, 1e-3); place();
   }
   // Look square at the cut from the side that was cut away, in parallel projection.
-  function faceCut() {
+  function faceCut(refit = false) {
     const back = clip.normal.clone().negate(), right = new V3(), up = new V3();
     if (Math.abs(back.z) < 0.7) { up.set(0, 0, 1); right.crossVectors(up, back).normalize(); up.crossVectors(back, right); }
     else { up.set(0, 1, 0); right.crossVectors(up, back).normalize(); up.crossVectors(back, right); }
-    basis(right, up, back); S.ortho = true; place();
+    basis(right, up, back); S.ortho = true; if (refit) fitBox(); else place();
   }
 
   // ---- model
@@ -225,7 +299,7 @@ export function createViewer(host, opts = {}) {
   }
   function build(m, keepView) {
     for (const g of [root, capRoot, ghostRoot]) while (g.children.length) g.remove(g.children[0]);
-    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; picked = null;
+    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; picked = null; sel = []; hov = null; drawMarks();
     const G = geometries(m), mats = {};
     m.parts.forEach((p, k) => {
       const key = p.c + '|' + p.a, sm = mats[key] || (mats[key] = std({ color: p.c, transparent: p.a < 1, opacity: p.a, depthWrite: p.a >= 1 }));
@@ -239,7 +313,8 @@ export function createViewer(host, opts = {}) {
       }
       const pm = S.photo ? photoMat(p) : null, use = pm || sm;
       const mesh = new THREE.Mesh(g.geom, use); mesh.renderOrder = p.a < 1 ? 2 : 0; mesh.castShadow = mesh.receiveShadow = S.photo && p.a >= 1;
-      const line = new THREE.LineSegments(EMPTY, edgeMat), soft = g.soft ? new THREE.LineSegments(g.soft, softMat) : null;
+      const line = new THREE.LineSegments2(EMPTY, edgeMat), soft = g.soft ? new THREE.LineSegments2(g.soft, softMat) : null;
+      line.frustumCulled = false; line.renderOrder = 1; if (soft) { soft.frustumCulled = false; soft.renderOrder = 1; }      // after the solid faces they lie on
       const sb = new THREE.Mesh(g.geom, stBack), sf = new THREE.Mesh(g.geom, stFront), ko = (p.t ? k + m.parts.length : k) * 3;   // t: filled after the rest (a tapped part's teeth over a plain screw)
       sb.renderOrder = ko + 1; sf.renderOrder = ko + 2;
       const capSrgb = new THREE.Color(p.c).multiplyScalar(0.92);
@@ -251,7 +326,7 @@ export function createViewer(host, opts = {}) {
       inner.add(mesh, line, sb, sf); if (soft) inner.add(soft); holder.add(inner); root.add(holder); capRoot.add(cap);
       let lo = new V3(Infinity, Infinity, Infinity), hi = new V3(-Infinity, -Infinity, -Infinity);
       for (let j = 0; j < world.length; j += 3) { lo.min(new V3(world[j], world[j + 1], world[j + 2])); hi.max(new V3(world[j], world[j + 1], world[j + 2])); }
-      items.push({ k, p, g, holder, mesh, line, soft, sb, sf, cap, capMat, capSrgb, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx,
+      items.push({ k, p, g, holder, inner, mesh, line, soft, sb, sf, cap, capMat, capSrgb, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx, src: m.meshes[p.m],
         center: lo.clone().add(hi).multiplyScalar(0.5), lo, hi, off: new V3(),
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
@@ -261,7 +336,7 @@ export function createViewer(host, opts = {}) {
     all.getCenter(asmCenter);
     const size = all.getSize(new V3()).length() || 100;
     capGeom.dispose(); capGeom = new THREE.PlaneGeometry(size * 3, size * 3); for (const it of items) it.cap.geometry = capGeom;
-    model = m;
+    model = m; m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
     if (!keepView) { S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
     else apply();
     emit('load', m);
@@ -274,6 +349,7 @@ export function createViewer(host, opts = {}) {
       it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible;
       it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on;
     }
+    if (sel.some((r) => !items[r.k]?.on) || (hov && !items[hov.k]?.on)) { sel = sel.filter((r) => items[r.k]?.on); if (hov && !items[hov.k]?.on) hov = null; drawMarks(); emit('selection', sel); }
     const shown = new Map(items.map((it) => [it.p.n, it.on]));
     for (const g of ghostRoot.children) { g.visible = shown.has(g.userData.n) ? shown.get(g.userData.n) : true; }
     if (!cutting) { clip.normal.set(0, 0, -1); clip.constant = 1e9; cutLines.visible = false; }
@@ -289,7 +365,7 @@ export function createViewer(host, opts = {}) {
     }
     changed();
   }
-  let cutTimer = 0;
+  let cutTimer = 0, cutSegs = new Float32Array(0);
 
   // The true outline of the cut: every triangle the plane crosses gives one segment.
   function outline(v) {
@@ -307,7 +383,7 @@ export function createViewer(host, opts = {}) {
         if (s0 !== s1) put(P, i, j, d0, d1, o); if (s1 !== s2) put(P, j, q, d1, d2, o); if (s2 !== s0) put(P, q, i, d2, d0, o);
       }
     }
-    cutLines.geometry.dispose(); cutLines.geometry = lines(out.slice(0, k)); cutLines.visible = S.axis !== 'off'; dirty = true;
+    cutLines.geometry.dispose(); cutLines.geometry = lines(out.slice(0, k)); cutLines.visible = S.axis !== 'off' && k > 0; cutSegs = out.subarray(0, k); dirty = true;
   }
 
   // Sections. {axis: 'x'|'y'|'z'} or {normal: [x, y, z]}; at: position along the normal; flip: keep the other side.
@@ -317,7 +393,7 @@ export function createViewer(host, opts = {}) {
     else { S.axis = o.axis; S.normal.copy(AX['xyz'.indexOf(o.axis)]); }
     S.at = o.at ?? 0; S.preset = o.preset ?? -1;
     S.flip = o.flip ?? (S.normal.z > 0.9);       // a cut across z keeps what is below and is seen from above
-    apply(); if (o.face !== false) { fitBox(); faceCut(); }
+    apply(); if (o.face !== false) faceCut(true);
   }
   // Presets from the file: {n, normal, at} or the older {k: 'a', deg} (a plane through the z axis) and {k: 'c', z}.
   function preset(i) {
@@ -338,12 +414,121 @@ export function createViewer(host, opts = {}) {
     const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= 1) || hits[0];
     return h ? { h, it: of(h) } : null;
   }
+  // A whole part, as the parts tree selects it. The same as selecting {kind: 'part'}.
   function select(it) {
     if (typeof it === 'string') it = items.find((x) => x.p.n === it) || null;
-    if (picked) picked.mesh.material = picked.mat;
-    picked = it || null; if (picked) picked.mesh.material = hiMat;
-    dirty = true; emit('select', picked ? { name: picked.p.n, group: picked.p.g, index: picked.k } : null);
+    if (typeof it === 'number') it = items[it] || null;
+    setSelection(it ? [{ k: it.k, kind: 'part' }] : []);
   }
+
+  // ---- faces, edges and points: Onshape's selection. A reference is {k: part, kind: 'face'|'edge'|'point'|'part',
+  // i: face or edge number, p: [x, y, z] for a point}; entity(ref) gives its geometry in model space for measuring.
+  let sel = [], hov = null;
+  const marks = [];
+  const sameRef = (a, b) => a && b && a.k === b.k && a.kind === b.kind && a.i === b.i && (a.kind !== 'point' || a.p.every((x, j) => Math.abs(x - b.p[j]) < 1e-6));
+  const segsOf = (m) => {                // the part's edge segments: sharp then soft, as the file's edge list counts them
+    if (m._segs) return m._segs;
+    const a = m.edges || m.crease || new Float32Array(0), b = m.soft || new Float32Array(0), out = new Float32Array(a.length + b.length); out.set(a); out.set(b, a.length);
+    return (m._segs = out);
+  };
+  const edgeAt = (m, seg) => { const L = m.edgeInfo; if (!L) return -1; let lo = 0, hi = L.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (L[mid].t0 <= seg) lo = mid; else hi = mid - 1; } return lo; };
+  const M4 = new THREE.Matrix4(), q3 = new V3(), q4 = new V3();
+  // What is under the pointer: a point (edge end) within 7 px, else an edge within 5 px, else the face; on a cut face
+  // the part. Hidden and cut-away geometry is never picked.
+  function pickAt(x, y) {
+    const hit = hitAt(x, y); if (!hit) return null;
+    const it = hit.it, m = it.src, r = canvas.getBoundingClientRect(), sx = x - r.left, sy = y - r.top;
+    const back = hit.h.face && hit.h.face.normal.clone().transformDirection(it.mesh.matrixWorld).dot(ray.ray.direction) > 0;
+    if (S.axis !== 'off' && back) return { k: it.k, kind: 'part', cut: true };       // the ray went through a cut face
+    const seg = segsOf(m), W = it.mesh.matrixWorld, far = hit.h.distance + 0.01 * cam.R;
+    M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(W);
+    const scr = (i, out) => { q3.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(M4); out[0] = (q3.x + 1) / 2 * r.width; out[1] = (1 - q3.y) / 2 * r.height; return q3.z <= 1; };
+    const seen = (i) => { q4.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(W); return q4.distanceTo(ray.ray.origin) <= far && clip.distanceToPoint(q4) >= -1e-6; };
+    let best = { d: 5, s: -1, end: null }; const A = [0, 0], B = [0, 0];
+    if (m.edgeInfo) {
+      // ends of edges first: corners
+      for (const e of m.edgeInfo) for (const i of [e.t0 * 6, (e.t0 + e.n) * 6 - 3]) {
+        if (!scr(i, A)) continue; const d = Math.hypot(A[0] - sx, A[1] - sy);
+        if (d < 7 && (!best.end || d < best.dEnd) && seen(i)) { q4.set(seg[i], seg[i + 1], seg[i + 2]).applyMatrix4(W); best.end = q4.toArray().map((v) => +v.toFixed(5)); best.dEnd = d; }
+      }
+      if (best.end) return { k: it.k, kind: 'point', p: best.end };
+      for (let i = 0; i < seg.length; i += 6) {
+        if (!scr(i, A) || !scr(i + 3, B)) continue;
+        const ux = B[0] - A[0], uy = B[1] - A[1], l2 = ux * ux + uy * uy, t = l2 ? Math.max(0, Math.min(1, ((sx - A[0]) * ux + (sy - A[1]) * uy) / l2)) : 0;
+        const d = Math.hypot(A[0] + t * ux - sx, A[1] + t * uy - sy);
+        if (d < best.d && (seen(i) || seen(i + 3))) best = { d, s: i / 6 };
+      }
+      if (best.s >= 0) return { k: it.k, kind: 'edge', i: edgeAt(m, best.s) };
+    }
+    const F = facesOf(m);
+    return { k: it.k, kind: 'face', i: F.tri[hit.h.faceIndex] };
+  }
+
+  // A reference's geometry in model space (explode offsets included), for measure.js.
+  function entity(ref) {
+    const it = items[ref.k]; if (!it) return null;
+    const m = it.src, W = it.mesh.matrixWorld, name = it.p.n;
+    const pt = (v, j = 0) => new V3(v[j], v[j + 1], v[j + 2]).applyMatrix4(W), dir = (v, j) => new V3(v[j], v[j + 1], v[j + 2]).transformDirection(W);
+    const cloud = (P, idx) => { const out = new Float32Array(idx.length * 3); idx.forEach((i, k) => { q3.set(P[3 * i], P[3 * i + 1], P[3 * i + 2]).applyMatrix4(W); out[3 * k] = q3.x; out[3 * k + 1] = q3.y; out[3 * k + 2] = q3.z; }); return out; };
+    if (ref.kind === 'point') return { kind: 'point', name, p: new V3(...ref.p) };
+    if (ref.kind === 'part') {
+      const P = m.pos, all = new Float32Array(P.length);
+      for (let i = 0; i < P.length; i += 3) { q3.set(P[i], P[i + 1], P[i + 2]).applyMatrix4(W); all[i] = q3.x; all[i + 1] = q3.y; all[i + 2] = q3.z; }
+      return { kind: 'part', name, ...meshProps(all, m.idx), pts: all };
+    }
+    if (ref.kind === 'face') {
+      const f = facesOf(m).list[ref.i]; if (!f) return null;
+      const used = new Set(); eachTri(f, (t) => { used.add(m.idx[3 * t]); used.add(m.idx[3 * t + 1]); used.add(m.idx[3 * t + 2]); });
+      const v = f.v, e = { kind: 'face', name, type: f.type, area: f.size, pts: cloud(m.pos, [...used]) };
+      if (f.type === 'p') Object.assign(e, { o: pt(v), n: dir(v, 3) });
+      else if (f.type === 'c') Object.assign(e, { o: pt(v), d: dir(v, 3), r: v[6], inner: !!v[7] });
+      else if (f.type === 'k') Object.assign(e, { o: pt(v), d: dir(v, 3), half: v[6], inner: !!v[7] });
+      else if (f.type === 's') Object.assign(e, { o: pt(v), r: v[3], inner: !!v[4] });
+      else if (f.type === 't') Object.assign(e, { o: pt(v), d: dir(v, 3), R: v[6], r: v[7] });
+      return e;
+    }
+    const L = m.edgeInfo?.[ref.i]; if (!L) return null;
+    const seg = segsOf(m), idx = []; for (let s = L.t0; s < L.t0 + L.n; s++) idx.push(2 * s, 2 * s + 1);
+    const v = L.v, e = { kind: 'edge', name, type: L.type, length: L.size, pts: cloud(seg, idx) };
+    if (L.type === 'l') Object.assign(e, { a: pt(v), b: pt(v, 3) });
+    else if (L.type === 'c') Object.assign(e, { o: pt(v), d: dir(v, 3), r: v[6] });
+    return e;
+  }
+
+  // Highlights: a copy of the face's triangles or the edge's segments, drawn over the part and moving with it.
+  function markOf(ref, hover) {
+    const it = items[ref.k]; if (!it || !it.on) return null;
+    if (ref.kind === 'part') { const o = new THREE.Mesh(it.g.geom, hover ? hovFace : selFace); o.renderOrder = 5; return [it, o]; }
+    if (ref.kind === 'face') {
+      const f = facesOf(it.src).list[ref.i]; if (!f) return null;
+      // the part's own points and normals, with an index of just this face's triangles
+      const G = it.g.geom, src = G.index.array, n = f.tris ? f.tris.length : f.n, idx = new Uint32Array(n * 3); let k = 0;
+      eachTri(f, (t) => { idx[k++] = src[3 * t]; idx[k++] = src[3 * t + 1]; idx[k++] = src[3 * t + 2]; });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', G.attributes.position); g.setAttribute('normal', G.attributes.normal); g.setIndex(new THREE.BufferAttribute(idx, 1));
+      const o = new THREE.Mesh(g, hover ? hovFace : selFace); o.renderOrder = 5; o.userData.own = true; return [it, o];
+    }
+    if (ref.kind === 'edge') {
+      const L = it.src.edgeInfo?.[ref.i]; if (!L) return null;
+      const o = new THREE.LineSegments2(lines(segsOf(it.src).slice(L.t0 * 6, (L.t0 + L.n) * 6)), hover ? hovEdge : selEdge); o.renderOrder = 6; o.frustumCulled = false; o.userData.own = true;
+      return [it, o];
+    }
+    return null;                          // points are drawn by the page (a dot over the canvas)
+  }
+  function drawMarks() {
+    for (const o of marks) { o.parent?.remove(o); if (o.userData.own) { const g = o.geometry; if (g.index) { g.deleteAttribute('position'); g.deleteAttribute('normal'); } g.dispose(); } }   // shared points stay
+    marks.length = 0;
+    for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
+      const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
+    }
+    picked = sel.length === 1 && sel[0].kind === 'part' ? items[sel[0].k] : null; dirty = true;
+  }
+  function setSelection(list) {
+    sel = list.filter((r) => items[r.k]); drawMarks(); emit('selection', sel);
+    const it = sel.length ? items[sel[sel.length - 1].k] : null;
+    emit('select', it ? { name: it.p.n, group: it.p.g, index: it.k } : null);
+  }
+  function toggle(ref) { if (!ref) return; const i = sel.findIndex((s) => sameRef(s, ref)); setSelection(i >= 0 ? sel.filter((_, j) => j !== i) : [...sel, ref]); }
+  function hover(ref) { if (sameRef(ref, hov) || (!ref && !hov)) return; hov = ref; drawMarks(); emit('hover', ref); }
   const toScreen = (v) => { const r = canvas.getBoundingClientRect(), q = v.clone().project(camera); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; };
   // A point for measuring: snapped to the nearest mesh corner or section-outline point within 10 px unless free.
   function pointAt(x, y, free) {
@@ -359,12 +544,12 @@ export function createViewer(host, opts = {}) {
       let best = 10, sn = null; const near = 12 * perPixel();
       const test = (v) => { const [u, w] = toScreen(v), d = Math.hypot(u - sx, w - sy); if (d < best) { best = d; sn = v; } };
       if (hit && !onCut) { const P = hit.h.object.geometry.attributes.position, f = hit.h.face; for (const i of [f.a, f.b, f.c]) test(new V3().fromBufferAttribute(P, i).applyMatrix4(hit.h.object.matrixWorld)); }
-      const C = cutLines.visible && cutLines.geometry.attributes.position;
-      if (C) for (let i = 0; i < C.count; i++) { const v = new V3().fromBufferAttribute(C, i); if (v.distanceTo(p) < near) test(v); }
+      const C = cutLines.visible && cutSegs.length ? cutSegs : null, at = (v, i) => v.set(C[3 * i], C[3 * i + 1], C[3 * i + 2]);
+      if (C) for (let i = 0; i < C.length / 3; i++) { const v = at(new V3(), i); if (v.distanceTo(p) < near) test(v); }
       if (!sn && C) {          // no corner near: the nearest point on the outline's lines (long straight cut edges have corners only at their ends)
         let bestD = near; const a = new V3(), b = new V3(), q = new V3(), ab = new V3();
-        for (let i = 0; i + 1 < C.count; i += 2) {
-          a.fromBufferAttribute(C, i); b.fromBufferAttribute(C, i + 1); ab.subVectors(b, a);
+        for (let i = 0; i + 1 < C.length / 3; i += 2) {
+          at(a, i); at(b, i + 1); ab.subVectors(b, a);
           const t = Math.max(0, Math.min(1, ab.lengthSq() ? q.subVectors(p, a).dot(ab) / ab.lengthSq() : 0));
           q.copy(a).addScaledVector(ab, t); const d = q.distanceTo(p); if (d < bestD) { bestD = d; sn = q.clone(); }
         }
@@ -377,14 +562,14 @@ export function createViewer(host, opts = {}) {
   // ---- what changed against another version: new or altered parts green, what they replaced red and see-through
   function compare(prev) {
     while (ghostRoot.children.length) ghostRoot.remove(ghostRoot.children[0]);
-    for (const it of items) { it.mat = it.base; if (it !== picked) it.mesh.material = it.base; }
+    for (const it of items) { it.mat = it.base; it.mesh.material = it.base; }
     if (!prev) { dirty = true; return null; }
     const sig = (p) => p.h || JSON.stringify([p.m, p.x, p.c]);
     // parts are matched by their path in the tree; repeats of one path by their order
     const keyed = (parts) => { const seen = {}; return parts.map((p) => { const b = p.g + '/' + p.n; seen[b] = (seen[b] || 0) + 1; return [b + '#' + seen[b], p]; }); };
     const nowK = keyed(model.parts), oldK = keyed(prev.parts), keyOf = new Map(nowK.map(([k, p]) => [p, k]));
     const old = new Map(oldK), now = new Map(nowK); let add = 0, del = 0;
-    for (const it of items) { const o = old.get(keyOf.get(it.p)); if (!o || sig(o) !== sig(it.p) || (!it.p.h && prev.meshes[o.m]?.pos.length !== model.meshes[it.p.m].pos.length)) { it.mat = addMat; if (it !== picked) it.mesh.material = addMat; add++; } }
+    for (const it of items) { const o = old.get(keyOf.get(it.p)); if (!o || sig(o) !== sig(it.p) || (!it.p.h && prev.meshes[o.m]?.pos.length !== model.meshes[it.p.m].pos.length)) { it.mat = addMat; it.mesh.material = addMat; add++; } }
     const G = geometries(prev);
     for (const [k, p] of oldK) {
       const n = now.get(k); if (n && sig(n) === sig(p) && (p.h || prev.meshes[p.m].pos.length === model.meshes[n.m].pos.length)) continue; del++;
@@ -399,20 +584,28 @@ export function createViewer(host, opts = {}) {
     return x - r.left < b || r.right - x < b || y - r.top < b || r.bottom - y < b; };
   const angAt = (x, y) => { const r = canvas.getBoundingClientRect(); return Math.atan2(y - r.top - r.height / 2, x - r.left - r.width / 2); };
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  const ptrs = new Map(); let mode = null, moved = 0, pinch = 0, twist = 0;
+  const ptrs = new Map(); let mode = null, moved = 0, pinch = 0, twist = 0, button = 0, hoverAt = null, hoverRaf = 0;
+  const big = () => (model?._tris || 0) > (opts.hoverLimit ?? 1e7);       // hover is a raycast per move: skipped on huge models
+  function hoverSoon(x, y) {
+    hoverAt = [x, y]; if (hoverRaf || opts.hover === false) return;
+    hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; if (!hoverAt || ptrs.size || big()) return; hover(pickAt(...hoverAt)); });
+  }
   const rimOK = opts.rim !== false;
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => {
     e.preventDefault(); canvas.focus({ preventScroll: true });
     try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* synthetic events */ }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0;
-    if (ptrs.size === 1) mode = (e.button === 2 || e.button === 1 || e.shiftKey) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
+    // Onshape's mouse: right-drag turns, middle-drag or Ctrl + right-drag pans. Left-drag also turns (trackpads,
+    // touch, and what most web viewers do); Shift-drag pans.
+    button = e.button;
+    if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
     host.classList.toggle('cv-rolling', mode === 'roll');
   });
   canvas.addEventListener('pointermove', (e) => {
     const p = ptrs.get(e.pointerId);
-    if (!p) { if (!ptrs.size && rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); return; }
+    if (!p) { if (!ptrs.size) { if (rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); if (e.pointerType === 'mouse') hoverSoon(e.clientX, e.clientY); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y, a0 = angAt(p.x, p.y); p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
     if (mode === 'orbit') turn(-dx * 0.0075, -dy * 0.0075);
     else if (mode === 'roll') roll(wrap(angAt(p.x, p.y) - a0));
@@ -422,13 +615,14 @@ export function createViewer(host, opts = {}) {
       roll(wrap(t - twist)); twist = t; pan(dx / 2, dy / 2); if (pinch > 0 && d > 0) zoom(pinch / d, (q[0].x + q[1].x) / 2, (q[0].y + q[1].y) / 2); pinch = d;
     }
   });
-  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); });
+  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; hover(null); });
   const lift = (e) => {
     if (!ptrs.has(e.pointerId)) return;
-    const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup' && (mode === 'orbit' || mode === 'roll' || (mode === 'pan' && e.button === 0));
+    const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
     mode = ptrs.size === 1 ? 'orbit' : null; host.classList.remove('cv-rolling');
-    if (tap) emit('tap', { x: e.clientX, y: e.clientY, shift: e.shiftKey });
+    if (tap && button === 2) emit('menu', { x: e.clientX, y: e.clientY });
+    else if (tap && button === 0) emit('tap', { x: e.clientX, y: e.clientY, shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey });
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('lostpointercapture', lift);
   canvas.addEventListener('wheel', (e) => {
@@ -439,7 +633,9 @@ export function createViewer(host, opts = {}) {
   }, { passive: false });
   canvas.addEventListener('dblclick', () => { if (S.axis !== 'off') { S.flip = !S.flip; apply(); faceCut(); } });
 
-  const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); place(); };
+  const WIDTH = new Map([[edgeMat, 1.1], [softMat, 1], [cutMat, 1.8], [selEdge, 3], [hovEdge, 2.5]]);
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false);
+    const r = renderer.getDrawingBufferSize(new THREE.Vector2()); for (const m of lineMats) { m.resolution.copy(r); m.linewidth = (WIDTH.get(m) || 1) * dpr(); } place(); };
   const ro = new ResizeObserver(resize); ro.observe(host);
   (function loop() { if (disposed) return; requestAnimationFrame(loop); if (dirty) { dirty = false; renderer.render(scene, camera); emit('frame'); } })();
   resize();
@@ -476,8 +672,9 @@ export function createViewer(host, opts = {}) {
     showAll() { for (const it of items) it.on = true; apply(); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },
     refresh: apply,
-    select, hitAt, pointAt, toScreen, perPixel, compare, getState, setState, theme,
-    get picked() { return picked; },
+    select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,
+    get picked() { return picked; }, get selection() { return sel; }, setSelection, toggle, hover, entity, marks, facesOf,
+    clearSelection() { setSelection([]); },
     on(ev, f) { (listeners[ev] ||= []).push(f); return () => { listeners[ev] = listeners[ev].filter((g) => g !== f); }; },
     redraw() { dirty = true; },
     renderNow() { renderer.render(scene, camera); },
