@@ -44,7 +44,21 @@ export enum RP50HPart
     annotation { "Name" : "Through tube" }
     THROUGH_TUBE,
     annotation { "Name" : "CRB (IKO CRBT 405 A)" }
-    CRB
+    CRB,
+    annotation { "Name" : "Stator side (housing, rings, dome, CRB, ring screws)" }
+    STATOR_SIDE,
+    annotation { "Name" : "Output side (output parts and their screws)" }
+    OUTPUT_SIDE
+}
+
+const STATOR_PARTS = [RP50HPart.HOUSING, RP50HPart.FRONT_RING, RP50HPart.REAR_RING, RP50HPart.DOME_COVER, RP50HPart.CRB];
+
+function wanted(choice is RP50HPart, part is RP50HPart) returns boolean
+{
+    if (choice == RP50HPart.ALL || choice == part)
+        return true;
+    const stator = isIn(part, STATOR_PARTS);
+    return (choice == RP50HPart.STATOR_SIDE && stator) || (choice == RP50HPart.OUTPUT_SIDE && !stator);
 }
 
 annotation { "Feature Type Name" : "EYOU RP50H parts",
@@ -65,12 +79,17 @@ export const eyouRp50hParts = defineFeature(function(context is Context, id is I
         for (var i = 0; i < size(parts); i += 1)
         {
             const p = parts[i];
-            if (definition.part != RP50HPart.ALL && definition.part != p.part)
+            if (!wanted(definition.part, p.part))
                 continue;
             buildPart(context, id + ("p" ~ i), p);
+            if (p.part == RP50HPart.HOUSING || p.part == RP50HPart.OUTPUT_CARRIER)
+                // Part-owned axis connector at the origin, +Z toward the output: the assembly's revolute.
+                opMateConnector(context, id + ("p" ~ i) + "axis", {
+                            "coordSystem" : coordSystem(vector(0, 0, 0) * meter, vector(1, 0, 0), vector(0, 0, 1)),
+                            "owner" : qBodyType(qCreatedBy(id + ("p" ~ i), EntityType.BODY), BodyType.SOLID) });
             built += 1;
         }
-        if (definition.part == RP50HPart.CRB || (definition.part == RP50HPart.ALL && definition.withCrb))
+        if (definition.part == RP50HPart.CRB || ((definition.part == RP50HPart.ALL || definition.part == RP50HPart.STATOR_SIDE) && definition.withCrb))
         {
             // IKO CRBT 405 A, 40 x 51 x 5, centred in the housing seat (front split .. 5 mm behind it).
             buildCrossedRollerBearing(context, id + "crb", 40 * millimeter, 51 * millimeter, 5 * millimeter, 0 * millimeter);
@@ -79,7 +98,14 @@ export const eyouRp50hParts = defineFeature(function(context is Context, id is I
                         "transform" : transform(vector(0, 0, S.zFrontSplit - 2.5) * millimeter) });
             built += 1;
         }
-        reportFeatureInfo(context, id, built ~ " parts built; " ~ S.linked ~ " skeleton values read, " ~ size(S.missing) ~ " defaults used");
+        var clashes = 0;
+        if (definition.part == RP50HPart.ALL || definition.part == RP50HPart.STATOR_SIDE || definition.part == RP50HPart.OUTPUT_SIDE)
+            built += buildScrews(context, id + "scr", S, definition.part);
+        if (definition.part == RP50HPart.ALL)
+        {
+            clashes = clashCheck(context, qBodyType(qCreatedBy(id, EntityType.BODY), BodyType.SOLID));
+        }
+        reportFeatureInfo(context, id, clashes ~ " clashes; " ~ built ~ " parts built; " ~ S.linked ~ " skeleton values read, " ~ size(S.missing) ~ " defaults used");
         if (size(S.missing) > 0)
             reportFeatureWarning(context, id, "Not found in the skeleton, table default used: " ~ toString(S.missing));
     });
@@ -404,6 +430,75 @@ function partsTable(S is map) returns array
       "poly" : [[2.1, -1.85], [2.9, -1.85], [2.9, S.zDomeBottom + 3.1], [2.1, S.zDomeBottom + 3.1]],
       "ops" : [] }
     ];
+}
+
+// ---------------------------------------------------------------- screws and clash check
+// Countersunk screws, flush in their countersinks: nominal shank through the clearance
+// hole, then the tap-drill diameter less 0.1 below the split, standing in for the thread.
+// Head 0.2 under the countersink. zTop: head top; s: direction into the joint;
+// split: where the thread starts; len: under-head length.
+function screwTable(S is map) returns array
+{
+    const FS = S.zFrontSplit;
+    const RS = S.zRearSplit;
+    const Z0 = S.zOut;
+    return [
+        { "n" : "M2 csk screw, front ring", "q" : S.frontRingScrews, "zTop" : S.zFront, "s" : -1, "d" : 2, "dk" : 3.8, "dm" : 1.5, "split" : FS, "len" : S.zFront - FS + 4 },
+        { "n" : "M2 csk screw, rear ring", "q" : S.rearRingScrews, "zTop" : S.zRear, "s" : 1, "d" : 2, "dk" : 3.8, "dm" : 1.5, "split" : RS, "len" : RS - S.zRear + 3.5 },
+        { "n" : "M2 csk screw, output plate", "q" : S.plateScrews, "zTop" : Z0 - 0.5, "s" : -1, "d" : 2, "dk" : 4.0, "dm" : 1.5, "split" : -3.55, "len" : Z0 - 0.5 + 3.55 + 3 },
+        { "n" : "M1.6 csk screw, output cap", "q" : S.capScrews, "zTop" : Z0 - 0.65, "s" : -1, "d" : 1.6, "dk" : 3.2, "dm" : 1.15, "split" : -1.85, "len" : Z0 - 0.65 + 1.85 + 2.5 },
+        { "n" : "M2 csk screw, carrier rear plate", "q" : { "r" : 14.5, "a" : POSTS }, "zTop" : FS - 12.2, "s" : 1, "d" : 2, "dk" : 4.4, "dm" : 1.5, "split" : FS - 10.7, "len" : 5 }
+    ];
+}
+
+function buildScrews(context is Context, id is Id, S is map, choice is RP50HPart) returns number
+{
+    const T = screwTable(S);
+    var n = 0;
+    for (var i = 0; i < size(T); i += 1)
+    {
+        const c = T[i];
+        if (choice == RP50HPart.STATOR_SIDE && i > 1)
+            continue;
+        if (choice == RP50HPart.OUTPUT_SIDE && i < 2)
+            continue;
+        const tSplit = c.s * (c.split - c.zTop);
+        const ut = [[0, 0], [c.dk / 2, 0], [c.d / 2, (c.dk - c.d) / 2], [c.d / 2, tSplit], [c.dm / 2, tSplit], [c.dm / 2, c.len], [0, c.len]];
+        var rz = [];
+        for (var q in ut)
+            rz = append(rz, [q[0], c.zTop + c.s * q[1]]);
+        const sid = id + ("s" ~ i);
+        const seed = revolveRZ(context, sid + "t", c.q.r, rz);
+        const bodies = aroundAxis(context, sid + "p", seed, c.q.a);
+        setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.NAME, "value" : c.n });
+        setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.APPEARANCE, "value" : color(0.15, 0.15, 0.17) });
+        setProperty(context, { "entities" : bodies, "propertyType" : PropertyType.MATERIAL, "value" : STEEL_42CRMO4 });
+        n += size(c.q.a);
+    }
+    return n;
+}
+
+// Every pair of solids that overlaps in volume (touching faces are fine), printed by name.
+function clashCheck(context is Context, solids is Query) returns number
+{
+    const hits = evCollision(context, { "tools" : solids, "targets" : solids });
+    var n = 0;
+    var touching = 0;
+    for (var h in hits)
+    {
+        if (h.toolBody == h.targetBody)
+            continue;
+        if (match(toString(h["type"]), "ABUT.*").hasMatch)
+        {
+            touching += 1;
+            continue;
+        }
+        n += 1;
+        println("CLASH " ~ toString(h["type"]) ~ " " ~ getProperty(context, { "entity" : h.toolBody, "propertyType" : PropertyType.NAME }) ~ " x "
+                ~ getProperty(context, { "entity" : h.targetBody, "propertyType" : PropertyType.NAME }));
+    }
+    println("CLASH CHECK: " ~ n ~ " overlapping, " ~ touching ~ " touching (pairs counted both ways)");
+    return n;
 }
 
 // ---------------------------------------------------------------- builders

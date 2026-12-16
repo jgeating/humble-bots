@@ -376,3 +376,5 @@ Traps on the way:
 - **Shift-click in the feature list selects a range**, not one extra item. To add Origin to an edge selection, select the edge in the view first, then shift-click Origin right after it (it worked that way), or use the Measured variable's entity field.
 - **Checking a move along X:** a Measured variable (Distance, Minimum) from an end edge to the Origin fills hidden dx/dy/dz fields that a page search reads. Cancel the feature afterwards.
 - **The part's context menu changes once a material is set** ("Assign material" becomes "Edit material" and the rows shift). A fixed-position click meant for Edit appearance opened Copy part (a Transform). Take a screenshot of the menu before clicking.
+
+- **Assembly insert, many parts (2026-12-16):** clicking single parts in the Insert dialog placed some small parts away from their Part Studio positions, and fast consecutive clicks were dropped. Clicking the whole Part Studio row inserts every part where it sits in the studio, so split the parts into one Part Studio per rigid group (a FeatureScript choice per side) and insert each studio whole.
