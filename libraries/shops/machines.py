@@ -43,6 +43,8 @@ def maker(s):
 
 # (maker or None, regex on 'model stated type', kind); first match wins, so specific before general
 RULES = [
+    (None, r'tumbl|vibratory|portaburr|electropolish', 'finishing'),
+    (None, r'spot weld|\bkva\b', 'welder'), (None, r'pad print', 'other'),
     (None, r'swiss|sliding head|escomatic', 'swiss'),
     (None, r'engine lathe|toolroom lathe|tool room lathe|manual lathe', 'manual_lathe'),
     (None, r'mill ?/ ?turn|mill-turn|multi-?task', 'mill_turn'), (None, r'horizontal machining|\bhmc\b|horizontal boring', 'hmc'),
@@ -52,7 +54,7 @@ RULES = [
     (None, r'screw machine|ultramatic|davenport|acme|multi-?spindle|#\d+ automatic|\b0?0g\b', 'screw_machine'),
     (None, r'\bvtl\b|vertical (turret|boring|turning)|vertical lathe|megaturn|\bvt-?\d', 'vtl'),
     (None, r'centerless|centreless', 'grinder_centerless'),
-    (None, r'universal.*grind|cylindrical|\bi\.?d\.?\s?[-/&]\s?o\.?d\b|\bo\.?d\.?\s?[-/&]\s?i\.?d\b', 'grinder_cyl'),
+    (None, r'(universal|cylindrical|\bi\.?d\.?\s?[-/&]\s?o\.?d\b|\bo\.?d\.?\s?[-/&]\s?i\.?d\b).*grind', 'grinder_cyl'),
     (None, r'jig ?grind', 'grinder_other'), (None, r'jig ?bor', 'jig_borer'),
     (None, r'\bcmm\b|coordinate meas|crysta|contura|eclipse|duramax|global s|\bxcel|romer|faro|scanning arm|absolute arm', 'cmm'),
     (None, r'comparator|vision|smartscope|optical meas|keyence ?(im|xm)|\bim-?\d|\bxm-?\d|micro-?vu|quick ?vision|profile proj', 'vision_measure'),
@@ -66,7 +68,7 @@ RULES = [
     (None, r'robot.*weld|weld.*robot|electron beam|laser weld', 'weld_robot'),
     (None, r'\bhon(e|ing)\b|lapping|lapmaster|sunnen', 'hone'),
     (None, r'gear (hob|shap|cut|grind)|hobb', 'gear_machine'), (None, r'router', 'router'),
-    (None, r'robodrill|robo drill|speedio|drill.?tap|milltap|tapping cent', 'drill_tap'),
+    (None, r'robodrill|robo drill|speedio(?! ?m\d)|drill.?tap|milltap|tapping cent', 'drill_tap'),
     ('Stratasys', r'polyjet|objet|connex|eden|\bj\d', 'printer_polyjet'), ('Stratasys', r'origin', 'printer_resin'),
     ('Markforged', r'metal', 'printer_metal'), ('Formlabs', r'fuse', 'printer_powder'), ('Formlabs|Carbon|3D Systems', r'', 'printer_resin'),
     ('EOS', r'^m|\bm ?\d', 'printer_metal'), ('EOS|HP', r'', 'printer_powder'), ('Desktop Metal|Velo3D|VulcanForms', r'', 'printer_metal'),
@@ -98,12 +100,12 @@ RULES = [
     ('Fanuc', r'', 'drill_tap'), ('Brother', r'u500|5 ?ax', 'mill_5ax'), ('Brother', r'm1[45]0|m200|m300', 'mill_turn'), ('Brother', r'', 'drill_tap'),
     ('Nakamura-Tome', r'wt|ntj|nty|\btw|ntrx|\bjx|\bmx|my|tmc|\bm\b|\d+m\b|live|\by\b|sub', 'mill_turn'), ('Nakamura-Tome', r'', 'lathe'),
     ('Miyano', r'bna|bne|bnx|abx|bnd|anx|sy|y\b', 'mill_turn'),
-    ('Tsugami', r'chucker|\bm\d+y|\bp\d', 'lathe'), ('Citizen|Star|Tsugami|Tornos|Hanwha|Nexturn', r'', 'swiss'),
+    ('Hanwha', r'\bmill', 'vmc'), ('Tsugami', r'chucker|\bm\d+y|\bp\d', 'lathe'), ('Citizen|Star|Tsugami|Tornos|Hanwha|Nexturn', r'', 'swiss'),
     ('Hardinge', r'hsl|hlv|toolroom|tool room|manual|engine', 'manual_lathe'), ('Hardinge', r'hand screw|\bdsm|\bhc\b|chucker', 'screw_machine'),
     ('Hardinge', r'bridgeport|vmc|\bxr|\bv\d|vertical', 'vmc'),
     ('Fadal', r'trunnion|5 ?ax', 'mill_5ax'), ('Fadal', r'', 'vmc'),
-    ('Bridgeport', r'lathe|ez ?path', 'manual_lathe'), ('Bridgeport', r'gx|vmc|xr|xv|v\d{3}|romi|interact|boss|vertical machining', 'vmc'), ('Bridgeport', r'', 'knee_mill'),
-    ('ProtoTRAK', r'trl|lathe|\blx|slx|1[0-9]{3}|2[0-9]{3}', 'manual_lathe'), ('ProtoTRAK', r'', 'knee_mill'),
+    ('Bridgeport', r'lathe|ez ?path', 'manual_lathe'), ('Bridgeport', r'torq|xp\d|machining cent|gx|vmc|xr|xv|v\d{3}|romi|interact|boss|vertical machining', 'vmc'), ('Bridgeport', r'', 'knee_mill'),
+    ('ProtoTRAK', r'trl|lathe|\blx\b|slx|\b(1440|1630|1745|1840|1845|2460|2470)(?!\d)', 'manual_lathe'), ('ProtoTRAK', r'', 'knee_mill'),
     ('Hurco', r'\d+u\b|vc.*sr|5 ?ax|\bu\b', 'mill_5ax'), ('Hurco', r'\btm', 'lathe'), ('Hurco', r'\bvm|\bbx|\bkm|vmx', 'vmc'),
     ('Doosan|Hyundai WIA', r'dvf|5 ?ax', 'mill_5ax'), ('Doosan|Hyundai WIA', r'vt\b|vtr|puma ?v', 'vtl'), ('Doosan|Hyundai WIA', r'(puma|lynx|l\d+).*(y|m|smx)\b|(puma|lynx) ?\d+ ?\w*(y|m)\w*\b|\bsy ?\d|smx|mx', 'mill_turn'),
     ('Doosan|Hyundai WIA', r'puma|lynx|skt|\bl-?\d|lathe|\bhd', 'lathe'), ('Doosan|Hyundai WIA', r'dbc|\bbm\b', 'large_mill'),
@@ -160,6 +162,8 @@ def kind_of(mk, model, stated, rawtype, ptype, rule_only=False):
     if ptype == 'accessory':
         k = next((k for p, ms, k in RX if ms is None and p.search(text)), None)
         return k if k in ('saw', 'weld_robot', 'shear') else 'accessory'
+    if re.search(r'\bvmc\b|vertical machining', str(model or ''), re.I):   # the model's own name says VMC
+        return 'mill_5ax' if re.search(r'\b5[- ]?ax', text, re.I) else 'vmc'
     for p, ms, k in RX:
         if rule_only and not p.pattern:
             continue
