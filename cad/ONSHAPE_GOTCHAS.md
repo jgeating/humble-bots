@@ -291,3 +291,14 @@ Traps on the way:
 - **Picking a hole edge through a pocket can grab the part underneath.** The tapped hole in the housing below won over the ring's own edge, and the connector name in the mate dialog showed "Housing". Hide the part underneath for that pick. For a screw's own connector, pick its "Near" row in the instance list rather than clicking the screw.
 - **A screw that goes in from the far side lands upside-down.** Use the mate's flip-primary-axis button, then tune the Z offset in a section view. The offsets that gave a flush head here were: ISO 10642 M2 −2.0 and M2.5 −2.6 against the countersink's top rim.
 - **A section view is not saved with the document**, and after a reload it comes back off. A section on the Front plane keeps the back half, so look from Back (shift+2) to see the cut.
+
+## Lessons from the RP70H follower build (2026-12-16, side session)
+
+- **Use real sketch lines to close a region.** "Use" on derived skeleton curves can pick short segments split by other derived sketches' points, leaving open ends. Derived curves alone never close a profile. Draw your own lines snapped onto the derived vertices.
+- **Where you place a dimension sets its type.** Placed between the two points' y values it is a vertical distance; placed outside, it is aligned. Escape does not cancel a dimension that is already placed.
+- **A duplicated Part Studio keeps the source's hidden state.** Derived sketches hidden in the source stay hidden in the duplicate. Show them in the expanded Derive feature before picking.
+- **Choosing a feature-pattern axis by clicking a model face** adds that face's feature to "Features to pattern". Use a derived line, a circular edge or the Output connector row instead.
+- **Annular parts are fastest as an offset plane, two diameter circles and an extrude.** Duplicate a finished tab, then edit the offset, the two diameters and the depth.
+- **The scroll wheel zooms only about 2 % per tick.** "Zoom to selection" on a sketch line is the quick way in.
+- **When a sketch region lies on a part face, clicking it in Extrude picks the face.** Use right-click › Select other… › "Face of Sketch N".
+- **Ticking "Starting offset" in Extrude resets New/Add to New.** Set Add again afterwards.
