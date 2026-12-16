@@ -158,6 +158,18 @@ def sourceability(r):
     return 1 if rt in ("rfq", "distributor") else 0
 
 
+def tidy(r):
+    """Reader wording only, no value changes: a series code that opens a name in capitals ("ace cylinder tube" ->
+    "ACE cylinder tube", "dnc_b" -> "DNC-B"), a capital first letter, and "unstated" put into words."""
+    n = r.get("name")
+    if n:
+        n = re.sub(r"^([a-z0-9]+(?:_[a-z0-9]+)*)(?= cylinder tube\b)", lambda m: m[1].upper().replace("_", "-"), n)
+        r["name"] = n[:1].upper() + n[1:]
+    if r.get("notes"):
+        t = re.sub(r"\ban unstated (\w+)", r"a \1 it does not state", r["notes"])
+        r["notes"] = re.sub(r"\bunstated\b", "not stated", t)
+
+
 def build(check=False):
     drops = rec.load_drops([os.path.join(HERE, "drops", a, "*.json") for a in ("claude", "gemini", "chatgpt")], REPO)  # other agents' drops are read, never edited
     rows, problems = pl.ingest(drops, clean, dup_key, merge_dup, fill_by_id=True)
@@ -167,6 +179,7 @@ def build(check=False):
     pl.unique_ids(rows)
     attach_recads(rows)
     for r in rows:
+        tidy(r)
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         r["alloy_group"] = alloy_group(r)
         r["flags"] += envelope_check(r)
