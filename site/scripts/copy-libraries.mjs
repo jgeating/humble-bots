@@ -1,7 +1,7 @@
 // After astro build: copy the library explorers into dist/libraries/ and other embedded pages into
 // dist/embed/, and give each one the site's light/dark switch. The sources in the repo are never edited.
 import { cpSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
-import { resolve, dirname, basename, join, sep } from 'node:path';
+import { resolve, dirname, basename, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -10,9 +10,12 @@ const dst = resolve(here, '../dist/libraries');
 const base = (process.env.SITE_BASE || '/').replace(/\/$/, '');
 if (!existsSync(src)) { console.error(`no libraries at ${src}`); process.exit(1); }
 
-const skip = new Set(['__pycache__', '.DS_Store', 'drops', 'prompts', 'reviews', 'tools', 'work', 'recad']);
+// not for readers: folders, then files the builds use and no page loads
+const skip = new Set(['__pycache__', '.DS_Store', '.gitignore', 'drops', 'prompts', 'reviews', 'tools', 'work', 'recad', 'dashboard', 'skills',
+  'registry.json', 'ids.json', 'clone_candidates.json']);
+const inputs = (p) => /^(?!explorer\/)[^/]+\/[^/]+\.json$/.test(relative(src, p).split(sep).join('/')); // <library>/<name>.json: build inputs; what pages load sits in data/ or explorer/
 const ownIndex = resolve(src, 'index.html'); // the site's own /libraries/ page replaces it
-cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !/\.(py|pyc|sh|md)$/.test(p) /* working notes stay in the repository */ });
+cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !inputs(p) && !/\.(py|pyc|sh|md|txt|jsonl)$/.test(p) /* working notes stay in the repository */ });
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
 const EMBEDS = {}; // 'cad/workflows.html': 'cad-workflows.html' returns when Workflows → Agentic MCAD is released (nav.ts RELEASED)
