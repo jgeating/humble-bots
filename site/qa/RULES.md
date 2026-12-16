@@ -35,9 +35,11 @@ You do not need the site manager, or anyone, to be awake.
 
 ```bash
 cd site
-npm run release -- pick <sha>      # your own local commit: put on origin/main, pushed, released
+npm run release -- pick <sha>      # your own local commit: put on top of origin/main and released
 npm run release                    # or: release what is already on origin/main
 ```
+
+Your commit reaches `main` only when it goes live, so a change that is sent back holds up nobody else.
 
 It builds the site, runs the gate, and compares the result with the live version, file by file.
 

@@ -2,14 +2,15 @@
 // Any agent may run this, at any time; nobody has to be asked or awake. Rules: qa/RULES.md.
 //
 //   npm run release                       what is on origin/main
-//   npm run release -- pick <sha> [...]   your own local commits: put on top of origin/main, pushed, released
+//   npm run release -- pick <sha> [...]   your own local commits: put on top of origin/main and released
 //   npm run release -- publish <id>       after a fresh reviewer wrote PASS in the release folder
 //   npm run release -- log                recent releases
 //   npm run release -- rollback           put the release before this one back
 //   --owner-said="<his words>"            needed only to add, remove, rename or release a page
 //
 // Data only (JSON and pictures under libraries/): live as soon as the gate passes. Anything else a reader
-// can see: the tool writes a review folder with before/after pictures and stops for `publish`.
+// can see: the tool writes a review folder with before/after pictures and stops for `publish`. Your commits reach
+// main only when they go live, so a change sent back never holds up anyone else's.
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -40,10 +41,12 @@ const tags = () => git('for-each-ref', '--sort=-creatordate', '--format=%(refnam
 
 // ── publish one commit ──────────────────────────────────────────────────────
 async function goLive(sha, title, body = '', force = false) {
+  const onMain = force || ok('merge-base', '--is-ancestor', sha, 'origin/main');
+  if (!onMain && !ok('merge-base', '--is-ancestor', 'origin/main', sha)) stop('main has moved on since this was prepared. Run the release again: it goes on top of the new main.');
   const since = Date.now() - 5000;
   const tag = `release-${new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-')}`;
   git('tag', '-a', tag, sha, '-m', `${title}\n\n${body}`.trim());
-  try { git('push', '-q', '--atomic', ...(force ? [`--force-with-lease=refs/heads/live:${live}`] : []), 'origin', `${sha}:refs/heads/live`, `refs/tags/${tag}`); }
+  try { git('push', '-q', '--atomic', ...(force ? [`--force-with-lease=refs/heads/live:${live}`] : []), 'origin', ...(onMain ? [] : [`${sha}:refs/heads/main`]), `${sha}:refs/heads/live`, `refs/tags/${tag}`); }
   catch (e) { git('tag', '-d', tag); stop(`The push to live was refused (someone may have just published). Run the release again.\n${e.stderr || e.message}`); }
   console.log(`\nPushed to live: ${short(sha)} (${tag}). Deploying, about 2 minutes…`);
   for (let i = 0; i < 60; i++) {
@@ -133,10 +136,7 @@ const [g] = await Promise.all([gate(cand), dataOnly ? null : gate(before)]);
 if (g.code) stop(`${g.out.slice(g.out.indexOf('FAIL') < 0 ? -3000 : g.out.indexOf('FAIL'))}\nNothing was published${cmd === 'pick' ? ' or pushed' : ''}.`);
 console.log('Gate: PASS.');
 
-if (cmd === 'pick' && sha !== git('rev-parse', 'origin/main')) {
-  try { git('push', '-q', 'origin', `${sha}:refs/heads/main`); } catch { stop('main moved while this was building. Run the same command again.'); }
-  console.log(`Pushed your commits to main as ${short(sha)}.`);
-}
+git('update-ref', `refs/review/${short(sha)}`, sha); // keeps the commits until they are published
 const title = commits[0].replace(/^\S+ /, '').slice(0, 100) + (commits.length > 1 ? ` (+${commits.length - 1} more)` : '');
 if (!changed.length || dataOnly) {
   console.log(changed.length ? `Data only: ${changed.length} files under libraries/. No review needed.` : 'No published file changed.');
@@ -162,6 +162,7 @@ const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].
 const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'phone', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
+for (const f of ['DECISIONS.md', 'qa/RULES.md']) copyFileSync(join(cand, 'site', f), join(dir, f.split('/').pop()));
 writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, changed: changed.slice(0, 400) }, null, 1));
 // sent back before, from the same live version? then this pass checks the fixes and what changed since, not everything again
 const prior = readdirSync(releases).filter((d) => d !== id && existsSync(join(releases, d, 'VERDICT.md'))).map((d) => ({ d, st: JSON.parse(readFileSync(join(releases, d, 'state.json'), 'utf8')), t: statSync(join(releases, d, 'VERDICT.md')).mtimeMs }))
@@ -176,7 +177,7 @@ You are the reader, not the author. Judge only what is on the page; do not ask t
 **Commits:** ${commits.map((c) => c.slice(0, 160)).join('; ')}
 **Pages to judge:** ${pages.join(', ') || 'none directly; shared files changed, so sample three pages'}
 ${ownerNeeds.length ? `**Needs Josh's own words:** ${ownerNeeds.join('; ')}\n` : ''}
-1. Read \`${join(home, 'site/DECISIONS.md')}\` (what the owner settled) and \`${join(home, 'site/qa/RULES.md')}\`.
+1. Read \`DECISIONS.md\` (what the owner settled) and \`RULES.md\` in this folder.
 2. Look at the pictures in \`after/\` against \`before/\` (desktop, phone, light). These changed: ${shots.join(', ') || 'none'}.
 3. Open the built pages if you have a browser (\`python3 -m http.server 4390 -d site\` from this folder, then stop it) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
 4. Answer each question for what this release changes or adds, and for anything it breaks. One "no" is a FIX.
