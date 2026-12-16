@@ -12,6 +12,7 @@ the row's status to `account ready`. The library agent arranges the fetch from t
 
 | my.kuka.com | KUKA arm masses and full datasheets (58 records lack mass) | arms | arms collector | 2026-12-15 | open |
 | shop.inometa.de | INOMETA prices per metre (the best-documented barrel maker found) | extrusions | extrusions collector | 2026-12-15 | open |
+| tradekey.com | dimension table of the CNC Electric DNC barrel listing (members only); low value, one record | extrusions | library agent (evening run) | 2026-12-15 | open |
 
 Statuses: `open` (needs the owner), `account ready` (owner made it), `fetched` (data is in a drop), `dropped` (not worth it).
 
