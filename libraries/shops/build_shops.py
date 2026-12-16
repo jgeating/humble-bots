@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
 import machine_checks as MC  # noqa: E402  one kind and price per model; prices agree with their reasons
+import model_names as MN  # noqa: E402  one spelling per maker + model
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAX = json.load(open(os.path.join(HERE, 'taxonomy.json')))
@@ -235,13 +236,17 @@ def main():
         out.append(r)
     out.sort(key=lambda r: -r['fit'])
     allm = [m for r in out for m in r['machines']]
+    n_spell = MN.unify(allm)
     n_harm = MC.harmonise(allm)
     chk = MC.checks(allm)
     for r in out:
         cap = M.capital(r['machines'], r['machine_list_status'])
         r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
                          'capital_quality': None, 'capital_units': None})
-    print(f"machines: {n_harm} set to their model's one kind and price; checks: {len(chk['hard'])} hard, {len(chk['soft'])} soft")
+    print(f"machines: {n_spell} model spellings unified; {n_harm} set to their model's one kind and price; checks: {len(chk['hard'])} hard, "
+          f"{len(chk['soft'])} soft, {len(chk['type'])} type conflicts")
+    for x in chk['type'][:20]:
+        print('  TYPE', x)
     for x in chk['hard'][:30]:
         print('  HARD', x)
     if chk['hard']:
@@ -256,7 +261,7 @@ def main():
         for m in r['machines']:
             m.pop('price_why', None), m.pop('price_src', None)
     meta['price_rules'] = M.PRICE_TABLE
-    meta['checks'] = {'harmonised': n_harm, 'price_soft': chk['soft'],
+    meta['checks'] = {'harmonised': n_harm, 'spellings_unified': n_spell, 'type_conflicts': chk.get('type', []), 'price_soft': chk['soft'],
                       'about': 'price_soft: price range outside every dollar figure its reason gives; review'}
     meta['machine_kinds'] = M.TAX['machine_kinds']
     json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))

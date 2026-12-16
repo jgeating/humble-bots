@@ -76,6 +76,7 @@ Per machine in `shops.json` (`shops[].machines[]`), besides the drop fields `mod
 | field | meaning |
 |---|---|
 | `maker` | one spelling per maker (Haas, DMG MORI, Mori Seiki for pre-2013 machines, Mazak, Okuma, Fanuc, Citizen, Star, GF AgieCharmilles, ProtoTRAK, LVD Strippit ...); null when not stated |
+| `model_stated` | the shop's own model spelling, only when `model` was set to the one spelling for that model (`model_names.py`, `model_names.json`: brackets and option words dropped, -I = -1, Roman numerals after the number, series prefix present or missing; display = the maker's own spelling where listed) |
 | `maker_stated` | the shop's own spelling, only when it differs; `make` repeats `maker` until the page moves to `maker` |
 | `kind` | machine kind id from `machine_kinds` (vmc, drill_tap, mill_5ax, hmc, lathe, mill_turn, swiss, edm_wire, cmm, laser_cutter, press_brake, printer_fdm ...); `accessory` (rotary tables, loaders, presetters) is kept but not counted or priced |
 | `axes` + `axes_basis` | stated, or `kind` (5 for a 5-axis mill) |
@@ -127,5 +128,8 @@ Machine size moves real prices more than the maker does, and no rule scales with
   range its reason gives that model; a reason containing "reasoned" or "placeholder"; a price rule whose range is
   neither a range its reason states nor two figures it gives; a class rule whose reason names a model; and, within a
   maker's numbered series (same letters around the number, same type, new or used), a bigger number priced lower.
+- **Type conflicts** go to `shops.json` → `meta.checks.type_conflicts` and the build log: a row whose own name (model,
+  else the shop's words) says another type than its `kind` (VMC, HMC, lathe, mill, grinder, EDM, CMM, press brake,
+  printer, waterjet, saw, weld, laser, plating/tumbler, furnace). Fix the rule in `machines.py`, never the value.
 - **Soft flags** go to `shops.json` → `meta.checks.price_soft`: a price range that misses every dollar figure in its
   reason (to review). Kind `other` has no price (no source); capital sums skip unpriced machines and say how many.

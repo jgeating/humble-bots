@@ -67,7 +67,36 @@ def checks(ms):
     for k, v in seen.items():
         if len(v) > 1:
             hard.append(f'{k[0]} {k[1]}: {len(v)} kinds or prices {sorted(v, key=str)}')
-    return {'hard': hard + rule_faults() + size_faults(ms), 'soft': sorted(set(soft))}
+    return {'hard': hard + rule_faults() + size_faults(ms), 'soft': sorted(set(soft)), 'type': type_faults(ms)}
+
+
+MILLS = {'vmc', 'hmc', 'mill_5ax', 'drill_tap', 'large_mill', 'knee_mill', 'router', 'mill_turn'}
+TURN = {'lathe', 'mill_turn', 'swiss', 'vtl', 'manual_lathe', 'screw_machine'}
+GRIND = {'grinder_surface', 'grinder_cyl', 'grinder_centerless', 'grinder_other', 'hone', 'gear_machine', 'finishing', 'jig_borer'}
+WORDS = [  # a word in the machine's own name -> the types it allows
+    (r'\bvmc\b|vertical machining', MILLS - {'hmc'}), (r'\bhmc\b|horizontal machining', {'hmc', 'large_mill'}),
+    (r'\blathe\b|turning cent', TURN), (r'vertical boring', {'vtl', 'large_mill'}),
+    (r'(?<!end )(?<!rolling )(?<!boring )\bmill(s|ing)?\b(?![-/ ]?turn)', MILLS | {'gear_machine'}), (r'plasma', {'plasma', 'weld_robot'}),
+    (r'grind', GRIND), (r'\bedm\b', {'edm_wire', 'edm_sinker', 'edm_drill'}),
+    (r'\bcmm\b', {'cmm', 'vision_measure'}), (r'press ?brake', {'press_brake'}),
+    (r'\b3d print|printer\b', {'printer_fdm', 'printer_resin', 'printer_powder', 'printer_polyjet', 'printer_metal'}),
+    (r'water ?jet', {'waterjet'}), (r'\bsaw\b', {'saw'}), (r'\bweld', {'welder', 'weld_robot'}),
+    (r'laser', {'laser_cutter', 'laser_marker', 'weld_robot', 'cmm', 'vision_measure', 'inspection_other'}),
+    (r'electropolish|\banodi|\bplating|powder coat|\bblast|tumbl', {'finishing'}), (r'furnace', {'furnace'})]
+
+
+def type_faults(ms):
+    """Rows whose own name (model, else the shop's words when no model) says another type than `kind`."""
+    out = []
+    for m in ms:
+        k = m.get('kind')
+        if not k or k == 'accessory':
+            continue
+        name = str(m.get('model_stated') or m.get('model') or m.get('stated') or '')
+        hits = [allowed for pat, allowed in WORDS if re.search(pat, name, re.I)]
+        if hits and not any(k in a for a in hits):
+            out.append(f"{m.get('maker')} {name!r}: typed {k}")
+    return sorted(set(out))
 
 
 def figures(why):
