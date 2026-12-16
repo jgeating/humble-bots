@@ -21,7 +21,10 @@ def personal_emails(obj):
     return sorted({e for e in EMAIL.findall(s) if not GENERAL.match(e.split("@")[0])})
 
 
-PERSON = re.compile(r"\b(?i:president|owner|founder|co-founder|ceo|cto|coo|cfo|chairman|director|contact|manager)[ :,]+[A-Z][a-z]+ (?:[A-Z]\. )?[A-Z][a-z]+\b")
+NAME = r"[A-ZÀ-ÞŁŚŻŹĆŃ][^\W\d_]+(?: [A-Z]\.)? [A-ZÀ-ÞŁŚŻŹĆŃ][^\W\d_]+"
+PERSON = re.compile(r"\b(?i:president|owner|(?:co-?)?founder|ceo|cto|coo|cfo|chairman|director|contact|manager)s?\b"
+                    r"(?i:[\s:,–—-]*(?:(?:were|are|is|was|include|includes)\s+)?)" + NAME
+                    + r"|" + NAME + r"(?i:,? as (?:the |its )?(?:president|owner|(?:co-?)?founder|ceo|cto|coo|cfo|chairman))")
 
 
 def named_people(obj):

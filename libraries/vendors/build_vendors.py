@@ -14,6 +14,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import privacy  # noqa: E402
 import audience
 import reader_text
 
@@ -554,6 +557,7 @@ def main():
             "by_country": dict(Counter(v["country"] or "?" for v in out).most_common()),
             "leads": sum(v["lead"] for v in out), "problems": problems,
             "audiences": dict(Counter(v["audience"] or "none" for v in out).most_common())}
+    privacy.check(out, "vendors")   # no email or named person (public repo)
     (HERE / "data").mkdir(exist_ok=True)
     (HERE / "data" / "vendors.json").write_text(json.dumps({"meta": meta, "categories": CATS, "vendors": out},
                                                            indent=1, ensure_ascii=False) + "\n")
