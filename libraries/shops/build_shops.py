@@ -344,7 +344,7 @@ def write_machines(shops, built):
             'fields': MFIELDS, 'types': [[k, n, g, kinds.get(k, 0)] for g, items in M.TAX['machine_kinds'] for k, n in items],
             'makers': [[k, n] for k, n in Counter(x[2] for x in rows if x[2]).most_common()],
             'note': 'type = machine kind (taxonomy machine_kinds). count null = not stated (one or more). Prices are USD '
-                    'estimates per machine, never quotes: basis list price / dealer / used market / class estimate, '
+                    'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate, '
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
             'price_srcs': [r['src'] for r in M.PRICE_TABLE]}
