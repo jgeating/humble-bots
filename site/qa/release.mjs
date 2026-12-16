@@ -81,9 +81,9 @@ if (cmd === 'publish') {
   const verdict = readFileSync(vf, 'utf8').trim();
   if (!/^PASS\b/.test(verdict)) stop(`The reviewer did not pass it. Fix, commit, and run the release again:\n\n${verdict}`);
 
-  if (st.base !== live) {
+  if (st.base !== live || !(ok('merge-base', '--is-ancestor', 'origin/main', st.sha) || ok('merge-base', '--is-ancestor', st.sha, 'origin/main'))) {
     if (!st.hashes) stop('Someone published since this was reviewed. Run the release again.');
-    console.log('Another release went live since this review. Putting yours on top of it, to see whether the reviewed pages come out the same…');
+    console.log('Other work has landed since this review. Putting yours on top of it, to see whether the reviewed pages come out the same…');
     try { execFileSync('node', [fileURLToPath(import.meta.url), 'pick', ...st.commits, `--carry=${id}`, ...(owner ? [`--owner-said=${owner}`] : [])], { cwd: here, stdio: 'inherit' }); } catch { process.exit(1); }
     process.exit(0);
   }
@@ -151,7 +151,7 @@ if (carry) { // the review stands if readers get exactly the files that were rev
     console.log('Same pages as reviewed.'); clean();
     await goLive(sha, st.title, `Pages: ${st.pages.join(', ')}\nReviewed as ${carry}\n\n${readFileSync(join(releases, carry, 'VERDICT.md'), 'utf8').trim()}`); process.exit(0);
   }
-  console.log('The other release touched the same pages, so this one needs another look.');
+  console.log('More differs from the live site than what was reviewed, so this one needs another look.');
 }
 const title = commits[0].replace(/^\S+ /, '').slice(0, 100) + (commits.length > 1 ? ` (+${commits.length - 1} more)` : '');
 if (!changed.length || dataOnly) {
