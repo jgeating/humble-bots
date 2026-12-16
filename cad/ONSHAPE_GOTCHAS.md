@@ -342,3 +342,37 @@ Traps on the way:
 - **Mass properties is the bottom-right icon in a Part Studio.** Pick the part from the Parts list, then read the Volume row.
 - **The Import dialog's Import button moves after you choose "Combine to a single Part Studio".** A fixed-coordinate click can miss it and nothing imports. Click it by its page reference instead, and check the notifications panel for a new "Import …" entry.
 - **An open tab manager moves the Feature Studio's Commit button.** A paste then stays uncommitted: the tab title shows a leading `*`. Close the tab manager before you commit, and check the title for the `*`.
+
+## Native part from a variable skeleton in the browser (2026-12-16, method trade round 3)
+
+- **Feature and sketch dialogs can be dragged by their header.** Move the dialog off the area you are drawing in (for example below the X axis when only v ≥ 0 matters); it stays there for later dialogs.
+- **`r` is the centre-point rectangle, `g` the corner rectangle.** A centre rectangle drawn with "corner" clicks comes out twice the size around the first click.
+- **A sketch hides itself after its first extrude.** Right-click › Show brings it back, and it then stays visible for the following extrudes from the same sketch. The eye icon position moves as the list scrolls, so a fixed-position eye click often misses.
+- **Sketch fillet:** pick the fillet tool, click the vertex, press Return to open the radius box, type the radius, Return. Without the first Return only a preview appears.
+- **A sketch region narrower than about 10 px cannot be picked:** the click takes the edge instead and Extrude switches to Surface. Zoom in first, or keep thin strips out of shared sketches.
+- **A region that looks closed may not be.** A line end that stopped a fraction of a millimetre short, or a closing line that snapped to an edge midpoint, leaves the region unpickable or merges it with its neighbour; one such merge made an extrude cut the whole outer region. Check that the region is shaded before leaving the sketch, and pick regions with a preview screenshot.
+- **Constraining a sketch line on an offset plane to the skeleton's construction line fails** ("Sketch could not be solved"), also on the Front plane. Pick Origin in the feature list instead (select the sketch entity, scroll the list up, shift-click Origin, then the constraint key).
+- **If a dimension's value box did not open, the typed value goes to the canvas as shortcuts:** digits switch the view (one turned it to Left). `shift+5` then `f` restores a fitted Top view.
+- **Clicking a feature-list row can scroll the list first,** so a double-click to edit a variable opens the wrong row. Scroll the list to the top, then double-click by position.
+- **A hidden default plane is not taken as a mirror plane by clicking its row.** Type its name in the feature filter, right-click › Show, then click the row with the plane field active.
+- **Dimension expressions take trigonometry:** `#rb*cos(15deg)` and `#rb*sin(15deg)` place a hole seed on a variable bolt circle without a construction line.
+- **A driving-variable change can rebuild with no error and a wrong part.** Changing the skeleton length made a multi-region extrude re-resolve to a different region (volume dropped instead of rising). Read the volume after every skeleton edit; prefer one sketch per extrude for anything that moves with the skeleton.
+
+## FeatureScript part from a variable skeleton (2026-12-16, method trade round 3)
+
+- **A new Feature Studio opens on the current std version** (3149 here). Match the header of a pasted file to it, or the editor keeps your older version.
+- **Pocket corner radii in FeatureScript:** build each cut tool as a prism, fillet its convex edges that run along the cut direction (`evEdgeConvexity` plus a line-direction test), then subtract. Those edges are the pocket's inside corners. Wrap the fillet in `try silent` with smaller radii as fallbacks.
+- **Per-stage `println` of `evVolume`** shows which step disagrees with an expected volume. `reportFeatureInfo` with the volume puts a quick check in the feature dialog's banner.
+- **Reading long notices output:** get_page_text can miss the panel. A page script that returns the text of the element containing the printed lines reads it whole.
+- **After the browser window changes size, re-screenshot before fixed-coordinate clicks.** A click meant for the notices icon opened the variable table instead.
+- **Distance from a hole's axis to a point:** select the hole edge, then the bottom-right measure icon. It shows only while something is selected. That opens a Measured variable: choose Distance, pick the edge and the Origin, and tick "Use axis". The distance and its dx/dy/dz are in the dialog's (hidden) fields, which a page search reads. Cancel the feature afterwards so nothing is added. A plain edge plus Origin selection shows only the diameter, and "Minimum" without "Use axis" measures to the edge.
+
+## STEP edit loop from a variable skeleton (2026-12-16, method trade round 3, build123d)
+
+- **A STEP Update can be done in one batch:** CAD Imports folder in the tab bar › right-click the STEP tab › Update... › set the file on the second hidden file input, wait about 10 s. The STEP tab is renamed to the new file's name; the Part Studio tab and the part keep theirs.
+- **A STEP import does not follow the skeleton.** The script's driving value and the skeleton variable are two separate edits that nothing checks against each other. Check the skeleton after the change (select its line: the readout gives the length).
+- **The Mass properties panel opens with the last selection.** Clicking the part again then removes it and the fields go blank. Read the panel first, and click the part only if Volume is empty.
+- **Clicks sent back to back with no wait can be dropped** (an edge pick, then a shift-click on Origin). Put a 1 s wait between selection clicks.
+- **Shift-click in the feature list selects a range**, not one extra item. To add Origin to an edge selection, select the edge in the view first, then shift-click Origin right after it (it worked that way), or use the Measured variable's entity field.
+- **Checking a move along X:** a Measured variable (Distance, Minimum) from an end edge to the Origin fills hidden dx/dy/dz fields that a page search reads. Cancel the feature afterwards.
+- **The part's context menu changes once a material is set** ("Assign material" becomes "Edit material" and the rows shift). A fixed-position click meant for Edit appearance opened Copy part (a Transform). Take a screenshot of the menu before clicking.

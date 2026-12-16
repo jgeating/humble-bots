@@ -1,12 +1,32 @@
 # Running trade: three ways to build actuator parts in Onshape
 
+**Round 3 (2026-12-16) backs the lead:** on a harder 21-feature part, native never finished, while pasted FeatureScript was right on the first build and followed the skeleton.
+
 **Lead (exploration, 2026-12-16): a hybrid.** The skeleton and assembly stay native. The raw parts come from one pasted FeatureScript that reads the skeleton. That built parts in about a third of native's time and still follows skeleton edits. Edits cost the same as native. build123d is kept for local geometry and clearance checks. It has the slowest edit loop in Onshape and gives dead solids.
 
 **The owner's call:** should parts be pasted code by default for the EYOU line?
 - **A (lead):** yes. You edit a table row, not a feature in the tree.
 - **B:** all native. Builds take about 3 times as long, but every feature can be edited by hand.
 
-A yes starts round 3: a native assembly on the RP50H parts.
+## A harder part, all three methods (round 3)
+
+![Round 3 side by side](trade/round3_L2A.png)
+
+**Native failed on it, FeatureScript and build123d both came within 2 mm³ of the target.** The part was L2A, one half of an arm's shoulder link. It has 21 features: stepped pockets with cutter-radius corners, a rib field, a revolved bore, a 12-bolt circle and clamp slots. Each method got the same written spec, the same skeleton (one variable, `#L` = 118), and a fresh agent. Each agent built the part, then made three edits twice each: rib width, bolt-circle radius, and `#L` 118 → 123.
+
+| | 1. Native, through the browser | 2. Pasted FeatureScript | 3. build123d, then STEP |
+|---|---|---|---|
+| Build | 55 min, ~320 calls, **never finished** | 8.8 min, 40 calls, 3 fixes | 2.2 min, 21 calls, 1 fix |
+| Volume against 255,606 mm³ | −3.6 %: no pocket fillets, no key, one window missing | +0.0004 % | +0.0005 % |
+| Each edit, once the route is known | 24 s, 1 call | 29 to 58 s, 1 to 4 calls | 37 to 80 s, 5 to 7 calls |
+| Skeleton `#L` 118 → 123 | **Rebuilt with no errors into the wrong part** (−3,845 mm³) | Right, 54 s | Right, 80 s, but the script's L and `#L` are two edits nothing keeps in step |
+
+- **Native's edits are fast only on a part that is right.** On a 21-feature part a third of its calls were misfires: clicks landing on skeleton lines, regions too thin to pick. Its worst failure was silent: a moved skeleton made a multi-region extrude pick a different region.
+- **build123d was the fastest from blank to a right part,** but its part sits in its own imported Part Studio, cut off from the skeleton.
+- **Pasted FeatureScript is the only method that was both right and live.** It reads `#L` with `getVariable`, so the skeleton edit was one change.
+- Most of each edit's time went on checking (Mass properties, measuring a hole centre), not on the edit itself.
+
+How far to trust it: one run per method. Wall time includes the agent's thinking but not its reading of the spec. The later agents were told not to skip fillets, which the native agent wasn't. The FeatureScript agent could read earlier working FeatureScript.
 
 ## The edit loop, timed (round 2b)
 
