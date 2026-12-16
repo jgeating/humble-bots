@@ -3,6 +3,9 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-15 **Side panes start folded unless essential.** The filter pane stays open with only its basic groups open; a detail pane opens with a record.
+- 2026-12-15 **A page opens on a view that is not overwhelmingly populated.** Motors and Actuators open on picks shown by photo, with every record one click away.
+- 2026-12-15 **Fans and Robot arms open on the chart;** their gallery is the second tab. Extrusions open on the gallery.
 - 2026-12-15 **Every page with a view has one small "Reset view" button** that puts it back to its default.
 - 2026-12-15 **Any agent can publish quickly, without waiting for the site manager.** Pushing to main publishes nothing; `npm run release` does: data goes live after the gate, page changes after a fresh reviewer passes them, and only Josh adds or releases a page.
 - 2026-12-15 **The site is Humble Hustle at humblehustle.dev; the repository is humble-hustle.** The old name is used nowhere; the old domain forwards for a year.

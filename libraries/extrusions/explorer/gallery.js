@@ -12,7 +12,7 @@
 //   sort(a, b)?              order within a rank (default: by family name)
 //   none?                    words shown where there is no picture
 //   wait()?                  truthy once the pictures index is loaded (the grid draws anyway after 4 s)
-//   first?                   false = do not make the gallery the opening view
+//   first?                   false = the chart opens first and the gallery is the second tab
 // }
 // Family = one card per CFG.family(r); All = every record. CFG.facet (if the page has one) gives the first-order
 // filter chips above the grid. Records with checked === false carry the same red edge as the chart's strip cards.
@@ -24,7 +24,10 @@
   const G = { rows: [], mode: "fam", fam: null, q: "", fv: null, items: [], fams: false, shown: 0 };
 
   const tabs = id("tabs");
-  if (!tabs.querySelector('[data-t="gallery"]')) tabs.insertAdjacentHTML("afterbegin", '<a href="#gallery" data-t="gallery">Gallery</a>');
+  if (!tabs.querySelector('[data-t="gallery"]')) {
+    const link = '<a href="#gallery" data-t="gallery">Gallery</a>', chart = tabs.querySelector('[data-t="chart"]');
+    C.first === false && chart ? chart.insertAdjacentHTML("afterend", link) : tabs.insertAdjacentHTML("afterbegin", link);
+  }
   let el = id("v-gallery");
   if (!el) { el = document.createElement("div"); el.className = "card"; el.id = "v-gallery"; el.hidden = true; id("v-chart").after(el); }
   el.innerHTML = '<div class="gbar"></div><div class="ggrid"></div><div class="gmore" hidden>Loading more…</div>';

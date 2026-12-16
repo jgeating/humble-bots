@@ -26,6 +26,9 @@ nav a{font-weight:600;padding:4px 11px;border-radius:8px;color:var(--mute);text-
 main{--wf:292px;--wr:clamp(320px,34vw,470px);min-height:0;display:grid;grid-template-columns:var(--wf) 10px minmax(280px,1fr) 10px var(--wr)}
 main.nofilt{grid-template-columns:46px 10px minmax(280px,1fr) 10px var(--wr)}main.nofilt #filt>*:not(.ftop),main.nofilt #q{display:none}main.nofilt #filt{padding:8px 6px;overflow:hidden}main.nofilt #hz1{pointer-events:none}main.nofilt #hz1::after{display:none}
 .ftop{display:flex;gap:6px}#ftog{flex:none;width:34px;min-height:34px;padding:0;display:grid;place-items:center}
+main.noside{grid-template-columns:var(--wf) 10px minmax(280px,1fr) 10px 46px}main.nofilt.noside{grid-template-columns:46px 10px minmax(280px,1fr) 10px 46px}main.noside #hz2{pointer-events:none}main.noside #hz2::after,main.noside #pane{display:none}
+#rtog{flex:none!important;width:34px;min-height:30px;padding:0;display:grid;place-items:center}
+@media(min-width:1021px){main.noside #right{overflow:hidden}main.noside #right .tabs{flex-direction:column;margin:6px 4px;align-self:start}main.noside #right .tabs button{flex:none;writing-mode:vertical-rl;padding:10px 0;width:100%;background:none;box-shadow:none;color:var(--mute)}main.noside #rtog{writing-mode:horizontal-tb!important;height:34px;padding:0!important}}
 .hz{cursor:col-resize;position:relative;touch-action:none}.hz::after{content:'';position:absolute;left:4px;top:40%;bottom:40%;width:2px;border-radius:2px;background:var(--rule)}.hz:hover::after,.hz.on::after{background:var(--accent);top:10%;bottom:10%}
 .navl{color:var(--mute);font-size:12px;margin-right:-8px}
 .card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);min-height:0;overflow:auto}
@@ -77,7 +80,7 @@ svg.map{width:100%;height:auto;background:var(--soft);border-radius:10px;display
 svg.map{cursor:grab;touch-action:none;user-select:none}svg.map path{fill:var(--panel);stroke:var(--mute);stroke-width:.6px;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}svg.map path.has{fill:color-mix(in srgb,var(--accent) 16%,var(--panel))}svg.map path.on{fill:color-mix(in srgb,var(--accent) 40%,var(--panel));stroke:var(--accent)}svg.map path:hover{stroke:var(--accent)}
 .mapw{position:relative}.zb{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px}.zb button{width:30px;min-height:30px;padding:0;background:var(--panel)}.gbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:38px;padding:6px 0}svg.map circle{fill:var(--accent);fill-opacity:.55;stroke:var(--accent);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}svg.map circle.on{fill-opacity:1}
 svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:middle}
-@media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
+@media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt,main.noside,main.nofilt.noside{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
 </style>
 </head>
 <body>
@@ -111,7 +114,7 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 </section>
 <div class="hz" id="hz2" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
 <aside class="card" id="right">
-<div class="tabs" role="tablist"><button role="tab" data-p="vendor">Vendor</button><button role="tab" data-p="geo">Geography</button><button role="tab" data-p="num">Numbers</button></div>
+<div class="tabs" role="tablist"><button id="rtog" type="button" title="Collapse or expand this pane" aria-label="Collapse or expand this pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><button role="tab" data-p="vendor">Vendor</button><button role="tab" data-p="geo">Geography</button><button role="tab" data-p="num">Numbers</button></div>
 <div class="pane" id="pane"></div>
 </aside>
 </main>
@@ -168,7 +171,7 @@ const COL={
 const UI='vendor-master-ui-v2';
 const ORDER=['keep','name','country','type','b2','sells','parts','fit','lib','state','site','blurb','maker','found','srcs','sellsby','notes'];
 let ui={cols:ORDER.filter(k=>COL[k]).map(k=>[k,COL[k][4]]),wf:null,wr:null};
-try{const u=JSON.parse(localStorage.getItem('vendor-master-ui-v2')||'null');if(u){ui.wf=u.wf;ui.wr=u.wr;const known=(u.cols||[]).filter(c=>COL[c[0]]);ui.cols=known.concat(ui.cols.filter(c=>!known.some(k=>k[0]===c[0])))}}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('vendor-master-ui-v2')||'null');if(u){ui.wf=u.wf;ui.wr=u.wr;ui.noside=u.noside;const known=(u.cols||[]).filter(c=>COL[c[0]]);ui.cols=known.concat(ui.cols.filter(c=>!known.some(k=>k[0]===c[0])))}}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(UI,JSON.stringify(ui))}catch(e){}};
 const LOCK=['name','b2'];
 const vis=()=>ui.cols.filter(c=>c[1]||LOCK.includes(c[0])).map(c=>c[0]);
@@ -336,7 +339,9 @@ function drag(h,key,sign){
 }
 function update(f){if(f!==false)filters();badges();compute();table();right()}
 function touch(){shown=PAGE}
-function pick(id){sel=id;pane='vendor';try{history.replaceState(null,'','#v-'+id)}catch(e){}table();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'})}
+// the right pane starts folded (owner 2026-12-15) and opens with a record or one of its tabs
+const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x)};
+function pick(id){sel=id;pane='vendor';fold(false);try{history.replaceState(null,'','#v-'+id)}catch(e){}table();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'})}
 async function save(id,x){
   if(x)verd[id]=x;else delete verd[id];
   try{localStorage.setItem(LS,JSON.stringify(verd))}catch(e){}
@@ -357,7 +362,8 @@ document.addEventListener('click',e=>{
   if(b=t.closest('[data-type]')){const k=b.dataset.type;F.type=F.type===k?'':k;if(SHOPT.includes(F.type)||sort.k==='fit')sort={k:'fit',d:-1};touch();update();return}
   if(b=t.closest('[data-b2]')){tog(F.b2,b.dataset.b2);touch();update();return}
   if(b=t.closest('[data-g]')){F.geo=b.dataset.g;F.cty='';touch();update();return}
-  if(b=t.closest('[data-p]')){pane=b.dataset.p;right();return}
+  if(t.closest('#rtog')){const x=!$('#main').classList.contains('noside');fold(x);ui.noside=x;saveUi();return}
+  if(b=t.closest('[data-p]')){pane=b.dataset.p;fold(false);right();return}
   if(b=t.closest('[data-z]')){const z=b.dataset.z;if(z==='reset'){gsel='';vb=VB0.slice();right()}else zoomBy(z==='in'?.6:1.6);return}
   if((b=t.closest('.hb[data-zc]'))&&b.dataset.zc!=='?'){zoomTo(b.dataset.zc);return}
   if(b=t.closest('[data-cty]')){const c=b.dataset.cty;F.cty=F.cty===c?'':c;F.geo='';touch();update();return}
@@ -387,7 +393,7 @@ $('#head').addEventListener('dragstart',e=>{const th=e.target.closest('th');if(t
 $('#head').addEventListener('dragover',e=>{const th=e.target.closest('th');if(th&&dragK){e.preventDefault();for(const o of $$('th'))o.classList.toggle('dragover',o===th)}});
 $('#head').addEventListener('dragend',()=>{dragK='';for(const o of $$('th'))o.classList.remove('dragover')});
 $('#head').addEventListener('drop',e=>{const th=e.target.closest('th');if(!th||!dragK)return;e.preventDefault();const to=th.dataset.s;if(to!==dragK){const i=ui.cols.findIndex(c=>c[0]===dragK),c=ui.cols.splice(i,1)[0];ui.cols.splice(ui.cols.findIndex(c=>c[0]===to),0,c);saveUi()}dragK='';table()});
-drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();
+drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();fold(ui.noside!==false);
 function ctxShow(x,y,html){const m=$('#ctx');m.innerHTML=html;m.hidden=false;const r=m.getBoundingClientRect();m.style.left=Math.min(x,innerWidth-r.width-8)+'px';m.style.top=Math.min(y,innerHeight-r.height-8)+'px'}
 function ctxHide(){$('#ctx').hidden=true}
 document.addEventListener('contextmenu',e=>{
@@ -424,7 +430,7 @@ fetch('data/vendors.json').then(r=>r.json()).then(d=>{
   $('#cty').innerHTML='<option value="">Any country</option>'+Object.keys(d.meta.by_country).sort().map(c=>`<option value="${esc(c)}">${esc(c==='?'?'not known':c)} (${d.meta.by_country[c]})</option>`).join('');
   $('#libnav').innerHTML=Object.entries(d.meta.library_urls).map(([k,u])=>`<a href="${esc(u)}" title="Opens the ${esc(LIBN[k])} library">${esc(LIBN[k])} ↗</a>`).join('')+'<a href="https://humblehustle.dev/libraries/dashboard/" title="Opens the library dashboard">Dashboard ↗</a>';
   $('#stamp').textContent='built '+d.meta.built;
-  const h=location.hash.slice(1);if(h.startsWith('v-')&&V.some(v=>v.id===h.slice(2))){sel=h.slice(2);pane='vendor'}
+  const h=location.hash.slice(1);if(h.startsWith('v-')&&V.some(v=>v.id===h.slice(2))){sel=h.slice(2);pane='vendor';fold(false)}
   if(innerWidth<=1020){$('#main').classList.add('nofilt');$('#ftog').setAttribute('aria-expanded',false)}
   update();
 }).catch(e=>{$('#pane').textContent='Could not load data/vendors.json: '+e.message});

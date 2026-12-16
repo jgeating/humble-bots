@@ -6,9 +6,11 @@
 // Speed: the rail is rebuilt only when its structure changes (tab, axes, colour, ranges); every other click
 // patches it in place (syncRail). Loaded after app.js, before sidebar.js and panels.js.
 "use strict";
-const UIK = "hb-explorer-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
+// Owner 2026-12-15: side panes start folded unless essential. Filters stay; the detail pane opens with a record.
+const UIK = "explorer2-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
+if (UI.noside == null) UI.noside = true;
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
-const OPEN = UI.open || (UI.open = { view: 1, axes: 1, colour: 1, type: 1, buy: 1, drv: 1, hol: 1, enc: 1, show: 1 });
+const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 });
 const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 
 // ---------- static counts per tab (whole data set, like the scatter pages) ----------
@@ -90,7 +92,7 @@ function syncRail() { // patch the rail to the state without rebuilding it
     $("yk").innerHTML = fieldOptions(F, (k) => k, a.yk); $("xk").innerHTML = fieldOptions(F, (k) => k, a.xk); $("color").innerHTML = colorOpts(t.cats, F, v);
   }
   const f = activeFilters(); R.querySelectorAll("[data-b]").forEach((em) => (em.textContent = f[em.dataset.b] || ""));
-  $("reset").hidden = !Object.values(f).some(Boolean);
+  $("reset").hidden = !Object.values(f).some(Boolean); syncPicks();
 }
 const railKey = () => { const v = V[S.tab], a = axes(); return [S.tab, a.xk, a.yk, v.color, JSON.stringify(v.rng)].join("¦"); };
 function rail() { // rebuild when the structure changed, else patch

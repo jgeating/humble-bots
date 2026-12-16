@@ -98,6 +98,9 @@ main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-col
 .chart .pt { cursor: pointer; }
 .chart .pt:hover { stroke: var(--ink); stroke-width: 2; stroke-opacity: 1; }
 .legend { position: absolute; top: 12px; right: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; max-width: 62%; font-size: 11.5px; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(4px); padding: 5px 9px; border-radius: 9px; }
+.picks { position: absolute; top: 10px; left: 62px; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); z-index: 2; }
+.picks button { border: 0; background: none; color: var(--muted); padding: 5px 12px; font-size: 12.5px; cursor: pointer; } .picks button.on { background: var(--accent); color: #fff; }
+.pk { transition: transform .12s; transform-box: fill-box; transform-origin: center; } .pk:hover { transform: scale(1.25); } .pkl { fill: var(--ink); font-size: 10.5px; pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .cbwrap { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 3px !important; }

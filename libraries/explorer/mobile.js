@@ -29,7 +29,7 @@
           s.innerHTML = o.innerHTML; s.value = o.value; s.onchange = () => { o.value = s.value; o.dispatchEvent(new Event("change", { bubbles: true })); };
           row.appendChild(s); }
         else { const bs = [...document.querySelectorAll(q.sel)]; if (!bs.length) return;
-          bs.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.textContent.trim();
+          bs.forEach((o) => { const b = document.createElement("button"); b.type = "button"; b.textContent = (o.querySelector("span") || o).textContent.trim();
             b.className = o.classList.contains("on") ? "on" : ""; b.onclick = () => o.click(); row.appendChild(b); }); }
         bar.appendChild(row);
       });

@@ -56,7 +56,9 @@ async function _load(url) {
   } finally { el.remove(); }
 }
 // ---------- panes: collapsible filter pane (left) and detail pane (right), both resizable; kept per library ----------
-const _UIK = "lib-ui-" + (CFG.rows || "x"), _UI = (() => { try { return JSON.parse(localStorage.getItem(_UIK)) || {}; } catch (e) { return {}; } })();
+// Owner 2026-12-15: side panes start folded unless essential. Filters stay; the detail pane opens with a record.
+const _UIK = "lib2-ui-" + (CFG.rows || "x"), _UI = (() => { try { return JSON.parse(localStorage.getItem(_UIK)) || {}; } catch (e) { return {}; } })();
+if (_UI.noside == null) _UI.noside = true;
 const _saveUI = () => { try { localStorage.setItem(_UIK, JSON.stringify(_UI)); } catch (e) {} };
 function _panes() {
   const m = $("v-chart"), rail = $("rail"), side = $("side"), plot = document.querySelector(".plot"); if (!m || !rail || !side) return;
@@ -64,10 +66,10 @@ function _panes() {
   side.innerHTML = `<button class="ptog" id="stog" title="Collapse or expand the detail pane" aria-label="Collapse or expand the detail pane">${_ICON}</button>`; side.appendChild(c);
   const hz = (id) => { const h = document.createElement("div"); h.className = "hz"; h.id = id; h.title = "Drag to resize"; return h; };
   m.insertBefore(hz("hz1"), plot); m.insertBefore(hz("hz2"), side);
-  const apply = () => { m.classList.toggle("nofilt", !!_UI.nofilt); m.classList.toggle("noside", !!_UI.noside);
+  const apply = (side) => { m.classList.toggle("nofilt", !!_UI.nofilt); if (side) m.classList.toggle("noside", !!_UI.noside);
     if (_UI.wf) m.style.setProperty("--wf", _UI.wf + "px"); if (_UI.wr) m.style.setProperty("--wr", _UI.wr + "px"); };
-  apply();
-  $("stog").onclick = () => { _UI.noside = !_UI.noside; _saveUI(); apply(); draw(); };
+  apply(true);
+  $("stog").onclick = () => { _UI.noside = !m.classList.contains("noside"); _saveUI(); apply(true); draw(); };
   m.addEventListener("click", (e) => { if (e.target.closest("#ftog")) { _UI.nofilt = !_UI.nofilt; _saveUI(); apply(); draw(); } });
   for (const [id, k, sgn] of [["hz1", "wf", 1], ["hz2", "wr", -1]]) $(id).onpointerdown = (e) => {
     const h = $(id), x0 = e.clientX, w0 = (k === "wf" ? rail : side).getBoundingClientRect().width; h.setPointerCapture(e.pointerId); h.classList.add("on");
@@ -75,7 +77,7 @@ function _panes() {
     h.onpointerup = () => { h.onpointermove = null; h.classList.remove("on"); _saveUI(); }; };
 }
 const _ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
-const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if (_UI.noside && h) { _UI.noside = false; _saveUI(); $("v-chart").classList.remove("noside"); draw(); } };
+const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if (h && $("v-chart").classList.contains("noside")) { $("v-chart").classList.remove("noside"); draw(); } };
 
 // ---------- detail shards: heavy keys (sources, notes, ...) load when a record is opened; meta.detail = {dir, n} ----------
 const _SH = {};
@@ -116,8 +118,8 @@ function visible() {
   const q = S.q.toLowerCase();
   return S.rows.filter((r) => !S.off.has(gv(r)) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
-const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, axes: 1, buy: 1, colour: 1, group: 1, checked: 1 });
-const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${(_OPEN[k] ?? 1) ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
+const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, buy: 1, group: 1 });
+const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
 const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${n ?? ""}</span></button>`).join("")}</div>`;
 function rail() {
   const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.cnt[k]})</option>`).join("");

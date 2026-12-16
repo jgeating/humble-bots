@@ -42,7 +42,7 @@ window.CFG = {
               order: ["40+ m³/h per W", "25–40", "15–25", "8–15", "under 8", "power unknown"],
               colors: { "40+ m³/h per W": GR[0], "25–40": GR[1], "15–25": GR[2], "8–15": GR[3], "under 8": GR[4], "power unknown": "#b8bec7" } },
             { label: "Form factor", get: (r) => r.form_factor }, { label: "Bearing", get: (r) => r.bearing || "unknown" }, { label: "Seller", get: (r) => r.seller_role || "unknown" }, { label: "Level", get: (r) => "L" + r.level }],
-  gallery: { noun: "fans", famNoun: "families", wait: () => TH, none: "No picture yet",
+  gallery: { first: false, noun: "fans", famNoun: "families", wait: () => TH, none: "No picture yet",
              pic: (r) => TH && TH.by_id[r.id] ? { html: `<img loading="lazy" decoding="async" src="img/${TH.by_id[r.id]}.webp" alt="">` } : null,
              title: (r) => `${E(r.vendor)} ${E(r.name)}`,
              lines: (r) => { const b = CFG.buy(r); return [`${CFG.form(r)} · ${n(r.size_mm, "mm")}`, `${n(r.airflow_max_m3h, "m³/h")} · ${n(r.noise_dBA, "dB(A)")}`, `${b.price != null ? "$" + n(b.price) : "no price"} · ${E(b.route)}`]; },

@@ -5,6 +5,7 @@
 <title>Humble Hustle Robot Arm Library</title>
 <meta name="claude:search" content="An interactive explorer of 310 robot arms, from industrial and collaborative arms to research and hobby arms. Scatter charts plot reach against payload, payload per kilogram of arm, and price; hovering a point shows the arm's photo and clicking it pins its specs and the source of every value. A sortable table and a search-coverage tab sit beside the chart, like a product comparison database.">
 <link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="mobile.css">
 <div class="app">
 <header><h1>Robot Arm <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
@@ -23,7 +24,7 @@ const pic = (r) => TH && TH.by_id[r.id] ? `<img alt="" src="${TH.img[TH.by_id[r.
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 window.CFG = {
   data: "arms.json", rows: "arms",
-  stamp: (m) => `${m.n_arms.toLocaleString("en-US")} arms · ${m.n_vendors} makers · ${m.n_search_summary} from search summaries · built ${m.built}`,
+  stamp: (m) => `${m.n_arms.toLocaleString("en-US")} arms · ${m.n_vendors} makers · built ${m.built}`,
   fields: {
     reach_mm: ["Reach", "mm", (r) => r.reach_mm], payload_kg: ["Payload", "kg", (r) => r.payload_kg], mass_kg: ["Arm mass", "kg", (r) => r.mass_kg],
     payload_to_mass: ["Payload / mass", "kg/kg", D("payload_to_mass")], reach_x_payload: ["Reach × payload", "kg·m", D("reach_x_payload_kgm")],
@@ -38,6 +39,14 @@ window.CFG = {
   group: { label: "Category", get: (r) => r.category, colors: CAT },
   colorBy: [{ label: "Evidence", get: (r) => r.derived.evidence === "search_summary" ? "search summary" : "page read", colors: { "page read": "#14a596", "search summary": "#ea7f1c" } },
             { label: "Country", get: (r) => r.country || "unknown" }],
+  gallery: { first: false, noun: "arms", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TH && TH.by_id[r.id] ? { html: `<img loading="lazy" decoding="async" src="${TH.img[TH.by_id[r.id]]}" alt="">` } : null,
+             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
+             lines: (r) => { const b = CFG.buy(r); return [`${n(r.payload_kg, "kg")} payload · ${n(r.reach_mm, "mm")} reach`, `${n(r.mass_kg, "kg")} arm · ${n(r.dof)} axes`, b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => { const z = [...new Set(g.map((x) => x.payload_kg).filter((v) => v != null))].sort((a, b) => a - b);
+                                return [`${g.length} models${z.length ? ` · ${z.length > 1 ? n(z[0]) + "–" + n(z[z.length - 1]) : n(z[0])} kg payload` : ""}`]; },
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.payload_kg || 0) - (b.payload_kg || 0) },
   noun: "arms",
   buy: (r) => { const L = r.links || {}, b = r.buy, pr = r.price_route, shop = (L.maker_buy || [])[0] || (L.distributors || [])[0];
     const route = b === "discontinued" ? "discontinued" : b === "cc_direct" ? "card" : b === "diy_bom" || pr === "kit_bom" ? "bom"
@@ -66,4 +75,5 @@ window.CFG = {
 };
 </script>
 <script src="scatter.js"></script>
+<script src="gallery.js"></script>
 <script src="mobile.js"></script>
