@@ -46,7 +46,7 @@ const HOL = { true: ["Hollow", "good", "through-bore"], false: ["Solid", "warn",
 const ENC = { true: ["2nd encoder", "good", "output-side encoder besides the motor one"], false: ["Motor encoder only", "warn", "no output-side encoder listed"], null: ["Encoder ?", "", "not stated"] };
 const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
-const madeKey = (r) => { const m = r.made_in || "", cc = (m.match(/\b(CN|US|DE|KR|JP|CA|SK|BY|CH|TW)\b/) || [""])[0]; return `${m.split(/[,;(/]| and /)[0].trim()}${cc ? ", " + cc : ""}`; };
+const madeKey = (r) => { const m = r.made_in || "", cc = (m.match(/\b(CN|US|DE|KR|JP|CA|SK|BY|CH|TW)\b/) || [""])[0]; const at = m.split(/[,;(/]| and /)[0].trim(); return at + (cc && cc !== at ? ", " + cc : ""); };
 const imgOf = (r) => r && r.id ? S.img.img[S.img.by_id[isMotor(r) ? "m:" + r.id : r.id]] || null : null;
 const thumb = (r, cls = "") => { const i = imgOf(r); return i ? `<img class="${cls}" src="${i}" alt="" loading="lazy" decoding="async">` : `<span class="noim ${cls}"></span>`; };
 
