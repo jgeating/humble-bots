@@ -332,3 +332,13 @@ Traps on the way:
 - **Moving a sketch pattern seed onto a new pitch circle:** the seed and its copies often carry hidden coincidents with the old construction circle, and adding a dimension then makes the sketch fail to solve. Deleting the seed and its copies is quicker: redraw one circle, add vertical-to-origin or coincident-to-a-construction-line plus a distance, then make a new sketch Circular pattern. In that tool, click the centre, then click empty space to commit; Return or Escape cancels the preview.
 - **To make a dense sketch readable**, hide the other sketches (select the rows, right-click › Hide) and press `f`. The scroll wheel barely zooms.
 - **A circle centre placed near a construction line may not snap to it.** Read the angle back, for example from the FeatureScript output, and add the coincident explicitly.
+
+## Edit-loop test (2026-12-16, method trade round 2b)
+
+- **The STEP Update route that worked:**
+  1. Tab manager (bottom-left icon) › CAD Imports folder › right-click the .step › Update...
+  2. Set the file on the second hidden file input (the one that appears after the menu click).
+  3. The Part Studio rebuilds in about 10 s and keeps its tab.
+- **Mass properties is the bottom-right icon in a Part Studio.** Pick the part from the Parts list, then read the Volume row.
+- **The Import dialog's Import button moves after you choose "Combine to a single Part Studio".** A fixed-coordinate click can miss it and nothing imports. Click it by its page reference instead, and check the notifications panel for a new "Import …" entry.
+- **An open tab manager moves the Feature Studio's Commit button.** A paste then stays uncommitted: the tab title shows a leading `*`. Close the tab manager before you commit, and check the title for the `*`.
