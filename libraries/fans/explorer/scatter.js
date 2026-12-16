@@ -10,7 +10,7 @@
 // loads this file. Retina canvas, value under the cursor, click to pin a record, tabs: chart / table / sources.
 // Phones: a tap snaps to the nearest point (28 px) and pins it; pair with mobile.css + mobile.js for the layout.
 "use strict";
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, foff: new Set() };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set() };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
@@ -231,18 +231,21 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   let el = $("strip"); if (!el) { el = document.createElement("div"); el.id = "strip"; document.querySelector(".plot").appendChild(el); }
   const rs = visible().sort((a, b) => (val(a, S.x) ?? Infinity) - (val(b, S.x) ?? Infinity)), fams = CFG.family && S.sm === "fam" && !S.fam;
   const by = new Map(); if (fams) rs.forEach((r) => { const k = CFG.family(r); by.has(k) ? by.get(k).push(r) : by.set(k, [r]); });
-  S.strow = fams ? [...by.values()] : rs; const keep = el.querySelector(".sl") ? el.querySelector(".sl").scrollLeft : 0;
+  S.strow = fams ? [...by.values()] : rs; const old = el.querySelector(".sl"), keep = old ? old.scrollLeft : 0;
+  const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
+  if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
   el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + " families" : _n(rs.length) + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
-    <div class="sl">${S.strow.slice(0, Math.max(S.stn, S.strow.indexOf(S.sel) + 20)).map((x, i) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
+    <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
-  const sl = el.querySelector(".sl"); sl.scrollLeft = keep; // cards render in pages: more as the strip scrolls to its end
-  sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); } };
-  el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; strip(); }));
-  el.querySelectorAll("[data-fx]").forEach((b) => (b.onclick = () => { S.fam = null; S.sm = "fam"; draw(); }));
+  const sl = el.querySelector(".sl"); sl.scrollLeft = S.stw ? keep + sl.scrollWidth - S.stw : keep; S.stw = 0; // cards render in pages: more as the strip scrolls to either end
+  sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && S.st0 + sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); }
+    else if (sl.scrollLeft < 400 && S.st0 > 0) { const add = Math.min(120, S.st0); S.st0 -= add; S.stn += add; S.stw = sl.scrollWidth; strip(); } };
+  el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; S.st0 = 0; strip(); }));
+  el.querySelectorAll("[data-fx]").forEach((b) => (b.onclick = () => { S.fam = null; S.sm = "fam"; S.st0 = 0; draw(); }));
   el.querySelectorAll(".sc").forEach((b) => (b.onclick = () => { const x = S.strow[+b.dataset.k];
-    if (fams) { S.fam = CFG.family(x[0]); S.sm = "each"; draw(); el.querySelector(".sl").scrollLeft = 0; return; }
+    if (fams) { S.fam = CFG.family(x[0]); S.sm = "each"; S.st0 = 0; draw(); el.querySelector(".sl").scrollLeft = 0; return; }
     S.sel = x; _open(x); S.stsel = x; draw();
     if (matchMedia("(max-width: 760px)").matches) { const tip = $("tip"); tip.innerHTML = tipOf(x); tip.hidden = false; } }));
   const on = sl.querySelector(".sc.on"); // a point picked on the chart brings its card into view
