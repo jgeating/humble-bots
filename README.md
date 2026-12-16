@@ -1,4 +1,4 @@
-# humble-bots
+# humble-hustle
 
 Open libraries and workflows for building robot hardware with a small team of AI agents and one human owner.
 
@@ -13,11 +13,11 @@ Open libraries and workflows for building robot hardware with a small team of AI
 | [`protocol/`](protocol/) | How several agents work through one git repository: worktrees, evidence tiers, a claims register, a typed inbox, blind replication, merge checks. |
 | [`docs/`](docs/) | Engineering workflow notes. |
 
-Projects that use these libraries live in their own repositories and refer to this one by relative path (`../humble-bots/libraries`), side by side, with no submodule.
+Projects that use these libraries live in their own repositories and refer to this one by relative path (`../humble-hustle/libraries`), side by side, with no submodule.
 
 ## Libraries
 
-Browse them online: **https://jgeating.github.io/humble-bots/libraries/** (the site in [`site/`](site/) rebuilds from `libraries/` on every push to `main`). Locally:
+Browse them online: **https://humblehustle.dev/libraries/** (the site in [`site/`](site/) rebuilds from `libraries/` on every push to `main`). Locally:
 
 ```bash
 python3 -m http.server -d libraries 8000      # then open http://localhost:8000/explorer/ (actuators), /arms/explorer/, /extrusions/explorer/

@@ -1,6 +1,6 @@
 # site
 
-The public website, **https://humble-bots.com**: Blog, Libraries, Workflows, Projects and Tools. Astro, static, deployed to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) on every push to `main`.
+The public website, **https://humblehustle.dev**: Blog, Libraries, Workflows, Projects and Tools. Astro, static, deployed to GitHub Pages by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) on every push to `main`.
 
 ```bash
 npm install                    # once
@@ -31,4 +31,4 @@ A library page is listed only when its explorer exists in the checkout.
 
 ## Domain
 
-Registered at Cloudflare. DNS there, every record *DNS only*: four `A` and four `AAAA` on `@` to GitHub Pages, `www` CNAME to `jgeating.github.io`, and the `_github-pages-challenge-jgeating` TXT that keeps the domain verified on the GitHub account (leave it). Repo Settings → Pages has the custom domain with HTTPS enforced. Old `jgeating.github.io/humble-bots/...` links redirect to the domain.
+Registered at Cloudflare (humblehustle.dev, since 2026-12-15). DNS there, *DNS only*: `@` and `www` are CNAMEs to `jgeating.github.io` (Cloudflare flattens the one on `@`). Repo Settings → Pages has the custom domain with HTTPS enforced. `comments` is the comments Worker's own record. The old domain, humble-bots.com, forwards every address here until at least 2027-12.

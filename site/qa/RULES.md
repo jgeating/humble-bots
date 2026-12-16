@@ -1,6 +1,6 @@
 # Site rules and the publishing gate
 
-humble-bots.com is one website. The **site manager** (the session that owns `site/`) owns everything a
+humblehustle.dev is one website. The **site manager** (the session that owns `site/`) owns everything a
 reader sees: the frame, navigation, names, colours, type and the parts pages are built from. A **page
 agent** (a library, PCBA or CAD session) owns what is true: the data, its sources, and which views a
 page needs. Page agents do not ship their own navigation, palette or typeface.

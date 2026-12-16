@@ -79,7 +79,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 
 | What | Where |
 |---|---|
-| Built libraries, shared code, explorers, dashboard | here, `humble-bots/libraries/` |
+| Built libraries, shared code, explorers, dashboard | here, `humble-hustle/libraries/` |
 | Vendor master | [`vendors/`](vendors/) (its own session keeps it) |
 | Drops (raw research) | `libraries/<lib>/drops/<agent>/`. Gemini and ChatGPT write in the private repository; `publish_drops.py` there scrubs private names and copies the drops here. Claude's library sessions, which carry no private context, write here directly. |
 | Raw vendor files (PDF, CAD, images) | the private repository, `vendor-files/<vendor_id>/` under Git LFS, with a `SOURCES.json` of URL, date and SHA-256 per file |
@@ -110,7 +110,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 | `<lib>/COVERAGE.md`, `SEARCHED.md` | search spaces and stop rule; what has been searched |
 | `<lib>/reviews/` | spot checks, link checks, gap reports |
 
-## Pages on humble-bots.com (owner, 2026-12-15)
+## Pages on humblehustle.dev (owner, 2026-12-15)
 
 The site manager session owns how every page looks and navigates; this agent owns the data and says which
 views a page needs. Before pushing anything that changes a published page, run the publishing gate

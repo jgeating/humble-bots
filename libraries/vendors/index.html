@@ -422,7 +422,7 @@ fetch('data/vendors.json').then(r=>r.json()).then(d=>{
   for(const v of V)for(const x of v.subtypes)SUBN[x]=(SUBN[x]||0)+1;
   for(const c of d.categories.categories){CAT[c.id]=c;c.short=c.label.replace(/ and .*| \(.*|Robot-joint |Cooling | aluminium.*/g,'')}
   $('#cty').innerHTML='<option value="">Any country</option>'+Object.keys(d.meta.by_country).sort().map(c=>`<option value="${esc(c)}">${esc(c==='?'?'not known':c)} (${d.meta.by_country[c]})</option>`).join('');
-  $('#libnav').innerHTML=Object.entries(d.meta.library_urls).map(([k,u])=>`<a href="${esc(u)}" title="Opens the ${esc(LIBN[k])} library">${esc(LIBN[k])} ↗</a>`).join('')+'<a href="https://humble-bots.com/libraries/dashboard/" title="Opens the library dashboard">Dashboard ↗</a>';
+  $('#libnav').innerHTML=Object.entries(d.meta.library_urls).map(([k,u])=>`<a href="${esc(u)}" title="Opens the ${esc(LIBN[k])} library">${esc(LIBN[k])} ↗</a>`).join('')+'<a href="https://humblehustle.dev/libraries/dashboard/" title="Opens the library dashboard">Dashboard ↗</a>';
   $('#stamp').textContent='built '+d.meta.built;
   const h=location.hash.slice(1);if(h.startsWith('v-')&&V.some(v=>v.id===h.slice(2))){sel=h.slice(2);pane='vendor'}
   if(innerWidth<=1020){$('#main').classList.add('nofilt');$('#ftog').setAttribute('aria-expanded',false)}
