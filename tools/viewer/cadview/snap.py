@@ -116,7 +116,7 @@ def ortho(model, views: list[dict], style: str = "light", background: str = "#ff
     if not ok or status != "ok":
         raise RuntimeError(f"cadview render failed: {status or 'timed out'}")
     info = _json.loads(hub.outputs["info.json"])
-    out = {}
+    out = {"_load_ms": info.get("_load_ms")}
     for v in named:
         n, i = v["name"], info[v["name"]]
         rec = {"png": hub.outputs[n + ".png"], "width": i["width"], "height": i["height"], "timing_ms": i["timing"]}
