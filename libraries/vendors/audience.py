@@ -25,35 +25,75 @@ TERMS = {
                            r"humanoid|quadruped|legged|collaborative robots?|\bcobots?\b|\bOEMs?\b|"
                            r"factory automation|aerospace|surgical|embodied (?:AI|intelligence)",
 }
-# What research-grade buyers look for on a product page.
+# What research-grade buyers look for on a product page. Case-sensitive (flags local with (?i:...)); each term
+# must name the thing itself: STEP only as a file format, "academic" only with a named institution, paper or venue.
+UNIS = (r"MIT(?! [Ll]icen[cs]e| [Mm]ode)|Stanford|Berkeley|Carnegie Mellon|CMU|ETH Z(?:u|ü)rich|Harvard|Caltech|Princeton|"
+        r"Georgia Tech|Max Planck|EPFL|TU Delft|TU M(?:u|ü)nich|Tsinghua|Peking University|Zhejiang University|KAIST|"
+        r"NYU|UCLA|Oxford|Imperial College|NASA|JPL|Fraunhofer|DLR|IIT|INRIA|Inria")
 SIGNALS = {
-    "ros": r"\bROS ?2?\b|\bros2\b|ros-industrial",
-    "sdk": r"\bSDK\b|\bAPI\b|python (?:library|package|bindings)|github\.com/",
-    "sim_model": r"\bURDF\b|\bMJCF\b|MuJoCo|Isaac (?:Sim|Lab|Gym)|Gazebo|digital twin",
-    "cad": r"\bSTEP\b(?: file)?|CAD (?:model|file|download)s?|3D models?",
-    "datasheet": r"data ?sheets?|technical specifications|spec sheets?",
-    "academic": r"universit(?:y|ies)|research (?:labs?|institutes?|groups?)|academi[ac]|"
-                r"(?:published|cited) (?:in|by)|research papers?|publications\b",
+    "ros": r"(?<![A-Za-z])ROS(?: ?2)?(?![A-Za-z])|\bros2\b|ROS-Industrial|(?i:robot operating system)",
+    "sdk": r"\bSDKs?\b|(?i:\b(?:python|c\+\+|rest|matlab) API\b|API (?:reference|documentation))",
+    "sim_model": r"\bURDFs?\b|\bMJCF\b|(?i:mujoco)|Isaac (?:Sim|Gym|Lab)|\bGazebo\b|\bWebots\b",
+    "cad": r"STEP (?:files?|models?|format)|(?i:\.(?:step|stp)\b)|STEP ?/ ?IGE?S|IGE?S ?/ ?STEP|(?i:\b3D CAD\b)|"
+           r"(?i:\bCAD (?:models?|files?|downloads?|data|drawings?)\b)",
+    "datasheet": r"(?i:\bdata ?sheets?\b(?!-)|\bspec(?:ification)? sheets?\b)",
+    "academic": r"(?:University of [A-Z]|Universit(?:ät|é) [A-Z]\w+|Institute of Technology)|[A-Z][a-z]+ University\b|"
+                r"\b(?:" + UNIS + r")\b|arXiv|doi\.org|\b(?:ICRA|IROS|CoRL|RSS 20\d\d|Science Robotics)\b|"
+                r"IEEE (?:Transactions|Robotics)|(?i:published in|cited by|citations?\b)",
 }
 # The subset of education terms that mark competition / school-kit vendors on their own.
 COMPETITION = re.compile(r"\bFIRST\s*(?:Robotics|Tech|LEGO)|\bFRC\b|\bFTC\b|\bVEX\b|\bSTEM\b|K-12|classroom|"
                          r"robotics competition|competition robot", re.I)
-RX = {k: re.compile(v, re.I) for k, v in {**TERMS, **SIGNALS}.items()}
+# A hit in one of these sentences says nothing about the vendor's own product: privacy text, upload-your-file
+# services, student contests.
+REJECT = {
+    "*": re.compile(r"(?i)we may collect|privacy|cookie"),
+    "cad": re.compile(r"(?i)upload (?:your|a|the) CAD|whether you have|you have a|your (?:own )?(?:CAD|drawings?)"),
+    "academic": re.compile(r"(?i)competition|contest|olympiad|robocon|championship|combat|fighting|booth|exhibit|trade (?:show|fair)"),
+}
+GENERIC = {"Advanced", "Top", "Leading", "Local", "Many", "Other", "Partner", "Our", "Famous", "Renowned", "Domestic",
+           "Major", "Key", "Several", "Various", "Open", "The", "A", "Each", "Every"}   # "<word> University", unnamed
+RX = {**{k: re.compile(v, re.I) for k, v in TERMS.items()}, **{k: re.compile(v) for k, v in SIGNALS.items()}}
+SENT = re.compile(r"(?<=[.!?。！？])\s+|\n+")
+CLAUSE = re.compile(r"(?<=[,;:|·•–—])\s+")
 
 
-def scan(text):
-    """{term set or signal: [up to 3 short snippets]} found in the text: the evidence quoted in a drop."""
+def sentence(text, a, b, most=240):
+    """The whole sentence (else clause) around text[a:b], never cut mid-word; at most `most` characters."""
+    s0 = max([m.end() for m in SENT.finditer(text, 0, a)] or [0])
+    m = SENT.search(text, b)
+    s1 = m.start() if m else len(text)
+    if s1 - s0 > most:
+        c0 = max([s0] + [m.end() for m in CLAUSE.finditer(text, s0, a)])
+        m = CLAUSE.search(text, b, s1)
+        s0, s1 = c0, (m.start() if m else s1)
+    out = re.sub(r"\s+", " ", text[s0:s1]).strip(" |·•–—,;")
+    if len(out) > most:            # one endless line: cut at word boundaries, mark the cut
+        k = a - s0
+        lo = max(0, k - most // 2)
+        lo = out.rfind(" ", 0, lo) + 1 if lo else 0
+        hi = out.find(" ", min(len(out), lo + most))
+        out = ("… " if lo else "") + out[lo: hi if hi > 0 else len(out)].strip() + (" …" if hi > 0 else "")
+    return out
+
+
+def scan(text, page=None):
+    """{term set or signal: [up to 3 {"text": sentence, "page": url}]} found in the text: the drop's evidence.
+    Longer sentences first, so a menu word loses to a sentence that says something."""
     out = {}
     for k, rx in RX.items():
-        hits = []
+        hits = {}
         for m in rx.finditer(text or ""):
-            s = re.sub(r"\s+", " ", text[max(0, m.start() - 50): m.end() + 50]).strip()
-            if s not in hits:
-                hits.append(s)
-            if len(hits) == 3:
-                break
+            t = sentence(text, m.start(), m.end())
+            whole = sentence(text, m.start(), m.end(), most=2000)     # reject on the whole sentence, not the clause
+            if any(x.search(whole) for x in (REJECT["*"], REJECT.get(k)) if x):
+                continue
+            if k == "academic" and m.group(0).split()[0] in GENERIC:
+                continue
+            if len(t.split()) >= (5 if k == "academic" else 2):   # a named place in a real sentence, not a menu
+                hits.setdefault(t, {"text": t, "page": page, "term": m.group(0)})
         if hits:
-            out[k] = hits
+            out[k] = sorted(hits.values(), key=lambda h: -min(len(h["text"]), 160))[:3]
     return out
 
 
@@ -65,24 +105,31 @@ def terms(text):
 
 
 def decide(found):
-    """(audience, reason) from terms() output. Each side counts its distinct terms (competition terms 1, other
-    education terms 0.5); the biggest side wins unless the runner-up has at least half as many and 2 or more,
-    which makes the vendor "mixed". None when nothing points anywhere."""
+    """(audience, sides that decided it) from terms() output. Each side counts its distinct terms (competition
+    terms 1, other education terms 0.5); the biggest side wins unless the runner-up has at least half as many and
+    2 or more, which makes the vendor "mixed". (None, []) when nothing points anywhere."""
     comp = set(found.get("competition", []))
     edu = set(found.get("education_competition", [])) - comp
     side = {"education_competition": len(comp) + 0.5 * len(edu),
             "hobby_maker": len(found.get("hobby_maker", [])),
             "research_industrial": len(found.get("research_industrial", []))}
-    names = {"education_competition": sorted(comp | edu), "hobby_maker": found.get("hobby_maker", []),
-             "research_industrial": found.get("research_industrial", [])}
-    order = sorted(side, key=side.get, reverse=True)
-    a, b = order[0], order[1]
+    a, b = sorted(side, key=side.get, reverse=True)[:2]
     if not side[a]:
-        return None, None
-    say = lambda k: f"{k.split('_')[0]}: {', '.join(names[k][:4])}"
+        return None, []
     if side[b] >= 2 and side[b] >= side[a] / 2:
-        return "mixed", f"{say(a)}; {say(b)}"
-    return a, say(a)
+        return "mixed", [a, b]
+    return a, [a]
+
+
+SIDE = {"education_competition": "education or competition", "hobby_maker": "hobbyists and makers",
+        "research_industrial": "research or industry"}
+
+
+def note(sides, quotes, where):
+    """A readable sentence: which audience the vendor's own words point to, with the sentence that shows it."""
+    who = " and ".join(SIDE[x] for x in sides)
+    q = "; ".join(f'"{quotes[x]}"' for x in sides if quotes.get(x))
+    return f"{where} speaks to {who}" + (f": {q}" if q else ".")
 
 
 def load(drops_dir):
@@ -111,14 +158,18 @@ def apply_roles(out, known):
 
 
 def classify(r, known, pages, verdict):
-    """Sets r["audience"], r["audience_basis"] and r["research"] (the signals seen on the vendor's own pages)."""
+    """Sets r["audience"], r["audience_basis"] and r["research"] = {signal: {text, page, by}}; strongest source wins
+    per signal and for the audience: owner, then known facts, then the vendor's own pages, then the record."""
     pg = pages.get(r["id"]) or {}
-    hits = pg.get("hits") or {}
-    sig = {k: hits[k][0] for k in SIGNALS if hits.get(k)} if pg.get("status") == "ok" else {}
+    hits = (pg.get("hits") or {}) if pg.get("status") == "ok" else {}
     k = known.get(r["id"]) or {}
-    for s in k.get("signals") or []:
-        sig.setdefault(s, k.get("basis"))
-    r["research"] = sig or None
+    sig = {s: {"text": hits[s][0]["text"], "page": hits[s][0]["page"], "by": "page"} for s in SIGNALS if hits.get(s)}
+    for s, t in (k.get("signals") or {}).items():
+        sig[s] = {"text": t, "page": k.get("page"), "by": "known"}
+    for s, t in (verdict.get("research") or {}).items():
+        if s in SIGNALS:
+            sig[s] = {"text": t, "page": None, "by": "owner"}
+    r["research"] = {s: sig[s] for s in sorted(sig)} or None
     if verdict.get("audience") in AUDIENCES:
         r["audience"], r["audience_basis"] = verdict["audience"], {"by": "owner", "note": verdict.get("note")}
         return
@@ -126,18 +177,29 @@ def classify(r, known, pages, verdict):
         r["audience"] = k["audience"]
         r["audience_basis"] = {"by": "known", "note": k.get("basis"), "page": k.get("page"), "drop": k["drop"]}
         return
-    rec = terms(" ".join(x for x in (r.get("blurb"), r.get("notes")) if x))
+    rtext = ". ".join(x for x in (r.get("blurb"), r.get("notes")) if x).replace(" | ", ". ")
+    rec = terms(rtext)
     if pg.get("status") == "ok":
-        both = {k: sorted(set(pg.get("terms", {}).get(k, [])) | set(rec.get(k, []))) for k in [*TERMS, "competition"]}
-        a, why = decide(both)
+        both = {x: sorted(set(pg.get("terms", {}).get(x, [])) | set(rec.get(x, []))) for x in [*TERMS, "competition"]}
+        a, sides = decide(both)
         if a:
+            quotes = {x: hits[x][0]["text"] for x in sides if hits.get(x)}
             r["audience"] = a
-            r["audience_basis"] = {"by": "page", "note": why, "page": pg.get("page"), "accessed": pg.get("accessed"),
-                                   "drop": pg["drop"]}
+            r["audience_basis"] = {"by": "page", "note": note(sides, quotes, "Its own site"), "page": pg.get("page"),
+                                   "accessed": pg.get("accessed"), "drop": pg["drop"],
+                                   "terms": {x: both[x] for x in sides}}
             return
-    a, why = decide(rec)
+    a, sides = decide(rec)
     r["audience"] = a
-    r["audience_basis"] = {"by": "record", "note": why, "page": (r.get("profile") or {}).get("page")} if a else None
+    r["audience_basis"] = None
+    if a:
+        quotes = {}
+        for x in sides:
+            m = RX[x].search(rtext)
+            if m:
+                quotes[x] = sentence(rtext, *m.span())
+        r["audience_basis"] = {"by": "record", "note": note(sides, quotes, "Its profile"),
+                               "page": (r.get("profile") or {}).get("page"), "terms": {x: rec.get(x) for x in sides}}
 
 
 def adjust(r, rel):

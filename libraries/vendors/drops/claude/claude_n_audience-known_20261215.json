@@ -7,7 +7,7 @@
   "well-known public facts about each vendor, checked against its own page where the audience check reached it (claude_n_audience_20261215)"
  ],
  "blocked": [],
- "note": "Each entry: who the vendor sells to (audience), the basis in one line, the vendor's own page. 'roles' only where no drop had named one; 'signals' only for research-grade signals that are well known and public (SDK, ROS driver, URDF/MuJoCo model, datasheet, CAD). Owner verdicts (owner_review.json 'audience') override. 'academic' here means the product is widely used in published robotics research (ATI Nano/Mini F/T, Unitree Go/G1, UR arms, RealSense D400, Trossen ALOHA).",
+ "note": "Each entry: who the vendor sells to (audience), the basis in one sentence, the vendor's own page. 'roles' only where no drop had named one. 'signals' maps a research-grade signal to the one public fact behind it (a named repository, document or paper). Owner verdicts (owner_review.json 'audience', 'research') override.",
  "audience": [
   {
    "id": "rev-robotics",
@@ -68,12 +68,12 @@
    "audience": "research_industrial",
    "basis": "Go2/B2 quadrupeds and G1/H1 humanoids are standard research platforms; unitree_sdk2, unitree_ros and URDF/MuJoCo models are public on GitHub",
    "page": "https://www.unitree.com/",
-   "signals": [
-    "academic",
-    "ros",
-    "sdk",
-    "sim_model"
-   ]
+   "signals": {
+    "sdk": "Unitree publishes unitree_sdk2 (C++ and Python) on GitHub under unitreerobotics.",
+    "ros": "Unitree publishes unitree_ros and unitree_ros2 packages on GitHub.",
+    "sim_model": "Unitree publishes URDF and MuJoCo models of its robots (unitree_ros, unitree_mujoco on GitHub).",
+    "academic": "The Unitree A1 is the robot in RMA: Rapid Motor Adaptation for Legged Robots (Kumar et al., RSS 2021)."
+   }
   },
   {
    "id": "deep-robotics",
@@ -92,10 +92,10 @@
    "roles": [
     "maker"
    ],
-   "signals": [
-    "ros",
-    "sdk"
-   ]
+   "signals": {
+    "ros": "AgileX publishes ROS packages for its bases (scout_ros, hunter_ros) on GitHub under agilexrobotics.",
+    "sdk": "AgileX publishes ugv_sdk, the C++ SDK for its mobile bases, on GitHub."
+   }
   },
   {
    "id": "franka-robotics",
@@ -104,7 +104,10 @@
    "page": "https://franka.de/",
    "roles": [
     "maker"
-   ]
+   ],
+   "signals": {
+    "sdk": "Franka publishes libfranka, the C++ client of the Franka Control Interface (FCI), on GitHub."
+   }
   },
   {
    "id": "universal-robots",
@@ -114,12 +117,11 @@
    "roles": [
     "maker"
    ],
-   "signals": [
-    "academic",
-    "ros",
-    "sdk",
-    "sim_model"
-   ]
+   "signals": {
+    "ros": "Universal Robots maintains Universal_Robots_ROS2_Driver on GitHub.",
+    "sdk": "UR arms are programmed through URScript and the RTDE client interface, documented by Universal Robots.",
+    "sim_model": "URDF descriptions of the UR arms are published in Universal_Robots_ROS2_Description on GitHub."
+   }
   },
   {
    "id": "trossen-robotics",
@@ -129,23 +131,23 @@
    "roles": [
     "maker"
    ],
-   "signals": [
-    "academic",
-    "ros",
-    "sdk",
-    "sim_model"
-   ]
+   "signals": {
+    "ros": "Trossen publishes interbotix_ros_manipulators (ROS 1 and ROS 2) on GitHub.",
+    "sdk": "Trossen documents an Interbotix Python API for its arms.",
+    "sim_model": "URDFs of the Interbotix arms ship in interbotix_ros_manipulators.",
+    "academic": "ALOHA (Zhao et al., Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware, RSS 2023) is built from Trossen ViperX and WidowX arms."
+   }
   },
   {
    "id": "robotis",
    "audience": "research_industrial",
    "basis": "ROBOTIS makes Dynamixel smart actuators, TurtleBot and OpenManipulator (ROS reference platforms); also sells education kits",
    "page": "https://www.robotis.us/",
-   "signals": [
-    "ros",
-    "sdk",
-    "sim_model"
-   ]
+   "signals": {
+    "ros": "ROBOTIS maintains the TurtleBot3 and OpenManipulator ROS packages.",
+    "sdk": "ROBOTIS publishes DynamixelSDK (C, C++, Python and more) on GitHub.",
+    "sim_model": "ROBOTIS publishes TurtleBot3 Gazebo simulation packages."
+   }
   },
   {
    "id": "hello-robot",
@@ -179,9 +181,9 @@
    "audience": "research_industrial",
    "basis": "CubeMars AK-series joint actuators are used in legged and exoskeleton research; datasheets published",
    "page": "https://www.cubemars.com/",
-   "signals": [
-    "datasheet"
-   ]
+   "signals": {
+    "datasheet": "CubeMars publishes a manual with specifications for each AK-series actuator."
+   }
   },
   {
    "id": "t-motor",
@@ -203,29 +205,25 @@
    "roles": [
     "maker"
    ],
-   "signals": [
-    "sdk"
-   ]
+   "signals": {
+    "sdk": "mjbots publishes the moteus Python library (pip install moteus) and its C++ sources on GitHub."
+   }
   },
   {
    "id": "maxon",
    "audience": "research_industrial",
    "basis": "maxon makes precision DC motors and drives for medical, industrial and aerospace use; datasheets and CAD per part (own site blocked the check)",
    "page": "https://www.maxongroup.com/",
-   "signals": [
-    "datasheet",
-    "cad"
-   ]
+   "signals": {
+    "datasheet": "maxon's online catalogue gives a datasheet for every motor and gearhead.",
+    "cad": "maxon's online catalogue offers a CAD download per part."
+   }
   },
   {
    "id": "harmonic-drive-systems",
    "audience": "research_industrial",
    "basis": "Strain wave gearing and actuators for industrial and research robots",
-   "page": "https://www.harmonicdrive.net/",
-   "signals": [
-    "datasheet",
-    "cad"
-   ]
+   "page": "https://www.harmonicdrive.net/"
   },
   {
    "id": "harmonic-drive-se",
@@ -243,12 +241,7 @@
    "id": "ati-industrial-automation",
    "audience": "research_industrial",
    "basis": "ATI makes the reference 6-axis force/torque sensors used in robotics research",
-   "page": "https://www.ati-ia.com/",
-   "signals": [
-    "academic",
-    "cad",
-    "datasheet"
-   ]
+   "page": "https://www.ati-ia.com/"
   },
   {
    "id": "bota-systems",
@@ -261,21 +254,20 @@
    "audience": "research_industrial",
    "basis": "Ouster makes digital lidar for robotics and industry; ROS driver and SDK published",
    "page": "https://ouster.com/",
-   "signals": [
-    "ros",
-    "sdk"
-   ]
+   "signals": {
+    "ros": "Ouster maintains the ouster-ros driver on GitHub.",
+    "sdk": "Ouster publishes ouster-sdk (Python and C++)."
+   }
   },
   {
    "id": "realsense",
    "audience": "research_industrial",
    "basis": "Intel RealSense depth cameras with librealsense SDK and ROS wrapper, a research staple (own site unreachable from the check)",
    "page": "https://www.intelrealsense.com/",
-   "signals": [
-    "academic",
-    "ros",
-    "sdk"
-   ]
+   "signals": {
+    "sdk": "Intel publishes librealsense, the RealSense SDK, on GitHub.",
+    "ros": "Intel publishes realsense-ros, the ROS wrapper."
+   }
   },
   {
    "id": "stereolabs",
@@ -288,10 +280,10 @@
    "audience": "research_industrial",
    "basis": "HEBI makes modular actuators and robot kits for research groups",
    "page": "https://www.hebirobotics.com/",
-   "signals": [
-    "sdk",
-    "ros"
-   ]
+   "signals": {
+    "sdk": "HEBI documents APIs for Python, C++ and MATLAB for its actuators.",
+    "ros": "HEBI publishes ROS packages for its actuators and arms."
+   }
   },
   {
    "id": "robotiq",
@@ -310,10 +302,10 @@
    "audience": "research_industrial",
    "basis": "Open Dynamic Robot Initiative: open-source actuator and legged robots from research institutes (Max Planck, NYU)",
    "page": "https://open-dynamic-robot-initiative.github.io/",
-   "signals": [
-    "sim_model",
-    "cad"
-   ]
+   "signals": {
+    "sim_model": "ODRI publishes the Solo robot's URDF in robot_properties_solo on GitHub.",
+    "cad": "ODRI publishes the actuator and robot CAD files openly."
+   }
   },
   {
    "id": "fourier",
@@ -338,9 +330,9 @@
    "audience": "research_industrial",
    "basis": "Distributes research platforms (Unitree, Clearpath, AgileX) with ROS integration to universities and companies",
    "page": "https://www.mybotshop.de/",
-   "signals": [
-    "ros"
-   ]
+   "signals": {
+    "ros": "MYBOTSHOP sells its research platforms with ROS integration packages."
+   }
   },
   {
    "id": "robotshop",
