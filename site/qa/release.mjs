@@ -163,8 +163,14 @@ const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
 writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, changed: changed.slice(0, 400) }, null, 1));
+// sent back before, from the same live version? then this pass checks the fixes and what changed since, not everything again
+const prior = readdirSync(releases).filter((d) => d !== id && existsSync(join(releases, d, 'VERDICT.md'))).map((d) => ({ d, st: JSON.parse(readFileSync(join(releases, d, 'state.json'), 'utf8')), t: statSync(join(releases, d, 'VERDICT.md')).mtimeMs }))
+  .filter((x) => x.st.base === live && ok('merge-base', '--is-ancestor', x.st.sha, sha)).sort((a, b) => b.t - a.t)[0];
+if (prior) writeFileSync(join(dir, 'since.diff'), run('git', ['diff', '--stat', '--patch', prior.st.sha, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
 writeFileSync(join(dir, 'REVIEW.md'), `# Review before release ${id}
-
+${prior ? `
+**Second pass.** An earlier version was reviewed: read \`${join(releases, prior.d, 'VERDICT.md')}\`. Check that each FIX item in it is fixed, and judge what changed since (\`since.diff\`). Everything else on these pages was judged then: a new remark about it goes under "Already live", not FIX, unless it is false, private or broken.
+` : ''}
 You are the reader, not the author. Judge only what is on the page; do not ask the author to explain it.
 
 **Commits:** ${commits.map((c) => c.slice(0, 160)).join('; ')}

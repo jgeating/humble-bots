@@ -135,7 +135,6 @@ const B2S=[['B2C','B2C: anyone can buy by card'],['both','Both: card checkout, b
 // who the vendor mainly sells to (SCORING.md): [value, filter label, tag]
 const AUD=[['research_industrial','Research and industry','Research'],['mixed','Mixed','Mixed'],['hobby_maker','Hobby and makers','Hobby'],['education_competition','School and competition','School'],['none','Not known yet','']];
 const AUDBY={page:'Judged from the words on its own site',record:'Judged from its product description'};
-const SIG={ros:'ROS',sdk:'SDK',sim_model:'URDF / simulation model',academic:'Used in research',cad:'CAD files',datasheet:'Datasheets'};
 const audTag=v=>{const a=AUD.find(x=>x[0]===v.audience),b=v.audience_basis||{};return a?`<span class="tg au-${esc(v.audience)}" title="${esc(sure(v)?b.note||'':AUDBY[b.by]||'')}">${esc(a[2])}</span>`:'<span class="mute">–</span>'};
 const SHOPT=['robot_shop','supplier','marketplace'];
 const STATES=[['checked','Checked on its site'],['lead','Unconfirmed lead'],['kept','Kept by me'],['hid','Hidden / dead / duplicate']];
@@ -217,21 +216,15 @@ function table(){
 }
 function hb(label,n,max,attr,on){return `<button class="hb${on?' on':''}" ${attr}><span>${esc(label)}</span><span><i style="width:${max?n/max*100:0}%"></i></span><span>${n}</span></button>`}
 function group(fn){const m=new Map();for(const v of R)for(const k of [].concat(fn(v)))m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
-// what a lab needs to put the part to work, with the words it was read from
-// only signals resting on a known public fact are shown or counted; matches made on page words alone are not reliable yet
 const sure=v=>['known','owner'].includes((v.audience_basis||{}).by);
-const rscore=v=>v.research_score-(sure(v)?0:(v.research_why||[]).reduce((n,w)=>n+(/research-grade/.test(w)?parseInt(w,10)||0:0),0));
-function sigs(v){
-  if(!sure(v))return '';
-  const R=Object.entries(v.research||{}).filter(([k,t])=>SIG[k]&&(k!=='academic'||/universit|\blabs?\b|papers?\b|academi|research platform/i.test(t)));if(!R.length)return '';
-  const by=new Map();for(const[k,t]of R)by.set(t,(by.get(t)||[]).concat(SIG[k]));
-  return `<h3>For research use</h3><p>${R.map(([k,t])=>`<span class="sig" title="${esc(t)}">${SIG[k]}</span>`).join(' ')}</p><details><summary class="mute">Where this comes from</summary>${[...by].map(([t,k])=>`<p class="mute"><b>${esc(k.join(', '))}:</b> ${esc(t)}</p>`).join('')}</details>`}
+// research-use signals (ROS, SDK, CAD...) are neither shown nor counted until their matching has been checked by hand
+const rscore=v=>v.research_score-(v.research_why||[]).reduce((n,w)=>n+(/research-grade/.test(w)?parseInt(w,10)||0:0),0);
 // what the record says about the vendor, without the lines about how the list was built
 const noteOf=v=>(v.notes||'').split(' | ').filter(x=>!/^in libraries:|found by|search(es)?\b|sweep|drop\b/i.test(x)).join(' · ');
 const tidy=w=>w.replace(/audience (\S+)( \(\w+\))?/,(_,a)=>'sells to '+({'research/industrial':'research and industry','hobby/maker':'hobby and makers','education/competition':'schools and competitions',mixed:'a mix of users',none:'users not known yet'}[a]||a))
-  .replace(/research-grade(?: signals)?: (.*)/,(_,l)=>'for research use: '+l.split(/, /).map(k=>SIG[k]||k).join(', ')).replace(/(product class: |sells )([a-z_]+)(.*)/,(m,a,c,r)=>CAT[c]?'sells '+CAT[c].label.toLowerCase()+(/custom-die/.test(r)?' (custom dies)':''):m)
+  .replace(/(product class: |sells )([a-z_]+)(.*)/,(m,a,c,r)=>CAT[c]?'sells '+CAT[c].label.toLowerCase()+(/custom-die/.test(r)?' (custom dies)':''):m)
   .replace(/(own page read|website known|(already )?in a parts library|found by).*/,'well documented').replace('unconfirmed lead','not confirmed yet').replace('maker: worth knowing anywhere','makes its own products').replace(/^(\S+) unknown$/,'$1 role not known');
-const whyOf=v=>(byResearch()&&v.research_why?v.research_why:SHOPT.includes(F.type)&&v.shop_why?v.shop_why:v.why).filter(w=>sure(v)||!/research-grade/.test(w)).map(tidy);
+const whyOf=v=>(byResearch()&&v.research_why?v.research_why:SHOPT.includes(F.type)&&v.shop_why?v.shop_why:v.why).filter(w=>!/research-grade/.test(w)).map(tidy);
 function vendorPane(){
   const v=V.find(x=>x.id===sel);
   if(!v)return '<p class="mute">Click a vendor in the table to open its page here.</p>';
@@ -246,7 +239,6 @@ ${v.audience?`<p>${audTag(v)} <span class="mute">${esc(AUD.find(x=>x[0]===v.audi
 <p>${w?`<a href="${esc(w)}">${esc(w.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`:'<span class="mute">no website on file</span>'}</p>
 <p><button data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}">Keep</button> <button data-h="${esc(v.id)}" aria-pressed="${vd(v)==='drop'}">Hide</button></p>
 ${L.length?`<h3>In the libraries</h3><div class="libs">${L.map(([k,c])=>`<a href="${esc(D.meta.library_urls[k])}"><b>${c}</b>${esc(LIBN[k])} records</a>`).join('')}</div>`:''}
-${sigs(v)}
 <h3>Sells</h3><p>${v.categories.map(c=>`<button data-c="${esc(c)}">${esc(CAT[c].label)}</button>`).join(' ')}</p>
 ${mb?`<h3>Maker behind</h3><p>${mb}</p>`:''}
 ${v.brands?`<h3>Brands it resells</h3><p>${esc(v.brands.join(', '))}</p>`:''}

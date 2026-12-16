@@ -63,7 +63,7 @@ window.CFG = {
     const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${Array.isArray(r[k]) ? r[k].length + " points" : typeof r[k] === "number" ? n(r[k]) : E(r[k] ?? "–")}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     return `${pic(r)}<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${CFG.form(r)} · ${E(r.country || "")}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
-      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map((x) => E(x.replace(/_/g, " "))).join("<br>")}</p></details>` : ""}
+      ${(r.flags || []).length ? `<details><summary>Doubts (${r.flags.length})</summary><p class="warn">${r.flags.map((x) => E(x.replace(/_/g, " "))).join("<br>")}</p></details>` : ""}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["size_mm", "voltage_V", "airflow_max_m3h", "pressure_max_Pa", "noise_dBA", "power_W", "price_usd"],

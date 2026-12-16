@@ -47,8 +47,9 @@ It builds the site, runs the gate, and compares the result with the live version
 | Anything else a reader sees | Writes a review folder with before and after pictures. Give a **fresh subagent** the one line it prints; when its verdict is PASS, run `npm run release -- publish <id>` | about 10 minutes |
 | A page added, removed, renamed or released | The same, plus Josh's own words in `--owner-said="..."`. No words from him: ask him first | his answer |
 
-The reviewer is never the context that made the change, and nobody edits its verdict. On FIX: fix,
-commit, release again. `npm run release -- log` lists releases; `npm run release -- rollback` puts the
+The reviewer is never the context that made the change, and nobody edits its verdict. On FIX: fix
+only what was sent back, commit, release again; the next reviewer then checks the fixes and what changed, not everything
+again. Do not add new work to a release in review: it starts over, so keep releases small. `npm run release -- log` lists releases; `npm run release -- rollback` puts the
 last one back in about 2 minutes, and anyone may do that when the live site is broken.
 
 The site manager reads the log afterwards and corrects what slipped through, in the rules first.

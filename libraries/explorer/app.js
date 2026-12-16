@@ -138,13 +138,17 @@ const PICKS = 36;
 const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
+// a name is drawn under its photo: half its width, and the box photo + name takes
+const nameW = (p) => shortName(p.r.vendor).length * 2.9 + 3;
+const clash = (a, b, R) => { const A = nameW(a), B = nameW(b), hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
+  return hit(a.X - b.X, a.Y - b.Y, 2 * R + 4, 2 * R + 4) || hit(a.X - b.X, a.Y - b.Y, A + B, 13) || hit(a.X - b.X, a.Y + R + 8 - b.Y, A + R, R + 7) || hit(a.X - b.X, b.Y + R + 8 - a.Y, B + R, R + 7); };
 function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
   if (keep) pts = pts.filter((p) => keep.has(p.r) || p.r === S.sel); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
   const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
   const score = (p) => (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
   const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 99 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
   for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
-    if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || out.some((o) => Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy)) continue;
+    if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || X - nameW(p) < 54 || X + nameW(p) > W - 6 || out.some((o) => (photos ? clash(o, { ...p, X, Y }, R) : Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy))) continue;
     by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
   }
   return out;
