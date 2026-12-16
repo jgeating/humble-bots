@@ -117,7 +117,15 @@ Machine size moves real prices more than the maker does, and no rule scales with
   the shop states an added 4th/5th axis, the row keeps the base price and `price_why` says so.
 - **The price agrees with its reason.** When the reason names the row's model next to a range (also SC-200 for
   "SC-200II", 3Xi for "3XiG"), that range is the price.
+- **Owner-review rule (2026-12-16, round 3).** A model-level price needs a source that names that model or its series;
+  otherwise the row takes its type's class range, basis `class estimate`, with a reason that names no model. A rule whose
+  reason gives several models' ranges prices only the models it names, each with its own range. Robodrill spellings
+  (alpha, α, a- before a T/D number, the word Robodrill) and options written into the model (w/ 4th axis, PC2, pallet)
+  are normalised before comparing. Haas: one rule per model from the published Haas starting prices (+25 % for usual
+  options, stated in the reason).
 - **Hard faults stop the build** (nothing is written): a group with two kinds or prices; a price that differs from the
-  range its reason gives that model; a reason containing "reasoned" or "placeholder".
+  range its reason gives that model; a reason containing "reasoned" or "placeholder"; a price rule whose range is
+  neither a range its reason states nor two figures it gives; a class rule whose reason names a model; and, within a
+  maker's numbered series (same letters around the number, same type, new or used), a bigger number priced lower.
 - **Soft flags** go to `shops.json` → `meta.checks.price_soft`: a price range that misses every dollar figure in its
   reason (to review). Kind `other` has no price (no source); capital sums skip unpriced machines and say how many.

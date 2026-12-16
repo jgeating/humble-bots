@@ -12,7 +12,7 @@ TIER = {'model': 0, 'maker': 1, 'kind': 2, None: 3}
 NOTE = ' Shop lists an added 4th/5th axis; price is for the base machine.'
 
 
-STRIP = re.compile(r'\s(w/|with\b|\+).*$|[\s,-]+(full\s)?([45](th)?[- ]?ax(is)?|five[- ]?ax(is)?|4th)\b.*$', re.I)
+STRIP = re.compile(r'\s(w/|with\b|\+|PC ?\d|pallet).*$|[\s,-]+(full\s)?([45](th)?[- ]?ax(is)?|five[- ]?ax(is)?|4th)\b.*$', re.I)
 
 
 def key(m):
@@ -53,7 +53,7 @@ def checks(ms):
         lo, hi, why = m.get('price_usd_low'), m.get('price_usd_high'), m.get('price_why') or ''
         if lo is None:
             continue
-        nr = M.named_range(m.get('model'), why)
+        nr = M.named_range(m.get('model'), why) if len(M.why_ranges(why)) > 1 else None
         if nr and not (abs(nr[0] - lo) <= 0.02 * nr[0] and abs(nr[1] - hi) <= 0.02 * nr[1]):
             hard.append(f"{m['maker']} {m['model']}: ${lo:,.0f}-{hi:,.0f} but the reason gives this model ${nr[0]:,.0f}-{nr[1]:,.0f}")
         nums = [float(a.replace(',', '')) * {'k': 1e3, 'm': 1e6}.get(u.lower(), 1)
@@ -67,4 +67,49 @@ def checks(ms):
     for k, v in seen.items():
         if len(v) > 1:
             hard.append(f'{k[0]} {k[1]}: {len(v)} kinds or prices {sorted(v, key=str)}')
-    return {'hard': hard, 'soft': sorted(set(soft))}
+    return {'hard': hard + rule_faults() + size_faults(ms), 'soft': sorted(set(soft))}
+
+
+def figures(why):
+    out = {round(float(a.replace(',', '')) * {'k': 1e3, 'm': 1e6}.get(u.lower(), 1))
+           for a, u in re.findall(r'\$\s?(\d[\d,]*(?:\.\d+)?)\s?([KkMm]?)(?![\w])', why)}
+    return out | {x for r in M.why_ranges(why) for x in r}
+
+
+def rule_faults():
+    """Every price rule: its range is a range its reason states, or both ends are figures its reason gives; a class
+    rule's reason names no model (no word with both letters and digits)."""
+    out = []
+    for i, r in enumerate(M.PRICES):
+        if r['low'] is None:
+            continue
+        f = figures(r['why'])
+        if not ((r['low'], r['high']) in M.why_ranges(r['why']) or (r['low'] in f and r['high'] in f)):
+            out.append(f"rule {i} ({r['maker']} {r['model_re']}): ${r['low']:,}-{r['high']:,} is not in its reason")
+        if not r['maker'] and re.search(r'\b(?=[A-Za-z-]*\d)(?=\d*[A-Za-z])[A-Za-z0-9-]{3,}\b', r['why']):
+            out.append(f"rule {i} (class {r['kind']}): reason names a model")
+    return out
+
+
+SERIES = re.compile(r'([A-Z]+)[\s-]?(\d+)[\s-]?([A-Z]*)')
+
+
+def size_faults(ms):
+    """Within a maker's numbered series (same letters before and after the number, same kind, new or used alike),
+    a bigger number must not be cheaper."""
+    ser = defaultdict(dict)
+    for m in ms:
+        if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker'):
+            continue
+        g = SERIES.fullmatch(re.sub(r'[^A-Z0-9 -]', '', STRIP.sub('', str(m['model'])).upper().replace('/', ' ')).strip())
+        if not g:
+            continue
+        k = (m['maker'], m['kind'], g.group(1), g.group(3), m['price_basis'] == 'used market')
+        ser[k][int(g.group(2))] = (m['price_usd_low'] + m['price_usd_high']) / 2, m['model']
+    out = []
+    for k, d in ser.items():
+        nums = sorted(d)
+        for a, b in zip(nums, nums[1:]):
+            if d[b][0] < d[a][0]:
+                out.append(f"{k[0]} {d[b][1]} (${d[b][0]:,.0f} mid) is priced below the smaller {d[a][1]} (${d[a][0]:,.0f})")
+    return out
