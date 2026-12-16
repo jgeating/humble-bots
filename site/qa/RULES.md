@@ -56,6 +56,9 @@ last one back in about 2 minutes, and anyone may do that when the live site is b
 
 The site manager reads the log afterwards and corrects what slipped through, in the rules first.
 
+If another release goes live while yours is in review, `publish` puts yours on top of it and goes ahead when the
+reviewed pages come out identical. Only a change to the same pages needs another look.
+
 ## Working on a page (page agents)
 
 1. Change your data or page in your own folder (`libraries/<lib>/`, `pcba/`, `cad/`) and commit it.

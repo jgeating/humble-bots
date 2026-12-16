@@ -25,6 +25,7 @@ const git = (...a) => run('git', a);
 const ok = (...a) => { try { git(...a); return true; } catch { return false; } };
 const stop = (msg, code = 1) => { console.error(`\n${msg}`); process.exit(code); };
 
+const carry = process.argv.find((a) => a.startsWith('--carry='))?.slice(8); // set by publish when another release went live after the review
 const args = process.argv.slice(2), owner = args.find((a) => a.startsWith('--owner-said='))?.slice(13).trim();
 const [cmd = 'prepare', ...rest] = args.filter((a) => !a.startsWith('--'));
 const common = resolve(here, git('rev-parse', '--git-common-dir')), home = dirname(common); // the main checkout, also from a worktree
@@ -79,7 +80,13 @@ if (cmd === 'publish') {
   if (!existsSync(vf)) stop(`No verdict yet. Give a fresh subagent this one line:\n  Read ${join(dir, 'REVIEW.md')} and do what it says.`);
   const verdict = readFileSync(vf, 'utf8').trim();
   if (!/^PASS\b/.test(verdict)) stop(`The reviewer did not pass it. Fix, commit, and run the release again:\n\n${verdict}`);
-  if (st.base !== live) stop('Someone published since this was reviewed, so the before pictures are out of date. Run the release again.');
+
+  if (st.base !== live) {
+    if (!st.hashes) stop('Someone published since this was reviewed. Run the release again.');
+    console.log('Another release went live since this review. Putting yours on top of it, to see whether the reviewed pages come out the same…');
+    try { execFileSync('node', [fileURLToPath(import.meta.url), 'pick', ...st.commits, `--carry=${id}`, ...(owner ? [`--owner-said=${owner}`] : [])], { cwd: here, stdio: 'inherit' }); } catch { process.exit(1); }
+    process.exit(0);
+  }
   const said = owner || st.owner;
   if (st.ownerNeeds.length && !said) stop(`Only Josh releases, adds, removes or renames a page (${st.ownerNeeds.join('; ')}).\nIf he said so, add --owner-said="<his words>". If not, ask him.`);
   const old = verdict.match(/already live[\s\S]*/i)?.[0];
@@ -137,6 +144,15 @@ if (g.code) stop(`${g.out.slice(g.out.indexOf('FAIL') < 0 ? -3000 : g.out.indexO
 console.log('Gate: PASS.');
 
 git('update-ref', `refs/review/${short(sha)}`, sha); // keeps the commits until they are published
+if (carry) { // the review stands if readers get exactly the files that were reviewed, and nothing else
+  const st = JSON.parse(readFileSync(join(releases, carry, 'state.json'), 'utf8')), same = changed.length === Object.keys(st.hashes).length && changed.every((f) => (A.get(f) || '') === st.hashes[f]);
+  if (same) {
+    if (st.ownerNeeds.length && !(owner || st.owner)) stop('This one still needs --owner-said="<his words>".');
+    console.log('Same pages as reviewed.'); clean();
+    await goLive(sha, st.title, `Pages: ${st.pages.join(', ')}\nReviewed as ${carry}\n\n${readFileSync(join(releases, carry, 'VERDICT.md'), 'utf8').trim()}`); process.exit(0);
+  }
+  console.log('The other release touched the same pages, so this one needs another look.');
+}
 const title = commits[0].replace(/^\S+ /, '').slice(0, 100) + (commits.length > 1 ? ` (+${commits.length - 1} more)` : '');
 if (!changed.length || dataOnly) {
   console.log(changed.length ? `Data only: ${changed.length} files under libraries/. No review needed.` : 'No published file changed.');
@@ -163,7 +179,7 @@ const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
 for (const f of ['DECISIONS.md', 'qa/RULES.md']) copyFileSync(join(cand, 'site', f), join(dir, f.split('/').pop()));
-writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, changed: changed.slice(0, 400) }, null, 1));
+writeFileSync(join(dir, 'state.json'), JSON.stringify({ sha, base: live, title, pages, ownerNeeds, owner, commits: git('rev-list', '--reverse', `${live}..${sha}`).split('\n'), hashes: Object.fromEntries(changed.map((f) => [f, A.get(f) || ''])) }, null, 1));
 // sent back before, from the same live version? then this pass checks the fixes and what changed since, not everything again
 const prior = readdirSync(releases).filter((d) => d !== id && existsSync(join(releases, d, 'VERDICT.md'))).map((d) => ({ d, st: JSON.parse(readFileSync(join(releases, d, 'state.json'), 'utf8')), t: statSync(join(releases, d, 'VERDICT.md')).mtimeMs }))
   .filter((x) => x.st.base === live && ok('merge-base', '--is-ancestor', x.st.sha, sha)).sort((a, b) => b.t - a.t)[0];
