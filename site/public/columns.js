@@ -13,8 +13,8 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
   const st = document.createElement('style');
-  st.textContent = 'th.hh-rs{position:relative}th .hh-cr{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2;touch-action:none}' +
-    'th .hh-cr:hover,th .hh-cr.on{background:linear-gradient(90deg,transparent 2px,currentColor 2px,currentColor 3px,transparent 3px);opacity:.45}';
+  st.textContent = 'th.hh-rs{position:relative}th .hh-cr{position:absolute;top:0;right:0;width:6px;height:100%;cursor:col-resize;z-index:2;touch-action:none}' +
+    'th .hh-cr:hover,th .hh-cr.on{background:linear-gradient(90deg,transparent 4px,currentColor 4px,currentColor 5px,transparent 5px);opacity:.45}';
   const rules = document.createElement('style');
   const tables = () => [...document.querySelectorAll('table')].filter((t) => t.tHead && t.tHead.rows[0] && t.tHead.rows[0].cells.length > 2);
   const tkey = (t, i) => page + '#' + (t.id || 'table' + i);
