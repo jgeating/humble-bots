@@ -60,7 +60,7 @@ window.CFG = {
   legend: "Filled = P-Q curve on file (L2) · hollow = L1 numbers only.",
   tip: (r) => `${pic(r)}<b>${E(r.vendor)} ${E(r.name)}</b><br>${CFG.form(r)} ${n(r.size_mm, "mm")} · ${n(r.voltage_V, "V")} · ${n(r.airflow_max_m3h, "m³/h")} · ${n(r.pressure_max_Pa, "Pa")} · ${n(r.noise_dBA, "dB(A)")}${r.missing && r.missing.length ? `<br>missing: ${r.missing.map(E).join(", ")}` : ""}`,
   detail: (r) => {
-    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${Array.isArray(r[k]) ? r[k].length + " points" : typeof r[k] === "number" ? n(r[k]) : E(r[k] ?? "–")}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     return `${pic(r)}<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${CFG.form(r)} · ${E(r.country || "")} · tier ${E(r.tier)}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
