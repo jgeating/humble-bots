@@ -204,3 +204,50 @@ With the one-line `pq_curve` merge (proposal 1), checked in a scratch copy of th
    multi-curve charts.
 5. Next tracer runs: Nidec JPGs, then Delta's remaining charts with a cross-hair grid (the box is found from the solid
    frame) and the Orion charts that failed their labels.
+
+## Evening run, F1 (library agent brief)
+
+Drop: `drops/claude/claude_n_zfill-l0_20261215.json` (space `zfill-l0`), 63 fill records, 161 field values.
+Worklist 96 L0 records -> after build: 62 moved (46 to L1, 16 to L2), 34 stay L0. Library L0 391 -> 329.
+
+### Filled
+- Orion 12: OD172SAP-IP68 header size is an image (172 x 152 x 51.5, `read_from_image`); OD7020 ...10A rows sit on
+  p.2, whose text header gives 70 x 20.
+- NMB 9: F175G/H, F225A/G, F250A are motorized impellers; size = impeller diameter and axial length typed off the
+  outline image (F225G has no PDF: 404; the page's outline GIF was used).
+- Oriental Motor 12: housing width x height x overall depth from the `dm_mbd*-.jpg` drawings. MBD8-48 and MBD10-48
+  pages show no drawing: sibling drawing applied, flagged `derived`/`doubt`.
+- ebm-papst 9: QG 030 crossflow size = L1 from the catalogue table (impeller length, the library's crossflow
+  convention); RG 140-22/14 N/2 TDPU nominal 24 VDC from catalogue p.179.
+- Comair Rotron 6: CREC EC fans print rated voltage "100-240 VAC". Filed min/max as printed and voltage_V = 100
+  (low end), flagged `derived:voltage_V` + `doubt:voltage_V`. Reviewer: accept or decide a rule (proposal 2).
+- Wonsmart 15 frame sizes + 3 noise from the saved 28-page raster sample book (read by eye). Series drawings applied
+  to part numbers not in the page's model table carry `derived:size_mm`.
+
+### Not published (mark, do not search again)
+- Xinruilian RD9025-1/2/3 (15): datasheet prints "---" for airflow and pressure (frameless impellers).
+- YS Tech USA (10): noise printed only as "<17.0" dB(A).
+- Nidec U35G12MS1A5-5, U40G12MS1A5-5, V12E12BS2B5-0: empty sound-pressure cell, no catalogue PDF.
+- Wonsmart WS145120-48-170-S200, WS145140-48-170-S300, WS155150-48-150-S200 noise: not printed for these models.
+
+### Blockers
+| site | why | unblock |
+|---|---|---|
+| us.media.yidingyi.com.cn (Wonsmart images/PDFs) | 403 to scripts (round 1), not retried | workstation browser: WS7070, WS8570, WS145110A drawings |
+| www.wonsmart.com.cn | robots.txt now `Crawl-delay: 2200` | stop scripted reads; owner browser |
+| www.ystech.com.tw | robots.txt disallows ClaudeBot | owner decision / manual read |
+| MinebeaMitsumi F225GSeries.pdf | 404 (not published as PDF) | none needed (page GIF used) |
+No LOGIN items.
+
+### What was slow
+- Finding the Wonsmart catalogue page for each series: 28 raster spreads, no text. A title strip montage found them in one image.
+- No PDF library in the system Python; a scratch venv with PyMuPDF was needed again.
+
+### Proposals
+1. A per-record `not_published: ["airflow", "noise"]` field (drop-fillable) so the 28 records above leave the worklist
+   instead of being searched again; levels.missing() could then report "not published".
+2. Voltage rule for universal-input EC/AC fans: either file `voltage_V` = null with min/max and let L1 accept
+   min/max, or fix "low end of the printed range" as the convention in SCHEMA.md.
+3. Size conventions in SCHEMA.md for motorized impellers (impeller diameter) and blowers with round scrolls
+   (housing diameter vs overall width incl. outlet); today it is decided per drop.
+4. Put PyMuPDF in a shared tools venv documented in common/README.md.

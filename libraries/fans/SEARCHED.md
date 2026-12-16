@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-33 drops · 6 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+34 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -14,6 +14,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-west | searched | 15 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 2615 | 26 | 6190 | yes |
 | makers-cn | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 737 | 7 | 1929 | no |
 | fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
+| zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -72,9 +73,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | sanyodenki.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
 | search.ebmpapst.com | HTTP 403 (the site's own /search/products handler is public and was used instead) | 2026-12-15 | 1 |
 | static6.arrow.com | HTTP/2 stream error then timeout (our tools or the host) | 2026-12-15 | 1 |
-| us.media.yidingyi.com.cn | (per-product 'Download PDF' datasheets linked from www.wonsmart.com.cn): HTTP 403 'Sorry, you have been blocked' (CDN WAF) to a scripted fet | 2026-12-15 | 1 |
+| us.media.yidingyi.com.cn | (Wonsmart drawing images and datasheets): 403 to scripts in round 1; not retried | 2026-12-15 | 2 |
 | wakefieldthermal.com | and  HTTP 418 to a scripted fetch (bot filter); its datasheets (content/data_sheets/*.pdf) on the same host not tried | 2026-12-15 | 1 |
-| ystech.com.tw | robots.txt (Cloudflare managed) disallows ClaudeBot, Claude-Web and anthropic-ai by name; respected, maker site not read (only robots.txt fe | 2026-12-15 | 1 |
+| wonsmart.com.cn | robots.txt now says Crawl-delay: 2200 (s); stopped after one product page | 2026-12-15 | 1 |
+| ystech.com.tw | robots.txt disallows ClaudeBot; not fetched (per brief) | 2026-12-15 | 2 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -161,4 +163,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-delta-pq_20261215b**: 0 pages, 0 new records, saturated no. Delta P-Q curves traced from chart images; only curves passing the 5% free-air end gate
   Queries (1): delta catalogue P-Q charts (raster trace)
+
+### zfill-l0 (searched)
+
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_zfill-l0_20261215**: 36 pages, 0 new records, saturated no. Fill of L0 fans: 63 of 96 records get their missing field (Orion 12 frame, NMB 9 frame, Oriental Motor 12 frame, ebm-papst 8 frame + 1 voltage, Comair Rotron 6 voltage, Wonsmart 15 frame (2 with noise, 1 more noise)). Not published: Xinruilian 15 airflow, YS Tech 10 noise (only '<17'), Nidec 3 noise, Wonsmart 2 noise. Left: Wonsmart 3 frame sizes (drawing images on a CDN that refuses scripts).
+  Queries (1): fans L0 worklist (96 records): frame size, max airflow, voltage, noise from saved maker files first, then the maker's own pages
 
