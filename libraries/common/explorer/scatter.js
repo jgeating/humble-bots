@@ -79,7 +79,7 @@ function _panes() {
     h.onpointerup = () => { h.onpointermove = null; h.classList.remove("on"); _saveUI(); }; };
 }
 const _ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
-const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if (h && $("v-chart").classList.contains("noside")) { $("v-chart").classList.remove("noside"); draw(); } };
+const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if (h && $("v-chart").classList.contains("noside")) { $("v-chart").classList.remove("noside"); const s = $("stog"); s && s.classList.remove("float"); draw(); } };
 
 // ---------- detail shards: heavy keys (sources, notes, ...) load when a record is opened; meta.detail = {dir, n} ----------
 const _SH = {};

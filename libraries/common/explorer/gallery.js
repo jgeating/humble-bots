@@ -103,7 +103,10 @@
 
   function show() {
     const on = location.hash === "#gallery";
-    el.hidden = !on; const plot = document.querySelector("#v-chart .plot"); if (plot) plot.hidden = on; if (!on) return;
+    el.hidden = !on; const plot = document.querySelector("#v-chart .plot"); if (plot) plot.hidden = on; id("v-chart").classList.toggle("gal", on);
+    // the detail pane asks for a card, not a point, while the gallery shows (the chart's own words come back with the chart)
+    const sc = id("sidec"); if (sc && !S.sel) { if (on) { sc._chart = sc._chart || sc.innerHTML; sc.innerHTML = `<h2>Click a card</h2><p class="legend">Its record, with each value and its source, opens here.</p>`; } else if (sc._chart) sc.innerHTML = sc._chart; }
+    if (!on) return;
     tabs.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.t === "gallery"));
     ["v-table", "v-sources"].forEach((x) => id(x) && (id(x).hidden = true)); id("v-chart").hidden = false;
     draw(true);
