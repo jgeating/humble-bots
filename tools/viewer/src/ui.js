@@ -48,7 +48,7 @@ export const KEYS = [
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['[ ]', 'older / newer version']]],
   ['Other', [['K', 'snapshot to sketch on'], ['Shift+K', 'send the view to the sketchpad'], ['?', 'this list']]],
 ];
-const MOUSE = 'Right-drag or left-drag turns (no fixed up, as in CAD). Middle-drag, Shift-drag or Ctrl + right-drag pans. The wheel zooms at the pointer. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
+const MOUSE = 'Right-drag or left-drag turns about the point under the pointer (no fixed up, as in CAD). Middle-drag, Shift-drag or Ctrl + right-drag pans. The wheel zooms toward the point under the pointer. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
 const SHIFT_VIEW = { Digit1: 'front', Digit2: 'back', Digit3: 'left', Digit4: 'right', Digit5: 'top', Digit6: 'bottom', Digit7: 'iso' };
 const BIG_TRIS = 1.5e6;                // above this a model is "large": the page says so and how to make it lighter

@@ -77,6 +77,12 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   the model must be hidden there too, or it ends up in the ids and the ink.
 - **Widget sizing.** `<cad-view>` is `display: block`; its view is absolutely positioned to fill it. Sized by flow,
   the canvas and the view fed each other's height and the widget grew.
+- **Camera.** Turning, zooming and panning act about the model point under the pointer (Onshape's way), so
+  `cam.target` is often far from the model's middle. The clip planes come from `cam.C`/`cam.R`, the whole model's
+  middle and radius set once in `build()`; never from the target or from the last fit. Sizing them from the last fit
+  (one part isolated, then all shown) once cut through an actuator's rear cover and showed its insides as stray edges.
+- **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
+  `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.
 - **Picking cost.** `pickAt` raycasts only the parts the ray reaches and tests the hit part's edges in screen space.
   Hover runs it once per frame at most and stops above 10 M triangles.

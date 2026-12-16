@@ -134,13 +134,14 @@ export function createViewer(host, opts = {}) {
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, o));
   const dpr = () => renderer.getPixelRatio();
   // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
-  // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: lineBias, in model units,
-  // set from the model's size in place().
-  const lineBias = { value: 0 };
+  // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: about three pixels' worth at
+  // its own depth (lineK per unit of depth in perspective, lineC in parallel), at most lineHi. A bias in pixels, not a
+  // share of the model, so edges of parts just behind a face (a cover over a gearbox) stay hidden on big assemblies.
+  const lineBias = { value: 0 }, lineK = { value: 0 }, lineHi = { value: 0 };
   const lineMat = (o) => {
     const m = new THREE.LineMaterial(Object.assign({ color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
-    m.onBeforeCompile = (sh) => { sh.uniforms.lineBias = lineBias; sh.vertexShader = 'uniform float lineBias;\n' + sh.vertexShader.replace(
-      'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );', 'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 ); start.z += lineBias; end.z += lineBias;'); };
+    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { lineBias, lineK, lineHi }); sh.vertexShader = 'uniform float lineBias, lineK, lineHi;\n' + sh.vertexShader.replace(
+      'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );', 'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 ); start.z += min(lineHi, lineBias - lineK * start.z); end.z += min(lineHi, lineBias - lineK * end.z);'); };
     return m;
   };
   // opaque: each segment is its own quad, and half-transparent ones would darken where neighbours overlap (dotted lines)
@@ -166,7 +167,7 @@ export function createViewer(host, opts = {}) {
     edges: opts.edges !== false, tangent: opts.tangent === true, photo: false, ortho: false, explode: 0,
     axis: 'off', normal: new V3(1, 0, 0), at: 0, flip: false, preset: -1,
   };
-  const cam = { target: new V3(), dist: 100, q: new THREE.Quaternion(), R: 50 };
+  const cam = { target: new V3(), dist: 100, q: new THREE.Quaternion(), R: 50, C: new V3() };     // C, R: the model's middle and radius
   const box = new THREE.Box3(), asmCenter = new V3();
   let model = null, items = [], picked = null, dirty = true, cutRange = [-1, 1], disposed = false;
   const listeners = {};
@@ -218,14 +219,18 @@ export function createViewer(host, opts = {}) {
   // a drag turns it about the screen's own axes; a drag in the rim band (or Alt-drag) spins it about the page axis.
   function place() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, asp = w / h;
-    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R;
+    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode);     // exploded parts reach further
     camera = S.ortho ? ocam : pcam;
-    const D = S.ortho ? Math.max(cam.dist, 4 * R) : cam.dist;
+    // The target need not be the model's middle (turning and zooming about a point move it), so the clip planes are
+    // set from the model's middle and radius at its own depth: zc.
+    const off = cam.target.distanceTo(cam.C), D = S.ortho ? Math.max(cam.dist, 4 * R + off) : cam.dist;
     camera.position.copy(cam.target).addScaledVector(dir, D); camera.quaternion.copy(cam.q);
-    if (S.ortho) Object.assign(ocam, { left: -half * asp, right: half * asp, top: half, bottom: -half, near: 0.01, far: D + 4 * R });
-    else Object.assign(pcam, { aspect: asp, near: D > 3.2 * R ? D - 3 * R : Math.max(0.05, D / 300), far: D + 4 * R });
+    const zc = D + dir.dot(new V3().subVectors(cam.target, cam.C));
+    if (S.ortho) Object.assign(ocam, { left: -half * asp, right: half * asp, top: half, bottom: -half, near: Math.max(0.01, zc - 3 * R), far: zc + 4 * R });
+    else Object.assign(pcam, { aspect: asp, near: zc > 3.2 * R ? zc - 3 * R : Math.max(0.05, Math.min(D, Math.max(zc, 0)) / 300), far: zc + 4 * R });
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    lineBias.value = 0.004 * R;
+    const px = 3 * 2 * Math.tan(FOV / 2) / h;                 // three pixels, per unit of depth
+    lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = 0.004 * R;
     sun.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), -0.4 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), 0.6 * D);
     sun.target.position.copy(cam.target); sun.target.updateMatrixWorld();
     if (S.photo) { const s = sun.shadow.camera; s.left = s.bottom = -1.3 * R; s.right = s.top = 1.3 * R; s.near = 0.1; s.far = 2 * D + 6 * R; s.updateProjectionMatrix(); }
@@ -233,14 +238,32 @@ export function createViewer(host, opts = {}) {
   }
   const perPixel = () => 2 * cam.dist * Math.tan(FOV / 2) / (host.clientHeight || 1);
   const col = (k) => new V3().setFromMatrixColumn(camera.matrixWorld, k);
-  function pan(dx, dy) { const s = perPixel(); cam.target.addScaledVector(col(0), -dx * s).addScaledVector(col(1), dy * s); place(); }
-  function zoom(f, px, py) {
+  // Pan; with a point (at), at that point's depth, so it stays under the pointer.
+  function pan(dx, dy, at) {
+    let s = perPixel();
+    if (at && !S.ortho) { const z = new V3().subVectors(at, camera.position).dot(col(2)) * -1; if (z > 0) s *= z / cam.dist; }
+    cam.target.addScaledVector(col(0), -dx * s).addScaledVector(col(1), dy * s); place(); }
+  // Zoom by f toward the point under the cursor. With a point on the model there (at), the view scales about it, as
+  // in Onshape: that point stays under the cursor and the camera closes on it however far it is from the target.
+  function zoom(f, px, py, at) {
+    if (at) {
+      const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.002), cam.R * 30), k = nd / cam.dist;
+      cam.target.sub(at).multiplyScalar(k).add(at); cam.dist = nd; place(); return;
+    }
     const r = canvas.getBoundingClientRect(), cx = (px ?? r.left + r.width / 2) - r.left - r.width / 2, cy = (py ?? r.top + r.height / 2) - r.top - r.height / 2;
     const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.01), cam.R * 30), k = 1 - nd / cam.dist, s = perPixel();
     cam.target.addScaledVector(col(0), cx * s * k).addScaledVector(col(1), -cy * s * k); cam.dist = nd; place();
   }
   const AX = [new V3(1, 0, 0), new V3(0, 1, 0), new V3(0, 0, 1)], tq = new THREE.Quaternion();
-  function turn(yaw, pitch) { cam.q.multiply(tq.setFromAxisAngle(AX[1], yaw)).multiply(tq.setFromAxisAngle(AX[0], pitch)).normalize(); place(); }
+  // Turn about the screen's axes. With a pivot, the camera turns about that point (the one under the cursor when the
+  // drag began, as Onshape, 3DEXPERIENCE and Fusion do) instead of about the target.
+  const tq0 = new THREE.Quaternion();
+  function turn(yaw, pitch, pivot) {
+    tq0.copy(cam.q).invert();
+    cam.q.multiply(tq.setFromAxisAngle(AX[1], yaw)).multiply(tq.setFromAxisAngle(AX[0], pitch)).normalize();
+    if (pivot) cam.target.sub(pivot).applyQuaternion(tq0.premultiply(cam.q)).add(pivot);
+    place();
+  }
   function roll(a) { cam.q.multiply(tq.setFromAxisAngle(AX[2], a)).normalize(); place(); }
   function basis(right, up, back) { cam.q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, back)); }
   // Named views, z up. Front looks along +y (from -y), as in most CAD packages.
@@ -268,7 +291,7 @@ export function createViewer(host, opts = {}) {
     box.makeEmpty(); for (const it of items) if (it.holder.visible) box.expandByObject(it.holder);
     if (box.isEmpty()) box.setFromObject(root);
     if (box.isEmpty()) box.set(new V3(-50, -50, -50), new V3(50, 50, 50));
-    cam.target.copy(box.getCenter(new V3())); cam.R = box.getSize(new V3()).length() / 2 || 50;
+    cam.target.copy(box.getCenter(new V3()));     // cam.C and cam.R stay the whole model's: they set the clip planes
     // the box's corners as seen from this direction: fit their spread across and up the screen, with a margin
     const asp = (host.clientWidth || 1) / (host.clientHeight || 1), m = new THREE.Matrix4().makeRotationFromQuaternion(cam.q);
     const rx = new V3().setFromMatrixColumn(m, 0), ry = new V3().setFromMatrixColumn(m, 1), rz = new V3().setFromMatrixColumn(m, 2);
@@ -335,6 +358,7 @@ export function createViewer(host, opts = {}) {
     if (all.isEmpty()) all.set(new V3(-1, -1, -1), new V3(1, 1, 1));
     all.getCenter(asmCenter);
     const size = all.getSize(new V3()).length() || 100;
+    cam.C.copy(asmCenter); cam.R = size / 2;          // the whole model, hidden parts too: the clip planes never cut a part you show
     capGeom.dispose(); capGeom = new THREE.PlaneGeometry(size * 3, size * 3); for (const it of items) it.cap.geometry = capGeom;
     model = m; m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
     if (!keepView) { S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
@@ -585,6 +609,9 @@ export function createViewer(host, opts = {}) {
     return x - r.left < b || r.right - x < b || y - r.top < b || r.bottom - y < b; };
   const angAt = (x, y) => { const r = canvas.getBoundingClientRect(); return Math.atan2(y - r.top - r.height / 2, x - r.left - r.width / 2); };
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  // The pivot: the model point under the cursor, if any. Off the model, the target (the screen centre) as before.
+  const pointOn = (x, y) => { const h = big() ? null : hitAt(x, y); return h ? h.h.point.clone() : null; };
+  let pivot = null, wheelAt = null;
   const ptrs = new Map(); let mode = null, moved = 0, pinch = 0, twist = 0, button = 0, hoverAt = null, hoverRaf = 0;
   const big = () => (model?._tris || 0) > (opts.hoverLimit ?? 1e7);       // hover is a raycast per move: skipped on huge models
   function hoverSoon(x, y) {
@@ -601,6 +628,7 @@ export function createViewer(host, opts = {}) {
     // touch, and what most web viewers do); Shift-drag pans.
     button = e.button;
     if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
+    if (mode === 'orbit' || mode === 'pan') pivot = pointOn(e.clientX, e.clientY);
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
     host.classList.toggle('cv-rolling', mode === 'roll');
   });
@@ -608,9 +636,9 @@ export function createViewer(host, opts = {}) {
     const p = ptrs.get(e.pointerId);
     if (!p) { if (!ptrs.size) { if (rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); if (e.pointerType === 'mouse') hoverSoon(e.clientX, e.clientY); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y, a0 = angAt(p.x, p.y); p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-    if (mode === 'orbit') turn(-dx * 0.0075, -dy * 0.0075);
+    if (mode === 'orbit') turn(-dx * 0.0075, -dy * 0.0075, pivot);
     else if (mode === 'roll') roll(wrap(angAt(p.x, p.y) - a0));
-    else if (mode === 'pan') pan(dx, dy);
+    else if (mode === 'pan') pan(dx, dy, pivot);
     else if (mode === 'pinch' && ptrs.size >= 2) {
       const q = [...ptrs.values()], d = Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y), t = Math.atan2(q[1].y - q[0].y, q[1].x - q[0].x);
       roll(wrap(t - twist)); twist = t; pan(dx / 2, dy / 2); if (pinch > 0 && d > 0) zoom(pinch / d, (q[0].x + q[1].x) / 2, (q[0].y + q[1].y) / 2); pinch = d;
@@ -621,7 +649,7 @@ export function createViewer(host, opts = {}) {
     if (!ptrs.has(e.pointerId)) return;
     const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
-    mode = ptrs.size === 1 ? 'orbit' : null; host.classList.remove('cv-rolling');
+    mode = ptrs.size === 1 ? 'orbit' : null; pivot = null; host.classList.remove('cv-rolling');
     if (tap && button === 2) emit('menu', { x: e.clientX, y: e.clientY });
     else if (tap && button === 0) emit('tap', { x: e.clientX, y: e.clientY, shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey });
   };
@@ -630,7 +658,10 @@ export function createViewer(host, opts = {}) {
     if (opts.wheel === 'ctrl' && !e.ctrlKey && !e.metaKey) return;      // embedded in a scrolling page: plain wheel scrolls the page
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
-    zoom(Math.exp(Math.max(-150, Math.min(150, d)) * (e.ctrlKey ? 0.012 : 0.0016)), e.clientX, e.clientY);
+    // one raycast per gesture: the point is kept while the cursor stays put and the wheel keeps turning
+    if (!wheelAt || Math.hypot(e.clientX - wheelAt.x, e.clientY - wheelAt.y) > 3 || e.timeStamp - wheelAt.t > 400) wheelAt = { x: e.clientX, y: e.clientY, p: pointOn(e.clientX, e.clientY) };
+    wheelAt.t = e.timeStamp;
+    zoom(Math.exp(Math.max(-150, Math.min(150, d)) * (e.ctrlKey ? 0.012 : 0.0016)), e.clientX, e.clientY, wheelAt.p);
   }, { passive: false });
   canvas.addEventListener('dblclick', () => { if (S.axis !== 'off') { S.flip = !S.flip; apply(); faceCut(); } });
 
@@ -663,7 +694,7 @@ export function createViewer(host, opts = {}) {
     state: S, cam, clip, cutLines, get cutRange() { return cutRange; }, edgeMat,
     load(m, o = {}) { build(m, !!o.keepView); },
     view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place,
-    setExplode(f) { S.explode = +f || 0; apply(); },
+    setExplode(f) { S.explode = +f || 0; apply(); place(); },
     setEdges(on) { S.edges = !!on; apply(); },
     setTangent(on) { S.tangent = !!on; apply(); },
     setPhoto,
