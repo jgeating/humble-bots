@@ -37,7 +37,7 @@ window.CFG = {
     const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(r.category)} · ${E(r.country || "")} · tier ${E(r.tier)}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
-      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${(r.flags || []).length ? `<details><summary>Doubts (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["mass_kg", "size_mm", "price_usd", "usd_per_kg"],

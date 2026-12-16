@@ -242,7 +242,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
 }
 function table() {
   const ks = CFG.table, rs = visible();
-  $("v-table").innerHTML = `<table><thead><tr><th>${esc(G().label)}</th><th>Maker</th><th>Model</th>${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Flags</th></tr></thead><tbody>
+  $("v-table").innerHTML = `<table><thead><tr><th>${esc(G().label)}</th><th>Maker</th><th>Model</th>${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
     ${rs.map((r) => `<tr><td><i class="dot" style="background:${col(gv(r))}"></i>${esc(gv(r))}</td><td>${esc(r.vendor || r.supplier)}</td><td>${esc(r.name || r.part_number)}</td>${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k))}</td>`).join("")}<td class="fl">${(r.flags || []).filter((f) => /^(implausible|conflict|basis|check)/.test(f)).map(esc).join("<br>")}</td></tr>`).join("")}</tbody></table>`;
 }
 boot();

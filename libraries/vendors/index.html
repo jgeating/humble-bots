@@ -153,7 +153,7 @@ const TL=t=>((D.meta.types.find(x=>x.id===t)||{}).label||t);
 // robot parts and robot shops rank by research score: professional and academic hardware first (owner, 2026-12-16)
 let ROBOT=new Set();
 const byResearch=()=>{const c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return F.type==='robot_shop'||(c.length>0&&c.every(x=>ROBOT.has(x)))};
-const fit=v=>{if(vd(v)==='drop')return 0;if(v.research_score!=null&&byResearch())return Math.min(100,rscore(v)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,v.shop_score+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:v.score)+(vd(v)==='evaluate'?30:0))};
+const fit=v=>{if(vd(v)==='drop')return 0;if(v.research_score!=null&&byResearch())return Math.min(100,total(v.research_why)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,total(v.shop_why)+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:total(v.why))+(vd(v)==='evaluate'?30:0))};
 const nlib=v=>Object.values(v.libraries||{}).reduce((a,b)=>a+b,0);
 const stOf=v=>gone(v)?(vd(v)==='drop'?'hidden':String(v.status).replace(/_/g,' ')):v.lead?'lead':v.status==='ok'?'checked':v.status==='unreachable'?'unreachable':'';
 const tag=r=>`<span class="tg ${r==='maker'?'mk':r==='robot'?'rr':r==='market'?'mp':''}">${{maker:'maker',robot:'robot shop',reseller:'reseller',market:'market',unknown:'?'}[r]}</span>`;
@@ -218,7 +218,7 @@ function hb(label,n,max,attr,on){return `<button class="hb${on?' on':''}" ${attr
 function group(fn){const m=new Map();for(const v of R)for(const k of [].concat(fn(v)))m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
 const sure=v=>['known','owner'].includes((v.audience_basis||{}).by);
 // research-use signals (ROS, SDK, CAD...) are neither shown nor counted until their matching has been checked by hand
-const rscore=v=>v.research_score-(v.research_why||[]).reduce((n,w)=>n+(/research-grade/.test(w)?parseInt(w,10)||0:0),0);
+const total=L=>Math.max(0,Math.min(100,(L||[]).reduce((n,w)=>n+(/research-grade/.test(w)?0:parseInt(w,10)||0),0))); // the fit is the sum of the reasons shown
 // what the record says about the vendor, without the lines about how the list was built
 const noteOf=v=>(v.notes||'').split(' | ').filter(x=>!/^in libraries:|found by|search(es)?\b|sweep|drop\b/i.test(x)).join(' · ');
 const tidy=w=>w.replace(/audience (\S+)( \(\w+\))?/,(_,a)=>'sells to '+({'research/industrial':'research and industry','hobby/maker':'hobby and makers','education/competition':'schools and competitions',mixed:'a mix of users',none:'users not known yet'}[a]||a))
