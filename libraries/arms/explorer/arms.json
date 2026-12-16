@@ -70,6 +70,15 @@
 "status": "searched"
 },
 {
+"space": "zfill-images",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-15",
+"records": 0,
+"fields": 19,
+"status": "searched"
+},
+{
 "space": "industrial-west",
 "what": "industrial 6-axis / SCARA makers HQ in Europe and the Americas: ABB, KUKA, Stäubli, Comau,",
 "nights": 2,
@@ -178,7 +187,7 @@
 "status": "unsearchable"
 }
 ],
-"n_spaces": 14,
+"n_spaces": 15,
 "n_exhausted": 0,
 "n_unsearchable": 2,
 "rule": "stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md)"
@@ -1985,12 +1994,92 @@
 "why_not_ingested": "same source and value (350 mm) as yahboom_dofbot, but 'DOFBOT (Jetson Nano)' has the same builder dup_key as 'DOFBOT' (parentheses dropped), so a fill under its exact name merges into yahboom_dofbot; left out (chk_drop showed DUPLICATE)"
 }
 ]
+},
+{
+"drop": "claude_n_zfill-images_20261215",
+"path": "libraries/arms/drops/claude/claude_n_zfill-images_20261215.json",
+"n": 19,
+"author": "claude-subagent (claude-opus-5-5)",
+"date": "2026-12-15",
+"blocked": [
+"https://addverb.com/: 403 to the first request this run (plain request); stopped, Addverb Syncro left without a picture",
+"https://www.borunte.com/borunte/Select/product.bo: the product page loads its data (and picture) by a POST to this endpoint; not queried this run (the page itself shows nothing without it), BRTIRXZ0805A left without a picture",
+"https://www.estun.com/: redirect loop (302 to itself) on robots.txt; en.estun.com not tried (brief: other hosts only)",
+"https://www.realman-robotics.com/prop/: robots.txt disallows /prop/, where every RM75 / GEN72 picture sits; not fetched",
+"https://www.kinovarobotics.com/: robots.txt disallows ClaudeBot (Disallow: /); not fetched",
+"https://www.rokae.com/: LOGIN: MyROKAE (xMate ER7 Pro downloads; known); also robots.txt Crawl-delay 300 and specs by JavaScript; not fetched",
+"https://www.staubli.com/: Cloudflare (known); 10 Staubli records skipped without fetching: workstation browser",
+"hiwin.tw (robots), kawasakirobotics.com (403), efort.com.cn / efort-overseas.com (403), daihen-usa.com (robots): known refusals, skipped without fetching",
+"https://ducorobots.cn/uploads/ (robots) and ducorobots.com (Cloudflare): known; Siasun GCR20-1100 (a DUCO arm) left without a picture"
+],
+"leads": [
+{
+"name": "Daihen FD-VC4 / FD-VC4L / FD-B26 / FD-V280L / FD-V400L / FD-V600 / FD-V700",
+"url": "https://www.daihen-robot.com/en/items/fd_v280l_v350_v400l_v600_v700",
+"why_not_ingested": "maker pages show only text banners, lineup shots and working-range drawings; otc-daihen.com shows 'MISSING PICTURE' placeholders for the VC4L and B26 modules"
+},
+{
+"name": "RobotAnno EA63 / EA66 / EA612",
+"url": "https://www.robotanno.com/en/commercial-robotic-arm/",
+"why_not_ingested": "every EA page and the list page use one three-arm group picture"
+},
+{
+"name": "Siasun SR20A, SP120A-120/2.50, SP180A-180/3.15",
+"url": "https://en.siasun.com/category/product/industrial-robot/palletizing-robot",
+"why_not_ingested": "no product page for these models in the en.siasun.com sitemap (only in the catalogue PDF)"
+},
+{
+"name": "Chaifu ARC25-183-6, SF300-K3100",
+"url": "https://www.chaifurobot.com/sf-arc",
+"why_not_ingested": "series pages on chaifuglobal.com and chaifurobot.com list them in the data table but show no picture of these two models (SF300-C3100 has one, a different model)"
+},
+{
+"name": "Brooks PreciseFlex 3400 / c10",
+"url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c10-robot/",
+"why_not_ingested": "only pictures are callout infographics (render plus numbered text) and a full product-line group shot"
+},
+{
+"name": "Hello Robot Stretch 3",
+"url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+"why_not_ingested": "hello-robot.com Stretch 3 page is gone (Stretch 4 only); archived docs show only a labelled body plan and a datasheet sheet"
+},
+{
+"name": "Nachi MZ10",
+"url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-158",
+"why_not_ingested": "page pictures show the MZ07; nachirobotics.com has MZ10LF, a different arm (1202 mm reach vs 723 mm)"
+},
+{
+"name": "Comau e.DO",
+"url": "https://www.comau.com/en/our-offer/systems/educational-robotics/edo-robot/",
+"why_not_ingested": "pictures are a banner, a lab photo with people and a two-arm (6- and 4-axis) composition"
+},
+{
+"name": "TianJi Marvin Pro",
+"url": "https://www.roboticscenter.ai/store/product/tianji-marvin-pro",
+"why_not_ingested": "distributor page picture shows three Marvin units in different colours (group shot)"
+},
+{
+"name": "Barrett WAM 4-DOF",
+"url": "https://barrett.com/wam",
+"why_not_ingested": "page has one arm picture (wam-arm.jpg, already on the 7-DOF record) and a components layout; no 4-DOF picture"
+},
+{
+"name": "Hiwin RA605-710-GB, RA610-*-GA",
+"url": "https://hiwin.com/products/articulated-robots/",
+"why_not_ingested": "hiwin.com (US) lists only the GC generation; hiwin.de sitemap has no RA605/RA610 pages"
+},
+{
+"name": "AUBO i7 / i12",
+"url": "https://aubo.co.th/product/aubo-i3/",
+"why_not_ingested": "legacy i-series: aubo.co.th has no i7 / i12 page (404); aubo-robotics.cn sitemap has no i-series pages"
+}
+]
 }
 ],
 "levels": {
-"0": 114,
-"1": 213,
-"2": 1747
+"0": 96,
+"1": 221,
+"2": 1757
 },
 "checked": 347
 },
@@ -4452,6 +4541,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-industrial_20261215b"
+},
+{
+"url": "https://www.sh-agilebot.com/74/61/?type=0",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -4461,13 +4556,20 @@
 "repeatability_mm": 1,
 "mass_kg": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-C12A.png",
+"page": "https://www.sh-agilebot.com/74/61/?type=0",
+"kind": "product"
+}
+],
 "flags": [
 "from_spec_image:dof,reach_mm,payload_kg,repeatability_mm,mass_kg"
 ],
 "notes": "Spec table is an image on the maker page (技术参数); values read from it. reach_mm = 工作半径. No single-model picture on the maker site (P7B page shows the 700 and 900 together; C12A page has none).",
 "drops": [
-"claude_n_vendors2-new-industrial_20261215b"
+"claude_n_vendors2-new-industrial_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -4497,10 +4599,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
 "Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
@@ -8252,6 +8352,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-industrial_20261215b"
+},
+{
+"url": "https://www.daihen-robot.com/items/fd_vc8",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -8261,14 +8367,22 @@
 "repeatability_mm": 1,
 "reach_mm": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://www.daihen-robot.com/assets/img//robot/items/FD-VC8_img01.jpg?1761630354",
+"page": "https://www.daihen-robot.com/items/fd_vc8",
+"kind": "product"
+}
+],
 "flags": [
 "from_drawing:reach_mm",
+"image_shows_two_arms",
 "no_image:only_banner_on_maker_site"
 ],
 "notes": "reach_mm = printed radius R1370 of the P-point (wrist centre) working range on the maker catalogue drawing; the spec table gives no reach. Payload is the maker's single \"wrist payload\" value. Maker model name NVC8. Specs from catalogue R21719 (JP, 2025-07).",
 "drops": [
-"claude_n_vendors2-new-industrial_20261215b"
+"claude_n_vendors2-new-industrial_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -8298,10 +8412,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
 "Reach measured from a drawing.",
@@ -46249,6 +46361,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cncobot_20261215"
+},
+{
+"url": "https://www.unitree.com/g1/",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -46257,6 +46375,7 @@
 },
 "flags": [
 "fetch_blocked_by_session_network",
+"image_shows_whole_robot",
 "payload_conflict_2_vs_3kg",
 "reach_is_arm_span",
 "search_snippet_only"
@@ -46264,12 +46383,20 @@
 "notes": "Arm of the G1 humanoid, sold only with the robot. ~2 kg arm payload per datasheet; retailers show ~3 kg for some models. EDU version has 7 DOF per arm.",
 "drops": [
 "claude_n_humanoid-mobile_20261213",
-"claude_n_upkeep-cncobot_20261215"
+"claude_n_upkeep-cncobot_20261215",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "filled_by": {
 "reach_mm": "claude_n_upkeep-cncobot_20261215"
 },
+"images": [
+{
+"url": "https://www.unitree.com/images/a20ba1ebc0724df8a8135744dee8bbea_2740x1720.jpg",
+"page": "https://www.unitree.com/g1/",
+"kind": "product"
+}
+],
 "derived": {
 "reach_x_payload_kgm": 0.9,
 "gears": [],
@@ -46300,13 +46427,15 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability",
+"mass"
 ],
 "checked": false,
 "doubts": [
 "The maker's page could not be opened to confirm the values.",
+"The photo shows the series, not this exact model.",
 "Payload conflict 2 vs 3kg.",
 "Reach is arm span.",
 "Values come from a web search summary; the maker's page was not read."
@@ -46341,6 +46470,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cncobot_20261215"
+},
+{
+"url": "https://www.unitree.com/G1-D/",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -46349,14 +46484,23 @@
 "flags": [
 "dof_unconfirmed",
 "fetch_blocked_by_session_network",
+"image_shows_whole_robot",
 "search_snippet_only"
 ],
 "notes": "G1-D dual-arm platform, max 4 kg per arm per snippet; DOF 7 assumed from G1 EDU upgrade, not confirmed for G1-D.",
 "drops": [
 "claude_n_humanoid-mobile_20261213",
-"claude_n_upkeep-cncobot_20261215"
+"claude_n_upkeep-cncobot_20261215",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://www.unitree.com/images/0314ecae75d64d359c316d2419aaf409_494x1146.png",
+"page": "https://www.unitree.com/G1-D/",
+"kind": "product"
+}
+],
 "derived": {
 "gears": [],
 "sourceability": 1,
@@ -46384,13 +46528,13 @@
 },
 "level": 0,
 "missing": [
-"reach",
-"image"
+"reach"
 ],
 "checked": false,
 "doubts": [
 "Number of axes unconfirmed.",
 "The maker's page could not be opened to confirm the values.",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read."
 ]
 },
@@ -46429,6 +46573,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-cobots-asia_20261215b"
+},
+{
+"url": "https://www.unitree.com/h1/",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -46442,6 +46592,7 @@
 "dof_unknown",
 "doubt:reach_mm",
 "fetch_blocked_by_session_network",
+"image_shows_whole_robot",
 "payload_unknown",
 "search_snippet_only",
 "spotcheck:missed:dof (page: 7)",
@@ -46460,7 +46611,8 @@
 "drops": [
 "claude_n_humanoid-mobile_20261213",
 "claude_n_upkeep-cncobot_20261215",
-"claude_n_upkeep2-cobots-asia_20261215b"
+"claude_n_upkeep2-cobots-asia_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "filled_by": {
@@ -46470,6 +46622,13 @@
 "payload_max_kg": "claude_n_upkeep2-cobots-asia_20261215b"
 },
 "payload_max_kg": 21.0,
+"images": [
+{
+"url": "https://www.unitree.com/images/3acae84730004063af2d60d36a4b6956_389x225.png",
+"page": "https://www.unitree.com/h1/",
+"kind": "product"
+}
+],
 "derived": {
 "reach_x_payload_kgm": 4.795,
 "gears": [],
@@ -46496,9 +46655,10 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability",
+"mass"
 ],
 "checked": false,
 "doubts": [
@@ -46506,6 +46666,7 @@
 "Number of axes unknown.",
 "Reach is doubtful.",
 "The maker's page could not be opened to confirm the values.",
+"The photo shows the series, not this exact model.",
 "Payload unknown.",
 "Values come from a web search summary; the maker's page was not read.",
 "Spot check note: missed, dof (page,  7).",
@@ -53436,11 +53597,19 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "reach_mm": 4000.0,
 "payload_kg": 150.0,
-"flags": [],
+"flags": [
+"image:shared:3"
+],
 "notes": "Shelf-mounted; in the IRB 6750S datasheet.",
 "repeatability_mm": 0.07,
 "mass_kg": 1590.0,
@@ -53462,9 +53631,17 @@
 "vendor_id": "abb",
 "seller_role": "maker",
 "drops": [
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+"page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.0943,
 "reach_x_payload_kgm": 600.0,
@@ -53489,15 +53666,19 @@
 {
 "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
 "host": "search.abb.com"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"host": "one.robotics.abb.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
-"doubts": []
+"doubts": [
+"The photo is shared with other sizes of the series."
+]
 },
 {
 "name": "IRB 7600-150/3.50",
@@ -55553,11 +55734,19 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "reach_mm": 3500.0,
 "payload_kg": 210.0,
-"flags": [],
+"flags": [
+"image:series_level"
+],
 "notes": "Shelf-mounted; in the IRB 6750S datasheet.",
 "repeatability_mm": 0.06,
 "mass_kg": 1590.0,
@@ -55579,9 +55768,17 @@
 "vendor_id": "abb",
 "seller_role": "maker",
 "drops": [
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+"page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.1321,
 "reach_x_payload_kgm": 735.0,
@@ -55606,15 +55803,19 @@
 {
 "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
 "host": "search.abb.com"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"host": "one.robotics.abb.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
-"doubts": []
+"doubts": [
+"The photo shows the series, not this exact model."
+]
 },
 {
 "name": "IRB 6720-215/2.65 LID",
@@ -57149,11 +57350,19 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "reach_mm": 3100.0,
 "payload_kg": 270.0,
-"flags": [],
+"flags": [
+"image:series_level"
+],
 "notes": "Shelf-mounted; in the IRB 6750S datasheet.",
 "repeatability_mm": 0.06,
 "mass_kg": 1570.0,
@@ -57175,9 +57384,17 @@
 "vendor_id": "abb",
 "seller_role": "maker",
 "drops": [
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+"page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.172,
 "reach_x_payload_kgm": 837.0,
@@ -57202,15 +57419,19 @@
 {
 "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
 "host": "search.abb.com"
+},
+{
+"url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+"host": "one.robotics.abb.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
-"doubts": []
+"doubts": [
+"The photo shows the series, not this exact model."
+]
 },
 {
 "name": "IRB 6750S-270/3.6",
@@ -59299,6 +59520,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-industrial_20261215b"
+},
+{
+"url": "https://www.sh-agilebot.com/72/8/?type=0",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -59309,14 +59536,23 @@
 "mass_kg": 1,
 "payload_max_kg": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-P7B.png",
+"page": "https://www.sh-agilebot.com/72/8/?type=0",
+"kind": "product"
+}
+],
 "flags": [
-"from_spec_image:dof,reach_mm,payload_kg,repeatability_mm,mass_kg"
+"from_spec_image:dof,reach_mm,payload_kg,repeatability_mm,mass_kg",
+"image:series_level",
+"image:two_models_in_series_photo"
 ],
 "notes": "Spec table is an image on the maker page (技术参数); values read from it. Rated payload 3.5 kg, max 7 kg. reach_mm = 最大工作范围. No single-model picture on the maker site (P7B page shows the 700 and 900 together; C12A page has none).",
 "payload_max_kg": 7.0,
 "drops": [
-"claude_n_vendors2-new-industrial_20261215b"
+"claude_n_vendors2-new-industrial_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -59346,13 +59582,12 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"The photo shows the series, not this exact model."
 ]
 },
 {
@@ -59385,6 +59620,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-industrial_20261215b"
+},
+{
+"url": "https://www.sh-agilebot.com/72/8/?type=0",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -59395,14 +59636,23 @@
 "mass_kg": 1,
 "payload_max_kg": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-P7B.png",
+"page": "https://www.sh-agilebot.com/72/8/?type=0",
+"kind": "product"
+}
+],
 "flags": [
-"from_spec_image:dof,reach_mm,payload_kg,repeatability_mm,mass_kg"
+"from_spec_image:dof,reach_mm,payload_kg,repeatability_mm,mass_kg",
+"image:series_level",
+"image:two_models_in_series_photo"
 ],
 "notes": "Spec table is an image on the maker page (技术参数); values read from it. Rated payload 3.5 kg, max 7 kg. reach_mm = 最大工作范围. No single-model picture on the maker site (P7B page shows the 700 and 900 together; C12A page has none).",
 "payload_max_kg": 7.0,
 "drops": [
-"claude_n_vendors2-new-industrial_20261215b"
+"claude_n_vendors2-new-industrial_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -59432,13 +59682,12 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"The photo shows the series, not this exact model."
 ]
 },
 {
@@ -64177,6 +64426,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-cnind-b_20261215b"
+},
+{
+"url": "https://www.chaifurobot.com/sf-mimetic",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -64186,13 +64441,20 @@
 "repeatability_mm": 0,
 "mass_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://www.chaifurobot.com/Public/Uploads/uploadfile/images/20260929/CF120-C1900PM.png",
+"page": "https://www.chaifurobot.com/sf-mimetic",
+"kind": "product"
+}
+],
 "flags": [
 "doubt:kinematics"
 ],
 "notes": "MIMETIC Data Overview: 'Column-Mounted Vertical Articulated Type', 4 axis, J3 is a 1.5 m/s vertical stroke (+695/-1095 mm). Payload = 'Maximum Wrist Payload'. No picture.",
 "drops": [
-"claude_n_upkeep2-cnind-b_20261215b"
+"claude_n_upkeep2-cnind-b_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -64215,13 +64477,15 @@
 {
 "url": "https://www.chaifuglobal.com/mimetic",
 "host": "chaifuglobal.com"
+},
+{
+"url": "https://www.chaifurobot.com/sf-mimetic",
+"host": "chaifurobot.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
 "Kinematics is doubtful."
@@ -70894,6 +71158,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-industrial_20261215b"
+},
+{
+"url": "https://otc-daihen.com/product-page/13/",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -70903,7 +71173,13 @@
 "repeatability_mm": 1,
 "reach_mm": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://otc-daihen.com/assets/image-cache/storage/productImages/eRkEHsimE9I4XtC3detYsot539Q35GgWgpJpXPzS.21f5ac33.webp",
+"page": "https://otc-daihen.com/product-page/13/",
+"kind": "product"
+}
+],
 "flags": [
 "from_drawing:reach_mm",
 "from_spec_image:repeatability_mm",
@@ -70911,7 +71187,8 @@
 ],
 "notes": "reach_mm = printed radius R1664 of the P-point (wrist centre) working range on the maker catalogue drawing; the spec table gives no reach. Payload is the maker's single \"wrist payload\" value. Maker model name NA20.",
 "drops": [
-"claude_n_vendors2-new-industrial_20261215b"
+"claude_n_vendors2-new-industrial_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -70938,13 +71215,15 @@
 {
 "url": "https://www.daihen-robot.com/wminfo/index.php/s/j4DQbBPjRcP6Sr5",
 "host": "daihen-robot.com"
+},
+{
+"url": "https://otc-daihen.com/product-page/13/",
+"host": "otc-daihen.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
 "Reach measured from a drawing.",
@@ -172748,6 +173027,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-cnind-b_20261215b"
+},
+{
+"url": "https://en.siasun.com/sr210-120-3-05.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -172757,8 +173042,15 @@
 "repeatability_mm": 0,
 "mass_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://en.siasun.com/wp-content/uploads/2025/10/SR270A-220-2.1347.png",
+"page": "https://en.siasun.com/sr210-120-3-05.html",
+"kind": "product"
+}
+],
 "flags": [
+"image:series_level",
 "read_from_image:dof",
 "read_from_image:mass_kg",
 "read_from_image:payload_kg",
@@ -172767,7 +173059,8 @@
 ],
 "notes": "Siasun Industrial Robot Products Comprehensive Catalog (image-only PDF) technical-parameters table; payload = 'Max.load capacity'. No product page or picture of its own on en.siasun.com (sr210-120-3-05.html shows SR270A-220/3.21 content).",
 "drops": [
-"claude_n_upkeep2-cnind-b_20261215b"
+"claude_n_upkeep2-cnind-b_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -172790,15 +173083,18 @@
 {
 "url": "https://en.siasun.com/wp-content/uploads/2026/01/%E3%80%8ASiasun-Industrial-Robot-Product-Comprehensive-Catalog%E3%80%8B.pdf",
 "host": "en.siasun.com"
+},
+{
+"url": "https://en.siasun.com/sr210-120-3-05.html",
+"host": "en.siasun.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "doubts": [
+"The photo shows the series, not this exact model.",
 "Number of axes read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
 "Payload read from a picture of the spec sheet, not from text.",
@@ -198555,6 +198851,7 @@
 "seller_role": "maker",
 "flags": [
 "doubt:payload_max_kg",
+"image_shows_whole_robot",
 "no_image"
 ],
 "notes": "Arm of the TRON 2 multi-form robot (dual-arm on biped/wheeled legs), not sold alone. Spec page: 'Maximum End Effector Load: 3 kg (per arm, rated) / 5 kg (per arm, fully extended)' (labels copied; 5 kg 'fully extended' is the maker's wording), end-effector speed 5 m/s, acceleration 36 m/s², repeatability ±0.5 mm. Overview page: '7-DoF robotic arm offering a 73cm reach'. Arm mass not published. Only picture is the whole multi-form platform (not used).",
@@ -198595,6 +198892,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://www.limxdynamics.com/en/products/tron2",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -198605,9 +198908,16 @@
 "tcp_speed_max_mps": 0,
 "reach_mm": 1
 },
-"images": [],
+"images": [
+{
+"url": "https://limx-video-oss.limxdynamics.com/limx-website/products/tron2/arm-45deg.png",
+"page": "https://www.limxdynamics.com/en/products/tron2",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -198635,9 +198945,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"mass"
 ],
 "checked": false,
 "doubts": [
@@ -214627,6 +214937,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -214636,9 +214952,16 @@
 "mass_kg": 0,
 "payload_max_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-06.jpg",
+"page": "https://docs.hebi.us/hardware.html",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -214668,9 +214991,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability"
 ],
 "checked": false,
 "doubts": [
@@ -215398,6 +215721,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -215407,9 +215736,16 @@
 "mass_kg": 0,
 "payload_max_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://docs.hebi.us/_images/resources/kits/images/A-2084-01.jpg",
+"page": "https://docs.hebi.us/hardware.html",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -215439,9 +215775,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability"
 ],
 "checked": false,
 "doubts": [
@@ -215490,6 +215826,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -215499,9 +215841,16 @@
 "mass_kg": 0,
 "payload_max_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-04.jpg",
+"page": "https://docs.hebi.us/hardware.html",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -215531,9 +215880,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability"
 ],
 "checked": false,
 "doubts": [
@@ -215582,6 +215931,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -215591,9 +215946,16 @@
 "mass_kg": 0,
 "payload_max_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://docs.hebi.us/_images/resources/kits/images/A-2099-07.jpg",
+"page": "https://docs.hebi.us/hardware.html",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -215623,9 +215985,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability"
 ],
 "checked": false,
 "doubts": [
@@ -215775,6 +216137,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_vendors2-new-research_20261215b"
+},
+{
+"url": "https://docs.hebi.us/hardware.html",
+"kind": "product",
+"accessed": "2026-12-15",
+"drop": "claude_n_zfill-images_20261215"
 }
 ],
 "field_src": {
@@ -215784,9 +216152,16 @@
 "mass_kg": 0,
 "payload_max_kg": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-05.jpg",
+"page": "https://docs.hebi.us/hardware.html",
+"kind": "product"
+}
+],
 "drops": [
-"claude_n_vendors2-new-research_20261215b"
+"claude_n_vendors2-new-research_20261215b",
+"claude_n_zfill-images_20261215"
 ],
 "joints": [],
 "derived": {
@@ -215816,9 +216191,9 @@
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"repeatability"
 ],
 "checked": false,
 "doubts": [

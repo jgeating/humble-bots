@@ -1,0 +1,578 @@
+{
+ "drop": "claude_n_zfill-images_20261215",
+ "author": "claude-subagent (claude-opus-5-5)",
+ "date": "2026-12-15",
+ "searched": [
+  "daihen-robot.com /en/items/* and /items/* (JP) for VC4, VC8, A20, B26, V280L-V700",
+  "otc-daihen.com sitemap, /automation/robots/products.html, cobot.html, product pages 13 23455 23604 23663",
+  "en.siasun.com sitemap (sr*, sp*, gcr20), sr210-120-3-05.html, palletizing and small-payload categories",
+  "docs.hebi.us/hardware.html (+ kit image folder by part number)",
+  "hebirobotics.com /robot-arms /robot-kits",
+  "sh-agilebot.com /74/61/ and /72/8/",
+  "robotanno.com EA63 / EA66 / EA612 pages and /en/commercial-robotic-arm/",
+  "one.robotics.abb.com IRB-6730S and IRB-6750S",
+  "chaifuglobal.com mimetic, biotic; chaifurobot.com sf-mimetic, sf-biotic, sf-arc",
+  "aubo.co.th i7 / i12; aubo-robotics.cn sitemap_ai.xml",
+  "manuals.brooks.com PreciseFlex 3400 and c10 pages",
+  "unitree.com /G1-D/ /h1/ /g1/",
+  "limxdynamics.com /en/products/tron2",
+  "barrett.com/wam",
+  "docs-arch.hello-robot.com Stretch 3 hardware guide; hello-robot.com sitemap",
+  "nachi-fujikoshi.co.jp pro-158; nachirobotics.com mz10lf",
+  "comau.com edo-robot",
+  "roboticscenter.ai tianji-marvin-pro",
+  "hiwin.com and hiwin.de sitemaps",
+  "borunte.com ProductDetails BRTIRXZ0805A (script-rendered)"
+ ],
+ "blocked": [
+  "https://addverb.com/: 403 to the first request this run (plain request); stopped, Addverb Syncro left without a picture",
+  "https://www.borunte.com/borunte/Select/product.bo: the product page loads its data (and picture) by a POST to this endpoint; not queried this run (the page itself shows nothing without it), BRTIRXZ0805A left without a picture",
+  "https://www.estun.com/: redirect loop (302 to itself) on robots.txt; en.estun.com not tried (brief: other hosts only)",
+  "https://www.realman-robotics.com/prop/: robots.txt disallows /prop/, where every RM75 / GEN72 picture sits; not fetched",
+  "https://www.kinovarobotics.com/: robots.txt disallows ClaudeBot (Disallow: /); not fetched",
+  "https://www.rokae.com/: LOGIN: MyROKAE (xMate ER7 Pro downloads; known); also robots.txt Crawl-delay 300 and specs by JavaScript; not fetched",
+  "https://www.staubli.com/: Cloudflare (known); 10 Staubli records skipped without fetching: workstation browser",
+  "hiwin.tw (robots), kawasakirobotics.com (403), efort.com.cn / efort-overseas.com (403), daihen-usa.com (robots): known refusals, skipped without fetching",
+  "https://ducorobots.cn/uploads/ (robots) and ducorobots.com (Cloudflare): known; Siasun GCR20-1100 (a DUCO arm) left without a picture"
+ ],
+ "leads": [
+  {
+   "name": "Daihen FD-VC4 / FD-VC4L / FD-B26 / FD-V280L / FD-V400L / FD-V600 / FD-V700",
+   "url": "https://www.daihen-robot.com/en/items/fd_v280l_v350_v400l_v600_v700",
+   "why_not_ingested": "maker pages show only text banners, lineup shots and working-range drawings; otc-daihen.com shows 'MISSING PICTURE' placeholders for the VC4L and B26 modules"
+  },
+  {
+   "name": "RobotAnno EA63 / EA66 / EA612",
+   "url": "https://www.robotanno.com/en/commercial-robotic-arm/",
+   "why_not_ingested": "every EA page and the list page use one three-arm group picture"
+  },
+  {
+   "name": "Siasun SR20A, SP120A-120/2.50, SP180A-180/3.15",
+   "url": "https://en.siasun.com/category/product/industrial-robot/palletizing-robot",
+   "why_not_ingested": "no product page for these models in the en.siasun.com sitemap (only in the catalogue PDF)"
+  },
+  {
+   "name": "Chaifu ARC25-183-6, SF300-K3100",
+   "url": "https://www.chaifurobot.com/sf-arc",
+   "why_not_ingested": "series pages on chaifuglobal.com and chaifurobot.com list them in the data table but show no picture of these two models (SF300-C3100 has one, a different model)"
+  },
+  {
+   "name": "Brooks PreciseFlex 3400 / c10",
+   "url": "https://manuals.brooks.com/preciseflex-robots/preciseflex-c10-robot/",
+   "why_not_ingested": "only pictures are callout infographics (render plus numbered text) and a full product-line group shot"
+  },
+  {
+   "name": "Hello Robot Stretch 3",
+   "url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+   "why_not_ingested": "hello-robot.com Stretch 3 page is gone (Stretch 4 only); archived docs show only a labelled body plan and a datasheet sheet"
+  },
+  {
+   "name": "Nachi MZ10",
+   "url": "https://www.nachi-fujikoshi.co.jp/product/rob/rob-01/pro-158",
+   "why_not_ingested": "page pictures show the MZ07; nachirobotics.com has MZ10LF, a different arm (1202 mm reach vs 723 mm)"
+  },
+  {
+   "name": "Comau e.DO",
+   "url": "https://www.comau.com/en/our-offer/systems/educational-robotics/edo-robot/",
+   "why_not_ingested": "pictures are a banner, a lab photo with people and a two-arm (6- and 4-axis) composition"
+  },
+  {
+   "name": "TianJi Marvin Pro",
+   "url": "https://www.roboticscenter.ai/store/product/tianji-marvin-pro",
+   "why_not_ingested": "distributor page picture shows three Marvin units in different colours (group shot)"
+  },
+  {
+   "name": "Barrett WAM 4-DOF",
+   "url": "https://barrett.com/wam",
+   "why_not_ingested": "page has one arm picture (wam-arm.jpg, already on the 7-DOF record) and a components layout; no 4-DOF picture"
+  },
+  {
+   "name": "Hiwin RA605-710-GB, RA610-*-GA",
+   "url": "https://hiwin.com/products/articulated-robots/",
+   "why_not_ingested": "hiwin.com (US) lists only the GC generation; hiwin.de sitemap has no RA605/RA610 pages"
+  },
+  {
+   "name": "AUBO i7 / i12",
+   "url": "https://aubo.co.th/product/aubo-i3/",
+   "why_not_ingested": "legacy i-series: aubo.co.th has no i7 / i12 page (404); aubo-robotics.cn sitemap has no i-series pages"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "zfill-images",
+   "queries": [
+    "maker product pages for the 75 L0 arms of brief A1 (pictures; G1-D reach)"
+   ],
+   "pages_read": 62,
+   "new_records": 0,
+   "new_fields": 19,
+   "saturated": false,
+   "notes": "19 of 75 filled with a picture checked by eye on contact sheets. Unitree G1-D reach not published on unitree.com (only a 0-2 m vertical working range of the whole robot). 10 Staubli skipped (Cloudflare). Remaining records: group shots or banners only, model not on the maker site, robots.txt or a refusing host (see blocked and leads)."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "daihen_fd_a20",
+   "vendor": "Daihen",
+   "name": "FD-A20",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://otc-daihen.com/product-page/13/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://otc-daihen.com/assets/image-cache/storage/productImages/eRkEHsimE9I4XtC3detYsot539Q35GgWgpJpXPzS.21f5ac33.webp",
+     "page": "https://otc-daihen.com/product-page/13/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: DAIHEN Europe product page for FD-A20 (otc-daihen.com, the maker's European site); the Japanese daihen-robot.com page shows only a text banner."
+  },
+  {
+   "id": "daihen_fd_vc8",
+   "vendor": "Daihen",
+   "name": "FD-VC8",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.daihen-robot.com/items/fd_vc8",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.daihen-robot.com/assets/img//robot/items/FD-VC8_img01.jpg?1761630354",
+     "page": "https://www.daihen-robot.com/items/fd_vc8",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_two_arms"
+   ],
+   "notes": "Picture: daihen-robot.com Japanese FD-VC8 page, design section; one FD-VC8 shown from two sides (not two models). The English FD-VC8 page returns 404."
+  },
+  {
+   "id": "hebi_a_2085_06",
+   "vendor": "HEBI Robotics",
+   "name": "A-2085-06 X-Series 6-DoF Arm",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-06.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: HEBI docs kit image named by the part number (docs.hebi.us/_images/resources/kits/images/A-2085-06.jpg); X-Series red actuators, 6 DoF on a rail. The hardware page lists the kit row (with its manual) but no longer displays this picture."
+  },
+  {
+   "id": "hebi_a_2085_04",
+   "vendor": "HEBI Robotics",
+   "name": "A-2085-04 X-Series 4-DoF Arm",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-04.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: HEBI docs kit image named by the part number (A-2085-04.jpg); X-Series, 4 DoF. The hardware page lists the kit row but no longer displays this picture."
+  },
+  {
+   "id": "hebi_a_2085_05",
+   "vendor": "HEBI Robotics",
+   "name": "A-2085-05 X-Series 5-DoF Arm",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2085-05.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: HEBI docs kit image named by the part number (A-2085-05.jpg); X-Series, 5 DoF. The hardware page lists the kit row but no longer displays this picture."
+  },
+  {
+   "id": "hebi_a_2084_01",
+   "vendor": "HEBI Robotics",
+   "name": "A-2084-01 X-Series 4-DoF SCARA Arm",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2084-01.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: HEBI docs kit image named by the part number (A-2084-01.jpg); X-Series SCARA on its frame. The hardware page lists the kit row but no longer displays this picture."
+  },
+  {
+   "id": "hebi_a_2099_07",
+   "vendor": "HEBI Robotics",
+   "name": "A-2099-07 X-Series 7-DoF Double Shoulder Arm",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://docs.hebi.us/_images/resources/kits/images/A-2099-07.jpg",
+     "page": "https://docs.hebi.us/hardware.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: HEBI docs kit image named by the part number (A-2099-07.jpg); X-Series 7-DoF double shoulder. The hardware page lists the kit row but no longer displays this picture."
+  },
+  {
+   "id": "agilebot_gbt_c12a",
+   "vendor": "Agilebot",
+   "name": "GBT-C12A",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://www.sh-agilebot.com/74/61/?type=0",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-C12A.png",
+     "page": "https://www.sh-agilebot.com/74/61/?type=0",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: product render on the maker's GBT-C12A page (sh-agilebot.com)."
+  },
+  {
+   "id": "agilebot_gbt_p7b_700",
+   "vendor": "Agilebot",
+   "name": "GBT-P7B-700",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.sh-agilebot.com/72/8/?type=0",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-P7B.png",
+     "page": "https://www.sh-agilebot.com/72/8/?type=0",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: GBT-P7B series page render showing two P7B arms side by side (presumably the -700 and -900); shared by both P7B records."
+  },
+  {
+   "id": "agilebot_gbt_p7b_900",
+   "vendor": "Agilebot",
+   "name": "GBT-P7B-900",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.sh-agilebot.com/72/8/?type=0",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.sh-agilebot.com/upload/png/202506/%E9%80%8F%E8%A7%86%E5%9B%BE%E6%B1%87%E6%80%BB%20-%E6%9B%B4%E6%94%B96.10-P7B.png",
+     "page": "https://www.sh-agilebot.com/72/8/?type=0",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "image:two_models_in_series_photo"
+   ],
+   "notes": "Picture: GBT-P7B series page render showing two P7B arms side by side (presumably the -700 and -900); shared by both P7B records."
+  },
+  {
+   "id": "abb_irb_6730s_150_4_0",
+   "vendor": "ABB",
+   "name": "IRB 6730S-150/4.0",
+   "category": "industrial",
+   "vendor_id": "abb",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: ABB Robotics One IRB 6730S family page; the image file is named IRB-6730S-150-4.0."
+  },
+  {
+   "id": "abb_irb_6730s_210_3_5",
+   "vendor": "ABB",
+   "name": "IRB 6730S-210/3.5",
+   "category": "industrial",
+   "vendor_id": "abb",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: ABB Robotics One IRB 6730S family page; the only product image there is the 150/4.0 variant (same arm family, different payload/reach)."
+  },
+  {
+   "id": "abb_irb_6730s_270_3_1",
+   "vendor": "ABB",
+   "name": "IRB 6730S-270/3.1",
+   "category": "industrial",
+   "vendor_id": "abb",
+   "sources": [
+    {
+     "url": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: ABB Robotics One IRB 6730S family page; the only product image there is the 150/4.0 variant (same arm family, different payload/reach)."
+  },
+  {
+   "id": "chaifu_cf120_c1900_pm",
+   "vendor": "Chaifu",
+   "name": "CF120-C1900 PM",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://www.chaifurobot.com/sf-mimetic",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.chaifurobot.com/Public/Uploads/uploadfile/images/20260929/CF120-C1900PM.png",
+     "page": "https://www.chaifurobot.com/sf-mimetic",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Picture: Chaifu Chinese site, MIMETIC series page (chaifurobot.com/sf-mimetic), image CF120-C1900PM.png in the CF120-C1900PM block. Hot-link protected: GET it with the series page as Referer."
+  },
+  {
+   "id": "siasun_sr210_120_3_05",
+   "vendor": "Siasun",
+   "name": "SR210-120/3.05",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://en.siasun.com/sr210-120-3-05.html",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://en.siasun.com/wp-content/uploads/2025/10/SR270A-220-2.1347.png",
+     "page": "https://en.siasun.com/sr210-120-3-05.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Picture: shown on the maker's SR210-120/3.05 page with alt 'SR210-120/3.05', but the file is named SR270A-220-2.1347 (same large-payload body)."
+  },
+  {
+   "id": "unitree_g1_d_arm",
+   "vendor": "Unitree",
+   "name": "G1-D arm",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/G1-D/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/0314ecae75d64d359c316d2419aaf409_494x1146.png",
+     "page": "https://www.unitree.com/G1-D/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_whole_robot"
+   ],
+   "notes": "Picture: G1-D Standard (column on wheeled stand) in the version table of unitree.com/G1-D; whole robot, the arm is not sold alone. G1-D page states a 0-2 m vertical working range of the whole robot, not an arm reach: reach_mm left null."
+  },
+  {
+   "id": "unitree_h1_2_arm",
+   "vendor": "Unitree",
+   "name": "H1-2 arm",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/3acae84730004063af2d60d36a4b6956_389x225.png",
+     "page": "https://www.unitree.com/h1/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_whole_robot"
+   ],
+   "notes": "Picture: H1-2 thumbnail in the H1 / H1-2 parameter table of unitree.com/h1 (upper body; arms visible)."
+  },
+  {
+   "id": "unitree_g1_arm_std",
+   "vendor": "Unitree",
+   "name": "G1 standard arm (5 DOF)",
+   "category": "humanoid",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/g1/",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/a20ba1ebc0724df8a8135744dee8bbea_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_whole_robot"
+   ],
+   "notes": "Picture: G1 humanoid on unitree.com/g1 (whole robot with the standard 5-DOF arms)."
+  },
+  {
+   "id": "limx_dynamics_tron_2_arm",
+   "vendor": "LimX Dynamics",
+   "name": "TRON 2 arm (7-DoF)",
+   "category": "mobile_manip",
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product",
+     "accessed": "2026-12-15"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://limx-video-oss.limxdynamics.com/limx-website/products/tron2/arm-45deg.png",
+     "page": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_whole_robot"
+   ],
+   "notes": "Picture: TRON 2 in its dual-arm (upper body on column) form, arm-45deg.png on the maker's TRON 2 page."
+  }
+ ]
+}
