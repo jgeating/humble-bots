@@ -166,7 +166,7 @@ async function summary(req, url, env) {
     all(`SELECT path, view, COUNT(*) AS opens, COUNT(DISTINCT visitor || day) AS visitors, SUM(active_ms) AS active_ms FROM views
       WHERE ts >= ?${F} AND view IS NOT NULL GROUP BY path, view ORDER BY active_ms DESC LIMIT 60`, from),
     group('ref'), group('country', 20), group('device', 5), group('browser', 6), group('os', 6),
-    all('SELECT host, COUNT(*) AS clicks, COUNT(DISTINCT visitor || day) AS visitors FROM outbound WHERE ts >= ?${F} GROUP BY host ORDER BY clicks DESC LIMIT 25', from),
+    all(`SELECT host, COUNT(*) AS clicks, COUNT(DISTINCT visitor || day) AS visitors FROM outbound WHERE ts >= ?${F} GROUP BY host ORDER BY clicks DESC LIMIT 25`, from),
     one(`SELECT COUNT(DISTINCT visitor) AS visitors FROM views WHERE ts >= ?${F}`, to - 30 * 60e3),
     all(`SELECT CAST(strftime('%H', ts / 1000, 'unixepoch') AS INTEGER) AS h, SUM(nav) AS views FROM views WHERE ts >= ?${F} GROUP BY h`, from),
     all(`SELECT active_ms FROM views WHERE ts >= ?${F} AND nav = 1 ORDER BY active_ms LIMIT 20000`, from),
