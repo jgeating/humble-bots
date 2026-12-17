@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Links between records of different libraries: an arm and the actuators it is built from, a data collection
+device and the gripper it carries, an actuator and the motor inside it.
+
+    python3 libraries/common/relations.py [--check]
+
+Edges come from two places:
+  1. libraries/common/relations.json: {"edges": [{"a": {"lib", "id"}, "b": {"lib", "id"}, "kind", "joints"?,
+     "note", "source"}]}, each confirmed against a public source.
+  2. Links the builders already make: an arm's joints[].actuator_link, an actuator's motor_ref.motor_id.
+  3. A record's own `related` list in a drop: [{"lib", "id"? | "vendor" + "name", "kind", "note"?, "source"?}],
+     read from the built data of every library. A target named by vendor + name is matched to a record by the same
+     slug rule the builders use; a target not in its library yet stays as plain text with id null.
+
+Kinds, read from a to b: uses (b reads "used in"), includes (b reads "part of"), pairs_with (both ways).
+Writes <explorer>/related.json for every library: {record id: [{lib, id, name, vendor, rel, note, source, page}]},
+`rel` already turned to read from that record's side. The pages load it when a record's detail opens.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+LIBS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EDGES = os.path.join(LIBS, "common", "relations.json")
+# lib -> (built data file, rows key or None for a bare list, explorer folder, site page)
+SOURCES = {
+    "actuators": ("actuators/data/actuators.json", "actuators", "explorer", "/libraries/actuators/"),
+    "motors": ("actuators/data/motors_compact.json", None, "motors/explorer", "/libraries/motors/"),
+    "arms": ("arms/data/arms.json", "arms", "arms/explorer", "/libraries/arms/"),
+    "extrusions": ("extrusions/data/extrusions.json", "profiles", "extrusions/explorer", "/libraries/extrusions/"),
+    "fans": ("fans/data/fans.json", "fans", "fans/explorer", "/libraries/fans/"),
+    "grippers": ("grippers/data/grippers.json", "grippers", "grippers/explorer", "/libraries/grippers/"),
+    "collectors": ("collectors/data/collectors.json", "collectors", "collectors/explorer", "/libraries/collectors/"),
+}
+KINDS = {"uses": ("uses", "used_in"), "includes": ("includes", "part_of"), "pairs_with": ("pairs_with", "pairs_with")}
+NOTE_BAD = re.compile(r"\b(queued|batch|agent|drop|brief|owner)s?\b", re.I)
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def load():
+    rows = {}
+    for lib, (path, key, _, _) in SOURCES.items():
+        p = os.path.join(LIBS, path)
+        if not os.path.exists(p):
+            continue
+        d = json.load(open(p, encoding="utf-8"))
+        rows[lib] = {r["id"]: r for r in (d if key is None else d.get(key, []))}
+    return rows
+
+
+def resolve(rows, end):
+    """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor)."""
+    lib = end.get("lib")
+    if lib not in SOURCES:
+        raise ValueError(f"unknown lib {lib!r}")
+    lib_rows = rows.get(lib, {})
+    if end.get("id"):
+        r = lib_rows.get(end["id"])
+        if r is None:
+            raise ValueError(f"{lib}:{end['id']} not in the built data")
+        return lib, r["id"], r.get("name"), r.get("vendor") or r.get("maker")
+    want = slug(end.get("vendor")) + ":" + slug(end.get("name"))
+    for r in lib_rows.values():
+        v = r.get("vendor") or r.get("maker")
+        if slug(v) + ":" + slug(r.get("name")) == want:
+            return lib, r["id"], r.get("name"), v
+    return lib, None, end.get("name"), end.get("vendor")
+
+
+def edges(rows):
+    out = list(json.load(open(EDGES, encoding="utf-8"))["edges"]) if os.path.exists(EDGES) else []
+    for lib, lib_rows in rows.items():
+        for r in lib_rows.values():
+            for j in r.get("joints") or []:   # arms: joints linked to the actuator registry by build_arms.py
+                link = j.get("actuator_link") if isinstance(j, dict) else None
+                if link and link.get("id"):
+                    out.append({"a": {"lib": lib, "id": r["id"]}, "b": {"lib": "actuators", "id": link["id"]}, "kind": "uses",
+                                "joints": f"J{int(j['j'])}" if j.get("j") else None, "note": None, "source": None})
+            m = (r.get("motor_ref") or {}).get("motor_id") if lib == "actuators" else None
+            if m:
+                out.append({"a": {"lib": lib, "id": r["id"]}, "b": {"lib": "motors", "id": m}, "kind": "uses",
+                            "joints": None, "note": (r.get("motor_ref") or {}).get("note"), "source": None})
+            for e in r.get("related") or []:
+                out.append({"a": {"lib": lib, "id": r["id"]}, "b": {k: e.get(k) for k in ("lib", "id", "vendor", "name")},
+                            "kind": e.get("kind", "pairs_with"), "joints": e.get("joints"),
+                            "note": e.get("note"), "source": e.get("source")})
+    return out
+
+
+def build(check=False):
+    rows = load()
+    links, problems, seen = {lib: {} for lib in SOURCES}, [], set()
+    for e in edges(rows):
+        try:
+            a, b = resolve(rows, e["a"]), resolve(rows, e["b"])
+        except ValueError as x:
+            problems.append(str(x))
+            continue
+        if e["kind"] not in KINDS:
+            problems.append(f"unknown kind {e['kind']!r}")
+            continue
+        if e.get("note") and NOTE_BAD.search(e["note"]):
+            problems.append(f"note describes our process, not the part: {e['note']!r}")
+        key = (a[:2], b[:2], e["kind"])
+        if key in seen:
+            if e.get("joints"):
+                for x in links[a[0]].get(a[1], []) + links[b[0]].get(b[1], []):
+                    if (x["lib"], x["id"]) in (b[:2], a[:2]) and x.get("joints") and e["joints"] not in x["joints"]:
+                        x["joints"] += ", " + e["joints"]
+            continue
+        seen.add(key)
+        fwd, back = KINDS[e["kind"]]
+        common = {"note": e.get("note"), "source": e.get("source"), "joints": e.get("joints")}
+        if a[1]:
+            links[a[0]].setdefault(a[1], []).append(
+                {"lib": b[0], "id": b[1], "name": b[2], "vendor": b[3], "rel": fwd, "page": SOURCES[b[0]][3], **common})
+        if b[1]:
+            links[b[0]].setdefault(b[1], []).append(
+                {"lib": a[0], "id": a[1], "name": a[2], "vendor": a[3], "rel": back, "page": SOURCES[a[0]][3], **common})
+    for lib, m in links.items():
+        folder = os.path.join(LIBS, SOURCES[lib][2])
+        if not os.path.isdir(folder):
+            continue
+        for v in m.values():
+            for x in v:
+                for k in [k for k, val in x.items() if val is None and k != "id"]:
+                    del x[k]
+        if not check:
+            with open(os.path.join(folder, "related.json"), "w", encoding="utf-8") as f:
+                json.dump(m, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    n = {lib: sum(len(v) for v in m.values()) for lib, m in links.items() if m}
+    print("related links per library:", n)
+    for p in problems:
+        print("problem:", p)
+    if check and problems:
+        sys.exit(1)
+    return links
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="resolve and report only; exit 1 on a problem")
+    build(ap.parse_args().check)

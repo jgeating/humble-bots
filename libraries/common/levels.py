@@ -60,6 +60,14 @@ LEVELS = {
         "L2": [("diameter", _f("OD_mm")), ("rated torque", _f("T_rated_Nm")), ("peak torque", _f("T_peak_Nm")),
                ("image", _image)],
         "price": "price_usd"},
+    "grippers": {    # started 2026-12-17
+        "L1": [("stroke or joints", lambda r, th: _has(r.get("stroke_mm")) or _has(r.get("dof"))), ("grip force", _f("grip_force_N")), ("image", _image)],
+        "L2": [("mass", _f("mass_kg")), ("closing time", _f("closing_time_s")), ("payload", _f("payload_kg"))],
+        "price": "price_usd"},
+    "collectors": {  # started 2026-12-17
+        "L1": [("degrees of freedom", _f("dof_captured")), ("image", _image)],
+        "L2": [("rate", _f("rate_hz")), ("mass", _f("mass_kg")), ("tracking", _f("tracking"))],
+        "price": "price_usd"},
 }
 
 OPEN_FLAGS = ("conflict:", "implausible:", "spotcheck:differs", "spotcheck:wrong", "check:")

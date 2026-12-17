@@ -121,6 +121,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 | [`common/levels.py`](common/levels.py) | L1, L2, price and checked, per library |
 | [`common/progress.py`](common/progress.py), [`common/files.py`](common/files.py) | per-record progress chain; ledger of fetched and searched-for files |
 | [`common/tools/cache_files.py`](common/tools/cache_files.py), [`common/tools/photos.py`](common/tools/photos.py) | save linked datasheets / CAD / DXF to the private archive; full-size product photos |
+| [`common/relations.py`](common/relations.py) | links between records of different libraries (arm → actuator, actuator → motor, rig → gripper) into each page's `related.json`; run after the builds |
 | [`COSTS.md`](COSTS.md) | which model for which job; cheap profiles for Codex, Gemini, Claude |
 | [`common/`](common/) | shared pipeline, viewer, link and gap checks, new-library template |
 | [`common/prompts/`](common/prompts/) | sweep rules every brief shares |

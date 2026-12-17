@@ -1,0 +1,54 @@
+# robot grippers: record format
+
+Made from `../common/template` on 2026-12-17. Drop envelope, sourcing rules, shared flags, coverage and tiers:
+`../common/SCHEMA_COMMON.md`. This file holds only the scope and this library's fields. Metric only.
+
+## Scope
+
+In: end effectors that grasp, sold as a product or published as an open design: two- and three-finger electric and
+pneumatic grippers, adaptive (underactuated) grippers, dexterous hands, vacuum and magnetic grippers, soft grippers,
+and the gripper ends of research robots sold on their own. Focus first on grippers for cobots and research and
+humanoid robots (Robotiq, OnRobot, Schunk, Zimmer, Inspire, Psyonic, Shadow, Unitree, AgileX, ROBOTIS, open designs),
+then industrial pneumatic ranges. Out: tool changers, suction cups sold alone, cutting or welding tools (keep a
+borderline item with flag `out_of_scope:<why>`).
+
+## One record (JSON; synthetic example)
+
+```json
+{"id": "examplemaker_eg2_50", "vendor": "ExampleMaker", "name": "EG2-50", "family": "EG2", "country": "DE",
+ "category": "parallel_electric",    // CATEGORIES in build_grippers.py
+ "n_fingers": 2, "dof": 1, "stroke_mm": 50, "grip_force_N": 60, "grip_force_peak_N": 140, "payload_kg": 1.5,
+ "mass_kg": 0.65, "closing_time_s": 0.4, "repeatability_mm": 0.02, "voltage_V": 24,
+ "comm": "Modbus RTU, EtherCAT", "interface": "ISO 9409-1-50-4-M6", "sensing": "finger position, grip detect",
+ "ip_rating": "IP54", "open_source": false,
+ "price_usd": null, "price_route": "rfq",
+ "related": [{"lib": "arms", "vendor": "ExampleArms", "name": "Cobot 5", "kind": "pairs_with", "note": "Sold as a kit with the Cobot 5.", "source": "https://..."}],
+ "sources": [{"url": "https://...", "kind": "datasheet", "accessed": "2026-12-17"}],
+ "field_src": {"stroke_mm": 0, "grip_force_N": 0, "mass_kg": 0}, "flags": [], "notes": ""}
+```
+
+## Fields (fill every number the maker publishes; null beats a guess)
+
+| Group | Fields |
+|---|---|
+| Kind | `category`: `parallel_electric`, `parallel_pneumatic`, `adaptive`, `dexterous_hand`, `vacuum`, `magnetic`, `soft`, `other`; `n_fingers`, `dof` (actuated joints) |
+| Grasp | `stroke_mm` (total, both jaws), `grip_force_N` (continuous), `grip_force_peak_N`, `payload_kg` (maker's rated), `closing_time_s` |
+| Body | `mass_kg`, `repeatability_mm`, `ip_rating` |
+| Power, control | `voltage_V`, `comm` (buses), `interface` (mount flange, e.g. ISO 9409), `sensing` (force, tactile, position) |
+| Openness | `open_source` (true when the CAD and firmware are published) |
+| Links | `related`: other library records this gripper is made for, sold with, or built from (below) |
+| Commercial | `price_usd`, `price_route` (`card` / `rfq` / `distributor`), `price_orig`, `price_currency_orig`, `price_date` |
+
+## Links to other libraries (`related`)
+
+Each entry: `lib` (`arms`, `actuators`, `motors`, `grippers`, `collectors`), the target's `id` if you know it from
+that library's `data/registry.json`, else its `vendor` and `name`; `kind` read from this record to the target:
+`uses` (built from it), `includes` (it is part of this one), `pairs_with` (made for, or sold with); a one-sentence
+`note` about the parts; the `source` URL that says so. Only links a source states.
+
+## Derived (computed by the builder, never entered)
+
+| Quantity | Formula |
+|---|---|
+| `force_per_kg` | grip_force_N / mass_kg |
+| `usd_per_kg` | price_usd / mass_kg |

@@ -9,6 +9,9 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `extrusions/` | closed aluminium profiles | `python3 libraries/extrusions/build_extrusions.py` |
 | `common/` | shared pipeline, viewer, template for a new library | `python3 libraries/common/new_library.py <lib>` |
 | `fans/` | cooling fans and blowers (started 2026-12-15) | `python3 libraries/fans/build_fans.py` |
+| `grippers/` | robot grippers and hands (started 2026-12-17) | `python3 libraries/grippers/build_grippers.py` |
+| `collectors/` | robot data collection devices: handheld rigs, leader arms, gloves (started 2026-12-17) | `python3 libraries/collectors/build_collectors.py` |
+| `common/relations.py` | links between libraries (arm → actuator, rig → gripper), run after the builds | `python3 libraries/common/relations.py` |
 | `dashboard/` | health page for every library (records, agents, fill, coverage, gaps) | `python3 libraries/common/dashboard.py` |
 | `status/` | agent-status data for the owner's dashboard | `python3 libraries/status/build_status.py` |
 

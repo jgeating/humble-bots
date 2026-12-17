@@ -37,6 +37,7 @@ per drop into `reviews/<date>_spotcheck_flags.json`, publish `explorer/` as a pa
 | `linkcheck.py` | source integrity (URL, access date, `field_src`) and optional online status → `<lib>/reviews/linkcheck.md` | arms, extrusions |
 | `gaps.py` | which makers' records lack which numbers (from `data/registry.json`) → `<lib>/reviews/gaps.md` | any |
 | `new_library.py`, `template/`, `test_new_library.py` | scaffold a library (above); the test checks a new library reads Claude's, Gemini's and ChatGPT's drops | new libraries |
+| `relations.py` | links between records of different libraries, both directions, into `<explorer>/related.json`; sources: `relations.json` (confirmed edges), arm `joints[].actuator_link`, actuator `motor_ref`, any record's `related` list | all |
 | `SCHEMA_COMMON.md` | drop envelope, sourcing rules, shared flags, coverage and stop rule, tiers | every SCHEMA.md |
 | `prompts/sweep_rules.md` | the sweep rules every brief shares | every sweep prompt |
 | `explorer/scatter.js`, `scatter.css` | the page: scatter (colour by group, one-tap `colorBy` switches, hollow, marker shape), table, sources tabs; hover card, click to pin; a finger tap snaps to the nearest point; a swipeable card strip of the filtered records in x order, or of their families (`card`, `family`) | arms, extrusions, template |

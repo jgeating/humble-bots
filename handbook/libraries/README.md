@@ -22,6 +22,7 @@ How a benchmark library of bought parts is researched, built, reviewed and publi
 9. **Blind spot checks.** A different context checks each drop against its sources (5+ records per drop, plus every flagged or derived value); never reuse the collector's scripts. Plots show unchecked points ringed red, never hidden.
 10. **Bought parts only;** raw catalogues and CAD stay private, the public repo gets derived data. **Cost and sourceability sit next to performance** in every view.
 11. **The explorer page is judged by trust and scan speed** ([explorer rules](methods/explorer-rules.md)).
+12. **Records link across libraries** when a source says so: an arm and its actuators, an actuator and its motor, a data collection rig and its gripper. Drops give a `related` list; `common/relations.py` resolves both directions into each page's `related.json` (owner, 2026-12-17).
 
 ## Methods
 

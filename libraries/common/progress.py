@@ -21,7 +21,7 @@ DS_KINDS = {"datasheet", "maker_catalogue_pdf", "manual", "maker_drawing", "cata
 CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d-?model|cad-?download|traceparts|"
                     r"partcommunity|cadenas", re.I)
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
-DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs"}
+DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs", "grippers": "Full specs", "collectors": "Full specs"}
 CAD = {"motors": "CAD model", "actuators": "CAD model", "arms": "CAD model", "extrusions": "DXF"}
 SPECS_MOTOR = [("outer diameter", "OD_mm"), ("mass", "mass_g"), ("torque", ("T_rated_Nm", "T_peak_Nm"))]
 
@@ -189,10 +189,13 @@ def deep_extrusion(r, drafts):
     return _step("deep", "Exact section", "none", "No section drawing found on the maker's pages.", "agent")
 
 
-def deep_arm(r):
-    miss = [lab for lab, t in levels.LEVELS["arms"]["L2"] if not t(r, ())]
+def deep_arm(r, lib="arms"):
+    """Any library whose deep step is its L2 list: arms, grippers, collectors."""
+    L2 = levels.LEVELS[lib]["L2"]
+    miss = [lab for lab, t in L2 if not t(r, ())]
     if not miss:
-        return _step("deep", "Full specs", "done", "Repeatability, mass and number of axes all on file.")
+        labs = [lab for lab, _ in L2]
+        return _step("deep", "Full specs", "done", (", ".join(labs[:-1]) + " and " + labs[-1]).capitalize() + " all on file.")
     if "mass" in miss and re.search(r"\bkuka\b", str(r.get("vendor")), re.I):
         return _step("deep", "Full specs", "human", "Mass is only in the maker's datasheet, behind a login on the "
                      "maker's site.", "owner")
@@ -222,7 +225,7 @@ def progress(lib, r, ledger, drafts=()):
     ds = step_datasheet(r, ledger)
     out += [ds, step_specs(lib, r)]
     out.append(deep_motor(r) if lib == "motors" else deep_actuator(r) if lib == "actuators" else
-               deep_fan(r, ds) if lib == "fans" else deep_extrusion(r, drafts) if lib == "extrusions" else deep_arm(r))
+               deep_fan(r, ds) if lib == "fans" else deep_extrusion(r, drafts) if lib == "extrusions" else deep_arm(r, lib))
     if out[3]["state"] == "done" and ds["state"] == "todo":   # the key item was read from the maker's sheet
         out[1] = _step("datasheet", "Datasheet", "part", "The maker's data sheet was read; it is not saved to the archive yet.", "agent")
     if lib in CAD:
