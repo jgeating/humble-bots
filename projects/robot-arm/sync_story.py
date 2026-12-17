@@ -10,12 +10,18 @@ Story tab). The owner released it for the public site on 2026-12-17. Run this fr
 Public rules applied here: the owner's own words are paraphrased, never quoted (QUOTES below; the run stops
 on a quote it has no paraphrase for), and the text is checked for private names before anything is written.
 """
-import json, re, shutil, sys
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-SRC = REPO.parent / 'geats' / 'projects' / 'robot-arm' / 'hub'
+GEATS = REPO.parent / 'geats'
+HUB = 'projects/robot-arm/hub/'  # read as pushed (origin/main), never from a working tree with unfinished edits
+
+
+def pushed(path):
+    subprocess.run(['git', '-C', str(GEATS), 'fetch', '-q', 'origin', 'main'], check=True)
+    return subprocess.run(['git', '-C', str(GEATS), 'show', f'origin/main:{HUB}{path}'], check=True, capture_output=True).stdout
 # the owner's quoted words in the story -> how the public page says them
 QUOTES = {
     'Josh called it "a terrible wart".': 'Josh found it ugly.',
@@ -36,7 +42,7 @@ def text(p):
 
 
 def main():
-    st = json.loads((SRC / 'story.json').read_text())
+    st = json.loads(pushed('story.json'))
     chapters = st['chapters']
     last = max(c['d'] for c in chapters)
     intro = text(st['intro']).replace(', oldest first', '').replace(' New steps are added at the bottom.', '')  # about the hub, not the arm
@@ -53,7 +59,7 @@ def main():
             out += [f"## {n}. {c['title']}", '', f"*{c['d']}*", '']
         if c.get('img'):
             name = Path(c['img']).name
-            shutil.copy2(SRC / c['img'], img / name)
+            (img / name).write_bytes(pushed(c['img']))
             cap = text(c.get('cap', ''))
             out += [f"![{cap}](./img/{name})", '', f"*{cap}*" if cap else '', '']
         out += [text(p) + '\n' for p in c.get('text', [])]
