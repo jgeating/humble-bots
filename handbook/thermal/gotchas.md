@@ -3,7 +3,7 @@ owner: thermals
 status: working
 last_reviewed: 2026-12-16
 sources:
-  - quiet-cooling skill, 2026-12-16
+  - quiet-cooling skill and OpenFOAM ladder, 2026-12-16
 ---
 
 # Thermal and airflow: gotchas
@@ -39,3 +39,21 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** the fan is louder than its datasheet.
 **Cause:** a fan choked behind a crowded inlet runs louder.
 **Workaround:** add 3-8 dB, never quote below about 12 dBA, keep half a fan diameter of clear inlet.
+
+## OpenFOAM's settings script runs your job early
+
+**Symptom:** every tool is "command not found" inside a container wrapper, or output appears twice.
+**Cause:** `source .../etc/bashrc` reads the caller's arguments as settings and runs any that name a file, so `wrapper bash job.sh` runs `job.sh` before the paths exist.
+**Workaround:** put the arguments aside first: `cmd=("$@"); set --; source .../etc/bashrc; exec "${cmd[@]}"`.
+
+## OpenFOAM ends normally after blowing up
+
+**Symptom:** exit code 0 and an absurd field.
+**Cause:** nothing in the solver checks that the answer is sane. Undamped `linear` convection on long cells is an easy way to trigger it.
+**Workaround:** the settling check in the [ladder](methods/cfd-openfoam-ladder.md), and `linearUpwind`.
+
+## "Upwind" settles, and is wrong
+
+**Symptom:** a difficult case suddenly converges with first-order `upwind`.
+**Cause:** it adds artificial viscosity. Friction in a curved passage came out 4 to 5 % high.
+**Workaround:** use it only to get a starting field, then switch to `linearUpwind`.

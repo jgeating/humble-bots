@@ -4,7 +4,7 @@ status: working
 last_reviewed: 2026-12-16
 sources:
   - owner feedback 2026-11-30 and 2026-12-16
-  - quiet-cooling skill and first CFD case, 2026-12-16
+  - quiet-cooling skill, first CFD case and OpenFOAM ladder, 2026-12-16
 ---
 
 # Thermal and airflow
@@ -19,14 +19,15 @@ Heat in machines and how to move it: lumped models, quiet forced-air cooling, fa
 4. **Area before air:** fins on the part that already touches the heat; in narrow laminar passages more area beats more speed.
 5. **Duct:** list every loss and leak path, pressure against flow as a curve, name the largest loss.
 6. **Fan last:** pick from the fan library at the duty, by noise ([`libraries/fans/`](../../libraries/fans/README.md)); soft mount below half the slowest fan speed; seal round the fan.
-7. **Check, then CFD, then ears:** critic recomputes; CFD on the workstation starts with the largest loss and a textbook case ([method](methods/cfd-first-case.md)); noise is settled by buying the fan and listening.
+7. **Check, then CFD, then ears:** critic recomputes; CFD on the workstation starts with the largest loss and a case with a known answer ([one passage](methods/cfd-first-case.md), [OpenFOAM ladder](methods/cfd-openfoam-ladder.md)), and climbs only when that passes; noise is settled by buying the fan and listening.
 8. **Transient conduction** has an exact benchmark ([B-003](../../benchmarks/briefs/B-003_transient_conduction_slab.md)); run it when a new solver is set up.
 
-The full step-by-step lives in the `quiet-cooling` skill.
+The full step-by-step is the [`quiet-cooling` skill](../../skills/quiet-cooling/SKILL.md). Fan, duct and soft-mount models with tests: [`knowledge/thermal/`](../../knowledge/thermal/).
 
 ## Methods
 
-- [CFD: first case from a textbook duct](methods/cfd-first-case.md)
+- [CFD: first case from a textbook duct](methods/cfd-first-case.md) (ngsolve, one laminar passage)
+- [CFD: the OpenFOAM practice ladder](methods/cfd-openfoam-ladder.md) (turbulence, jets, housings)
 
 ## Where this knowledge lives today
 

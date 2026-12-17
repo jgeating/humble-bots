@@ -4,13 +4,19 @@ status: working
 last_reviewed: 2026-12-16
 sources:
   - owner feedback 2026-11-30 and 2026-12-16
-  - quiet-cooling skill, 2026-12-16
+  - quiet-cooling skill and OpenFOAM ladder, 2026-12-16
 ---
 
 # Thermal and airflow: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-16 **Two diverged runs reported a normal finish** (pressure of 10^114, exit code 0) and the next step ran on the garbage → every unattended solve checks that its monitored answer is finite and has settled. ([method](methods/cfd-openfoam-ladder.md))
+- 2026-12-16 **The residual misled the other way too:** two runs never met the residual target while their pressure was steady to 12 digits → judge by the answer, not the residual.
+- 2026-12-16 **Wall functions read 19 % low on pressure at Re 10,000** (5 to 8 % at Re 200,000) → small-fan air is too slow for them; put cells down to the wall.
+- 2026-12-16 **CFD heat looked up to 18 % high until the reference was fixed:** Gnielinski's formula had been fed round-pipe friction for a flat channel → use the channel's own friction, and check the reference before blaming the solver.
+- 2026-12-16 **A 15 % disagreement was one side averaging over an exit tail the other left out** → compare over the same length first.
+- 2026-12-16 **A hold time was first given 40 % too long because only the housing was watched** → above rated torque the winding reaches its limit first; give winding and housing separate temperatures and stop at whichever comes first.
 - 2026-12-16 **Air wrapping round a motor in narrow curved passages cooled 1.35-1.7× better than the straight-duct formula** (Re 340-900) → the hand model is on the safe side there; use CFD only where it would change a choice. ([method](methods/cfd-first-case.md))
 - 2026-12-16 **Thermal results kept coming back to the owner as decisions** after he had already accepted the limits → track the agreed numbers, say how much they moved, no pass/fail questions unless he asks.
 - 2026-12-16 **Longer links raised holding heat 2.7×** (heat goes as torque squared) → ask how fixed the geometry is before sizing air; offer a gravity-compensating spring.
