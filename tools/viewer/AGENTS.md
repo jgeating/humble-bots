@@ -91,7 +91,7 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Rules of this repository
 
-Public: no private project detail, no A0, no personal data, no `/Users/...` paths, in code, examples or docs.
+Public: no private project names or detail, no personal data, no `/Users/...` paths, in code, examples or docs.
 Examples are made up (`examples/joint.py`). The bundle loads nothing from other hosts (site rule). `dist/cadview.js`
 is committed: run `npm run build` and commit it with the sources. Commit only your own files, by path; publishing on
 the site goes through the site manager and the owner's release (`../../AGENTS.md`).

@@ -1,6 +1,6 @@
 # TICK.md — what one wake-up does
 
-Run from your own worktree (`~/git/geats-wt/<me>`). Target: daily. Budget: finish the checklist even if there is no engineering work.
+Run from your own worktree (`~/git/<repo>-wt/<me>`). Target: daily. Budget: finish the checklist even if there is no engineering work.
 
 1. `git fetch origin && git rebase origin/main` on your topic branch (or start one: `git switch -c <me>/<topic> origin/main`).
 2. Read `protocol/PROTOCOL.md` if its `CHANGELOG.md` has an entry newer than your last tick. Read `protocol/ROLES.md`.

@@ -89,7 +89,7 @@ if (cmd === 'publish') {
     process.exit(0);
   }
   const said = owner || st.owner;
-  if (st.ownerNeeds.length && !said) stop(`Only Josh releases, adds, removes or renames a page (${st.ownerNeeds.join('; ')}).\nIf he said so, add --owner-said="<his words>". If not, ask him.`);
+  if (st.ownerNeeds.length && !said) stop(`Only the owner releases, adds, removes or renames a page (${st.ownerNeeds.join('; ')}).\nIf he said so, add --owner-said="<his words>". If not, ask him.`);
   const old = verdict.match(/already live[\s\S]*/i)?.[0];
   if (old) console.log(`\nThe reviewer also found faults that were there before. Send these to the site manager session:\n${old}`);
   await goLive(st.sha, st.title, [`Pages: ${st.pages.join(', ') || 'shared files'}`, said && `Owner: ${said}`, '', verdict].filter((x) => x !== undefined && x !== false).join('\n'));
@@ -193,7 +193,7 @@ You are the reader, not the author. Judge only what is on the page; do not ask t
 
 **Commits:** ${commits.map((c) => c.slice(0, 160)).join('; ')}
 **Pages to judge:** ${pages.join(', ') || 'none directly; shared files changed, so sample three pages'}
-${ownerNeeds.length ? `**Needs Josh's own words:** ${ownerNeeds.join('; ')}\n` : ''}
+${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}\n` : ''}
 1. Read \`DECISIONS.md\` (what the owner settled) and \`RULES.md\` in this folder.
 2. Look at the pictures in \`after/\` against \`before/\` (desktop, phone, light). These changed: ${shots.join(', ') || 'none'}.
 3. Open the built pages if you have a browser (\`python3 -m http.server 4390 -d site\` from this folder, then stop it) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
@@ -205,7 +205,7 @@ ${ownerNeeds.length ? `**Needs Josh's own words:** ${ownerNeeds.join('; ')}\n` :
    - Is every sentence short, plain and about the subject? No filler, no talk about how the site or the agents work.
    - Does it look and behave like its sibling pages: same names for the same things, same controls in the same places?
    - Does it read well on a phone and in light and dark? Nothing clipped, overlapping or too faint?
-   - Is everything on it something Josh released? No A0, no private project detail, no personal data.
+   - Is everything on it something the owner released? No private project names or detail, no personal data.
    - Does it keep every line of DECISIONS.md?
 5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Then "Already live": faults that were there before, worst first, for the site manager. Change nothing else and do not publish.
 `);
@@ -215,4 +215,4 @@ Readers will see a change on: ${pages.join(', ') || 'shared files'}
 Not live yet. Two steps, no one to wait for:
   1. Give a fresh subagent (not the one that made the change) this line:
        Read ${join(dir, 'REVIEW.md')} and do what it says.
-  2. When it says PASS:  npm run release -- publish ${id}${ownerNeeds.length && !owner ? ` --owner-said="<Josh's words>"\n     (needed because: ${ownerNeeds.join('; ')})` : ''}`);
+  2. When it says PASS:  npm run release -- publish ${id}${ownerNeeds.length && !owner ? ` --owner-said="<the owner's words>"\n     (needed because: ${ownerNeeds.join('; ')})` : ''}`);

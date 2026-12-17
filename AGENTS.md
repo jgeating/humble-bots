@@ -1,6 +1,6 @@
 # Humble Hustle: rules for agents
 
-Public repository. Everything here can be read by anyone: no private project detail, no A0, no personal data, no `/Users/...` paths.
+Public repository. Everything here can be read by anyone: no private project names or detail, no personal data, no `/Users/...` paths.
 
 - **Publishing to https://humblehustle.dev.** Pushing to `main` publishes nothing. Commit your change, then:
   `cd site && npm run release -- pick <your commit>`. Data goes live once the checks pass; a page change also needs a

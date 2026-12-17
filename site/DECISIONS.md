@@ -13,7 +13,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **A page opens on a view that is not overwhelmingly populated.** Motors and Actuators open on picks shown by photo, with every record one click away.
 - 2026-12-15 **Fans and Robot arms open on the chart;** their gallery is the second tab. Extrusions open on the gallery.
 - 2026-12-15 **Every page with a view has one small "Reset view" button** that puts it back to its default.
-- 2026-12-15 **Any agent can publish quickly, without waiting for the site manager.** Pushing to main publishes nothing; `npm run release` does: data goes live after the gate, page changes after a fresh reviewer passes them, and only Josh adds or releases a page.
+- 2026-12-15 **Any agent can publish quickly, without waiting for the site manager.** Pushing to main publishes nothing; `npm run release` does: data goes live after the gate, page changes after a fresh reviewer passes them, and only the owner adds or releases a page.
 - 2026-12-15 **The site is Humble Hustle at humblehustle.dev; the repository is humble-hustle.** The old name is used nowhere; the old domain forwards for a year.
 - 2026-12-15 **The site manager owns implementation.** Page agents supply data and say what views a page needs; they ping the site manager for anything else. Reason: consistency and reuse.
 - 2026-12-15 **A publishing gate checks every page before it goes live** (`qa/RULES.md`).
@@ -23,7 +23,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **Libraries has two groups:** Vendor lists (Manufacturing, Components) and Libraries.
 - 2026-12-16 **Components became "Components, Systems"** in the sidebar and on the page, at the owner's word; the address stays /libraries/components/.
 - 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
-- 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. A0 is not shown anywhere.
+- 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. Private projects are not shown anywhere.
 - 2026-12-15 **Only what the owner releases is public** (`nav.ts` `RELEASED`); the rest shows "Coming soon".
 - 2026-12-15 **Every page that takes more than a moment shows a loading indicator.**
 - 2026-12-15 **Extrusions lead with pictures:** a gallery, Family (one card per cross-section type) or All.
