@@ -59,7 +59,7 @@ archived/                   superseded documents, never deleted
 - **One Derive per part.** Every extra Derive brings the parameters in again.
 - **Bolt circles get their own sketches**, on the plane of the face they mount to. Their diameters name the layout's dimension, and a circular-pattern constraint places the holes.
 - **A published solid may serve as a cutting tool** when many parts share the same cut (a bolt pattern). That solid is never a final part.
-- **Screws are real parts**: their own documents in `Fasteners/`, modelled with the [`screw-modeling`](../agents/skills/screw-modeling/SKILL.md) skill.
+- **Screws are real parts**: their own documents in `Fasteners/`, modelled with the [`screw-modeling`](../skills/screw-modeling/SKILL.md) skill.
 
 **Robot scale** ([`fusion-skeleton/SPEC.md`](fusion-skeleton/SPEC.md) §3):
 - A top assembly holds a top skeleton and one assembly per link.

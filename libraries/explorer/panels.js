@@ -7,6 +7,9 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 const PK = { maker: "Maker page", maker_doc: "Maker datasheet", distributor: "Distributor page", doc: "Document" };
 const goBtn = (u, t) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : "";
 const shopRow = (x) => `<div class="shop"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.host)}</a><span>${x.usd ? "$" + fmt(x.usd) : ""}</span></div>`;
+// "conflict:speed_noload_rpm:60.0 vs 40.0 (drop name)" -> "No-load speed: sources disagree, 60.0 vs 40.0"
+const flagText = (f, F) => { const p = String(f).replace(/\s*\([^)]*_\d{6,8}[^)]*\)/g, "").split(":"), k = p[1] && F[p[1]] ? F[p[1]][0] : (p[1] || "").replace(/_/g, " ");
+  return /conflict|mismatch/.test(p[0]) && p[1] ? `${k}: sources disagree${p[2] ? ", " + p.slice(2).join(":").trim() : ""}` : p.map((x) => x.replace(/_/g, " ").trim()).join(": "); };
 const srcList = (r) => (r.sources || []).filter((s, i, a) => s.url && a.findIndex((x) => x.url === s.url) === i);
 function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11-26)
   const L = r.links || {}, m = L.maker_buy || [], d = L.distributors || [];
@@ -24,7 +27,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
   const rel = (r.lineage || []).filter((l) => l.confidence !== "ruled_out"), [evl, evc] = t.evidence(r);
   const all = Object.entries(F).filter(([k]) => k !== "n_fields").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
     .map(([l, v, u, e]) => `<dt>${l}</dt><dd${e ? ` class="est" title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}>${e ? "≈ " : ""}${fmt(v, 4)} ${u}</dd>`).join("");
-  el.innerHTML = `${detailBar(r)}<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>
+  el.innerHTML = `${detailBar(r)}${(window.photosHTML && photosHTML(r, "../actuators/")) || `<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>`}
    <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
    <div class="pills"><span class="pill"${r.class_basis ? ` title="${esc(r.class_basis)}"` : ""}><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
      <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
@@ -34,9 +37,9 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
-   ${buyHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   ${buyHTML(r)}${window.progressHTML ? progressHTML(r) : ""}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
-   ${flags.length ? `<details><summary>Flags <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(f)}</span>`).join("")}</div></details>` : ""}
+   ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
    ${isMotor(r) ? `<button class="go" id="dBuild" title="motor + gearbox → predicted actuator">Build an actuator with this motor</button>` : ""}`;
   bindDetailBar(r);
@@ -108,7 +111,7 @@ function sourcesHTML() {
   const order = { confirmed: 0, likely: 1, suspected: 2, unknown: 3, ruled_out: 4 }; L.sort((a, b) => (order[a.confidence] ?? 5) - (order[b.confidence] ?? 5));
   const mem = (id) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
   // who the records come from, and which brands sell the same machine. How the search was run stays in COVERAGE.md.
-  return `<div class="page"><div class="twocol"><div><h2>Makers and sellers</h2><p class="muted">Open a record to see each value with a link to the page it came from.</p>
+  return `<div class="page"><div class="twocol"><div><h2>Makers and sellers</h2><p class="muted">Open a record to see its datasheets and sources.</p>
   <table><thead><tr><th>Name</th><th class="n">Records</th></tr></thead><tbody>${Object.entries(vend).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => `<tr><td>${esc(v)}</td><td class="n">${n.toLocaleString("en-US")}</td></tr>`).join("")}</tbody></table></div>
   ${motors ? "" : `<div><h2>Clones and white labels</h2><table><tbody>${L.map((l) => `<tr><td><span class="pill ${CONF_CLS[l.confidence] || ""}">${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}</span>${l.made_in ? `<div class="muted" style="margin-top:3px">${esc(l.made_in)}</div>` : ""}</td><td>${(l.members || []).map(mem).join("")}</td></tr>`).join("")}</tbody></table></div>`}</div></div>`;
 }
@@ -120,7 +123,9 @@ function render(keep) {
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
-    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div>`;
+    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><button type="button" class="tbtog" id="tbtog" aria-controls="tablepane"></button><div class="card" id="tablepane"><table id="tbl"></table></div>`;
+    const tt = () => { const on = !!UI.tbl; c.classList.toggle("notbl", !on); $("tbtog").setAttribute("aria-expanded", on); $("tbtog").textContent = on ? "Hide table" : "Show table"; };
+    $("tbtog").onclick = () => { UI.tbl = !UI.tbl; saveUI(); tt(); draw(); }; tt();
     rail(); detail(keep ? S.sel : null); draw();
     return;
   }

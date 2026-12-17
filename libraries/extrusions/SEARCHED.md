@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-16 drops · 13 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+17 drops · 13 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -16,9 +16,9 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | vendor-list | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) | 2026-12-15 | 94 | 250 | 102 | no |
 | fill-envelope | searched | 1 | claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-15 | 3 | 2 | 0 | no |
 | fill-l0 | searched | 1 | claude-subagent (claude-opus-5-5), extrusions brief E1 | 2026-12-15 | 19 | 6 | 23 | no |
-| fixes | searched | 1 | claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-15 | 7 | 1 | 0 | yes |
 | aliexpress | searched | 2 | claude-subagent (claude-opus-5-5) | 2026-12-14 | 40 | 33 | 1 | no |
 | marketplaces | searched | 2 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-14 | 42 | 7 | 25 | no |
+| fixes | searched | 2 | claude (library agent), claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-16 | 8 | 2 | 0 | yes |
 | pneumatic-tube-cn | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 100 | 11 | 207 | no |
 | pneumatic-tube-eu | searched | 4 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 41 | 12 | 83 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
@@ -326,11 +326,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions brief E1 · claude_n_fill-l0_20261215**: 19 pages, 23 new records, saturated no. Worklist 21: filled 10 (Sinogar 4, Omar 1, Fangyuan 1 + Technomatic picture only x7, still L0). Not fillable: Sinogar DNC/CQ2B/SI (no table on their pages; the CQ2B page shows the 6430/6431 tables), XCPC x3 (own site gives bore lists only), Technomatic x7 (envelope not published; 'phi32X36' is bore x round OD), TradeKey (login-masked), East Ai (no geometry anywhere reachable).
   Queries (6): sinogar description pictures · xcpc own site · east ai own site · omar PNM90100 calibrated read · fangyuan ADVU d40 re-read · technomatic section picture
 
-### fixes (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions collector round 2 · claude_n_fixes_20261215b**: 7 pages, 0 new records, saturated yes. all checker findings listed in the brief addressed; INOMETA compact 50/63, Honest Prosper d63 and Yee Young wall doubts left for the library agent (no better source)
-  Queries (1): reviews/20261215b_spotcheck.md
-
 ### aliexpress (searched)
 
 - **2026-12-14 · claude-subagent (claude-opus-5-5) · claude_n_new-extruders_20261214**: 10 pages, 0 new records, saturated no. No bare closed barrel profile on any page; captcha (punish) began after ~10 queries, so stopped and recorded blocked.
@@ -344,6 +339,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (2): made-in-china search terms (17) · alibaba trade search (captcha)
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_marketplaces_20261213**: 12 pages, 22 new records, saturated no. Per-metre prices essentially absent: B2B listings price per kg/ton or per m with MOQ 1000 m and masked ranges; AliExpress/Amazon/eBay/IndiaMART yield only complete cylinders (eBay and Global Sources 403). Geometry came from Chalco and Wellste tables (7+4+9 records), quote-only.
   Queries (5): made-in-china DNC cylinder tube · alibaba cylinder tube per meter · indiamart aluminium cylinder tube · aliexpress cylinder barrel · per-metre DNC price
+
+### fixes (searched)
+
+- **2026-12-16 · claude (library agent) · claude_n_fixes_20261216**: 1 pages, 0 new records, saturated yes. names of the four filled Sinogar series rows
+  Queries (1): reviews/20261216_sinogar_series_rows.md
+- **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions collector round 2 · claude_n_fixes_20261215b**: 7 pages, 0 new records, saturated yes. all checker findings listed in the brief addressed; INOMETA compact 50/63, Honest Prosper d63 and Yee Young wall doubts left for the library agent (no better source)
+  Queries (1): reviews/20261215b_spotcheck.md
 
 ### pneumatic-tube-cn (searched)
 

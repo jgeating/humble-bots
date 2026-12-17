@@ -119,7 +119,7 @@ for (const path of pages) {
     if (frame) {
       const f = await frame.evaluate(() => {
         const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
-        const navs = [...document.querySelectorAll('nav, [role=tablist]')].filter(vis);
+        const navs = [...document.querySelectorAll('nav, [role=tablist]')].filter((e) => vis(e) && !(e.matches('[role=tablist]') && e.closest('aside'))); // tabs inside a side pane switch that pane, not the page
         const head = document.querySelector('header');
         return {
           // the page's name: [data-hb-title] if the page marks one (a content site with article headings), else its h1
@@ -154,6 +154,7 @@ for (const path of pages) {
         await pg.reload({ waitUntil: 'load' });
         const fr2 = await (await pg.$('iframe.embed')).contentFrame();
         await fr2.waitForFunction(() => document.readyState === 'complete' && !document.querySelector('.hb-loading'), null, { timeout: 15000 }).catch(() => {});
+        await fr2.waitForFunction(() => !/Loading/.test(document.body.innerText.slice(0, 600)), null, { timeout: 6000 }).catch(() => {}); // the picture must show the page, not its loading line
         const BG = () => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'none'; };
         const light = await fr2.evaluate(BG), siteLight = await pg.evaluate(BG);
         if (light === f.bg) flag(path, view.name, 'theme', 'does not follow the light/dark switch');
@@ -182,6 +183,14 @@ if (pages.includes('/workflows/ecad/')) {
   if (!(await same('#start')) || !(await pg.evaluate(() => document.querySelector('iframe.embed').contentWindow.location.pathname.startsWith('/embed/')))) flag(path, 'desktop', 'links', 'typing #start in the address bar does not open that part of the page');
   await Promise.all([pg.waitForEvent('framenavigated'), pg.frameLocator('iframe.embed').locator('.hb-reset').click()]);
   if (!(await same(''))) flag(path, 'desktop', 'reset', `after Reset view, address bar and frame show ${await hash()}`);
+  await pg.close();
+}
+// R-sidebar: folded to icons, it opens over the page on hover and folds again
+{
+  const pg = await browser.newPage({ viewport: { width: 1280, height: 800 } }), state = () => pg.evaluate(() => [Math.round(document.getElementById('sidebar').getBoundingClientRect().width), [...document.querySelectorAll('#sidebar .sec-link .label')].some((e) => e.offsetWidth > 0), Math.round(document.querySelector('main').getBoundingClientRect().left)]);
+  await pg.goto(origin + '/'); await pg.evaluate(() => localStorage.setItem('hb-rail', '1')); await pg.reload(); await pg.mouse.move(900, 400); await pg.waitForTimeout(400);
+  const shut = await state(); await pg.mouse.move(25, 100); await pg.waitForTimeout(600); const open = await state(); await pg.mouse.move(900, 400); await pg.waitForTimeout(600); const again = await state();
+  if (shut[1] || !open[1] || open[0] < 200 || open[2] !== shut[2] || again[0] !== shut[0]) flag('/', 'desktop', 'sidebar', `folded ${shut}, hovered ${open}, left ${again} (width, names shown, page edge)`);
   await pg.close();
 }
 await browser.close(); server.close();

@@ -70,7 +70,7 @@ def alloy_group(r):
         return "6061/6063 (either)"  # the source states the alloy for the whole range only
     a = str(r.get("alloy") or "")
     return "6061" if "6061" in a and "6063" not in a else "6063" if "6063" in a and "6061" not in a else \
-        "unstated" if not a else "other" if not re.search(r"6061|6063", a) else "6061/6063 (either)"
+        "not stated" if not a else "other" if not re.search(r"6061|6063", a) else "6061/6063 (either)"
 
 
 def compute(r):
@@ -158,6 +158,18 @@ def sourceability(r):
     return 1 if rt in ("rfq", "distributor") else 0
 
 
+def tidy(r):
+    """Reader wording only, no value changes: a series code that opens a name in capitals ("ace cylinder tube" ->
+    "ACE cylinder tube", "dnc_b" -> "DNC-B"), a capital first letter, and "unstated" put into words."""
+    n = r.get("name")
+    if n:
+        n = re.sub(r"^([a-z0-9]+(?:_[a-z0-9]+)*)(?= cylinder tube\b)", lambda m: m[1].upper().replace("_", "-"), n)
+        r["name"] = n[:1].upper() + n[1:]
+    if r.get("notes"):
+        t = re.sub(r"\ban unstated (\w+)", r"a \1 it does not state", r["notes"])
+        r["notes"] = re.sub(r"\bunstated\b", "not stated", t)
+
+
 def build(check=False):
     drops = rec.load_drops([os.path.join(HERE, "drops", a, "*.json") for a in ("claude", "gemini", "chatgpt")], REPO)  # other agents' drops are read, never edited
     rows, problems = pl.ingest(drops, clean, dup_key, merge_dup, fill_by_id=True)
@@ -167,6 +179,7 @@ def build(check=False):
     pl.unique_ids(rows)
     attach_recads(rows)
     for r in rows:
+        tidy(r)
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         r["alloy_group"] = alloy_group(r)
         r["flags"] += envelope_check(r)
@@ -183,7 +196,7 @@ def build(check=False):
     reg = pl.registry(rows, NUM_FIELDS, ("id", "supplier", "name", "part_number"),
                       "Already ingested; same supplier + dimensions merge. Fill 'missing' fields.")
     expl = [dict(r, svg_markup=open(os.path.join(HERE, r["calc"]["svg"])).read()) if r["calc"].get("svg") else r for r in rows]
-    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl, lib="extrusions")
+    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl, lib="extrusions", detail=("progress",))
     return pl.report(f"{len(rows)} profiles from {len(drops)} drops, {meta['n_suppliers']} suppliers; alloy {meta['by_alloy']}; "
                      f"route {meta['by_route']}; {meta['n_svg']} exact sections drawn; "
                      f"{sum(any(f.startswith(('implausible', 'check:', 'geometry:')) for f in r['flags']) for r in rows)} "

@@ -15,9 +15,18 @@ NOTE = ' Shop lists an added 4th/5th axis; price is for the base machine.'
 STRIP = re.compile(r'\s(w/|with\b|\+|PC ?\d|pallet).*$|[\s,-]+(full\s)?([45](th)?[- ]?ax(is)?|five[- ]?ax(is)?|4th)\b.*$', re.I)
 
 
+# here the suffix is the machine itself, not an option: a factory 5-axis, a lathe named by its bar feeder
+OWN = re.compile(r'M460V-5AX|bar feeder', re.I)
+
+
+def strip(model):
+    t = str(model or '')
+    return t if OWN.search(t) else STRIP.sub('', t)
+
+
 def key(m):
     """maker + model spelling for grouping; an option the shop wrote into the model (w/ 4th axis, 5-axis) is dropped."""
-    k = M.norm_model(STRIP.sub('', str(m.get('model') or '')))
+    k = M.norm_model(strip(m.get('model')))
     return (m['maker'], k) if m.get('maker') and len(k) >= 2 and m.get('kind') != 'accessory' else None
 
 
@@ -28,7 +37,7 @@ def harmonise(ms):
             groups[key(m)].append(m)
     changed = 0
     for (mk, _), g in groups.items():
-        own = M.kind_of(mk, STRIP.sub('', g[0]['model']), None, None, None, rule_only=True)   # the model name alone
+        own = M.kind_of(mk, strip(g[0]['model']), None, None, None, rule_only=True)   # the model name alone
         k = own or Counter(m['kind'] for m in g).most_common(1)[0][0]
         priced = [M.set_price(dict(m), k) for m in g]
         best = min(priced, key=lambda p: TIER[p['price_tier']])
@@ -128,7 +137,8 @@ def size_faults(ms):
     a bigger number must not be cheaper."""
     ser = defaultdict(dict)
     for m in ms:
-        if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker'):
+        if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker') \
+                or m.get('price_basis') == 'model estimate':      # the index's own figures, quoted as listed
             continue
         g = SERIES.fullmatch(re.sub(r'[^A-Z0-9 -]', '', STRIP.sub('', str(m['model'])).upper().replace('/', ' ')).strip())
         if not g:

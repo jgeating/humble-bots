@@ -28,6 +28,20 @@ Set up 2026-12-15 by the owner: "a library management agent where we can central
 - **Plots show everything.** Unchecked points are ringed red, never hidden. Checked = a second website agrees (T4), a reviewer listed it in a spot-check file's `checked` list, or the section's own kg/m check passed; and no open conflict, implausible or check flag.
 - Definitions live in one place: [`common/levels.py`](common/levels.py). The explorers and the dashboard both read them.
 
+**Progress and blockers (owner, 2026-12-16).** Every record carries `progress`, a chain of steps: listed → datasheet →
+key specs → the library's key item (Km for motors and actuators, fan curve, exact section, full arm specs) → CAD or DXF
+→ checked. Each step says what blocks it and whether an agent or the owner can unblock it
+([`common/progress.py`](common/progress.py)). Dig deeper record by record:
+- save the datasheets and CAD files already linked ([`common/tools/cache_files.py`](common/tools/cache_files.py), a
+  script, no model);
+- log each search that found nothing in `<lib>/data/files.json` with status `none`, so "searched, not published" shows
+  on the record ([`common/files.py`](common/files.py));
+- queue what a person can get (login, request for quote, browser) in [`LOGIN_QUEUE.md`](LOGIN_QUEUE.md) and log it as
+  `login` / `rfq` / `blocked`.
+
+Photos: [`common/tools/photos.py`](common/tools/photos.py) collects every full-size product picture a record's pages
+declare. Which model to use for which job: [`COSTS.md`](COSTS.md).
+
 ## 3. Stages (with the vendor master)
 
 1. **Broad vendor discovery.** The vendor master ([`vendors/`](vendors/), kept by its own session: build on it, never overwrite it) lists every company per part category, each tagged maker, reseller or marketplace.
@@ -105,6 +119,9 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 |---|---|
 | [`dashboard/`](dashboard/) | health page: levels, checked share, price, vendors, gaps, agent scorecard; built by `common/dashboard.py` |
 | [`common/levels.py`](common/levels.py) | L1, L2, price and checked, per library |
+| [`common/progress.py`](common/progress.py), [`common/files.py`](common/files.py) | per-record progress chain; ledger of fetched and searched-for files |
+| [`common/tools/cache_files.py`](common/tools/cache_files.py), [`common/tools/photos.py`](common/tools/photos.py) | save linked datasheets / CAD / DXF to the private archive; full-size product photos |
+| [`COSTS.md`](COSTS.md) | which model for which job; cheap profiles for Codex, Gemini, Claude |
 | [`common/`](common/) | shared pipeline, viewer, link and gap checks, new-library template |
 | [`common/prompts/`](common/prompts/) | sweep rules every brief shares |
 | `<lib>/COVERAGE.md`, `SEARCHED.md` | search spaces and stop rule; what has been searched |

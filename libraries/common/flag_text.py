@@ -15,7 +15,9 @@ FIELD = {"mass_kg": "mass", "reach_mm": "reach", "payload_kg": "payload", "repea
          "voltage_V": "voltage", "current_A": "current", "pq_curve": "airflow-pressure curve", "depth_mm": "depth",
          "mass_kg_m": "mass per metre", "corner_hole_pitch_mm": "corner hole pitch", "corner_hole_d_mm": "corner hole size",
          "alloy": "alloy", "outer_w_mm": "width", "outer_h_mm": "height", "bore_mm": "bore",
-         "wall_mm": "wall thickness", "T_peak_Nm": "peak torque", "T_rated_Nm": "rated torque"}
+         "wall_mm": "wall thickness", "T_peak_Nm": "peak torque", "T_rated_Nm": "rated torque",
+         "corner_holes": "number of corner holes", "lengths_mm": "stock lengths", "moq": "minimum order",
+         "ship_region": "shipping region", "price_usd_m": "price", "section_ear_end_shape": "shape of the lug ends"}
 INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
                       r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:|"
                       # how a drawing or table was read: provenance for collectors, not a doubt for readers
@@ -23,7 +25,7 @@ INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_ty
                       r"section_missing|outer_is_ear_envelope|from_table:|alloy_page_level|no_price|rfq_only|"
                       r"series_unknown|standard_not_stated|density_assumed|borderline:|pitch_column_|outer_w_h_read_as|"
                       r"corner_hole_is_slot|series_level_listing|section_image_is_photo|no_drawing:|outer_h_not_tabulated|"
-                      r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned|distributor$|series_code:)")
+                      r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned|distributor$|series_code:|parsed:|section_rebuilt)")
 
 
 def _f(s):
@@ -33,12 +35,106 @@ def _f(s):
     return " and ".join(parts) or "a value"
 
 
+def _fields_in(s):
+    """Field codes inside free text to words: 'outer_h_mm may be S' -> 'height may be S'."""
+    return re.sub(r"\b(" + "|".join(map(re.escape, sorted(FIELD, key=len, reverse=True))) + r")\b", lambda m: FIELD[m[1]], s)
+
+
 def _cap(s):
     s = s.strip()
     return (s[0].upper() + s[1:] + ("" if s.endswith(".") else ".")) if s else s
 
 
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
+    # spot-check findings with a known shape (before the general spot-check rules below)
+    (r"^spotcheck:\w+:outer_w_mm \((?:systematic: )?(?:outer read from column A|A column looks like end-cap)",
+     lambda m: "A spot check doubts the width: it was read from a column that matches the end caps, not the tube"),
+    (r"^spotcheck:\w+:outer_w_mm \((?:systematic: )?(?:drawing )?A25 (?:has|is not 4-fold)",
+     lambda m: "A spot check found the width wrong: the profile has slotted flats top and bottom only, so its width is the size over the lugs"),
+    (r"^spotcheck:\w+:outer_w_mm \(derived T\+E ([\d.]+); INOMETA .* publishes A ([\d.]+)\)",
+     lambda m: f"A spot check doubts the width: worked out as {m[1]} mm, but INOMETA prints {m[2]} mm for a tube with the same features"),
+    (r"^spotcheck:\w+:outer_h_mm \((?:systematic: )?(?:drawing \S+: )?(?:E is the body width, )?S (?:[\d.]+ )?is the height over the top slot lugs",
+     lambda m: "A spot check found the height should include the top slot lugs; the record gives the square body"),
+    (r"^spotcheck_note:drawing shows E = body width and S = height over the top slot lugs",
+     lambda m: "A spot check notes the height may need to include the top slot lugs; the record gives the square body"),
+    (r"^spotcheck:missed:outer_h_mm \(.*no (?:top )?lug",
+     lambda m: "A spot check found the page gives the height: the profile is square, with no top lug at this size"),
+    (r"^spotcheck:missed:section \(drawing dimensions \d+-R([\d.]+) root fillets; .*area ([\d.]+ %) low\)",
+     lambda m: f"A spot check found the section outline leaves out the drawing's {m[1]} mm root fillets (area {m[2]} low)"),
+    (r"^spotcheck:\w+:wall_mm \(systematic: printed thickness exceeds",
+     lambda m: "A spot check doubts the wall thickness: on every row the printed wall is thicker than outer and inner diameter allow"),
+    (r"^spotcheck:\w+:wall_mm \(page prints ([\d.]+), but \(OD ([\d.]+) - ID ([\d.]+)\)/2 = ([\d.]+)\)",
+     lambda m: f"A spot check doubts the wall thickness: the page prints {m[1]} mm, but outer diameter {m[2]} and bore {m[3]} leave {m[4]} mm"),
+    (r"^spotcheck:\w+:corner_holes \(.*2-d1 on one diagonal",
+     lambda m: "A spot check doubts the number of corner holes: the small-size sketch shows two holes on one diagonal"),
+    (r"^implausible:mass_kg_m:([\d.]+) kg/m needs (\d+) mm2, envelope minus bore leaves (\d+)",
+     lambda m: f"Mass per metre looks too high: {m[1]} kg/m needs a {m[2]} mm² section, more than the {m[3]} mm² the outer size leaves around the bore"),
+    (r"^spotcheck:\w+:alloy \(.*(?:page-wide|whole range).*not per size",
+     lambda m: "A spot check doubts the alloy: the page states 6063 or 6061 for the whole range, not per size"),
+    (r"^spotcheck:\w+:ship_region \(US company, production mainly India\)",
+     lambda m: "A spot check doubts the shipping region: the company is in the US, but production is mainly in India"),
+    (r"^spotcheck:doubtful:section\b", lambda m: "A spot check doubts the section outline: the maker's table does not fix the shape of the lug ends"),
+    (r"^spotcheck:missed:section \((.+)\)$", lambda m: f"A spot check found detail the section outline leaves out ({m[1]})"),
+    (r"^spotcheck:missed:([\w.]+)\s*\((?:systematic: )?(?:page: )?(.+)\)$",
+     lambda m: f"A spot check found the page gives a {_f(m[1])} the record leaves out ({m[2]})"),
+    (r"^spotcheck:doubtful:outer_w_mm \((?:systematic: )?(?:.*unlabelled )?S column; profile not square\)",
+     lambda m: "A spot check doubts the width: it was read from an unlabelled column, and the profile is not square"),
+    (r"^spotcheck:doubtful:outer_w_mm \(S column; P\d ([\d.]+) vs P\d ([\d.]+)\)",
+     lambda m: f"A spot check doubts the width: it was read from an unlabelled column, and two sellers' pages give {m[1]} and {m[2]}"),
+    (r"^spotcheck:doubtful:outer_w_mm \(S column; (.+)\)",
+     lambda m: f"A spot check doubts the width: it was read from an unlabelled column ({m[1]})"),
+    (r"^spotcheck:\w+:outer_w_mm \(published [\d.]+ kg/m = \d+ mm2 exceeds a solid",
+     lambda m: "A spot check doubts the size: the published mass per metre would not fit inside the outer size as read"),
+    (r"^spotcheck_note:(.+)$", lambda m: f"A spot check notes: {_fields_in(m[1])}"),
+    # closed-profile (extrusion) flags, in plain words
+    (r"^alloy_page_wide", lambda m: "The alloy is stated for the whole page, not this profile"),
+    (r"^price_size_unstated", lambda m: "The price is for the series; the listing doesn't say which size"),
+    (r"^price_sku_and_length_unknown", lambda m: "The listing doesn't say which size or length the price is for"),
+    (r"^price_per_kg_not_per_m", lambda m: "The price is per kilogram, not per metre"),
+    (r"^price_range_low_end:(.+)$", lambda m: f"The price is the low end of the listing's range ({m[1]})"),
+    (r"^price_range_(\S+?)_to_(\S+?)_unusable", lambda m: f"The listing's price range ({m[1]} to {m[2]}) is too wide to use"),
+    (r"^(?:gbp_prices|currency_gbp_on_page)", lambda m: "Prices on the page are in pounds sterling"),
+    (r"^outer_h_is_S", lambda m: "The height is measured over the top slot lugs; the square body is smaller"),
+    (r"^series_row_filled_as:d(\d+)", lambda m: f"The listing's table covers several sizes; this row shows one of them, bore {m[1]} mm"),
+    (r"^borderline_compact_profile_square_outer_assumed", lambda m: "A borderline compact profile; its outer shape is assumed square"),
+    (r"^corner_features_unconfirmed", lambda m: "The corner holes are not confirmed by a drawing"),
+    (r"^corner_hole_d_two_values:printed ([\d.]+)\(([\d.]+)\)", lambda m: f"The page prints two corner hole sizes, {m[1]} and {m[2]} mm"),
+    (r"^corner_hole_d_two_values:printed (.+)$", lambda m: f"The page prints two corner hole sizes, {m[1]}"),
+    (r"^corner_hole_is_channel", lambda m: "The corner holes are open screw channels, not round holes"),
+    (r"^custom_quote_terms", lambda m: "Custom profiles are priced by quote only"),
+    (r"^derived_check:", lambda m: "The size across the lugs is worked out from the table; the meaning of its letters is inferred, as there is no drawing"),
+    (r"^die_cost_not_stated", lambda m: "The die cost is not stated"),
+    (r"^dimension_meaning_unknown:(.+)$", lambda m: f"The listing gives the sizes {m[1]} without saying what they measure"),
+    (r"^drawing_letters_inconsistent", lambda m: "The drawing's letters do not match the table's numbers"),
+    (r"^drawing_letters_partly_ambiguous", lambda m: "Some letters on the drawing are ambiguous"),
+    (r"^drawing_table_mismatch:(\w+)", lambda m: f"The drawing and the table disagree on dimension {m[1]}"),
+    (r"^example_part_not_ours", lambda m: "The price is the maker's worked example for another part"),
+    (r"^generic_cost_article", lambda m: "The costs come from a general article, not a quote for this profile"),
+    (r"^generic_listing_text:grade_6000_series", lambda m: "The listing names only a 6000-series alloy, in generic text"),
+    (r"^geometry_masked_on_page", lambda m: "The page hides the dimensions"),
+    (r"^listing_is_double_rod_airtac_tube", lambda m: "The listing's pictures show a double-rod tube, not this barrel"),
+    (r"^lugs_on_axes_not_corners", lambda m: "The lugs sit on the sides, not the corners"),
+    (r"^no_geometry_published", lambda m: "No dimensions are published"),
+    (r"^not_in_published_ISO15552_check", lambda m: "The sizes were not checked against the ISO 15552 standard"),
+    (r"^outer_envelope_not_published", lambda m: "The outer size is not published"),
+    (r"^outer_w_unknown", lambda m: "The width is not published"),
+    (r"^pdf_asterisk_unexplained", lambda m: "The catalogue marks this part with an asterisk it does not explain"),
+    (r"^pitch_layout_unclear", lambda m: "It is unclear how the corner holes are spaced"),
+    (r"^purchase_route_unconfirmed:.*cards.*[Ii]nquiry", lambda m: "Card payment is unconfirmed: the marketplace takes cards, but the listing asks for an inquiry"),
+    (r"^purchase_route_unconfirmed(?::(.+))?", lambda m: "How to buy is unconfirmed" + (f" ({m[1]})" if m[1] else "")),
+    (r"^shape_unconfirmed:.*photo", lambda m: "The section shape is unconfirmed; the page shows only a photo of a finished cylinder"),
+    (r"^shape_unconfirmed(?::(.+))?", lambda m: "The section shape is unconfirmed" + (f" ({m[1]})" if m[1] else "")),
+    (r"^size_series_not_split:(.+)$", lambda m: f"One listing covers several sizes ({m[1]})"),
+    (r"^standard_inferred_from_page_text", lambda m: "The standard is inferred from the page text, not stated"),
+    (r"^store_name_not_shown", lambda m: "The store's name is not shown"),
+    (r"^typo_on_page:([\w.]+)", lambda m: f"The page has a typo in the {_f(m[1])}"),
+    (r"^unknown_column:(\w+)=(.+)$", lambda m: f"The table has a column {m[1]} ({m[2]}) whose meaning it does not give"),
+    (r"^from_drawing:([\w.]+) corroborated", lambda m: f"{_f(m[1])} measured from a drawing, and confirmed by a second reading of it"),
+    (r"^image:exact_size", lambda m: "The drawing is labelled for this exact size"),
+    (r"^doubtful:table_B_vs_drawing", lambda m: "The table's dimension B does not match the drawing"),
+    (r"^(?:doubt|doubtful|suspect):(" + "|".join(FIELD) + r") ([^(].+)$", lambda m: f"{_f(m[1])} is doubtful: {m[2]}"),
+    (r"^check:D=(\S+) equals bore, likely typo vs (\w+) row (\S+)",
+     lambda m: f"To check: the barrel diameter D = {m[1]} equals the bore, likely a typo (the {m[2]} row gives {m[3]})"),
     (r"^spotcheck:\w+:(?:image|picture|photo)", lambda m: "A spot check found the photo does not show this exact model"),
     (r"^spotcheck:differs:([\w.]+):(.+?) vs (.+?)(?: \((.+)\))?$",
      lambda m: f"A spot check found {_f(m[1])} {m[3]}{' at ' + m[4] if m[4] else ''}; the record says {m[2]}"),

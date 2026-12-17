@@ -5,11 +5,12 @@
 <title>Humble Hustle Robot Arm Library</title>
 <meta name="claude:search" content="An interactive explorer of 310 robot arms, from industrial and collaborative arms to research and hobby arms. Scatter charts plot reach against payload, payload per kilogram of arm, and price; hovering a point shows the arm's photo and clicking it pins its specs and the source of every value. A sortable table and a search-coverage tab sit beside the chart, like a product comparison database.">
 <link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="mobile.css">
 <div class="app">
 <header><h1>Robot Arm <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
-<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Filled dot: a page was read. Hollow dot: values from web-search summaries only (kick-off run, page fetches were blocked); treat as unverified.</p>
+<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Filled dot: values read from the source page. Hollow dot: values from search results only, not yet confirmed.</p>
 <details><summary>Why these plots</summary><p>Reach against payload shows where each class sits; payload-to-mass (kg carried per kg of arm) is the arm-efficiency number an actuator's torque density feeds; price per payload kg is the cost lens. Joint gear types and the actuators inside (linked to the actuator library) show what each class is built from.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
@@ -17,13 +18,14 @@
 "use strict";
 const D = (k) => (r) => r.derived && r.derived[k];
 const CAT = { industrial: "#3b7be0", cobot: "#14a596", research: "#8b5cf6", open_hobby: "#ea7f1c", humanoid: "#db3f86", mobile_manip: "#c08a0c", other: "#9aa4a0" };
+const CATN = { industrial: "Industrial", cobot: "Cobot", research: "Research", open_hobby: "Hobby and open source", humanoid: "Humanoid", mobile_manip: "Mobile manipulator", other: "Other" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const pic = (r) => TH && TH.by_id[r.id] ? `<img alt="" src="${TH.img[TH.by_id[r.id]]}" style="max-width:240px;max-height:160px;display:block;margin-bottom:4px">` : "";
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 window.CFG = {
   data: "arms.json", rows: "arms",
-  stamp: (m) => `${m.n_arms.toLocaleString("en-US")} arms · ${m.n_vendors} makers · ${m.n_search_summary} from search summaries · built ${m.built}`,
+  stamp: (m) => `${m.n_arms.toLocaleString("en-US")} arms · ${m.n_vendors} makers · built ${m.built}`,
   fields: {
     reach_mm: ["Reach", "mm", (r) => r.reach_mm], payload_kg: ["Payload", "kg", (r) => r.payload_kg], mass_kg: ["Arm mass", "kg", (r) => r.mass_kg],
     payload_to_mass: ["Payload / mass", "kg/kg", D("payload_to_mass")], reach_x_payload: ["Reach × payload", "kg·m", D("reach_x_payload_kgm")],
@@ -35,9 +37,17 @@ window.CFG = {
   },
   presets: [["Reach vs payload", "payload_kg", "reach_mm", true, true], ["Payload / mass", "reach_mm", "payload_to_mass", true, true],
             ["Payload vs mass", "mass_kg", "payload_kg", true, true], ["Price vs payload", "payload_kg", "price_usd", true, true]],
-  group: { label: "Category", get: (r) => r.category, colors: CAT },
+  group: { label: "Category", get: (r) => CATN[r.category] || "Other", colors: Object.fromEntries(Object.entries(CAT).map(([k, c]) => [CATN[k], c])) },
   colorBy: [{ label: "Evidence", get: (r) => r.derived.evidence === "search_summary" ? "search summary" : "page read", colors: { "page read": "#14a596", "search summary": "#ea7f1c" } },
             { label: "Country", get: (r) => r.country || "unknown" }],
+  gallery: { first: false, noun: "arms", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TH && TH.by_id[r.id] ? { html: `<img loading="lazy" decoding="async" src="${TH.img[TH.by_id[r.id]]}" alt="">` } : null,
+             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
+             lines: (r) => { const b = CFG.buy(r); return [`${n(r.payload_kg, "kg")} payload · ${n(r.reach_mm, "mm")} reach`, `${n(r.mass_kg, "kg")} arm · ${n(r.dof)} axes`, b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => { const z = [...new Set(g.map((x) => x.payload_kg).filter((v) => v != null))].sort((a, b) => a - b);
+                                return [`${g.length} models${z.length ? ` · ${z.length > 1 ? n(z[0]) + "–" + n(z[z.length - 1]) : n(z[0])} kg payload` : ""}`]; },
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.payload_kg || 0) - (b.payload_kg || 0) },
   noun: "arms",
   buy: (r) => { const L = r.links || {}, b = r.buy, pr = r.price_route, shop = (L.maker_buy || [])[0] || (L.distributors || [])[0];
     const route = b === "discontinued" ? "discontinued" : b === "cc_direct" ? "card" : b === "diy_bom" || pr === "kit_bom" ? "bom"
@@ -48,22 +58,23 @@ window.CFG = {
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,
   hollow: (r) => r.derived.evidence === "search_summary",
   legend: "Filled = page read · hollow = search summary only.",
-  tip: (r) => `${pic(r)}<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(r.category)} · ${n(r.dof)} DOF · reach ${n(r.reach_mm, "mm")} · payload ${n(r.payload_kg, "kg")} · mass ${n(r.mass_kg, "kg")}${r.derived.evidence === "search_summary" ? '<br><span class="warn">search summary only</span>' : ""}`,
+  tip: (r) => `${pic(r)}<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(CATN[r.category] || "Other")} · ${n(r.dof)} DOF · reach ${n(r.reach_mm, "mm")} · payload ${n(r.payload_kg, "kg")} · mass ${n(r.mass_kg, "kg")}${r.derived.evidence === "search_summary" ? '<br><span class="warn">search summary only</span>' : ""}`,
   detail: (r) => {
     const L = r.links || {}, srcs = r.sources || [], fs = r.field_src || {};
-    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a> <small>${E(srcs[i].kind)}</small>` : "?"}</td></tr>`).join("");
+    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a> <small>${E(srcs[i].kind)}</small>` : "?"}</td></tr>`).join("");
     const js = (r.joints || []).map((j) => `<tr><td>J${n(j.j)}</td><td>${n(j.range_deg, "°")}</td><td>${n(j.speed_dps, "°/s")}</td><td>${E(j.gear || "")}</td><td>${j.actuator_link ? `<b>${E(j.actuator_link.name)}</b>` : E(j.actuator || "")}</td></tr>`).join("");
-    return `${pic(r)}<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(r.category)} · ${E(r.country || "")} · ${E(r.open_source || "")} · tier ${E(r.tier)}</p>
+    return `${pic(r)}<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${[CATN[r.category], r.country, ({ open_sw: "open software", open_hw: "open hardware", open_hw_sw: "open hardware and software" })[r.open_source]].filter(Boolean).map(E).join(" · ")}</p>
       <table><tr><td>Payload / mass</td><td>${n(r.derived.payload_to_mass)} kg/kg</td></tr><tr><td>Reach × payload</td><td>${n(r.derived.reach_x_payload_kgm)} kg·m</td></tr>
       <tr><td>Price / payload</td><td>${n(r.derived.usd_per_payload_kg)} USD/kg</td></tr><tr><td>Controller</td><td>${E(r.controller || "–")}</td></tr><tr><td>Interfaces</td><td>${E((r.interfaces || []).join(", ") || "–")}</td></tr></table>
       ${js ? `<details open><summary>Joints</summary><table>${js}</table></details>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${L.product ? `<p><a href="${E(L.product)}" target="_blank">Product page</a></p>` : ""}
-      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["dof", "reach_mm", "payload_kg", "mass_kg", "repeatability_mm", "payload_to_mass", "price_usd", "usd_per_payload_kg"],
 };
 </script>
 <script src="scatter.js"></script>
+<script src="gallery.js"></script>
 <script src="mobile.js"></script>

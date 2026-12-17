@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from _root import COMMS, REL, ROOT  # noqa: E402  (the repo you run in)
 TOOLS = ROOT / "protocol" / "tools"
 
 
@@ -57,7 +57,7 @@ def start(agent: str) -> None:
 
 
 def end(agent: str, line: str, pmin: str | None, emin: str | None) -> Path:
-    folder = ROOT / "updates" / "ticks" / agent
+    folder = COMMS / "updates" / "ticks" / agent
     folder.mkdir(parents=True, exist_ok=True)
     p = folder / f"{dt.datetime.now(LOCAL).replace(tzinfo=None):%Y%m%d_%H%M}.md"
     branch = subprocess.run(["git", "branch", "--show-current"], cwd=ROOT, capture_output=True, text=True).stdout.strip()

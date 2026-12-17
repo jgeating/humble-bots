@@ -14,7 +14,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import privacy  # noqa: E402
 import audience
+import rank
+
+WORK_NOTE_SPACES = {"brand-resellers"}
 import reader_text
 
 HERE = Path(__file__).resolve().parent
@@ -407,7 +413,8 @@ def main():
             if g is None:
                 g = {"names": Counter(), "websites": Counter(), "countries": Counter(), "roles": set(),
                      "categories": set(), "maker_behind": set(), "lead": [], "sources": [], "notes": [],
-                     "spaces": set(), "drops": set(), "verified": [], "profiles": [], "key": k}
+                     "spaces": set(), "drops": set(), "verified": [], "profiles": [], "key": k,
+                     "brands": set(), "hints": [], "wnotes": []}
                 groups.append(g)
             g["names"][name] += 1
             if v.get("website"):
@@ -426,12 +433,16 @@ def main():
             if s:
                 s["drop"] = d["drop"]
                 g["sources"].append(s)
-            if v.get("notes"):
-                g["notes"].append(v["notes"])
+            if v.get("notes"):     # a sweep's notes on how it sourced a reseller are working notes, never shown
+                g["wnotes" if d.get("space") in WORK_NOTE_SPACES else "notes"].append(v["notes"])
             if v.get("verified"):
                 g["verified"].append((d.get("date") or "", d["drop"], v))
             if isinstance(v.get("profile"), dict):
                 g["profiles"].append((d.get("date") or "", d["drop"], v))
+            if isinstance(v.get("brands"), list):     # brands a reseller carries, from any drop (brand partner pages)
+                g["brands"].update(b.strip() for b in v["brands"] if isinstance(b, str) and b.strip())
+            if v.get("audience"):
+                g["hints"].append((d.get("date") or "", d["drop"], v))
             g["spaces"].add(d.get("space") or "?")
             g["drops"].add(d["drop"])
             by_key.setdefault(k, g)
@@ -497,7 +508,7 @@ def main():
             "first_found": min((s.get("accessed") or "9999") for s in g["sources"]) if g["sources"] else None,
             "flags": flags, "notes": " | ".join(dict.fromkeys(g["notes"])) or None,
             "owner": None,
-            "_profiles": g["profiles"],
+            "_profiles": g["profiles"], "_brands": g["brands"], "_hints": g["hints"], "_wnotes": g["wnotes"],
         }
         if rec["first_found"] == "9999":
             rec["first_found"] = None
@@ -509,6 +520,9 @@ def main():
             r["maker_behind_ids"] = [keymap.get(name_key(m)) for m in r["maker_behind"]]
     for r in out:
         apply_profile(r)
+        extra = r.pop("_brands")
+        if extra:
+            r["brands"] = sorted(set(r["brands"] or []) | extra, key=lambda b: (b.lower(), b))
     subtypes(out)
     lib_counts(out)
     library_sweeps(out)
@@ -526,18 +540,23 @@ def main():
                 r["flags"].append("owner:reseller_not_maker")
         classify(r, verdict or {})
         audience.classify(r, known, pages, verdict or {})
+        rank.hint_audience(r, r.pop("_hints"))   # a drop's audience call fills only an empty one
     rel = json.loads((HERE / "relevance.json").read_text())
     for r in out:
         r["score"], r["why"], r["hidden"], r["cat_score"] = relevance(r, rel)
         r["shop_score"], r["shop_why"] = shop_score(r, rel)
         audience.adjust(r, rel)            # owner 2026-12-16: research-grade first (SCORING.md)
         r["research_score"], r["research_why"] = audience.research_score(r, rel)
+    rank.apply(out, rel, verdicts)         # owner 2026-12-16: one relevance order, familiar names first (RANKING.md)
     unknown = sorted(set(verdicts) - {r["id"] for r in out})
     problems += [f"owner_review.json: no vendor with id {u}" for u in unknown]
 
     reg_path.write_text(json.dumps(reg, indent=0, sort_keys=True) + "\n")
     for r in out:
-        reader_text.split(r)               # collectors' working notes out of what readers see
+        wn = r.pop("_wnotes", None)
+        reader_text.split(r)
+        if wn:
+            r["work_notes"] = (r.get("work_notes") or []) + wn               # collectors' working notes out of what readers see
     out.sort(key=lambda r: r["name"].lower())
     today = datetime.date.today().isoformat()
     by_role = Counter(r for v in out for r in v["roles"] or ["(unknown)"])
@@ -554,6 +573,7 @@ def main():
             "by_country": dict(Counter(v["country"] or "?" for v in out).most_common()),
             "leads": sum(v["lead"] for v in out), "problems": problems,
             "audiences": dict(Counter(v["audience"] or "none" for v in out).most_common())}
+    privacy.check(out, "vendors")   # no email or named person (public repo)
     (HERE / "data").mkdir(exist_ok=True)
     (HERE / "data" / "vendors.json").write_text(json.dumps({"meta": meta, "categories": CATS, "vendors": out},
                                                            indent=1, ensure_ascii=False) + "\n")

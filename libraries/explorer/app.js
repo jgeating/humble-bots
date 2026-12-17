@@ -103,7 +103,7 @@ function rowsNow(skip) {
 const PAL = ["--c-qdd", "--c-cyc", "--c-sw", "--c-high", "--c-dd", "--bad", "--good", "--warn", "--accent"], palMap = {};
 function pal(k) { k = k || "?"; if (!(k in palMap)) palMap[k] = PAL[Object.keys(palMap).length % PAL.length]; return cssv(palMap[k]); }
 function catOf(r) { // [legend label, colour], same categories on both tabs where they exist
-  const t = TAB[tabOf(r)], d = r.derived, v = V[S.tab], c = v.color === "tq" && picking() ? "type" : v.color; // few TQ motors among the picks
+  const c = V[S.tab].color, t = TAB[tabOf(r)], d = r.derived;
   if (c === "type") { const k = t.type.key(r); return [t.type.txt(k), cssv(t.type.col(k))]; }
   if (c === "tq") return TQ_COL(r);
   if (c === "src") return [BUY[d.sourceability], cssv(["--none", "--bad", "--warn", "--good"][d.sourceability])];
@@ -120,9 +120,8 @@ function legendHTML(rs) {
   const v = V[S.tab];
   let h = "";
   if (v.color.startsWith("n:")) h = csLegendHTML(S.cs, rs.length - S.cs.n, fmt, esc);
-  else { const items = new Map(); rs.forEach((r) => { const [k, col] = catOf(r); items.set(k, col); });
-    const ty = TAB[S.tab].type, ord = ty.all.map((k) => ty.txt(k)), c = v.color === "tq" && picking() ? "type" : v.color; // legend follows the filter list
-    h = [...items].sort((a, b) => c === "type" ? (ord.indexOf(a[0]) + 1 || 99) - (ord.indexOf(b[0]) + 1 || 99) : 0).slice(0, 10).map(([k, col]) => `<span><i style="background:${col}"></i>${esc(k)}</span>`).join(""); }
+  else { const items = new Map(); rs.forEach((r) => { const [k, col] = catOf(r); items.set(k, col); }); const ord = v.color === "type" ? T().type.all.map((k) => T().type.txt(k)) : []; // same order as the filter list
+    h = [...items].sort((a, b) => ord.indexOf(a[0]) - ord.indexOf(b[0])).slice(0, 10).map(([k, col]) => `<span><i style="background:${col}"></i>${esc(k)}</span>`).join(""); }
   if (picking()) return h;
   if (S.tab === "motors" && v.reflect) h += `<span title="actuator ÷ gear ratio"><i style="border:1.5px solid var(--ink);background:none"></i>÷ N</span>`;
   h += `<span class="buyl" title="fill strength = how easy to buy">${[3, 2, 1, 0].map((s) => `<i style="background:var(--ink);opacity:${BUY_OP[s]}" title="${BUY_TIP[s]}"></i>`).join("")}buy: card → none</span>`;
@@ -138,12 +137,18 @@ function legendHTML(rs) {
 const PICKS = 36;
 const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
-function pickPts(pts, sx, sy, H) { // pts not estimated, hollow or reference; kept apart on screen so no two overlap
-  const photos = pts.filter((p) => imgOf(p.r)).length >= PICKS, dx = photos ? 62 : 118, dy = photos ? 68 : 30, by = {}, out = [];
+const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
+// a name is drawn under its photo: half its width, and the box photo + name takes
+const nameW = (p) => shortName(p.r.vendor).length * 2.9 + 3;
+const clash = (a, b, R) => { const A = nameW(a), B = nameW(b), hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
+  return hit(a.X - b.X, a.Y - b.Y, 2 * R + 4, 2 * R + 4) || hit(a.X - b.X, a.Y - b.Y, A + B, 13) || hit(a.X - b.X, a.Y + R + 8 - b.Y, A + R, R + 7) || hit(a.X - b.X, b.Y + R + 8 - a.Y, B + R, R + 7); };
+function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
+  if (keep) pts = pts.filter((p) => keep.has(p.r) || p.r === S.sel); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
+  const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
   const score = (p) => (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
   const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 99 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
-  for (const lim of [1, 2, 3]) for (const [p, , X, Y] of c) { // one per maker first, then a second and a third
-    if (out.length >= PICKS || Y < 58 || X < 78 || Y > H - 76 || (by[p.r.vendor] || 0) >= lim || out.some((o) => Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy)) continue;
+  for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
+    if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || X - nameW(p) < 54 || X + nameW(p) > W - 6 || out.some((o) => (photos ? clash(o, { ...p, X, Y }, R) : Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy))) continue;
     by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
   }
   return out;
@@ -179,26 +184,28 @@ function draw() {
   const ref = S.tab === "motors" ? S.meta.reference_motor : S.meta.reference;
   if (!pk && v.refd && ref) { const z = { ...ref, derived: {} }, x = F[xk][2](z), y = F[yk][2](z); if (x > 0 && y > 0) pts.push({ r: ref, x, y, ref: 1 }); }
   if (S.ghost && S.tab === "actuators") { const g = S.ghost, x = AF[xk][2](g), y = AF[yk][2](g); if (x > 0 && y > 0) pts.push({ r: g, x, y, ref: 2 }); }
-  const L = 52, R = 12, Tp = 10, B = 36, pw = W - L - R, ph = H - Tp - B;
+  // the legend gets its own room: above the plot, or below it on a phone
+  S.pts = pts; $("legend").innerHTML = legendHTML(rs);
+  const lg = $("legend").getBoundingClientRect(), top = lg.top < box.top + box.height / 2, over = getComputedStyle($("legend")).position === "absolute" && lg.height > 0;
+  const L = 52, R = 12, Tp = over && top ? Math.max(40, lg.bottom - box.top) : 40, B = 36 + (over && !top ? lg.height + 6 : 0), pw = W - L - R, ph = H - Tp - B;
   const ext = (k, log) => { const a = pts.map((p) => p[k]); if (!a.length) return [1, 10]; let lo = Math.min(...a), hi = Math.max(...a); if (log) { lo /= 1.25; hi *= 1.25; } else { const pad = (hi - lo) * 0.06 || 1; lo = Math.max(0, lo - pad); hi += pad; } return [lo, hi]; };
   const [x0, x1] = ext("x", lx), [y0, y1] = ext("y", ly);
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
-  if (pk) { // chosen once per chart, so opening a record (which narrows the chart) does not reshuffle them
+  if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
     const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join(), had = S.picks && S.picks.k === k && S.picks.ids;
-    if (!had) pts = pickPts(pts, sx, sy, H);
-    else pts = pts.filter((p) => had.has(p.r) || (S.sel && p.r === S.sel));
-    S.picks = { k, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
+    const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
+    pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
   ticks(y0, y1, ly).forEach((t) => { const Y = sy(t), ok = last - Y > 14; if (ok) last = Y; g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y}" y2="${Y}"/>${ok ? `<text x="${L - 7}" y="${Y + 3.5}" text-anchor="end">${fmt(t)}</text>` : ""}`; });
-  g += `<text class="axl" x="${L + pw / 2}" y="${H - 4}" text-anchor="middle">${F[xk][0]} · ${F[xk][1]}</text>`;
+  g += `<text class="axl" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]} · ${F[xk][1]}</text>`;
   g += `<text class="axl" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]} · ${F[yk][1]}</text>`;
   pts.forEach((p, i) => {
     const X = sx(p.x), Y = sy(p.y), sel = S.sel && p.r.id === S.sel.id;
-    if (pk) { const im = imgOf(p.r), w = 26, mk = esc(shortName(p.r.vendor));
-      g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - 20}" y="${Y - 20}" width="40" height="40" clip-path="circle(20px at 20px 20px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
+    if (pk) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(shortName(p.r.vendor));
+      g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - z}" y="${Y - z}" width="${2 * z}" height="${2 * z}" clip-path="circle(${z}px at ${z}px ${z}px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
         : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(shortName(p.r.vendor))}</text>`; return; }
     if (p.ref) g += `<rect class="pt" data-i="${i}" x="${X - 7}" y="${Y - 7}" width="14" height="14" rx="2" transform="rotate(45 ${X} ${Y})" fill="${cssv("--panel")}" stroke="${p.ref === 1 ? cssv("--c-ref") : cssv("--accent")}" stroke-width="2.2"${p.ref === 2 ? ' stroke-dasharray="3 2"' : ""}/>`;
     else if (p.hollow) g += `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="4" fill="none" stroke="${p.c}" stroke-width="1.2" opacity=".55"/>`;
@@ -245,7 +252,7 @@ const isNumCol = (k) => !!FT()[k];
 function cellHTML(r, k) {
   const ty = T().type;
   if (k === "img") return `<td class="th">${thumb(r)}</td>`;
-  if (k === "name") return `<td><small>${esc(r.vendor)}</small>${esc(r.name)}</td>`;
+  if (k === "name") { const w = r.vendor.split(" ")[0] + " "; return `<td class="nm"><small>${esc(r.vendor)}</small>${esc(r.name.startsWith(w) ? r.name.slice(w.length) : r.name)}</td>`; }
   if (k === "type") { const c = ty.key(r); return `<td><span class="dot" style="background:var(${ty.col(c)})"></span> ${esc(ty.txt(c))}</td>`; }
   if (k === "hol") { const x = holOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.hollow ? (r.derived.bore_any_mm ? "Ø" + fmt(r.derived.bore_any_mm) : "✓") : r.derived.hollow === false ? "—" : "?"}</span></td>`; }
   if (k === "enc") { const x = encOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.enc2 ? "✓" : r.derived.enc2 === false ? "—" : "?"}</span></td>`; }
@@ -276,7 +283,10 @@ function table(rs) {
     if (th) { const k = th.dataset.k; if (k === "img") return; S.sort = S.sort && S.sort[0] === k ? [k, -S.sort[1]] : [k, isNumCol(k) ? -1 : 1]; table(rs); return; }
     if (tr && tr.dataset.id) select(T().data().find((r) => r.id === tr.dataset.id)); };
   pane.onscroll = moreRows; moreRows();
+  fitTable(tb, pane, { drop: TDROP.map((k) => cols.indexOf(k)).filter((i) => i >= 0), keep: (i) => S.sort && S.sort[0] === cols[i] });
 }
+// least useful first when the pane is too narrow for all of them
+const TDROP = ["n_fields", "made", "hol", "enc", "drv", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
 const rowsHTML = (a, b) => S.tbl.data.slice(a, b).map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${S.tbl.cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("");
 function moreRows() { // append the next chunk while the last rendered row is within a screen of the bottom
   const pane = $("tablepane"), t = S.tbl; if (!t || !pane) return;

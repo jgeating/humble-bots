@@ -10,11 +10,16 @@ splits on it.
 """
 import re
 
-WORK = re.compile(r"fetch|snippet|not opened|blocked|\b40[34]\b|\b429\b|rate.limit|robots\.txt|search summary|"
+WORK = re.compile(r"fetch|snippet|not opened|blocked|\b40[346]\b(?=\s*(?:[;,)|]|$|on |to ))|\b429\b|rate.limit|robots\.txt|search summary|"
                   r"not (?:verified|read|readable|seen)|cloudflare|captcha|page not read|could not (?:be )?(?:read|open)|"
-                  r"country guess|no own site found|per search|found in search|unconfirmed|scratch|\bdrop\b", re.I)
+                  r"country guess|no own site found|per search|found in search|unconfirmed|scratch|\bdrop\b(?!-|\s+ship)|unreachable|"
+                  r"\b(?:TLS|cert|certificate) error|^\s*timeout\W*$|^\s*unsourced\W*$|returned 4\d\d|"
+                  r"(?:rendered|returned) empty|^\s*not (?:in results|searched)|^\s*country from|"
+                  r"^\s*claims manufacturer|^\s*search:|so not out|\binferred\b|listed on the brand's own partner page|only (?:the )?title|readable|country not stated|own website not found|^\s*lead\W*$|from '[^']+' listing|^\s*weak\W*$|brand list (?:from|taken)|from (?:the )?brand's partner page|"
+                  r"search-index|brand filters? only|not checked on (?:its|their) own site", re.I)
+BRACKET = re.compile(r"\s*\([^()]*\)")
 ABBR = r"(?<!\bInc)(?<!\bCo)(?<!\bLtd)(?<!\bCorp)(?<!\bSt)(?<!\bNo)(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\bapprox)"
-END = re.compile(ABBR + r"\.(?=\s+[A-Z(\"'])|;(?=\s)|\s\|\s")   # a sentence ends at ". X", a clause at "; ", a note at " | "
+END = re.compile(ABBR + r"\.(?=\s+[A-Z(\"'])|;(?=\s)")   # a sentence ends at ". X", a clause at "; "; notes are split at " | " first
 
 
 def _pieces(text):
@@ -30,12 +35,25 @@ def _pieces(text):
 def _clean(text, sink):
     if not isinstance(text, str) or not WORK.search(text):
         return text                       # nothing to remove: untouched
-    keep, cut = [], []
-    for a, b in _pieces(text):
-        (cut if WORK.search(text[a:b]) else keep).append(text[a:b])
-    sink += [c.strip(" |;.") for c in cut]
-    out = "".join(keep).strip()
-    out = re.sub(r"(\s\|\s*|[;,]\s*)$", "", out).strip()   # no dangling separator where the last piece went
+    notes = []
+    for note in text.split(" | "):
+        keep = []
+        for a, b in _pieces(note):
+            piece = note[a:b]
+            if WORK.search(piece):         # cut only the bracket when that is where the remark is, else the piece
+                less = BRACKET.sub(lambda m: "" if WORK.search(m[0]) else m[0], piece)
+                if WORK.search(less) or not re.search(r"\w", less):
+                    sink.append(piece.strip(" |;."))
+                    continue
+                sink += [m.strip() for m in BRACKET.findall(piece) if WORK.search(m)]
+                piece = less
+            keep.append(piece)
+        out = "".join(keep).strip()
+        if len(keep) and out != note.strip():
+            out = re.sub(r"[;,]\s*$", "", out).strip()   # no dangling separator where the last piece went
+        if out:
+            notes.append(out)
+    out = " | ".join(notes)
     return out or None
 
 

@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+from _root import COMMS, REL, ROOT  # noqa: E402  (the repo you run in)
 CAP = 500
 
 TEMPLATE = """# Digest {stamp} — DRAFT by {author}
@@ -41,7 +41,7 @@ process / engineering minutes this period, per agent: claude ? / ?, gemini ? / ?
 
 def new(author: str) -> Path:
     now = dt.datetime.now(LOCAL).replace(tzinfo=None)
-    p = ROOT / "updates" / f"{now:%Y%m%d_%H%M}_digest.md"
+    p = COMMS / "updates" / f"{now:%Y%m%d_%H%M}_digest.md"
     p.write_text(TEMPLATE.format(stamp=f"{now:%Y-%m-%d %H:%M}", author=author, final=f"{now + dt.timedelta(hours=48):%Y-%m-%d %H:%M}", cap=CAP))
     print("wrote", p.relative_to(ROOT))
     return p

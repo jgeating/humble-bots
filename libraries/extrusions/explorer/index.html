@@ -12,67 +12,71 @@
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
 <p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
-<details open><summary>Exact sections only</summary><p>A section is drawn, and its area, mass and stiffness computed, only from the maker's CAD file or fully dimensioned drawing. Other profiles show their published dimensions only.</p></details></div></main>
+<details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Most sections come from the maker's CAD file or fully dimensioned drawing. A few are re-drawn from a drawing that leaves some sizes out: they are marked "re-drawn" and their figures are approximate. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
 "use strict";
 const C = (k) => (r) => r.calc && r.calc[k];
-const AL = { "6061": "#3b7be0", "6063": "#14a596", "6061/6063 (either)": "#8b5cf6", other: "#ea7f1c", unstated: "#9aa4a0" };
+const AL = { "6061": "#3b7be0", "6063": "#14a596", "6061/6063 (either)": "#8b5cf6", other: "#ea7f1c", "not stated": "#9aa4a0" };
 const ROUTE = { credit_card: "circle", both: "diamond", distributor: "triangle", rfq: "square" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
-const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${r.svg_markup}</div>` :
+const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${ownIds(r.svg_markup)}</div>` :
   ph(r) ? `<img alt="" src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
-  `<p class="warn">Not drawn: ${E((r.calc && r.calc.geometry) || "no exact section on file")}${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
+  `<p class="warn">No drawing yet${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
+const words = (t) => ({ cylinder_barrel: "cylinder barrel", rfq: "quote only", credit_card: "card checkout" })[t] || (/^https?:/.test(t || "") ? t : String(t ?? "").replace(/_/g, " "));
+// every drawing on the page needs its own pattern ids, or a hidden copy takes the hatching away
+let _ids = 0; const ownIds = (svg) => { const k = `-${++_ids}`; return svg.replace(/(id="|url\(#)([\w-]+)/g, `$1$2${k}`); };
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
-  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} exact sections drawn · built ${m.built}`,
+  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
   fields: {
-    mass: ["Mass per metre (exact section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
-    area: ["Area (exact section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (exact section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (exact section)", "mm³", C("Wx_mm3_calc")],
-    EI: ["Bending stiffness EI (exact section)", "N·m²", C("EI_x_Nm2")], EI_kg: ["EI per kg/m (exact section)", "N·m² per kg/m", C("EI_per_kg_m")],
+    mass: ["Mass per metre (from section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
+    area: ["Area (from section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (from section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (from section)", "mm³", C("Wx_mm3_calc")],
+    EI: ["Bending stiffness EI (from section)", "N·m²", C("EI_x_Nm2")], EI_kg: ["EI per kg/m (from section)", "N·m² per kg/m", C("EI_per_kg_m")],
     outer: ["Outer width", "mm", (r) => r.outer_w_mm], bore: ["Bore", "mm", (r) => r.bore_mm], hole: ["Corner hole Ø", "mm", (r) => r.corner_hole_d_mm],
     pitch: ["Corner hole pitch", "mm", (r) => r.corner_hole_pitch_mm], wall: ["Wall (published)", "mm", (r) => r.wall_mm],
     price: ["Price", "USD/m", (r) => r.price_usd_m], moq: ["Minimum order", "", (r) => r.moq],
   },
   presets: [["Bore vs size", "outer", "bore", false, false], ["Corner hole vs size", "outer", "hole", false, false],
-            ["Price vs size", "outer", "price", false, false], ["Mass vs stiffness (exact only)", "EI", "mass", true, true],
-            ["Mass vs size (exact only)", "outer", "mass", false, false]],
+            ["Price vs size", "outer", "price", false, false], ["Mass vs stiffness (drawn sections)", "EI", "mass", true, true],
+            ["Mass vs size (drawn sections)", "outer", "mass", false, false]],
   group: { label: "Alloy", get: (r) => r.alloy_group, colors: AL },
   colorBy: [{ label: "Supplier", get: (r) => r.supplier.split(" ")[0] }, { label: "Standard", get: (r) => (r.standard || "none stated").replace(/ \(.*\)/, "") }],
   gallery: { noun: "profiles", famNoun: "cross-section types", wait: () => TH, none: "No exact drawing or supplier picture yet",
-             pic: (r) => r.svg_markup ? { html: r.svg_markup, k: "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
+             pic: (r) => r.svg_markup ? { html: ownIds(r.svg_markup), k: r.calc && r.calc.pic_label ? "" : "exact section, to scale" } : ph(r) ? { html: `<img loading="lazy" decoding="async" src="${ph(r).src}" alt="">`, k: ph(r).label } : null,
              rank: (r) => (r.outer_w_mm == null ? 3 : r.svg_markup ? 0 : ph(r) ? 1 : 2), // no dimensions: last
              title: (r) => { const s = r.supplier.split(" ")[0], p = r.part_number || r.name; return E(p.startsWith(s) ? p : `${s} ${p}`); },
              lines: (r) => [`${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}`,
                             `${r.price_usd_m ? "$" + n(r.price_usd_m) + "/m" : "no price"} · ${E(CFG.buy(r).route)}`],
-             famLines: (g) => { const z = [...new Set(g.filter((x) => x.outer_w_mm != null).map((x) => n(x.outer_w_mm)))]; return [`${g.length} profiles: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
+             famLines: (g) => { const z = [...new Set(g.filter((x) => x.outer_w_mm != null).sort((a, b) => a.outer_w_mm - b.outer_w_mm).map((x) => n(x.outer_w_mm)))]; return [`${g.length} profiles: ${z.slice(0, 8).join(", ")}${z.length > 8 ? "…" : ""} mm`]; },
              search: (r) => `${r.supplier} ${r.part_number || ""} ${r.name || ""} ${CFG.family(r)}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.outer_w_mm || 0) - (b.outer_w_mm || 0) },
+  maker: (r) => ({ "Chalco Aluminum": "Chalco", "HTS Aluminium": "HTS Alu" })[r.supplier] || r.supplier.replace(/ \(name not.*/, ""),
   noun: "profiles",
   buy: (r) => ({ price: r.price_usd_m, unit: "/m", url: ((r.sources || [])[0] || {}).url,
     route: ({ credit_card: "card", both: "card", distributor: "distributor", rfq: "quote" })[r.purchase_route] || "none",
     note: [r.moq ? `MOQ ${n(r.moq)} ${r.moq_unit || ""}` : "", r.ship_region ? "ships " + [].concat(r.ship_region).join(", ") : ""].filter(Boolean).join(" · ") }),
-  card: (r) => `${r.svg_markup || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
+  card: (r) => `${(r.svg_markup && ownIds(r.svg_markup)) || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
   family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
   shape: (r) => ROUTE[r.purchase_route] || "circle",
-  hollow: (r) => !(r.calc && r.calc.svg),
-  legend: "Hollow = no exact maker drawing on file yet (a supplier image may stand in, labelled).",
-  tip: (r) => `${sec(r)}<b>${E(r.supplier)} ${E(r.part_number || r.name)}</b><br>${E(r.kind)} · ${E(r.standard || "")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · holes Ø${n(r.corner_hole_d_mm)} ${E(r.corner_hole_type || "")}<br>${E(r.alloy || "alloy unstated")} ${E(r.temper || "")} · ${E(r.purchase_route)}${r.moq ? " · MOQ " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
+  hollow: (r) => !(r.calc && r.calc.svg) || !!r.calc.approx,
+  legend: "Filled = drawn from the maker's full dimensions. Hollow = re-drawn and approximate, or not drawn yet.",
+  tip: (r) => `${sec(r)}<b>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</b><br>${[words(r.kind), r.standard].filter(Boolean).map(E).join(" · ")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)}${r.corner_hole_d_mm ? ` · holes Ø${n(r.corner_hole_d_mm)}${r.corner_hole_type && r.corner_hole_type !== "unknown" ? " " + E(words(r.corner_hole_type)) : ""}` : ""}<br>${E([r.alloy || "alloy not stated", r.temper].filter(Boolean).join(" "))}${r.moq ? " · minimum order " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,
   detail: (r) => {
     const s = r.sources || [], fs = r.field_src || {};
-    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(k)}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const basis = Object.entries(fs).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${E(Array.isArray(r[k]) ? r[k].join(", ") : typeof r[k] === "string" ? words(r[k]) : r[k] ?? "–")}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     const c = r.calc || {};
-    return `${sec(r)}<h2>${E(r.supplier)} ${E(r.part_number || r.name)}</h2><p>${E(r.country || "")} · ${E(r.kind)} · drops ${r.drops.length}</p>
-      <table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${E(c.geometry || "")}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
-      <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr>
-      <tr><td>Lengths</td><td>${E((r.lengths_mm || []).join(", "))} mm</td></tr><tr><td>Ships to</td><td>${E((r.ship_region || []).join(", "))}</td></tr></table>
+    return `${sec(r)}<h2>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</h2><p>${[r.country, words(r.kind)].filter(Boolean).map(E).join(" · ")}</p>
+      ${c.area_mm2_calc ? `<table><tr><td>Area</td><td>${n(c.area_mm2_calc, "mm²")} <small>${c.approx ? "re-drawn section, approximate" : "from the maker's drawing"}</small></td></tr><tr><td>Mass</td><td>${n(c.mass_kg_m_calc, "kg/m")} at ${n(c.density_g_cm3)} g/cm³${r.mass_kg_m ? " · published " + n(r.mass_kg_m) : ""}</td></tr>
+      <tr><td>Ix / Wx</td><td>${n(c.Ix_mm4_calc, "mm⁴")} / ${n(c.Wx_mm3_calc, "mm³")}</td></tr><tr><td>EI</td><td>${n(c.EI_x_Nm2, "N·m²")} (E = 69 GPa)</td></tr></table>` : ""}
+      ${(r.lengths_mm || []).length || (r.ship_region || []).length ? `<table>${(r.lengths_mm || []).length ? `<tr><td>Lengths</td><td>${E([].concat(r.lengths_mm).join(", "))} mm</td></tr>` : ""}${(r.ship_region || []).length ? `<tr><td>Ships to</td><td>${E([].concat(r.ship_region).join(", "))}</td></tr>` : ""}</table>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
-      ${(r.flags || []).length ? `<details><summary>Flags (${r.flags.length})</summary><p class="warn">${r.flags.map(E).join("<br>")}</p></details>` : ""}
+      ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
   table: ["outer", "bore", "hole", "pitch", "wall", "area", "mass", "EI", "price", "moq"],

@@ -20,7 +20,7 @@ import re
 import shutil
 import sys
 
-from . import records as rec, levels, flag_text
+from . import records as rec, levels, flag_text, progress, privacy
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
 VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js")  # copied beside every library page; common/explorer/ is the truth
@@ -159,6 +159,7 @@ def copy_viewer(explorer_dir, files=VIEWER):
 
 
 SHARD = 128
+PHOTO_MB = 250   # all <lib>/photos together (site manager 2026-12-16: GitHub Pages caps the site at 1 GB)
 TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
 
 
@@ -184,6 +185,21 @@ def split_detail(expl, name, rows, detail):
     return out
 
 
+def attach_photos(lib_dir, *row_lists):
+    """data/photos.json (common/tools/photos.py): every product picture the record's own pages declare, full size."""
+    libs = os.path.dirname(os.path.abspath(lib_dir))
+    fs = [os.path.join(dp, f) for dp in glob.glob(os.path.join(libs, "*", "photos")) for f in os.listdir(dp)]
+    mb = sum(os.path.getsize(f) for f in fs) / 1e6
+    print(f"photos: {len(fs)} files, {mb:.0f} MB across the libraries (budget {PHOTO_MB} MB)")
+    assert mb <= PHOTO_MB, "photos over the site budget: keep fewer per record (common/tools/photos.py KEEP)"
+    p = os.path.join(lib_dir, "data", "photos.json")
+    by = json.load(open(p, encoding="utf-8"))["by_id"] if os.path.exists(p) else {}
+    for rs in row_lists:
+        for r in rs or []:
+            if by.get(r.get("id")):   # the maker's own URL stays in data/photos.json ("orig")
+                r["photos"] = [{k: v for k, v in ph.items() if k in ("src", "w", "h", "credit", "page")} for ph in by[r["id"]] if ph.get("src")]
+
+
 def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None, detail=None):
     """data/<name>.json (indented, diffable), data/registry.json, explorer/<name>.json (compact) and the viewer.
     lib: a key of levels.LEVELS; stamps level, missing and checked on every row first (explorer rows too).
@@ -195,6 +211,12 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
             levels.stamp(lib, rs, os.path.join(lib_dir, "reviews"), th)
         meta["levels"] = {k: sum(r["level"] == k for r in rows) for k in (0, 1, 2)}
         meta["checked"] = sum(r["checked"] for r in rows)
+    attach_photos(lib_dir, rows, explorer_rows)
+    if lib in levels.LEVELS:   # per-record progress chain and blockers (owner 2026-12-16; common/progress.py)
+        drafts = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(lib_dir, "recad", "draft", "*.json"))}
+        for rs in (rows, explorer_rows or []):
+            progress.attach(lib, rs, drafts=drafts)
+        meta["progress"] = progress.summary(rows)
     for rs in (rows, explorer_rows or []):   # flags in plain words for readers (common/flag_text.py)
         for r in rs:
             r["doubts"] = flag_text.doubts(r.get("flags"))
@@ -202,6 +224,9 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
                 r["notes"], r["work_notes"] = flag_text.reader_notes(r["notes"])
     if detail and "flags" in detail:
         detail = tuple(detail) + ("doubts", "work_notes")
+    if detail:
+        detail = tuple(detail) + ("progress", "photos")
+    privacy.check(rows, name)   # no email that names a person (public repo)
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
     json.dump(reg, open(os.path.join(out, "registry.json"), "w"), ensure_ascii=False, indent=0)

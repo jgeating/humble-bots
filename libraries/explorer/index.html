@@ -42,10 +42,13 @@ nav a.on { background: var(--panel); color: var(--ink); box-shadow: var(--shadow
    follow common/explorer/scatter.css (the vendor master's look), state in localStorage */
 main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-columns: var(--wf) 10px minmax(0, 1fr) 10px var(--wr); gap: 0; }
 @media (min-width: 981px) {
-  main.nofilt { grid-template-columns: 46px 10px minmax(0, 1fr) 10px var(--wr); } main.noside { grid-template-columns: var(--wf) 10px minmax(0, 1fr) 10px 46px; }
-  main.nofilt.noside { grid-template-columns: 46px 10px minmax(0, 1fr) 10px 46px; }
-  main.nofilt #filters > *:not(.ftop), main.nofilt #q { display: none; } main.nofilt #filters { padding: 8px 6px; overflow: hidden; }
-  main.noside #detail { display: none; } main.noside #side { overflow: hidden; } main.noside #stog { position: static; margin: 8px 6px; }
+  main { position: relative; } main.nofilt { grid-template-columns: 0 0 minmax(0, 1fr) 10px var(--wr); } main.noside { grid-template-columns: var(--wf) 10px minmax(0, 1fr) 0 0; }
+  main.nofilt.noside { grid-template-columns: 0 0 minmax(0, 1fr) 0 0; }
+  main.nofilt #filters > *:not(.ftop), main.nofilt #q { display: none; } main.nofilt #filters, main.noside #side { padding: 0 !important; background: none; box-shadow: none; overflow: visible; min-width: 0; }
+  main.noside #detail { display: none; } main.noside #side { position: static !important; }
+  /* a folded pane takes no room: its button floats small over the chart's corner (owner 2026-12-16) */
+  main.nofilt #ftog, main.noside #stog { position: absolute; top: 8px; z-index: 6; width: 28px; min-height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: var(--shadow); margin: 0; }
+  main.nofilt #ftog { left: 8px; } main.noside #stog { right: 8px; }
   main.nofilt #hz1, main.noside #hz2 { pointer-events: none; } main.nofilt #hz1::after, main.noside #hz2::after { display: none; }
 }
 .hz { cursor: col-resize; position: relative; touch-action: none; } .hz::after { content: ''; position: absolute; left: 4px; top: 40%; bottom: 40%; width: 2px; border-radius: 2px; background: var(--line); }
@@ -92,7 +95,10 @@ main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-col
 .tg:disabled { opacity: .35; cursor: default; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
 /* centre */
-.center { display: grid; grid-template-rows: minmax(0, 1fr) minmax(150px, 34%); gap: 12px; min-height: 0; min-width: 0; }
+.center { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(150px, 34%); gap: 8px; min-height: 0; min-width: 0; }
+/* the table under the chart starts folded (owner 2026-12-16); a bar opens it */
+.center.notbl { grid-template-rows: minmax(0, 1fr) auto; } .center.notbl #tablepane { display: none; }
+.tbtog { justify-self: start; font: inherit; font-size: 12px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 7px; padding: 3px 10px; min-height: 26px; cursor: pointer; }
 .chart { position: relative; padding: 8px; overflow: hidden; }
 .chart svg { width: 100%; height: 100%; display: block; }
 .chart text { fill: var(--muted); font: 10.5px var(--f); }
@@ -100,7 +106,7 @@ main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-col
 .chart .grid { stroke: var(--line); stroke-width: 1; }
 .chart .pt { cursor: pointer; }
 .chart .pt:hover { stroke: var(--ink); stroke-width: 2; stroke-opacity: 1; }
-.legend { position: absolute; top: 12px; right: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; max-width: 62%; font-size: 11.5px; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(4px); padding: 5px 9px; border-radius: 9px; }
+.legend { position: absolute; top: 12px; right: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; max-width: calc(100% - 190px); font-size: 11.5px; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(4px); padding: 5px 9px; border-radius: 9px; }
 .picks { position: absolute; top: 10px; left: 62px; display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); z-index: 2; }
 .picks button { border: 0; background: none; color: var(--muted); padding: 5px 12px; font-size: 12.5px; cursor: pointer; } .picks button.on { background: var(--accent); color: #fff; }
 .pk { transition: transform .12s; transform-box: fill-box; transform-origin: center; } .pk:hover { transform: scale(1.25); } .pkl { fill: var(--ink); font-size: 10.5px; pointer-events: none; paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
@@ -191,9 +197,11 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 .build { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
 .build label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 9px; }
 .build .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-.twocol table td { white-space: normal; }
-@media (max-width: 980px) { main, main.noside, main.nofilt { grid-template-columns: minmax(0, 1fr); overflow: auto; gap: 12px; } .hz, .ptog { display: none !important; } #detail > :first-child { margin-right: 0; } .center { grid-template-rows: 380px 300px; } .app { height: auto; } html, body { height: auto; } .build { grid-template-columns: 1fr; } }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.twocol table td { white-space: normal; } .twocol .pill { white-space: normal; } .twocol { min-width: 0; } .twocol > * { min-width: 0; } .twocol .rel span { overflow-wrap: anywhere; }
+@media (max-width: 760px) { #tbl td.nm { max-width: 150px !important; } }
+#tbl td.nm { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 980px) { main, main.noside, main.nofilt { grid-template-columns: minmax(0, 1fr); overflow: auto; gap: 12px; } .hz, .ptog { display: none !important; } #detail > :first-child { margin-right: 0; } .center { grid-template-rows: 380px auto 300px; } .center.notbl { grid-template-rows: 380px auto; } .app { height: auto; } html, body { height: auto; } .build { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ldbar i.ind { animation: none; } }
 </style>
 <link rel="stylesheet" href="mobile.css">

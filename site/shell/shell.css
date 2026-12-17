@@ -5,7 +5,7 @@
   --bg: #f3f5f4; --panel: #ffffff; --soft: #eef1f0; --ink: #121816; --muted: #67726e; --line: #e2e7e5;
   --accent: #0e7c74; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
   --shadow: 0 1px 2px rgb(16 24 22 / .05), 0 6px 24px rgb(16 24 22 / .06);
-  --nav-w: 244px; --rail-w: 60px; --top-h: 52px; --prose: 46rem;
+  --nav-w: 244px; --rail-w: 53px; --top-h: 52px; --prose: 46rem;
   --f: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
@@ -73,14 +73,22 @@ button { font: inherit; color: inherit; }
 .heart:hover:not(:disabled) { color: #d0453a; }
 .heart:disabled { opacity: .45; cursor: default; } .heart:disabled:hover { background: none; color: var(--muted); }
 
-/* rail: icons only; a section's chevron is hidden and its pages open on the section page */
-:root[data-rail] .sidebar .label, :root[data-rail] .sidebar .chev, :root[data-rail] .sidebar .kids { display: none; }
-:root[data-rail] .sb-head { flex-direction: column; padding: 14px 0 8px; }
-:root[data-rail] .sec-row { justify-content: center; }
-:root[data-rail] .sec-link { flex: none; padding: 9px; }
-:root[data-rail] .sb-foot { flex-direction: column; padding: 10px 0 14px; }
-:root[data-rail] .about-row { flex-direction: column; margin: 0 0 6px; } :root[data-rail] .about-row .sec-link { flex: none; padding: 9px; }
-:root[data-rail] .rail-btn .icon { transform: scaleX(-1); }
+/* rail: icons only. Hovering it (or tabbing into it) opens the full sidebar over the page, html[data-peek], without
+   moving the page. Icons keep their place in both states, so nothing slides under the pointer. */
+.sb-head { min-height: 58px; } .sec-link { min-height: 37px; }
+@media (min-width: 861px) {
+  :root[data-rail] .sidebar { width: var(--rail-w); transition: width .16s ease; }
+  :root[data-rail][data-peek] .sidebar { width: var(--nav-w); box-shadow: 0 0 40px rgb(0 0 0 / .22); }
+  :root[data-rail][data-peek] .sidebar > * { width: calc(var(--nav-w) - 1px); flex-shrink: 0; } :root[data-rail][data-peek] .sidebar > .about-row { width: calc(var(--nav-w) - 17px); } :root[data-rail][data-peek] .sb-nav { flex-shrink: 1; }
+  :root[data-rail]:not([data-peek]) .sidebar :is(.label, .chev, .kids, .heart), :root[data-rail]:not([data-peek]) .sb-foot > :not([data-theme-toggle]) { display: none; }
+  :root[data-rail]:not([data-peek]) .sb-foot { padding-left: 9px; padding-right: 9px; }
+  :root[data-rail]:not([data-peek]) .rail-btn { display: none; }
+  :root[data-rail] .rail-btn .icon { transform: scaleX(-1); }
+}
+@media (min-width: 861px) and (hover: none) { /* a tablet cannot hover: the button stays in the rail */
+  :root[data-rail]:not([data-peek]) .sb-head { flex-direction: column; padding: 14px 0 8px; } :root[data-rail]:not([data-peek]) .rail-btn { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-rail] .sidebar { transition: none; } }
 
 /* ── main column ───────────────────────────────────── */
 .topbar, .scrim { display: none; }
@@ -117,12 +125,6 @@ button { font: inherit; color: inherit; }
   :root[data-drawer] .sidebar { transform: none; }
   :root[data-drawer] .scrim { display: block; position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / .35); }
   .rail-btn { display: none; }
-  /* the rail setting is a desktop preference; the drawer always shows labels */
-  :root[data-rail] .sidebar .label { display: inline; } :root[data-rail] .sidebar .chev { display: grid; }
-  :root[data-rail] .sidebar .sec[data-open] .kids { display: block; }
-  :root[data-rail] .sb-head, :root[data-rail] .sb-foot { flex-direction: row; padding: 14px 12px 10px 14px; }
-  :root[data-rail] .sec-row { justify-content: flex-start; } :root[data-rail] .sec-link { flex: 1; padding: 7px 8px; }
-  :root[data-rail] .about-row { flex-direction: row; margin: 0 8px 6px; } :root[data-rail] .about-row .sec-link { flex: 1; padding: 7px 8px; }
   .page-head { top: var(--top-h); padding: 14px 16px 0; }
   .page-head h1 { font-size: 21px; }
   .content { padding: 20px 16px 48px; }

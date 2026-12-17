@@ -3,6 +3,15 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-16 **Manufacturing opens on every kind of shop, with every filter group folded** (owner, replacing the open basic groups on this page).
+- 2026-12-16 **Manufacturing has a Machines view:** every machine the shops list, searchable, with an estimated price, its reason and how good the estimate is.
+- 2026-12-16 **Components ranks by relevance: names a robotics engineer already knows and resellers of the big robot and actuator brands come first** (Seeed Studio and RobotShop near the top), weighed with fit for professional and research use; school-competition suppliers stay listed, lower down. (Owner, later the same day, replacing research fit alone.)
+- 2026-12-16 **The folded sidebar always opens on hover,** so nobody has to click to navigate.
+- 2026-12-16 **Each library record shows how far it has got,** step by step, and for every open step what blocks it and who can move it on (an agent or the owner). The owner asked for this; it is the one place the site talks about its own work.
+- 2026-12-16 **The detail pane starts open in the libraries;** the owner finds it useful. A folded pane takes no room: a small button floats over the chart's corner to open it again. This replaces the 12-15 rule below for the detail pane.
+- 2026-12-15 **Side panes start folded unless essential.** The filter pane stays open with only its basic groups open; a detail pane opens with a record.
+- 2026-12-15 **A page opens on a view that is not overwhelmingly populated.** Motors and Actuators open on picks shown by photo, with every record one click away.
+- 2026-12-15 **Fans and Robot arms open on the chart;** their gallery is the second tab. Extrusions open on the gallery.
 - 2026-12-15 **Every page with a view has one small "Reset view" button** that puts it back to its default.
 - 2026-12-15 **Any agent can publish quickly, without waiting for the site manager.** Pushing to main publishes nothing; `npm run release` does: data goes live after the gate, page changes after a fresh reviewer passes them, and only Josh adds or releases a page.
 - 2026-12-15 **The site is Humble Hustle at humblehustle.dev; the repository is humble-hustle.** The old name is used nowhere; the old domain forwards for a year.
@@ -12,6 +21,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **The sidebar is the only navigation between pages.** A page's own bar holds its name and its views.
 - 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them).
 - 2026-12-15 **Libraries has two groups:** Vendor lists (Manufacturing, Components) and Libraries.
+- 2026-12-16 **Components became "Components, Systems"** in the sidebar and on the page, at the owner's word; the address stays /libraries/components/.
 - 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
 - 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. A0 is not shown anywhere.
 - 2026-12-15 **Only what the owner releases is public** (`nav.ts` `RELEASED`); the rest shows "Coming soon".

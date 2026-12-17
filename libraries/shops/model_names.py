@@ -38,6 +38,17 @@ def plain(model):
     return re.sub(r'[^A-Z0-9()]', '', str(model or '').upper())
 
 
+def house(mk, model):
+    """One style for a whole series: Citizen without the word Cincom and with "Type" before the numeral; Robodrill α-."""
+    t = model
+    if mk == 'Citizen':
+        t = re.sub(r'^Cincom\s+', '', t)
+        t = re.sub(r'^([A-Z]\d*-?\d+[A-HJ-UWYZ]?)\s*(?:Type\s*)?(XII|XI|IX|X|VIII|VII|VI|IV|III)$', r'\1 Type \2', t)
+    if mk == 'Fanuc':
+        t = re.sub(r'(Robodrill )(?:α|[Aa]lpha|a)[\s-]*(?=[TD]\d)', r'\1α-', t)
+    return t
+
+
 def unify(ms):
     """Returns the number of rows whose model spelling changed."""
     groups = defaultdict(list)
@@ -62,4 +73,10 @@ def unify(ms):
                 m['model_stated'] = m['model']
                 m['model'] = best
                 changed += 1
+    for m in ms:
+        t = house(m.get('maker'), m['model']) if m.get('model') else None
+        if t and t != m['model']:
+            m['model_stated'] = m.get('model_stated') or m['model']
+            m['model'] = t
+            changed += 1
     return changed

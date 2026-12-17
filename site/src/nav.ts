@@ -22,10 +22,10 @@ export type Section = { slug: string; title: string; icon: string; blurb: string
 const ALL: Section[] = [
   { slug: 'blog', title: 'Blog', icon: 'blog', blurb: 'Engineering notes, builds and whatever I am chewing on.', pages: [] }, // pages filled from posts
   {
-    slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Vendor lists for making and buying parts, and open benchmark libraries of bought robot parts.',
+    slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Vendor lists for making and buying parts, and open libraries of bought robot parts.',
     pages: [
       { slug: 'manufacturing', heading: 'Manufacturing Vendors', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops and fabricators, local ones first.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
-      { slug: 'components', heading: 'Component Vendors', title: 'Components', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts, by category.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/vendors/' } ] },
+      { slug: 'components', heading: 'Components, Systems', title: 'Components, Systems', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts and systems, by category.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/vendors/' } ] },
       { slug: 'actuators', heading: 'Actuator Library', title: 'Actuators', group: 'Libraries', blurb: 'Geared and direct-drive robot joints, with figures of merit.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/explorer/' } ] },
       { slug: 'motors', heading: 'Motor Library', title: 'Motors', group: 'Libraries', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' } ] },
       { slug: 'arms', heading: 'Robot Arm Library', title: 'Robot arms', group: 'Libraries', blurb: 'Cobots, industrial, research and hobby arms.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/arms/explorer/' } ] },

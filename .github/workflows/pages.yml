@@ -38,8 +38,11 @@ jobs:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}
       # The publishing gate (site/qa/RULES.md): every page in a real browser. A new violation stops the
       # deploy here, and the live site keeps its last good version.
-      - run: npx playwright install --with-deps chromium
+      # No --with-deps: it needs apt servers that can be down. The runner has the libraries and its own Chrome,
+      # which the gate uses when this download fails.
+      - run: npx playwright install chromium
         working-directory: site
+        continue-on-error: true
       - run: npm run qa
         working-directory: site
       - uses: actions/upload-pages-artifact@v5

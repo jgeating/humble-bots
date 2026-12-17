@@ -6,9 +6,10 @@
 // Speed: the rail is rebuilt only when its structure changes (tab, axes, colour, ranges); every other click
 // patches it in place (syncRail). Loaded after app.js, before sidebar.js and panels.js.
 "use strict";
-// Owner 2026-12-15: side panes start folded unless essential. Filters stay; the detail pane opens with a record.
+// Owner 2026-12-15/16: filters start open; the detail pane starts open too (12-16, it is useful). A folded pane takes no
+// room and leaves a small button floating over the chart.
 const UIK = "explorer2-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
-if (UI.noside == null) UI.noside = true;
+if (UI.noside == null) UI.noside = false; // owner 2026-12-16: the detail pane is useful, so it starts open
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
 const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 });
 const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
@@ -27,7 +28,7 @@ function counts() {
 
 // ---------- building blocks ----------
 const sec = (k, title, body) => `<details data-k="${k}"${OPEN[k] ? " open" : ""}><summary>${esc(title)} <em data-b="${k}"></em></summary>${body}</details>`;
-const pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, tip]) => `<button data-${attr}="${esc(v)}" data-n="${n ?? ""}"${tip ? ` title="${esc(tip)}"` : ""}><span>${label}</span></button>`).join("")}</div>`;
+const pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, tip]) => `<button data-${attr}="${esc(v)}" data-n="${n == null ? "" : n.toLocaleString("en-US")}"${tip ? ` title="${esc(tip)}"` : ""}><span>${label}</span></button>`).join("")}</div>`;
 const ck = (id, label, tip, n = "") => `<label class="ck"${tip ? ` title="${esc(tip)}"` : ""}><input type="checkbox" id="${id}"><span>${label}</span><span>${n}</span></label>`;
 const TRI3 = (c, labels) => [["any", "Any", c.any], ["yes", labels[0], c.yes], ["no", labels[1], c.no], ["unk", "Not stated", c.unk]];
 const logBtn = (id) => `<button id="${id}" title="log scale">log</button>`;
@@ -39,7 +40,7 @@ function filtersHTML() {
   ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0])])))}
   ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${rngHTML(xk, F)}`)}
   ${sec("colour", "Colour", colorSel(t.cats, F, v))}
-  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n}</span></label>`).join("")}</div>`)}
+  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n.toLocaleString("en-US")}</span></label>`).join("")}</div>`)}
   ${sec("buy", "How to buy", pre("s", [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any", c.s[s], +s ? "at least: " + BUY_TIP[s] : "everything"])))}
   ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
   ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
@@ -134,7 +135,7 @@ function panes() {
   return was !== m.className;
 }
 $("stog").innerHTML = ICON;
-$("stog").onclick = () => { UI.noside = !UI.noside; saveUI(); if (UI.noside && S.sel) { S.sel = null; render(true); return; } if (panes() && TAB[S.tab]) draw(); };
+$("stog").onclick = () => { UI.noside = !$("main").classList.contains("noside"); saveUI(); if (UI.noside && S.sel) { S.sel = null; render(true); return; } if (panes() && TAB[S.tab]) draw(); };
 $("main").addEventListener("click", (e) => { if (e.target.closest("#ftog")) { UI.nofilt = !UI.nofilt; saveUI(); if (panes() && TAB[S.tab]) draw(); } });
 for (const [id, k, sgn] of [["hz1", "wf", 1], ["hz2", "wr", -1]]) $(id).onpointerdown = (e) => {
   const h = $(id), x0 = e.clientX, w0 = $(k === "wf" ? "filters" : "side").getBoundingClientRect().width; let raf = 0;

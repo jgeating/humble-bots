@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gitview  # noqa: E402
 import inbox  # noqa: E402
 import scope  # noqa: E402
+from _root import REL  # noqa: E402
 
 BRANCH = re.compile(r"^(claude|gemini|chatgpt)/\S+$")
 
@@ -54,10 +55,10 @@ def visible_messages(root: Path, base: str, head: str | None) -> tuple[list[tupl
 
     def take(ref: str, only_from: str | None, trust: bool) -> None:
         try:
-            tree = gitview.Tree(root, ref, prefix="inbox/")
+            tree = gitview.Tree(root, ref, prefix=f"{REL}inbox/")
         except gitview.GitError:
             return
-        for rel in tree.files("inbox/"):
+        for rel in tree.files(f"{REL}inbox/"):
             blob = tree.blob(rel)
             if not rel.endswith(".md") or blob in seen:
                 continue

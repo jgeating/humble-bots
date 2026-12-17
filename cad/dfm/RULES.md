@@ -178,4 +178,4 @@ Record each override with its reason and the cost it accepts, in the project's d
 
 ## Sources
 
-General machining practice and the standards named in the tables: ISO 2306 (tap drills), ISO 273 (clearance holes), ISO 4762 and DIN 974-1 (socket heads and counterbores), ISO 2768 (general tolerances), ISO 286 (fits). Real screws and real holes in the model: the [`screw-modeling`](../../agents/skills/screw-modeling/SKILL.md) skill.
+General machining practice and the standards named in the tables: ISO 2306 (tap drills), ISO 273 (clearance holes), ISO 4762 and DIN 974-1 (socket heads and counterbores), ISO 2768 (general tolerances), ISO 286 (fits). Real screws and real holes in the model: the [`screw-modeling`](../../skills/screw-modeling/SKILL.md) skill.

@@ -22,8 +22,8 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("PyYAML missing: run with .venv-cad/bin/python3")
 
-ROOT = Path(__file__).resolve().parents[2]
-CLAIMS = ROOT / "claims"
+from _root import COMMS, REL, ROOT  # noqa: E402  (the repo you run in)
+CLAIMS = COMMS / "claims"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gitview import WorkDir  # noqa: E402
 

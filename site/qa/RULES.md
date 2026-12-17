@@ -10,17 +10,18 @@ and the deploy both run it: a new violation stops them and the live site stays a
 
 | Rule | What the gate checks |
 |---|---|
-| **layers** | Besides the sidebar, a page has one bar: its name and its own views. No site title or tab bar around an embedded page, no second navigation inside it, no links in its header to other pages of the site (mark those `class="navl"`; the site hides them). |
+| **layers** | Besides the sidebar, a page has one bar: its name and its own views. No site title or tab bar around an embedded page, no second navigation inside it (tabs that switch only a side pane, inside its `<aside>`, do not count), no links in its header to other pages of the site (mark those `class="navl"`; the site hides them). |
 | **title** | An embedded page shows one name, exactly the `heading` given in `site/src/nav.ts` (its `<h1>`, or the element marked `data-hb-title` on a page with article headings). |
 | **style** | Same background as the site in light and dark, same typeface (the system font stack). |
 | **theme** | The page follows the site's light/dark switch (`<html data-theme>`). |
-| **outside** | Nothing loads from another host: no font or script CDNs. |
+| **outside** | Nothing loads from another host: no font or script CDNs. The site's own services may receive data (comments, and `traffic.js` counting views at traffic.humblehustle.dev, which runs only on humblehustle.dev); nothing else is sent anywhere. |
 | **private-link** | No links to claude.ai, the lab, localhost or a path on someone's computer. |
 | **budget** | Before the page is usable: at most 1,500 kB downloaded (text counted compressed, as the host sends it) and at most 8,000 kB of JSON to parse. The list file carries only what the chart, table and filters use; sources, notes, lineage and other per-record detail go in shards fetched when a record is opened. Pictures are never packed into the main data: `thumbs.json` is unpacked into image files by the site build. |
 | **load** | The "Loading…" veil clears within 15 s. |
 | **errors / requests** | No script errors, no failed requests. |
 | **links** | A `#hash` in the address bar opens that part of an embedded page, moving inside the page updates the address bar, and Back steps through the views. The shell does this for any page that routes on `location.hash`. |
 | **reset** | Every embedded page shows one small "Reset view" button in its `<header>`, which returns filters, sort, tab and layout to how the page first opened. The site adds it; do not build one. Keep remembered view settings under a storage key containing `-ui`, and nothing else there: stars and checklists must survive a reset. |
+| **sidebar** | Folded to icons, the sidebar opens over the page while the pointer is on it, without moving the page. |
 | **overflow** | Nothing wider than the screen, desktop (1280) and phone (390). |
 | **a11y** | `lang` on `<html>`, alt text on images, a name on every button. |
 
@@ -34,9 +35,11 @@ You do not need the site manager, or anyone, to be awake.
 
 ```bash
 cd site
-npm run release -- pick <sha>      # your own local commit: put on origin/main, pushed, released
+npm run release -- pick <sha>      # your own local commit: put on top of origin/main and released
 npm run release                    # or: release what is already on origin/main
 ```
+
+Your commit reaches `main` only when it goes live, so a change that is sent back holds up nobody else.
 
 It builds the site, runs the gate, and compares the result with the live version, file by file.
 
@@ -46,11 +49,15 @@ It builds the site, runs the gate, and compares the result with the live version
 | Anything else a reader sees | Writes a review folder with before and after pictures. Give a **fresh subagent** the one line it prints; when its verdict is PASS, run `npm run release -- publish <id>` | about 10 minutes |
 | A page added, removed, renamed or released | The same, plus Josh's own words in `--owner-said="..."`. No words from him: ask him first | his answer |
 
-The reviewer is never the context that made the change, and nobody edits its verdict. On FIX: fix,
-commit, release again. `npm run release -- log` lists releases; `npm run release -- rollback` puts the
+The reviewer is never the context that made the change, and nobody edits its verdict. On FIX: fix
+only what was sent back, commit, release again; the next reviewer then checks the fixes and what changed, not everything
+again. Do not add new work to a release in review: it starts over, so keep releases small. `npm run release -- log` lists releases; `npm run release -- rollback` puts the
 last one back in about 2 minutes, and anyone may do that when the live site is broken.
 
 The site manager reads the log afterwards and corrects what slipped through, in the rules first.
+
+If another release goes live while yours is in review, `publish` puts yours on top of it and goes ahead when the
+reviewed pages come out identical. Only a change to the same pages needs another look.
 
 ## Working on a page (page agents)
 

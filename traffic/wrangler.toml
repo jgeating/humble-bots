@@ -1,0 +1,26 @@
+# Traffic for humblehustle.dev: counts at https://traffic.humblehustle.dev, the summary at lab.humblehustle.dev/api/traffic
+# (behind Cloudflare Access, which the Worker checks again). No secrets.
+name = "humble-hustle-traffic"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[vars]
+ACCESS_TEAM = "noisy-queen-aed8.cloudflareaccess.com"
+ACCESS_AUD = "e6f42d2078bd767d4233acb6d812f007e30abe51ae17756ee76772d8cd88e868"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "humble-hustle-traffic"
+database_id = "b44e1ea7-d530-4fd5-9493-8c8cb82738dc"
+
+[[routes]]
+pattern = "traffic.humblehustle.dev"
+custom_domain = true
+
+[[routes]]
+pattern = "lab.humblehustle.dev/api/traffic*"
+zone_name = "humblehustle.dev"
+
+[triggers]
+crons = ["17 4 * * *"]

@@ -4,6 +4,8 @@ Merges drops by website domain, then by name; keeps stable ids in data/ids.json;
 industry and machine types to taxonomy.json; places each shop on the map (its own lat/lon, else the town
 centre from data/basemap.json); measures distance from Boston; scores fit for robot parts.
 Usage: python3 build_shops.py"""
+import value
+import catalog
 import csv, glob, json, math, os, re, sys, unicodedata
 from collections import Counter, defaultdict
 from urllib.parse import urlparse
@@ -12,6 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machines as M  # noqa: E402  maker spelling, kind, specs, price estimate
 import machine_checks as MC  # noqa: E402  one kind and price per model; prices agree with their reasons
 import model_names as MN  # noqa: E402  one spelling per maker + model
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from common import privacy  # noqa: E402
+import notes_text as NT  # noqa: E402  collectors' working notes out of what readers see
+REWRITE = NT.load_rewrites(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notes_rewrite.json'))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAX = json.load(open(os.path.join(HERE, 'taxonomy.json')))
@@ -24,7 +30,8 @@ SHEET2D = {'sheet_laser', 'waterjet', 'plasma', 'sheet_punch'}
 
 # loose words agents use -> process ids
 ACC = r'rotary|indexer|robot|cobot|automation|loader|presetter|insertion|pem|tool ?setter|bar ?feed|chiller|saw\b'
-PSYN = [(r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
+PSYN = [(r'photo.?(chem|etch)|chemical (etch|machin|mill)|\bpcm\b', 'photo_etching'), (r'electroform', 'electroforming'),
+        (r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
         (r'jig.?bor|jig.?grind|drill.?tap|tapping cent|hsmc', 'cnc_mill_3ax'), (r'hon(e|ing)|lap(ping|master)?\b', 'grinding'),
         (r'optical|comparator|height ?gau|keyence|measur|micro-?vu|smartscope|profilometer', 'inspection_cmm'),
         (r'shear|\broll|iron ?worker|forming', 'fabrication'), (r'\bfinish', 'blasting'), (r'grain|deburr|tumbl|vibratory', 'blasting'), (r'5[- ]?ax|five[- ]?ax', 'cnc_mill_5ax'), (r'4[- ]?ax|four[- ]?ax|4th axis', 'cnc_mill_4ax'),
@@ -232,6 +239,8 @@ def main():
         if sid in rv.get('not_shop', {}):
             r['kind'] = 'not_shop'
             r['notes'] = (r['notes'] + ' | ' if r['notes'] else '') + 'Not a machine shop: ' + rv['not_shop'][sid]
+        NT.clean(r)
+        NT.rewrite(r, REWRITE)
         r['fit'], r['fit_why'] = fit(r)
         out.append(r)
     out.sort(key=lambda r: -r['fit'])
@@ -243,6 +252,7 @@ def main():
         cap = M.capital(r['machines'], r['machine_list_status'])
         r.update(cap or {'capital_usd': None, 'capital_usd_low': None, 'capital_usd_high': None, 'capital_basis': None,
                          'capital_quality': None, 'capital_units': None})
+        r['value'], r['value_why'] = value.score(r)   # owner 2026-12-16: cost competitiveness (VALUE.md)
     print(f"machines: {n_spell} model spellings unified; {n_harm} set to their model's one kind and price; checks: {len(chk['hard'])} hard, "
           f"{len(chk['soft'])} soft, {len(chk['type'])} type conflicts")
     for x in chk['type'][:20]:
@@ -261,9 +271,11 @@ def main():
         for m in r['machines']:
             m.pop('price_why', None), m.pop('price_src', None)
     meta['price_rules'] = M.PRICE_TABLE
+    meta['type_prices'] = M.TYPE_PRICES
     meta['checks'] = {'harmonised': n_harm, 'spellings_unified': n_spell, 'type_conflicts': chk.get('type', []), 'price_soft': chk['soft'],
                       'about': 'price_soft: price range outside every dollar figure its reason gives; review'}
     meta['machine_kinds'] = M.TAX['machine_kinds']
+    privacy.check(out, 'shops')   # no email that names a person
     json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
     with open(os.path.join(HERE, 'data', 'shops.csv'), 'w', newline='') as f:
         w = csv.writer(f)
@@ -274,6 +286,8 @@ def main():
                         r['n_machines'], r['n_5ax'], ' '.join(r['makes'] or []), r['machine_list_status'],
                         ' '.join(r['industries']), '; '.join(r['certs'] or []), r['fit']])
     write_searched(searched, blocked)
+    cm = catalog.build(out)
+    print('catalog:', cm)
     print(len(out), 'shops from', len(drops), 'drops;', dict(meta['kinds']), ';', len(problems), 'problems')
     for p in problems[:15]:
         print('  ', p)
@@ -287,10 +301,11 @@ def fit(r):
         s += n
         why.append([n, t])
     p = set(r['processes'])
-    if r['kind'] == 'network':
-        add(20, 'network: order online, no visit needed')
-        if r['country'] == 'US':
-            add(10, 'US based: domestic shipping, no import duty')
+    if r['kind'] in ('network', 'digital_factory'):
+        add(20, 'network: order online, no visit needed' if r['kind'] == 'network'
+            else 'digital factory: its own machines, quoted and ordered online')
+        if r['country'] in ('US', 'CA'):
+            add(10, 'US or Canada based: short shipping, no overseas duty')
         elif r['country'] in ('CN', 'HK'):
             add(2, 'China: cheapest, slower shipping and duty')
     if p & MILLS:
@@ -315,7 +330,7 @@ def fit(r):
         add(6, 'instant online quote')
     elif r['quoting'] == 'rfq_form':
         add(2, 'online RFQ form')
-    if r['kind'] != 'network' and r['km'] is not None:
+    if r['kind'] not in ('network', 'digital_factory') and r['km'] is not None:
         d = r['km']
         n = 20 if d <= 15 else 16 if d <= 30 else 11 if d <= 50 else 6 if d <= 80 else 0
         add(n, f'{d} km from Boston')
@@ -329,7 +344,7 @@ def fit(r):
 
 
 MFIELDS = ['shop_id', 'type', 'maker', 'model', 'count', 'axes', 'x_mm', 'y_mm', 'z_mm', 'year',
-           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url']
+           'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url', 'model_stated', 'price_src']
 
 
 def write_machines(shops, built):
@@ -343,16 +358,18 @@ def write_machines(shops, built):
                 continue
             rows.append([r['id'], m['kind'], m['maker'], m['model'], m['count'], m['axes'], m['x_mm'], m['y_mm'], m['z_mm'],
                          m['year'], m['price_usd_low'], m['price_usd_high'], m['price_basis'], m['price_quality'],
-                         m['price_why'], m['price_rule'], m['page']])
+                         m['price_why'], m['price_rule'], m['page'], m.get('model_stated'),
+                         m.get('price_src') if m['price_basis'] == 'model estimate' else None])
     kinds = Counter(x[1] for x in rows)
     meta = {'built': built, 'n': len(rows), 'units': sum(x[4] or 1 for x in rows),
             'fields': MFIELDS, 'types': [[k, n, g, kinds.get(k, 0)] for g, items in M.TAX['machine_kinds'] for k, n in items],
             'makers': [[k, n] for k, n in Counter(x[2] for x in rows if x[2]).most_common()],
             'note': 'type = machine kind (taxonomy machine_kinds). count null = not stated (one or more). Prices are USD '
-                    'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate, '
+                    'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate / '
+                    'model estimate (price_src links it) / none (show no price), '
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
-            'price_srcs': [r['src'] for r in M.PRICE_TABLE]}
+            'price_srcs': [r['src'] for r in M.PRICE_TABLE], 'type_prices': M.TYPE_PRICES}
     rec = [dict(zip(MFIELDS, x)) for x in rows]
     json.dump({'meta': meta, 'machines': rec}, open(os.path.join(HERE, 'data', 'machines.json'), 'w'), separators=(',', ':'))
 

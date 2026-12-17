@@ -12,10 +12,10 @@
 //   sort(a, b)?              order within a rank (default: by family name)
 //   none?                    words shown where there is no picture
 //   wait()?                  truthy once the pictures index is loaded (the grid draws anyway after 4 s)
-//   first?                   false = do not make the gallery the opening view
+//   first?                   false = the chart opens first and the gallery is the second tab
 // }
-// Family = one card per CFG.family(r); All = every record. CFG.facet (if the page has one) gives the first-order
-// filter chips above the grid. Records with checked === false carry the same red edge as the chart's strip cards.
+// Family = one card per CFG.family(r); All = every record. The gallery sits where the chart sits, beside the same
+// filter and detail panes, and shows what the filters let through (visible() in scatter.js; owner 2026-12-16). Records with checked === false carry the same red edge as the chart's strip cards.
 "use strict";
 (() => {
   const C = window.CFG && CFG.gallery; if (!C) return;
@@ -24,9 +24,12 @@
   const G = { rows: [], mode: "fam", fam: null, q: "", fv: null, items: [], fams: false, shown: 0 };
 
   const tabs = id("tabs");
-  if (!tabs.querySelector('[data-t="gallery"]')) tabs.insertAdjacentHTML("afterbegin", '<a href="#gallery" data-t="gallery">Gallery</a>');
+  if (!tabs.querySelector('[data-t="gallery"]')) {
+    const link = '<a href="#gallery" data-t="gallery">Gallery</a>', chart = tabs.querySelector('[data-t="chart"]');
+    C.first === false && chart ? chart.insertAdjacentHTML("afterend", link) : tabs.insertAdjacentHTML("afterbegin", link);
+  }
   let el = id("v-gallery");
-  if (!el) { el = document.createElement("div"); el.className = "card"; el.id = "v-gallery"; el.hidden = true; id("v-chart").after(el); }
+  if (!el) { el = document.createElement("div"); el.className = "card"; el.id = "v-gallery"; el.hidden = true; document.querySelector("#v-chart .plot").after(el); }
   el.innerHTML = '<div class="gbar"></div><div class="ggrid"></div><div class="gmore" hidden>Loading more…</div>';
   const bar = el.children[0], grid = el.children[1], more = el.children[2];
   const dlg = document.body.appendChild(Object.assign(document.createElement("dialog"), { id: "gdlg" }));
@@ -36,8 +39,7 @@
   const rank = C.rank || ((r) => (C.pic(r) ? 0 : 1));
 
   function compute() {
-    const q = G.q.trim().toLowerCase();
-    const rs = G.rows.filter((r) => (!G.fv || fget(r) === G.fv) && (!G.fam || fam(r) === G.fam) && (!q || C.search(r).toLowerCase().includes(q)));
+    const rs = (typeof visible === "function" ? visible() : G.rows).filter((r) => !G.fam || fam(r) === G.fam);
     const fo = (CFG.facet && CFG.facet.order) || [], fi = (r) => (CFG.facet ? fo.indexOf(fget(r)) + 1 || 99 : 0); // the first-order filter is also the first-order sort
     const rk = new Map(rs.map((r) => [r, rank(r) * 100 + fi(r)]));
     rs.sort((a, b) => rk.get(a) - rk.get(b) || (C.sort ? C.sort(a, b) : fam(a).localeCompare(fam(b))));
@@ -66,23 +68,19 @@
     if (!n) grid.innerHTML = '<p class="gnone">Nothing matches.</p>';
   }
   function drawBar() {
-    let chips = "";
-    if (CFG.facet) {
-      const c = {}; G.rows.forEach((r) => { const k = fget(r); c[k] = (c[k] || 0) + 1; });
-      const o = CFG.facet.order || [], ks = Object.keys(c).sort((a, b) => (o.indexOf(a) + 1 || 99) - (o.indexOf(b) + 1 || 99) || c[b] - c[a]);
-      chips = `<div class="gchips" role="group" aria-label="${h(CFG.facet.label)}"><button data-v="" class="${G.fv ? "" : "on"}">All</button>`
-        + ks.map((k) => `<button data-v="${h(k)}" class="${G.fv === k ? "on" : ""}">${h(k)} <small>${c[k].toLocaleString("en-US")}</small></button>`).join("") + "</div>";
-    }
+    const chips = ""; // the filters live in the filter pane beside the gallery
     const fams = G.mode === "fam" && !G.fam;
     bar.innerHTML = `${chips}<div class="grow"><span class="seg"><button data-m="fam" class="${fams ? "on" : ""}">Family</button><button data-m="all" class="${fams ? "" : "on"}">All</button></span>
-      <span id="gcount"></span>${G.fam ? `<button class="chip" data-fx>${h(G.fam)} ✕</button>` : ""}
-      <input type="search" placeholder="Search maker or model" aria-label="Search maker or model" value="${h(G.q)}"></div>`;
+      <span id="gcount"></span>${G.fam ? `<button class="chip" data-fx>${h(G.fam)} ✕</button>` : ""}</div>`;
     bar.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => { G.mode = b.dataset.m; G.fam = null; draw(); }));
-    bar.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => { G.fv = b.dataset.v || null; G.fam = null; draw(); }));
     const fx = bar.querySelector("[data-fx]"); if (fx) fx.onclick = () => { G.fam = null; G.mode = "fam"; draw(); };
-    bar.querySelector("input").oninput = (e) => { G.q = e.target.value; drawGrid(); };
   }
-  function draw() { if (!G.rows.length) { bar.innerHTML = `<p>Loading ${h(C.noun)}…</p>`; return; } drawBar(); drawGrid(); }
+  let sig = "";
+  function draw(force) { // filters, resizes and theme changes all call this; the grid is rebuilt only when what it shows changes
+    if (!G.rows.length) { bar.innerHTML = `<p>Loading ${h(C.noun)}…</p>`; return; }
+    const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam].join("|");
+    if (!force && s === sig && G.shown) return; sig = s; drawBar(); drawGrid(); }
+  window.gallery = { draw };
 
   function open(r) { // the detail card; heavy fields come from the record's shard, the same cache the chart uses
     const body = () => (typeof det === "function" ? det(r) : CFG.detail(r));
@@ -98,15 +96,20 @@
   grid.onclick = (e) => {
     const b = e.target.closest(".gc"); if (!b) return;
     const g = G.items[+b.dataset.i];
-    if (G.fams && g.length > 1) { G.fam = fam(g[0]); draw(); } else open(g[0]);
+    if (G.fams && g.length > 1) { G.fam = fam(g[0]); draw(); return; }
+    // the record opens in the detail pane beside the grid, as on the chart; a phone has no room for it, so a dialog
+    if (typeof _open === "function" && !matchMedia("(max-width: 760px)").matches) { S.sel = g[0]; _open(g[0]); grid.querySelectorAll(".gc.gsel").forEach((x) => x.classList.remove("gsel")); b.classList.add("gsel"); } else open(g[0]);
   };
 
   function show() {
     const on = location.hash === "#gallery";
-    el.hidden = !on; if (!on) return;
+    el.hidden = !on; const plot = document.querySelector("#v-chart .plot"); if (plot) plot.hidden = on; id("v-chart").classList.toggle("gal", on);
+    // the detail pane asks for a card, not a point, while the gallery shows (the chart's own words come back with the chart)
+    const sc = id("sidec"); if (sc && !S.sel) { if (on) { sc._chart = sc._chart || sc.innerHTML; sc.innerHTML = `<h2>Click a card</h2><p class="legend">Its record, with each value and its source, opens here.</p>`; } else if (sc._chart) sc.innerHTML = sc._chart; }
+    if (!on) return;
     tabs.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.t === "gallery"));
-    ["v-chart", "v-table", "v-sources"].forEach((x) => id(x) && (id(x).hidden = true));
-    if (!G.shown) draw();
+    ["v-table", "v-sources"].forEach((x) => id(x) && (id(x).hidden = true)); id("v-chart").hidden = false;
+    draw(true);
   }
   const start = () => { clearInterval(poll); if (G.rows.length) return; G.rows = S.rows; if (!el.hidden) draw(); };
   const poll = setInterval(() => { if (typeof S !== "undefined" && S.rows.length && (!C.wait || C.wait())) start(); }, 60);

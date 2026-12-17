@@ -34,7 +34,7 @@ import inbox  # noqa: E402
 import reviews as rv  # noqa: E402
 import scope  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+from _root import COMMS, REL, ROOT  # noqa: E402  (the repo you run in)
 AGENTS = scope.AGENTS
 MAX_BYTES = 5 * 1024 * 1024  # generated copies are built at publish time, not committed (owner, HFB-7031)
 
@@ -94,7 +94,7 @@ def check_inbox(rel: str, tree: gitview.Tree, base_tree: gitview.Tree, agent: st
 
 def check_claims(rel: str, files: list[str], tree: gitview.Tree) -> list[str]:
     stem = Path(rel).stem
-    if rel.endswith(".md") and tree.exists(f"claims/{stem}.yaml") and f"claims/{stem}.yaml" not in files:
+    if rel.endswith(".md") and tree.exists(f"{REL}claims/{stem}.yaml") and f"{REL}claims/{stem}.yaml" not in files:
         return [f"{rel}: rendered view edited without its .yaml"]
     if rel.endswith(".yaml") and tree.exists(rel):
         errs = claims.validate(stem, files=tree, text=tree.read(rel))
@@ -134,9 +134,9 @@ def main(argv: list[str]) -> int:
             problems.append(f"{f}: {why}")
         needs_review |= kind == scope.REVIEW
         needs_protocol |= kind == scope.PROTOCOL
-        if f.startswith("claims/"):
+        if f.startswith(f"{REL}claims/"):
             problems += check_claims(f, files, tree)
-        if f.startswith("inbox/") and f.endswith(".md"):
+        if f.startswith(f"{REL}inbox/") and f.endswith(".md"):
             errs, fm = check_inbox(f, tree, base_tree, agent)
             problems += errs
             if fm:

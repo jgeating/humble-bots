@@ -21,7 +21,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <script is:inline src={nav.themeJs}></script>
-  <script is:inline>try { if (localStorage.getItem('hb-rail') === '1') document.documentElement.dataset.rail = ''; } catch {}</script>
+  <script is:inline>try { const d = document.documentElement.dataset; if (localStorage.getItem('hb-rail') === '1') { d.rail = ''; if (sessionStorage.getItem('hb-peek')) d.peek = ''; } sessionStorage.removeItem('hb-peek'); } catch {}</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {canonical && <link rel="canonical" href={canonical} />}
@@ -83,14 +83,31 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         const set = (open) => { li.toggleAttribute('data-open', open); btn.setAttribute('aria-expanded', String(open)); };
         if (s in saved && !li.querySelector('.sec-row.on')) set(saved[s]);
         btn.addEventListener('click', () => {
-          if (root.hasAttribute('data-rail') && !root.hasAttribute('data-drawer')) { location.href = li.querySelector('.sec-link').href; return; }
+          if (root.hasAttribute('data-rail') && !root.hasAttribute('data-peek') && !root.hasAttribute('data-drawer')) { location.href = li.querySelector('.sec-link').href; return; }
           const open = !li.hasAttribute('data-open'); set(open); const o = get(); o[s] = open; put(o);
         });
       });
       document.querySelector('[data-rail-toggle]').addEventListener('click', () => {
-        const on = !root.hasAttribute('data-rail'); root.toggleAttribute('data-rail', on);
+        const on = !root.hasAttribute('data-rail'); root.toggleAttribute('data-rail', on); root.removeAttribute('data-peek'); nameToggle();
         try { localStorage.setItem('hb-rail', on ? '1' : '0'); } catch {}
       });
+      const nameToggle = () => { const b = document.querySelector('[data-rail-toggle]'), t = root.hasAttribute('data-rail') ? 'Keep sidebar open' : 'Collapse sidebar'; b.title = t; b.setAttribute('aria-label', t); };
+      nameToggle();
+      // A folded sidebar opens while the pointer or the keyboard focus is in it (owner, 2026-12-16).
+      const side = document.getElementById('sidebar'); let timer = 0, opened = 0, aimed = null;
+      const peek = (open, wait) => { clearTimeout(timer); timer = setTimeout(() => {
+        if (open && !root.hasAttribute('data-peek')) { opened = performance.now(); aimed = side.querySelector('.sec-row:hover')?.closest('.sec'); }
+        root.toggleAttribute('data-peek', open && root.hasAttribute('data-rail')); }, wait); };
+      side.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && peek(true, 70));
+      side.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && !side.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null) && peek(false, 160));
+      document.querySelector('main').addEventListener('pointerenter', () => root.hasAttribute('data-peek') && peek(false, 160));
+      side.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && peek(true, 0));
+      side.addEventListener('focusout', (e) => !side.contains(e.relatedTarget) && !side.matches(':hover') && peek(false, 0));
+      side.addEventListener('click', (e) => {
+        // opening moves the lower sections down: a click already on its way goes to the icon it was aimed at
+        if (aimed && performance.now() - opened < 350 && !aimed.contains(e.target)) { e.preventDefault(); e.stopPropagation(); location.href = aimed.querySelector('.sec-link').href; }
+        if (root.hasAttribute('data-peek')) try { sessionStorage.setItem('hb-peek', '1'); } catch {} // still open on the next page
+      }, true);
       const drawer = (open) => { root.toggleAttribute('data-drawer', open); if (open) document.querySelector('.sb-nav a')?.focus(); };
       document.querySelector('[data-drawer-open]').addEventListener('click', () => drawer(true));
       document.querySelector('[data-drawer-close]').addEventListener('click', () => drawer(false));

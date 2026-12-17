@@ -34,7 +34,7 @@ fixes and the cost of each override, and keeps this file in step with the rulebo
 - Read the project's decision log for what is intended (fits, contacts, options never fitted together, switches that are
   OFF), then measure. A docstring, a comment or the model's own clash check is a claim, not evidence.
 - Python: `$(git rev-parse --path-format=absolute --git-common-dir)/../.venv-cad/bin/python3` (build123d / OCP). Screws and holes: the `screw-modeling`
-  skill (`agents/skills/screw-modeling/SKILL.md` in humble-hustle) is the standard. Never run OCC and ngsolve in one process.
+  skill (`skills/screw-modeling/SKILL.md` in humble-hustle) is the standard. Never run OCC and ngsolve in one process.
   Geometry only, single-threaded on the laptop.
 - Keep reusable check scripts in the project's `review/scripts/` (section thickness, convexity and knife edges, sharp
   corners, hole L/D, bearing shoulder heights, hole measurement). Reuse what is there; check it before trusting it.

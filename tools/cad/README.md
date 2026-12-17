@@ -55,7 +55,7 @@ Prepped and cataloged in [industry_pulse/community_resources.md](industry_pulse/
 
 | Directory | Purpose |
 | :--- | :--- |
-| **`.agents/skills/`** | Antigravity custom skills (`onshape-featurescript`, `onshape-api-tools`, `onshape-modeling-workflows`, `onshape-settings-distribution`, `onshape-design-readiness`, `onshape-industry-pulse`). |
+| **`.skills/`** | Antigravity custom skills (`onshape-featurescript`, `onshape-api-tools`, `onshape-modeling-workflows`, `onshape-settings-distribution`, `onshape-design-readiness`, `onshape-industry-pulse`). |
 | **`tools/`** | Diagnostic scripts, REST API client, CLI exporter, local MCP server, and FeatureScript starter templates. |
 | **`workflows/`** | In-depth engineering guides: Top-down master model, sheet metal, Class-A surfacing continuity, and configurations/variables. |
 | **`settings/`** | Company preferences, custom material CSV libraries, drawing template standards (`.dwt`), and metadata schemas. |
