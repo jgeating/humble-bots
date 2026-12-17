@@ -128,7 +128,9 @@ A file with kinematic `bodies` (FORMAT.md) gets a **Pose** menu, a slider per jo
 switches between **Type** (the parts' `g` paths: actuators, tubes, structure, fasteners) and **Kinematics** (one group
 per rigid body at the top level, in the file's order, each with the parts riding on it; not nested by parent). An actuator comes as two parts, housing and output, on the
 two bodies it joins, so it splits as the arm moves; the output must be everything that turns (the whole output
-flange and its holes), not a slice of its face, or posing shows two hole patterns. Sections, measuring and snapshots follow the pose; a view link
+flange and its holes), not a slice of its face, or posing shows two hole patterns. In the Kinematics tree the output
+is listed (and shown or hidden) with its housing's body though it moves with the next, so a link shown alone never
+shows an actuator's insides; the two halves only need the same `g`. Sections, measuring and snapshots follow the pose; a view link
 keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body"` on an item (or `.body` on a shape).
 `examples/joint.py` has a base and a turning output.
 

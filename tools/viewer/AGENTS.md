@@ -14,7 +14,7 @@ Every change has to keep all of them working. Check each one that your change ca
 | Pictures to sketch on | Snapshot panel, `python -m cadview snap`, `cadview.snap.ortho()` | exact pixels per mm, ink from the image (not from edge lines), nothing from the UI in the picture |
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
 | Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection; thumbnails, not models, until one is picked |
-| Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output |
+| Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output; the output moves with the next body but is listed with the housing's (`listedWith`, matched by `g`) |
 | Sending a view to the sketchpad (owner sketches over it) | Snapshot panel (R), Enter | exact scale and axes in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 

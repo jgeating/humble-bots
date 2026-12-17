@@ -65,8 +65,10 @@ axis and `d` its direction in model coordinates at the pose the file was written
 `home` the angle of that pose (default 0); `type: "slide"` for a prismatic joint (then `lo` / `hi` / `home` in
 model units). A part's `k` names the body it rides on; parts without `k` stay with the ground. An actuator is two
 parts, its housing on one body and its output on the next, sharing its `g` group, so posing turns the output with
-the link it drives. The parts tree shows `g` paths in its Type view and bodies (parent → child) in its Kinematics
-view.
+the link it drives. The parts tree shows `g` paths in its Type view and one group per body in its Kinematics view.
+There a part is listed with its body's parent when its `g` group also has a part on that parent: an actuator's
+output moves with the next link but is shown and hidden with its housing, so showing one link alone never shows
+an actuator cut open. Give an actuator's two halves the same `g` and nothing else needs marking.
 
 Views are section presets. `normal` and `at` place the plane; the part on the side the normal points to stays and
 is seen from the other side; `flip` keeps the other side.

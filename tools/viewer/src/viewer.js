@@ -368,6 +368,11 @@ export function createViewer(host, opts = {}) {
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
     for (const it of items) { it.body = byName.get(it.p.k) || null; it.holder.matrixAutoUpdate = false; }
+    // listedWith: the body a part is listed and shown with. An actuator's output rides on the next body but sits in
+    // the tree with its housing, so showing one link never opens an actuator: a part is listed with its body's parent
+    // when its g group also has a part on that parent (FORMAT.md, Kinematics).
+    const onBody = new Set(items.map((it) => it.p.g + '\n' + (it.body?.n ?? '')));
+    for (const it of items) { const up = it.body?.parent; it.listedWith = up && it.p.g && onBody.has(it.p.g + '\n' + up.n) ? up : it.body; }
     poseBodies();
     root.updateMatrixWorld(true);
     const all = new THREE.Box3(); for (const it of items) { all.expandByPoint(it.lo); all.expandByPoint(it.hi); }

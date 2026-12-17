@@ -416,9 +416,10 @@ export function mountApp(host, o = {}) {
   let nodes = [], rootNode = null;
   // the levels a part sits under: its type path, or its rigid body, one group per body at the top level in the
   // file's order (parts on no body: the first body). Bodies are not nested by parent: that is for a later URDF view.
+    // An actuator's output is listed with its housing's body (listedWith), though it moves with the next one.
   function pathOf(it) {
     if (treeMode !== 'kin' || !v.bodies.length) return (it.p.g || '').split('/').filter(Boolean);
-    return [(v.items[it.k].body || v.bodies[0]).n];
+    return [(v.items[it.k].listedWith || v.bodies[0]).n];
   }
   function drawPose() {
     if (!posePop) return; posePop.textContent = '';
@@ -444,7 +445,7 @@ export function mountApp(host, o = {}) {
     if (!tree) return;
     rootNode = { name: m.title || 'Model', kids: new Map(), leaves: [], open: true, depth: 0 }; nodes = [rootNode];
     if (treeMode === 'kin') for (const b of v.bodies) {             // body groups in the file's order (base first), empty ones left out
-      if (!v.items.some((it) => (it.body || v.bodies[0]) === b)) continue;
+      if (!v.items.some((it) => (it.listedWith || v.bodies[0]) === b)) continue;
       const k = { name: b.n, kids: new Map(), leaves: [], open: false, up: rootNode, depth: 1 }; rootNode.kids.set(b.n, k); nodes.push(k);
     }
     for (const it of v.items) {
