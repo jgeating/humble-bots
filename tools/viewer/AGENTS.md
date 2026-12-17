@@ -95,6 +95,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 - **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle
   read `sketchpad=1` as the pad's address and posted to the page's own site). `npm run build` stamps `index.html` and
   `examples/widget.html` with `cadview.js?v=<hash>`; a copy elsewhere stamps its page with `node scripts/stamp.mjs <page>`.
+- **Frames keep no view in the address.** A browser hands a frame its last address back on a refresh, so a framed
+  viewer that read `#view=` reopened wherever it was last zoomed. Only a page of its own keeps the view there
+  (`hash=1` turns it on in a frame).
 - **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
   `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.

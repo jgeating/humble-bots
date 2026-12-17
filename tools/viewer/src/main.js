@@ -52,7 +52,10 @@ const boot = () => {
   // on this computer the page offers "Send to sketchpad" (the concept-seed pad's shots server); ?sketchpad=0 turns it off
   if (!o.sketchpad && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = PAD;
   if (o.sketchpad === '0') o.sketchpad = undefined;
-  host.app = mountApp(host, { ...o, hash: true });
+  // The view lives in the address (#view=…) on a page of its own, for links. In a frame (the arm hub) it does not: the
+  // browser hands a frame its last address back on a refresh, which reopened the viewer wherever it was last zoomed.
+  let framed = true; try { framed = window.top !== window; } catch (e) { /* a cross-origin parent: framed */ }
+  host.app = mountApp(host, { ...o, hash: !framed || flag(q.get('hash')) });
   window.cadview = host.app;           // for scripts and headless snapshots
 };
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }

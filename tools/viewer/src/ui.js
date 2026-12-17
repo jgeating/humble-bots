@@ -549,7 +549,7 @@ export function mountApp(host, o = {}) {
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
     buildTree(m); drawPresets(m);
-    if (first) { const s = readHash(); if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); }
+    if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); }
     const tris = m._tris || 0;
     if (stamp) stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · ');
     if (tris > BIG_TRIS && ui === 'full') {
@@ -603,7 +603,7 @@ export function mountApp(host, o = {}) {
       const d = await fetchDoc(resolve(e.file, index.base)); if (seq !== loadSeq) return;
       const keep = same ? v.selection.map((r) => ({ ...r, n: v.items[r.k]?.p.n })) : [];
       entry = m; d.v = d.v ?? e.v; d.note = d.note || e.note || ''; d.time = d.time || e.time || '';
-      setModel(d, same || (!!readHash() && !doc));
+      setModel(d, same || (!!o.hash && !!readHash() && !doc));
       if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
