@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-17 **Libraries has three groups:** Vendor lists (Manufacturing; Components, Systems), Product libraries (robot arms, then grippers and data collection devices) and Component libraries (actuators, motors, fans, extrusions, then gearboxes and linear transmissions). Replaces the 2026-12-15 two groups.
 - 2026-12-16 **Manufacturing opens on every kind of shop, with every filter group folded** (owner, replacing the open basic groups on this page).
 - 2026-12-16 **Manufacturing has a Machines view:** every machine the shops list, searchable, with an estimated price, its reason and how good the estimate is.
 - 2026-12-16 **Components ranks by relevance: names a robotics engineer already knows and resellers of the big robot and actuator brands come first** (Seeed Studio and RobotShop near the top), weighed with fit for professional and research use; school-competition suppliers stay listed, lower down. (Owner, later the same day, replacing research fit alone.)
@@ -20,7 +21,6 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **An embedded page is the whole page.** No site title, tabs or comments around it; no tabs for the files behind it.
 - 2026-12-15 **The sidebar is the only navigation between pages.** A page's own bar holds its name and its views.
 - 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them).
-- 2026-12-17 **Libraries has three groups:** Vendor lists (Manufacturing, Components, Systems), Product libraries (robot arms, then grippers and data collection devices) and Component libraries (actuators, motors, fans, extrusions, then gearboxes and linear transmissions). Replaces the 2026-12-15 two groups.
 - 2026-12-16 **Components became "Components, Systems"** in the sidebar and on the page, at the owner's word; the address stays /libraries/components/.
 - 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
 - 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. Private projects are not shown anywhere.

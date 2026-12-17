@@ -106,7 +106,8 @@ async function boot() {
     if (!r) { history.replaceState(null, "", "#chart"); route(); return; } // gone from this library: open the chart as usual
     history.replaceState(null, "", "#chart"); route(); S.sel = r; S.stsel = null; _open(r); draw(); };
   go(); window.addEventListener("hashchange", go);
-  if (window.linkedReady) linkedReady.then(() => { draw(); if (S.sel) _open(S.sel); });
+  if (window.linkedReady) linkedReady.then(() => { draw(); if (S.sel) _open(S.sel); // the chart key names the ring
+    const lg = document.querySelector(".legend"); if (lg && S.rows.some((r) => linkedOf(r.id).length)) lg.insertAdjacentHTML("beforeend", " Ringed dot: has linked parts in other libraries."); });
 }
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
 function makers() {
