@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-45 drops · 8 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+47 drops · 10 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -16,6 +16,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | fans-pq-curves | searched | 11 | claude-subagent (claude-opus-5-5) | 2026-12-16 | 0 | 11 | 0 | no |
 | fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
+| zfill-pq-gdstime-ystech | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 6 | 2 | 0 | no |
+| zfill-pq-protechnic-evercool | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 114 | 2 | 0 | yes |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -194,4 +196,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_zfill-l0_20261215**: 36 pages, 0 new records, saturated no. Fill of L0 fans: 63 of 96 records get their missing field (Orion 12 frame, NMB 9 frame, Oriental Motor 12 frame, ebm-papst 8 frame + 1 voltage, Comair Rotron 6 voltage, Wonsmart 15 frame (2 with noise, 1 more noise)). Not published: Xinruilian 15 airflow, YS Tech 10 noise (only '<17'), Nidec 3 noise, Wonsmart 2 noise. Left: Wonsmart 3 frame sizes (drawing images on a CDN that refuses scripts).
   Queries (1): fans L0 worklist (96 records): frame size, max airflow, voltage, noise from saved maker files first, then the maker's own pages
+
+### zfill-pq-gdstime-ystech (searched)
+
+- **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-pq-gdstime-ystech_20261216**: 6 pages, 0 new records, saturated no. GDSTIME: 57 of 60 series have a P@Q chart in the saved page-1 spec image (the sheet was cropped and traced) (at rated voltage, several speeds, CFM vs inH2O) in the left half of the page-1 spec image; 2 series (pro1/67, pro1/77) have no such image saved, pro1/106 shows none. Filled 298 of 1036 rows from 51 charts; rows whose speed has no curve on the chart (or whose ends miss the table by more than the gate) stay open. YS Tech USA: no chart image on the site, nothing filled.
+  Queries (2): GDSTIME spec-image P-Q charts, 57 series · YS Tech USA product pages for P-Q chart images
+
+### zfill-pq-protechnic-evercool (searched)
+
+- **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-pq-protechnic-evercool_20261216**: 114 pages, 0 new records, saturated yes. Protechnic Electric prints no P-Q chart anywhere on its public site (product pages hold a photo and an outline drawing; no catalogue PDF; sitemap lists no download page): 0 of 1,033 fillable. Evercool: 55 more P-Q curves, all on the grey (M or H) speed line that the colour tracer could not separate from the grid.
+  Queries (2): protechnic.com.tw size pages (46), images viewed · evercool.com.tw P-Q chart images re-traced
 
