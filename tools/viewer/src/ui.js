@@ -102,7 +102,7 @@ export function mountApp(host, o = {}) {
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
     // two ways to group the parts: by type (the file's g paths) or by kinematic body (shown only when the file has bodies)
     B.treeType = btn('Type', 'Group the parts by type: actuators, tubes, structure, fasteners', { 'aria-pressed': 'true', onclick: () => setTreeMode('type') });
-    B.treeKin = btn('Kinematics', 'Group the parts by the rigid body they move with: base, shoulder, upper arm…', { 'aria-pressed': 'false', onclick: () => setTreeMode('kin') });
+    B.treeKin = btn('Kinematics', 'Group the parts by the rigid body they move with: base, upper shoulder, lower shoulder…, one group each', { 'aria-pressed': 'false', onclick: () => setTreeMode('kin') });
     const modeBox = el('div', { class: 'cv-seg cv-treemode', role: 'group', 'aria-label': 'Group parts by', hidden: true }, B.treeType, B.treeKin);
     B.treeTitle = el('b', { text: 'Parts' });
     side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.expand, B.showAll), search, tree);
@@ -414,11 +414,11 @@ export function mountApp(host, o = {}) {
   // ---- parts tree: every level of the assembly, drawn when opened (fast for thousands of parts), an eye to show or
   // hide a part or a whole subassembly, a click to select. Repeated names get <1>, <2>..., as in Onshape.
   let nodes = [], rootNode = null;
-  // the levels a part sits under: its type path, or its body's chain from the ground (parts on no body: the first body)
+  // the levels a part sits under: its type path, or its rigid body, one group per body at the top level in the
+  // file's order (parts on no body: the first body). Bodies are not nested by parent: that is for a later URDF view.
   function pathOf(it) {
     if (treeMode !== 'kin' || !v.bodies.length) return (it.p.g || '').split('/').filter(Boolean);
-    const out = []; for (let b = v.items[it.k].body || v.bodies[0]; b; b = b.parent) out.unshift(b.n);
-    return out;
+    return [(v.items[it.k].body || v.bodies[0]).n];
   }
   function drawPose() {
     if (!posePop) return; posePop.textContent = '';
@@ -443,6 +443,10 @@ export function mountApp(host, o = {}) {
     for (const it of v.items) { const key = it.p.g + '/' + it.p.n; seen[key] = (seen[key] || 0) + 1; it.label = count[key] > 1 ? `${it.p.n} <${seen[key]}>` : it.p.n; }
     if (!tree) return;
     rootNode = { name: m.title || 'Model', kids: new Map(), leaves: [], open: true, depth: 0 }; nodes = [rootNode];
+    if (treeMode === 'kin') for (const b of v.bodies) {             // body groups in the file's order (base first), empty ones left out
+      if (!v.items.some((it) => (it.body || v.bodies[0]) === b)) continue;
+      const k = { name: b.n, kids: new Map(), leaves: [], open: false, up: rootNode, depth: 1 }; rootNode.kids.set(b.n, k); nodes.push(k);
+    }
     for (const it of v.items) {
       let n = rootNode;
       for (const s of pathOf(it)) { if (!n.kids.has(s)) { const k = { name: s, kids: new Map(), leaves: [], open: false, up: n, depth: n.depth + 1 }; n.kids.set(s, k); nodes.push(k); } n = n.kids.get(s); }

@@ -98,6 +98,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 - **Frames keep no view in the address.** A browser hands a frame its last address back on a refresh, so a framed
   viewer that read `#view=` reopened wherever it was last zoomed. Only a page of its own keeps the view there
   (`hash=1` turns it on in a frame).
+- **Lighting.** Default (CAD) mode: a key light and a soft fill, both moving with the camera, over a dim sky/ground
+  light; materials roughness 0.42, metalness 0.15 (`LIGHT`, `std` in viewer.js). An even bright fill read as flat;
+  an environment map washed dark parts out. Photo mode has its own studio.
 - **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
   `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.

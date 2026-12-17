@@ -125,12 +125,16 @@ export function createViewer(host, opts = {}) {
   const scene = new THREE.Scene();
   const pcam = new THREE.PerspectiveCamera(30, 1, 0.1, 5000), ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 5000);
   let camera = pcam;
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x555a60, 0.85 * PI), sun = new THREE.DirectionalLight(0xffffff, 0.55 * PI);
-  scene.add(hemi, sun, sun.target);
+  // CAD lighting: a key light above-left of the eye and a soft fill from the other side, both moving with the camera,
+  // over a dimmer sky/ground fill, so curved faces shade from light to dark and read as round (the old even fill
+  // made housings look flat). Photo mode has its own (setPhoto).
+  const LIGHT = { hemi: 0.5 * PI, sun: 0.85 * PI, fill: 0.25 * PI };
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x555a60, LIGHT.hemi), sun = new THREE.DirectionalLight(0xffffff, LIGHT.sun), fill = new THREE.DirectionalLight(0xdfe8ff, LIGHT.fill);
+  scene.add(hemi, sun, sun.target, fill, fill.target);
   renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const clip = new THREE.Plane(new V3(0, 0, -1), 1e9);
   const root = new THREE.Group(), capRoot = new THREE.Group(), ghostRoot = new THREE.Group(); scene.add(root, capRoot, ghostRoot);
-  const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.08, roughness: 0.72, side: THREE.DoubleSide, clippingPlanes: [clip],
+  const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.15, roughness: 0.42, side: THREE.DoubleSide, clippingPlanes: [clip],
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, o));
   const dpr = () => renderer.getPixelRatio();
   // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
@@ -205,7 +209,7 @@ export function createViewer(host, opts = {}) {
     if (on && !envTex) envTex = studio();
     renderer.toneMapping = on ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping; renderer.toneMappingExposure = 0.85;
     renderer.outputColorSpace = on ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = on;
-    scene.environment = on ? envTex : null; sun.castShadow = on; sun.intensity = on ? 1.5 : 0.55 * PI; hemi.intensity = on ? 0.25 : 0.85 * PI;     // photo: the studio environment does most of the lighting
+    scene.environment = on ? envTex : null; sun.castShadow = on; sun.intensity = on ? 1.5 : LIGHT.sun; hemi.intensity = on ? 0.25 : LIGHT.hemi; fill.intensity = on ? 0 : LIGHT.fill;     // photo: the studio environment does most of the lighting
     for (const it of items) {
       if (on && !it.pm) it.pm = photoMat(it.p);
       it.base = on ? it.pm : it.sm; if (it.mat !== addMat) it.mat = it.base; it.mesh.material = it.mat;
@@ -234,6 +238,8 @@ export function createViewer(host, opts = {}) {
     lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = 0.004 * R;
     sun.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), -0.4 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), 0.6 * D);
     sun.target.position.copy(cam.target); sun.target.updateMatrixWorld();
+    fill.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), 0.7 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), -0.3 * D);
+    fill.target.position.copy(cam.target); fill.target.updateMatrixWorld();
     if (S.photo) { const s = sun.shadow.camera; s.left = s.bottom = -1.3 * R; s.right = s.top = 1.3 * R; s.near = 0.1; s.far = 2 * D + 6 * R; s.updateProjectionMatrix(); }
     changed();
   }

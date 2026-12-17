@@ -125,9 +125,10 @@ thousands of parts stay quick.
 ### Kinematics, posing, the two trees
 
 A file with kinematic `bodies` (FORMAT.md) gets a **Pose** menu, a slider per joint and **Home**, and the parts panel
-switches between **Type** (the parts' `g` paths: actuators, tubes, structure, fasteners) and **Kinematics** (the rigid
-bodies, parent → child, each with the parts riding on it). An actuator comes as two parts, housing and output, on the
-two bodies it joins, so it splits as the arm moves. Sections, measuring and snapshots follow the pose; a view link
+switches between **Type** (the parts' `g` paths: actuators, tubes, structure, fasteners) and **Kinematics** (one group
+per rigid body at the top level, in the file's order, each with the parts riding on it; not nested by parent). An actuator comes as two parts, housing and output, on the
+two bodies it joins, so it splits as the arm moves; the output must be everything that turns (the whole output
+flange and its holes), not a slice of its face, or posing shows two hole patterns. Sections, measuring and snapshots follow the pose; a view link
 keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body"` on an item (or `.body` on a shape).
 `examples/joint.py` has a base and a turning output.
 
