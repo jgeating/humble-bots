@@ -106,8 +106,7 @@ async function boot() {
     if (!r) { history.replaceState(null, "", "#chart"); route(); return; } // gone from this library: open the chart as usual
     history.replaceState(null, "", "#chart"); route(); S.sel = r; S.stsel = null; _open(r); draw(); };
   go(); window.addEventListener("hashchange", go);
-  if (window.linkedReady) linkedReady.then(() => { draw(); if (S.sel) _open(S.sel); // the chart key names the ring
-    const lg = document.querySelector(".legend"); if (lg && S.rows.some((r) => linkedOf(r.id).length)) lg.insertAdjacentHTML("beforeend", " Ringed dot: has linked parts in other libraries."); });
+  if (window.linkedReady) linkedReady.then(() => { route(); if (S.sel) _open(S.sel); }); // redraw: the rings, and the key that names them
 }
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
 function makers() {
@@ -163,7 +162,7 @@ function rail() {
     ${_sec("group", G().label, `<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
     ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
-    <p class="legend">${CFG.legend || ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
+    <p class="legend">${CFG.legend || ""}${window.linkedOf && S.rows.some((r) => linkedOf(r.id).length) ? " Ringed dot: has linked parts in other libraries." : ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
   const R = $("rail"), redo = () => { rail(); draw(); };
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
