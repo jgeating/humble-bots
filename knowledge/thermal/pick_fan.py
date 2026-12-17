@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from knowledge.thermal import fan_series as fs  # noqa: E402
 
-LIB = Path(__file__).resolve().parents[3] / "humble-hustle/libraries/fans/data/fans.json"
+LIB = Path(__file__).resolve().parents[2] / "libraries/fans/data/fans.json"
 # typical 60 x 25 mm axial curve, as fractions of free air and shut-off (San Ace 9S0612, maker's chart): note the flat stall shelf
 SHAPE = ((0, 1), (.125, .84), (.25, .695), (.374, .53), (.5, .4), (.625, .365), (.75, .32), (.875, .2), (1, 0))
 

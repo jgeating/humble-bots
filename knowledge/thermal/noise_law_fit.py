@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-LIB = Path(__file__).resolve().parents[3] / "humble-hustle/libraries/fans/data/fans.json"
+LIB = Path(__file__).resolve().parents[2] / "libraries/fans/data/fans.json"
 
 
 def families(records):
