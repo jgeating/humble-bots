@@ -23,7 +23,7 @@ sources:
 
 ## The post for the owner
 
-1. **Headline: one plain sentence, ≤ 15 words, what changed and what it means for the design.** Lead with the finding and the one number that matters, with its unit and what it is measured against. No insider shorthand, no bare verdicts.
+1. **Headline: one plain sentence, ≤ 15 words (owner, 2026-12-17: fine for now, may change), what changed and what it means for the design.** Lead with the finding and the one number that matters, with its unit and what it is measured against. No insider shorthand, no bare verdicts.
    - Good: "Bracket holds 2× its rated load at full travel; 18 % lighter than last week."
    - Bad: "Job 347 h=1.5 done." "Update on structures work." "FEA results attached."
 2. **Body: at most 3 lines,** what was checked, what it found, what it means. Say how sure it is in two words ("estimate, unchecked", "solved, mesh-checked") and its level (exploration, baseline or locked).
@@ -36,6 +36,8 @@ sources:
    - Readable on a phone: shrunk to 390 px wide, every label still reads; plots no wider than about 2:1.
    - Never a terminal screenshot, a raw table or a wall of text as the picture. Before/after side by side beats two posts.
 4. **`link` to the full report:** the report page, the PR, the run folder's README. The post never tries to hold it all.
+   A lab page or a file on GitHub are both fine, as long as it reliably opens (owner, 2026-12-17): pushed to main, and
+   a format GitHub shows (Markdown, PNG, PDF). An HTML report goes on the lab, because GitHub shows HTML as source.
 5. **`details` is for agents,** folded away: paths, run ids, settings, next steps. Eight lines at most.
 6. **`needs-you` is a decision brief:** one decision per post, the question in plain words, A = your pick and B = the runner-up drawn on the picture, what A costs against B, what a yes starts. Ask once.
 
