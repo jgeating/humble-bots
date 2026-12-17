@@ -4,6 +4,7 @@ Open libraries and workflows for building robot hardware with a small team of AI
 
 | Folder | What it holds |
 |---|---|
+| [`handbook/`](handbook/) | **Start here.** Everything we've learned, by domain (structures, thermal, EM, CAD, PCBs, libraries, site, reporting, agents, compute, process): methods, lessons, gotchas, decisions. Every PR that changes how we work updates it. |
 | [`site/`](site/) | The website: blog, about, and the library explorers, built with Astro and deployed to GitHub Pages. |
 | [`libraries/`](libraries/) | Benchmark libraries of bought parts: robot joint actuators and motors, robot arms, aluminium extrusions. Each one has a schema, a builder, review notes and an explorer page. [`libraries/common/`](libraries/common/) holds the shared pipeline and a template for starting a new library. |
 | [`knowledge/`](knowledge/) | Executable first principles: small models with tests (electromagnetics, geometry, PCB assembly lint). |
