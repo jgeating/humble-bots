@@ -39,8 +39,9 @@ def main():
     st = json.loads((SRC / 'story.json').read_text())
     chapters = st['chapters']
     last = max(c['d'] for c in chapters)
+    intro = text(st['intro']).replace(', oldest first', '').replace(' New steps are added at the bottom.', '')  # about the hub, not the arm
     out = ['---', f"title: {st['title']}", '---', '',
-           f"*{text(st['intro'])} Last step added {last}.*", '']
+           f"*{intro} Last step added {last}.*", '']
     img = HERE / 'img'
     if img.exists():
         shutil.rmtree(img)

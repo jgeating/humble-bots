@@ -2,7 +2,7 @@
 title: How the arm came together
 ---
 
-*A short picture story of the design so far, oldest first. New steps are added at the bottom. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-16.*
+*A short picture story of the design so far. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-16.*
 
 ## 1. Pick the motors first
 
