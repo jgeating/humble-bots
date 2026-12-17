@@ -48,7 +48,8 @@ const ALL: Section[] = [
       { slug: 'penny', title: 'Penny', blurb: 'A rideable swerve-drive robot.', tabs: [
         { slug: '', title: 'Overview', md: 'penny' } ] },
       { slug: 'knob', title: 'Knob', blurb: 'Coming soon.', tabs: [] },
-      { slug: 'robot-arm', title: 'Robot arm', blurb: 'Coming soon.', tabs: [] },
+      { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
+        { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' } ] },
     ],
   },
 ];
@@ -59,7 +60,8 @@ const ALL: Section[] = [
 // Projects = Penny, Knob, Robot arm (private projects are not shown).
 // Any other page keeps its name in the sidebar but shows only a placeholder, and none of its files
 // are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
-export const RELEASED = new Set(['libraries/*', 'workflows/ecad']);
+// 2026-12-17: the owner released the robot arm's picture story under Projects.
+export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/robot-arm']);
 const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
 const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
 
