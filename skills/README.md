@@ -7,6 +7,7 @@ The one home for shared agent skills: each folder is a `SKILL.md` plus any scrip
 | [`crosscheck`](crosscheck/SKILL.md) | agents | Independent reviews of one piece of work from other models |
 | [`lockstep`](lockstep/SKILL.md) | process | One small step at a time, checking in with the owner |
 | [`single-truth`](single-truth/SKILL.md) | process | One truth file, stamps and a sync check keep pages in step |
+| [`quiet-cooling`](quiet-cooling/SKILL.md) | thermal | Quiet forced-air cooling: heat map, fins, duct, fan, soft mount, then CFD |
 | [`magnetic-fea`](magnetic-fea/SKILL.md) | em | Magnetostatic FEA for PM and PCB-stator machines |
 | [`screw-modeling`](screw-modeling/SKILL.md) | cad | Real fasteners and holes in CAD |
 | [`sketch-geometry`](sketch-geometry/SKILL.md) | cad | Planar outlines built like a CAD sketch |

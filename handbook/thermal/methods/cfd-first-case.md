@@ -1,6 +1,6 @@
 ---
 owner: thermals
-status: draft
+status: working
 last_reviewed: 2026-12-16
 sources:
   - first laminar CFD case (curved cooling passage round a motor), 2026-12-16
@@ -25,8 +25,9 @@ sources:
 - The straight-duct case matches the textbook f·Re and Nu.
 - The FE mesh has the passage's volume (netgen can return a hollow surface with no error).
 - Three meshes agree.
+- A second, unrelated solver agrees: OpenFOAM matched the curved case within 0.1 % on pressure and 1 % on heat at three speeds ([ladder](cfd-openfoam-ladder.md)).
 
 ## Known limits
 
 - ngsolve with a direct solver is comfortable to about 250,000 unknowns, about a minute a step on a 32-core workstation: one passage, not a whole housing.
-- Laminar only so far.
+- Laminar only. For turbulence, jets or a whole housing, use the [OpenFOAM ladder](cfd-openfoam-ladder.md).
