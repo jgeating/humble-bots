@@ -24,7 +24,7 @@ sources:
 ## Steps: status cards and room posts
 
 1. **Status cards** are the cheap live view: push them when state changes. The owner may exempt them from review; reports and decisions are not exempt.
-2. **Room posts for a person:** one plain headline they get at a glance plus one punchy picture, unless there is a real reason not to.
+2. **Room posts for a person:** one plain headline they get at a glance plus one punchy picture or animation and a link to the full report. Full etiquette: [room posting](room-posting.md).
 3. **Agent-to-agent detail** goes in the addressed lane (a `to` field), folded; never address agents by name inside the headline text.
 4. Every work block ends with a hub card and a notes update.
 

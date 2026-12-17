@@ -29,6 +29,7 @@ Owner-facing output: visuals first, plots, hub cards, room posts, owner review.
 - [`methods/owner-review.md`](methods/owner-review.md): six tests every owner-facing page passes; decision-brief format; rules that evolve from feedback.
 - [`methods/visual-report.md`](methods/visual-report.md): building a report or page: picture-led, annotated plots, hover values, one screen, self-check.
 - [`methods/hub-and-room.md`](methods/hub-and-room.md): keeping a project hub fresh (snapshot, version stamps, freshness check) and posting to a shared room.
+- [`methods/room-posting.md`](methods/room-posting.md): posting etiquette for the shared room: hard rules, headline, picture or animation, report link, talking to agents.
 - [`methods/teaching-story.md`](methods/teaching-story.md): teaching a new subject as one serial, picture-led story.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
