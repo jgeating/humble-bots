@@ -1,11 +1,20 @@
 ---
 owner: cad-architect
-status: draft
+status: working
 last_reviewed: 2026-12-16
-sources: []
+sources: [owner feedback 2026-11-27 to 2026-12-16]
 ---
 
 # CAD: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-16 **Side sessions spawned under a role session confused who owned what** → one lead session per CAD stream; message existing role sessions, never start nested ones.
+- 2026-12-16 **The owner wants the CAD method chosen on evidence** → method trade: the same complex part built three ways (build123d, FeatureScript, native/browser), timed and compared, before standardising.
+- 2026-12-15 **Browser CAD trial went one feature per check-in on a settled design; too slow** → when the design is settled, finish a whole unit (e.g. a complete skeleton document) per check-in with one screenshot; still stop before a plan change or any API spend.
+- 2026-12-15 **Agent left a pile of browser tabs open in the owner's browser** → one reused tab per CAD document; close finished tabs; leave only the review tab.
+- 2026-12-15 **Tabs, folders and mate connectors came out in creation order (L2 before L0, MC 2 before MC 1)** → order everything by kinematic chain or build order and number names so sorting matches, before showing.
+- 2026-12-15 **Default planes and skeleton sketches cluttered every view** → hide planes and sketches (derived too) by default; one toggle shows the wireframe aids.
+- 2026-11-28 **A major interface renovation needed one session in charge** → for a renovation the CAD session sets the interface (bore, seats, envelope) and directs the component sessions at milestones; each still owns its internals.
+- 2026-11-27 **CAD session asked the owner to pick motor internals another session was developing** → never set or derive another stream's geometry; negotiate with that session using measured facts and a concrete proposal; the owner hears the outcome.
+- 2026-11-27 **Deep pocket with sharp inside corners at a screw cut-out** → raise manufacturability needs early: inside corners get a cutter radius, and the mating part gives way for it.
