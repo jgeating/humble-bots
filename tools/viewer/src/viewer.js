@@ -366,12 +366,20 @@ export function createViewer(host, opts = {}) {
     emit('load', m);
   }
 
+  // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
+  // and clicks go through it to what is behind, as in Onshape.
+  function seeMat(it) {
+    if (it.seeM && it.seeFor === it.mat) return it.seeM;
+    it.seeM?.dispose(); it.seeFor = it.mat;
+    it.seeM = it.mat.clone(); Object.assign(it.seeM, { transparent: true, opacity: 0.15, depthWrite: false }); return it.seeM;
+  }
   function apply() {
     const cutting = S.axis !== 'off';
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.position.copy(it.off); it.holder.visible = it.on;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
-      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on;
+      it.mesh.material = it.see ? seeMat(it) : it.mat;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
+      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on && !it.see;
     }
     if (sel.some((r) => !items[r.k]?.on) || (hov && !items[hov.k]?.on)) { sel = sel.filter((r) => items[r.k]?.on); if (hov && !items[hov.k]?.on) hov = null; drawMarks(); emit('selection', sel); }
     const shown = new Map(items.map((it) => [it.p.n, it.on]));
@@ -434,7 +442,7 @@ export function createViewer(host, opts = {}) {
   function hitAt(x, y) {
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
-    const vis = items.filter((it) => it.on), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
+    const vis = items.filter((it) => it.on && !it.see), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
     const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= 1) || hits[0];
     return h ? { h, it: of(h) } : null;
   }
@@ -612,6 +620,14 @@ export function createViewer(host, opts = {}) {
   // The pivot: the model point under the cursor, if any. Off the model, the target (the screen centre) as before.
   const pointOn = (x, y) => { const h = big() ? null : hitAt(x, y); return h ? h.h.point.clone() : null; };
   let pivot = null, wheelAt = null;
+  // Zoom box (Onshape's W): the next left-drag draws a box, and the view zooms so the box fills it.
+  let boxArmed = false, box0 = null, boxEl = null;
+  function boxZoom(a, b) {
+    const r = canvas.getBoundingClientRect(), w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y); if (w < 6 || h < 6) return;
+    const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, at = pointOn(cx, cy);
+    pan(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy, at);
+    zoom(Math.max(w / r.width, h / r.height), r.left + r.width / 2, r.top + r.height / 2, at && at.clone());
+  }
   const ptrs = new Map(); let mode = null, moved = 0, pinch = 0, twist = 0, button = 0, hoverAt = null, hoverRaf = 0;
   const big = () => (model?._tris || 0) > (opts.hoverLimit ?? 1e7);       // hover is a raycast per move: skipped on huge models
   function hoverSoon(x, y) {
@@ -627,6 +643,7 @@ export function createViewer(host, opts = {}) {
     // Onshape's mouse: right-drag turns, middle-drag or Ctrl + right-drag pans. Left-drag also turns (trackpads,
     // touch, and what most web viewers do); Shift-drag pans.
     button = e.button;
+    if (ptrs.size === 1 && boxArmed && e.button === 0) { mode = 'box'; box0 = { x: e.clientX, y: e.clientY }; boxEl = Object.assign(document.createElement('div'), { className: 'cv-zbox' }); host.append(boxEl); return; }
     if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
     if (mode === 'orbit' || mode === 'pan') pivot = pointOn(e.clientX, e.clientY);
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
@@ -636,7 +653,8 @@ export function createViewer(host, opts = {}) {
     const p = ptrs.get(e.pointerId);
     if (!p) { if (!ptrs.size) { if (rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); if (e.pointerType === 'mouse') hoverSoon(e.clientX, e.clientY); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y, a0 = angAt(p.x, p.y); p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-    if (mode === 'orbit') turn(-dx * 0.0075, -dy * 0.0075, pivot);
+    if (mode === 'box') { const r = host.getBoundingClientRect(); Object.assign(boxEl.style, { left: Math.min(box0.x, p.x) - r.left + 'px', top: Math.min(box0.y, p.y) - r.top + 'px', width: Math.abs(p.x - box0.x) + 'px', height: Math.abs(p.y - box0.y) + 'px' }); }
+    else if (mode === 'orbit') turn(-dx * 0.0075, -dy * 0.0075, pivot);
     else if (mode === 'roll') roll(wrap(angAt(p.x, p.y) - a0));
     else if (mode === 'pan') pan(dx, dy, pivot);
     else if (mode === 'pinch' && ptrs.size >= 2) {
@@ -647,6 +665,10 @@ export function createViewer(host, opts = {}) {
   canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; hover(null); });
   const lift = (e) => {
     if (!ptrs.has(e.pointerId)) return;
+    if (mode === 'box') {
+      const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
+      boxEl?.remove(); boxEl = null; mode = null; api.zoomBox(false); if (e.type === 'pointerup') boxZoom(box0, p); return;
+    }
     const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
     mode = ptrs.size === 1 ? 'orbit' : null; pivot = null; host.classList.remove('cv-rolling');
@@ -677,13 +699,14 @@ export function createViewer(host, opts = {}) {
   function getState() {
     return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
       x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
-      hide: items.filter((it) => !it.on).map((it) => it.k) };
+      hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k) };
   }
   function setState(s) {
     if (!s) return;
     if (s.q) cam.q.fromArray(s.q).normalize(); if (s.t) cam.target.fromArray(s.t); if (s.d) cam.dist = s.d;
     if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.te !== undefined) S.tangent = !!s.te; if (s.x !== undefined) S.explode = s.x;
     if (s.hide) { const h = new Set(s.hide); for (const it of items) it.on = !h.has(it.k); }
+    if (s.see) { const h = new Set(s.see); for (const it of items) it.see = h.has(it.k); }
     if (s.s) { S.normal.fromArray(s.s.n); S.axis = 'n'; S.at = s.s.at; S.flip = !!s.s.f; S.preset = s.s.p ?? -1; } else if (s.s === null) S.axis = 'off';
     if (s.ph !== undefined && !!s.ph !== S.photo) setPhoto(!!s.ph);
     apply(); place();
@@ -703,6 +726,11 @@ export function createViewer(host, opts = {}) {
     flipCut() { S.flip = !S.flip; apply(); },
     show(names, on = true) { const set = new Set([].concat(names)); for (const it of items) if (set.has(it.p.n) || set.has(it.k)) it.on = on; apply(); },
     showAll() { for (const it of items) it.on = true; apply(); },
+    setSeeThrough(keys, on) { for (const k of [].concat(keys)) if (items[k]) items[k].see = !!on; apply(); },
+    clearSeeThrough() { for (const it of items) it.see = false; apply(); },
+    get zoomBoxArmed() { return boxArmed; }, emit,
+    get hovered() { return hov; },
+    zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },
     refresh: apply,
     select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,

@@ -14,11 +14,15 @@ Every change has to keep all of them working. Check each one that your change ca
 | Pictures to sketch on | Snapshot panel, `python -m cadview snap`, `cadview.snap.ortho()` | exact pixels per mm, ink from the image (not from edge lines), nothing from the UI in the picture |
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
 | Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection |
-| Sending a view to the sketchpad (owner sketches over it) | Snapshot panel, Shift+K | exact scale and axes in the request, only offered on 127.0.0.1 pages |
+| Sending a view to the sketchpad (owner sketches over it) | Snapshot panel (R), Enter | exact scale and axes in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
-Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, Space, F, N, Shift+1…7, the measure
-panel bottom right). The owner works in Onshape; don't invent a different convention where one exists.
+Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
+the keys: the viewer doubles as Onshape practice (owner, 2026-12-17). Rule for any new key: if Onshape has a default
+for it (cad.onshape.com/help/Content/shortcut_keys.htm, 3D View and General tabs), use Onshape's key and meaning and
+mark it with a third element `1` in `KEYS` (src/ui.js), which shows the Onshape badge. Otherwise pick a key Onshape
+leaves free in its 3D view; never reuse an Onshape key for something else, even one whose Onshape meaning (planes,
+mate connectors, sketch tools) the viewer lacks.
 
 ## Where things are
 

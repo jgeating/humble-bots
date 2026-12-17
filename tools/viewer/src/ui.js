@@ -37,18 +37,23 @@ const ICON = {
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
 // Shortcuts: Onshape's where it has one (views, F, N, Z, Space), else the viewer's own. Shown by ? and the help button.
+// Shortcuts. Onshape's own defaults come first and behave as in Onshape (marked with the O badge in the list); ours
+// fill the gaps on keys Onshape leaves free in its 3D view. Onshape keys with no meaning here (P planes, K mate
+// connectors, sketch and assembly tools) are left unbound rather than reused.
 export const KEYS = [
-  ['View', [['Shift+1 … 6', 'front, back, left, right, top, bottom'], ['Shift+7 or I', 'isometric'], ['F', 'fit everything'], ['N', 'look straight at the selected face'],
-    ['S', 'square up to the nearest straight-on view'], ['P', 'parallel / perspective'], ['Shift+Z / Z', 'zoom in / out (also + −)'],
-    ['← → ↑ ↓', 'turn 15° (Shift: 90°)'], [', .', 'spin about the page axis']]],
-  ['Select and measure', [['click', 'add a face, edge or corner; click it again to take it out'], ['Space', 'clear the selection (Esc too)'],
-    ['M', 'measure between two points, snapped to corners and the section outline'], ['right-click', 'hide, show only, section here, look at']]],
-  ['Parts', [['H', 'hide the selected parts'], ['O', 'show only the selected parts'], ['A', 'show all parts']]],
-  ['Section', [['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
-  ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['[ ]', 'older / newer version']]],
-  ['Other', [['K', 'snapshot to sketch on'], ['Shift+K', 'send the view to the sketchpad'], ['?', 'this list']]],
+  ['View', [['Shift+1 … 6', 'front, back, left, right, top, bottom', 1], ['Shift+7', 'isometric', 1], ['F', 'zoom to fit', 1],
+    ['N', 'normal to the selected face; again to look from the other side', 1], ['Shift+Z / Z', 'zoom in / out', 1], ['W', 'zoom to a box you drag', 1],
+    ['← → ↑ ↓', 'turn 15°', 1], ['Shift + arrows', 'turn 90°', 1], ['Ctrl + arrows', 'turn 5°', 1], ['Ctrl+Shift + arrows', 'pan', 1],
+    ['Shift+V', 'views menu', 1], ['Shift+N', 'square up to the nearest straight-on view'], ['O', 'parallel / perspective'], [', .', 'spin about the page axis'], ['+ −', 'zoom in / out']]],
+  ['Select and measure', [['click', 'select a face, edge or corner; click again to take it out', 1], ['Space', 'deselect everything', 1], ['[', 'measure (point to point, snapped to corners and the section outline)', 1],
+    ['S', 'the menu at the pointer (Onshape: shortcut toolbar)', 1], ['right-click', 'hide, isolate, section here, look at', 1], ['Esc', 'leave what you are doing', 1]]],
+  ['Parts', [['Y', 'hide the selected parts', 1], ['Shift+Y', 'show hidden parts', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
+    ['Shift+T', 'see-through on / off for the selected parts', 1]]],
+  ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
+  ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
+  ['Other', [['R', 'snapshot to sketch on'], ['Enter', 'send the snapshot to the sketchpad (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
-const MOUSE = 'Right-drag or left-drag turns about the point under the pointer (no fixed up, as in CAD). Middle-drag, Shift-drag or Ctrl + right-drag pans. The wheel zooms toward the point under the pointer. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
+const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
 const SHIFT_VIEW = { Digit1: 'front', Digit2: 'back', Digit3: 'left', Digit4: 'right', Digit5: 'top', Digit6: 'bottom', Digit7: 'iso' };
 const BIG_TRIS = 1.5e6;                // above this a model is "large": the page says so and how to make it lighter
@@ -80,8 +85,8 @@ export function mountApp(host, o = {}) {
     h1 = el('h1', { text: title || ' ' });
     tabs = el('div', { class: 'cv-tabs', role: 'group', 'aria-label': 'Model', hidden: true });
     ver = el('select', { 'aria-label': 'Version', 'data-tip': 'Pick a version: the view, the section and the hidden parts stay as they are' });
-    verPrev = btn('‹', 'Older version', { label: 'Older version', 'data-key': '[', onclick: () => stepVersion(-1) });
-    verNext = btn('›', 'Newer version', { label: 'Newer version', 'data-key': ']', onclick: () => stepVersion(1) });
+    verPrev = btn('‹', 'Older version', { label: 'Older version', 'data-key': 'PageUp', onclick: () => stepVersion(-1) });
+    verNext = btn('›', 'Newer version', { label: 'Newer version', 'data-key': 'PageDown', onclick: () => stepVersion(1) });
     verBox = el('div', { class: 'cv-ver', role: 'group', 'aria-label': 'Versions', hidden: true }, verPrev, ver, verNext);
     chg = btn('Changes', 'Colour what changed since the version before: new or altered parts green, what they replaced red', { 'data-key': 'C', 'aria-pressed': 'false', hidden: true });
     B.parts = btn('☰', 'Parts list', { class: 'cv-partsbtn', label: 'Parts list', 'aria-pressed': 'false' });
@@ -89,7 +94,7 @@ export function mountApp(host, o = {}) {
     const header = el('header', { class: 'cv-bar cv-head' }, B.parts, h1, tabs, verBox, chg, stamp);
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
-    B.showAll = btn('Show all', 'Show every part', { 'data-key': 'A' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
+    B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
     side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, el('b', { text: 'Parts' }), B.expand, B.showAll), search, tree);
     host.append(header, el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
@@ -140,14 +145,14 @@ export function mountApp(host, o = {}) {
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
-  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp;
+  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView;
   if (ui === 'full') {
-    bar.append(menu('View', 'Standard views, fit, projection', '', (p) => {
+    bar.append(mView = menu('View', 'Standard views, fit, projection', 'Shift+V', (p) => {
       for (const [n, t, k] of VIEWS) p.append(item(n, k, () => { closeMenus(); v.section(null); v.view(t); }));
       p.append(el('hr'), item('Fit everything', 'F', () => { closeMenus(); v.fit(); }), item('Look at the selected face', 'N', () => { closeMenus(); normalTo(); }),
-        item('Square up', 'S', () => { closeMenus(); v.snap(); }), el('hr'), cOrtho = check('Parallel projection', 'P', () => v.setOrtho(!v.state.ortho)));
+        item('Zoom to a box', 'W', () => { closeMenus(); v.zoomBox(true); }), item('Square up', 'Shift+N', () => { closeMenus(); v.snap(); }), el('hr'), cOrtho = check('Parallel projection', 'O', () => v.setOrtho(!v.state.ortho)));
     }));
-    bar.append(mSec = menu('Section', 'Cut the model open along a plane', 'Alt+X Y Z', (p) => {
+    bar.append(mSec = menu('Section', 'Cut the model open along a plane', 'Shift+X', (p) => {
       secAxis = el('div', { class: 'cv-seg', role: 'group', 'aria-label': 'Section plane' });
       for (const a of ['off', 'x', 'y', 'z']) secAxis.append(btn(a === 'off' ? 'Off' : a.toUpperCase(), a === 'off' ? 'No section' : `Section across ${a.toUpperCase()}; press again to flip which side stays`, { 'data-key': a === 'off' ? 'Alt+0' : 'Alt+' + a.toUpperCase(), 'data-ax': a, 'aria-pressed': 'false', onclick: () => setAxis(a) }));
       cut = el('input', { type: 'range', min: 0, max: 1, step: 0.001, value: 0.5, 'aria-label': 'Section position', 'data-tip': 'Move the plane. Double-click: back to 0', oninput: () => { const [lo, hi] = v.cutRange; v.setCut(lo + (hi - lo) * +cut.value); }, ondblclick: () => v.setCut(0) });
@@ -164,8 +169,8 @@ export function mountApp(host, o = {}) {
       cChg = check('Show changes', 'C', () => toggleChanges()); cChg.hidden = true;
       p.append(cEdges, cTan, cPhoto, cChg, el('label', { class: 'cv-sl', 'data-tip': 'Move the parts apart' }, 'Explode ', explode, explodeOut));
     }));
-    B.measure = btn('Measure', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { 'data-key': 'M', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
-    B.shot = btn('Snapshot', 'A picture of this view to sketch on: light shading, inked outlines, to scale in parallel views', { 'data-key': 'K', 'aria-pressed': 'false', onclick: () => toggleShot() });
+    B.measure = btn('Measure', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { 'data-key': '[', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
+    B.shot = btn('Snapshot', 'A picture of this view to sketch on: light shading, inked outlines, to scale in parallel views', { 'data-key': 'R', 'aria-pressed': 'false', onclick: () => toggleShot() });
     bar.append(B.measure, B.shot);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
@@ -183,8 +188,8 @@ export function mountApp(host, o = {}) {
   // ---- shortcuts panel
   const keysPanel = el('div', { class: 'cv-keys', hidden: true, role: 'dialog', 'aria-label': 'Shortcuts' },
     el('div', { class: 'cv-khead' }, el('b', { text: 'Mouse and keys' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleKeys(false) })),
-    el('p', { text: MOUSE }),
-    ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t]) => [el('kbd', { text: k }), el('span', { text: t })])))));
+    el('p', { text: MOUSE }), el('p', {}, el('i', { class: 'cv-os', text: 'Onshape' }), ' marks a key that does the same in Onshape, so practice here carries over.'),
+    ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? el('i', { class: 'cv-os', text: 'Onshape' }) : null)])))));
   view.append(keysPanel);
   function toggleKeys(on = keysPanel.hidden) { keysPanel.hidden = !on; press(B.keys, on); }
 
@@ -197,7 +202,7 @@ export function mountApp(host, o = {}) {
   const sBg = radio('Background', [['#ffffff', 'White'], ['transparent', 'None']], '#ffffff');
   const sOrtho = el('input', { type: 'checkbox', checked: true });
   const sSave = btn('Download PNG', 'Save the picture'), sCopy = btn('Copy', 'Copy the picture to the clipboard'), sNote = el('div', { class: 'cv-note' });
-  const sPad = btn('Send to sketchpad', 'Open this picture in the sketchpad as a new sheet to draw on; a parallel view keeps its scale, so the strokes read back in mm', { 'data-key': '⇧K', class: 'cv-primary', hidden: !o.sketchpad });
+  const sPad = btn('Send to sketchpad', 'Open this picture in the sketchpad as a new sheet to draw on; a parallel view keeps its scale, so the strokes read back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad });
   shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot to sketch on' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
     el('div', { class: 'cv-row' }, el('span', { text: 'Style' }), sStyle), el('div', { class: 'cv-row' }, el('span', { text: 'Size' }), sScale),
     el('div', { class: 'cv-row' }, el('span', { text: 'Background' }), sBg),
@@ -264,7 +269,7 @@ export function mountApp(host, o = {}) {
   function drawMeasure() {
     const rows = [], sel = v.selection; line = null;
     if (measuring) {
-      rows.push(el('div', { class: 'cv-mh' }, el('b', { text: 'Point to point' }), btn('✕', 'Leave point-to-point measuring', { label: 'Leave point-to-point measuring', class: 'cv-x', 'data-key': 'M', onclick: () => toggleMeasure(false) })));
+      rows.push(el('div', { class: 'cv-mh' }, el('b', { text: 'Point to point' }), btn('✕', 'Leave point-to-point measuring', { label: 'Leave point-to-point measuring', class: 'cv-x', 'data-key': '[', onclick: () => toggleMeasure(false) })));
       if (!mpts.length) rows.push(el('p', { class: 'cv-hint', text: 'Click a point: it snaps to the nearest corner or section-outline point within 10 px; Shift-click places it freely.' }));
       mpts.forEach((m, i) => rows.push(el('p', { class: 'cv-ent' }, el('b', { text: `P${i + 1} ` }), `${f2(m.p.x)}, ${f2(m.p.y)}, ${f2(m.p.z)}`, el('span', { text: (m.onCut ? ' · on the cut' : '') + (m.part ? ' · ' + m.part : '') }))));
       if (mpts.length === 2) { const [a, b] = mpts.map((m) => m.p), d = b.clone().sub(a); line = [a, b];
@@ -322,13 +327,16 @@ export function mountApp(host, o = {}) {
     const list = [];
     if (it) {
       const what = parts.size > 1 ? `${parts.size} parts` : it.label || it.p.n;
-      list.push(item(`Hide ${what}`, 'H', () => { for (const k of parts) v.items[k].on = false; sync(); closeCtx(); }));
-      list.push(item(`Show only ${what}`, 'O', () => { for (const x of v.items) x.on = parts.has(x.k); sync(); closeCtx(); v.fit(); }));
+      list.push(item(`Hide ${what}`, 'Y', () => { for (const k of parts) v.items[k].on = false; sync(); closeCtx(); }));
+      list.push(item(`Isolate ${what}`, 'Shift+I', () => { closeCtx(); v.setSeeThrough(v.items.filter((x) => !parts.has(x.k)).map((x) => x.k), true); }));
+      list.push(item(`Make ${what} see-through`, 'Shift+T', () => { closeCtx(); v.setSeeThrough([...parts], true); }));
+      list.push(item(`Show only ${what}`, '', () => { for (const x of v.items) x.on = parts.has(x.k); sync(); closeCtx(); v.fit(); }));
       list.push(item('Select the whole part', '', () => { v.setSelection([{ k: it.k, kind: 'part' }]); closeCtx(); }));
       if (e && e.kind === 'face' && e.type === 'p') list.push(item('Section through this face', '', () => { closeCtx(); sectionAt(e); }));
       if (e && (e.n || e.d)) list.push(item('Look at this face', 'N', () => { closeCtx(); lookAt(e); }));
     }
-    list.push(item('Show all parts', 'A', () => { showAll(); closeCtx(); }));
+    if (v.items.some((x) => x.see)) list.push(item('Leave isolate / see-through', 'Esc', () => { v.clearSeeThrough(); closeCtx(); }));
+    list.push(item('Show all parts', 'Shift+Y', () => { showAll(); closeCtx(); }));
     if (sel.length) list.push(item('Clear the selection', 'Space', () => { v.clearSelection(); closeCtx(); }));
     if (v.state.axis !== 'off') list.push(item('No section', 'Alt+0', () => { setAxis('off'); closeCtx(); }));
     ctx = el('div', { class: 'cv-pop cv-ctx', role: 'menu' }, ...list);
@@ -337,11 +345,17 @@ export function mountApp(host, o = {}) {
   });
 
   // look straight at a plane (from the side its normal points to), along an axis, or along a straight edge
-  function lookAt(e) {
+  function lookAt(e, flip = false) {
     const n = e.n || e.d || (e.a && e.b && e.b.clone().sub(e.a).normalize()); if (!n) return false;
-    v.view([n.x, n.y, n.z], true); return true;
+    const s = flip ? -1 : 1; v.view([s * n.x, s * n.y, s * n.z], true); return true;
   }
-  function normalTo() { const last = v.selection[v.selection.length - 1], e = last && v.entity(last); if (!e || !lookAt(e)) flash('Select a flat face, a cylinder or a straight edge first, then press N'); }
+  // N: normal to the selected (or hovered) face; N again, with nothing moved in between, looks from the other side (Onshape)
+  function normalTo() {
+    const last = v.selection[v.selection.length - 1] || v.hovered, e = last && v.entity(last);
+    const key = last && JSON.stringify(last), q = JSON.stringify(v.getState().q), flip = !!lastN && lastN.key === key && lastN.q === q && !lastN.flip;
+    if (!e || !lookAt(e, flip)) { lastN = null; return flash('Select or point at a flat face, a cylinder or a straight edge, then press N'); }
+    lastN = { key, q: JSON.stringify(v.getState().q), flip };
+  }
   function sectionAt(e) { v.section({ normal: e.n.toArray(), at: e.n.dot(e.o), flip: true }); }
   function sectionAtFace() { const e = v.selection.map((r) => v.entity(r)).find((x) => x && x.kind === 'face' && x.type === 'p'); if (e) sectionAt(e); else flash('Select a flat face first'); }
   let flashT = 0;
@@ -577,29 +591,54 @@ export function mountApp(host, o = {}) {
   }
   function setAxis(a) { if (a === 'off') return v.section(null); if (a === v.state.axis) { v.flipCut(); v.faceCut(); } else v.section({ axis: a }); }
 
+  // Keys follow Onshape's defaults wherever Onshape has one (its 3D view and general lists); the rest are ours and
+  // avoid keys Onshape uses, so habits carry over both ways. The KEYS table at the top says which are which.
+  let lastN = null;
   function onKey(e) {
-    if (ui === 'none' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (ui === 'none' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (!host.contains(document.activeElement) && document.activeElement !== document.body) return;
     if (e.key === ' ' && e.target.tagName === 'BUTTON') return;              // Space on a focused button presses it
-    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, q = (e.shiftKey ? 90 : 15) * Math.PI / 180, sh = e.shiftKey, c = e.code;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sh = e.shiftKey, c = e.code, ctl = e.ctrlKey || e.metaKey;
+    const ARROW = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     let act;
-    if (e.altKey) act = { KeyX: () => setAxis('x'), KeyY: () => setAxis('y'), KeyZ: () => setAxis('z'), Digit0: () => setAxis('off') }[c];
+    if (ctl) {                                  // Onshape: Ctrl+arrow turns 5°, Ctrl+Shift+arrow pans; other Ctrl keys stay the browser's
+      if (!ARROW) return;
+      if (sh) { const h = view.clientHeight * 0.1; act = () => v.pan(-ARROW[0] * h, -ARROW[1] * h); }
+      else { const q = 5 * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
+    }
+    else if (e.altKey) act = { KeyX: () => setAxis('x'), KeyY: () => setAxis('y'), KeyZ: () => setAxis('z'), Digit0: () => setAxis('off') }[c];
     else if (sh && SHIFT_VIEW[c]) act = () => { v.section(null); v.view(SHIFT_VIEW[c]); };
+    else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
+    else if (sh) act = {
+      z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate,
+      x: () => openMenuNamed(mSec), v: () => openMenuNamed(mView),
+      '?': () => toggleKeys(), '{': () => stepVersion(-1), '}': () => stepVersion(1),
+    }[k];
     else if (/^[1-9]$/.test(k) && v.model?.views?.[+k - 1]) act = () => v.preset(+k - 1);
     else act = {
-      f: () => v.fit(), i: () => v.view(sh ? 'iso-back' : 'iso'), t: () => v.view(sh ? 'bottom' : 'top'), r: () => v.view(sh ? 'left' : 'right'), v: () => v.view(sh ? 'back' : 'front'),
-      n: normalTo, s: () => v.snap(), p: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), k: () => (sh ? sendToPad() : toggleShot()),
-      z: () => v.zoom(sh ? 0.8 : 1.25), m: () => ui === 'full' && toggleMeasure(),
-      a: showAll, h: () => { const s = new Set(v.selection.map((r) => r.k)); if (!s.size) return; for (const k2 of s) v.items[k2].on = false; sync(); },
-      o: () => { const s = new Set(v.selection.map((r) => r.k)); if (!s.size) return; for (const it of v.items) it.on = s.has(it.k); sync(); v.fit(); },
-      c: () => toggleChanges(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
-      Escape: () => { if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else v.clearSelection(); },
-      ArrowLeft: () => v.turn(q, 0), ArrowRight: () => v.turn(-q, 0), ArrowUp: () => v.turn(0, -q), ArrowDown: () => v.turn(0, q),
+      f: () => v.fit(), n: normalTo, z: () => v.zoom(1.25), w: () => { v.zoomBox(true); flash('Drag a box to zoom to (Esc to cancel)'); },
+      y: hideSelected, s: () => shortcutMenu(), '[': () => ui === 'full' && toggleMeasure(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
+      o: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), c: () => toggleChanges(), r: () => toggleShot(),
+      Enter: () => { if (!shotPanel.hidden) sendToPad(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
+      Escape: () => { if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
       ',': () => v.roll(15 * Math.PI / 180), '.': () => v.roll(-15 * Math.PI / 180), '+': () => v.zoom(0.85), '=': () => v.zoom(0.85), '-': () => v.zoom(1 / 0.85),
-      '[': () => stepVersion(-1), ']': () => stepVersion(1), '?': () => toggleKeys(),
+      '?': () => toggleKeys(),
     }[k];
     if (act) { e.preventDefault(); act(); }
   }
+  const selParts = () => new Set(v.selection.map((r) => r.k));
+  function hideSelected() { const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Y'); for (const k of s) v.items[k].on = false; sync(); }
+  function seeThrough() { const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Shift+T'); const on = ![...s].every((k) => v.items[k].see); v.setSeeThrough([...s], on); v.clearSelection(); }
+  // Onshape's isolate: the selected parts stay solid, everything else goes see-through; again (or Esc) to leave
+  function isolate() {
+    if (v.items.some((it) => it.see)) return v.clearSeeThrough();
+    const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Shift+I');
+    v.setSeeThrough(v.items.filter((it) => !s.has(it.k)).map((it) => it.k), true);
+  }
+  function openMenuNamed(m) { if (!m) return; const b = m.firstChild; if (b.getAttribute('aria-pressed') !== 'true') b.click(); }
+  // Onshape's S opens a toolbar at the pointer: here, the right-click menu at the pointer
+  let ptr = null; view.addEventListener('pointermove', (ev) => { ptr = { x: ev.clientX, y: ev.clientY }; });
+  function shortcutMenu() { const r = view.getBoundingClientRect(); v.emit('menu', ptr || { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }
   window.addEventListener('keydown', onKey);
 
   // theme: follow the page's light/dark switch

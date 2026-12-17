@@ -58,10 +58,17 @@ Onshape: Display → Tangent edges, or `tangent=1`, shows them faintly; hidden o
 
 ## In the viewer
 
-It behaves like Onshape where Onshape has a habit; `?` (or the **?** button in the corner) lists every shortcut.
+It is also a place to practise Onshape: every key Onshape has a default for does the same here, and `?` (or the
+**?** button in the corner) lists every shortcut with an **Onshape** badge on those. The main ones: Shift+1…7 views,
+F fit, N normal to (again: the other side), Z / Shift+Z zoom, W zoom box, arrows turn 15° (Shift 90°, Ctrl 5°,
+Ctrl+Shift pan), Space deselect, `[` measure, Y hide, Shift+Y show hidden, Shift+I isolate, Shift+T see-through,
+Shift+X section, Shift+V views, S the menu at the pointer, Enter to commit (send a snapshot). Keys Onshape gives to
+things this viewer lacks (P planes, K mate connectors, sketch and assembly tools) do nothing here. The viewer's own
+keys sit on keys Onshape leaves free in its 3D view: O parallel/perspective, Shift+N square up, E edges, G photo,
+C changes, R snapshot, PageUp / PageDown versions, `,` `.` spin, Alt+X/Y/Z section axis.
 
-**Mouse.** Right-drag turns, as in Onshape; left-drag turns too (trackpads, touch, most web viewers). Middle-drag,
-Shift-drag or Ctrl + right-drag pans. As in Onshape, 3DEXPERIENCE and Fusion, a turn pivots on the model point under
+**Mouse.** As in Onshape: right-drag turns, middle-drag or Ctrl + right-drag pans. Left-drag turns too (trackpads,
+touch, most web viewers) and Shift-drag pans. As in Onshape, 3DEXPERIENCE and Fusion, a turn pivots on the model point under
 the pointer where the drag began, and the wheel zooms toward the point under the pointer; off the model, both use the
 screen centre. No fixed up, as in CAD packages: drag in the
 band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist.
@@ -84,7 +91,7 @@ what is selected:
 | anything else | minimum distance (from the mesh, within the meshing tolerance), Δx Δy Δz |
 | three or more | total area of the faces, total length of the edges |
 
-The shortest distance is drawn in the view. **Copy** puts the values on the clipboard. **Measure** (M) is a separate
+The shortest distance is drawn in the view. **Copy** puts the values on the clipboard. **Measure** (`[`, as in Onshape) is a separate
 point-to-point tool that also snaps to the section outline, for sizes across a cut. Measuring needs the face data
 that `cadview` writes (from build123d or STEP); for STL and older files, faces are regions between creases (a flat
 one counts as a plane), and edges cannot be picked.
@@ -135,17 +142,18 @@ parts take 4 s at coarse, 8 s at normal, 1 minute for 7.9 million triangles and 
 
 ## Snapshots to sketch on
 
-**Snapshot** (key K) offers three styles: **Light** (pale shading, black outlines, hatched cut faces: the one to
+**Snapshot** (key R) offers three styles: **Light** (pale shading, black outlines, hatched cut faces: the one to
 draw over), **Lines** (a line drawing) and **Shaded** (as on screen). Sizes 1× to 4× the view, white or transparent
 background, Download or Copy. With *Parallel projection* ticked the picture is to scale: it carries a scale bar
 and the panel says how many pixels make a millimetre. Outlines are found in the image, so they keep one width at
 any size; neighbouring cut faces hatch in opposite directions.
 
-**Send to sketchpad** (Shift+K, in the Snapshot panel) sends the picture to the concept-seed sketchpad as a new
+**Send to sketchpad** (Enter, in the Snapshot panel) sends the picture to the concept-seed sketchpad as a new
 sheet: an open sketchpad page switches to it within a few seconds, and the pad opens one if none is. A parallel view goes to scale, with the sidecar fields `underlay.py`
 writes (`px_per_mm`, `right`, `up`, `look`, `center_uv_mm`, `plane_point_mm`), so strokes read back in mm; a
-perspective view goes as orientation only. The button shows on pages served from this computer (127.0.0.1); the pad's
-address defaults to http://127.0.0.1:8779 (`?sketchpad=URL` changes it, `0` hides the button). The request is described in `AGENTS.md`.
+perspective view goes as orientation only. The button shows on pages served from this computer (127.0.0.1), and on any other page that asks for it with
+`?sketchpad=1` (an owner-only hub; the pad must also accept that page's origin). The pad's address defaults to
+http://127.0.0.1:8779 (`?sketchpad=URL` changes it, `0` hides the button). Public widgets never ask for it. The request is described in `AGENTS.md`.
 
 Without a browser window:
 

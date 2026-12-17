@@ -83,7 +83,7 @@ export async function snapshot(v, o = {}) {
       for (const k of ['stencilWrite', 'stencilRef', 'stencilFunc', 'stencilFail', 'stencilZFail', 'stencilZPass', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits']) m[k] = c[k];
       return keep(m); };
     const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material), vis = items.map((it) => it.mesh.visible);
-    items.forEach((it) => { if (it.p.a < 1) it.mesh.visible = false; else it.mesh.material = keep(new THREE.MeshDepthMaterial(clipOpts)); it.cap.material = capDepth(it); });
+    items.forEach((it) => { if (it.p.a < 1 || it.see) it.mesh.visible = false; else it.mesh.material = keep(new THREE.MeshDepthMaterial(clipOpts)); it.cap.material = capDepth(it); });
     scene.background = new THREE.Color(0x000000);
     renderer.setRenderTarget(rtf); renderer.clear(); renderer.render(scene, cam);
     const f = new Float32Array(W * H * 4); renderer.readRenderTargetPixels(rtf, 0, 0, W, H, f); renderer.setRenderTarget(null);
@@ -101,7 +101,7 @@ export async function snapshot(v, o = {}) {
     const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material);
     if (style === 'light') items.forEach((it) => {
       const c = new THREE.Color(it.p.c).lerp(new THREE.Color(1, 1, 1), 0.72);
-      it.mesh.material = keep(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, metalness: 0, transparent: it.p.a < 1, opacity: it.p.a, depthWrite: it.p.a >= 1, ...clipOpts,
+      it.mesh.material = keep(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, metalness: 0, transparent: it.p.a < 1 || !!it.see, opacity: it.see ? 0.15 : it.p.a, depthWrite: it.p.a >= 1 && !it.see, ...clipOpts,
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
       it.cap.material = keep(capLike(it, '#ffffff'));
     });
