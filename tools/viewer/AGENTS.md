@@ -15,7 +15,7 @@ Every change has to keep all of them working. Check each one that your change ca
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
 | Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection; thumbnails, not models, until one is picked |
 | Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output; the output moves with the next body but is listed with the housing's (`listedWith`, matched by `g`) |
-| Sending a view to the sketchpad (owner sketches over it) | Snapshot panel (R), Enter | exact scale and axes in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
+| Sketching over a view (owner, with a pen) | Sketch (Shift+S), Snapshot panel Enter, `/?sketch=SET/VIEW` on the sketches server | pen only, nothing drawn on ever lost, exact scale in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
@@ -48,24 +48,31 @@ mate connectors, sketch tools) the viewer lacks.
 | kinematic bodies, joints, posing | `src/viewer.js` `poseBodies`, `setJoint`, `joints`; parts placed by `holder.matrix` in `apply` (pose × explode); the section outline is cut in each part's own frame (`outline`) |
 | Type / Kinematics tree, Pose menu | `src/ui.js` `pathOf`, `setTreeMode`, `drawPose` |
 | light / dark switch | `src/ui.js` (`B.theme`, `cadview.theme` in localStorage); `src/style.css` `.cv-light` / `.cv-dark` |
-| Send to sketchpad | `src/ui.js` `sendToPad`; the camera frame from `src/snapshot.js` (`shot.frame`) |
-| sketch mode (the pad framed over the viewer) | `src/ui.js` `sketchMode`, `closeSketch`; the pad's messages `{sketchpad:{event:'saved'|'close'}}` from its origin only |
+| the picture for a sketch | `src/ui.js` `sendToPad` (POST to the sketches server); the camera frame from `src/snapshot.js` (`shot.frame`) |
+| sketch mode: pen, strokes, sheets, saving, the Sketches list | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
+| the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
 
 New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)
 and in `onKey`. New buttons get a `data-tip` (and `data-key` if there is a key), never a `title`: the tips switch
 off as one, and a `title` would show anyway.
 
-## The sketchpad request
+## The sketch request
 
-`sendToPad` POSTs JSON to `<sketchpad>/api/underlay` (the pad answers CORS for 127.0.0.1 pages):
+`sendToPad` POSTs JSON to `<sketchpad>/api/underlay` (the sketches server answers CORS for this computer's pages and
+the sites given with `--allow-origin`):
 `image_png_b64`, `name`, `view` ("cadview"), `width_px`, `height_px`, `to_scale`, `px_per_mm` (null in perspective),
 `right`, `up`, `look` (eye into the scene), `center_uv_mm`, `plane_point_mm` (`underlay.py`'s sidecar: pixel (x, y) is
 u = center_u + (x - W/2)/s, v = center_v - (y - H/2)/s, world = u·right + v·up + (plane_point·look)·look), plus
-`source`, `units`, `model`, `version`, `version_name`, `hidden` (part names), `section`. The pad (its shots
-server, http://127.0.0.1:8779) answers `{"ok": true, "view": "shot3", "open": "<url>"}` or `{"ok": false, "error"}`
-with 400. The page opens no tab: an open sketchpad page switches to the new sheet itself, and the pad opens Chrome if
-none is open; the note under the buttons links to it. Sheets the owner draws on are kept for good by the pad; ones left blank may be dropped.
+`source`, `units`, `model`, `version`, `version_name`, `hidden` (part names), `section`. The server
+(`cadview/sketches.py`, http://127.0.0.1:8779) answers `{"ok": true, "set": "shots", "view": "shot3"}` or
+`{"ok": false, "error"}` with 400, and sketch mode opens on that picture. Sheets the owner draws on are kept for
+good; a picture never drawn on may be dropped.
+
+Sketch mode rules (owner): pen only, so every action has a button or a pen gesture and keys are extras that never
+fire while a text box has focus; nothing drawn on is ever lost (history, deleted/, a failed save retries and keeps
+the ink); the ink canvas is exactly the picture's size, never rescaled, or the mm read-back is wrong. Pictures from
+the server are fetched as blobs (never `<img src>` across origins), or the lasso would taint the canvas and saves fail.
 Checked: a front view at 26.1 px/mm read back to the model's bounding box within 0.1 mm.
 
 ## Traps already found

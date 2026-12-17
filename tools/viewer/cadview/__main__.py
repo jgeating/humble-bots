@@ -58,6 +58,12 @@ def main(argv=None):
     n.add_argument("--background", default="#ffffff"); n.add_argument("--explode", type=float, default=0)
     t = sub.add_parser("thumbs", help="python -m cadview thumbs VERSIONS_DIR|models.json [--force]: small isometric pictures for the Versions flyout")
     t.add_argument("index", type=Path); t.add_argument("--force", action="store_true")
+    p = sub.add_parser("pad", help="python -m cadview pad --root SKETCHES_DIR: keeps the sheets drawn in sketch mode (cadview/sketches.py)")
+    p.add_argument("--root", type=Path, required=True, help="the sketches folder: sets.json, agents.json, mail/, shots/")
+    p.add_argument("--port", type=int, default=8779)
+    p.add_argument("--allow-origin", action="append", default=[], help="a site (besides this computer) whose viewer may save sketches")
+    k = sub.add_parser("strokes", help="python -m cadview strokes SHEET.png: read a sheet's ink back into mm")
+    k.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
     import sys
     sys.stdout.reconfigure(line_buffering=True)        # progress lines show at once, also when piped
@@ -73,6 +79,12 @@ def main(argv=None):
         go = lambda: run_script(script, url, hub, a.python or sys.executable)
         go()
         watch_files([script], go)
+    elif a.cmd == "pad":
+        from .sketches import serve
+        serve(a.root, a.port, tuple(a.allow_origin))
+    elif a.cmd == "strokes":
+        from .strokes import main as strokes
+        strokes(a.rest)
     elif a.cmd == "thumbs":
         from .thumbs import for_index
         print(f"cadview: {for_index(a.index, force=a.force)} index entries got a thumbnail")

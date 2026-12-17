@@ -136,11 +136,24 @@ keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body
 
 ### Sketch mode
 
-**Sketch** (Shift+S, as in Onshape) sends the view to the concept-seed sketchpad as a new sheet, filed with the
-model and version, and opens the pad over the viewer (`embed=1`, in the viewer's light or dark) with every pen,
-lasso, paste and translucency it has; **Done** saves and returns to the 3-D view. The 3-D view is still while
-sketching. Offered wherever Send to sketchpad is (pages on this computer, and pages with `sketchpad=1`); the pad
-lists a model's sheets at `GET /api/shots?model=…`. The pad is private tooling outside this repository.
+**Sketch** (Shift+S, as in Onshape) turns the view into a picture kept with the model and version and opens sketch
+mode over the viewer (`src/sketch.js`, in the viewer's light or dark). It is made for a pen: pressure-width ink in
+four colours and three sizes, an eraser (or the pen's eraser end), a lasso that moves picture and ink together,
+undo, zoom and fade. The pen's lower button pans, its upper button zooms (a click fits), and every action also has a
+button. Each picture keeps its own sheets (‹ ›, New sheet, the bin files one away). **Sketches** lists every sheet
+ever drawn on, newest first, to reopen. **Copy** / **Download** give picture and ink flattened, and **Send to agent**
+leaves the sheet and a note in an agent's mailbox. **Done** (or Esc) saves and returns to the 3-D view. It saves by
+itself about a second after each stroke.
+
+The sheets are kept by the sketches server on this computer, `python -m cadview pad --root SKETCHES_DIR`
+(`cadview/sketches.py`; the files and routes are listed at its top). It keeps anything drawn on for good: the ink
+alone at the picture's exact size, the picture as drawn over, the frozen scale, the strokes, a history copy every
+two minutes, and the read-back in mm (`cadview/strokes.py`, also `python -m cadview strokes SHEET.png`). A parallel
+view reads back in mm, a perspective one in pixels. The server also serves this viewer, so
+`http://127.0.0.1:8779/?sketch=SET/VIEW` opens one kept picture to draw on with nothing else around it. That is how
+another program's to-scale pictures (a set of front / side / top views: `cadview.sketches.register`) are drawn on.
+Sketch mode is offered on pages served from this computer and on pages that ask with `?sketchpad=1` (an owner-only
+hub, whose site the server must allow with `--allow-origin`). Public widgets never offer it.
 
 ### Selection, light and dark
 
@@ -176,12 +189,11 @@ background, Download or Copy. With *Parallel projection* ticked the picture is t
 and the panel says how many pixels make a millimetre. Outlines are found in the image, so they keep one width at
 any size; neighbouring cut faces hatch in opposite directions.
 
-**Send to sketchpad** (Enter, in the Snapshot panel) sends the picture to the concept-seed sketchpad as a new
-sheet: an open sketchpad page switches to it within a few seconds, and the pad opens one if none is. A parallel view goes to scale, with the sidecar fields `underlay.py`
-writes (`px_per_mm`, `right`, `up`, `look`, `center_uv_mm`, `plane_point_mm`), so strokes read back in mm; a
-perspective view goes as orientation only. The button shows on pages served from this computer (127.0.0.1), and on any other page that asks for it with
-`?sketchpad=1` (an owner-only hub; the pad must also accept that page's origin). The pad's address defaults to
-http://127.0.0.1:8779 (`?sketchpad=URL` changes it, `0` hides the button). Public widgets never ask for it. The request is described in `AGENTS.md`.
+**Sketch on it** (Enter, in the Snapshot panel) opens sketch mode on the picture in the panel's style (see Sketch
+mode). A parallel view goes to scale, with the frame fields (`px_per_mm`, `right`, `up`, `look`, `center_uv_mm`,
+`plane_point_mm`) so strokes read back in mm; a perspective view goes as orientation only. The sketches server's
+address defaults to http://127.0.0.1:8779 (`?sketchpad=URL` changes it, `0` hides sketching). The request is
+described in `AGENTS.md`.
 
 Without a browser window:
 

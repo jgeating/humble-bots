@@ -14,6 +14,7 @@ import { createViewer } from './viewer.js';
 import { snapshot } from './snapshot.js';
 import { bytesOf, parse } from './format.js';
 import { measure, describe } from './measure.js';
+import { openSketch } from './sketch.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (tag, attrs = {}, ...kids) => {
@@ -53,7 +54,7 @@ export const KEYS = [
     ['Shift+T', 'see-through on / off for the selected parts', 1]]],
   ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
-  ['Other', [['Shift+S', 'sketch over this view (the sketchpad, kept with the model)', 1], ['R', 'snapshot to download or copy'], ['Enter', 'send the snapshot to the sketchpad (Onshape: commit)', 1], ['?', 'this list', 1]]],
+  ['Other', [['Shift+S', 'sketch over this view (the sketchpad, kept with the model)', 1], ['R', 'snapshot to download or copy'], ['Enter', 'sketch on the snapshot (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
 // The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
 export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit', 1],
@@ -189,7 +190,7 @@ export function mountApp(host, o = {}) {
     posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
     poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; } };
     B.pose.append(poseBtn, posePop);
-    B.sketch = btn('Sketch', 'Sketch over this view: it opens in the sketchpad with all its pens, lasso and paste, and is kept with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
+    B.sketch = btn('Sketch', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
     bar.append(B.measure, B.shot, B.sketch, B.pose);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
@@ -229,7 +230,7 @@ export function mountApp(host, o = {}) {
   const sBg = radio('Background', [['#ffffff', 'White'], ['transparent', 'None']], '#ffffff');
   const sOrtho = el('input', { type: 'checkbox', checked: true });
   const sSave = btn('Download PNG', 'Save the picture'), sCopy = btn('Copy', 'Copy the picture to the clipboard'), sNote = el('div', { class: 'cv-note' });
-  const sPad = btn('Send to sketchpad', 'Open this picture in the sketchpad as a new sheet to draw on; a parallel view keeps its scale, so the strokes read back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad });
+  const sPad = btn('Sketch on it', 'Draw on this picture (sketch mode); it is kept with this model and version, and a parallel view keeps its scale so the ink reads back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad });
   shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot to sketch on' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
     el('div', { class: 'cv-row' }, el('span', { text: 'Style' }), sStyle), el('div', { class: 'cv-row' }, el('span', { text: 'Size' }), sScale),
     el('div', { class: 'cv-row' }, el('span', { text: 'Background' }), sBg),
@@ -253,7 +254,7 @@ export function mountApp(host, o = {}) {
   };
   // Send to sketchpad: POST the picture and where it is (underlay.py's sidecar fields) to the pad. An open sketchpad page
   // switches to the new sheet by itself and the pad opens one if none is open, so this page opens nothing.
-  async function sendToPad(quiet = false, framed = false) {
+  async function sendToPad(quiet = false) {
     if (!o.sketchpad || !v.model) return null;
     if (shotPanel.hidden && !quiet) toggleShot(true);
     try {
@@ -266,40 +267,37 @@ export function mountApp(host, o = {}) {
         units: U(), model: title || '', version: doc?.v ?? null, version_name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '', hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
         section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
       sNote.textContent = 'Sending to the sketchpad…';
-      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay' + (framed ? '?open=0' : ''), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'the sketchpad answered ' + r.status);
-      const url = new URL(j.open || '/', o.sketchpad).href;
-      sNote.textContent = `Sent as ${j.view || 'a new sheet'}: ${s.width} × ${s.height} px` + (s.pxPerUnit ? `, ${s.pxPerUnit.toFixed(2)} px per ${U()} (to scale). ` : ', perspective: for orientation only. ');
-      sNote.append(el('a', { href: url, target: 'sketchpad', text: 'Open the sketchpad' }));
-      return { ...j, url };
+      sNote.textContent = `Kept as ${j.view}: ${s.width} × ${s.height} px` + (s.pxPerUnit ? `, ${s.pxPerUnit.toFixed(2)} px per ${U()} (to scale)` : ', perspective: for orientation only');
+      return { ...j, blob: s.blob };
     } catch (e) {
-      sNote.textContent = /fetch|network|load failed/i.test(e.message) ? `The sketchpad is not running at ${o.sketchpad}. Start it (its shots server), or use Download PNG.` : 'Not sent: ' + e.message;
+      sNote.textContent = /fetch|network|load failed/i.test(e.message) ? `The sketches server is not running at ${o.sketchpad} (python -m cadview pad). Use Download PNG meanwhile.` : 'Not sent: ' + e.message;
       if (quiet) flash(sNote.textContent);
       return null;
     }
   }
-  // Sketch mode (Onshape's Shift+S): the view goes to the sketchpad as a new sheet filed with this model and version,
-  // and the pad opens over the viewer with all its tools; Done saves and comes back to the 3-D view.
-  let sketchFrame = null;
-  async function sketchMode() {
-    if (sketchFrame || !o.sketchpad) return;
-    flash('Taking the picture for the sketch…');
-    const wasOpen = !shotPanel.hidden, j = await sendToPad(true, true);     // open=0: the pad opens no tab of its own, the viewer frames it if (!wasOpen) toggleShot(false);
-    if (!j) return;
-    const dark = getComputedStyle(host).colorScheme === 'dark', url = new URL(j.url);
-    url.searchParams.set('embed', '1'); url.searchParams.set('theme', dark ? 'dark' : 'light');
-    sketchFrame = el('div', { class: 'cv-sketch', role: 'dialog', 'aria-label': 'Sketch' },
-      el('iframe', { src: url.href, title: 'Sketchpad', allow: 'clipboard-read; clipboard-write' }));
-    host.append(sketchFrame); host.classList.add('cv-sketching');
+  // Sketch mode (Onshape's Shift+S): the view becomes a picture kept with this model and version (the sketches server,
+  // cadview/sketches.py), and src/sketch.js opens over the viewer with its pens, lasso and sheets; Done comes back.
+  // sketchMode(set, view) opens a picture already kept instead (?sketch=SET/VIEW).
+  let sketch = null;
+  async function sketchMode(set, view) {
+    if (sketch || !o.sketchpad) return;
+    let j = null;
+    if (!set) {
+      if (!v.model) return;
+      flash('Taking the picture for the sketch…');
+      const wasOpen = !shotPanel.hidden; j = await sendToPad(true);
+      if (!wasOpen) toggleShot(false);
+      if (!j) return;
+    }
+    host.classList.add('cv-sketching'); closeMenus?.();
+    sketch = openSketch(host, { api: o.sketchpad, set: set || j.set || 'shots', view: view || j.view, underlay: j?.blob, say: flash,
+      onClose: () => { sketch = null; host.classList.remove('cv-sketching'); } });
+    app.sketch = sketch;
   }
-  function closeSketch() { sketchFrame?.remove(); sketchFrame = null; host.classList.remove('cv-sketching'); }
-  window.addEventListener('message', (e) => {
-    const m = e.data?.sketchpad; if (!m || !sketchFrame || !o.sketchpad || e.origin !== new URL(o.sketchpad).origin) return;
-    if (m.event === 'close') closeSketch();
-    else if (m.event === 'saved') flash(`Sketch saved (${m.view || 'sheet'})`);
-  });
-  sPad.onclick = sendToPad;
+  sPad.onclick = () => sketchMode();
   function toggleShot(on = shotPanel.hidden) { shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
 
   // ---- triad
@@ -696,7 +694,7 @@ export function mountApp(host, o = {}) {
   // avoid keys Onshape uses, so habits carry over both ways. The KEYS table at the top says which are which.
   let lastN = null;
   function onKey(e) {
-    if (ui === 'none' || sketchFrame || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;     // while sketching, keys are the pad's
+    if (ui === 'none' || sketch || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;     // while sketching, keys are sketch mode's
     if (!host.contains(document.activeElement) && document.activeElement !== document.body) return;
     if (e.key === ' ' && e.target.tagName === 'BUTTON') return;              // Space on a focused button presses it
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sh = e.shiftKey, c = e.code, ctl = e.ctrlKey || e.metaKey;
@@ -720,7 +718,7 @@ export function mountApp(host, o = {}) {
       f: () => v.fit(), n: normalTo, z: () => v.zoom(1.25), w: () => { v.zoomBox(true); flash('Drag a box to zoom to (Esc to cancel)'); },
       y: hideSelected, s: () => shortcutMenu(), '[': () => ui === 'full' && toggleMeasure(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
       o: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), c: () => toggleChanges(), r: () => toggleShot(),
-      Enter: () => { if (!shotPanel.hidden) sendToPad(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
+      Enter: () => { if (!shotPanel.hidden) sketchMode(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
       Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
       ',': () => v.roll(15 * Math.PI / 180), '.': () => v.roll(-15 * Math.PI / 180), '+': () => v.zoom(0.85), '=': () => v.zoom(0.85), '-': () => v.zoom(1 / 0.85),
       '?': () => toggleKeys(),
@@ -766,9 +764,11 @@ export function mountApp(host, o = {}) {
   });
 
   v.theme();                           // now that the view is in the page, its colours can be read
-  const app = { viewer: v, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow };
+  const app = { viewer: v, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
   if (o.src) { open(o.src).then(() => { if (o.live) live(o.live); }); }
   else if (o.live) live(o.live);
-  else fail(ui === 'full' ? 'Drop a .cvz, .json or .stl file here, or open the page with ?src=model.cvz' : 'No model given');
+  else if (!o.sketch) fail(ui === 'full' ? 'Drop a .cvz, .json or .stl file here, or open the page with ?src=model.cvz' : 'No model given');
+  // ?sketch=SET/VIEW: a picture already kept, opened to draw on (an agent's underlay, an earlier shot)
+  if (o.sketch && o.sketchpad) { const [set, view] = o.sketch.split('/'); if (set && view) sketchMode(set, view); }
   return app;
 }

@@ -1,6 +1,6 @@
 // cadview: one file (dist/cadview.js) that is the whole viewer.
 //
-// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&sketchpad=1|URL|0]
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&sketchpad=1|URL|0][&sketch=SET/VIEW]
 // In a page:     <script type="module" src="cadview.js"></script>
 //                <cad-view src="model.cvz" ui="min" view="iso" max-mb="15" style="height: 420px"></cad-view>
 // From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
@@ -17,7 +17,7 @@ function addStyle() {
   const s = document.createElement('style'); s.id = 'cv-style'; s.textContent = css; document.head.append(s);
 }
 
-const PAD = 'http://127.0.0.1:8779';     // the concept-seed sketchpad's one server
+const PAD = 'http://127.0.0.1:8779';     // the sketches server on this computer (python -m cadview pad)
 const flag = (v) => v !== null && v !== undefined && v !== '0' && v !== 'false';
 function options(get) {
   return {
@@ -26,6 +26,7 @@ function options(get) {
     maxMB: get('max-mb') === null ? undefined : +get('max-mb'), hover: get('hover') === null ? undefined : flag(get('hover')),
     // 1 or on: the pad at its usual address, for a page that is not on this computer (an owner-only hub)
     sketchpad: /^(1|on|true)$/.test(get('sketchpad') || '') ? PAD : get('sketchpad') || undefined,
+    sketch: get('sketch') || undefined,              // SET/VIEW: open that kept picture to draw on
   };
 }
 
@@ -49,7 +50,9 @@ const boot = () => {
   addStyle();
   const q = new URLSearchParams(location.search), o = options((k) => q.get(k));
   if (!o.src && host.dataset.src) o.src = host.dataset.src;
-  // on this computer the page offers "Send to sketchpad" (the concept-seed pad's shots server); ?sketchpad=0 turns it off
+  // on this computer the page offers sketch mode (the sketches server, python -m cadview pad); ?sketchpad=0 turns it off
+  // a page the sketches server itself serves (its /?sketch=SET/VIEW links) keeps its sketches where it came from
+  if (!o.sketchpad && o.sketch && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = location.origin;
   if (!o.sketchpad && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = PAD;
   if (o.sketchpad === '0') o.sketchpad = undefined;
   // The view lives in the address (#view=…) on a page of its own, for links. In a frame (the arm hub) it does not: the

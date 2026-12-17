@@ -40,7 +40,7 @@ Also: [lessons](lessons.md), [gotchas](gotchas.md) (general CAD and build123d tr
 - [`cad/skills/cad-start/SKILL.md`](../../cad/skills/cad-start/SKILL.md): the checklist every CAD session starts with.
 - [`cad/METHOD_TRADE.md`](../../cad/METHOD_TRADE.md): running trade of native vs pasted FeatureScript vs build123d in Onshape, timed. Read before choosing how to build a part.
 - [`cad/fusion-skeleton/`](../../cad/fusion-skeleton/README.md) ([SPEC](../../cad/fusion-skeleton/SPEC.md)): robot skeleton as one YAML → Fusion frames, export, URDF. Read for robot-scale work.
-- [`tools/viewer/README.md`](../../tools/viewer/README.md) (cadview; [agent notes](../../tools/viewer/AGENTS.md), [`.cvz` format](../../tools/viewer/FORMAT.md)): live 3-D view of build123d work while you write it, versions to flip through, embeddable models, hatched to-scale snapshots to sketch on. Use it to show every version of script-built geometry. Its keys are Onshape's defaults wherever Onshape has one, so it doubles as Onshape practice; new keys follow the rule in its agent notes.
+- [`tools/viewer/README.md`](../../tools/viewer/README.md) (cadview; [agent notes](../../tools/viewer/AGENTS.md), [`.cvz` format](../../tools/viewer/FORMAT.md)): live 3-D view of build123d work while you write it, versions to flip through, embeddable models, hatched to-scale snapshots to sketch on. Use it to show every version of script-built geometry. Its keys are Onshape's defaults wherever Onshape has one, so it doubles as Onshape practice; new keys follow the rule in its agent notes. The owner sketches back in its sketch mode (Shift+S: a pen over the view, kept for good and read back in mm by `python -m cadview pad`); there is no separate sketchpad any more.
 
 **Traps**
 
