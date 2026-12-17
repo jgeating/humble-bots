@@ -12,7 +12,7 @@
 "other": 23,
 "research": 77
 },
-"n_search_summary": 32,
+"n_search_summary": 31,
 "actuator_links": {
 "registry": "libraries/actuators/data/registry.json",
 "linked": 57,
@@ -76,6 +76,24 @@
 "last": "2026-12-15",
 "records": 0,
 "fields": 19,
+"status": "searched"
+},
+{
+"space": "zfill-l0c",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-16",
+"records": 0,
+"fields": 11,
+"status": "searched"
+},
+{
+"space": "zfill-mass-repeat",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-16",
+"records": 0,
+"fields": 0,
 "status": "searched"
 },
 {
@@ -187,7 +205,7 @@
 "status": "unsearchable"
 }
 ],
-"n_spaces": 15,
+"n_spaces": 17,
 "n_exhausted": 0,
 "n_unsearchable": 2,
 "rule": "stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md)"
@@ -2074,12 +2092,141 @@
 "why_not_ingested": "legacy i-series: aubo.co.th has no i7 / i12 page (404); aubo-robotics.cn sitemap has no i-series pages"
 }
 ]
+},
+{
+"drop": "claude_n_zfill-l0c_20261216",
+"path": "libraries/arms/drops/claude/claude_n_zfill-l0c_20261216.json",
+"n": 11,
+"author": "claude-subagent (claude-sonnet-5-5)",
+"date": "2026-12-16",
+"blocked": [
+"www.directindustry.com: Cloudflare 403 'Just a moment' on the first request; host stopped, nothing retried",
+"www.robotsbritain.co.uk: Cloudflare 403 on the second request (page tool); host stopped",
+"openelab.io: robots.txt disallows ClaudeBot; first page request returned 429; host stopped",
+"www.hiwonder.hk: robots.txt request answered 301 (to the blocked hiwonder.com family); not followed",
+"motioncontrolsystems.hiwin.com: DNS did not resolve"
+],
+"leads": [
+{
+"name": "Staubli TX2-60L / TX2-90L / TX2-90XL / TS2-40 / TS2-80 / TS2-100",
+"url": "https://www.staubli.com",
+"why_not_ingested": "filed with the series picture only; own pictures are on staubli.com (blocked)"
+},
+{
+"name": "Daihen FD-V280L, V400L, V600, V700, FD-B26, FD-VC4, FD-VC4L",
+"url": "https://otc-daihen.com/products/",
+"why_not_ingested": "none of the 17 otc-daihen.com product pages carries these models; VC4/B26 show a placeholder (2026-12-15), V280L-V700 not listed in Europe"
+},
+{
+"name": "Estun ER6-1600, ER16-1600, ER50-2100-P",
+"url": "https://en.estun.com/?list_13/",
+"why_not_ingested": "not on the ER or specialized series lists of en.estun.com"
+},
+{
+"name": "Siasun GCR20-1100, SR20A, SP120A-120/2.50, SP180A-180/3.15",
+"url": "https://en.siasun.com/",
+"why_not_ingested": "no page for these models in the sitemap (GCR20-1400, SR210/SR210A/SR220A..., SA/SN series exist)"
+},
+{
+"name": "Dobot CR7HT / CR12HT reach",
+"url": "https://www.dobot-robots.com/products/cr-30h/crh.html",
+"why_not_ingested": "page prints payload, repeatability and mass only; reach would be in the CRH manual (not found)"
+},
+{
+"name": "Waveshare RoArm-M1 and 4-DOF kits payload",
+"url": "https://www.waveshare.com/wiki/RoArm-M1",
+"why_not_ingested": "product and wiki pages (read at Crawl-delay 60) print no payload; specs are in detail images not fetched"
+},
+{
+"name": "Hiwin RA605-710-GB, RA610-GA x3",
+"url": "https://hiwin.com/products/robots/",
+"why_not_ingested": "hiwin.com lists only GC generation; GB manuals have no picture URL"
+},
+{
+"name": "Realman RM75-6F, GEN72-B",
+"url": "https://unboundxr.eu/realman-rm75-series",
+"why_not_ingested": "no per-model picture found on a page the run was allowed to use"
+},
+{
+"name": "Inovance IR-R35-170S10",
+"url": "https://www.inovance.com/global/",
+"why_not_ingested": "global robot pages cover R4/R7H/R10/R15H/R16/R20/R25 series, no R35 page found"
+}
+]
+},
+{
+"drop": "claude_n_zfill-mass-repeat_20261216",
+"path": "libraries/arms/drops/claude/claude_n_zfill-mass-repeat_20261216.json",
+"n": 72,
+"author": "claude-subagent (claude-sonnet-5-5)",
+"date": "2026-12-16",
+"blocked": [
+"https://www.ducorobots.com/prodetail/22.html: HTTP 403 on first request; host stopped",
+"kawasakirobotics.com, my.kuka.com, efort hosts, kinovarobotics.com, rokae.com: known refusals from 2026-12-15, not fetched"
+],
+"leads": [
+{
+"name": "KUKA masses for C/MT/K variants and KR 340 R3330, KR 1000 1300 titan PA, KR 300 R2800/R3400-2 MT, KR 210/240/250/300 C, KR 500 R2830 C",
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"why_not_ingested": "variants not in the 03/2026 overview table; per-model sheets are behind my.KUKA login"
+},
+{
+"name": "KUKA KR 20 Z450 and KR 60 Z400 repeatability",
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"why_not_ingested": "catalogue prints only a family range (+-0.025-0.05 mm); no per-model value"
+},
+{
+"name": "Kawasaki masses (BA006N, BA013N, RS010N, RS025S, KJ264, KJ314, BXP110S, BXP210L, CP300L, MXP710L, MC004N)",
+"url": "https://kawasakirobotics.com/products-robots/",
+"why_not_ingested": "kawasakirobotics.com blocked; the only mirrors found (distributor flyers) carry no mass"
+},
+{
+"name": "Kawasaki BXP110S, BXP210L, MXP710L, BA013N, RS025S repeatability and axes",
+"url": "https://kawasakirobotics.com/uploads/sites/2/2025/11/RS025S-A-E.pdf",
+"why_not_ingested": "spec sheets sit on kawasakirobotics.com (blocked); flyer lists BX100S/BX100L... with different payloads, not the same models"
+},
+{
+"name": "Efort 12 further models (ER35-1900F, ER50-1900F, P series, ER210-3100 ...)",
+"url": "https://encycam.com/component-library/efort/",
+"why_not_ingested": "listing has other variants (ER35-1900, ER50-2700) whose reach differs; not the same model"
+},
+{
+"name": "STEP SR10-2000, SR12/1400, SR175, SR280/2850, SR90, SA12, SP120, SP180 mass",
+"url": "https://encycam.com/component-library/step/",
+"why_not_ingested": "listing prints no weight for these (SR20/1700HT 235 kg is an HT variant, not used)"
+},
+{
+"name": "Trossen legacy arms mass (PincherX, ReactorX, WidowX 200/250 5-DOF, ViperX)",
+"url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications.html",
+"why_not_ingested": "docs and store pages print no weight; only the WidowX 250 S sheet has one"
+},
+{
+"name": "Galaxea A1X repeatability",
+"url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide",
+"why_not_ingested": "maker guide covers the A1 only (1 mm); A1X 0.05 mm seen only in search summaries"
+},
+{
+"name": "Unitree D1 repeatability",
+"url": "https://unitree.com/D1-T",
+"why_not_ingested": "page lists mass 2.37 kg, no repeatability"
+},
+{
+"name": "JAKA Mini 2 mass, S5 repeatability",
+"url": "https://www.jaka.com/en/productDetails/JAKA%20S5",
+"why_not_ingested": "page is script-rendered; text empty for a fetch"
+},
+{
+"name": "i2RT YAM family repeatability",
+"url": "https://github.com/i2rt-robotics/i2rt",
+"why_not_ingested": "no maker figure found; resellers print none"
+}
+]
 }
 ],
 "levels": {
-"0": 96,
-"1": 221,
-"2": 1757
+"0": 79,
+"1": 161,
+"2": 1834
 },
 "checked": 347,
 "progress": {
@@ -2087,26 +2234,26 @@
 "done": 2074
 },
 "datasheet": {
-"part": 1466,
+"part": 1486,
 "human": 11,
-"todo": 204,
-"done": 393
+"todo": 144,
+"done": 433
 },
 "specs": {
-"done": 1889,
-"part": 185
+"done": 1900,
+"part": 174
 },
 "deep": {
-"done": 1808,
-"none": 208,
-"human": 58
+"done": 1870,
+"none": 195,
+"human": 9
 },
 "cad": {
 "todo": 2074
 },
 "checked": {
-"done": 387,
-"todo": 1687
+"done": 388,
+"todo": 1686
 }
 }
 },
@@ -6512,10 +6659,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -7046,10 +7191,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -40213,13 +40356,24 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"doubt:repeatability_mm"
+],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Collaborative Robots).",
 "images": [
 {
@@ -40238,14 +40392,25 @@
 "open_source": "closed",
 "id": "kawasaki_cl103n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.02,
+"mass_kg": 17.0,
 "derived": {
+"payload_to_mass": 0.1765,
 "reach_x_payload_kgm": 1.77,
+"moment_per_kg_m": 0.1041,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -40259,15 +40424,15 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/cl103n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"host": "download.astor.com.pl"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass",
-"axes"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -40283,14 +40448,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -40301,8 +40465,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass, axes."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -40319,7 +40483,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Repeatability is doubtful."
+],
 "work_notes": null
 },
 {
@@ -40334,13 +40500,24 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"doubt:repeatability_mm"
+],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Collaborative Robots).",
 "images": [
 {
@@ -40359,14 +40536,25 @@
 "open_source": "closed",
 "id": "kawasaki_cl105n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.02,
+"mass_kg": 26.0,
 "derived": {
+"payload_to_mass": 0.1923,
 "reach_x_payload_kgm": 4.0,
+"moment_per_kg_m": 0.1538,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -40380,15 +40568,15 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/cl105n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"host": "download.astor.com.pl"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass",
-"axes"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -40404,14 +40592,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -40422,8 +40609,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass, axes."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -40440,7 +40627,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Repeatability is doubtful."
+],
 "work_notes": null
 },
 {
@@ -40455,13 +40644,24 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"doubt:repeatability_mm"
+],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Collaborative Robots).",
 "images": [
 {
@@ -40480,14 +40680,25 @@
 "open_source": "closed",
 "id": "kawasaki_cl108n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.02,
+"mass_kg": 48.0,
 "derived": {
+"payload_to_mass": 0.1667,
 "reach_x_payload_kgm": 10.4,
+"moment_per_kg_m": 0.2167,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -40501,15 +40712,15 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/cl108n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"host": "download.astor.com.pl"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass",
-"axes"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -40525,14 +40736,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -40543,8 +40753,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass, axes."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -40561,7 +40771,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Repeatability is doubtful."
+],
 "work_notes": null
 },
 {
@@ -40576,13 +40788,24 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"doubt:repeatability_mm"
+],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Collaborative Robots).",
 "images": [
 {
@@ -40601,14 +40824,25 @@
 "open_source": "closed",
 "id": "kawasaki_cl110n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.02,
+"mass_kg": 42.0,
 "derived": {
+"payload_to_mass": 0.2381,
 "reach_x_payload_kgm": 10.0,
+"moment_per_kg_m": 0.2381,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -40622,15 +40856,15 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/cl110n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+"host": "download.astor.com.pl"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass",
-"axes"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -40646,14 +40880,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -40664,8 +40897,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass, axes."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -40682,7 +40915,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Repeatability is doubtful."
+],
 "work_notes": null
 },
 {
@@ -41078,7 +41313,7 @@
 "reach_mm": 1300.0,
 "payload_kg": 6.0,
 "repeatability_mm": 0.05,
-"mass_kg": null,
+"mass_kg": 46.3,
 "tcp_speed_max_mps": null,
 "joints": [],
 "controller": null,
@@ -41113,13 +41348,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
 "payload_max_kg": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "flags": [
 "page_fetch_unavailable",
@@ -41129,18 +41371,22 @@
 "drops": [
 "claude_n_cobots_20261213",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "payload_max_kg": 6.9,
 "filled_by": {
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "derived": {
+"payload_to_mass": 0.1296,
 "reach_x_payload_kgm": 7.8,
+"moment_per_kg_m": 0.1685,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -41163,13 +41409,15 @@
 {
 "url": "https://my.kuka.com/s/product/lbr-iisy-6-r1300/01t1i000003goSKAAY?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -41185,14 +41433,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -41203,9 +41450,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -64346,9 +64592,9 @@
 ],
 "docs": []
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -109627,6 +109873,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/efort/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -109639,19 +109891,33 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"dof": 0
+"dof": 0,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"aggregator_source:mass_kg",
+"aggregator_source:repeatability_mm"
+],
 "notes": "Read from efort.com.cn/en product series page card (Max. payload on wrist, Reach, Controlled axes); repeatability and mass are on the model flyer PDF, not read.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"repeatability_mm": 0.02,
+"filled_by": {
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"mass_kg": 36.0,
 "derived": {
+"payload_to_mass": 0.1944,
 "reach_x_payload_kgm": 4.991,
+"moment_per_kg_m": 0.1386,
 "gears": [],
 "sourceability": 1,
-"n_fields": 3,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -109665,28 +109931,28 @@
 {
 "url": "https://www.efort.com.cn/en/index.php/product/product/53.html",
 "host": "efort.com.cn"
+},
+{
+"url": "https://encycam.com/component-library/efort/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -109697,8 +109963,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -109715,7 +109981,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
 "work_notes": null
 },
 {
@@ -109740,6 +110008,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/efort/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -109752,19 +110026,33 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"dof": 0
+"dof": 0,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
-"flags": [],
+"flags": [
+"aggregator_source:mass_kg",
+"aggregator_source:repeatability_mm"
+],
 "notes": "Read from efort.com.cn/en product series page card (Max. payload on wrist, Reach, Controlled axes); repeatability and mass are on the model flyer PDF, not read.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"repeatability_mm": 0.03,
+"filled_by": {
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"mass_kg": 38.0,
 "derived": {
+"payload_to_mass": 0.1842,
 "reach_x_payload_kgm": 6.377,
+"moment_per_kg_m": 0.1678,
 "gears": [],
 "sourceability": 1,
-"n_fields": 3,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -109778,28 +110066,28 @@
 {
 "url": "https://www.efort.com.cn/en/index.php/product/product/53.html",
 "host": "efort.com.cn"
+},
+{
+"url": "https://encycam.com/component-library/efort/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -109810,8 +110098,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -109828,7 +110116,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
 "work_notes": null
 },
 {
@@ -189860,11 +190150,19 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1
 },
 "flags": [],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Medical & Pharmaceutical Robots).",
@@ -189884,14 +190182,21 @@
 "open_source": "closed",
 "id": "kawasaki_mc004n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.05,
 "derived": {
 "reach_x_payload_kgm": 2.023,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 4,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -189905,14 +190210,16 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/mc004n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass",
-"axes"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -189929,14 +190236,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -189948,7 +190254,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass, axes."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -190528,13 +190834,23 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1
 },
-"flags": [],
+"flags": [
+"doubt:reach_mm"
+],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Arc Welding Robots).",
 "images": [
 {
@@ -190552,14 +190868,21 @@
 "open_source": "closed",
 "id": "kawasaki_ba006n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.06,
 "derived": {
 "reach_x_payload_kgm": 8.67,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 4,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -190573,14 +190896,16 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/ba006n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass",
-"axes"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -190597,14 +190922,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -190616,7 +190940,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass, axes."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -190633,7 +190957,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Reach is doubtful."
+],
 "work_notes": null
 },
 {
@@ -191346,7 +191672,7 @@
 "kinematics": "6R",
 "reach_mm": 1450.0,
 "payload_kg": 10.0,
-"repeatability_mm": null,
+"repeatability_mm": 0.03,
 "mass_kg": null,
 "joints": [],
 "open_source": "closed",
@@ -191360,30 +191686,43 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"repeatability_mm": 1
 },
 "flags": [
-"basis:search_summary",
+"derived:repeatability_mm",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "third_party_reach"
 ],
-"notes": "",
+"notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry 'RS010N / 010L': reach 1,450 / 1,925 mm, repeatability +-0.03 / 0.05 mm; the N model (reach 1,450 mm) takes the first value by order, which is a pairing by position.",
 "drops": [
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-mass-repeat_20261216"
 ],
+"agree": [
+"dof"
+],
+"filled_by": {
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
 "reach_x_payload_kgm": 14.5,
 "gears": [],
 "sourceability": 1,
-"n_fields": 3,
-"evidence": "search_summary"
+"n_fields": 4,
+"evidence": "page_read"
 },
 "tier": "T5",
-"agree": [],
 "links": {
 "product": "https://kawasakirobotics.com/emea/robots-category/small-medium-payloads/",
 "product_kind": "doc",
@@ -191393,12 +191732,16 @@
 {
 "url": "https://kawasakirobotics.com/emea/robots-category/small-medium-payloads/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -191415,7 +191758,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -191433,7 +191776,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -191445,15 +191788,16 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Repeatability worked out from other published figures.",
 "Values come from a web search summary; the maker's page was not read.",
 "Third party reach."
-]
+],
+"work_notes": null
 },
 {
 "vendor": "Kawasaki",
@@ -191730,11 +192074,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://kawasakirobotics.com/uploads/sites/2/2025/06/General-Purpose-Robots_R-Series_Up-to-80kg_2505_KRI.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1,
+"mass_kg": 1
 },
 "flags": [],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: General Purpose Robots (3-80 kg payload)).",
@@ -191754,14 +192107,25 @@
 "open_source": "closed",
 "id": "kawasaki_rs013n",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.03,
+"mass_kg": 170.0,
 "derived": {
+"payload_to_mass": 0.0765,
 "reach_x_payload_kgm": 18.98,
+"moment_per_kg_m": 0.1116,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -191775,29 +192139,28 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/rs013n/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://kawasakirobotics.com/uploads/sites/2/2025/06/General-Purpose-Robots_R-Series_Up-to-80kg_2505_KRI.pdf",
+"host": "kawasakirobotics.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass",
-"axes"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -191808,8 +192171,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: repeatability, mass, axes."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -192409,11 +192772,19 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1
 },
 "flags": [],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Explosion-Proof Paint Robots).",
@@ -192433,14 +192804,21 @@
 "open_source": "closed",
 "id": "kawasaki_kj264",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 6.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.5,
 "derived": {
 "reach_x_payload_kgm": 39.6,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 4,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -192454,14 +192832,16 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/kj264/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass",
-"axes"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -192478,14 +192858,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -192497,7 +192876,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass, axes."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -192529,11 +192908,19 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1
 },
 "flags": [],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Explosion-Proof Paint Robots).",
@@ -192553,14 +192940,21 @@
 "open_source": "closed",
 "id": "kawasaki_kj314",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 7.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.5,
 "derived": {
 "reach_x_payload_kgm": 46.5,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 4,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -192574,14 +192968,16 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/kj314/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass",
-"axes"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -192598,14 +192994,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -192617,7 +193012,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass, axes."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -196818,11 +197213,19 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-asia_20261215"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "reach_mm": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"dof": 1,
+"repeatability_mm": 1
 },
 "flags": [],
 "notes": "Kawasaki Robotics product page (payload, max reach; category: Palletizing Robots).",
@@ -196842,14 +197245,21 @@
 "open_source": "closed",
 "id": "kawasaki_cp300l",
 "drops": [
-"claude_n_upkeep-asia_20261215"
+"claude_n_upkeep-asia_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"dof": 4.0,
+"filled_by": {
+"dof": "claude_n_zfill-mass-repeat_20261216",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216"
+},
+"repeatability_mm": 0.5,
 "derived": {
 "reach_x_payload_kgm": 976.5,
 "gears": [],
 "sourceability": 1,
-"n_fields": 2,
+"n_fields": 4,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -196863,14 +197273,16 @@
 {
 "url": "https://kawasakirobotics.com/products-robots/cp300l/",
 "host": "kawasakirobotics.com"
+},
+{
+"url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+"host": "res.cloudinary.com"
 }
 ]
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass",
-"axes"
+"mass"
 ],
 "checked": false,
 "photos": [
@@ -196887,14 +197299,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -196906,7 +197317,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: repeatability, mass, axes."
+"note": "Not published: mass."
 },
 {
 "k": "cad",
@@ -199219,6 +199630,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
@@ -199226,7 +199643,8 @@
 "payload_max_kg": 0,
 "reach_mm": 1,
 "dof": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -199249,7 +199667,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -199270,7 +199689,8 @@
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
 "dof": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -199282,11 +199702,14 @@
 "payload_max_kg"
 ],
 "repeatability_mm": 0.02,
+"mass_kg": 20.0,
 "derived": {
+"payload_to_mass": 0.15,
 "reach_x_payload_kgm": 1.5,
+"moment_per_kg_m": 0.075,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -199310,10 +199733,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -199329,7 +199750,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -199346,9 +199767,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -199394,6 +199814,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
@@ -199401,7 +199827,8 @@
 "payload_max_kg": 0,
 "reach_mm": 1,
 "dof": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -199423,7 +199850,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -199444,7 +199872,8 @@
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
 "dof": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -199456,11 +199885,14 @@
 "payload_max_kg"
 ],
 "repeatability_mm": 0.02,
+"mass_kg": 22.0,
 "derived": {
+"payload_to_mass": 0.1364,
 "reach_x_payload_kgm": 2.1,
+"moment_per_kg_m": 0.0955,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -199484,10 +199916,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -199503,7 +199933,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -199520,9 +199950,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -200148,6 +200577,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
@@ -200155,7 +200590,8 @@
 "payload_max_kg": 0,
 "reach_mm": 1,
 "dof": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -200177,7 +200613,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -200198,7 +200635,8 @@
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
 "dof": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -200210,11 +200648,14 @@
 "payload_max_kg"
 ],
 "repeatability_mm": 0.025,
+"mass_kg": 49.0,
 "derived": {
+"payload_to_mass": 0.1224,
 "reach_x_payload_kgm": 3.9,
+"moment_per_kg_m": 0.0796,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -200238,10 +200679,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -200257,7 +200696,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -200274,9 +200713,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -200321,6 +200759,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
@@ -200328,7 +200772,8 @@
 "payload_max_kg": 0,
 "reach_mm": 1,
 "dof": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -200352,7 +200797,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -200373,7 +200819,8 @@
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
 "dof": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -200385,11 +200832,14 @@
 "payload_max_kg"
 ],
 "repeatability_mm": 0.025,
+"mass_kg": 50.0,
 "derived": {
+"payload_to_mass": 0.12,
 "reach_x_payload_kgm": 4.5,
+"moment_per_kg_m": 0.09,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -200413,10 +200863,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -200432,7 +200880,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -200449,9 +200897,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -200497,13 +200944,21 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "payload_max_kg": 0,
 "reach_mm": 1,
-"dof": 2
+"dof": 2,
+"repeatability_mm": 3,
+"mass_kg": 3
 },
 "images": [
 {
@@ -200527,7 +200982,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -200547,7 +201003,9 @@
 "reach_mm": 750.0,
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
-"dof": "claude_n_upkeep2-kuka_20261215b"
+"dof": "claude_n_upkeep2-kuka_20261215b",
+"repeatability_mm": "claude_n_zfill-mass-repeat_20261216",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -200558,11 +201016,15 @@
 "agree": [
 "payload_max_kg"
 ],
+"repeatability_mm": 0.02,
+"mass_kg": 50.5,
 "derived": {
+"payload_to_mass": 0.1188,
 "reach_x_payload_kgm": 4.5,
+"moment_per_kg_m": 0.0891,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -200586,11 +201048,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"repeatability",
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -200606,7 +201065,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -200623,9 +201082,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -200671,6 +201129,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
@@ -200678,7 +201142,8 @@
 "payload_max_kg": 0,
 "reach_mm": 1,
 "dof": 2,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -200700,7 +201165,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -200721,7 +201187,8 @@
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
 "dof": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -200733,11 +201200,14 @@
 "payload_max_kg"
 ],
 "repeatability_mm": 0.025,
+"mass_kg": 51.0,
 "derived": {
+"payload_to_mass": 0.1176,
 "reach_x_payload_kgm": 5.1,
+"moment_per_kg_m": 0.1,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -200761,10 +201231,8 @@
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -200780,7 +201248,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -200797,9 +201265,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -201002,6 +201469,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1843.0,
@@ -201011,9 +201484,11 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
+"doubt:mass_kg",
 "image:shared:3",
 "image_shared_with_variants",
 "spotcheck:differs:image:KUKA family or group picture (same file as sampled kuka_kr_* records), not one arm of this model vs one arm of this model"
@@ -201029,14 +201504,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 12.6,
 "repeatability_mm": 0.04,
@@ -201052,11 +201529,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 175.0,
 "derived": {
+"payload_to_mass": 0.0343,
 "reach_x_payload_kgm": 11.058,
+"moment_per_kg_m": 0.0632,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -201074,13 +201554,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-6-r18402-arc-hw/01t1i000001VnNFAA0?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -201096,14 +201578,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -201114,9 +201595,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -201134,6 +201614,7 @@
 }
 ],
 "doubts": [
+"Mass is doubtful.",
 "The photo is shared with other sizes of the series.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -201319,6 +201800,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2013.0,
@@ -201328,7 +201815,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:6",
@@ -201345,14 +201833,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 9.8,
 "repeatability_mm": 0.04,
@@ -201368,11 +201858,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 260.0,
 "derived": {
+"payload_to_mass": 0.0308,
 "reach_x_payload_kgm": 16.104,
+"moment_per_kg_m": 0.0619,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -201390,13 +201883,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-8-r20102/01t58000005QGKCAA4?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -201412,14 +201907,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -201430,9 +201924,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -201624,6 +202117,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1640.0,
@@ -201633,7 +202132,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:3",
@@ -201650,14 +202150,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 12.0,
 "repeatability_mm": 0.04,
@@ -201673,11 +202175,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 158.0,
 "derived": {
+"payload_to_mass": 0.0506,
 "reach_x_payload_kgm": 13.12,
+"moment_per_kg_m": 0.083,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -201695,13 +202200,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-8-r16402/01t1i000001VnNIAA0?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -201717,14 +202224,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -201735,9 +202241,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -201775,6 +202280,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1441.0,
@@ -201784,9 +202295,11 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
+"doubt:mass_kg",
 "image:shared:3",
 "image_shared_with_variants",
 "spotcheck:differs:image:KUKA family or group picture (same file as sampled kuka_kr_* records), not one arm of this model vs one arm of this model"
@@ -201802,14 +202315,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 14.5,
 "repeatability_mm": 0.04,
@@ -201825,11 +202340,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 167.0,
 "derived": {
+"payload_to_mass": 0.0479,
 "reach_x_payload_kgm": 11.528,
+"moment_per_kg_m": 0.069,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -201847,13 +202365,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-8-r14402-arc-hw/01t1i000001VnN9AAK?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -201869,14 +202389,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -201887,9 +202406,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -201907,6 +202425,7 @@
 }
 ],
 "doubts": [
+"Mass is doubtful.",
 "The photo is shared with other sizes of the series.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -201928,6 +202447,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1641.0,
@@ -201937,9 +202462,11 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
+"doubt:mass_kg",
 "image:shared:3",
 "image_shared_with_variants",
 "spotcheck:differs:image:two arms vs one arm of this model"
@@ -201955,14 +202482,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 10.7,
 "repeatability_mm": 0.04,
@@ -201978,11 +202507,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 172.0,
 "derived": {
+"payload_to_mass": 0.0465,
 "reach_x_payload_kgm": 13.128,
+"moment_per_kg_m": 0.0763,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -202000,13 +202532,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-8-r16402-arc-hw/01t1i000001VnNCAA0?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -202022,14 +202556,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -202040,9 +202573,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -202060,6 +202592,7 @@
 }
 ],
 "doubts": [
+"Mass is doubtful.",
 "The photo is shared with other sizes of the series.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -202088,13 +202621,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "payload_max_kg": 0,
 "reach_mm": 1,
-"dof": 2
+"dof": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -202118,7 +202658,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -202138,7 +202679,8 @@
 "reach_mm": 800.0,
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
-"dof": "claude_n_upkeep2-kuka_20261215b"
+"dof": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -202149,11 +202691,14 @@
 "agree": [
 "payload_max_kg"
 ],
+"mass_kg": 60.0,
 "derived": {
+"payload_to_mass": 0.1667,
 "reach_x_payload_kgm": 8.0,
+"moment_per_kg_m": 0.1333,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -202179,8 +202724,7 @@
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass"
+"repeatability"
 ],
 "checked": false,
 "photos": [
@@ -202197,7 +202741,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -202214,9 +202758,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "none",
+"note": "Not published: repeatability."
 },
 {
 "k": "cad",
@@ -202262,13 +202805,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "payload_max_kg": 0,
 "reach_mm": 1,
-"dof": 2
+"dof": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -202292,7 +202842,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -202312,7 +202863,8 @@
 "reach_mm": 1000.0,
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
-"dof": "claude_n_upkeep2-kuka_20261215b"
+"dof": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -202323,11 +202875,14 @@
 "agree": [
 "payload_max_kg"
 ],
+"mass_kg": 64.0,
 "derived": {
+"payload_to_mass": 0.1562,
 "reach_x_payload_kgm": 10.0,
+"moment_per_kg_m": 0.1562,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -202353,8 +202908,7 @@
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass"
+"repeatability"
 ],
 "checked": false,
 "photos": [
@@ -202371,7 +202925,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -202388,9 +202942,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "none",
+"note": "Not published: repeatability."
 },
 {
 "k": "cad",
@@ -202436,13 +202989,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "payload_max_kg": 0,
 "reach_mm": 1,
-"dof": 2
+"dof": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -202466,7 +203026,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -202486,7 +203047,8 @@
 "reach_mm": 1200.0,
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
-"dof": "claude_n_upkeep2-kuka_20261215b"
+"dof": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -202497,11 +203059,14 @@
 "agree": [
 "payload_max_kg"
 ],
+"mass_kg": 64.0,
 "derived": {
+"payload_to_mass": 0.1562,
 "reach_x_payload_kgm": 12.0,
+"moment_per_kg_m": 0.1875,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -202527,8 +203092,7 @@
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass"
+"repeatability"
 ],
 "checked": false,
 "photos": [
@@ -202545,7 +203109,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -202562,9 +203126,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "none",
+"note": "Not published: repeatability."
 },
 {
 "k": "cad",
@@ -202603,6 +203166,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1101.0,
@@ -202612,7 +203181,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR AGILUS ultra",
@@ -202626,14 +203196,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 12.4,
 "repeatability_mm": 0.012,
@@ -202649,11 +203221,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 58.0,
 "derived": {
+"payload_to_mass": 0.1724,
 "reach_x_payload_kgm": 11.01,
+"moment_per_kg_m": 0.1898,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -202671,13 +203246,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-10-r11003/01tc1000005ojaEAAQ?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -202693,14 +203270,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -202711,9 +203287,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -203779,6 +204354,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1103.0,
@@ -203788,7 +204369,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR AGILUS ultra",
@@ -203802,22 +204384,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 19.3,
 "repeatability_mm": 0.03,
+"mass_kg": 89.0,
 "derived": {
+"payload_to_mass": 0.1798,
 "reach_x_payload_kgm": 17.648,
+"moment_per_kg_m": 0.1983,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -203835,13 +204422,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-16-r11003/01tc1000005ojaKAAQ?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -203857,14 +204446,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -203875,9 +204463,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -203913,6 +204500,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1612.0,
@@ -203922,7 +204515,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:6",
@@ -203940,14 +204534,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 20.0,
 "repeatability_mm": 0.04,
@@ -203963,11 +204559,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 255.0,
 "derived": {
+"payload_to_mass": 0.0627,
 "reach_x_payload_kgm": 25.792,
+"moment_per_kg_m": 0.1011,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -203985,13 +204584,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-16-r16102/01t58000005QGKBAA4?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -204007,14 +204608,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -204025,9 +204625,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -204066,6 +204665,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2013.0,
@@ -204075,7 +204680,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:6",
@@ -204092,14 +204698,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 19.2,
 "repeatability_mm": 0.04,
@@ -204115,11 +204723,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 260.0,
 "derived": {
+"payload_to_mass": 0.0615,
 "reach_x_payload_kgm": 32.208,
+"moment_per_kg_m": 0.1239,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -204137,13 +204748,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-16-r20102/01t58000005QGJtAAO?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -204159,14 +204772,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -204177,9 +204789,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -204224,13 +204835,20 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "payload_max_kg": 0,
 "reach_mm": 1,
-"dof": 2
+"dof": 2,
+"mass_kg": 3
 },
 "images": [
 {
@@ -204257,7 +204875,8 @@
 "drops": [
 "claude_n_review-conflicts_20261215c",
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "superseded": [
@@ -204277,7 +204896,8 @@
 "reach_mm": 1200.0,
 "filled_by": {
 "reach_mm": "claude_n_upkeep-west_20261215",
-"dof": "claude_n_upkeep2-kuka_20261215b"
+"dof": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "family": "KR SCARA",
 "country": "DE",
@@ -204288,11 +204908,14 @@
 "agree": [
 "payload_max_kg"
 ],
+"mass_kg": 120.0,
 "derived": {
+"payload_to_mass": 0.1667,
 "reach_x_payload_kgm": 24.0,
+"moment_per_kg_m": 0.2,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -204318,8 +204941,7 @@
 },
 "level": 1,
 "missing": [
-"repeatability",
-"mass"
+"repeatability"
 ],
 "checked": false,
 "photos": [
@@ -204336,7 +204958,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -204353,9 +204975,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "none",
+"note": "Not published: repeatability."
 },
 {
 "k": "cad",
@@ -204393,6 +205014,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1813.0,
@@ -204402,7 +205029,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:6",
@@ -204419,14 +205047,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 23.9,
 "repeatability_mm": 0.04,
@@ -204442,11 +205072,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 255.0,
 "derived": {
+"payload_to_mass": 0.0784,
 "reach_x_payload_kgm": 36.26,
+"moment_per_kg_m": 0.1422,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -204464,13 +205097,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-20-r18102/01t58000005QGK4AAO?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -204486,14 +205121,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -204504,9 +205138,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -204708,6 +205341,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1612.0,
@@ -204717,7 +205356,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:6",
@@ -204734,14 +205374,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 27.3,
 "repeatability_mm": 0.04,
@@ -204757,11 +205399,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 255.0,
 "derived": {
+"payload_to_mass": 0.0863,
 "reach_x_payload_kgm": 35.464,
+"moment_per_kg_m": 0.1391,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -204779,13 +205424,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-22-r16102/01t58000005QGK0AAO?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -204801,14 +205448,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -204819,9 +205465,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -204859,6 +205504,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1840.0,
@@ -204868,7 +205519,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -204885,14 +205537,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 38.0,
 "repeatability_mm": 0.03,
@@ -204908,11 +205562,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 237.0,
 "derived": {
+"payload_to_mass": 0.1055,
 "reach_x_payload_kgm": 46.0,
+"moment_per_kg_m": 0.1941,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -204930,13 +205587,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-25-r18403/01tc100000DEqdfAAD?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -204952,14 +205611,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -204970,9 +205628,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -205177,6 +205834,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 1840.0,
@@ -205186,7 +205849,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2"
@@ -205202,14 +205866,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 49.0,
 "repeatability_mm": 0.03,
@@ -205225,11 +205891,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 237.0,
 "derived": {
+"payload_to_mass": 0.1477,
 "reach_x_payload_kgm": 64.4,
+"moment_per_kg_m": 0.2717,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -205247,13 +205916,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-35-r18403/01tc100000DEqdgAAD?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -205269,14 +205940,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -205287,9 +205957,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -205327,6 +205996,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2091.0,
@@ -205336,7 +206011,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR 40 PA",
@@ -205350,22 +206026,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 4.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 60.0,
 "repeatability_mm": 0.05,
+"mass_kg": 695.0,
 "derived": {
+"payload_to_mass": 0.0576,
 "reach_x_payload_kgm": 83.64,
+"moment_per_kg_m": 0.1203,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -205383,13 +206064,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-40-pa/01t58000002hnjEAAQ?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -205405,14 +206088,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -205423,9 +206105,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -205964,6 +206645,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2305.0,
@@ -205973,7 +206660,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2"
@@ -205989,14 +206677,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 127.0,
 "repeatability_mm": 0.05,
@@ -206012,11 +206702,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 751.0,
 "derived": {
+"payload_to_mass": 0.1198,
 "reach_x_payload_kgm": 207.45,
+"moment_per_kg_m": 0.2762,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -206034,13 +206727,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-90-r2300/01t1i000003yf5iAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -206056,14 +206751,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -206074,9 +206768,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -206114,6 +206807,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2702.0,
@@ -206123,7 +206822,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -206140,14 +206840,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 116.0,
 "repeatability_mm": 0.05,
@@ -206163,11 +206865,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 773.0,
 "derived": {
+"payload_to_mass": 0.1164,
 "reach_x_payload_kgm": 243.18,
+"moment_per_kg_m": 0.3146,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -206185,13 +206890,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-90-r2700/01t1i000003yf5lAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -206207,14 +206914,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -206225,9 +206931,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -206265,6 +206970,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2305.0,
@@ -206274,7 +206985,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -206291,14 +207003,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 162.0,
 "repeatability_mm": 0.05,
@@ -206314,11 +207028,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 751.0,
 "derived": {
+"payload_to_mass": 0.1598,
 "reach_x_payload_kgm": 276.6,
+"moment_per_kg_m": 0.3683,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -206336,13 +207053,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-120-r2300/01t1i000003yf5kAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -206358,14 +207077,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -206376,9 +207094,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -206416,6 +207133,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2702.0,
@@ -206425,7 +207148,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2"
@@ -206441,14 +207165,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 155.0,
 "repeatability_mm": 0.05,
@@ -206464,11 +207190,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 773.0,
 "derived": {
+"payload_to_mass": 0.1552,
 "reach_x_payload_kgm": 324.24,
+"moment_per_kg_m": 0.4195,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -206486,13 +207215,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-120-r2700/01t1i000003yf5jAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -206508,14 +207239,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -206526,9 +207256,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -206716,6 +207445,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3904.0,
@@ -206725,7 +207460,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -206742,14 +207478,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 146.0,
 "repeatability_mm": 0.05,
@@ -206765,11 +207503,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1280.0,
 "derived": {
+"payload_to_mass": 0.0938,
 "reach_x_payload_kgm": 468.48,
+"moment_per_kg_m": 0.366,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -206787,13 +207528,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-120-r39002-k/01t1i000001VYnRAAW?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -206809,14 +207552,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -206827,9 +207569,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -207032,6 +207773,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2701.0,
@@ -207041,7 +207788,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR QUANTEC",
@@ -207055,22 +207803,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 218.0,
 "repeatability_mm": 0.05,
+"mass_kg": 1072.0,
 "derived": {
+"payload_to_mass": 0.1399,
 "reach_x_payload_kgm": 405.15,
+"moment_per_kg_m": 0.3779,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -207088,13 +207841,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-150-r27002/01t58000005qcHzAAI?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -207110,14 +207865,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -207128,9 +207882,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -207316,6 +208069,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2900.0,
@@ -207325,7 +208084,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR QUANTEC",
@@ -207339,22 +208099,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 253.0,
 "repeatability_mm": 0.05,
+"mass_kg": 1105.0,
 "derived": {
+"payload_to_mass": 0.1629,
 "reach_x_payload_kgm": 522.0,
+"moment_per_kg_m": 0.4724,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -207372,13 +208137,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-180-r29002/01t58000005qcIMAAY?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -207394,14 +208161,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -207412,9 +208178,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -207615,6 +208380,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3195.0,
@@ -207624,7 +208395,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:3",
@@ -207641,14 +208413,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 5.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 230.0,
 "repeatability_mm": 0.07,
@@ -207664,11 +208438,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1017.0,
 "derived": {
+"payload_to_mass": 0.177,
 "reach_x_payload_kgm": 575.1,
+"moment_per_kg_m": 0.5655,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -207686,13 +208463,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-180-r32002-pa/01t1i000001X39ZAAS?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -207708,14 +208487,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -207726,9 +208504,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -207925,6 +208702,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3100.0,
@@ -207934,7 +208717,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR QUANTEC",
@@ -207948,22 +208732,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 281.0,
 "repeatability_mm": 0.05,
+"mass_kg": 1134.0,
 "derived": {
+"payload_to_mass": 0.1852,
 "reach_x_payload_kgm": 651.0,
+"moment_per_kg_m": 0.5741,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -207981,13 +208770,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-210-r31002/01t58000005qcI8AAI?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -208003,14 +208794,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -208021,9 +208811,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -208210,6 +208999,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3305.0,
@@ -208219,7 +209014,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -208236,14 +209032,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 273.0,
 "repeatability_mm": 0.05,
@@ -208259,11 +209057,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1266.0,
 "derived": {
+"payload_to_mass": 0.1659,
 "reach_x_payload_kgm": 694.05,
+"moment_per_kg_m": 0.5482,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -208281,13 +209082,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-210-r33002-k/01t1i000001VYnUAAW?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -208303,14 +209106,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -208321,9 +209123,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -208511,6 +209312,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3400.0,
@@ -208520,7 +209327,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR FORTEC",
@@ -208534,14 +209342,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 310.0,
 "repeatability_mm": 0.08,
@@ -208557,11 +209367,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1597.0,
 "derived": {
+"payload_to_mass": 0.1503,
 "reach_x_payload_kgm": 816.0,
+"moment_per_kg_m": 0.511,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -208579,13 +209392,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-240-r34002/01t1i000000oxuhAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -208601,14 +209416,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -208619,9 +209433,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -208657,6 +209470,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3750.0,
@@ -208666,7 +209485,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR FORTEC",
@@ -208680,14 +209500,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 300.0,
 "repeatability_mm": 0.08,
@@ -208703,11 +209525,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1620.0,
 "derived": {
+"payload_to_mass": 0.1481,
 "reach_x_payload_kgm": 900.0,
+"moment_per_kg_m": 0.5556,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -208725,13 +209550,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-240-r37002/01t1i000000oxuiAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -208747,14 +209574,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -208765,9 +209591,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -208803,6 +209628,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2900.0,
@@ -208812,7 +209643,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR QUANTEC",
@@ -208826,22 +209658,27 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 319.0,
 "repeatability_mm": 0.05,
+"mass_kg": 1120.0,
 "derived": {
+"payload_to_mass": 0.2143,
 "reach_x_payload_kgm": 696.0,
+"moment_per_kg_m": 0.6214,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -208859,13 +209696,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-240-r29002/01t58000005qcI7AAI?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -208881,14 +209720,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -208899,9 +209737,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -209088,6 +209925,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3195.0,
@@ -209097,7 +209940,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:3",
@@ -209114,14 +209958,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 5.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 292.0,
 "repeatability_mm": 0.07,
@@ -209137,11 +209983,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1017.0,
 "derived": {
+"payload_to_mass": 0.236,
 "reach_x_payload_kgm": 766.8,
+"moment_per_kg_m": 0.754,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -209159,13 +210008,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-240-r32002-pa/01t1i000001PKQnAAO?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -209181,14 +210032,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -209199,9 +210049,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -209540,6 +210389,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3105.0,
@@ -209549,7 +210404,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -209566,14 +210422,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 344.0,
 "repeatability_mm": 0.05,
@@ -209589,11 +210447,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1260.0,
 "derived": {
+"payload_to_mass": 0.2143,
 "reach_x_payload_kgm": 838.35,
+"moment_per_kg_m": 0.6654,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -209611,13 +210472,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-270-r31002-k/01t1i000001VYnTAAW?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -209633,14 +210496,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -209651,9 +210513,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -209841,6 +210702,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3100.0,
@@ -209850,7 +210717,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -209867,14 +210735,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 360.0,
 "repeatability_mm": 0.08,
@@ -209890,11 +210760,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1687.0,
 "derived": {
+"payload_to_mass": 0.166,
 "reach_x_payload_kgm": 868.0,
+"moment_per_kg_m": 0.5145,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -209912,13 +210785,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-280-r31002/01t1i000000oy2dAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -209934,14 +210809,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -209952,9 +210826,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -210899,6 +211772,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3200.0,
@@ -210908,7 +211787,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -210926,14 +211806,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 5.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 413.0,
 "repeatability_mm": 0.08,
@@ -210949,11 +211831,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1590.0,
 "derived": {
+"payload_to_mass": 0.2138,
 "reach_x_payload_kgm": 1088.0,
+"moment_per_kg_m": 0.6843,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -210971,13 +211856,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-340-r32002-pa/01t1i0000049wcKAAQ?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -210993,14 +211880,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -211011,9 +211897,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -211202,6 +212087,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2800.0,
@@ -211211,7 +212102,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -211228,14 +212120,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 474.0,
 "repeatability_mm": 0.08,
@@ -211251,11 +212145,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1660.0,
 "derived": {
+"payload_to_mass": 0.2169,
 "reach_x_payload_kgm": 1008.0,
+"moment_per_kg_m": 0.6072,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -211273,13 +212170,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-360-r28002/01t1i000000oxulAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -211295,14 +212194,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -211313,9 +212211,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -211503,6 +212400,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3100.0,
@@ -211512,7 +212415,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:4",
@@ -211529,14 +212433,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 527.0,
 "repeatability_mm": 0.08,
@@ -211552,11 +212458,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1704.0,
 "derived": {
+"payload_to_mass": 0.2465,
 "reach_x_payload_kgm": 1302.0,
+"moment_per_kg_m": 0.7641,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -211574,13 +212483,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-420-r31002/01t1i000000oxukAAA?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -211596,14 +212507,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -211614,9 +212524,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -211654,6 +212563,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3200.0,
@@ -211663,7 +212578,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -211681,14 +212597,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 5.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 506.0,
 "repeatability_mm": 0.08,
@@ -211704,11 +212622,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 1590.0,
 "derived": {
+"payload_to_mass": 0.2956,
 "reach_x_payload_kgm": 1504.0,
+"moment_per_kg_m": 0.9459,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -211726,13 +212647,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-470-r32002-pa/01t1i0000049Uj9AAE?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -211748,14 +212671,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -211766,9 +212688,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -211975,6 +212896,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3700.0,
@@ -211984,7 +212911,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:2",
@@ -212002,14 +212930,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 580.0,
 "repeatability_mm": 0.08,
@@ -212025,11 +212955,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 2140.0,
 "derived": {
+"payload_to_mass": 0.2243,
 "reach_x_payload_kgm": 1776.0,
+"moment_per_kg_m": 0.8299,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -212047,13 +212980,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-480-r37002/01t1i000000oFkRAAU?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -212069,14 +213004,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -212087,9 +213021,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -212574,6 +213507,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3200.0,
@@ -212583,7 +213522,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image_shared_with_variants"
@@ -212599,14 +213539,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 5.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 687.0,
 "repeatability_mm": 0.08,
@@ -212622,11 +213564,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 2050.0,
 "derived": {
+"payload_to_mass": 0.2683,
 "reach_x_payload_kgm": 1760.0,
+"moment_per_kg_m": 0.8585,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -212644,13 +213589,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-550-r32002-pa/01t1i0000049Uj8AAE?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -212666,14 +213613,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -212684,9 +213630,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -212892,6 +213837,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 2800.0,
@@ -212901,7 +213852,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [
 "image:shared:5",
@@ -212918,14 +213870,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 835.0,
 "repeatability_mm": 0.08,
@@ -212936,11 +213890,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 2170.0,
 "derived": {
+"payload_to_mass": 0.2949,
 "reach_x_payload_kgm": 1792.0,
+"moment_per_kg_m": 0.8258,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -212958,13 +213915,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-640-r28002/01t1i000000oFkSAAU?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -212980,14 +213939,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -212998,9 +213956,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -213941,6 +214898,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-kuka_20261215b"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "reach_mm": 3226.0,
@@ -213950,7 +214913,8 @@
 "payload_kg": 0,
 "dof": 1,
 "payload_max_kg": 1,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"mass_kg": 2
 },
 "flags": [],
 "family": "KR TITAN ultra",
@@ -213964,14 +214928,16 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_upkeep-west_20261215",
-"claude_n_upkeep2-kuka_20261215b"
+"claude_n_upkeep2-kuka_20261215b",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
 "dof": 6.0,
 "filled_by": {
 "dof": "claude_n_upkeep2-kuka_20261215b",
 "payload_max_kg": "claude_n_upkeep2-kuka_20261215b",
-"repeatability_mm": "claude_n_upkeep2-kuka_20261215b"
+"repeatability_mm": "claude_n_upkeep2-kuka_20261215b",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "payload_max_kg": 1858.0,
 "repeatability_mm": 0.08,
@@ -213987,11 +214953,14 @@
 "kind": "product"
 }
 ],
+"mass_kg": 4640.0,
 "derived": {
+"payload_to_mass": 0.3233,
 "reach_x_payload_kgm": 4839.0,
+"moment_per_kg_m": 1.0429,
 "gears": [],
 "sourceability": 1,
-"n_fields": 5,
+"n_fields": 6,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -214009,13 +214978,15 @@
 {
 "url": "https://my.kuka.com/s/product/kr-1500-r32002/01tc1000006kxjCAAQ?language=en_US",
 "host": "my.kuka.com"
+},
+{
+"url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+"host": "cdn.machineseeker.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -214031,14 +215002,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "done",
+"note": "Datasheet found and saved 2026-12-16."
 },
 {
 "k": "specs",
@@ -214049,9 +215019,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "human",
-"note": "Mass is only in the maker's datasheet, behind a login on the maker's site.",
-"who": "owner"
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -251740,6 +252709,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212123/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -251759,13 +252734,21 @@
 "drops": [
 "claude_n_industrial_20261213",
 "claude_n_regional_20261213",
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-l0c_20261216"
 ],
 "joints": [],
 "filled_by": {
 "mass_kg": "claude_n_upkeep-west_20261215"
 },
 "ip_rating": "IP65/IP67",
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/40d/2000212123/IPROS4171869392187467734.jpg",
+"page": "https://mono.ipros.com/en/product/detail/2000212123/",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.069,
 "reach_x_payload_kgm": 1.03,
@@ -251790,20 +252773,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-40.html",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212123/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -251814,8 +252799,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -251959,6 +252944,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -251971,6 +252962,7 @@
 },
 "flags": [
 "axis_ranges_as_total_span",
+"image:series_level",
 "search_summary_only",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "spotcheck:missed:mass_kg (page: 52.9 kg)",
@@ -251985,7 +252977,15 @@
 "drops": [
 "claude_n_industrial-datasheets_20261213",
 "claude_n_industrial_20261213",
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-l0c_20261216"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/0bb/2000212128/IPROS6453111441587252159.jpg",
+"page": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.0699,
@@ -252012,20 +253012,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-60.html",
 "host": "staubli.com"
+},
+{
+"url": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"host": "pr.mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -252036,8 +253038,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252062,6 +253064,7 @@
 ],
 "doubts": [
 "Axis ranges as total span.",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read.",
 "A spot check found the page gives a mass the record leaves out (52.9 kg).",
 "The maker's page could not be opened to confirm the values."
@@ -252183,6 +253186,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -252196,6 +253205,7 @@
 "flags": [
 "axis_ranges_as_total_span",
 "check:mass_third_party",
+"image:series_level",
 "search_summary_only",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "unverified_by_fetch"
@@ -252209,7 +253219,15 @@
 "drops": [
 "claude_n_industrial-datasheets_20261213",
 "claude_n_industrial_20261213",
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-l0c_20261216"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/0bb/2000212128/IPROS6453111441587252159.jpg",
+"page": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.0862,
@@ -252236,20 +253254,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-60.html",
 "host": "staubli.com"
+},
+{
+"url": "https://pr.mono.ipros.com/en/staubli/product/detail/2000212128/",
+"host": "pr.mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -252260,8 +253280,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252287,6 +253307,7 @@
 "doubts": [
 "Axis ranges as total span.",
 "To check: mass third party.",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
 ],
@@ -252407,6 +253428,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -252420,6 +253447,7 @@
 "flags": [
 "axis_ranges_as_total_span",
 "conflict:repeatability_mm:0.02 vs 0.04 (claude_n_regional_20261213)",
+"image:series_level",
 "search_summary_only",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "source_conflict:repeatability_0.02_or_catalogue_value",
@@ -252434,7 +253462,15 @@
 "drops": [
 "claude_n_industrial-datasheets_20261213",
 "claude_n_industrial_20261213",
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-l0c_20261216"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/c27/2000212134/IPROS267130616574041092.jpg",
+"page": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.0588,
@@ -252461,20 +253497,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-90.html",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -252485,8 +253523,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252511,6 +253549,7 @@
 "doubts": [
 "Axis ranges as total span.",
 "Sources disagree on repeatability (0.02 vs 0.04).",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read.",
 "Sources disagree on repeatability 0.02 or catalogue value.",
 "The maker's page could not be opened to confirm the values."
@@ -252622,6 +253661,12 @@
 "kind": "store",
 "accessed": "2026-12-13",
 "drop": "claude_n_industrial_20261213"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -252633,6 +253678,7 @@
 "power_W": 0
 },
 "flags": [
+"image:series_level",
 "payload_from_directory",
 "scara_4axis",
 "search_summary_only",
@@ -252646,13 +253692,21 @@
 "open_source": "closed",
 "drops": [
 "claude_n_industrial-datasheets_20261213",
-"claude_n_industrial_20261213"
+"claude_n_industrial_20261213",
+"claude_n_zfill-l0c_20261216"
 ],
 "agree": [
 "dof",
 "payload_kg",
 "reach_mm",
 "repeatability_mm"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/1a4/2000421299/IPROS09915581926533103570.jpeg",
+"page": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.2154,
@@ -252679,20 +253733,22 @@
 {
 "url": "https://www.staubli.com/content/dam/robotics/products/robots/ts2/TS2-60-4-axis-product-data-sheet-EN.pdf",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -252703,8 +253759,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252727,6 +253783,7 @@
 }
 ],
 "doubts": [
+"The photo shows the series, not this exact model.",
 "Values come from a third-party listing, not the maker.",
 "Scara 4axis.",
 "Values come from a web search summary; the maker's page was not read.",
@@ -252770,6 +253827,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -252779,6 +253842,7 @@
 "mass_kg": 0
 },
 "flags": [
+"image:series_level",
 "payload_from_directory",
 "search_summary_only",
 "unverified_by_fetch"
@@ -252787,9 +253851,17 @@
 "open_source": "closed",
 "drops": [
 "claude_n_industrial_20261213",
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-l0c_20261216"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/1a4/2000421299/IPROS09915581926533103570.jpeg",
+"page": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.2211,
 "reach_x_payload_kgm": 3.864,
@@ -252815,20 +253887,22 @@
 {
 "url": "https://www.staubli.com/content/dam/robotics/products/robots/ts2/TS2-40-4-axis-product-data-sheet-EN.pdf",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -252839,8 +253913,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252864,6 +253938,7 @@
 }
 ],
 "doubts": [
+"The photo shows the series, not this exact model.",
 "Values come from a third-party listing, not the maker.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
@@ -252885,6 +253960,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "reach_mm": 800.0,
@@ -252898,16 +253979,26 @@
 "mass_kg": 0,
 "dof": 0
 },
-"flags": [],
+"flags": [
+"image:series_level"
+],
 "notes": "Reach axis 1-4; repeatability XY; mass floor version (vertical cable outlet 36 kg). IP34 std, IP54/IP65 options.",
 "vendor_id": "staubli",
 "seller_role": "maker",
 "price_route": "rfq",
 "buy": "rfq",
 "drops": [
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-l0c_20261216"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/1a4/2000421299/IPROS09915581926533103570.jpeg",
+"page": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.21,
 "reach_x_payload_kgm": 6.72,
@@ -252928,20 +254019,22 @@
 {
 "url": "https://www.staubli.com/content/dam/robotics/products/robots/ts2/TS2-80-4-axis-product-data-sheet-EN.pdf",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -252952,8 +254045,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -252975,7 +254068,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"The photo shows the series, not this exact model."
+],
 "work_notes": null
 },
 {
@@ -252993,6 +254088,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-west_20261215"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "reach_mm": 1000.0,
@@ -253006,16 +254107,26 @@
 "mass_kg": 0,
 "dof": 0
 },
-"flags": [],
+"flags": [
+"image:series_level"
+],
 "notes": "Reach axis 1-4; repeatability XY; mass floor version (vertical cable outlet 37 kg).",
 "vendor_id": "staubli",
 "seller_role": "maker",
 "price_route": "rfq",
 "buy": "rfq",
 "drops": [
-"claude_n_upkeep-west_20261215"
+"claude_n_upkeep-west_20261215",
+"claude_n_zfill-l0c_20261216"
 ],
 "joints": [],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/1a4/2000421299/IPROS09915581926533103570.jpeg",
+"page": "https://mono.ipros.com/en/product/detail/2000421299/",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.2049,
 "reach_x_payload_kgm": 8.4,
@@ -253036,20 +254147,22 @@
 {
 "url": "https://www.staubli.com/content/dam/robotics/products/robots/ts2/TS2-100-4-axis-product-data-sheet-EN.pdf",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000421299/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -253060,8 +254173,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -253083,7 +254196,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"The photo shows the series, not this exact model."
+],
 "work_notes": null
 },
 {
@@ -253201,6 +254316,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -253214,6 +254335,7 @@
 "flags": [
 "axis_ranges_as_total_span",
 "conflict:repeatability_mm:0.02 vs 0.035 (claude_n_regional_20261213)",
+"image:series_level",
 "search_summary_only",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "source_conflict:repeatability_0.02_or_catalogue_value",
@@ -253228,7 +254350,15 @@
 "drops": [
 "claude_n_industrial-datasheets_20261213",
 "claude_n_industrial_20261213",
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-l0c_20261216"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/c27/2000212134/IPROS267130616574041092.jpg",
+"page": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.1026,
@@ -253255,20 +254385,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-90.html",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -253279,8 +254411,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -253305,6 +254437,7 @@
 "doubts": [
 "Axis ranges as total span.",
 "Sources disagree on repeatability (0.02 vs 0.035).",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read.",
 "Sources disagree on repeatability 0.02 or catalogue value.",
 "The maker's page could not be opened to confirm the values."
@@ -253426,6 +254559,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-13",
 "drop": "claude_n_regional_20261213"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -253441,6 +254580,7 @@
 "conflict:mass_kg",
 "conflict:repeatability_mm:0.02 vs 0.03 (claude_n_industrial_20261213)",
 "conflict:repeatability_mm:0.02 vs 0.03 (claude_n_regional_20261213)",
+"image:series_level",
 "search_summary_only",
 "snippet_only:values_from_web_search_summary_page_not_fetched",
 "source_conflict:repeatability_0.02_or_catalogue_value",
@@ -253455,7 +254595,15 @@
 "drops": [
 "claude_n_industrial-datasheets_20261213",
 "claude_n_industrial_20261213",
-"claude_n_regional_20261213"
+"claude_n_regional_20261213",
+"claude_n_zfill-l0c_20261216"
+],
+"images": [
+{
+"url": "https://image.mono.ipros.com/public/product/image/c27/2000212134/IPROS267130616574041092.jpg",
+"page": "https://mono.ipros.com/en/product/detail/2000212134/",
+"kind": "product"
+}
 ],
 "derived": {
 "payload_to_mass": 0.1228,
@@ -253482,20 +254630,22 @@
 {
 "url": "https://www.staubli.com/at/en/robotics/products/industrial-robots/tx2-90.html",
 "host": "staubli.com"
+},
+{
+"url": "https://mono.ipros.com/en/product/detail/2000212134/",
+"host": "mono.ipros.com"
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -253506,8 +254656,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -253533,6 +254683,7 @@
 "Axis ranges as total span.",
 "Sources disagree on mass.",
 "Sources disagree on repeatability (0.02 vs 0.03).",
+"The photo shows the series, not this exact model.",
 "Values come from a web search summary; the maker's page was not read.",
 "Sources disagree on repeatability 0.02 or catalogue value.",
 "The maker's page could not be opened to confirm the values."
@@ -253686,6 +254837,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -253699,22 +254856,31 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof",
 "spotcheck:unsupported:dof (from the series name; the page prints no axis count)"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (桌面机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. Page lists IP65 (body; wrist may be higher). dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 35.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.2,
 "reach_x_payload_kgm": 6.384,
+"moment_per_kg_m": 0.1824,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -253728,13 +254894,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/130.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -253750,14 +254918,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -253768,8 +254935,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -253787,6 +254954,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name.",
 "A spot check could not find number of axes on the cited page."
 ],
@@ -253816,6 +254984,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -253829,21 +255003,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (桌面机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. Page lists IP65 (body; wrist may be higher). dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 33.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.2121,
 "reach_x_payload_kgm": 5.061,
+"moment_per_kg_m": 0.1534,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -253857,13 +255040,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/1404855307662749696.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -253879,14 +255064,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -253897,8 +255081,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -253916,6 +255100,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -254727,6 +255912,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -254740,21 +255931,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 235.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.1064,
 "reach_x_payload_kgm": 42.95,
+"moment_per_kg_m": 0.1828,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -254768,13 +255968,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/85.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -254790,14 +255992,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -254808,8 +256009,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -254827,6 +256028,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -254854,6 +256056,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -254867,21 +256075,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 560.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.0893,
 "reach_x_payload_kgm": 109.025,
+"moment_per_kg_m": 0.1947,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -254895,13 +256112,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/86.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -254917,14 +256136,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -254935,8 +256153,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -254954,6 +256172,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -254981,6 +256200,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -254994,21 +256219,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (折弯机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 756.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.0728,
 "reach_x_payload_kgm": 125.455,
+"moment_per_kg_m": 0.1659,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -255022,13 +256256,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/89.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -255044,14 +256280,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -255062,8 +256297,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -255081,6 +256316,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -255108,6 +256344,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -255121,21 +256363,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 560.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.125,
 "reach_x_payload_kgm": 152.635,
+"moment_per_kg_m": 0.2726,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -255149,13 +256400,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/87.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -255171,14 +256424,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -255189,8 +256441,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -255208,6 +256460,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -255865,6 +257118,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -255878,21 +257137,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. Page lists IP65 (body; wrist may be higher). dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 1100.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.2,
 "reach_x_payload_kgm": 594.22,
+"moment_per_kg_m": 0.5402,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -255906,13 +257174,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/92.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -255928,14 +257198,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -255946,8 +257215,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -255965,6 +257234,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -255993,6 +257263,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -256006,22 +257282,31 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof",
 "spotcheck:unsupported:dof (from the series name; the page prints no axis count)"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. Page lists IP54 (body; wrist may be higher). dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 1345.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.1636,
 "reach_x_payload_kgm": 690.8,
+"moment_per_kg_m": 0.5136,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -256035,13 +257320,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/97.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -256057,14 +257344,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -256075,8 +257361,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -256094,6 +257380,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name.",
 "A spot check could not find number of axes on the cited page."
 ],
@@ -256251,6 +257538,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cnind_20261215"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"kind": "catalog",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "images": [
@@ -256264,21 +257557,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"dof": 0
+"dof": 0,
+"mass_kg": 1
 },
 "flags": [
+"aggregator_source:mass_kg",
 "from_series_name:dof"
 ],
 "notes": "Read from stepelectric.com (新时达) product page (通用机器人; 臂长 = reach, 最大负载 = max payload). Arm mass not published on the page. Page lists IP54 (body; wrist may be higher). dof 6 from the series name (多关节/SR general six-axis), not a published field.",
 "drops": [
-"claude_n_upkeep-cnind_20261215"
+"claude_n_upkeep-cnind_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "joints": [],
+"mass_kg": 1550.0,
+"filled_by": {
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
+},
 "derived": {
+"payload_to_mass": 0.1806,
 "reach_x_payload_kgm": 896.0,
+"moment_per_kg_m": 0.5781,
 "gears": [],
 "sourceability": 1,
-"n_fields": 4,
+"n_fields": 5,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -256292,13 +257594,15 @@
 {
 "url": "https://www.stepelectric.com/Product_detail/95.html",
 "host": "stepelectric.com"
+},
+{
+"url": "https://encycam.com/component-library/step/",
+"host": "encycam.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -256314,14 +257618,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -256332,8 +257635,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",
@@ -256351,6 +257654,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Number of axes taken from the model or series name."
 ],
 "work_notes": null
@@ -287717,6 +289021,12 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep2-cobots-asia_20261215b"
+},
+{
+"url": "https://unboundxr.eu/realman-rm75-b-2",
+"kind": "store",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-l0c_20261216"
 }
 ],
 "field_src": {
@@ -287740,7 +289050,8 @@
 "drops": [
 "claude_n_humanoid-mobile_20261213",
 "claude_n_upkeep-cncobot_20261215",
-"claude_n_upkeep2-cobots-asia_20261215b"
+"claude_n_upkeep2-cobots-asia_20261215b",
+"claude_n_zfill-l0c_20261216"
 ],
 "joints": [],
 "agree": [
@@ -287760,6 +289071,13 @@
 "supersedes": {
 "mass_kg": "reviews/20261215_spotcheck.md"
 },
+"images": [
+{
+"url": "https://unboundxr.eu/media/catalog/product/cache/c0aade929661c750b38b5e203c555c5e/r/o/robotic-arm-rm75-7-dof-5kg-payload-standard-img1_1_1_1.png",
+"page": "https://unboundxr.eu/realman-rm75-b-2",
+"kind": "product"
+}
+],
 "derived": {
 "payload_to_mass": 0.641,
 "reach_x_payload_kgm": 3.05,
@@ -287785,6 +289103,10 @@
 {
 "url": "https://robotomated.com/explore/manufacturing/realman-rm75",
 "host": "robotomated.com"
+},
+{
+"url": "https://unboundxr.eu/realman-rm75-b-2",
+"host": "unboundxr.eu"
 }
 ],
 "docs": [
@@ -287794,17 +289116,15 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -287815,8 +289135,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -290797,8 +292117,7 @@
 },
 "level": 0,
 "missing": [
-"payload",
-"image"
+"payload"
 ],
 "checked": false,
 "photos": [
@@ -304780,8 +306099,7 @@
 "level": 0,
 "missing": [
 "reach",
-"payload",
-"image"
+"payload"
 ],
 "checked": false,
 "photos": [
@@ -305847,10 +307165,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -311898,10 +313214,8 @@
 }
 ]
 },
-"level": 0,
-"missing": [
-"image"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -314844,12 +316158,19 @@
 "kind": "product",
 "accessed": "2026-12-15",
 "drop": "claude_n_upkeep-cncobot_20261215"
+},
+{
+"url": "https://trossenrobotics.com/_files/ugd/d3716d_9a5b59ecd8c74582926054578d3b9896.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-16",
+"drop": "claude_n_zfill-mass-repeat_20261216"
 }
 ],
 "field_src": {
 "payload_kg": 0,
 "reach_mm": 0,
-"repeatability_mm": 3
+"repeatability_mm": 3,
+"mass_kg": 4
 },
 "flags": [
 "interbotix_x_series",
@@ -314862,11 +316183,13 @@
 "notes": "Nine servos: 7x DYNAMIXEL XM430-W350-T and 2x XL430-W250-T. Price about $3,550 unverified 2024 summary, not recorded. joints[] actuator assignment per joint is NOT published in the summary; all six set to XM430-W350-T as the arm's main servo, gripper uses XL430-W250-T. Check joint-by-joint.",
 "drops": [
 "claude_n_research_20261213",
-"claude_n_upkeep-cncobot_20261215"
+"claude_n_upkeep-cncobot_20261215",
+"claude_n_zfill-mass-repeat_20261216"
 ],
 "repeatability_mm": 1.0,
 "filled_by": {
-"repeatability_mm": "claude_n_upkeep-cncobot_20261215"
+"repeatability_mm": "claude_n_upkeep-cncobot_20261215",
+"mass_kg": "claude_n_zfill-mass-repeat_20261216"
 },
 "images": [
 {
@@ -314875,13 +316198,16 @@
 "kind": "product"
 }
 ],
+"mass_kg": 2.8,
 "derived": {
+"payload_to_mass": 0.0893,
 "reach_x_payload_kgm": 0.163,
+"moment_per_kg_m": 0.058,
 "gears": [
 "servo"
 ],
 "sourceability": 0,
-"n_fields": 29,
+"n_fields": 30,
 "evidence": "page_read"
 },
 "tier": "T5",
@@ -314908,13 +316234,15 @@
 {
 "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
 "host": "docs.trossenrobotics.com"
+},
+{
+"url": "https://trossenrobotics.com/_files/ugd/d3716d_9a5b59ecd8c74582926054578d3b9896.pdf",
+"host": "trossenrobotics.com"
 }
 ]
 },
-"level": 1,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -314930,7 +316258,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -314947,8 +316275,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: mass."
+"state": "done",
+"note": "Repeatability, mass and number of axes all on file."
 },
 {
 "k": "cad",

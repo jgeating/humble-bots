@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-31 drops · 15 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+33 drops · 17 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -13,6 +13,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | review | searched | 2 | claude (claude-opus-5-5), arms conflict reviewer, claude (claude-opus-5-5), arms joint-range reviewer | 2026-12-15 | 82 | 0 | 0 | no |
 | zfill-hobby | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 62 | 19 | 0 | no |
 | zfill-images | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 62 | 1 | 0 | no |
+| zfill-l0c | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 60 | 1 | 0 | no |
+| zfill-mass-repeat | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 30 | 5 | 0 | no |
 | industrial-west | searched | 6 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 426 | 25 | 280 | no |
 | industrial-jp-kr-tw | searched | 7 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 1283 | 38 | 673 | no |
 | industrial-cn | searched | 8 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 718 | 32 | 567 | no |
@@ -80,13 +82,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | deltathailand.com | HTTP 500 'Your request was blocked by security policy' (WAF); host stopped | 2026-12-15 | 1 |
 | deltaww.com | product pages are JS-rendered (specs load client-side); used the Delta catalogue PDF on landing.deltaww.com instead, pictures from the pages | 2026-12-15 | 1 |
 | digikey.hk | 403 Cloudflare challenge | 2026-12-15 | 1 |
-| directindustry.com | 403 Cloudflare challenge | 2026-12-15 | 2 |
+| directindustry.com | www.directindustry.com: Cloudflare 403 'Just a moment' on the first request; host stopped, nothing retried | 2026-12-15, 2026-12-16 | 3 |
 | docs.airbots.online | redirects to docs.discover-robotics.com which serves 404 for the old paths | 2026-12-15 | 1 |
 | docs.poppy-project.org | domain lapsed (redirects to a domain-sale page) | 2026-12-15 | 2 |
 | doosanrobotics.com | doosanrobotics.com (403; not needed, Doosan already corrected in claude_n_review-conflicts_20261215c) | 2026-12-15 | 2 |
 | dorna.ai | 200 but Next.js client-side render, no specs in HTML (tried once; unblock: workstation browser) | 2026-12-15 | 1 |
 | ducorobots.cn | (robots) and ducorobots.com (Cloudflare): known; Siasun GCR20-1100 (a DUCO arm) left without a picture | 2026-12-15 | 2 |
-| ducorobots.com | images: Cloudflare challenge; BR-series arms (EN site only) left without pictures | 2026-12-15 | 2 |
+| ducorobots.com | HTTP 403 on first request; host stopped | 2026-12-15, 2026-12-16 | 3 |
 | e-mechatronics.com | (directory URL): 403 Apache 'Forbidden' (no index page; the sitemap-listed spec.html pages answer 200 and were used) | 2026-12-15 | 1 |
 | ebay.co.uk | www.ebay.co.uk/itm/175239920656: 403 | 2026-12-15 | 1 |
 | efort-overseas.com | TCP connection refused on the first request (tried once, as briefed); stopped | 2026-12-15 | 2 |
@@ -104,11 +106,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hiwin.tw | hiwin.tw (robots), kawasakirobotics.com (403), efort.com.cn / efort-overseas.com (403), daihen-usa.com (robots): known refusals, skipped wit | 2026-12-15 | 2 |
 | hiwonder.com | (Shopify): not fetched per brief (429 local_rate_limited from this address on 2026-12-15); the Hiwonder, Yahboom SE/Pro/Ultra and WLKATA Mir | 2026-12-15 | 4 |
 | hiwonder.com.cn | redirects to www.hiwonder.com (Shopify, 429 local_rate_limited) | 2026-12-15 | 1 |
+| hiwonder.hk | www.hiwonder.hk: robots.txt request answered 301 (to the blocked hiwonder.com family); not followed | 2026-12-16 | 1 |
 | i2rt.com | Cloudflare 403 'Verifying your connection' (unblock: workstation browser) | 2026-12-15 | 1 |
 | janomeie.com | empty reply / HTTP2 stream error to a browser user agent (Janome desktop and SCARA robots); not retried with another client | 2026-12-15 | 1 |
 | kassowrobots.com | per-model 'Product specifications' behind a contact form (not submitted) | 2026-12-15 | 1 |
 | kawasakirobotics.cn | not tried (same-maker mirror of a blocking host; left alone) | 2026-12-15 | 1 |
-| kawasakirobotics.com | 403 CloudFront 'Request blocked' on every product page this run (a single pg.py read of /ba006n/ returned 200 just before); host stopped | 2026-12-15 | 3 |
+| kawasakirobotics.com | kawasakirobotics.com, my.kuka.com, efort hosts, kinovarobotics.com, rokae.com: known refusals from 2026-12-15, not fetched | 2026-12-15, 2026-12-16 | 4 |
 | kinovarobotics.com | robots.txt disallows ClaudeBot (Disallow: /); not fetched | 2026-12-15 | 1 |
 | knoxlabs.com | 429 (brands taken from search index instead) | 2026-12-15 | 2 |
 | kuka.com | returns results only with a terms= parameter, which robots.txt disallows (Disallow: /*?*terms=*); without it totalResults=0. Old /-/media/ku | 2026-12-15 | 2 |
@@ -118,13 +121,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | mecademic.com | 403 Cloudflare bot wall | 2026-12-15 | 1 |
 | mitsubishielectric.com | (RH-FRH SCARA and RV-2FR formNm): returns "We apologize for the inconvenience. Please wait a while and try again" (likely wrong formNm for t | 2026-12-15 | 1 |
 | mitsubishifa.co.th | HTTP 403 | 2026-12-13 | 1 |
-| motioncontrolsystems.hiwin.com | no response (connection failed) | 2026-12-15 | 1 |
+| motioncontrolsystems.hiwin.com | motioncontrolsystems.hiwin.com: DNS did not resolve | 2026-12-15, 2026-12-16 | 2 |
 | motoman.com | robots.txt disallows the datasheet PDFs and the download area is behind a contact form; NHC10 left | 2026-12-13, 2026-12-15 | 2 |
 | my.kuka.com | Downloads tab (data sheets, specification PDFs): every file has data-show-login=true (needs a my.KUKA login); robots.txt also disallows /*ta | 2026-12-15 | 2 |
 | new.abb.com | HTTP/2 INTERNAL_ERROR (no response), checked once | 2026-12-13, 2026-12-15 | 2 |
 | omo-oss-file110.thefastfile.com | (STEP Electric datasheet PDFs, e.g. sa12-2000h焊接机器人单页.pdf): 403 'Forbidden Access' without Referer; not retried. These one-page PDFs likely  | 2026-12-15 | 1 |
 | omo-oss-image.thefastimg.com | (STEP/HSR page images incl. spec pictures): HTTP 567 body 'http 403.' without Referer; not retried | 2026-12-15 | 1 |
 | openelab.com | 429 (Shopify rate limit; openelab.io .json also 429) | 2026-12-15 | 1 |
+| openelab.io | openelab.io: robots.txt disallows ClaudeBot; first page request returned 429; host stopped | 2026-12-16 | 1 |
 | panasonic.com | Akamai 'Access Denied' (403) on robots.txt; Panasonic Connect (connect.panasonic.com) used instead | 2026-12-15 | 1 |
 | peitian.com | connection timed out | 2026-12-15 | 1 |
 | pollen-robotics.com | 404 (removed); the docs hardware guide was used instead | 2026-12-15 | 2 |
@@ -137,6 +141,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotics.kawasaki.com | connection timeout | 2026-12-13, 2026-12-15 | 4 |
 | robotis.us | Shopify store, skipped per brief (its robots.txt also carries agent-directed shopping instructions, ignored) | 2026-12-15 | 2 |
 | robots.com | 403 Cloudflare (robots.com also lists KUKA KR 3 R540) | 2026-12-15 | 1 |
+| robotsbritain.co.uk | www.robotsbritain.co.uk: Cloudflare 403 on the second request (page tool); host stopped | 2026-12-16 | 1 |
 | robotshop.com | AliExpress item pages, eBay: not fetched per brief (Cloudflare 403 / login wall); the 4 unbranded kits (ABXY clamp kit, SCARA UNO/Zero kit,  | 2026-12-15 | 3 |
 | rokae.com | LOGIN: MyROKAE (xMate ER7 Pro downloads; known); also robots.txt Crawl-delay 300 and specs by JavaScript; not fetched | 2026-12-15 | 3 |
 | rotrics.com | www.rotrics.com/products/dexarm: HTTP 429 (Shopify) | 2026-12-15 | 1 |
@@ -190,6 +195,16 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_zfill-images_20261215**: 62 pages, 0 new records, saturated no. 19 of 75 filled with a picture checked by eye on contact sheets. Unitree G1-D reach not published on unitree.com (only a 0-2 m vertical working range of the whole robot). 10 Staubli skipped (Cloudflare). Remaining records: group shots or banners only, model not on the maker site, robots.txt or a refusing host (see blocked and leads).
   Queries (1): maker product pages for the 75 L0 arms of brief A1 (pictures; G1-D reach)
+
+### zfill-l0c (searched)
+
+- **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-l0c_20261216**: 60 pages, 0 new records, saturated no. 11 pictures filed (10 Staubli via Staubli Japan's page on ipros, RealMan RM75-B via a reseller). Everything else checked is not published on the pages open to us; see leads.
+  Queries (1): maker, national subsidiary and reseller pages for the L0 arms of brief A2
+
+### zfill-mass-repeat (searched)
+
+- **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-mass-repeat_20261216**: 30 pages, 0 new records, saturated no. Fill pass only. Mass for 49 KUKA, 9 STEP, 2 Efort, 4 Kawasaki CL, RS013N, 1 Trossen; repeatability/axes for 10 Kawasaki and 2 Efort.
+  Queries (5): KUKA catalogue table · Kawasaki CL/R/lineup · ENCY STEP/EFORT · Trossen · i2RT, Kinova, Unitree, Galaxea, JAKA, DUCO, Comau
 
 ### industrial-west (searched)
 

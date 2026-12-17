@@ -1,0 +1,1470 @@
+{
+ "drop": "claude_n_zfill-mass-repeat_20261216",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-16",
+ "searched": [
+  "KUKA Product Range 03/2026 catalogue (copy in private vendor files): rows matched by payload and reach",
+  "KUKA KR SCARA two-page sheet (kuka.com)",
+  "Kawasaki CL series datasheet (distributor copy), R series catalogue, lineup flyer (distributor copy)",
+  "ENCY component library STEP and EFORT listings",
+  "Trossen docs and spec sheets",
+  "web searches: Efort/STEP/Kawasaki/i2RT/Kinova/Unitree/Galaxea specs"
+ ],
+ "blocked": [
+  "https://www.ducorobots.com/prodetail/22.html: HTTP 403 on first request; host stopped",
+  "kawasakirobotics.com, my.kuka.com, efort hosts, kinovarobotics.com, rokae.com: known refusals from 2026-12-15, not fetched"
+ ],
+ "leads": [
+  {
+   "name": "KUKA masses for C/MT/K variants and KR 340 R3330, KR 1000 1300 titan PA, KR 300 R2800/R3400-2 MT, KR 210/240/250/300 C, KR 500 R2830 C",
+   "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+   "why_not_ingested": "variants not in the 03/2026 overview table; per-model sheets are behind my.KUKA login"
+  },
+  {
+   "name": "KUKA KR 20 Z450 and KR 60 Z400 repeatability",
+   "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+   "why_not_ingested": "catalogue prints only a family range (+-0.025-0.05 mm); no per-model value"
+  },
+  {
+   "name": "Kawasaki masses (BA006N, BA013N, RS010N, RS025S, KJ264, KJ314, BXP110S, BXP210L, CP300L, MXP710L, MC004N)",
+   "url": "https://kawasakirobotics.com/products-robots/",
+   "why_not_ingested": "kawasakirobotics.com blocked; the only mirrors found (distributor flyers) carry no mass"
+  },
+  {
+   "name": "Kawasaki BXP110S, BXP210L, MXP710L, BA013N, RS025S repeatability and axes",
+   "url": "https://kawasakirobotics.com/uploads/sites/2/2025/11/RS025S-A-E.pdf",
+   "why_not_ingested": "spec sheets sit on kawasakirobotics.com (blocked); flyer lists BX100S/BX100L... with different payloads, not the same models"
+  },
+  {
+   "name": "Efort 12 further models (ER35-1900F, ER50-1900F, P series, ER210-3100 ...)",
+   "url": "https://encycam.com/component-library/efort/",
+   "why_not_ingested": "listing has other variants (ER35-1900, ER50-2700) whose reach differs; not the same model"
+  },
+  {
+   "name": "STEP SR10-2000, SR12/1400, SR175, SR280/2850, SR90, SA12, SP120, SP180 mass",
+   "url": "https://encycam.com/component-library/step/",
+   "why_not_ingested": "listing prints no weight for these (SR20/1700HT 235 kg is an HT variant, not used)"
+  },
+  {
+   "name": "Trossen legacy arms mass (PincherX, ReactorX, WidowX 200/250 5-DOF, ViperX)",
+   "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications.html",
+   "why_not_ingested": "docs and store pages print no weight; only the WidowX 250 S sheet has one"
+  },
+  {
+   "name": "Galaxea A1X repeatability",
+   "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide",
+   "why_not_ingested": "maker guide covers the A1 only (1 mm); A1X 0.05 mm seen only in search summaries"
+  },
+  {
+   "name": "Unitree D1 repeatability",
+   "url": "https://unitree.com/D1-T",
+   "why_not_ingested": "page lists mass 2.37 kg, no repeatability"
+  },
+  {
+   "name": "JAKA Mini 2 mass, S5 repeatability",
+   "url": "https://www.jaka.com/en/productDetails/JAKA%20S5",
+   "why_not_ingested": "page is script-rendered; text empty for a fetch"
+  },
+  {
+   "name": "i2RT YAM family repeatability",
+   "url": "https://github.com/i2rt-robotics/i2rt",
+   "why_not_ingested": "no maker figure found; resellers print none"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "zfill-mass-repeat",
+   "queries": [
+    "KUKA catalogue table",
+    "Kawasaki CL/R/lineup",
+    "ENCY STEP/EFORT",
+    "Trossen",
+    "i2RT, Kinova, Unitree, Galaxea, JAKA, DUCO, Comau"
+   ],
+   "pages_read": 30,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Fill pass only. Mass for 49 KUKA, 9 STEP, 2 Efort, 4 Kawasaki CL, RS013N, 1 Trossen; repeatability/axes for 10 Kawasaki and 2 Efort."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "kuka_lbr_iisy_6_r1300",
+   "vendor": "KUKA",
+   "name": "LBR iisy 6 R1300",
+   "mass_kg": 46.3,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column LBR iisy; row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_20_r800_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R800 Z450",
+   "mass_kg": 60.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR SCARA (800 mm / 450 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_20_r1000_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R1000 Z450",
+   "mass_kg": 64.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR SCARA (1000 mm / 450 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_20_r1200_z450",
+   "vendor": "KUKA",
+   "name": "KR 20 R1200 Z450",
+   "mass_kg": 64.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR SCARA (1200 mm / 450 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_60_r1200_z400",
+   "vendor": "KUKA",
+   "name": "KR 60 R1200 Z400",
+   "mass_kg": 120.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR SCARA (20 kg rated, 1200 mm / 400 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_8_r2010_2",
+   "vendor": "KUKA",
+   "name": "KR 8 R2010-2",
+   "mass_kg": 260.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-2 (8 kg, 2013 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2",
+   "vendor": "KUKA",
+   "name": "KR 8 R1640-2",
+   "mass_kg": 158.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH nano (8 kg, 1640 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_6_r1840_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 6 R1840-2 arc HW",
+   "mass_kg": 175.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH nano ARC (6 kg, 1843 mm row); row matched by rated payload and maximum reach. Reach row of this column has one more entry (1450 mm) than the payload and weight rows; weights taken in order from the 1441 mm row, so the row alignment is not certain."
+  },
+  {
+   "id": "kuka_kr_8_r1440_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 8 R1440-2 arc HW",
+   "mass_kg": 167.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH nano ARC (8 kg, 1441 mm row); row matched by rated payload and maximum reach. Reach row of this column has one more entry (1450 mm) than the payload and weight rows; weights taken in order from the 1441 mm row, so the row alignment is not certain."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2_arc_hw",
+   "vendor": "KUKA",
+   "name": "KR 8 R1640-2 arc HW",
+   "mass_kg": 172.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH nano ARC (8 kg, 1641 mm row); row matched by rated payload and maximum reach. Reach row of this column has one more entry (1450 mm) than the payload and weight rows; weights taken in order from the 1441 mm row, so the row alignment is not certain."
+  },
+  {
+   "id": "kuka_kr_10_r1100_3",
+   "vendor": "KUKA",
+   "name": "KR 10 R1100-3",
+   "mass_kg": 58.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR AGILUS-3 ultra (10 kg, 1101 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_16_r1100_3",
+   "vendor": "KUKA",
+   "name": "KR 16 R1100-3",
+   "mass_kg": 89.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR AGILUS-3 ultra (16 kg, 1103 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_16_r1610_2",
+   "vendor": "KUKA",
+   "name": "KR 16 R1610-2",
+   "mass_kg": 255.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-2 (16 kg, 1612 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_16_r2010_2",
+   "vendor": "KUKA",
+   "name": "KR 16 R2010-2",
+   "mass_kg": 260.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-2 (16 kg, 2013 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_20_r1810_2",
+   "vendor": "KUKA",
+   "name": "KR 20 R1810-2",
+   "mass_kg": 255.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-2 (20 kg, 1813 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_22_r1610_2",
+   "vendor": "KUKA",
+   "name": "KR 22 R1610-2",
+   "mass_kg": 255.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-2 (22 kg, 1612 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_25_r1840_3",
+   "vendor": "KUKA",
+   "name": "KR 25 R1840-3",
+   "mass_kg": 237.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-3 (25 kg, 1840 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_35_r1840_3",
+   "vendor": "KUKA",
+   "name": "KR 35 R1840-3",
+   "mass_kg": 237.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 3), column KR CYBERTECH-3 (35 kg, 1840 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_40_pa",
+   "vendor": "KUKA",
+   "name": "KR 40 PA",
+   "mass_kg": 695.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR 40 PA palletizing column; row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_90_r2300",
+   "vendor": "KUKA",
+   "name": "KR 90 R2300",
+   "mass_kg": 751.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR IONTEC ultra (90 kg, 2305 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_90_r2700",
+   "vendor": "KUKA",
+   "name": "KR 90 R2700",
+   "mass_kg": 773.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR IONTEC ultra (90 kg, 2702 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_120_r2300",
+   "vendor": "KUKA",
+   "name": "KR 120 R2300",
+   "mass_kg": 751.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR IONTEC ultra (120 kg, 2305 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_120_r2700",
+   "vendor": "KUKA",
+   "name": "KR 120 R2700",
+   "mass_kg": 773.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR IONTEC ultra (120 kg, 2702 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_120_r3900_2_k",
+   "vendor": "KUKA",
+   "name": "KR 120 R3900-2 K",
+   "mass_kg": 1280.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC-K (120 kg, 3904 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_150_r2700_2",
+   "vendor": "KUKA",
+   "name": "KR 150 R2700-2",
+   "mass_kg": 1072.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC (150 kg, 2701 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_180_r2900_2",
+   "vendor": "KUKA",
+   "name": "KR 180 R2900-2",
+   "mass_kg": 1105.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC (180 kg, 2900 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_180_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 180 R3200-2 PA",
+   "mass_kg": 1017.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR QUANTEC-2 PA (180 kg, 3195 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_210_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 210 R3100-2",
+   "mass_kg": 1134.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC (210 kg, 3100 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_210_r3300_2_k",
+   "vendor": "KUKA",
+   "name": "KR 210 R3300-2 K",
+   "mass_kg": 1266.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC-K (210 kg, 3305 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_240_r3400_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R3400-2",
+   "mass_kg": 1597.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC (240 kg, 3400 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_240_r3700_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R3700-2",
+   "mass_kg": 1620.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC (240 kg, 3750 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_240_r2900_2",
+   "vendor": "KUKA",
+   "name": "KR 240 R2900-2",
+   "mass_kg": 1120.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC (240 kg, 2900 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_240_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 240 R3200-2 PA",
+   "mass_kg": 1017.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR QUANTEC-2 PA (240 kg, 3195 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_270_r3100_2_k",
+   "vendor": "KUKA",
+   "name": "KR 270 R3100-2 K",
+   "mass_kg": 1260.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR QUANTEC-K (270 kg, 3105 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_280_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 280 R3100-2",
+   "mass_kg": 1687.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC (280 kg, 3100 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_340_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 340 R3200-2 PA",
+   "mass_kg": 1590.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR FORTEC PA (340 kg, 3200 mm row; the catalogue names it KR 340 R3200 PA); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_360_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 360 R2800-2",
+   "mass_kg": 1660.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC (360 kg, 2800 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_420_r3100_2",
+   "vendor": "KUKA",
+   "name": "KR 420 R3100-2",
+   "mass_kg": 1704.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC (420 kg, 3100 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_470_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 470 R3200-2 PA",
+   "mass_kg": 1590.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR FORTEC PA (470 kg, 3200 mm row; the catalogue names it KR 470 R3200 PA); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_480_r3700_2",
+   "vendor": "KUKA",
+   "name": "KR 480 R3700-2",
+   "mass_kg": 2140.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC ultra (480 kg, 3700 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_550_r3200_2_pa",
+   "vendor": "KUKA",
+   "name": "KR 550 R3200-2 PA",
+   "mass_kg": 2050.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 5), column KR FORTEC ultra PA (550 kg, 3200 mm row; the catalogue names it KR 550 R3200 PA); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_640_r2800_2",
+   "vendor": "KUKA",
+   "name": "KR 640 R2800-2",
+   "mass_kg": 2170.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR FORTEC ultra (640 kg, 2800 mm row); row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_1500_r3200_2",
+   "vendor": "KUKA",
+   "name": "KR 1500 R3200-2",
+   "mass_kg": 4640.0,
+   "sources": [
+    {
+     "url": "https://cdn.machineseeker.com/data/listing/doc/81/12/21753743-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Weight (robot) approx. from the KUKA Product Range 03/2026 overview table (copy of the maker's catalogue hosted on a machinery-marketplace CDN; page 4), column KR TITAN ultra column; row matched by rated payload and maximum reach."
+  },
+  {
+   "id": "kuka_kr_6_r500_z200_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R500 Z200-2",
+   "mass_kg": 20.0,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kuka_kr_6_r700_z200_2",
+   "vendor": "KUKA",
+   "name": "KR 6 R700 Z200-2",
+   "mass_kg": 22.0,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kuka_kr_12_r650_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R650 Z400",
+   "mass_kg": 49.0,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kuka_kr_12_r750_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R750 Z400",
+   "mass_kg": 50.0,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kuka_kr_12_r750_z600",
+   "vendor": "KUKA",
+   "name": "KR 12 R750 Z600",
+   "mass_kg": 50.5,
+   "repeatability_mm": 0.02,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight, Pose repeatability). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kuka_kr_12_r850_z400",
+   "vendor": "KUKA",
+   "name": "KR 12 R850 Z400",
+   "mass_kg": 51.0,
+   "sources": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-downloads/files/87f2706ce77c4318877932fb36f6002d/kr_scara_2_pager_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "KR SCARA two-page sheet on kuka.com, per-model table (Weight). The 03/2026 product-range table prints 51 kg for some of the 750 mm variants; the per-model sheet is used."
+  },
+  {
+   "id": "kawasaki_cl103n",
+   "vendor": "Kawasaki",
+   "name": "CL103N",
+   "mass_kg": 17.0,
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "Kawasaki Robotics CL Series data sheet (2023), copy on a Polish distributor's server. The row is headed 'Tgt. repeatability' (target), printed as +-0.02 mm for all four models; the table prints 6 rotary joints."
+  },
+  {
+   "id": "kawasaki_cl105n",
+   "vendor": "Kawasaki",
+   "name": "CL105N",
+   "mass_kg": 26.0,
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "Kawasaki Robotics CL Series data sheet (2023), copy on a Polish distributor's server. The row is headed 'Tgt. repeatability' (target), printed as +-0.02 mm for all four models; the table prints 6 rotary joints."
+  },
+  {
+   "id": "kawasaki_cl108n",
+   "vendor": "Kawasaki",
+   "name": "CL108N",
+   "mass_kg": 48.0,
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "Kawasaki Robotics CL Series data sheet (2023), copy on a Polish distributor's server. The row is headed 'Tgt. repeatability' (target), printed as +-0.02 mm for all four models; the table prints 6 rotary joints."
+  },
+  {
+   "id": "kawasaki_cl110n",
+   "vendor": "Kawasaki",
+   "name": "CL110N",
+   "mass_kg": 42.0,
+   "repeatability_mm": 0.02,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://download.astor.com.pl/dokumentacja/Kawasaki/Roboty%20przemys%C5%82owe/Seria%20C/Karty%20katalogowe/Kawasaki-Robotics-CL-Series-Datasheet-EN-2023.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:repeatability_mm"
+   ],
+   "notes": "Kawasaki Robotics CL Series data sheet (2023), copy on a Polish distributor's server. The row is headed 'Tgt. repeatability' (target), printed as +-0.02 mm for all four models; the table prints 6 rotary joints."
+  },
+  {
+   "id": "kawasaki_rs013n",
+   "vendor": "Kawasaki",
+   "name": "RS013N",
+   "mass_kg": 170.0,
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/uploads/sites/2/2025/06/General-Purpose-Robots_R-Series_Up-to-80kg_2505_KRI.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Standard-specification table of the R series catalogue (payload 13 kg, max reach 1,460 mm; Position repeatability conforms to ISO 9283). File already held from the earlier run; kawasakirobotics.com was not fetched again."
+  },
+  {
+   "id": "kawasaki_mc004n",
+   "vendor": "Kawasaki",
+   "name": "MC004N",
+   "repeatability_mm": 0.05,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry MC004N: payload 4 kg, 6 axes, reach 506 mm, repeatability +-0.05 mm."
+  },
+  {
+   "id": "kawasaki_ba006n",
+   "vendor": "Kawasaki",
+   "name": "BA006N",
+   "repeatability_mm": 0.06,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:reach_mm"
+   ],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry BA006N: payload 6 kg, 6 axes, repeatability +-0.06 mm. The flyer prints reach 1,455 mm, the record has 1,445 mm (not changed)."
+  },
+  {
+   "id": "kawasaki_rs010n",
+   "vendor": "Kawasaki",
+   "name": "RS010N",
+   "repeatability_mm": 0.03,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "derived:repeatability_mm"
+   ],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry 'RS010N / 010L': reach 1,450 / 1,925 mm, repeatability +-0.03 / 0.05 mm; the N model (reach 1,450 mm) takes the first value by order, which is a pairing by position."
+  },
+  {
+   "id": "kawasaki_kj264",
+   "vendor": "Kawasaki",
+   "name": "KJ264",
+   "repeatability_mm": 0.5,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry KJ264: wrist payload 15 kg, 6 axes, reach 2,640 mm, repeatability +-0.5 mm."
+  },
+  {
+   "id": "kawasaki_kj314",
+   "vendor": "Kawasaki",
+   "name": "KJ314",
+   "repeatability_mm": 0.5,
+   "dof": 7,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. Entry KJ314: wrist payload 15 kg, arm 25 kg, 7 axes, reach 3,100 mm, repeatability +-0.5 mm."
+  },
+  {
+   "id": "kawasaki_cp300l",
+   "vendor": "Kawasaki",
+   "name": "CP300L",
+   "repeatability_mm": 0.5,
+   "dof": 4,
+   "sources": [
+    {
+     "url": "https://res.cloudinary.com/wernerelectric/image/upload/commerce/resources/kawasaki-robot-lineup-overview-flyer.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Kawasaki Robot Lineup Overview flyer (cat. no. LO1812), copy on a US distributor's server; no mass in it. One entry 'CP180L / 300L / 500L / 700L': 4 axes, reach 3,255 mm, repeatability +-0.5 mm; applies to the whole group."
+  },
+  {
+   "id": "step_electric_sd7_700",
+   "vendor": "STEP Electric",
+   "name": "SD7/700",
+   "mass_kg": 33.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 7 kg and reach 723 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sd7_900",
+   "vendor": "STEP Electric",
+   "name": "SD7/900",
+   "mass_kg": 35.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 7 kg and reach 912 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr25_1720",
+   "vendor": "STEP Electric",
+   "name": "SR25/1720",
+   "mass_kg": 235.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 25 kg and reach 1718 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr50_2180",
+   "vendor": "STEP Electric",
+   "name": "SR50/2180",
+   "mass_kg": 560.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 50 kg and reach 2180 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr60_2280b",
+   "vendor": "STEP Electric",
+   "name": "SR60/2280B",
+   "mass_kg": 756.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 55 kg and reach 2281 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr70_2180",
+   "vendor": "STEP Electric",
+   "name": "SR70/2180",
+   "mass_kg": 560.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 70 kg and reach 2180.5 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr220_2700",
+   "vendor": "STEP Electric",
+   "name": "SR220/2700",
+   "mass_kg": 1100.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 220 kg and reach 2701 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr220_3100",
+   "vendor": "STEP Electric",
+   "name": "SR220/3100",
+   "mass_kg": 1345.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 220 kg and reach 3140 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "step_electric_sr280_3200",
+   "vendor": "STEP Electric",
+   "name": "SR280/3200",
+   "mass_kg": 1550.0,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/step/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg"
+   ],
+   "notes": "Weight from the ENCY component library listing for STEP robots (a CAM-software library, not the maker); model matched on payload 280 kg and reach 3200 mm. stepelectric.com prints no mass."
+  },
+  {
+   "id": "efort_er7_700",
+   "vendor": "Efort",
+   "name": "ER7-700",
+   "mass_kg": 36.0,
+   "repeatability_mm": 0.02,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/efort/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg",
+    "aggregator_source:repeatability_mm"
+   ],
+   "notes": "Weight and repeatability from the ENCY component library listing for EFORT robots (not the maker); matched on payload 7 kg and reach 713 mm. efort.com.cn refuses automated requests."
+  },
+  {
+   "id": "efort_er7_900",
+   "vendor": "Efort",
+   "name": "ER7-900",
+   "mass_kg": 38.0,
+   "repeatability_mm": 0.03,
+   "sources": [
+    {
+     "url": "https://encycam.com/component-library/efort/",
+     "kind": "catalog",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg",
+    "aggregator_source:repeatability_mm"
+   ],
+   "notes": "Weight and repeatability from the ENCY component library listing for EFORT robots (not the maker); matched on payload 7 kg and reach 911 mm. efort.com.cn refuses automated requests."
+  },
+  {
+   "id": "trossen_widowx_250_6dof",
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 250 6DOF",
+   "mass_kg": 2.8,
+   "sources": [
+    {
+     "url": "https://trossenrobotics.com/_files/ugd/d3716d_9a5b59ecd8c74582926054578d3b9896.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-16"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Trossen WidowX 250 S specification sheet: 'Weight - Standard Version 2.8kg / 6.2lbs' (mobile version 2.35 kg). The sheet does not say whether the gripper is included; it lists a parallel gripper kit with the arm."
+  }
+ ]
+}
