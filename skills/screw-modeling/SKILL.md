@@ -8,7 +8,7 @@ have realistic relief, 118deg bottoms, and have adequate distance to tap." A pla
 with a flat bottom, is a modelling error.
 
 Code: `fasteners.py` beside this file (build123d). Import it with
-`sys.path.insert(0, str(REPO / ".agents/skills/screw-modeling"))`, with `REPO` the repository root worked out from
+`sys.path.insert(0, str(REPO / ".skills/screw-modeling"))`, with `REPO` the repository root worked out from
 the caller's `__file__` (e.g. `Path(__file__).resolve().parents[n]`). Never run it in the same process as
 netgen/ngsolve (two Open CASCADE builds segfault).
 

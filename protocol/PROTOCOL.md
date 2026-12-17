@@ -2,6 +2,8 @@
 
 Read this first, every session. It binds work inside this repository only. Version: see [`CHANGELOG.md`](CHANGELOG.md). Rationale: [`decisions/0001-protocol-v1.md`](decisions/0001-protocol-v1.md).
 
+> **One copy, several repos (2026-12-16).** This folder is the protocol's only home. A private project repo runs the same text and tools through links (`protocol/tools/*.py` symlinked here); the tools work on the repo they're called from (`protocol/tools/_root.py`). Repos on the newer layout keep `inbox/`, `claims/` and `updates/` under `comms/`; read the paths below accordingly. Repo-specific parts (who leads which project, the overnight schedule) stay in that repo.
+
 ## 0. Purpose
 
 One human (the owner, jgeating) and three model agents build real, optimized hardware through long-running simulation and validation loops. The protocol exists so that (1) engineering numbers carry their evidence with them, (2) the models check each other without converging on the same mistakes, (3) the owner's judgment steers the work with minutes per week, and (4) every lesson becomes code that future analyses use automatically.

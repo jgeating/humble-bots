@@ -22,5 +22,5 @@ None yet: add `methods/<name>.md` from [`_templates/method.md`](../_templates/me
 To be folded in here during the harvest:
 
 - [`agents/AGENTS.md`](../../agents/AGENTS.md)
-- [`agents/skills/crosscheck/SKILL.md`](../../agents/skills/crosscheck/SKILL.md)
-- [`agents/skills/lockstep/SKILL.md`](../../agents/skills/lockstep/SKILL.md)
+- [`skills/crosscheck/SKILL.md`](../../skills/crosscheck/SKILL.md)
+- [`skills/lockstep/SKILL.md`](../../skills/lockstep/SKILL.md)

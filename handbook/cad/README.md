@@ -25,6 +25,6 @@ To be folded in here during the harvest:
 - [`tools/cad/tools/featurescript/cheatsheet.md`](../../tools/cad/tools/featurescript/cheatsheet.md)
 - [`tools/cad/workflows/top_down_modeling.md`](../../tools/cad/workflows/top_down_modeling.md)
 - [`tools/cad/readiness_assessments/dfm_cnc.md`](../../tools/cad/readiness_assessments/dfm_cnc.md)
-- [`agents/skills/screw-modeling/SKILL.md`](../../agents/skills/screw-modeling/SKILL.md)
+- [`skills/screw-modeling/SKILL.md`](../../skills/screw-modeling/SKILL.md)
 - [`agents/subagents/cad-dfm-review.md`](../../agents/subagents/cad-dfm-review.md)
 - [`agents/subagents/cad-clearance-critic.md`](../../agents/subagents/cad-clearance-critic.md)
