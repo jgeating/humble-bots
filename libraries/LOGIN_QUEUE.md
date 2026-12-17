@@ -20,6 +20,7 @@ Statuses: `open` (needs the owner), `account ready` (owner made it), `fetched` (
 
 | Site | What | Why | Libraries | Date |
 |---|---|---|---|---|
+| wyspneumatic.com (WEIYINGSI) | size-table pictures for 17 DSBC / ADN barrel records | HTTP 403 | extrusions | 2026-12-16 |
 | airhydraulic.com (Golden Asia) | maker site | HTTP 406 bot filter | extrusions | 2026-12-15 |
 | szgylc.com (GYLC) | module profiles, 3D downloads | no connection from the cloud | extrusions | 2026-12-15 |
 | industry.gov.au ADC die catalogue | Australian die library PDF | transfer fails mid-stream | extrusions | 2026-12-15 |
