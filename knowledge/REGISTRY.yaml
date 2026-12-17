@@ -91,3 +91,14 @@ models:
     tier_of_validation: "self-checked against small-radius asymptote, 90-deg duality (1.000 square), 1-D TLM asymptotic limits, 2a/W=0.92 Thomson bound & residual check, plus two independent solvers at W=2.5, a=0.95: scikit-fem P2 (0.07129 sq) and Claude cut-cell FVM h=0.01 (0.07127 sq, ANS-0120 F-0119-2)"
     owner_agent: gemini
     added: 2026-11-17
+  - id: thermal.fan_series
+    domain: thermal
+    module: knowledge/thermal/fan_series.py
+    summary: "Fan laws on a maker's P-Q curve, N fans in series, operating point on a duct curve, speed and noise for a duty. CLI knowledge/thermal/pick_fan.py ranks the whole fan library by noise at a duty; noise_law_fit.py refits noise against speed over the library's families"
+    inputs: [P-Q curve (m3/h, Pa), rated rpm, rated dBA, number of fans, pressure gain per extra fan, duct curve]
+    outputs: [speed ratio, flow, pressure, dBA at the maker's distance]
+    validity: "axial fans 15 to 250 mm; noise slope 50 dB/decade is the cautious end when slowing down and optimistic when speeding up (605 families: median 60, 10-90 % 48 to 69); open-air noise, no allowance for a duct or a crowded inlet; gain per extra fan is an input, not predicted"
+    tests: knowledge/thermal/tests/test_fan_series.py
+    tier_of_validation: "closed-form operating point and fan laws; Noctua's own two-speed noise figures within 0.6 dB"
+    owner_agent: claude
+    added: 2026-12-16
