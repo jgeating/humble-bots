@@ -1,5 +1,5 @@
 #!/bin/bash
-# fetch.sh <vendor_id> <url> [filename]  -> stores in ../geats/vendor-files (private repo beside this one, Git LFS; override with VENDOR_FILES)/<vendor_id>/ and appends to SOURCES.json
+# fetch.sh <vendor_id> <url> [filename]  -> stores in ../geats/vendor-files (the private archive beside this repo; override with VENDOR_FILES)/<vendor_id>/ and appends to SOURCES.json
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); V=${VENDOR_FILES:-$HERE/../../../geats/vendor-files}/$1; mkdir -p "$V"
 F=${3:-$(basename "${2%%\?*}")}

@@ -88,7 +88,7 @@ The cross section is the core of this library; wall thickness is dropped as a ta
 from `outer_w_mm` x `outer_h_mm` by more than 0.05 mm. A section counts as **checked** when a second agent re-derived
 it, or its computed kg/m is within 3 % of the maker's published `mass_kg_m` (`section.checked`). Unchecked sections
 are drawn and plotted, ringed red. A published area, mass or Ix more than 10 % from the section is flagged
-`check:<field>`. The raw drawing or CAD file stays in the private repository under Git LFS; only the outline lands here.
+`check:<field>`. The raw drawing or CAD file stays in the private archive; only the outline lands here.
 
 ## Re-drawn sections (`recad/`, 2026-12-16)
 

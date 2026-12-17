@@ -48,7 +48,7 @@ distributor; the rule behind the first list is in `drops/claude/claude_n_roles_2
   the flag wins over every drop.
 - AliExpress and Alibaba are marketplaces and a way to find makers: record the store, then go to the source.
 - Cloud fetch first; a site that blocks goes to the owner's workstation browser only once blocked.
-- Raw vendor files (catalogues, PDFs, CAD) stay in the private design repository under Git LFS. This folder holds
+- Raw vendor files (catalogues, PDFs, CAD) stay in the private archive (index in the private design repository). This folder holds
   derived data only.
 - This repository is not pushed to any public remote or made public from this work.
 - Metric units. Null beats a guess. No accounts, no accepting terms, no RFQs, no seller chats: the owner does those.

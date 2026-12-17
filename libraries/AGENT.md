@@ -57,7 +57,7 @@ AliExpress and Alibaba are for finding Chinese makers: record the store, then go
 3. **Every number keeps its source.** `null` beats a guess. Rules in [`common/SCHEMA_COMMON.md`](common/SCHEMA_COMMON.md).
 4. **Tag every seller** `maker` or `reseller`, and trace a reseller to its maker (`seller_role`, `maker`, `vendor_id` from the vendor master).
 5. **Rebuild from drawings.** When a datasheet drawing is detailed enough, rebuild the geometry from it. When it is not, or the data sits behind a login, add the site to [`LOGIN_QUEUE.md`](LOGIN_QUEUE.md). The owner works through the queue in batches: he accepts the terms and makes the accounts. Agents never do either.
-6. **Raw files stay private.** Catalogues, PDFs and CAD go to the private project repository under Git LFS. This repository gets derived data only (numbers, outlines, links).
+6. **Raw files stay private.** Catalogues, PDFs and CAD go to the owner's private cloud folder, reached as `../geats/vendor-files` (or `VENDOR_FILES`); the private repository keeps only its index of `SOURCES.json` lists. This repository gets derived data only (numbers, outlines, links).
 7. **Cloud first.** Fetch from the cloud. Use the workstation's browser only for a site that blocked the cloud fetch.
 8. **Shared code changes for every library at once.** Add a parameter with the old behaviour as default, rebuild every library, diff the outputs, then commit ([`common/README.md`](common/README.md)).
 9. **Rebuild the dashboard after every build** (`python3 libraries/common/dashboard.py`) and commit it with the data. It appends the day's line to `dashboard/history.jsonl`.
@@ -96,7 +96,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 | Built libraries, shared code, explorers, dashboard | here, `humble-hustle/libraries/` |
 | Vendor master | [`vendors/`](vendors/) (its own session keeps it) |
 | Drops (raw research) | `libraries/<lib>/drops/<agent>/`. Gemini and ChatGPT write in the private repository; `publish_drops.py` there scrubs private names and copies the drops here. Claude's library sessions, which carry no private context, write here directly. |
-| Raw vendor files (PDF, CAD, images) | the private repository, `vendor-files/<vendor_id>/` under Git LFS, with a `SOURCES.json` of URL, date and SHA-256 per file |
+| Raw vendor files (PDF, CAD, images) | the owner's private cloud folder, `vendor-files/<vendor_id>/<lib>/` beside this checkout, with a `SOURCES.json` of URL, date and SHA-256 per file; index in the private repository's `vendor-index/` |
 | Sites that need an account | [`LOGIN_QUEUE.md`](LOGIN_QUEUE.md), for the owner to batch |
 | Owner's reference design | `libraries/actuators/reference.local.json`, ignored by git |
 
@@ -110,6 +110,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 ## 8. Decisions log
 
 - 2026-12-15, the owner, on `HANDOFF-library-agent.md`: the goal, levels and stages above. Focus extrusions, fans, arms. For extrusions, the cross section is core and wall thickness is dropped. Price is its own category. Plots show everything, with unchecked points in red. Rebuild geometry from drawings, else a batched login list. Raw files private under Git LFS. Tag maker or reseller everywhere. Cloud first. Gemini and ChatGPT run the same searches at first, with a scorecard. Nightly: Claude starts, the other two later, Claude merges in the early morning.
+- 2026-12-17, the owner: raw files go to a private cloud folder instead of Git LFS; git keeps only the index.
 - 2026-12-15, the owner: plumbing (storage, formats, CLI wiring, schedules) is the library agent's call.
 - 2026-12-15, the owner: Claude only until the process is refined; one collector per focus library, reporting blockers; the main goal is to evolve the process.
 
