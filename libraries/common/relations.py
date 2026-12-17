@@ -5,7 +5,7 @@ device and the gripper it carries, an actuator and the motor inside it.
     python3 libraries/common/relations.py [--check]
 
 Edges come from two places:
-  1. libraries/common/relations.json: {"edges": [{"a": {"lib", "id"}, "b": {"lib", "id"}, "kind", "joints"?,
+  1. libraries/common/relations.json: {"same": {lib: {duplicate id: kept id}}, "edges": [{"a": {"lib", "id"}, "b": {"lib", "id"}, "kind", "joints"?,
      "note", "source"}]}, each confirmed against a public source.
   2. Links the builders already make: an arm's joints[].actuator_link, an actuator's motor_ref.motor_id.
   3. A record's own `related` list in a drop: [{"lib", "id"? | "vendor" + "name", "kind", "note"?, "source"?}],
@@ -53,9 +53,11 @@ def load():
     return rows
 
 
-def resolve(rows, end):
-    """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor)."""
+def resolve(rows, end, same=None):
+    """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor). same: {lib: {duplicate id: kept id}}."""
     lib = end.get("lib")
+    if end.get("id") and (same or {}).get(lib, {}).get(end["id"]):
+        end = {**end, "id": same[lib][end["id"]]}
     if lib not in SOURCES:
         raise ValueError(f"unknown lib {lib!r}")
     lib_rows = rows.get(lib, {})
@@ -72,15 +74,15 @@ def resolve(rows, end):
     return lib, None, end.get("name"), end.get("vendor")
 
 
-def edges(rows):
-    out = list(json.load(open(EDGES, encoding="utf-8"))["edges"]) if os.path.exists(EDGES) else []
+def edges(rows, conf):
+    out = list(conf.get("edges", []))
     for lib, lib_rows in rows.items():
         for r in lib_rows.values():
             for j in r.get("joints") or []:   # arms: joints linked to the actuator registry by build_arms.py
                 link = j.get("actuator_link") if isinstance(j, dict) else None
                 if link and link.get("id"):
                     out.append({"a": {"lib": lib, "id": r["id"]}, "b": {"lib": "actuators", "id": link["id"]}, "kind": "uses",
-                                "joints": f"J{int(j['j'])}" if j.get("j") else None, "note": None, "source": None})
+                                "joints": f"J{int(j['j'])}" if j.get("j") else None, "note": None, "source": None, "auto": True})
             m = (r.get("motor_ref") or {}).get("motor_id") if lib == "actuators" else None
             if m:
                 out.append({"a": {"lib": lib, "id": r["id"]}, "b": {"lib": "motors", "id": m}, "kind": "uses",
@@ -94,10 +96,13 @@ def edges(rows):
 
 def build(check=False):
     rows = load()
+    conf = json.load(open(EDGES, encoding="utf-8")) if os.path.exists(EDGES) else {}
+    same = conf.get("same", {})   # one product listed twice in a library: links go to the kept record
     links, problems, seen = {lib: {} for lib in SOURCES}, [], set()
-    for e in edges(rows):
+    auto = set()   # links made only from per-joint lists: their joint labels may be joined
+    for e in edges(rows, conf):
         try:
-            a, b = resolve(rows, e["a"]), resolve(rows, e["b"])
+            a, b = resolve(rows, e["a"], same), resolve(rows, e["b"], same)
         except ValueError as x:
             problems.append(str(x))
             continue
@@ -108,12 +113,14 @@ def build(check=False):
             problems.append(f"note describes our process, not the part: {e['note']!r}")
         key = (a[:2], b[:2], e["kind"])
         if key in seen:
-            if e.get("joints"):
+            if e.get("joints") and key in auto:
                 for x in links[a[0]].get(a[1], []) + links[b[0]].get(b[1], []):
                     if (x["lib"], x["id"]) in (b[:2], a[:2]) and x.get("joints") and e["joints"] not in x["joints"]:
                         x["joints"] += ", " + e["joints"]
             continue
         seen.add(key)
+        if e.get("auto"):
+            auto.add(key)
         fwd, back = KINDS[e["kind"]]
         common = {"note": e.get("note"), "source": e.get("source"), "joints": e.get("joints")}
         if a[1]:
