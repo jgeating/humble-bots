@@ -5,12 +5,16 @@ import Shell from '../../shell/Shell.astro';
 import type { Nav } from '../../shell/types';
 import { SECTIONS, SITE_TITLE, SITE_DESCRIPTION, REPO, url, pageUrl } from '../nav';
 import { posts } from '../lib/posts';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// a new theme.js gets a new address, so no reader keeps an old copy (scripts/copy-libraries.mjs does the same for embedded pages)
+const THEME_V = createHash('sha256').update(readFileSync('public/theme.js') /* builds run from site/ */).digest('hex').slice(0, 8);
 
 const { section = '', page = '', description = SITE_DESCRIPTION, ...rest } = Astro.props;
 const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
-  themeJs: url('theme.js'),
+  themeJs: url('theme.js') + '?v=' + THEME_V,
   footer: [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
   about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({

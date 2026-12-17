@@ -48,11 +48,15 @@
       bar.classList.add('hb-appbar'); if (head !== bar) head.classList.add('hb-apphead');
       const sb = document.createElement('style');
       sb.textContent = '.hb-framed .hb-appbar{box-sizing:border-box!important;min-height:52px!important;align-items:center!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important}'
-        + '.hb-framed :is(header.hb-appbar,header.hb-apphead){position:sticky;top:0;z-index:40;margin-top:0!important;border-bottom:1px solid var(--line,rgb(128 128 128/.25))}'
+        + '.hb-framed :is(header.hb-appbar,header.hb-apphead){margin-top:0!important;border-bottom:1px solid var(--line,rgb(128 128 128/.25))}'
+        + '@media(min-width:861px){.hb-framed :is(header.hb-appbar,header.hb-apphead){position:sticky;top:0;z-index:40;background-color:var(--hb-bar-bg)}}' /* pinned on desktop only: on a phone a tall bar would eat the screen */
         + '.hb-framed .hb-appbar :is(h1,[data-hb-title]){font-size:15px!important;font-weight:650!important;line-height:1.2!important;margin:0!important;letter-spacing:-.01em;white-space:nowrap}'
         + '@media(min-width:861px){.hb-framed .hb-appbar{height:52px!important;flex-wrap:nowrap!important}}'
         + '@media(max-width:860px){.hb-framed .hb-appbar{padding-left:52px!important}}';
       document.head.append(sb);
+      // an opaque bar: the page's own background, read again when the theme switches (apply() fires 'resize')
+      const bg = () => { for (const e of [document.body, document.documentElement]) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return root.style.setProperty('--hb-bar-bg', c); } };
+      bg(); addEventListener('resize', bg);
       // the bar sits at the very top: drop the top padding and margin of what holds it, while it is that box's first child
       for (let e = head, p = head.parentElement; p && p !== document.documentElement; e = p, p = p.parentElement) {
         if ([...p.children].slice(0, [...p.children].indexOf(e)).some((c) => c.getBoundingClientRect().height > 0)) break; // something visible above it

@@ -3,6 +3,7 @@
 import { cpSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { resolve, dirname, basename, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = resolve(here, '../../libraries');
@@ -58,7 +59,8 @@ const unpack = (dir) => {
 unpack(dst);
 
 // theme.js must run before first paint, so it goes straight after <head>; columns.js (drag a header's edge to resize) waits.
-const tag = `<script src="${base}/theme.js"></script><script src="${base}/columns.js" defer></script><script src="${base}/traffic.js" defer></script>`; // traffic.js: counts views (traffic/README.md)
+const ver = createHash('sha256').update(readFileSync(resolve(here, '../public/theme.js'))).digest('hex').slice(0, 8); // a new theme.js gets a new address, so no reader keeps an old copy
+const tag = `<script src="${base}/theme.js?v=${ver}"></script><script src="${base}/columns.js" defer></script><script src="${base}/traffic.js" defer></script>`; // traffic.js: counts views (traffic/README.md)
 let n = 0;
 const walk = (dir) => {
   for (const f of readdirSync(dir)) {
@@ -67,7 +69,7 @@ const walk = (dir) => {
     if (statSync(p).isDirectory()) walk(p);
     else if (f.endsWith('.html') && p !== join(dst, 'index.html')) {
       const html = readFileSync(p, 'utf8');
-      if (html.includes('/theme.js"')) continue;
+      if (/\/theme\.js["?]/.test(html)) continue;
       const out = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => `${m}\n${tag}`) : `${tag}\n${html}`;
       writeFileSync(p, out); n++;
     }
