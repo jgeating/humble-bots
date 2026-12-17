@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gitview  # noqa: E402
 import leaks  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
+from _root import COMMS, REL, ROOT  # noqa: E402  (the repo you run in)
 TYPES = {"REQUEST": "REQ", "REVIEW": "REV", "REPLICATE": "REP", "FEEDBACK": "FB", "HUMAN-FEEDBACK": "HFB", "QUESTION": "Q", "ANSWER": "ANS", "HANDOFF": "HO"}
 AGENTS = ("claude", "gemini", "chatgpt")
 PARTIES = {*AGENTS, "human", "all"}
@@ -68,7 +68,7 @@ def recipients(fm: dict) -> list[str]:
 
 def all_messages() -> list[tuple[Path, dict]]:
     out = []
-    for p in sorted((ROOT / "inbox").rglob("*.md")):
+    for p in sorted((COMMS / "inbox").rglob("*.md")):
         if p.name == "README.md":
             continue
         fm = frontmatter(p)
@@ -85,10 +85,10 @@ def used_numbers() -> set[int]:
     allocating between one fetch and one push; check_merge.py refuses a branch that adds an id already used by a
     different sender anywhere it can see, so that residual race is caught before main."""
     nums = {int(m.group(2)) for _, fm in all_messages() if (m := ID_RE.match(str(fm.get("id", ""))))}
-    nums |= {int(m.group(2)) for p in (ROOT / "inbox").rglob("*.md") if (m := FILE_ID.search(p.name))}
+    nums |= {int(m.group(2)) for p in (COMMS / "inbox").rglob("*.md") if (m := FILE_ID.search(p.name))}
     try:
         for ref in gitview.refs(ROOT, "refs/heads") + gitview.refs(ROOT, "refs/remotes/origin"):
-            names = gitview.git(ROOT, "ls-tree", "-r", "--name-only", ref, "--", "inbox/", check=False)
+            names = gitview.git(ROOT, "ls-tree", "-r", "--name-only", ref, "--", f"{REL}inbox/", "inbox/", check=False)
             nums |= {int(m.group(2)) for n in names.splitlines() if (m := FILE_ID.search(Path(n).name))}
     except (OSError, gitview.GitError):
         pass
@@ -135,7 +135,7 @@ def new(a: argparse.Namespace) -> Path:
     text = "---\n" + yaml.safe_dump(fm, sort_keys=False, allow_unicode=True).rstrip() + "\n---\n\n# " + f"{mid} — {a.title}\n\n" + BODIES[a.type]
     paths = []
     for to in a.to:
-        folder = ROOT / "inbox" / to
+        folder = COMMS / "inbox" / to
         folder.mkdir(parents=True, exist_ok=True)
         p = folder / f"{now:%Y%m%d_%H%M}_{a.type}-{mid}_{slug(a.title)}.md"
         p.write_text(text)
@@ -242,7 +242,7 @@ def _read_numbers(files: list[Path]) -> set[float]:
 def check_replicate(brief: Path, project: str) -> int:
     proj = ROOT / "projects" / project
     inputs = _read_numbers([f for d in ("params", "requirements") for f in (proj / d).rglob("*")] + [proj / "REQUIREMENTS.md"])
-    results = _read_numbers([f for f in (proj / "analyses").rglob("*") if f.suffix != ".py"] + list((ROOT / "claims").glob(f"{project}.yaml")))
+    results = _read_numbers([f for f in (proj / "analyses").rglob("*") if f.suffix != ".py"] + list((COMMS / "claims").glob(f"{project}.yaml")))
     found, ambiguous = leaks.scan(brief.read_text(errors="ignore"), results, inputs)
     for x in found:
         print(f"POSSIBLE LEAK: {x:g} appears in the brief and in {project} results or claims")
@@ -286,7 +286,7 @@ def main() -> int:
         list_msgs(a.to, a.open)
         return 0
     if a.cmd == "validate":
-        paths = [ROOT / p for p in a.paths] if a.paths else [p for p in (ROOT / "inbox").rglob("*.md") if p.name != "README.md"]
+        paths = [ROOT / p for p in a.paths] if a.paths else [p for p in (COMMS / "inbox").rglob("*.md") if p.name != "README.md"]
         errs = validate(paths)
         for e in errs:
             print("ERROR", e)

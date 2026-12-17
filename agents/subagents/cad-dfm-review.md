@@ -26,7 +26,7 @@ static and moving, are the `cad-clearance-critic`'s job (split 2026-12-03); leav
   `--no-web`; never call its `main()`; never overwrite its `*.pkl` caches, figures or STEP exports. Read `DECISIONS.md`
   for what is intended, then measure the solids yourself: a docstring or a comment is a claim, not evidence.
 - Python: `$(git rev-parse --path-format=absolute --git-common-dir)/../.venv-cad/bin/python3` (build123d / OCP). Screws and holes: the `screw-modeling`
-  skill (`agents/skills/screw-modeling/SKILL.md`) is the standard. Never run OCC and ngsolve in one process.
+  skill (`skills/screw-modeling/SKILL.md`) is the standard. Never run OCC and ngsolve in one process.
   Geometry only, single-threaded on the Mac.
 - Reusable tools from the first review (2026-12-02) in `cad_g2/review/scripts/`: `walls.py` (section thickness),
   `edges.py` (convexity, knife edges, sharp corners, hole L/D), `bearings.py` (shoulder heights), `measure_holes.py`.

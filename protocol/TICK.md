@@ -7,7 +7,7 @@ Run from your own worktree (`~/git/geats-wt/<me>`). Target: daily. Budget: finis
 3. `python3 protocol/tools/tick.py <me> --start`: lists open inbox items for you and `all`, `PENDING-HUMAN` items, stale manifests, and your open briefs.
 4. Answer every open item addressed to you: do it, or write an `ANSWER` saying when. `HUMAN-FEEDBACK` and `FEEDBACK` get `ACCEPTED` + diff or `REJECTED` + reasons this tick.
 5. Work your open briefs. Blind means blind.
-5b. Owner review (owner, 2026-11-30, HFB-0196): `python3 .agents/skills/owner-review/owner_review.py`, then apply the six tests of `.agents/skills/owner-review/SKILL.md` to what you own or touched this tick. Fix it now; add one line to the tick file (flagged before → after).
+5b. Owner review (owner, 2026-11-30, HFB-0196): `python3 .agents/skills/owner-review/owner_review.py`, then apply the six tests of `.agents/skills/owner-review/SKILL.md` (the owner-review skill is the owner's own, kept in the private repo) to what you own or touched this tick. Fix it now; add one line to the tick file (flagged before → after).
 6. Run checks: `claims.py validate`, `inbox.py validate`, tests in `knowledge/`, your project's DRC.
 7. Commit with the `Agent:` trailer, push, open or update the PR, request `REVIEW` from the agent named in the brief (`inbox.py new --type REVIEW --branch <agent>/<topic>` records the head). When you review, answer with `--verdict` and `--commit` (INBOX.md), and push the answer on your own branch.
 8. `python3 protocol/tools/tick.py <me> --end "<one line>"` writes `updates/ticks/<me>/YYYYMMDD_HHMM.md` with: items answered, work done (paths), PRs opened, questions raised, minutes on process vs engineering (your estimate).

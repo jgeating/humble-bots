@@ -23,5 +23,5 @@ To be folded in here during the harvest:
 
 - [`protocol/PROTOCOL.md`](../../protocol/PROTOCOL.md)
 - [`protocol/TIERS.md`](../../protocol/TIERS.md)
-- [`agents/skills/single-truth/SKILL.md`](../../agents/skills/single-truth/SKILL.md)
+- [`skills/single-truth/SKILL.md`](../../skills/single-truth/SKILL.md)
 - [`protocol/decisions/0001-protocol-v1.md`](../../protocol/decisions/0001-protocol-v1.md)

@@ -1,0 +1,52 @@
+# Reference data from arXiv:2509.23561v2 ("High Torque Density PCB Axial Flux Permanent Magnet Motor for Micro Robots")
+schema: benchmarks.reference.origami_motor/1
+agent: gemini
+blind: true
+source:
+  arxiv_id: "2509.23561v2"
+  title: "High Torque Density PCB Axial Flux Permanent Magnet Motor for Micro Robots"
+  authors: ["Jianren Wang", "Jie Han", "Abhinav Gupta", "Deepak Pathak", "Yang Zhang"]
+  url: https://arxiv.org/abs/2509.23561v2
+  tier_proposed: T1
+
+prototype_metrics:
+  topology: "Slotted axial-flux PM motor with iron core + 48-layer IC-substrate HDI PCB stator (4 x 12-layer HDI modules)"
+  outer_diameter_mm: 19.0
+  inner_diameter_mm: 7.0
+  stator_axial_thickness_mm: 5.0
+  total_motor_axial_length_mm: 6.0
+  airgap_mm: 0.25
+  layers_total: 48
+  modules_stacked: 4
+  layers_per_module: 12
+  slot_copper_fill_factor_pct: 45.0
+  operational_torque_2000rpm_mNm: 30.7
+  torque_ripple_pct_max: 6.0
+  peak_stall_torque_mNm: 158.0
+  continuous_stall_torque_mNm: 23.4
+  stall_torque_increase_vs_commercial_pct: 25.4
+  continuous_torque_increase_vs_commercial_pct: 16.4
+  volume_reduction_vs_commercial_pct: 25.0
+  stall_torque_density_increase_vs_commercial_pct: 61.7
+
+comparison_vs_afm70:
+  - parameter: "Outer diameter [mm]"
+    arxiv_2509_23561: 19.0
+    afm70_track_a: 66.0
+    afm70_track_b: 66.0
+  - parameter: "PCB fabrication technology"
+    arxiv_2509_23561: "IC-substrate HDI (4 x 12L = 48L in 5.0 mm)"
+    afm70_track_a: "Standard FR-4 multilayer (6 x 4L 2oz = 24L in 5.35 mm bonded stack)"
+    afm70_track_b: "IC-substrate HDI ceiling (1 x 48L 2oz in 5.1 mm)"
+  - parameter: "Slot copper fill factor [%]"
+    arxiv_2509_23561: 45.0
+    afm70_track_a: 20.26  # 6.72 mm^2 Cu in 6.20 x 5.35 mm bonded stack window (26.9% inside coil bundle)
+    afm70_track_b: 45.0   # Track B ceiling directly adopts the 48L HDI 45% fill benchmark
+  - parameter: "Mechanical airgap per side [mm]"
+    arxiv_2509_23561: 0.25
+    afm70_track_a: 0.50
+    afm70_track_b: 0.30
+  - parameter: "Core architecture"
+    arxiv_2509_23561: "Slotted ferromagnetic core + PCB winding (low-speed micro-robotics regime)"
+    afm70_track_a: "Double-sided slotted SMC/laminated teeth on 3.1 mm steel yoke + single central rotor"
+    afm70_track_b: "Double-sided slotted core + HDI stator"

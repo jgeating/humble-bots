@@ -20,7 +20,7 @@ from pathlib import Path
 
 MAX_LINES = 450
 STATUSES = ("draft", "working", "settled")
-CODE_DIRS = ("tools/", "skills/", "agents/skills/", "knowledge/", "libraries/common/", "team/room/", "protocol/tools/")
+CODE_DIRS = ("tools/", "skills/", "skills/", "knowledge/", "libraries/common/", "team/room/", "protocol/tools/")
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 SKIP_HEADER = {"INDEX.md"}
 
