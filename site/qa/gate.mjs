@@ -110,6 +110,16 @@ for (const path of pages) {
     if (!frame && shell.h1.length !== 1) flag(path, view.name, 'title', `${shell.h1.length} h1 headings`);
     if (shell.overflow > 1) flag(path, view.name, 'overflow', `page is ${shell.overflow}px wider than the screen`);
     if (!shell.lang) flag(path, view.name, 'a11y', 'no lang on <html>');
+    // R-bar: one row across the top: the site's corner, then the page's bar (handbook/site/methods/top-bar.md)
+    const corner = await pg.evaluate(() => { const c = innerWidth > 860 ? document.querySelector('.sb-head') : document.querySelector('.topbar'), r = c?.getBoundingClientRect();
+      const h = document.querySelector('.page-head'), hr = h?.getBoundingClientRect(), t = h?.querySelector('h1');
+      return { c: r && [Math.round(r.top), Math.round(r.height), Math.round(r.right)], h: hr && [Math.round(hr.top), Math.round(hr.height), Math.round(parseFloat(getComputedStyle(h).paddingLeft))], t: t && getComputedStyle(t).fontSize }; });
+    if (!corner.c || corner.c[0] !== 0 || Math.abs(corner.c[1] - 52) > 1) flag(path, view.name, 'bar', `the site's corner is ${corner.c ? corner.c.slice(0, 2).join('px at ') + 'px high' : 'missing'}`);
+    if (!frame && corner.h) {
+      if (corner.h[0] !== 0 || (view.name === 'desktop' && Math.abs(corner.h[1] - 52) > 1)) flag(path, view.name, 'bar', `page bar at ${corner.h[0]}px, ${corner.h[1]}px high (one row of 52px at the top)`);
+      if (view.name === 'phone' && corner.h[2] < corner.c[2]) flag(path, view.name, 'bar', 'page bar starts under the menu button');
+      if (corner.t !== '15px') flag(path, view.name, 'bar', `page name at ${corner.t}, the bar's is 15px`);
+    }
 
     // links anywhere on the page (the lab link of the footer is the one allowed private link)
     const links = async (f, skipFooter) => f.$$eval('a[href]', (as, skip) => as.filter((a) => !(skip && a.closest('.sb-foot'))).map((a) => a.getAttribute('href')), skipFooter);
@@ -134,6 +144,16 @@ for (const path of pages) {
           styleKb: Math.round([...document.querySelectorAll('style')].filter((s) => !/hb-/.test(s.textContent.slice(0, 200))).reduce((n, s) => n + s.textContent.length, 0) / 1024),
         };
       });
+      // R-bar: the app's bar is at the top, the bar's height and type, and leaves the phone's corner to the menu button
+      const bar = await frame.evaluate(() => { const b = document.querySelector('.hb-appbar'); if (!b) return null; const r = b.getBoundingClientRect(), t = b.querySelector('[data-hb-title], h1');
+        return { top: Math.round(r.top), h: Math.round(r.height), pl: Math.round(parseFloat(getComputedStyle(b).paddingLeft)), t: t && getComputedStyle(t).fontSize }; });
+      if (!bar) flag(path, view.name, 'bar', 'no app bar: the page has no <header> for its name and views');
+      else {
+        if (bar.top !== 0) flag(path, view.name, 'bar', `app bar starts ${bar.top}px down; it belongs at the top`);
+        if (view.name === 'desktop' && (bar.h < 48 || bar.h > 56)) flag(path, view.name, 'bar', `app bar is ${bar.h}px high (52)`);
+        if (view.name === 'phone' && bar.pl < 52) flag(path, view.name, 'bar', `app bar starts ${bar.pl}px in, under the menu button (52)`);
+        if (bar.t !== '15px') flag(path, view.name, 'bar', `page name at ${bar.t}, the bar's is 15px`);
+      }
       // R-layers: besides the sidebar a page has one bar: its name and its own views
       if (f.navs > 1) flag(path, view.name, 'layers', `${f.navs} navigation bars in the page: ${f.navLabels.join(' | ')}`);
       if (f.resets !== 1) flag(path, view.name, 'reset', `${f.resets} Reset view buttons (the site adds one to the page's <header>)`);

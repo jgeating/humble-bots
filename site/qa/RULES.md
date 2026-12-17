@@ -11,6 +11,7 @@ and the deploy both run it: a new violation stops them and the live site stays a
 | Rule | What the gate checks |
 |---|---|
 | **layers** | Besides the sidebar, a page has one bar: its name and its own views. No site title or tab bar around an embedded page, no second navigation inside it (tabs that switch only a side pane, inside its `<aside>`, do not count), no links in its header to other pages of the site (mark those `class="navl"`; the site hides them). |
+| **bar** | One row across the top of every page: the site's corner (the sidebar's head; on a phone the menu button) and then the page's bar, 52 px high, page name at 15 px. A framed app's first `<header>` is its bar: it holds the name, views, status and actions, never a brand, menu or theme switch; the site sets its size and type. How: [`handbook/site/methods/top-bar.md`](../../handbook/site/methods/top-bar.md). |
 | **title** | An embedded page shows one name, exactly the `heading` given in `site/src/nav.ts` (its `<h1>`, or the element marked `data-hb-title` on a page with article headings). |
 | **style** | Same background as the site in light and dark, same typeface (the system font stack). |
 | **theme** | The page follows the site's light/dark switch (`<html data-theme>`). |

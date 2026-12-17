@@ -21,7 +21,7 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
 
 ## Methods
 
-None yet: add `methods/<name>.md` from [`_templates/method.md`](../_templates/method.md).
+- [The top bar](methods/top-bar.md): the site owns the far-left corner, each app owns the rest of the row; what an app writes, what it must never put there, and the gate rule that checks it.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 

@@ -5,7 +5,7 @@
   --bg: #f3f5f4; --panel: #ffffff; --soft: #eef1f0; --ink: #121816; --muted: #67726e; --line: #e2e7e5;
   --accent: #0e7c74; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
   --shadow: 0 1px 2px rgb(16 24 22 / .05), 0 6px 24px rgb(16 24 22 / .06);
-  --nav-w: 244px; --rail-w: 53px; --top-h: 52px; --prose: 46rem;
+  --nav-w: 244px; --rail-w: 53px; --top-h: 52px; --corner: 52px; --prose: 46rem;
   --f: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; }
 /* ── sidebar ───────────────────────────────────────── */
 .sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column;
   background: var(--panel); border-right: 1px solid var(--line); overflow: hidden; z-index: 30; }
-.sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 12px 10px 14px; }
+.sb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; height: var(--top-h); padding: 0 12px 0 14px; border-bottom: 1px solid var(--line); } /* the site's corner of the top bar: the same height as the page's bar beside it */
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 15px; letter-spacing: -.01em; min-width: 0; }
 .brand:hover { text-decoration: none; }
 .brand img { flex: none; border-radius: 7px; }
@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; }
 
 /* rail: icons only. Hovering it (or tabbing into it) opens the full sidebar over the page, html[data-peek], without
    moving the page. Icons keep their place in both states, so nothing slides under the pointer. */
-.sb-head { min-height: 58px; } .sec-link { min-height: 37px; }
+.sb-head { min-height: var(--top-h); } .sec-link { min-height: 37px; }
 @media (min-width: 861px) {
   :root[data-rail] .sidebar { width: var(--rail-w); transition: width .16s ease; }
   :root[data-rail][data-peek] .sidebar { width: var(--nav-w); box-shadow: 0 0 40px rgb(0 0 0 / .22); }
@@ -93,18 +93,21 @@ button { font: inherit; color: inherit; }
 /* ── main column ───────────────────────────────────── */
 .topbar, .scrim { display: none; }
 .main { min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
+/* The top bar (handbook/site/top-bar.md): the site's corner (.sb-head, or the menu button on a phone), then the page's bar.
+   A framed app draws its own bar in the same place; public/theme.js gives it this height and type. */
 .page-head { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 20px 32px 0; border-bottom: 1px solid var(--line); }
-.page-head:not(:has(.tabs)) { padding-bottom: 16px; }
-.crumb { margin: 0 0 2px; font-size: 12.5px; color: var(--muted); }
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-sizing: border-box; height: var(--top-h); padding: 0 24px;
+  border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; min-width: 0; }
+.crumb { margin: 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.crumb::after { content: '/'; margin-left: 8px; opacity: .6; }
 .crumb a { color: var(--muted); } .crumb a:hover { color: var(--ink); }
 .crumb .sep { margin: 0 6px; opacity: .6; }
-.page-head h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -.015em; }
-.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 0 8px; }
+.page-head h1 { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs a { flex: none; padding: 8px 12px 10px; color: var(--muted); font-size: 14px; font-weight: 560; border-bottom: 2px solid transparent; white-space: nowrap; }
-.tabs a:hover { color: var(--ink); text-decoration: none; }
-.tabs a.on { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs a { flex: none; padding: 5px 10px; border-radius: 7px; color: var(--muted); font-size: 13px; font-weight: 560; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); background: var(--soft); text-decoration: none; }
+.tabs a.on { color: var(--ink); background: var(--soft); }
 .content { padding: 28px 32px 64px; }
 .embed { flex: 1; width: 100%; min-height: 560px; border: 0; display: block; background: var(--bg); }
 .embed-wrap { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
@@ -117,18 +120,19 @@ button { font: inherit; color: inherit; }
 /* ── phones: top bar + drawer ──────────────────────── */
 @media (max-width: 860px) {
   body, :root[data-rail] body { grid-template-columns: minmax(0, 1fr); }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 20;
-    height: var(--top-h); padding: 0 8px; padding-top: env(safe-area-inset-top); background: var(--panel); border-bottom: 1px solid var(--line); }
-  .topbar .brand { font-size: 15px; }
+  /* the site's corner: only the menu button, over the left end of the page's bar; the page owns the rest of the row */
+  .topbar { display: flex; align-items: center; justify-content: center; position: fixed; top: 0; left: 0; z-index: 20;
+    width: var(--corner); height: var(--top-h); padding-top: env(safe-area-inset-top); }
+  .topbar .brand, .topbar [data-theme-toggle] { display: none; }
+  .main:not(:has(.page-head, .embed-wrap)) { padding-top: var(--top-h); }
   .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: min(84vw, 300px); height: auto; transform: translateX(-102%);
     transition: transform .2s ease; box-shadow: var(--shadow); }
   :root[data-drawer] .sidebar { transform: none; }
   :root[data-drawer] .scrim { display: block; position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / .35); }
   .rail-btn { display: none; }
-  .page-head { top: var(--top-h); padding: 14px 16px 0; }
-  .page-head h1 { font-size: 21px; }
+  .page-head { top: 0; padding: 0 12px 0 var(--corner); gap: 10px; }
   .content { padding: 20px 16px 48px; }
-  .embed { min-height: calc(100dvh - var(--top-h) - 120px); }
+  .embed { min-height: calc(100dvh - 120px); }
 }
 
 /* ── content blocks ────────────────────────────────── */
