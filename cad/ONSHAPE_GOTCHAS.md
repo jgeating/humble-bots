@@ -378,3 +378,29 @@ Traps on the way:
 - **The part's context menu changes once a material is set** ("Assign material" becomes "Edit material" and the rows shift). A fixed-position click meant for Edit appearance opened Copy part (a Transform). Take a screenshot of the menu before clicking.
 
 - **Assembly insert, many parts (2026-12-16):** clicking single parts in the Insert dialog placed some small parts away from their Part Studio positions, and fast consecutive clicks were dropped. Clicking the whole Part Studio row inserts every part where it sits in the studio, so split the parts into one Part Studio per rigid group (a FeatureScript choice per side) and insert each studio whole.
+- **FeatureScript MCP `test_featurescript` (2026-12-16):** the lambda is called as `(context, <map>)`, not `(context, id)` as the tool text says, so `id + "x"` fails. Make your own with `const id = newId() + "tp";`. Each call costs 3 API calls even when it fails, and `get_api_usage` lags by about one call. Doc search and usage reads measured 0; `create_geometry` measured 10.
+- **Id parents must be contiguous (2026-12-16):** every op under `id + "add"` has to run in one unbroken stretch. A boolean or chamfer with another id in between throws "Parent Id … used at two non-contiguous points in operation history" at the next op under that parent. Put each phase's ops, booleans included, under one parent.
+
+## STEP import loop, single part (2026-12-16, method trade round 4, build123d)
+
+- **In a Part Studio the Create version icon is the top icon of the left rail** (tooltip "Create version..."); hover to confirm before clicking. Its dialog preselects the name (V1, V2…): triple-click, type, Create.
+- **Mass properties value without a screenshot:** open the panel, then a page search for "Volume textbox" returns the value as text (e.g. "53131.767 mm3").
+- **A new Part Studio from "Combine to a single Part Studio" appears in the tab bar without a reload** in this run, next to a CAD Imports folder tab; the import took under 10 s for a 208 KB STEP.
+- **If the browser window changes height mid-run, every fixed position from an earlier screenshot is off** (the tab bar moved about 30 px). Read `innerWidth x innerHeight` before a run of fixed clicks.
+
+## FeatureScript dialog edit loop (2026-12-16, method trade round 4, featurescript)
+
+- **`reportFeatureInfo` with the volume makes each dialog edit self-checking:** type the value, press Tab, and the banner above the dialog shows the new volume before you accept. The banner covers the dialog's green check; close the banner (its ×) first, then click the check.
+- **When the connection drops, the page keeps showing the model but saves and dialogs stop.** Signs: "Poor connection" at the bottom left, the rail's Create version icon does nothing, the Versions panel spins, "Document tabs failed to load. Error code -1". Wait until the network is back, then reload; features accepted before the drop were kept.
+- **The Versions and history panel has its own Create version icon** (first icon in the panel header). With the panel open the dialog layout is fixed (name box, Create button), so a version can be made in one batch of clicks.
+
+## Native variable-driven part (2026-12-16, method trade round 4, native)
+
+- **Some tools only start from a page-reference click.** Clicking a toolbar dropdown item by coordinates (Variable, Circular pattern) closed the menu and started nothing; a Search tools result did the same for Circular pattern. Opening the dropdown, finding the item ("Circular pattern") by page search and clicking its reference worked every time. Once Variable has been used, its own toolbar icon appears and works.
+- **Never click a page reference that the search reports as hidden.** A hidden "Chamfer" reference resolved to the top-left corner, hit the Onshape logo and left the document. Chamfer has its own toolbar icon next to Fillet.
+- **Hole "Start from sketch plane" on the Top plane drills along +Z** (into a part that sits on +Z). Flipping it makes it miss: the only signs are a red Merge scope and a red feature in the list. Extrude › Remove from the same plane defaults to −Z instead and needs the flip.
+- **Hole depth is the full-diameter depth;** the 118° point is added below it (a 4-deep dowel and a 12-deep rod hole matched the expected volume exactly).
+- **Extrude starting offset takes a variable** (`#t`). Features stacked on a plate this way follow a thickness change with no other edit; a cut with a fixed numeric offset keeps its floor where it is.
+- **A dimension placed near the right edge of the canvas** can land on the right-hand panel icons and open a side panel; the typed value then goes to the page as shortcuts.
+- **Dimension to the origin:** clicking the Origin row in the feature list as the second entity did not register (the dimension measured the first entity alone); clicking the origin glyph in the view did.
+- **Read a volume after a variable edit in one batch:** double-click the variable row (its value is preselected), type the value, Tab, accept, click the part in the Parts list, click the Mass properties icon, then a page search for "Volume textbox".
