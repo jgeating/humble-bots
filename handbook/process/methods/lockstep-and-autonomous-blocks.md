@@ -2,7 +2,7 @@
 owner: program-manager
 status: working
 last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-10, 2026-11-21, 2026-11-22, 2026-11-26]
+sources: [owner feedback 2026-11-10, 2026-11-21, 2026-11-22, 2026-11-26, 2026-12-16]
 ---
 
 # Lockstep and autonomous blocks
@@ -25,6 +25,11 @@ Skill: [lockstep](../../../skills/lockstep/SKILL.md).
 ## Explore mode (the default for brainstorming)
 
 Sketches first, ideas offered freely, short loose replies, one sketch and one thing to react to at a time. No value levels on every line, no stage cards, no truth or hub talk, no process items pushed at the owner.
+
+## Asking questions
+
+1. Collect open questions into **one numbered list**; each item gives the options and the agent's pick with a one-line reason, so "yes to all but 7" is a full answer.
+2. State a risk once, in the item. Once the owner answers, don't re-argue it; record the answer where the project keeps decisions.
 
 ## Autonomous block
 

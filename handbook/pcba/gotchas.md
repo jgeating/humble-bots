@@ -2,7 +2,7 @@
 owner: electrical
 status: working
 last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-14, 2026-11-26; vendor capability pages read 2026-11-26/27]
+sources: [owner feedback 2026-11-14, 2026-11-26; vendor capability pages read 2026-11-26/27; JLCPCB order form 2026-11-15]
 ---
 
 # Circuit boards: gotchas
@@ -38,3 +38,27 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** a design leans on mechanical blind vias for density.
 **Cause:** JLCPCB offers none; the fabs that do price a small 4-layer 2 oz run at roughly 4–10× the through-via price (2026-11-26 calculators). An early 1.4–2× guess was low.
 **Workaround:** price blind vias in the calculators before designing around them; prefer through vias.
+
+## Economic assembly can't place every part
+
+**Symptom:** at checkout some BOM lines are greyed out or the assembly option switches to Standard.
+**Cause:** JLCPCB's Economic assembly skips modules (e.g. a radio module) and LGA packages (e.g. many IMUs); a black solder mask greys Economic out entirely.
+**Workaround:** price both assembly tiers in the quote form with the real BOM before freezing parts or mask colour. ([JLCPCB facts](../../tools/pcba/JLCPCB_MANUFACTURABILITY.md))
+
+## Small vias pull in extra options
+
+**Symptom:** a 0.2 mm via hole adds a line to the quote you didn't choose.
+**Cause:** JLCPCB prices the drill, not the pad, and switches on a 4-wire Kelvin test and higher-Tg material with the small hole (checked 2026-11-15).
+**Workaround:** use the largest drill the layout allows; if 0.2 mm is needed, read its charge in the quote before committing.
+
+## Stackup left on "No"
+
+**Symptom:** impedance or copper-thickness numbers don't match the built board.
+**Cause:** with "Specify Stackup: No" the fab picks the prepreg; inner copper also differs from outer (2 oz inner is about 0.061 mm, not 0.070).
+**Workaround:** always "Specify Stackup: Yes" and copy the stackup code and per-layer copper into the design ([stackup choice](methods/stackup-choice.md)).
+
+## Tariff lands at checkout
+
+**Symptom:** the order total is well above the quote.
+**Cause:** DDP shipping collects import duty at checkout: a flat 35 % on PCB + SMT to the US in 2026.
+**Workaround:** add the duty to any cost comparison; recheck the rate per order, it changes.

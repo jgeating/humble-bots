@@ -19,6 +19,7 @@ Everything we've learned about building robot hardware with AI agents, written s
 | Folder | Covers |
 |---|---|
 | [`structures/`](structures/) | FEA, mesh studies and GCI, contact, topology optimisation |
+| [`electrical/`](electrical/) | Drives, firmware, sensors and encoders, harness, safety circuits, bench safety |
 | [`thermal/`](thermal/) | Heat and airflow: lumped models, quiet cooling, fans, ducts, CFD |
 | [`em/`](em/) | Magnetic FEA, motors, PCB stators |
 | [`cad/`](cad/) | Fusion, Onshape and FeatureScript, build123d, fasteners, CAD review |
@@ -28,6 +29,7 @@ Everything we've learned about building robot hardware with AI agents, written s
 | [`reporting/`](reporting/) | Owner-facing output: visuals, plots, hub cards, room posts |
 | [`agents/`](agents/) | Working across models: room, waker, roles, handoffs, spend |
 | [`compute/`](compute/) | The simulation workstation, Slurm, the sim CLI |
+| [`robot-learning/`](robot-learning/) | Imitation learning on small arms: LeRobot, SO-101, MuJoCo, teaching pattern |
 | [`process/`](process/) | Git workflow, evidence tiers, single truth, PR rules |
 
 ## Every domain has the same pages

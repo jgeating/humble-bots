@@ -2,7 +2,7 @@
 owner: hh-site
 status: working
 last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-26 to 2026-12-10, libraries/AGENT.md, libraries/common/]
+sources: [owner feedback 2026-11-26 to 2026-12-16, libraries/AGENT.md, libraries/COSTS.md, libraries/common/]
 ---
 
 # Parts libraries
@@ -11,15 +11,17 @@ How a benchmark library of bought parts is researched, built, reviewed and publi
 
 ## Best current method
 
-1. **Real data only.** Every number is published by the maker or a cited source; derived values only from published numbers (e.g. Km from published Kt and R); no fitted or estimated values. `null` beats a guess.
-2. **Completeness.** Collect every quantitative number the source gives, plotted or not; the schema's full field list plus a catch-all for the rest.
-3. **Search agents write drops, the builder merges.** Never edit a value by hand; conflicting drops are flagged, never averaged ([agent rules](../../libraries/AGENT.md), [sweep rules](../../libraries/common/prompts/sweep_rules.md)).
-4. **Depth comes from the user manual.** Product pages give torque, mass and price; the manual has the motor table and inertia. Find it yourself ([manual hunt](methods/manual-hunt.md)).
-5. **Exhaustive, then stop.** Coverage spaces with an honest saturated verdict; nightly agents keep looking until every space is saturated, then tell the owner.
-6. **Blind spot checks.** A different context checks each drop against its sources (5+ records per drop), plus every flagged or derived value.
-7. **Bought parts only.** The owner's own designs never enter a library.
-8. **Cost and sourceability sit next to performance** in every view.
-9. **The explorer page is judged by trust and scan speed** ([explorer rules](methods/explorer-rules.md)).
+1. **Real data only.** Every number is published by the maker or a cited source; derived values only from published numbers (e.g. Km from published Kt and R); no fitted or estimated values. `null` beats a guess ([`SCHEMA_COMMON.md`](../../libraries/common/SCHEMA_COMMON.md)).
+2. **Plottable records beat raw count; fill gaps before adding products.** Each library defines L1 (plottable) and L2 (complete for its job); a maker's range is finished before a new maker is opened. Every record carries a progress chain (listed → datasheet → key specs → key item → CAD → checked) with what blocks each step ([`AGENT.md`](../../libraries/AGENT.md) §2).
+3. **Completeness.** Collect every quantitative number the source gives, plotted or not; the schema's full field list plus a catch-all for the rest.
+4. **Search agents write drops, the builder merges.** Never edit a value by hand; conflicting drops are flagged, never averaged ([sweep rules](../../libraries/common/prompts/sweep_rules.md)). Every brief names the dashboard gap it closes.
+5. **Find the maker, not the reseller.** Tag every seller `maker` or `reseller` and trace resellers to the maker; marketplaces are only for finding makers ([two-stage search](../../libraries/common/prompts/aliexpress_two_stage.md)). Behind a login → queue it for the owner ([`LOGIN_QUEUE.md`](../../libraries/LOGIN_QUEUE.md)); agents never sign up.
+6. **Depth comes from the user manual.** Product pages give torque, mass and price; the manual has the motor table and inertia ([manual hunt](methods/manual-hunt.md)).
+7. **Scripts before models, small models for bulk.** Fetching known files, parsing vector PDFs and link checks are scripts; small models find pages; big models judge conflicts and review ([`COSTS.md`](../../libraries/COSTS.md)).
+8. **Exhaustive, then stop.** Coverage spaces with an honest saturated verdict; agents read `SEARCHED.md` and never repeat a query.
+9. **Blind spot checks.** A different context checks each drop against its sources (5+ records per drop, plus every flagged or derived value); never reuse the collector's scripts. Plots show unchecked points ringed red, never hidden.
+10. **Bought parts only;** raw catalogues and CAD stay private, the public repo gets derived data. **Cost and sourceability sit next to performance** in every view.
+11. **The explorer page is judged by trust and scan speed** ([explorer rules](methods/explorer-rules.md)).
 
 ## Methods
 
@@ -28,12 +30,17 @@ How a benchmark library of bought parts is researched, built, reviewed and publi
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 
-## Where this knowledge lives today
+## Reference docs
 
-To be folded in here during the harvest:
-
-- [`libraries/README.md`](../../libraries/README.md)
-- [`libraries/AGENT.md`](../../libraries/AGENT.md)
-- [`libraries/common/README.md`](../../libraries/common/README.md)
-- [`libraries/common/prompts/sweep_rules.md`](../../libraries/common/prompts/sweep_rules.md)
-- [`libraries/skills/library-start/SKILL.md`](../../libraries/skills/library-start/SKILL.md)
+- [`libraries/README.md`](../../libraries/README.md): folder map, build command per library, where drops go, publish step. Read first.
+- [`libraries/AGENT.md`](../../libraries/AGENT.md): the library agent's role, goal and levels, stages, rules, checking, nightly loop, decisions log. Read at the start of any library session.
+- [`libraries/skills/library-start/SKILL.md`](../../libraries/skills/library-start/SKILL.md): session-start checklist (role, dashboard, gaps, parallel work).
+- [`libraries/common/README.md`](../../libraries/common/README.md): shared pipeline modules, how to start a new library (`new_library.py`), rules for changing shared code. Read before starting a library or touching `common/`.
+- [`libraries/common/SCHEMA_COMMON.md`](../../libraries/common/SCHEMA_COMMON.md): drop envelope, sourcing rules, shared flags, coverage and stop rule, tiers. Every search brief includes it.
+- [`libraries/common/prompts/sweep_rules.md`](../../libraries/common/prompts/sweep_rules.md): rules every sweep brief shares. Include it in every brief.
+- [`libraries/common/prompts/aliexpress_two_stage.md`](../../libraries/common/prompts/aliexpress_two_stage.md): marketplace search in two stages, then the maker directly.
+- [`libraries/COSTS.md`](../../libraries/COSTS.md): which model for which job, prices, batch and cache savings. Read before dispatching paid search agents.
+- [`libraries/LOGIN_QUEUE.md`](../../libraries/LOGIN_QUEUE.md): sites behind a login, waiting on the owner. Add a row instead of signing up.
+- `libraries/<lib>/SCHEMA.md`, `COVERAGE.md`, `SEARCHED.md`, `prompts/`, `reviews/`: each library's fields, search spaces, search log, briefs and spot checks (e.g. [actuators](../../libraries/actuators/SCHEMA.md), [fans](../../libraries/fans/README.md)).
+- [`libraries/vendors/README.md`](../../libraries/vendors/README.md): the vendor master (companies per part category, maker vs reseller). Build on it, never overwrite it.
+- [`libraries/shops/`](../../libraries/shops/VALUE.md): machine-shop and factory list with fit and value scores.

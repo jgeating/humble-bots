@@ -2,7 +2,7 @@
 owner: program-manager
 status: working
 last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-08, 2026-11-10, 2026-11-29, 2026-12-09]
+sources: [owner feedback 2026-11-08, 2026-11-10, 2026-11-29, 2026-12-09; project lessons 2026-11-22 to 2026-12-01]
 ---
 
 # Critic gates and validation
@@ -19,10 +19,13 @@ sources: [owner feedback 2026-11-08, 2026-11-10, 2026-11-29, 2026-12-09]
 5. **Settled choices stay settled.** Steer critics away from re-litigating the owner's picks; one line per finding against a settled choice, a fix only for a real failure in use (breaks, clashes, can't be assembled).
 6. **Tuning something the owner judges by feel:** find the physical cause first, score candidates on a scripted battery (with seeds), keep a baseline of what the owner last liked, never stack untested changes, and show only a version that clearly beats it, with before/after numbers.
 7. **FEA claims** carry a mesh sensitivity study.
+8. **Critic before reporting.** Milestone and headline numbers wait for the critic. Before it is back, send pictures and facts; if a number has to travel anyway, it carries "unreviewed" at every hop, and downstream sessions don't build on it.
+9. **Verdicts rest on the as-built state.** A fix that is not yet decided is a switch labelled "assumed", never folded into the verdict. Name which fix removes which part of a problem.
+10. **A sentence is a claim.** Prose about what a model or solve does is generated from the data or traced to a line of code, never written from memory; the critic checks sentences as well as numbers. Quote the code, not a summary of it.
 
 ## Why
 
-Earlier work carried inflated safety factors, fudge-factor boundary conditions and loosened check thresholds that looked verified. Separately, three tweak-and-show rounds in a row got worse; one diagnose-then-battery round got "much better".
+Earlier work carried inflated safety factors, fudge-factor boundary conditions and loosened check thresholds that looked verified. Separately, three tweak-and-show rounds in a row got worse; one diagnose-then-battery round got "much better". A "provisional" number sent before the critic reached two readers within minutes and was wrong, and a page sentence written from memory about what a solve modelled was false.
 
 ## Known limits
 
