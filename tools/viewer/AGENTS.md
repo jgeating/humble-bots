@@ -49,6 +49,7 @@ mate connectors, sketch tools) the viewer lacks.
 | Type / Kinematics tree, Pose menu | `src/ui.js` `pathOf`, `setTreeMode`, `drawPose` |
 | light / dark switch | `src/ui.js` (`B.theme`, `cadview.theme` in localStorage); `src/style.css` `.cv-light` / `.cv-dark` |
 | Send to sketchpad | `src/ui.js` `sendToPad`; the camera frame from `src/snapshot.js` (`shot.frame`) |
+| sketch mode (the pad framed over the viewer) | `src/ui.js` `sketchMode`, `closeSketch`; the pad's messages `{sketchpad:{event:'saved'|'close'}}` from its origin only |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
 
 New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)

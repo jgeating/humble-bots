@@ -53,12 +53,12 @@ export const KEYS = [
     ['Shift+T', 'see-through on / off for the selected parts', 1]]],
   ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
-  ['Other', [['R', 'snapshot to sketch on'], ['Enter', 'send the snapshot to the sketchpad (Onshape: commit)', 1], ['?', 'this list', 1]]],
+  ['Other', [['Shift+S', 'sketch over this view (the sketchpad, kept with the model)', 1], ['R', 'snapshot to download or copy'], ['Enter', 'send the snapshot to the sketchpad (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
 // The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
 export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit', 1],
   ['N', 'normal to the selected face', 1], ['click / Space', 'select / deselect', 1], ['[', 'measure', 1], ['Y / Shift+Y', 'hide / show hidden', 1],
-  ['Shift+I', 'isolate', 1], ['Shift+X', 'section', 1], ['R', 'snapshot to sketch on'], ['?', 'this list', 1]];
+  ['Shift+I', 'isolate', 1], ['Shift+X', 'section', 1], ['Shift+S', 'sketch over the view', 1], ['?', 'this list', 1]];
 const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
 const SHIFT_VIEW = { Digit1: 'front', Digit2: 'back', Digit3: 'left', Digit4: 'right', Digit5: 'top', Digit6: 'bottom', Digit7: 'iso' };
@@ -189,7 +189,8 @@ export function mountApp(host, o = {}) {
     posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
     poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; } };
     B.pose.append(poseBtn, posePop);
-    bar.append(B.measure, B.shot, B.pose);
+    B.sketch = btn('Sketch', 'Sketch over this view: it opens in the sketchpad with all its pens, lasso and paste, and is kept with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
+    bar.append(B.measure, B.shot, B.sketch, B.pose);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
@@ -252,9 +253,9 @@ export function mountApp(host, o = {}) {
   };
   // Send to sketchpad: POST the picture and where it is (underlay.py's sidecar fields) to the pad. An open sketchpad page
   // switches to the new sheet by itself and the pad opens one if none is open, so this page opens nothing.
-  async function sendToPad() {
-    if (!o.sketchpad || !v.model) return;
-    if (shotPanel.hidden) toggleShot(true);
+  async function sendToPad(quiet = false, framed = false) {
+    if (!o.sketchpad || !v.model) return null;
+    if (shotPanel.hidden && !quiet) toggleShot(true);
     try {
       const s = await takeShot(), f = s.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
       const bytes = new Uint8Array(await s.blob.arrayBuffer()); let bin = '';
@@ -265,16 +266,39 @@ export function mountApp(host, o = {}) {
         units: U(), model: title || '', version: doc?.v ?? null, version_name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '', hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
         section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
       sNote.textContent = 'Sending to the sketchpad…';
-      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay' + (framed ? '?open=0' : ''), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'the sketchpad answered ' + r.status);
       const url = new URL(j.open || '/', o.sketchpad).href;
       sNote.textContent = `Sent as ${j.view || 'a new sheet'}: ${s.width} × ${s.height} px` + (s.pxPerUnit ? `, ${s.pxPerUnit.toFixed(2)} px per ${U()} (to scale). ` : ', perspective: for orientation only. ');
       sNote.append(el('a', { href: url, target: 'sketchpad', text: 'Open the sketchpad' }));
+      return { ...j, url };
     } catch (e) {
       sNote.textContent = /fetch|network|load failed/i.test(e.message) ? `The sketchpad is not running at ${o.sketchpad}. Start it (its shots server), or use Download PNG.` : 'Not sent: ' + e.message;
+      if (quiet) flash(sNote.textContent);
+      return null;
     }
   }
+  // Sketch mode (Onshape's Shift+S): the view goes to the sketchpad as a new sheet filed with this model and version,
+  // and the pad opens over the viewer with all its tools; Done saves and comes back to the 3-D view.
+  let sketchFrame = null;
+  async function sketchMode() {
+    if (sketchFrame || !o.sketchpad) return;
+    flash('Taking the picture for the sketch…');
+    const wasOpen = !shotPanel.hidden, j = await sendToPad(true, true);     // open=0: the pad opens no tab of its own, the viewer frames it if (!wasOpen) toggleShot(false);
+    if (!j) return;
+    const dark = getComputedStyle(host).colorScheme === 'dark', url = new URL(j.url);
+    url.searchParams.set('embed', '1'); url.searchParams.set('theme', dark ? 'dark' : 'light');
+    sketchFrame = el('div', { class: 'cv-sketch', role: 'dialog', 'aria-label': 'Sketch' },
+      el('iframe', { src: url.href, title: 'Sketchpad', allow: 'clipboard-read; clipboard-write' }));
+    host.append(sketchFrame); host.classList.add('cv-sketching');
+  }
+  function closeSketch() { sketchFrame?.remove(); sketchFrame = null; host.classList.remove('cv-sketching'); }
+  window.addEventListener('message', (e) => {
+    const m = e.data?.sketchpad; if (!m || !sketchFrame || !o.sketchpad || e.origin !== new URL(o.sketchpad).origin) return;
+    if (m.event === 'close') closeSketch();
+    else if (m.event === 'saved') flash(`Sketch saved (${m.view || 'sheet'})`);
+  });
   sPad.onclick = sendToPad;
   function toggleShot(on = shotPanel.hidden) { shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
 
@@ -664,7 +688,7 @@ export function mountApp(host, o = {}) {
   // avoid keys Onshape uses, so habits carry over both ways. The KEYS table at the top says which are which.
   let lastN = null;
   function onKey(e) {
-    if (ui === 'none' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (ui === 'none' || sketchFrame || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;     // while sketching, keys are the pad's
     if (!host.contains(document.activeElement) && document.activeElement !== document.body) return;
     if (e.key === ' ' && e.target.tagName === 'BUTTON') return;              // Space on a focused button presses it
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sh = e.shiftKey, c = e.code, ctl = e.ctrlKey || e.metaKey;
@@ -679,7 +703,7 @@ export function mountApp(host, o = {}) {
     else if (sh && SHIFT_VIEW[c]) act = () => { v.section(null); v.view(SHIFT_VIEW[c]); };
     else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
     else if (sh) act = {
-      z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate,
+      z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate, s: () => sketchMode(),
       x: () => openMenuNamed(mSec), v: () => openMenuNamed(mView),
       '?': () => toggleKeys(), '{': () => stepVersion(-1), '}': () => stepVersion(1),
     }[k];

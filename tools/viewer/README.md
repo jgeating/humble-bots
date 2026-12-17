@@ -131,6 +131,14 @@ two bodies it joins, so it splits as the arm moves. Sections, measuring and snap
 keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body"` on an item (or `.body` on a shape).
 `examples/joint.py` has a base and a turning output.
 
+### Sketch mode
+
+**Sketch** (Shift+S, as in Onshape) sends the view to the concept-seed sketchpad as a new sheet, filed with the
+model and version, and opens the pad over the viewer (`embed=1`, in the viewer's light or dark) with every pen,
+lasso, paste and translucency it has; **Done** saves and returns to the 3-D view. The 3-D view is still while
+sketching. Offered wherever Send to sketchpad is (pages on this computer, and pages with `sketchpad=1`); the pad
+lists a model's sheets at `GET /api/shots?model=…`. The pad is private tooling outside this repository.
+
 ### Selection, light and dark
 
 Clicking a face selects its part: the part lights faintly and the face strongly, since the face is what measuring
