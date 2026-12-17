@@ -31,7 +31,7 @@ rcdrone.top (403), openelab.io and aifitlab.com (429), GlobalSpec (403). No logi
 
 ## 4. Narrow
 
-Proposed keep rule, for the owner to change: relevant to a current part (A0 actuator, extrusions, fans,
+Proposed keep rule, for the owner to change: relevant to a current part (the current actuator design, extrusions, fans,
 sensing/compute for the arm), **and** either a real maker or a reseller that sells small quantities by card with
 public data. Everything else moves to `status: drop` (kept, hidden by default), never deleted. The owner's Flag
 verdicts on the page override the rule.

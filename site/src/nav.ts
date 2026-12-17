@@ -56,7 +56,7 @@ const ALL: Section[] = [
 // RELEASED: the pages the public may read (owner, 2026-12-15: "The libraries are fine and the PCBA
 // design process ... Everything else should be placeholders I let out one by one when I say so").
 // Later that day: Workflows = Agentic MCAD (coming soon) and Agentic ECAD only; no Tools section;
-// Projects = Penny, Knob, Robot arm (A0 is not shown anywhere).
+// Projects = Penny, Knob, Robot arm (private projects are not shown).
 // Any other page keeps its name in the sidebar but shows only a placeholder, and none of its files
 // are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
 export const RELEASED = new Set(['libraries/*', 'workflows/ecad']);

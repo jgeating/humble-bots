@@ -2,7 +2,7 @@
 # One git worktree per agent (protocol/SETUP.md). Idempotent. Run from the owner's checkout.
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
-WT="${GEATS_WT:-$HOME/git/geats-wt}"
+WT="${GEATS_WT:-$HOME/git/$(basename "$(git rev-parse --show-toplevel)")-wt}"
 mkdir -p "$WT"
 git -C "$ROOT" fetch origin
 for agent in claude gemini chatgpt; do

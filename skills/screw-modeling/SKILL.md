@@ -3,7 +3,7 @@ name: screw-modeling
 description: Model every screw, bolt, pin, insert and plunger as the real part (head, drive recess, helical thread, point, relief) and every hole as it would be made (tap drill, entry countersink, tap lead and relief, 118° drill point, engagement check). Use whenever a CAD model (build123d, OCC, Onshape FeatureScript) contains a fastener or a hole for one, in any project.
 ---
 
-Owner rule (Josh, 2026-11-29): "Make all your screws highly detailed... Drive style, etc. Likewise, ensure holes always
+Owner rule (2026-11-29): "Make all your screws highly detailed... Drive style, etc. Likewise, ensure holes always
 have realistic relief, 118deg bottoms, and have adequate distance to tap." A plain cylinder for a screw, or a blind hole
 with a flat bottom, is a modelling error.
 
