@@ -37,7 +37,14 @@
 /* the versions strip slides down over the top of the view */
 .cv-verfly { position: absolute; left: 0; right: 0; top: 0; z-index: 8; display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 12px;
   background: color-mix(in srgb, var(--cv-panel) 94%, transparent); border-bottom: 1px solid var(--cv-line); box-shadow: 0 6px 18px rgb(0 0 0 / .18);
-  animation: cv-slide .16s ease-out; scrollbar-width: thin; }
+  animation: cv-slide .16s ease-out; padding-bottom: 6px; }
+/* a scroll bar that stays visible (macOS hides overlay bars until you scroll); Chrome/Safari use the ::-webkit
+   rules, Firefox the standard ones (Chrome ignores ::-webkit-scrollbar when scrollbar-color is set, so keep them apart) */
+.cv-verfly::-webkit-scrollbar { height: 9px; }
+.cv-verfly::-webkit-scrollbar-track { background: var(--cv-soft); border-radius: 5px; margin: 0 12px; }
+.cv-verfly::-webkit-scrollbar-thumb { background: var(--cv-muted); border-radius: 5px; border: 2px solid var(--cv-soft); }
+.cv-verfly::-webkit-scrollbar-thumb:hover { background: var(--cv-accent); }
+@supports not selector(::-webkit-scrollbar) { .cv-verfly { scrollbar-width: thin; scrollbar-color: var(--cv-muted) var(--cv-soft); } }
 @keyframes cv-slide { from { transform: translateY(-14px); opacity: 0; } }
 .cv .cv-vcard { flex: 0 0 auto; width: 138px; display: grid; grid-template-rows: 92px auto auto; gap: 2px; padding: 5px; text-align: left; white-space: normal;
   background: var(--cv-soft); border: 1px solid var(--cv-line); border-radius: 8px; }

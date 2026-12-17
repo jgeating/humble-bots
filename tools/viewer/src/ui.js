@@ -638,7 +638,7 @@ export function mountApp(host, o = {}) {
   }
   function toggleVersions(on = verFly.hidden) {
     verFly.hidden = !on; ver?.setAttribute('aria-expanded', String(on)); press(ver, on);
-    if (on) { fillVersions(); verFly.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
+    if (on) fillVersions().then(() => verFly.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' }));
   }
   const stepVersion = (k) => { if (!entry?.versions) return; const vs = entry.versions, i = vs.findIndex((e) => e.v === doc.v) + k; if (i >= 0 && i < vs.length) show(entry.id, vs[i].v); };
   async function markChanges() {
@@ -680,6 +680,9 @@ export function mountApp(host, o = {}) {
   // ---- wiring
   if (ui === 'full') {
     chg.onclick = toggleChanges; view.append(verFly);
+    verFly.addEventListener('wheel', (e) => {             // a plain mouse wheel scrolls the strip sideways
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && verFly.scrollWidth > verFly.clientWidth) { verFly.scrollLeft += e.deltaY; e.preventDefault(); }
+    }, { passive: false });
     document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target)) toggleVersions(false); }, true);
     B.showAll.onclick = showAll;
     B.expand.onclick = () => { const open = !nodes.slice(1).every((n) => n.open); for (const n of nodes) if (n !== rootNode) setOpen(n, open); B.expand.textContent = open ? 'Collapse' : 'Expand'; };
