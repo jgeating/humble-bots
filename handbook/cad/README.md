@@ -2,7 +2,7 @@
 owner: cad-architect
 status: working
 last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-27 to 2026-12-16, tools/cad/, skills/screw-modeling/, agents/subagents/cad-*.md]
+sources: [owner feedback 2026-11-27 to 2026-12-16, tools/cad/, skills/screw-modeling/, cad/agents/cad-*.md]
 ---
 
 # CAD
@@ -36,5 +36,5 @@ To be folded in here during the harvest:
 - [`tools/cad/workflows/top_down_modeling.md`](../../tools/cad/workflows/top_down_modeling.md)
 - [`tools/cad/readiness_assessments/dfm_cnc.md`](../../tools/cad/readiness_assessments/dfm_cnc.md)
 - [`skills/screw-modeling/SKILL.md`](../../skills/screw-modeling/SKILL.md)
-- [`agents/subagents/cad-dfm-review.md`](../../cad/agents/cad-dfm-review.md)
-- [`agents/subagents/cad-clearance-critic.md`](../../cad/agents/cad-clearance-critic.md)
+- [`cad/agents/cad-dfm-review.md`](../../cad/agents/cad-dfm-review.md)
+- [`cad/agents/cad-clearance-critic.md`](../../cad/agents/cad-clearance-critic.md)
