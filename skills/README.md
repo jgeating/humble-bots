@@ -16,6 +16,11 @@ The one home for shared agent skills: each folder is a `SKILL.md` plus any scrip
 | [`onshape-design-readiness`](onshape-design-readiness/SKILL.md) | cad | DFM/DFA and release-gate audits |
 | [`onshape-settings-distribution`](onshape-settings-distribution/SKILL.md) | cad | Company settings, templates, materials |
 | [`onshape-industry-pulse`](onshape-industry-pulse/SKILL.md) | cad | Onshape releases and ecosystem news |
+| [`grill-me`](grill-me/SKILL.md), [`grilling`](grilling/SKILL.md), [`grill-with-docs`](grill-with-docs/SKILL.md) | process | Stress-test a plan by relentless questions ([third party](THIRD_PARTY.md)) |
+| [`grill-me-dev`](grill-me-dev/SKILL.md) | process | Engineering grill that records decisions as ADRs (adapted, [third party](THIRD_PARTY.md)) |
+| [`domain-modeling`](domain-modeling/SKILL.md) | process | Glossaries and ADRs for a project ([third party](THIRD_PARTY.md)) |
+| [`codebase-design`](codebase-design/SKILL.md), [`improve-codebase-architecture`](improve-codebase-architecture/SKILL.md) | process | Deep modules, seams, testable code ([third party](THIRD_PARTY.md)) |
+| [`writing-for-agents`](writing-for-agents/SKILL.md) | agents | Writing skills and agent rules files ([third party](THIRD_PARTY.md)) |
 | [`library-start`](../libraries/skills/library-start/SKILL.md) | libraries | Starting a parts-library session (lives with the libraries) |
 
 A skill says *how to run* a method; the method itself, its lessons and gotchas live in [`../handbook/`](../handbook/README.md). Every skill links the handbook pages it relies on.
