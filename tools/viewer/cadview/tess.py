@@ -265,7 +265,7 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
             mi = add_mesh(Mesh(np.asarray(obj[0], np.float32), np.asarray(obj[1], np.int64)))
             parts.append(Part(name=spec.get("name") or f"mesh {k + 1}", mesh=mi, color=spec.get("color") or PALETTE[k % len(PALETTE)],
                               alpha=spec.get("alpha", 1.0), group=spec.get("group", ""), explode=spec.get("explode"), mat=spec.get("mat", ""),
-                              hidden=spec.get("hidden", False)))
+                              hidden=spec.get("hidden", False), body=spec.get("body", "")))
             return
         for shape, label, group, color in _leaves(obj, spec.get("group", ""), None):
             if not isinstance(shape, Shape) or shape.wrapped is None or shape.wrapped.IsNull():
@@ -286,7 +286,8 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
                 matrix = None
             h = hashlib.sha1((key + json.dumps(matrix and [round(v, 4) for v in matrix]) + col + str(alpha)).encode()).hexdigest()[:10]
             parts.append(Part(name=name, mesh=mi, color=col, alpha=alpha, group=group, matrix=matrix, explode=spec.get("explode"),
-                              mat=spec.get("mat", ""), hash=h, hidden=spec.get("hidden", False)))
+                              mat=spec.get("mat", ""), hash=h, hidden=spec.get("hidden", False),
+                              body=getattr(shape, "body", "") or spec.get("body", "")))     # a leaf's own .body wins over the item's
 
     for it in items:
         if isinstance(it, dict):

@@ -34,6 +34,8 @@ const ICON = {
   help: '<svg viewBox="0 0 16 16" aria-hidden="true"><text x="8" y="12.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" font-family="system-ui">?</text></svg>',
   tip: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v7H7l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
 };
+ICON.sun = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.4"/></svg>';
+ICON.moon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>';
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
 // Shortcuts: Onshape's where it has one (views, F, N, Z, Space), else the viewer's own. Shown by ? and the help button.
@@ -88,10 +90,9 @@ export function mountApp(host, o = {}) {
   if (ui === 'full') {
     h1 = el('h1', { text: title || ' ' });
     tabs = el('div', { class: 'cv-tabs', role: 'group', 'aria-label': 'Model', hidden: true });
-    ver = el('select', { 'aria-label': 'Version', 'data-tip': 'Pick a version: the view, the section and the hidden parts stay as they are' });
-    verPrev = btn('‹', 'Older version', { label: 'Older version', 'data-key': 'PageUp', onclick: () => stepVersion(-1) });
-    verNext = btn('›', 'Newer version', { label: 'Newer version', 'data-key': 'PageDown', onclick: () => stepVersion(1) });
-    verBox = el('div', { class: 'cv-ver', role: 'group', 'aria-label': 'Versions', hidden: true }, verPrev, ver, verNext);
+    // Versions: a small button; it slides out a strip of thumbnails (small pictures, no models loaded until one is picked)
+    ver = btn('v1 ▾', 'Versions: pick one to load it; the view, the section and the hidden parts stay', { class: 'cv-verbtn', 'data-key': 'PageUp / PageDown', 'aria-expanded': 'false', onclick: () => toggleVersions() });
+    verBox = el('div', { class: 'cv-ver', role: 'group', 'aria-label': 'Versions', hidden: true }, ver);
     chg = btn('Changes', 'Colour what changed since the version before: new or altered parts green, what they replaced red', { 'data-key': 'C', 'aria-pressed': 'false', hidden: true });
     B.parts = btn('☰', 'Parts list', { class: 'cv-partsbtn', label: 'Parts list', 'aria-pressed': 'false' });
     stamp = el('div', { class: 'cv-stamp' });
@@ -99,7 +100,13 @@ export function mountApp(host, o = {}) {
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
-    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, el('b', { text: 'Parts' }), B.expand, B.showAll), search, tree);
+    // two ways to group the parts: by type (the file's g paths) or by kinematic body (shown only when the file has bodies)
+    B.treeType = btn('Type', 'Group the parts by type: actuators, tubes, structure, fasteners', { 'aria-pressed': 'true', onclick: () => setTreeMode('type') });
+    B.treeKin = btn('Kinematics', 'Group the parts by the rigid body they move with: base, shoulder, upper arm…', { 'aria-pressed': 'false', onclick: () => setTreeMode('kin') });
+    const modeBox = el('div', { class: 'cv-seg cv-treemode', role: 'group', 'aria-label': 'Group parts by', hidden: true }, B.treeType, B.treeKin);
+    B.treeTitle = el('b', { text: 'Parts' });
+    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.expand, B.showAll), search, tree);
+    B.modeBox = modeBox;
     host.append(header, el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
   if (interactive) view.append(bar, corner);
@@ -149,6 +156,7 @@ export function mountApp(host, o = {}) {
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
+  let posePop = null, treeMode = 'type';
   let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView;
   if (ui === 'full') {
     bar.append(mView = menu('View', 'Standard views, fit, projection', 'Shift+V', (p) => {
@@ -175,7 +183,13 @@ export function mountApp(host, o = {}) {
     }));
     B.measure = btn('Measure', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { 'data-key': '[', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
     B.shot = btn('Snapshot', 'A picture of this view to sketch on: light shading, inked outlines, to scale in parallel views', { 'data-key': 'R', 'aria-pressed': 'false', onclick: () => toggleShot() });
-    bar.append(B.measure, B.shot);
+    // Pose: a slider per joint (files with kinematic bodies only)
+    B.pose = el('div', { class: 'cv-menu', hidden: true });
+    const poseBtn = btn('Pose ▾', 'Move the joints: a slider each, Home puts them back', { class: 'cv-mb', 'aria-haspopup': 'true', 'aria-pressed': 'false' });
+    posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
+    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; } };
+    B.pose.append(poseBtn, posePop);
+    bar.append(B.measure, B.shot, B.pose);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
@@ -185,7 +199,12 @@ export function mountApp(host, o = {}) {
   if (interactive) {
     B.tips = ibtn('tip', 'Hover tips on / off', { 'aria-pressed': String(tipsOn), onclick: () => { tipsOn = !tipsOn; press(B.tips, tipsOn); try { localStorage.setItem('cadview.tips', tipsOn ? '1' : '0'); } catch (e) { /* private mode */ } hideTip(); } });
     B.keys = ibtn('help', 'Mouse and keyboard shortcuts', { 'data-key': '?', 'aria-pressed': 'false', onclick: () => toggleKeys() });
-    corner.append(B.tips, B.keys);
+    // light / dark: the viewer's own switch over the page's or the system's choice, remembered in this browser
+    const darkNow = () => getComputedStyle(host).colorScheme === 'dark';
+    const setTheme = (t) => { host.classList.toggle('cv-dark', t === 'dark'); host.classList.toggle('cv-light', t === 'light'); B.theme.innerHTML = ICON[darkNow() ? 'sun' : 'moon']; v.theme(); };
+    B.theme = ibtn('moon', 'Light / dark', { onclick: () => { const t = darkNow() ? 'light' : 'dark'; try { localStorage.setItem('cadview.theme', t); } catch (e) { /* private mode */ } setTheme(t); } });
+    corner.append(B.theme, B.tips, B.keys);
+    try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
   document.addEventListener('pointerdown', (e) => { if (openMenu && !openMenu.pop.parentNode.contains(e.target)) closeMenus(); if (ctx && !ctx.contains(e.target)) closeCtx(); }, true);
 
@@ -371,7 +390,29 @@ export function mountApp(host, o = {}) {
   // ---- parts tree: every level of the assembly, drawn when opened (fast for thousands of parts), an eye to show or
   // hide a part or a whole subassembly, a click to select. Repeated names get <1>, <2>..., as in Onshape.
   let nodes = [], rootNode = null;
+  // the levels a part sits under: its type path, or its body's chain from the ground (parts on no body: the first body)
+  function pathOf(it) {
+    if (treeMode !== 'kin' || !v.bodies.length) return (it.p.g || '').split('/').filter(Boolean);
+    const out = []; for (let b = v.items[it.k].body || v.bodies[0]; b; b = b.parent) out.unshift(b.n);
+    return out;
+  }
+  function drawPose() {
+    if (!posePop) return; posePop.textContent = '';
+    const head = el('div', { class: 'cv-mh' }, el('b', { text: 'Pose' }), btn('Home', 'Every joint back to the pose in the file', { onclick: () => { v.resetPose(); drawPose(); } }));
+    posePop.append(head);
+    for (const j of v.joints) {
+      const unit = j.type === 'slide' ? U() : '°', step = j.type === 'slide' ? 0.5 : 1;
+      const out = el('input', { type: 'number', step, value: +j.q.toFixed(1), 'aria-label': j.n + ' ' + unit, class: 'cv-num' });
+      const r = el('input', { type: 'range', min: j.lo, max: j.hi, step, value: j.q, 'aria-label': j.n });
+      r.oninput = () => { v.setJoint(j.body, +r.value); out.value = +(+r.value).toFixed(1); };
+      out.onchange = () => { v.setJoint(j.body, +out.value); r.value = out.value; };
+      posePop.append(el('label', { class: 'cv-sl cv-joint', 'data-tip': `${j.body}: ${j.lo} to ${j.hi}${unit}` }, el('span', { text: j.n }), r, out, el('span', { class: 'cv-u', text: unit })));
+    }
+  }
+  function setTreeMode(mode) { treeMode = mode; press(B.treeType, mode === 'type'); press(B.treeKin, mode === 'kin'); if (v.model) buildTree(v.model); }
   function buildTree(m) {
+    if (B.modeBox) { const kin = !!v.bodies.length; B.modeBox.hidden = !kin; B.treeTitle.hidden = kin; if (!kin && treeMode === 'kin') { treeMode = 'type'; press(B.treeType, true); press(B.treeKin, false); } }
+    if (B.pose) B.pose.hidden = !v.joints.length;
     for (const it of v.items) { it.row = null; it.visBtn = null; }
     const count = {}, seen = {};
     for (const it of v.items) count[it.p.g + '/' + it.p.n] = (count[it.p.g + '/' + it.p.n] || 0) + 1;
@@ -380,7 +421,7 @@ export function mountApp(host, o = {}) {
     rootNode = { name: m.title || 'Model', kids: new Map(), leaves: [], open: true, depth: 0 }; nodes = [rootNode];
     for (const it of v.items) {
       let n = rootNode;
-      for (const s of (it.p.g || '').split('/').filter(Boolean)) { if (!n.kids.has(s)) { const k = { name: s, kids: new Map(), leaves: [], open: false, up: n, depth: n.depth + 1 }; n.kids.set(s, k); nodes.push(k); } n = n.kids.get(s); }
+      for (const s of pathOf(it)) { if (!n.kids.has(s)) { const k = { name: s, kids: new Map(), leaves: [], open: false, up: n, depth: n.depth + 1 }; n.kids.set(s, k); nodes.push(k); } n = n.kids.get(s); }
       n.leaves.push(it); it.node = n;
     }
     const all = (n) => (n.all = n.leaves.concat(...[...n.kids.values()].map(all)));
@@ -546,11 +587,29 @@ export function mountApp(host, o = {}) {
     } catch (x) { if (seq === loadSeq) fail('This model could not be loaded: ' + x.message); }
   }
   function drawVersions(vs, cur) {
-    ver.textContent = '';
-    vs.forEach((x, i) => ver.append(el('option', { value: x.v, text: `v${x.v}` + (x.name ? ' · ' + x.name : '') + (x.v === vs[vs.length - 1].v && vs.length > 1 ? ' (newest)' : '') })));
-    ver.value = cur; const i = vs.findIndex((x) => x.v === cur); verPrev.disabled = i <= 0; verNext.disabled = i >= vs.length - 1;
-    const sel = vs[i]; ver.dataset.tip = (sel?.note ? sel.note + ' · ' : '') + (sel?.time ? sel.time + ' · ' : '') + 'pick a version: the view, the section and the hidden parts stay';
+    const sel = vs.find((x) => x.v === cur), newest = vs.length > 1 && cur === vs[vs.length - 1].v;
+    ver.textContent = `v${cur}${sel?.name ? ' · ' + sel.name : ''}${newest ? ' (newest)' : ''} ▾`;
+    ver.dataset.tip = (sel?.note ? sel.note + ' · ' : '') + (sel?.time ? sel.time + ' · ' : '') + 'all versions, as pictures; pick one to load it';
     verBox.hidden = vs.length < 2; chg.hidden = vs.length < 2; if (cChg) cChg.hidden = vs.length < 2;
+    if (!verFly.hidden) fillVersions();
+  }
+  // the strip: newest first, a card per version (thumbnail, name, note), drawn when opened so no picture loads before
+  const verFly = el('div', { class: 'cv-verfly', hidden: true, role: 'listbox', 'aria-label': 'Versions' });
+  async function fillVersions() {
+    if (!entry?.versions) return;
+    if (entry.id === 'live' && liveUrl) { try { const r = await fetch(resolve('versions', resolve(liveUrl)), { cache: 'no-store' }); if (r.ok) entry.versions = await r.json(); } catch (x) { /* keep the list we have */ } }
+    verFly.textContent = '';
+    for (const x of [...entry.versions].reverse()) {
+      const card = el('button', { type: 'button', class: 'cv-vcard', role: 'option', 'aria-selected': String(x.v === doc?.v), 'data-tip': [x.note, x.time].filter(Boolean).join(' · '),
+        onclick: () => { toggleVersions(false); if (x.v !== doc?.v) show(entry.id, x.v); } },
+        x.thumb ? el('img', { src: resolve(x.thumb, index.base), alt: '', loading: 'lazy', decoding: 'async' }) : el('i', { class: 'cv-vnone', text: 'v' + x.v }),
+        el('b', { text: `v${x.v}` }), el('span', { text: x.name || '' }));
+      verFly.append(card);
+    }
+  }
+  function toggleVersions(on = verFly.hidden) {
+    verFly.hidden = !on; ver?.setAttribute('aria-expanded', String(on)); press(ver, on);
+    if (on) { fillVersions(); verFly.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
   }
   const stepVersion = (k) => { if (!entry?.versions) return; const vs = entry.versions, i = vs.findIndex((e) => e.v === doc.v) + k; if (i >= 0 && i < vs.length) show(entry.id, vs[i].v); };
   async function markChanges() {
@@ -563,7 +622,9 @@ export function mountApp(host, o = {}) {
   const toggleChanges = () => { if (!chg || chg.hidden) return; changes = !changes; press(chg, changes); markChanges(); reflect(); };
 
   // Live: a cadview server pushes each new version of the model; the view and the selection are kept.
+  let liveUrl = null;
   function live(url) {
+    liveUrl = url;
     const es = new EventSource(url); let n = 0;
     es.addEventListener('model', async (e) => {
       const info = JSON.parse(e.data); n++;
@@ -589,7 +650,8 @@ export function mountApp(host, o = {}) {
 
   // ---- wiring
   if (ui === 'full') {
-    ver.onchange = () => { if (entry) show(entry.id, +ver.value); ver.blur(); }; chg.onclick = toggleChanges;
+    chg.onclick = toggleChanges; view.append(verFly);
+    document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target)) toggleVersions(false); }, true);
     B.showAll.onclick = showAll;
     B.expand.onclick = () => { const open = !nodes.slice(1).every((n) => n.open); for (const n of nodes) if (n !== rootNode) setOpen(n, open); B.expand.textContent = open ? 'Collapse' : 'Expand'; };
     search.oninput = () => filterTree(search.value);
@@ -627,7 +689,7 @@ export function mountApp(host, o = {}) {
       y: hideSelected, s: () => shortcutMenu(), '[': () => ui === 'full' && toggleMeasure(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
       o: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), c: () => toggleChanges(), r: () => toggleShot(),
       Enter: () => { if (!shotPanel.hidden) sendToPad(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
-      Escape: () => { if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
+      Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
       ',': () => v.roll(15 * Math.PI / 180), '.': () => v.roll(-15 * Math.PI / 180), '+': () => v.zoom(0.85), '=': () => v.zoom(0.85), '-': () => v.zoom(1 / 0.85),
       '?': () => toggleKeys(),
     }[k];

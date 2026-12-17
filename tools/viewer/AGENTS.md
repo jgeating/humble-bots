@@ -13,7 +13,8 @@ Every change has to keep all of them working. Check each one that your change ca
 | Public widgets on humblehustle.dev | `<cad-view>` (`ui="min"`), `index.html?src=…` | small bundle, no outside hosts, light/dark from the page, phone width, wheel left to the article, big files behind a click |
 | Pictures to sketch on | Snapshot panel, `python -m cadview snap`, `cadview.snap.ortho()` | exact pixels per mm, ink from the image (not from edge lines), nothing from the UI in the picture |
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
-| Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection |
+| Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection; thumbnails, not models, until one is picked |
+| Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output |
 | Sending a view to the sketchpad (owner sketches over it) | Snapshot panel (R), Enter | exact scale and axes in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
@@ -42,7 +43,11 @@ mate connectors, sketch tools) the viewer lacks.
 | toolbar, menus, tips, shortcuts list, measure panel, right-click menu, tree, gate for big files, keys | `src/ui.js` (the list at its top) |
 | pictures | `src/snapshot.js`; headless jobs `render.html` + `cadview/snap.py` |
 | versions: folder, names, `/versions` | `cadview/server.py` `Hub.push`, `Hub.load_dir` (tests `tests/test_server.py`) |
-| version list and stepping (index files and live servers alike) | `src/ui.js` `show`, `drawVersions`, `stepVersion`, `live` |
+| version list and stepping (index files and live servers alike) | `src/ui.js` `show`, `drawVersions`, `fillVersions`, `toggleVersions`, `stepVersion`, `live` |
+| version thumbnails | `cadview/thumbs.py` (`make`, `for_index`); server `Hub.thumbs_soon`, `/thumbs/N.png` |
+| kinematic bodies, joints, posing | `src/viewer.js` `poseBodies`, `setJoint`, `joints`; parts placed by `holder.matrix` in `apply` (pose × explode); the section outline is cut in each part's own frame (`outline`) |
+| Type / Kinematics tree, Pose menu | `src/ui.js` `pathOf`, `setTreeMode`, `drawPose` |
+| light / dark switch | `src/ui.js` (`B.theme`, `cadview.theme` in localStorage); `src/style.css` `.cv-light` / `.cv-dark` |
 | Send to sketchpad | `src/ui.js` `sendToPad`; the camera frame from `src/snapshot.js` (`shot.frame`) |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
 

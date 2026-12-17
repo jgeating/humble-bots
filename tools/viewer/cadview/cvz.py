@@ -37,6 +37,7 @@ class Part:
     mat: str = ""                      # steel, aluminium, brass, copper, plastic, rubber, pcb, glass (photo mode)
     hash: str = ""                     # fingerprint of the geometry: unchanged parts compare equal between versions
     hidden: bool = False
+    body: str = ""                     # kinematic body it rides on ("upper arm"); FORMAT.md, Kinematics
     extra: dict = field(default_factory=dict)
 
 
@@ -45,7 +46,8 @@ def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
 
 
 def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = "mm", views: list | None = None,
-           meta: dict | None = None, note: str = "", time: str = "", version: int | None = None, level: int = 1) -> bytes:
+           meta: dict | None = None, note: str = "", time: str = "", version: int | None = None, level: int = 1,
+           bodies: list | None = None) -> bytes:
     """level: gzip level. 1 (default) is within about 1 % of 9 in size on meshes and several times faster;
     0 writes the file uncompressed (the viewer reads both), for local renders where size does not matter."""
     blob, hm = bytearray(), []
@@ -90,11 +92,13 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
         if p.mat: r["mat"] = p.mat
         if p.hash: r["h"] = p.hash
         if p.hidden: r["o"] = 0
+        if p.body: r["k"] = p.body
         r.update(p.extra)
         hp.append(r)
 
     head = {"format": "cvz", "version": 1, "title": title, "units": units, "meshes": hm, "parts": hp}
     if views: head["views"] = views
+    if bodies: head["bodies"] = bodies
     if meta: head["meta"] = meta
     if note: head["note"] = note
     if time: head["time"] = time

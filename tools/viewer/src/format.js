@@ -89,11 +89,11 @@ function legacy(j) {
 function model(h, meshes) {
   return {
     title: h.title || '', units: h.units || 'mm', note: h.note || '', time: h.time || '', v: h.v,
-    views: h.views || [], meta: h.meta || {}, out: h.out,
+    views: h.views || [], meta: h.meta || {}, out: h.out, bodies: h.bodies || [],
     meshes,
     parts: h.parts.map((p, k) => ({
       n: p.n || `part ${k + 1}`, g: p.g || '', c: p.c || '#a8adb3', a: p.a ?? 1, m: p.m ?? k,
-      x: p.x || null, e: p.e || null, h: p.h || '', mat: p.mat || '', o: p.o, t: p.t,
+      x: p.x || null, e: p.e || null, h: p.h || '', mat: p.mat || '', o: p.o, t: p.t, k: p.k || '',
     })),
   };
 }

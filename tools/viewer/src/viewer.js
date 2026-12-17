@@ -160,7 +160,7 @@ export function createViewer(host, opts = {}) {
   // what the pointer is over and what is selected, drawn over the part (Onshape's pre-highlight and selection colours)
   const markRoot = new THREE.Group(); scene.add(markRoot);
   const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45);
+  const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45), selPart = markMat(0xffc46b, 0.32);   // selPart: the rest of a part whose face, edge or corner is picked
   const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
   const S = {           // everything a view link or a reset needs
@@ -169,6 +169,7 @@ export function createViewer(host, opts = {}) {
   };
   const cam = { target: new V3(), dist: 100, q: new THREE.Quaternion(), R: 50, C: new V3() };     // C, R: the model's middle and radius
   const box = new THREE.Box3(), asmCenter = new V3();
+  let bodies = [];
   let model = null, items = [], picked = null, dirty = true, cutRange = [-1, 1], disposed = false;
   const listeners = {};
   const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
@@ -219,7 +220,7 @@ export function createViewer(host, opts = {}) {
   // a drag turns it about the screen's own axes; a drag in the rim band (or Alt-drag) spins it about the page axis.
   function place() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, asp = w / h;
-    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode);     // exploded parts reach further
+    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode) * (posed() ? 2 : 1);     // exploded or posed parts reach further
     camera = S.ortho ? ocam : pcam;
     // The target need not be the model's middle (turning and zooming about a point move it), so the clip planes are
     // set from the model's middle and radius at its own depth: zc.
@@ -324,6 +325,13 @@ export function createViewer(host, opts = {}) {
     for (const g of [root, capRoot, ghostRoot]) while (g.children.length) g.remove(g.children[0]);
     const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; picked = null; sel = []; hov = null; drawMarks();
     const G = geometries(m), mats = {};
+    // kinematic bodies (FORMAT.md, Kinematics): parents before children; each turns about its joint from its pose in the file
+    bodies = []; const byName = new Map();
+    for (const b of m.bodies || []) {
+      const j = b.joint || null, B = { n: b.n, parent: byName.get(b.parent) || null, joint: j, q: j ? j.home ?? 0 : 0, M: new THREE.Matrix4(), kids: [] };
+      if (j) { B.o = new V3(...j.o); B.d = new V3(...j.d).normalize(); }
+      bodies.push(B); byName.set(b.n, B); B.parent?.kids.push(B);
+    }
     m.parts.forEach((p, k) => {
       const key = p.c + '|' + p.a, sm = mats[key] || (mats[key] = std({ color: p.c, transparent: p.a < 1, opacity: p.a, depthWrite: p.a >= 1 }));
       const holder = new THREE.Group(), inner = new THREE.Group(), g = G[p.m];
@@ -353,6 +361,8 @@ export function createViewer(host, opts = {}) {
         center: lo.clone().add(hi).multiplyScalar(0.5), lo, hi, off: new V3(),
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
+    for (const it of items) { it.body = byName.get(it.p.k) || null; it.holder.matrixAutoUpdate = false; }
+    poseBodies();
     root.updateMatrixWorld(true);
     const all = new THREE.Box3(); for (const it of items) { all.expandByPoint(it.lo); all.expandByPoint(it.hi); }
     if (all.isEmpty()) all.set(new V3(-1, -1, -1), new V3(1, 1, 1));
@@ -366,6 +376,25 @@ export function createViewer(host, opts = {}) {
     emit('load', m);
   }
 
+  // Pose: each body's placement is its parent's times a turn (or slide) about its joint, from the pose in the file.
+  const tM = new THREE.Matrix4(), rM = new THREE.Matrix4();
+  function poseBodies() {
+    for (const b of bodies) {
+      b.M.copy(b.parent ? b.parent.M : tM.identity());
+      if (!b.joint) continue;
+      const dq = b.q - (b.joint.home ?? 0);
+      if (b.joint.type === 'slide') b.M.multiply(rM.makeTranslation(b.d.x * dq, b.d.y * dq, b.d.z * dq));
+      else b.M.multiply(rM.makeTranslation(b.o.x, b.o.y, b.o.z)).multiply(tM.makeRotationAxis(b.d, dq * Math.PI / 180)).multiply(rM.makeTranslation(-b.o.x, -b.o.y, -b.o.z));
+    }
+  }
+  const posed = () => bodies.some((b) => b.joint && b.q !== (b.joint.home ?? 0));
+  function setJoint(name, q) {
+    const b = typeof name === 'number' ? bodies.filter((x) => x.joint)[name] : bodies.find((x) => x.n === name || x.joint?.n === name);
+    if (!b?.joint) return false;
+    const j = b.joint; b.q = Math.min(j.hi ?? Infinity, Math.max(j.lo ?? -Infinity, +q || 0));
+    poseBodies(); apply(); place(); emit('pose', b); return true;
+  }
+
   // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
   // and clicks go through it to what is behind, as in Onshape.
   function seeMat(it) {
@@ -376,7 +405,8 @@ export function createViewer(host, opts = {}) {
   function apply() {
     const cutting = S.axis !== 'off';
     for (const it of items) {
-      explodeOffset(it, S.explode, it.off); it.holder.position.copy(it.off); it.holder.visible = it.on;
+      explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
+      it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = it.on;
       it.mesh.material = it.see ? seeMat(it) : it.mat;
       it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
       it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on && !it.see;
@@ -398,15 +428,20 @@ export function createViewer(host, opts = {}) {
     changed();
   }
   let cutTimer = 0, cutSegs = new Float32Array(0);
+  const IDENT = new THREE.Matrix4(), q5 = new V3();
 
   // The true outline of the cut: every triangle the plane crosses gives one segment.
   function outline(v) {
     const n = S.normal, nx = n.x, ny = n.y, nz = n.z; let out = new Float32Array(1 << 16), k = 0;
     const put = (P, i, j, di, dj, o) => { const t = di / (di - dj);
       out[k++] = P[i] + (P[j] - P[i]) * t + o.x; out[k++] = P[i + 1] + (P[j + 1] - P[i + 1]) * t + o.y; out[k++] = P[i + 2] + (P[j + 2] - P[i + 2]) * t + o.z; };
+    const Mi = new THREE.Matrix4(), nl = new V3();
     for (const it of items) {
       if (!it.on) continue;
-      const P = it.world, I = it.idx, o = it.off, c = v - (o.x * nx + o.y * ny + o.z * nz);
+      // the plane in the part's own frame (pose and explode undone), the points found carried back by the same matrix
+      const H = it.holder.matrix; Mi.copy(H).invert(); nl.copy(n).transformDirection(Mi);
+      const nx = nl.x, ny = nl.y, nz = nl.z, t = new V3().setFromMatrixPosition(H), from = k;
+      const P = it.world, I = it.idx, o = { x: 0, y: 0, z: 0 }, c = v - n.dot(t) ;
       for (let t = 0; t < I.length; t += 3) {
         const i = I[t] * 3, j = I[t + 1] * 3, q = I[t + 2] * 3;
         const d0 = P[i] * nx + P[i + 1] * ny + P[i + 2] * nz - c, d1 = P[j] * nx + P[j + 1] * ny + P[j + 2] * nz - c, d2 = P[q] * nx + P[q + 1] * ny + P[q + 2] * nz - c;
@@ -414,6 +449,7 @@ export function createViewer(host, opts = {}) {
         if (k + 9 > out.length) { const g = new Float32Array(out.length * 2); g.set(out); out = g; }
         if (s0 !== s1) put(P, i, j, d0, d1, o); if (s1 !== s2) put(P, j, q, d1, d2, o); if (s2 !== s0) put(P, q, i, d2, d0, o);
       }
+      if (!H.equals(IDENT)) for (let i = from; i < k; i += 3) { q5.set(out[i], out[i + 1], out[i + 2]).applyMatrix4(H); out[i] = q5.x; out[i + 1] = q5.y; out[i + 2] = q5.z; }
     }
     cutLines.geometry.dispose(); cutLines.geometry = lines(out.slice(0, k)); cutLines.visible = S.axis !== 'off' && k > 0; cutSegs = out.subarray(0, k); dirty = true;
   }
@@ -550,6 +586,10 @@ export function createViewer(host, opts = {}) {
   function drawMarks() {
     for (const o of marks) { o.parent?.remove(o); if (o.userData.own) { const g = o.geometry; if (g.index) { g.deleteAttribute('position'); g.deleteAttribute('normal'); } g.dispose(); } }   // shared points stay
     marks.length = 0;
+    // a picked face, edge or corner lights its whole part faintly, and the face itself strongly: the part is what is
+    // selected, the face is what measuring uses
+    const whole = new Set(sel.filter((r) => r.kind !== 'part').map((r) => r.k)); for (const r of sel) if (r.kind === 'part') whole.delete(r.k);
+    for (const k of whole) { const it = items[k]; if (it?.on) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
     for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
       const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
     }
@@ -699,7 +739,8 @@ export function createViewer(host, opts = {}) {
   function getState() {
     return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
       x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
-      hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k) };
+      hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k),
+      pose: posed() ? Object.fromEntries(bodies.filter((b) => b.joint).map((b) => [b.n, r4(b.q)])) : undefined };
   }
   function setState(s) {
     if (!s) return;
@@ -707,6 +748,7 @@ export function createViewer(host, opts = {}) {
     if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.te !== undefined) S.tangent = !!s.te; if (s.x !== undefined) S.explode = s.x;
     if (s.hide) { const h = new Set(s.hide); for (const it of items) it.on = !h.has(it.k); }
     if (s.see) { const h = new Set(s.see); for (const it of items) it.see = h.has(it.k); }
+    for (const b of bodies) if (b.joint) b.q = s.pose?.[b.n] ?? b.joint.home ?? 0; poseBodies();
     if (s.s) { S.normal.fromArray(s.s.n); S.axis = 'n'; S.at = s.s.at; S.flip = !!s.s.f; S.preset = s.s.p ?? -1; } else if (s.s === null) S.axis = 'off';
     if (s.ph !== undefined && !!s.ph !== S.photo) setPhoto(!!s.ph);
     apply(); place();
@@ -730,6 +772,9 @@ export function createViewer(host, opts = {}) {
     clearSeeThrough() { for (const it of items) it.see = false; apply(); },
     get zoomBoxArmed() { return boxArmed; }, emit,
     get hovered() { return hov; },
+    get bodies() { return bodies; },
+    get joints() { return bodies.filter((b) => b.joint).map((b) => ({ n: b.joint.n || b.n, body: b.n, q: b.q, lo: b.joint.lo ?? -180, hi: b.joint.hi ?? 180, home: b.joint.home ?? 0, type: b.joint.type || 'turn' })); },
+    setJoint, resetPose() { for (const b of bodies) if (b.joint) b.q = b.joint.home ?? 0; poseBodies(); apply(); place(); emit('pose', null); },
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },
     refresh: apply,

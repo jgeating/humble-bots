@@ -21,6 +21,8 @@ Header:
   "parts":  [{ "n": "Screw M3 #1", "g": "Joint/Screws", "c": "#6f747a", "a": 1, "m": 4,
                "x": [16 numbers, row-major], "e": [dx, dy, dz], "mat": "steel", "h": "3f2a9c01de", "o": 0, "t": 1 }],
   "views":  [{ "n": "Through the axis", "normal": [0, 1, 0], "at": 0, "flip": false }],
+  "bodies": [{ "n": "base" },
+             { "n": "shoulder", "parent": "base", "joint": { "n": "J1 yaw", "o": [0, 0, 80], "d": [0, 0, 1], "lo": -170, "hi": 170, "home": 0 } }],
   "meta":   {}
 }
 ```
@@ -56,6 +58,15 @@ not inked in snapshots), `m` mesh index, `x` placement of the mesh (none: as sto
 explode (none: away from the middle of the model), `mat` material for photo mode, `h` a fingerprint of the
 geometry (equal fingerprints compare as unchanged between versions), `o: 0` hidden at first, `t: 1` cut face drawn
 over the others' (a tapped part's thread over a plain screw).
+
+**Kinematics** (optional). `bodies` lists the rigid bodies, each a parent before its children: `n` its name, `parent`
+the body it hangs from (none: the ground), `joint` how it moves against the parent: `n` a label, `o` a point on the
+axis and `d` its direction in model coordinates at the pose the file was written in, `lo` / `hi` limits in degrees,
+`home` the angle of that pose (default 0); `type: "slide"` for a prismatic joint (then `lo` / `hi` / `home` in
+model units). A part's `k` names the body it rides on; parts without `k` stay with the ground. An actuator is two
+parts, its housing on one body and its output on the next, sharing its `g` group, so posing turns the output with
+the link it drives. The parts tree shows `g` paths in its Type view and bodies (parent → child) in its Kinematics
+view.
 
 Views are section presets. `normal` and `at` place the plane; the part on the side the normal points to stays and
 is seen from the other side; `flip` keeps the other side.

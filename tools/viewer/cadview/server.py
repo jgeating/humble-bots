@@ -4,7 +4,8 @@ the model (keeping their view) each time a new one arrives.
     GET  /                the viewer, live
     POST /push?name=&note= a .cvz body: the next version
     GET  /models/N.cvz    version N (the last KEEP pushes are kept in memory; versions from a folder are all kept)
-    GET  /versions        the versions as a list, oldest first: v, name, note, time, file
+    GET  /versions        the versions as a list, oldest first: v, name, note, time, file, thumb (when drawn)
+    GET  /thumbs/N.png    version N's isometric thumbnail (folder versions; drawn in the background, thumbs.py)
     GET  /events          server-sent events: "model" for each version, "log" for script output and errors
 
 A versions folder (serve/watch/open --versions DIR) survives restarts: DIR/index.json is a list, oldest first, of
@@ -66,8 +67,25 @@ class Hub:
         return {k: rec[k] for k in ("v", "name", "note", "time", "file")} | {"versions": len(self.versions)}
 
     def listing(self) -> list[dict]:
+        from .thumbs import thumb_path
         with self.lock:
-            return [{k: r[k] for k in ("v", "name", "note", "time", "file")} for r in self.versions]
+            out = [{k: r[k] for k in ("v", "name", "note", "time", "file")} for r in self.versions]
+            for o, r in zip(out, self.versions):
+                if r["path"] is not None and thumb_path(r["path"]).exists():
+                    o["thumb"] = f"/thumbs/{r['v']}.png"
+            return out
+
+    def thumbs_soon(self):
+        """Draw missing thumbnails of the folder's versions in the background (needs Playwright; skipped without)."""
+        def run():
+            try:
+                from .thumbs import make
+                with self.lock:
+                    paths = [r["path"] for r in self.versions if r["path"] is not None]
+                make(paths, log=lambda m: self.log(m))
+            except Exception as e:                     # no Playwright or no Chrome: the list shows names only
+                self.log(f"thumbnails skipped: {e}")
+        threading.Thread(target=run, daemon=True).start()
 
     def load_dir(self, d: Path, announce: bool = True) -> int:
         """Read a versions folder (see the module notes); returns how many versions are new or changed."""
@@ -113,7 +131,8 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
         versions = versions.resolve()
         versions.mkdir(parents=True, exist_ok=True)
         print(f"cadview: {hub.load_dir(versions, announce=False)} version(s) from {versions}")
-        threading.Thread(target=watch_files, args=([versions / "index.json"], lambda: hub.load_dir(versions)),
+        hub.thumbs_soon()
+        threading.Thread(target=watch_files, args=([versions / "index.json"], lambda: hub.load_dir(versions) and hub.thumbs_soon()),
                          kwargs={"also": versions}, daemon=True).start()
 
     class H(BaseHTTPRequestHandler):
@@ -147,6 +166,12 @@ def make_server(port: int = 8790, host: str = "127.0.0.1", files: dict[str, Path
                 return self._events()
             if p == "/versions":
                 return self._send(200, json.dumps(hub.listing()).encode(), "application/json")
+            if p.startswith("/thumbs/"):
+                from .thumbs import thumb_path
+                v = int(p.rsplit("/", 1)[1].split(".")[0])
+                rec = next((r for r in hub.versions if r["v"] == v), None)
+                t = thumb_path(rec["path"]) if rec and rec["path"] is not None else None
+                return self._send(200, t.read_bytes(), "image/png") if t and t.exists() else self._send(404, b"no thumbnail")
             if p.startswith("/models/"):
                 v = int(p.rsplit("/", 1)[1].split(".")[0])
                 rec = next((r for r in hub.versions if r["v"] == v), None)

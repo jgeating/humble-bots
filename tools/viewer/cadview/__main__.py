@@ -56,6 +56,8 @@ def main(argv=None):
     n.add_argument("--style", default="light", choices=["light", "lines", "shaded"]); n.add_argument("--size", default="1400x900"); n.add_argument("--scale", type=float, default=2)
     n.add_argument("--section", default=None, help="axis:at[:flip], e.g. x:0 or z:12.5:flip"); n.add_argument("--ortho", action="store_true")
     n.add_argument("--background", default="#ffffff"); n.add_argument("--explode", type=float, default=0)
+    t = sub.add_parser("thumbs", help="python -m cadview thumbs VERSIONS_DIR|models.json [--force]: small isometric pictures for the Versions flyout")
+    t.add_argument("index", type=Path); t.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     import sys
     sys.stdout.reconfigure(line_buffering=True)        # progress lines show at once, also when piped
@@ -71,6 +73,9 @@ def main(argv=None):
         go = lambda: run_script(script, url, hub, a.python or sys.executable)
         go()
         watch_files([script], go)
+    elif a.cmd == "thumbs":
+        from .thumbs import for_index
+        print(f"cadview: {for_index(a.index, force=a.force)} index entries got a thumbnail")
     elif a.cmd == "open":
         from .server import watch_files
         f = a.file.resolve()

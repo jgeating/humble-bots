@@ -43,8 +43,11 @@ python -m cadview watch model.py --versions out/versions     # or: serve --versi
 `DIR/index.json` is a list, oldest first: `{"file": "03_s4_b2.cvz", "name": "s4 b2", "note": "...", "time": "..."}`
 (without it, every `.cvz` in the folder by file name). The server reads it at start and again when it or a `.cvz`
 changes. A version is known by its name: writing the folder and also pushing with the same `name` makes one version,
-not two. The page jumps to each new version and lists them all in the bar at the top, with ‹ › beside the list (keys
-[ and ]). Flipping keeps the camera, the section, the hidden parts and the selection, so two versions compare by
+not two. The page jumps to each new version. The small version button at the top slides out a strip of thumbnails,
+newest first (PageUp / PageDown step through them); only the picked version's model is downloaded. The server draws
+the thumbnails in the background (`thumbs/` beside the files, isometric, clear background; needs Playwright), and
+`python -m cadview thumbs DIR` (or `… thumbs models.json`) draws them for a static index and writes each entry's
+`"thumb"`. Flipping keeps the camera, the section, the hidden parts and the selection, so two versions compare by
 going back and forth; **Changes** (C) colours what differs from the version before. Without `--versions` the server
 keeps the last 20 pushes in memory only.
 
@@ -118,6 +121,20 @@ thousands of parts stay quick.
   the file, else away from the middle).
 - The address keeps the view (`#view=...`): copy it to send someone exactly what you see.
 - Drop a `.cvz`, `.stl` or `.json` file on the view to open it.
+
+### Kinematics, posing, the two trees
+
+A file with kinematic `bodies` (FORMAT.md) gets a **Pose** menu, a slider per joint and **Home**, and the parts panel
+switches between **Type** (the parts' `g` paths: actuators, tubes, structure, fasteners) and **Kinematics** (the rigid
+bodies, parent → child, each with the parts riding on it). An actuator comes as two parts, housing and output, on the
+two bodies it joins, so it splits as the arm moves. Sections, measuring and snapshots follow the pose; a view link
+keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body"` on an item (or `.body` on a shape).
+`examples/joint.py` has a base and a turning output.
+
+### Selection, light and dark
+
+Clicking a face selects its part: the part lights faintly and the face strongly, since the face is what measuring
+uses. The sun/moon button switches light and dark over the page's or the system's choice; the browser remembers it.
 
 ## Big models
 
@@ -211,8 +228,10 @@ From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadv
 the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
 
 Several versions of several models: give `src` an index file,
-`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time"}]}]}`; the page shows a tab per model and a
-list of versions with ‹ › to step through them (the view stays put).
+`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; the page shows a tab per model
+and the versions strip (the view stays put). Pages should load the bundle by its hash (`npm run build` stamps
+`index.html`; for a copy elsewhere, `node scripts/stamp.mjs page.html`) so a refresh never pairs a new page with an old
+cached bundle.
 
 ## Size
 

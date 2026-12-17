@@ -52,6 +52,12 @@ fasteners = Compound(children=screws, label="Screws")
 cover = Pos(0, 0, 40) * (Cylinder(28, 3, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Cylinder(9, 3, align=(Align.CENTER, Align.CENTER, Align.MIN)))
 cover.label = "Cover"; cover.color = "#7fb8d8"
 
+# kinematics: the housing, outer rings, screws and cover stay; the shaft and inner rings turn about z
+shaft.body = "Output"
+for b in (b1i, b2i):
+    b.body = "Output"
+bodies = [{"n": "Base"}, {"n": "Output", "parent": "Base", "joint": {"n": "Joint", "o": [0, 0, 0], "d": [0, 0, 1], "lo": -180, "hi": 180}}]
+
 joint = Compound(children=[housing, shaft, lower, upper, fasteners], label="Joint")
 items = [joint, {"shape": cover, "alpha": 0.45, "mat": "plastic", "group": "Joint"}]
 views = [{"n": "Through the axis", "normal": [0, 1, 0], "at": 0}, {"n": "Across the bearings", "normal": [0, 0, 1], "at": 6}]
@@ -59,6 +65,6 @@ views = [{"n": "Through the axis", "normal": [0, 1, 0], "at": 0}, {"n": "Across 
 if __name__ == "__main__":
     import os
     if "CADVIEW_URL" in os.environ:                     # run by `python -m cadview watch`: send it to the page
-        cadview.show(items, name="Example joint", views=views)
+        cadview.show(items, name="Example joint", views=views, bodies=bodies)
     else:
-        cadview.save(items, Path(__file__).with_suffix(".cvz"), title="Example joint", views=views)
+        cadview.save(items, Path(__file__).with_suffix(".cvz"), title="Example joint", views=views, bodies=bodies)
