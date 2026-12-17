@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Lightweight 3-D CAD viewer: build123d work, site embeds, sketch-ready snapshots",
   "scripts": {
-    "build": "esbuild src/main.js --loader:.css=text --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=dist/cadview.js",
+    "build": "esbuild src/main.js --loader:.css=text --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=dist/cadview.js && node scripts/stamp.mjs",
     "watch": "esbuild src/main.js --loader:.css=text --bundle --format=esm --target=es2020 --sourcemap --outfile=dist/cadview.js --watch",
     "test": "node --test tests/"
   },

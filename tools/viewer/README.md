@@ -59,7 +59,7 @@ Onshape: Display → Tangent edges, or `tangent=1`, shows them faintly; hidden o
 ## In the viewer
 
 It is also a place to practise Onshape: every key Onshape has a default for does the same here, and `?` (or the
-**?** button in the corner) lists every shortcut with an **Onshape** badge on those. The main ones: Shift+1…7 views,
+**?** button in the corner) lists the common keys first (**All keys** for the rest); keys marked `*` are this viewer's own. The main ones: Shift+1…7 views,
 F fit, N normal to (again: the other side), Z / Shift+Z zoom, W zoom box, arrows turn 15° (Shift 90°, Ctrl 5°,
 Ctrl+Shift pan), Space deselect, `[` measure, Y hide, Shift+Y show hidden, Shift+I isolate, Shift+T see-through,
 Shift+X section, Shift+V views, S the menu at the pointer, Enter to commit (send a snapshot). Keys Onshape gives to

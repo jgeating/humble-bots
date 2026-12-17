@@ -20,7 +20,8 @@ Every change has to keep all of them working. Check each one that your change ca
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
 the keys: the viewer doubles as Onshape practice (owner, 2026-12-17). Rule for any new key: if Onshape has a default
 for it (cad.onshape.com/help/Content/shortcut_keys.htm, 3D View and General tabs), use Onshape's key and meaning and
-mark it with a third element `1` in `KEYS` (src/ui.js), which shows the Onshape badge. Otherwise pick a key Onshape
+give it a third element `1` in `KEYS` (src/ui.js); keys without it show a `*` (this viewer only). The ? panel opens
+on `COMMON`, the dozen keys used every few minutes; keep it that short. Otherwise pick a key Onshape
 leaves free in its 3D view; never reuse an Onshape key for something else, even one whose Onshape meaning (planes,
 mate connectors, sketch tools) the viewer lacks.
 
@@ -85,6 +86,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   `cam.target` is often far from the model's middle. The clip planes come from `cam.C`/`cam.R`, the whole model's
   middle and radius set once in `build()`; never from the target or from the last fit. Sizing them from the last fit
   (one part isolated, then all shown) once cut through an actuator's rear cover and showed its insides as stray edges.
+- **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle
+  read `sketchpad=1` as the pad's address and posted to the page's own site). `npm run build` stamps `index.html` and
+  `examples/widget.html` with `cadview.js?v=<hash>`; a copy elsewhere stamps its page with `node scripts/stamp.mjs <page>`.
 - **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
   `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.

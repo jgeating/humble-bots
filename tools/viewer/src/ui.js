@@ -53,6 +53,10 @@ export const KEYS = [
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
   ['Other', [['R', 'snapshot to sketch on'], ['Enter', 'send the snapshot to the sketchpad (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
+// The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
+export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit', 1],
+  ['N', 'normal to the selected face', 1], ['click / Space', 'select / deselect', 1], ['[', 'measure', 1], ['Y / Shift+Y', 'hide / show hidden', 1],
+  ['Shift+I', 'isolate', 1], ['Shift+X', 'section', 1], ['R', 'snapshot to sketch on'], ['?', 'this list', 1]];
 const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
 const SHIFT_VIEW = { Digit1: 'front', Digit2: 'back', Digit3: 'left', Digit4: 'right', Digit5: 'top', Digit6: 'bottom', Digit7: 'iso' };
@@ -188,8 +192,11 @@ export function mountApp(host, o = {}) {
   // ---- shortcuts panel
   const keysPanel = el('div', { class: 'cv-keys', hidden: true, role: 'dialog', 'aria-label': 'Shortcuts' },
     el('div', { class: 'cv-khead' }, el('b', { text: 'Mouse and keys' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleKeys(false) })),
-    el('p', { text: MOUSE }), el('p', {}, el('i', { class: 'cv-os', text: 'Onshape' }), ' marks a key that does the same in Onshape, so practice here carries over.'),
-    ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? el('i', { class: 'cv-os', text: 'Onshape' }) : null)])))));
+    el('div', { class: 'cv-common' }, grid(COMMON)),
+    el('div', { class: 'cv-allkeys' }, el('p', { text: MOUSE }), ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), grid(rows)))),
+    el('p', { class: 'cv-kfoot' }, 'Same as Onshape, except ', el('i', { class: 'cv-own', text: '*' }), ' (this viewer only). ',
+      el('button', { type: 'button', class: 'cv-link', onclick: (e) => { const all = keysPanel.classList.toggle('cv-all'); e.target.textContent = all ? 'Fewer keys' : 'All keys'; } }, 'All keys')));
+  function grid(rows) { return el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? null : el('i', { class: 'cv-own', text: '*', 'aria-label': 'this viewer only' }))])); }
   view.append(keysPanel);
   function toggleKeys(on = keysPanel.hidden) { keysPanel.hidden = !on; press(B.keys, on); }
 
