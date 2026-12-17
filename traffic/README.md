@@ -18,6 +18,12 @@ of the day's random salt, the address and the browser string, and each salt is d
 can't be followed from one day to the next. Readers who send Do Not Track or Global Privacy Control aren't counted,
 and neither are known bots. Rows older than 400 days are deleted by a daily cron.
 
+The owner's own visits are kept apart. Each lab page, once a day, calls `lab.humblehustle.dev/api/traffic/me`
+(behind Access), which gives that browser the cookie `hh_owner` on `.humblehustle.dev` and marks the day's views from
+that browser and network as the owner's. The counter sends the cookie with its requests, so the owner's views are
+stored with `owner = 1` and left out of every number on the Traffic page, which says how much it left out and can
+show them again. Only the signed-in owner ever gets a cookie; readers get none.
+
 ```bash
 npm install
 npm run db:remote     # tables, once

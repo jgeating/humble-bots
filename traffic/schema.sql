@@ -16,13 +16,19 @@ CREATE TABLE IF NOT EXISTS views (
   os TEXT,                    -- macOS | Windows | iOS | Android | Linux | other
   visitor TEXT NOT NULL,      -- daily hash, see above
   active_ms INTEGER DEFAULT 0,-- time the page was in front and the reader was doing something
-  scroll INTEGER DEFAULT 0    -- deepest scroll, percent
+  scroll INTEGER DEFAULT 0,   -- deepest scroll, percent
+  owner INTEGER DEFAULT 0     -- 1: the site's owner (see owner_tokens), left out of the summary
 );
 CREATE INDEX IF NOT EXISTS views_day ON views(day);
 CREATE INDEX IF NOT EXISTS views_path ON views(path, day);
 -- clicks on links that leave the site (a datasheet, a vendor), by host
 CREATE TABLE IF NOT EXISTS outbound (
-  ts INTEGER NOT NULL, day TEXT NOT NULL, path TEXT NOT NULL, host TEXT NOT NULL, visitor TEXT NOT NULL
+  ts INTEGER NOT NULL, day TEXT NOT NULL, path TEXT NOT NULL, host TEXT NOT NULL, visitor TEXT NOT NULL, owner INTEGER DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS outbound_day ON outbound(day);
 CREATE TABLE IF NOT EXISTS salts (day TEXT PRIMARY KEY, salt TEXT NOT NULL);
+-- the owner: a random token in the cookie hh_owner, given only to a browser signed in to the lab (Cloudflare Access),
+-- and the daily visitor hashes seen with it, so the owner's views without the cookie that day are marked too.
+-- Existing databases: ALTER TABLE views ADD COLUMN owner INTEGER DEFAULT 0; ALTER TABLE outbound ADD COLUMN owner INTEGER DEFAULT 0;
+CREATE TABLE IF NOT EXISTS owner_tokens (token TEXT PRIMARY KEY, made INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS owner_days (day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY (day, visitor));

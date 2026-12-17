@@ -1,5 +1,6 @@
 // Counts what readers look at, for the owner's Traffic page in the lab (traffic/README.md). No cookies, nothing
-// stored in the browser, no IP addresses kept. A reader who sends Do Not Track or Global Privacy Control is not
+// stored in the browser, no IP addresses kept. (The owner's browser alone carries a cookie, set by the lab, that marks
+// the owner's own visits so they are left out; requests send it, readers have none.) A reader who sends Do Not Track or Global Privacy Control is not
 // counted. Runs on humblehustle.dev only, so previews and the lab are never counted.
 // Sends: the page and its tab or view (#address), the referring site's name, window width, then the time the page
 // was in front while the reader was doing something (scrolling, clicking, typing), and the deepest scroll.
@@ -23,7 +24,7 @@
 
   const API = 'https://traffic.humblehustle.dev', IDLE = 30000;
   const rid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4);
-  const post = (p, body, end) => { const s = JSON.stringify(body); if (end && navigator.sendBeacon) navigator.sendBeacon(API + p, s); else fetch(API + p, { method: 'POST', body: s, keepalive: true, mode: 'cors' }).catch(() => {}); };
+  const post = (p, body, end) => { const s = JSON.stringify(body); if (end && navigator.sendBeacon) navigator.sendBeacon(API + p, s); else fetch(API + p, { method: 'POST', body: s, keepalive: true, mode: 'cors', credentials: 'include' }).catch(() => {}); };
   const ref = (() => {
     const u = new URLSearchParams(location.search).get('utm_source'); if (u) return u.slice(0, 60);
     try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h.replace(/^www\./, '') : null; } catch { return null; }
