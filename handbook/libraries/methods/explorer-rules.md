@@ -1,0 +1,32 @@
+---
+owner: hh-site
+status: working
+last_reviewed: 2026-12-16
+sources: [owner feedback 2026-11-26 to 2026-12-10]
+---
+
+# Explorer rules
+
+**Use it when:** building or adding a field, filter or view to a library's explorer page.
+**Result you get:** a page the owner trusts and can scan fast.
+
+## Steps
+
+1. **Data.** Real data only; derived numbers only from published ones. No estimates anywhere.
+2. **Fields.** When a field is added, decide whether it is "common" on purpose; never leave it to row counts. Split common into absolute ("total": price, diameter) and specific (per kg, per $, figures of merit). Figures of merit get plain names (e.g. Thermal FOM, Dynamics FOM) and always sit under common.
+3. **First-order features visible everywhere** (e.g. transmission type, output encoder, force sensor, hollow bore, included drive): one feature strip reused in hero, hover, compare, families and right after the name in the table.
+4. **Families** = maker's series → model (size) → variant, assigned by reasoning, not name prefix.
+5. **Symbols.** Green ✓ has, red ✕ lacks, dashed ? unknown.
+6. **Colour.** Metrics with a clear good direction run red (bad) to green (good); neutral fields keep viridis.
+7. **Photos** of the actual product on hover; a borrowed family photo is a gap. **Links** all live: nightly link check.
+8. **Parity.** Every tab shares one record shape and one code path; a new feature goes in for all tabs.
+9. **Performance.** Minified core data for first paint, detail after; table shows plotted points, paged.
+10. **Cost and sourceability** next to performance in every view.
+
+## Check it worked
+
+Open the page cold: every value has a source on hover, no dead link in the nightly report, first paint under a few seconds.
+
+## Known limits
+
+- Photo and link quality decay; they need the nightly review, not a one-off pass.

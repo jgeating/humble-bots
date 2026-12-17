@@ -1,8 +1,8 @@
 ---
 owner: cad-architect
-status: draft
+status: working
 last_reviewed: 2026-12-16
-sources: []
+sources: [owner feedback 2026-11-27 to 2026-12-16, tools/cad/, skills/screw-modeling/, agents/subagents/cad-*.md]
 ---
 
 # CAD
@@ -11,11 +11,21 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 
 ## Best current method
 
-Not written yet. The harvest (handbook plan step 3) fills this from the pages below and from agent notes.
+1. **One parametric truth, top down.** A skeleton (frames, envelopes, global variables) drives derived parts; never two places that set the same dimension ([top-down modeling](../../tools/cad/workflows/top_down_modeling.md)).
+2. **Agent-built geometry defaults to code** (build123d, or FeatureScript in the browser): it costs no CAD API calls. REST API calls come from a small yearly pool: default zero, spend only with the owner's go and a ledger line.
+3. **Model real parts.** Every screw, insert and hole as made: drive, helical thread, tap drill, 118° point, engagement check ([screw-modeling](../../skills/screw-modeling/SKILL.md)).
+4. **Design for the shop while modelling.** Inside corners of pockets get a radius a real cutter makes at a sane length-to-diameter; walls ≥ 0.80 mm (≥ 1.50 structural); 2-op 3-axis where possible ([CNC readiness](../../tools/cad/readiness_assessments/dfm_cnc.md)).
+5. **One owner per interface.** Geometry another stream owns is never set or derived here: send it measured facts and a proposal, model what comes back ([interface changes](methods/interface-change.md)).
+6. **Blind critics, two lenses.** A DFM reviewer and a clearance critic, each a fresh context, report facts with severity and a re-runnable check; only the architect edits ([DFM](../../agents/subagents/cad-dfm-review.md), [clearance](../../agents/subagents/cad-clearance-critic.md)).
+7. **Hand over a tidy model.** Meaningful order, planes and sketches hidden, numbered names, one screenshot ([handover hygiene](methods/handover-hygiene.md)).
+8. **Show every version.** Build, judge it yourself, snapshot, publish to the 3-D viewer; check in per meaningful unit, not per feature, once the design direction is settled.
 
 ## Methods
 
-None yet: add `methods/<name>.md` from [`_templates/method.md`](../_templates/method.md).
+- [Handover hygiene](methods/handover-hygiene.md): order, visibility, names, browser tabs before the owner looks.
+- [Interface change across streams](methods/interface-change.md): changing geometry another session owns.
+
+Also: [lessons](lessons.md), [gotchas](gotchas.md).
 
 ## Where this knowledge lives today
 
