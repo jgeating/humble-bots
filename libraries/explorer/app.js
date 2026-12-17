@@ -40,6 +40,11 @@ async function load() {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", theme);
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   route();
+  // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with them
+  const go = () => { const id = window.linkedTarget && linkedTarget(); if (!id) return; const r = S.byId.get(id) || S.M.find((m) => m.id === id);
+    history.replaceState(null, "", location.pathname + location.search); route(); if (r) select(r); };
+  go(); window.addEventListener("hashchange", go);
+  if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
   fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
 }
 // the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens

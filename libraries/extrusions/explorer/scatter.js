@@ -23,8 +23,8 @@ function buyHTML(r) { // price, route and shop, first-order on every view
   return `<div class="buy"><b class="pr">${b.price != null ? money(b.price) + (b.unit ? `<small>${esc(b.unit)}</small>` : "") : "no price"}</b><span class="rt" style="--rt:${rt[1]}">${rt[0]}</span>`
     + `${host ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(host)} ↗</a>` : ""}${b.note ? `<small class="bn">${esc(b.note)}</small>` : ""}</div>`;
 }
-const tipOf = (r) => buyHTML(r) + CFG.tip(r) + (r.checked === false ? `<div class="tv ckl"><i></i>Not checked yet</div>` : "");
-const det = (r) => { let d = CFG.detail(r); const ph = window.photosHTML ? photosHTML(r, "../") : ""; if (ph) { const p0 = typeof pic === "function" ? pic(r) : ""; d = ph + (p0 && d.startsWith(p0) ? d.slice(p0.length) : d); } const  b = buyHTML(r) + (window.progressHTML ? progressHTML(r) : ""), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
+const tipOf = (r) => buyHTML(r) + CFG.tip(r) + (window.linkedTip ? linkedTip(r.id) : "") + (r.checked === false ? `<div class="tv ckl"><i></i>Not checked yet</div>` : "");
+const det = (r) => { let d = CFG.detail(r); const ph = window.photosHTML ? photosHTML(r, "../") : ""; if (ph) { const p0 = typeof pic === "function" ? pic(r) : ""; d = ph + (p0 && d.startsWith(p0) ? d.slice(p0.length) : d); } const  b = buyHTML(r) + (window.linkedHTML ? linkedHTML(r.id) : "") + (window.progressHTML ? progressHTML(r) : ""), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
 const gv = (r) => String(G().get(r) ?? "unknown");
 function col(v) { // the grouping's own colour, else a fixed palette by frequency (rarest beyond nine: grey)
   const g = G(); if (g.colors && g.colors[v]) return g.colors[v];
@@ -101,6 +101,12 @@ async function boot() {
   // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
   new ResizeObserver(() => { const c = $("cv"), h = c.parentElement.getBoundingClientRect(); if (h.height > 0 && Math.abs(h.height - parseFloat(c.style.height || 0)) > 1) requestAnimationFrame(draw); }).observe($("cv").parentElement); window.addEventListener("hashchange", route);
   route();
+  // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with their rings
+  const go = () => { const id = window.linkedTarget && linkedTarget(), r = id && S.rows.find((x) => x.id === id); if (!id) return;
+    if (!r) { history.replaceState(null, "", "#chart"); route(); return; } // gone from this library: open the chart as usual
+    history.replaceState(null, "", "#chart"); route(); S.sel = r; S.stsel = null; _open(r); draw(); };
+  go(); window.addEventListener("hashchange", go);
+  if (window.linkedReady) linkedReady.then(() => { draw(); if (S.sel) _open(S.sel); });
 }
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
 function makers() {
@@ -211,6 +217,7 @@ function draw() {
     else g.arc(p.x, p.y, z, 0, 7);
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
+    if (window.linkedOf && linkedOf(p.r.id).length) { g.beginPath(); g.arc(p.x, p.y, z + 3.5, 0, 7); g.lineWidth = 1.2; g.strokeStyle = ink; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1; } // a ring: this record links to others
   }
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
@@ -237,7 +244,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + " families" : _n(rs.length) + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
-      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
+      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
   const sl = el.querySelector(".sl"); sl.scrollLeft = S.stw ? keep + sl.scrollWidth - S.stw : keep; S.stw = 0; // cards render in pages: more as the strip scrolls to either end
   sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && S.st0 + sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); }
