@@ -6,6 +6,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import os as _os
+from pathlib import Path as _Path
+
+# The tools act on the repo they're run from (_root.py). Tests build their own temp repos on the plain layout,
+# so pin the tools to this checkout (no comms/) whatever repo the tests are run from, e.g. through a symlink.
+_os.environ.setdefault("PROTOCOL_ROOT", str(_Path(__file__).resolve().parents[3]))
+
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 
