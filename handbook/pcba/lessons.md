@@ -1,14 +1,18 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-14 to 2026-12-15, vendor quote tools read 2026-11-26/27, JLCPCB order form 2026-11-15]
+last_reviewed: 2026-12-17
+sources: [owner feedback 2026-11-14 to 2026-12-16, vendor quote tools read 2026-11-26/27, JLCPCB order form 2026-11-15]
 ---
 
 # Circuit boards: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-16 **A board page on the public site showed the old board's top, with connectors since replaced, under a caption about its bottom; the owner caught it** → before publishing, open every picture beside its caption and check it against the current design; take renders from the hub that is rebuilt on each change, not from older copies ([PCBA page](../../pcba/index.html)).
+- 2026-12-15 **The public page described an encoder knob as motorized** → write each board's one-line summary from its brief, never from a guess, and have the owner read the summaries before publishing.
+- 2026-12-15 **One board went by two names and the public page showed it twice, which confused readers** → one name per board on anything public; give any other name once, in brackets, on that board's page.
+- 2026-12-15 **The starter kit's checker crashed on a planted unknown net instead of reporting it** → planted faults also prove a checker fails cleanly: after a completeness failure it reports and stops ([starter `check.py`](../../pcba/starter/README.md)).
 - 2026-12-15 **Schematics drawn as every pin to a named label made the owner chase names; earlier wired redraws went wrong** → draw wires by function, labels only for rails/buses/links, and gate every redraw ([schematic redraw](methods/schematic-redraw.md)).
 - 2026-11-29 **Fab feedback was scattered in email** → one living manufacturability record, updated after every quote, order or fab email, read before choosing a stackup ([JLCPCB facts](../../tools/pcba/JLCPCB_MANUFACTURABILITY.md)).
 - 2026-11-27 **A per-board number (stack height ÷ boards) was quoted as "board thickness" and confused the question** → say exactly what each number is.

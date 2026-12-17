@@ -1,8 +1,8 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-14, 2026-11-26; vendor capability pages read 2026-11-26/27; JLCPCB order form 2026-11-15]
+last_reviewed: 2026-12-17
+sources: [owner feedback 2026-11-14, 2026-11-26, 2026-12-16; vendor capability pages read 2026-11-26/27; JLCPCB order form 2026-11-15]
 ---
 
 # Circuit boards: gotchas
@@ -62,3 +62,9 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** the order total is well above the quote.
 **Cause:** DDP shipping collects import duty at checkout: a flat 35 % on PCB + SMT to the US in 2026.
 **Workaround:** add the duty to any cost comparison; recheck the rate per order, it changes.
+
+## Hub snapshots lose shared state on the public site
+
+**Symptom:** on humblehustle.dev a review hub's check-offs only show in the browser that ticked them; other readers start at zero.
+**Cause:** the hubs began as claude.ai artifacts, which store ticks in a shared database (`window.claude`); a static copy falls back to the browser's own storage.
+**Workaround:** say on the page that ticks are kept in this browser only; keep the live artifact for any review where several people tick ([hosted hubs](../../pcba/hubs/)).

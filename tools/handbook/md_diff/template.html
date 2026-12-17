@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A code-review page for changes to Markdown files, laid out like a GitHub pull request diff. Each file is shown whole with old and new line numbers, added lines in green and removed lines in red, with a switch to hide unchanged lines and a rendered preview that marks the changed paragraphs.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#1f2328,#e6edf3);--mute:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);
+--head:light-dark(#f6f8fa,#151b23);--addbg:light-dark(#dafbe1,#12261e);--addnum:light-dark(#aceebb,#1c4428);--addword:light-dark(#aceebb,#2b6a3a);
+--delbg:light-dark(#ffebe9,#25171c);--delnum:light-dark(#ffcecb,#542426);--delword:light-dark(#ff8182,#8e1519);
+--hunk:light-dark(#ddf4ff,#121d2f);--green:light-dark(#1a7f37,#3fb950);--red:light-dark(#d1242f,#f85149);--blue:light-dark(#0969da,#4493f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px;line-height:1.2}
+.sum{color:var(--mute);margin:0 0 14px}
+.sum b.a{color:var(--green)}.sum b.d{color:var(--red)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--head)}
+.toc a{color:var(--blue);text-decoration:none;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+.file{border:1px solid var(--line);border-radius:6px;margin:0 0 20px;overflow:clip}
+.fh{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;background:var(--head);border-bottom:1px solid var(--line)}
+.fh .p{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;flex:1 1 220px;overflow-wrap:anywhere}
+.stat{font:12px ui-monospace,Menlo,monospace;display:flex;align-items:center;gap:6px}
+.stat .a{color:var(--green)}.stat .d{color:var(--red)}
+.blk{display:inline-flex;gap:1px}.blk i{width:8px;height:8px;border-radius:1px;background:var(--line)}
+.blk i.a{background:var(--green)}.blk i.d{background:var(--red)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:12px/1 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:0;padding:0 12px;min-height:32px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.scroll{overflow-x:auto}
+table.d{border-collapse:collapse;width:100%;font:12px/20px ui-monospace,SFMono-Regular,Menlo,monospace}
+table.d td{padding:0 10px;vertical-align:top}
+td.n{width:1%;min-width:44px;text-align:right;color:var(--mute);user-select:none;white-space:nowrap}
+td.m{width:1%;padding:0 4px 0 8px;user-select:none;color:var(--mute)}
+td.c{white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+tr.add td{background:var(--addbg)}tr.add td.n{background:var(--addnum)}tr.add td.m{color:var(--green)}
+tr.del td{background:var(--delbg)}tr.del td.n{background:var(--delnum)}tr.del td.m{color:var(--red)}
+tr.add mark{background:var(--addword);color:inherit;border-radius:2px}
+tr.del mark{background:var(--delword);color:inherit;border-radius:2px}
+tr.gap td{background:var(--hunk);color:var(--mute);padding:4px 10px}
+tr.gap button{font:12px inherit;font-family:inherit;color:var(--blue);background:none;border:0;cursor:pointer;min-height:28px;padding:0}
+.pv{padding:16px 24px 8px;font-size:16px;line-height:1.6;max-width:980px}
+.pv h1{font-size:28px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:8px 0 16px}
+.pv h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:4px;margin:24px 0 12px}
+.pv a{color:var(--blue)}
+.pv code{font:85% ui-monospace,Menlo,monospace;background:var(--head);padding:2px 5px;border-radius:5px}
+.pv table{border-collapse:collapse;margin:0 0 16px}.pv th,.pv td{border:1px solid var(--line);padding:5px 12px;text-align:left}
+.pv .chg{background:var(--addbg);box-shadow:-12px 0 0 var(--addbg),-15px 0 0 var(--green);border-radius:2px}
+.fm{font:12px ui-monospace,Menlo,monospace;margin:0 0 16px}.fm td,.fm th{padding:3px 10px}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+@media(max-width:600px){td.n{min-width:30px;padding:0 4px}.pv{padding:12px 14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>__TITLE__</h1>
+<p class="sum" id="sum"></p>
+<nav class="toc" id="toc" aria-label="Files"></nav>
+<div id="files"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+const F = __DATA__;
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CTX = 3;
+const marked_ = (s, sp) => { if (!sp || !sp.length) return esc(s); let o = '', k = 0; for (const [a, b] of sp) { o += esc(s.slice(k, a)) + '<mark>' + esc(s.slice(a, b)) + '</mark>'; k = b; } return o + esc(s.slice(k)); };
+const blocks = (a, d) => { const t = a + d, n = t ? Math.round(5 * a / t) : 0, m = t ? 5 - n : 5; return '<span class="blk">' + '<i class="a"></i>'.repeat(n) + '<i class="d"></i>'.repeat(Math.min(m, d ? m : 0)) + '<i></i>'.repeat(d ? 0 : m) + '</span>'; };
+
+const ta = F.reduce((s, f) => s + f.add, 0), td = F.reduce((s, f) => s + f.del, 0);
+document.getElementById('sum').innerHTML = `${F.length} file${F.length > 1 ? 's' : ''} changed, <b class="a">+${ta}</b> <b class="d">&minus;${td}</b>. Each file is shown whole; green lines are new, red lines are gone.`;
+document.getElementById('toc').innerHTML = F.map((f, i) => `<a href="#f${i}">${esc(f.path)} <span class="stat"><span class="a">+${f.add}</span><span class="d">&minus;${f.del}</span></span></a>`).join('');
+
+const row = r => { const [t, o, n, s, sp] = r, cls = t === '+' ? 'add' : t === '-' ? 'del' : ''; return `<tr class="${cls}"><td class="n">${o ?? ''}</td><td class="n">${n ?? ''}</td><td class="m">${t === '=' ? '' : t === '-' ? '&minus;' : '+'}</td><td class="c">${marked_(s, sp)}</td></tr>`; };
+
+function source(f, i, whole) {
+  if (whole) return f.rows.map(row).join('');
+  const keep = f.rows.map(() => false);
+  f.rows.forEach((r, k) => { if (r[0] !== '=') for (let j = Math.max(0, k - CTX); j <= Math.min(f.rows.length - 1, k + CTX); j++) keep[j] = true; });
+  let o = '', k = 0;
+  while (k < f.rows.length) {
+    if (keep[k]) { o += row(f.rows[k]); k++; continue; }
+    let e = k; while (e < f.rows.length && !keep[e]) e++;
+    o += `<tr class="gap"><td class="n"></td><td class="n"></td><td class="m">&#8597;</td><td class="c"><button type="button" data-f="${i}">Show ${e - k} unchanged line${e - k > 1 ? 's' : ''}</button></td></tr>`;
+    k = e;
+  }
+  return o;
+}
+
+function preview(f) {
+  if (!window.marked) return '<p class="note">The preview needs the Markdown library, which didn’t load.</p>';
+  let text = f.new, base = 1, fm = '';
+  const m = text.match(/^---\n([\s\S]*?)\n---\n/);
+  if (m) {
+    fm = '<table class="fm">' + m[1].split('\n').map(l => { const k = l.indexOf(':'); return `<tr><th>${esc(l.slice(0, k))}</th><td>${esc(l.slice(k + 1).trim())}</td></tr>`; }).join('') + '</table>';
+    base += m[0].split('\n').length - 1; text = text.slice(m[0].length);
+  }
+  const added = new Set(f.rows.filter(r => r[0] === '+').map(r => r[2]));
+  const hit = (a, b) => { for (let n = a; n < b; n++) if (added.has(n)) return true; return false; };
+  const toks = marked.lexer(text); let line = base, html = '';
+  for (const t of toks) {
+    const n = (t.raw.match(/\n/g) || []).length, a = line, b = line + Math.max(1, n);
+    let h = marked.parser(Object.assign([t], { links: toks.links }));
+    if (t.type === 'list') {
+      let l2 = a; const marks = t.items.map(it => { const k = (it.raw.match(/\n/g) || []).length, c = hit(l2, l2 + Math.max(1, k)); l2 += k; return c; });
+      let idx = 0; h = h.replace(/<li>/g, () => marks[idx++] ? '<li class="chg">' : '<li>');
+    } else if (t.type !== 'space' && hit(a, b)) h = `<div class="chg">${h}</div>`;
+    html += h; line += n;
+  }
+  return fm + html;
+}
+
+const view = F.map(() => ({ whole: true, mode: 'src' }));
+function draw(i) {
+  const f = F[i], v = view[i], el = document.getElementById('f' + i);
+  el.querySelector('.fh .tog').innerHTML = v.mode === 'src'
+    ? `<button type="button" data-w="1" aria-pressed="${v.whole}">Whole file</button><button type="button" data-w="0" aria-pressed="${!v.whole}">Changes only</button>` : '';
+  el.querySelector('.body').innerHTML = v.mode === 'src'
+    ? `<div class="scroll"><table class="d">${source(f, i, v.whole)}</table></div>`
+    : `<div class="pv"><p class="note">The new file, rendered. Changed paragraphs and list items are marked green; open Source to see removed lines.</p>${preview(f)}</div>`;
+  el.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === v.mode));
+}
+document.getElementById('files').innerHTML = F.map((f, i) => `<section class="file" id="f${i}"><div class="fh"><span class="stat">${blocks(f.add, f.del)}<span class="a">+${f.add}</span><span class="d">&minus;${f.del}</span></span><span class="p">${esc(f.path)}</span><span class="seg tog"></span><span class="seg mode"><button type="button" data-m="src">Source</button><button type="button" data-m="pv">Preview</button></span></div><div class="body"></div></section>`).join('');
+F.forEach((_, i) => draw(i));
+document.getElementById('files').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.file').id.slice(1);
+  if (b.dataset.m) view[i].mode = b.dataset.m; else if (b.dataset.w) view[i].whole = b.dataset.w === '1'; else if (b.dataset.f) view[i].whole = true; else return;
+  draw(i);
+});
+}
+</script>
+</body>
+</html>
