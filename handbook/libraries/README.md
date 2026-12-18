@@ -28,6 +28,7 @@ How a benchmark library of bought parts is researched, built, reviewed and publi
 
 - [Manual hunt](methods/manual-hunt.md): finding the maker's user manual and reading the motor tables.
 - [Explorer rules](methods/explorer-rules.md): fields, families, photos, colours and links on a library page.
+- [Vendor lists](methods/vendor-lists.md): Components, Systems and Manufacturing: sweeps, resolve passes, ranking, Value, the machine catalog and its photos.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 
