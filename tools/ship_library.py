@@ -107,6 +107,22 @@ def ship(a, src: Path, home: Path, wt: Path, rel: str):
     sys.exit(r.returncode)
 
 
+TOKEN_END = re.compile(r'[\s"\'<>(),;]')
+PART_NO = re.compile(r"^[A-Za-z0-9]+(?:[-_.][A-Za-z0-9]+){2,}$")
+
+
+def benign(line: str, m) -> bool:
+    """A short private code inside a URL, or as one segment of a part number of 3+ segments, is a coincidence, not
+    a leak (owner 2026-12-18: URL-encoded file names, NMB fan part numbers)."""
+    a, b = m.start(), m.end()
+    while a > 0 and not TOKEN_END.match(line[a - 1]):
+        a -= 1
+    while b < len(line) and not TOKEN_END.match(line[b]):
+        b += 1
+    tok = line[a:b]
+    return "://" in tok or bool(PART_NO.match(tok))
+
+
 def scan(wt: Path, home: Path):
     """Refuse any added line holding a private term (the public repo must never name private projects)."""
     f = Path(os.environ.get("HANDBOOK_PRIVATE_TERMS") or home.parent / "geats/handbook/.private-terms")
@@ -115,7 +131,7 @@ def scan(wt: Path, home: Path):
     terms = [t.strip() for t in f.read_text().splitlines() if t.strip() and not t.startswith("#")]
     added = [l[1:] for l in sh("git", "diff", "--cached", "-U0", cwd=wt).splitlines() if l.startswith("+") and not l.startswith("+++")]
     pats = [re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9]|\.\d)", re.I) for t in terms]  # whole words; not arc radii in SVG path data:
-    hits = sorted({t for t, p in zip(terms, pats) for l in added if p.search(l)})  # short codes hide inside part numbers
+    hits = sorted({t for t, p in zip(terms, pats) for l in added for m in p.finditer(l) if not benign(l, m)})
     if hits:
         sys.exit(f"private terms in the added lines ({len(hits)} terms); not shipping. Remove them and run again.")
     print(f"privacy: {len(added)} added lines clear of {len(terms)} private terms")
