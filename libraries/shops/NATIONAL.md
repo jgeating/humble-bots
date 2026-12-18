@@ -30,4 +30,6 @@ zoomed in (a second basemap file).
 Shops that publish an equipment list first (they carry the data the owner asked for), then shops that name robotics
 or automation among their markets, then the rest.
 
-Status: not started; wave 1 runs next, once this run's search allowance resets.
+Status (2026-12-18): the owner wants this run only by Gemini. Wave 1 is briefed to Gemini in
+`prompts_gemini_wave1.md`; its drops land in `drops/gemini/`. Claude merges them and grows the map to North America
+(`make_basemap.py`) once they arrive.

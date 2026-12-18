@@ -110,6 +110,7 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 ## 8. Decisions log
 
 - 2026-12-15, the owner, on `HANDOFF-library-agent.md`: the goal, levels and stages above. Focus extrusions, fans, arms. For extrusions, the cross section is core and wall thickness is dropped. Price is its own category. Plots show everything, with unchecked points in red. Rebuild geometry from drawings, else a batched login list. Raw files private under Git LFS. Tag maker or reseller everywhere. Cloud first. Gemini and ChatGPT run the same searches at first, with a scorecard. Nightly: Claude starts, the other two later, Claude merges in the early morning.
+- 2026-12-18, the owner: the national shop waves and gear-maker stage 2 run only if Gemini does them (briefs in `shops/prompts_gemini_*.md`); cost calibration and the cut-off "filter for" note are dropped for now.
 - 2026-12-18, the owner: a motor has a gear ratio of 1:1 and an actuator a ratio above 1, nothing else decides it; a 1:1 product with a driver is still a motor (`actuators/direct.py` moves them).
 - 2026-12-17, the owner: raw files go to a private cloud folder instead of Git LFS; git keeps only the index.
 - 2026-12-15, the owner: plumbing (storage, formats, CLI wiring, schedules) is the library agent's call.

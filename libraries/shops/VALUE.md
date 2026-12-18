@@ -2,6 +2,8 @@
 
 ## Value score (first pass, 2026-12-16)
 
+> **Parked (owner, 2026-12-18):** no quotes are being collected for now, so the calibration plan below waits.
+
 The owner asked for a second score beside Fit: which shops are likely to quote competitively with decent lead time
 and quality. Small machining job shops should rise; online platforms (Xometry, Fictiv) get no value score. The weights
 below are **untested**: they come from how shops price work, not from quotes. They will change once real quotes or the

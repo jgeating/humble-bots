@@ -54,9 +54,10 @@ both rebuilt from drops and published through the release gate.
 
 ## Open work (2026-12-18)
 
-- Manufacturing across the USA and Canada in waves (`shops/NATIONAL.md`); the map needs a North America basemap first.
-- Gear makers, stage 2 (check each of the 105 on its own site; quality class, module range, gear machine lists).
-- Cost: calibrate Value against real quotes for a few reference parts (`shops/VALUE.md`).
+- Manufacturing across the USA and Canada in waves (`shops/NATIONAL.md`): Gemini only (owner, 2026-12-18), wave 1 in
+  `shops/prompts_gemini_wave1.md`. Claude merges the drops and grows the map to North America when they arrive.
+- Gear makers, stage 2: Gemini only (owner, 2026-12-18), `shops/prompts_gemini_gears2.md`.
+- Cost calibration (`shops/VALUE.md`) is parked: no quotes for now (owner, 2026-12-18).
 - Brand list: merge near-duplicate brand spellings that differ by more than a suffix (for example "Seeed" and
   "Seeed Studio"); de-duplicate `maker_behind`.
 - About 1,000 vendors still have no profile (blurb, B2B/B2C); forum digging for each vendor's niche has not started.
