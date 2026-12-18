@@ -20,6 +20,15 @@ async function fetchJSON(url, onBytes) {
 function loadingHTML(pct, txt) {
   return `<div class="card chart loading" id="loading" role="status" aria-live="polite"><div class="ld"><b>${txt}</b><div class="ldbar"><i style="width:${pct == null ? 100 : pct}%"${pct == null ? ' class="ind"' : ""}></i></div><span id="ldn">${pct == null ? "" : pct + " %"}</span></div></div>`;
 }
+function indexActs() {
+  S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
+  if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
+}
+// the motor page fetches the actuator list only when it needs it: the ÷ ratio rings, or a link that opens an actuator
+function ensureActs() {
+  if (!S.mlazy || S.actsDone) return Promise.resolve();
+  return (S.actsP = S.actsP || fetch("actuators.json").then((x) => x.json()).then((j) => { S.A = j.actuators; indexActs(); S.actsDone = true; }).catch((e) => { S.actsP = null; throw e; }));
+}
 async function load() {
   const what = SHOWN[0] === "motors" ? "motors" : "actuators", got = {}, tot = {};
   $("center").innerHTML = loadingHTML(0, `Loading ${what}…`);
@@ -28,10 +37,16 @@ async function load() {
     el.querySelector("i").style.width = (pct ?? 100) + "%"; el.querySelector("i").classList.toggle("ind", pct == null);
     $("ldn").textContent = `${pct != null ? pct + " % · " : ""}${(G / 1e6).toFixed(1)}${T ? " of " + (T / 1e6).toFixed(1) : ""} MB`; };
   got.a = 0;
-  const [a, m] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors_compact.json", prog("m"))]);
-  S.A = a.actuators; S.meta = a.meta; S.M = m; performance.mark("x:data");
-  S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
-  if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
+  let a;
+  if (SHOWN[0] === "motors") { // the motor page: a small meta and the slim motor list; the 4.6 MB actuator file waits until something needs an actuator (ensureActs)
+    const [meta, m] = await Promise.all([fetchJSON("meta.json", () => {}), fetchJSON("motors.json", prog("m"))]);
+    S.A = []; S.meta = meta; S.M = m; S.mlazy = true; a = { meta };
+    S.M.forEach((r, i) => S.midx.set(r, i));
+  } else {
+    const [aa, m] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors_compact.json", prog("m"))]);
+    a = aa; S.A = a.actuators; S.meta = a.meta; S.M = m; indexActs();
+  }
+  performance.mark("x:data");
   $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route);
@@ -42,6 +57,7 @@ async function load() {
   route();
   // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with them
   const go = () => { const id = window.linkedTarget && linkedTarget(); if (!id) return; const r = S.byId.get(id) || S.M.find((m) => m.id === id);
+    if (!r && S.mlazy && !S.actsDone) { ensureActs().then(go).catch(() => {}); return; } // an actuator id on the motor page: fetch the list first
     history.replaceState(null, "", location.pathname + location.search); route(); if (r) select(r); };
   go(); window.addEventListener("hashchange", go);
   if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
@@ -49,7 +65,15 @@ async function load() {
 }
 // the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens
 const SHARDS = {};
+function loadMotorDetail(r) { // motors_detail/NNN.json: {recs}, record i is recs[i % shard] of shard i // shard
+  const D = S.meta.detail_motors, i = S.midx.get(r); if (!D || i == null) return Promise.resolve(r);
+  const s = Math.floor(i / D.shard), f = `${D.dir}/${String(s).padStart(3, "0")}.json`;
+  MSHARDS[s] = MSHARDS[s] || fetch(f).then((x) => x.json()).then((j) => j.recs.forEach((d, k) => { const o = S.M[s * D.shard + k]; if (o) { Object.assign(o, d); S.full.add(o); } })).catch((e) => { delete MSHARDS[s]; throw e; });
+  return MSHARDS[s].then(() => r);
+}
+const MSHARDS = {};
 function loadDetail(r) {
+  if (S.mlazy && isMotor(r)) return S.full.has(r) ? Promise.resolve(r) : loadMotorDetail(r);
   if (!isAct(r) || S.full.has(r) || !S.meta.detail || !S.idx.has(r)) return Promise.resolve(r);
   const D = S.meta.detail, s = Math.floor(S.idx.get(r) / D.shard), f = `${D.dir}/${String(s).padStart(3, "0")}.json`;
   SHARDS[s] = SHARDS[s] || fetch(f).then((x) => x.json()).then((j) => {
@@ -184,6 +208,7 @@ function draw() {
   let pts = rs.map((r) => ({ r, x: fx(r), y: fy(r), c: colorOf(r), cv: fc ? fc(r) ?? null : undefined, est: [xk, yk, ck].filter((k) => k && isEst(r, k)) })).filter((p) => p.x > 0 && p.y > 0);
   if (ck) pts.sort((a, b) => (b.cv == null) - (a.cv == null));
   if (v.color === "tq") pts.sort((a, b) => /TQ/.test(a.r.vendor) - /TQ/.test(b.r.vendor));
+  if (!pk && S.tab === "motors" && v.reflect && S.mlazy && !S.actsDone) ensureActs().then(() => draw()).catch(() => {}); // the rings need the actuator list
   if (!pk && S.tab === "motors" && v.reflect && REFLECT[xk] && REFLECT[yk])
     S.A.forEach((r) => { const x = REFLECT[xk](r), y = REFLECT[yk](r); if (x > 0 && y > 0) pts.unshift({ r, x, y, c: cssv("--muted"), hollow: 1 }); });
   const ref = S.tab === "motors" ? S.meta.reference_motor : S.meta.reference;

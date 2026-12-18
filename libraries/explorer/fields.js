@@ -4,7 +4,7 @@
 // Load order: colorscale, fields, app, sidebar, panels.
 "use strict";
 const $ = (id) => document.getElementById(id);
-const S = { tab: "actuators", sel: null, sort: null, ghost: null, A: [], M: [], meta: {}, img: { by_id: {}, img: {} }, byId: new Map(), idx: new Map(), full: new WeakSet(), twins: {}, more: null, cs: null, pts: [], thr: { thr: null, held: false }, useEst: true };
+const S = { tab: "actuators", sel: null, sort: null, ghost: null, A: [], M: [], meta: {}, img: { by_id: {}, img: {} }, byId: new Map(), idx: new Map(), midx: new Map(), full: new WeakSet(), twins: {}, more: null, cs: null, pts: [], thr: { thr: null, held: false }, useEst: true };
 // CSS variables are read thousands of times per draw (one per point); cache them, drop the cache when the theme changes
 const CSSV = new Map();
 const cssv = (v) => { let x = CSSV.get(v); if (x === undefined) CSSV.set(v, (x = getComputedStyle(document.documentElement).getPropertyValue(v).trim())); return x; };
