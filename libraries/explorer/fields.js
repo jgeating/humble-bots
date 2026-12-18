@@ -24,9 +24,9 @@ const isEst = (r, k) => { const o = r && r.derived && EST_OWN[tabOf(r)][k]; retu
 // ---------- types (gear class / motor topology) ----------
 // gear class (actuators/gear_class.py, owner 2026-12-16: "No more QDD, instead, break planetary into single and dual stage")
 const CLASS_COL = { "planetary, 1 stage": "--c-qdd", "planetary, 2+ stage": "--c-high", "planetary, stages unknown": "--c-pu", "strain-wave": "--c-sw", "cycloid": "--c-cyc",
-  "spur": "--c-sp", "direct": "--c-dd", "gear not stated": "--c-gx", "ratio unknown": "--none" };
+  "spur": "--c-sp", "gear not stated": "--c-gx", "ratio unknown": "--none" };
 const CLASS_TXT = { "planetary, 1 stage": "Planetary, 1 stage", "planetary, 2+ stage": "Planetary, 2+ stage", "planetary, stages unknown": "Planetary, stages not stated", "strain-wave": "Strain wave",
-  "cycloid": "Cycloid", "spur": "Spur", "direct": "Direct", "gear not stated": "Gear not stated", "ratio unknown": "Ratio not stated" };
+  "cycloid": "Cycloid", "spur": "Spur", "gear not stated": "Gear not stated", "ratio unknown": "Ratio not stated" };
 const STAGE_BY = { stated: "stated by the maker", code: "from the model code", ratio: "from the ratio" };
 const stageTxt = (r) => { const d = r.derived || {}; return d.stages ? `${d.stages} stage${d.stages > 1 ? "s" : ""} ${STAGE_BY[d.stages_by] || ""}`.trim() : ""; };
 const TOPO_COL = { "Radial Frameless Inrunner": "--c-qdd", "Radial Slotless Frameless": "--c-sw", "Radial Frameless Outrunner": "--c-cyc", "Radial Housed DDR Torque": "--c-high",
@@ -131,6 +131,6 @@ const GROUPS = {
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
 const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
-  refd: true, hasKm: t === "motors", reflect: t === "motors", rng: {} }); // also what "Clear filters" goes back to (rail.js)
+  refd: true, hasKm: t === "motors", reflect: false, rng: {} }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

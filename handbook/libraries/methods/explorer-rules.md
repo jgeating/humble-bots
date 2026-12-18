@@ -33,6 +33,9 @@ Every library chart draws the same marker, so a reader learns it once. The share
 - **Ring:** the record has linked parts in other libraries. **Big dark edge:** hovered or opened.
 - The **Key** button on the chart lists all of it. A new mark means a new row in `keyHTML()`, never a note in the page.
 
+- **Checkbox groups** (types, colours, facets) carry Show all and Hide all above the list, the same buttons as the actuator vendor list; a new group in the shared viewer gets them from `_bar()`.
+- **Motors vs actuators** (owner, 2026-12-18): a motor has gear ratio 1:1, an actuator above 1. The motor chart no longer draws actuator-divided-by-ratio rings unless the reader turns them on.
+
 ## Check it worked
 
 Open the page cold: every value has a source on hover, no dead link in the nightly report, first paint under a few seconds.

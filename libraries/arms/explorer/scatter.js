@@ -165,6 +165,7 @@ function visible() {
   return S.rows.filter((r) => !S.off.has(gv(r)) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
 const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, buy: 1, group: 1 });
+const _bar = (w) => `<div class="sbbar"><span class="muted"></span><button type="button" class="tg" data-all="${w}">Show all</button><button type="button" class="tg" data-all="${w}" data-none="1">Hide all</button></div>`; // every checkbox group: all on, or all off, in one click
 const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
 const _n = (v) => (typeof v === "number" ? v.toLocaleString("en-US") : v ?? "");
 const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${_n(n)}</span></button>`).join("")}</div>`;
@@ -174,7 +175,7 @@ function rail() {
   const cnt = {}; S.rows.forEach((r) => (cnt[gv(r)] = (cnt[gv(r)] || 0) + 1)); const ord = G().order || [], groups = Object.keys(cnt).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99) || cnt[b] - cnt[a]);
   let facet = ""; if (CFG.facet) { const fc = {}; S.rows.forEach((r) => { const k = String(CFG.facet.get(r) ?? "unknown"); fc[k] = (fc[k] || 0) + 1; });
     const fo = CFG.facet.order || [], fk = Object.keys(fc).sort((a, b) => (fo.indexOf(a) + 1 || 99) - (fo.indexOf(b) + 1 || 99) || fc[b] - fc[a]);
-    facet = _sec("facet", CFG.facet.label, `<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}"${S.foff.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${_n(fc[g])}</span></label>`).join("")}</div>`, S.foff.size ? `${fk.length - S.foff.size} of ${fk.length}` : ""); }
+    facet = _sec("facet", CFG.facet.label, `${_bar("f")}<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}"${S.foff.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${_n(fc[g])}</span></label>`).join("")}</div>`, S.foff.size ? `${fk.length - S.foff.size} of ${fk.length}` : ""); }
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
   const active = !!(S.q || S.off.size || S.foff.size || S.rt || S.ck || S.fam);
   let buy = "";
@@ -186,7 +187,7 @@ function rail() {
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
     ${buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
-    ${_sec("group", G().label, `<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
+    ${_sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
     ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
     <p class="legend"><button type="button" class="keylink" data-key>What do the markers mean?</button>${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
@@ -200,6 +201,7 @@ function rail() {
   R.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; redo(); }));
   R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
   R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off.clear(); redo(); }));
+  R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const f = b.dataset.all === "f", set = f ? S.foff : S.off, all = [...R.querySelectorAll(f ? "[data-f]" : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
   $("reset") && ($("reset").onclick = () => { S.q = ""; S.off.clear(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });

@@ -40,7 +40,7 @@ function filtersHTML() {
   ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0])])))}
   ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${rngHTML(xk, F)}`)}
   ${sec("colour", "Colour", colorSel(t.cats, F, v))}
-  ${sec("type", ty.label, `<div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n.toLocaleString("en-US")}</span></label>`).join("")}</div>`)}
+  ${sec("type", ty.label, `<div class="sbbar"><span class="muted"></span><button class="tg" data-tyall="1">Show all</button><button class="tg" data-tyall="0">Hide all</button></div><div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n.toLocaleString("en-US")}</span></label>`).join("")}</div>`)}
   ${sec("buy", "How to buy", pre("s", [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any", c.s[s], +s ? "at least: " + BUY_TIP[s] : "everything"])))}
   ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
   ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
@@ -118,6 +118,7 @@ function bindFilters() {
   each("[data-drv]", (b) => (v.drv = b.dataset.drv));
   each("[data-enc]", (b) => (v.enc = b.dataset.enc));
   each("[data-s]", (b) => (v.minSrc = +b.dataset.s));
+  R.querySelectorAll("[data-tyall]").forEach((b) => (b.onclick = () => { TYPES[S.tab].forEach(([k]) => (b.dataset.tyall === "1" ? v.types.add(k) : v.types.delete(k))); again(); }));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.onchange = () => { const c = b.dataset.ty; b.checked ? v.types.add(c) : v.types.delete(c); again(); }));
   on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
   ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
