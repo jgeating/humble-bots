@@ -25,7 +25,7 @@ const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleStri
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
-const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px;overflow:auto">${ownIds(r.svg_markup)}</div>` :
+const sec = (r) => r.svg_markup ? `<div style="background:#fff;border-radius:6px;padding:2px;max-width:280px">${ownIds(r.svg_markup)}</div>` :
   ph(r) ? `<img alt="" src="${ph(r).src}" style="max-width:240px;max-height:180px;display:block;background:#fff;border-radius:6px"><p class="warn">Placeholder: ${E(ph(r).label)}. No exact drawing yet.</p>` :
   `<p class="warn">No drawing yet${r.drawing && r.drawing.url ? ` · <a href="${E(r.drawing.url)}" target="_blank">supplier drawing</a>` : ""}</p>`;
 const words = (t) => ({ cylinder_barrel: "cylinder barrel", rfq: "quote only", credit_card: "card checkout" })[t] || (/^https?:/.test(t || "") ? t : String(t ?? "").replace(/_/g, " "));
