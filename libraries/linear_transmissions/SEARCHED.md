@@ -2,17 +2,17 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-8 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+12 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
-| roller-screw-makers | searched | 2 | gemini, gemini (antigravity) | 2026-12-17 | 98 | 3 | 467 | no |
-| ballscrew-tw-jp | searched | 2 | gemini, gemini (antigravity) | 2026-12-17 | 101 | 3 | 254 | no |
-| ballscrew-eu-us | searched | 2 | gemini, gemini (antigravity) | 2026-12-17 | 61 | 3 | 27 | no |
-| ballscrew-cn-shops | searched | 1 | gemini | 2026-12-17 | 15 | 2 | 27 | no |
 | marketplaces | searched | 1 | gemini | 2026-12-17 | 3 | 3 | 0 | no |
+| roller-screw-makers | searched | 3 | gemini, gemini (antigravity) | 2026-12-18 | 110 | 4 | 481 | no |
+| ballscrew-tw-jp | searched | 3 | gemini, gemini (antigravity) | 2026-12-18 | 129 | 6 | 302 | no |
+| ballscrew-eu-us | searched | 3 | gemini, gemini (antigravity) | 2026-12-18 | 93 | 7 | 68 | no |
+| ballscrew-cn-shops | searched | 2 | gemini | 2026-12-18 | 25 | 4 | 33 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -48,8 +48,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ## How far each space went
 
+### marketplaces (searched)
+
+- **2026-12-17 · gemini · gemini_n_marketplaces_20261217**: 3 pages, 0 new records, saturated no. Probed major US industrial & marketplace portals; all automated non-browser paths returned JS shells or HTTP 410.
+  Queries (3): Misumi US ball screws · McMaster-Carr ball screws · AutomationDirect linear motion
+
 ### roller-screw-makers (searched)
 
+- **2026-12-18 · gemini · gemini_n_roller-screw-makers_20261218**: 12 pages, 14 new records, saturated no. Added Bosch Rexroth PLSA flanged (FEM-E-S) and cylindrical (ZEM-E-S) planetary roller screws (14 variants across d0=20-39 mm).
+  Queries (1): Bosch Rexroth PLSA FEM-E-S ZEM-E-S 20x5R 25x5R 25x10R 30x5R 30x10R 39x5R 39x10R C C0 D1 D5 L mass
 - **2026-12-17 · gemini (antigravity) · gemini_n_makers-seed_20261217**: 74 pages, 113 new records, saturated no. Rollvis RV 3.5-23, RVR 8-40, RVI 10.5-28 with direct and backdrive efficiencies.
   Queries (1): Rollvis RV RVI RVR catalog
 - **2026-12-17 · gemini · gemini_n_roller-screw-makers_20261217**: 24 pages, 354 new records, saturated no. Complete Ewellix planetary, preloaded, recirculating, and inverted roller screw families (324 SRC/SRF/PRU/PRK/SVC/SVF/PVU + 30 ISR).
@@ -57,6 +64,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-tw-jp (searched)
 
+- **2026-12-18 · gemini · gemini_n_ballscrew-tw-jp_20261218**: 28 pages, 48 new records, saturated no. Added THK MDK/BLK/MTF (22), NSK PSS/RMA (13), KSS SR miniature (4), and TBI MOTION SFU C7 rolled ballscrews (9).
+  Queries (3): THK MDK0401..1405 BLK1510..3232 MTF0601..1202 Ca C0a nut OD flange length mass · NSK Compact FA PSS0810..1520 C5 preloaded & RMA0801..1202 miniature ballscrews · KSS SR0401..0802 miniature rolled ballscrews & TBI MOTION SFU01204..03210 C7 rolled ballscrews
 - **2026-12-17 · gemini · gemini_n_ballscrew-tw-jp_20261217**: 16 pages, 223 new records, saturated no. HIWIN FSI (32-100 + Miniature 6-14), FSC, FSH high-lead, and TBI MOTION OFU/DFU precision ground ballscrews.
   Queries (2): HIWIN FSI 32-100 FSC FSH Miniature catalog · TBI MOTION OFU DFU datasheet
 - **2026-12-17 · gemini (antigravity) · gemini_n_makers-seed_20261217**: 85 pages, 31 new records, saturated no. HIWIN FSI 8-25 mm series from catalog p.67.
@@ -64,6 +73,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-eu-us (searched)
 
+- **2026-12-18 · gemini · gemini_n_ballscrew-eu-us_20261218**: 32 pages, 41 new records, saturated no. Added SKF SD/SH miniature rolled ballscrews (11), Thomson metric rolled ballscrews (9), Bosch Rexroth FEM-E-B/S (15), and Haydon Kerk TFE >60%-efficiency leadscrews (6). Confirmed igus dryspin and PBC Linear compute efficiency via interactive lead-angle formulas rather than static per-SKU tables.
+  Queries (4): SKF SD 8x2.5..16x5 & SH 6x2..12.7x12.7 miniature rolled ballscrews · Thomson KGM/KGF metric precision rolled ballscrews 12x4..32x10 · Bosch Rexroth FEM-E-B miniature (8-12 mm) & FEM-E-S standard (16-32 mm) flanged ballscrews · Haydon Kerk Pittman Kerkote TFE ZBX & BFW high-lead (>60% eff) leadscrews; igus dryspin & PBC Linear efficiency table audit
 - **2026-12-17 · gemini · gemini_n_ballscrew-eu-us_20261217**: 48 pages, 16 new records, saturated no. 16 Bosch Rexroth machine-tool FFM-E-B/FLM-E-B precision ballscrews with mass_shaft, Rnu stiffness, Tpr0 drag torque, and vmax speed.
   Queries (2): Bosch Rexroth RE 83302 FFM-E-B FLM-E-B · igus dryspin high-helix leadscrew
 - **2026-12-17 · gemini (antigravity) · gemini_n_makers-seed_20261217**: 13 pages, 11 new records, saturated no. All 11 RH Torqspline high-efficiency leadscrews (65-72% fwd, 52-70% backdrive) with sleeve nut USD prices.
@@ -71,11 +82,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-cn-shops (searched)
 
+- **2026-12-18 · gemini · gemini_n_ballscrew-cn-shops_20261218**: 10 pages, 6 new records, saturated no. Added 5 Tuli-shop card-priced TBI SFNU C7 ball nuts ($73-$141) and 1 DOLD Mechatronik low-cost SFU1605 ball nut (EUR 25).
+  Queries (2): Tuli-shop TBI MOTION SFNU01605..03205 single-unit card checkout prices & nut weights · DOLD Mechatronik SFU1605 low-cost C7 ball nut EUR card checkout
 - **2026-12-17 · gemini · gemini_n_ballscrew-cn-shops_20261217**: 15 pages, 27 new records, saturated no. 27 distinct KGG GT stock C5/Ct7 miniature ballscrews (GT0805G shares identical envelope/ratings with GT0805).
   Queries (2): KGG GT miniature ballscrew PDF drawings · StepperOnline ball screw catalog
-
-### marketplaces (searched)
-
-- **2026-12-17 · gemini · gemini_n_marketplaces_20261217**: 3 pages, 0 new records, saturated no. Probed major US industrial & marketplace portals; all automated non-browser paths returned JS shells or HTTP 410.
-  Queries (3): Misumi US ball screws · McMaster-Carr ball screws · AutomationDirect linear motion
 
