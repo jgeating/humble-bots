@@ -26,12 +26,12 @@ IND = dict(TAX['industries'])
 HOME = (42.3601, -71.0589)   # Boston City Hall; the page can measure from any town
 FINISH = {'anodize', 'chem_film', 'plating', 'powder_coat', 'passivation', 'heat_treat', 'blasting', 'laser_marking'}
 MILLS = {'cnc_mill_3ax', 'cnc_mill_4ax', 'cnc_mill_5ax', 'cnc_router', 'mill_turn'}
-SHEET2D = {'sheet_laser', 'waterjet', 'plasma', 'sheet_punch'}
+SHEET2D = {'sheet_laser', 'tube_laser', 'waterjet', 'plasma', 'sheet_punch'}
 
 # loose words agents use -> process ids
 ACC = r'rotary|indexer|robot|cobot|automation|loader|presetter|insertion|pem|tool ?setter|bar ?feed|chiller|saw\b'
 PSYN = [(r'photo.?(chem|etch)|chemical (etch|machin|mill)|\bpcm\b', 'photo_etching'), (r'electroform', 'electroforming'),
-        (r'hole.?popper|edm.?drill', 'edm_sinker'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
+        (r'hole.?popper|edm.?drill', 'edm_sinker'), (r'tube.?laser|laser.?tube|trulaser tube|lasertube|fabri ?gear|bytube', 'tube_laser'), (r'fiber.?laser|laser.?cut', 'sheet_laser'), (r'vtl|vertical turret|vertical lathe', 'cnc_turn'),
         (r'jig.?bor|jig.?grind|drill.?tap|tapping cent|hsmc', 'cnc_mill_3ax'), (r'hon(e|ing)|lap(ping|master)?\b', 'grinding'),
         (r'optical|comparator|height ?gau|keyence|measur|micro-?vu|smartscope|profilometer', 'inspection_cmm'),
         (r'shear|\broll|iron ?worker|forming', 'fabrication'), (r'\bfinish', 'blasting'), (r'grain|deburr|tumbl|vibratory', 'blasting'), (r'5[- ]?ax|five[- ]?ax', 'cnc_mill_5ax'), (r'4[- ]?ax|four[- ]?ax|4th axis', 'cnc_mill_4ax'),

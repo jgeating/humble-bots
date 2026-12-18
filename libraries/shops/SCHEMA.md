@@ -23,7 +23,7 @@ or submit a quote form. Derived data only.
    "locations": [{"city": "", "region": "", "country": "", "lat": 0, "lon": 0}],
    "employees": null, "founded": null,
    "processes": ["cnc_mill_3ax", "cnc_mill_5ax", "cnc_turn", "mill_turn", "swiss", "edm_wire", "edm_sinker",
-                 "grinding", "sheet_laser", "sheet_bend", "waterjet", "plasma", "welding", "fabrication",
+                 "grinding", "sheet_laser", "tube_laser", "sheet_bend", "waterjet", "plasma", "welding", "fabrication",
                  "3dp_metal", "3dp_polymer", "injection_molding", "urethane_casting", "die_casting",
                  "anodize", "plating", "powder_coat", "heat_treat", "inspection_cmm", "assembly", "pcb"],
    "materials": ["aluminium", "steel", "stainless", "titanium", "plastics", "..."],
@@ -49,6 +49,7 @@ or submit a quote form. Derived data only.
   in `notes` for networks that also run their own factories (Protolabs, Fictiv's own plants); `network_partner`
   a shop publicly named as a partner of a network (`network` = network name); `lead` too little to place.
 - `machines[].type` uses the process ids above. `count` null when not stated.
+- `sheet_laser` covers flat sheet, plate and plastics; `tube_laser` covers rotary / 3-D tube, pipe and structural-profile laser cutting.
 - `lat`/`lon`: from the street address when the shop states one (geocode with public data, say how in
   `geo_basis`), else the city centre (`geo_basis: city`).
 

@@ -615,6 +615,21 @@
 - paperlessparts.com press release (Vortex -> vortexmetal.com)
 - runsignup sponsor page (M&H -> mheng.com)
 
+## gemini_n_tube-laser_20261217
+
+- OSH Cut tube laser cutting 6061 aluminum OD wall thickness max length file types lead time minimum order machines locations (site:oshcut.com)
+- SendCutSend tube or pipe laser cutting FAQ (site:sendcutsend.com) -> confirmed NO tube/pipe laser cutting yet (waitlist only; sheet/plate/CNC billet only; left out of tube_laser)
+- Fabworks tube laser cutting 6061 aluminum OD wall thickness length file types lead time minimum order machines address (site:fabworks.com)
+- RMFG tube laser cutting 6061 aluminum OD wall thickness max length file types instant quote lead time minimum order address machines (site:rmfg.com)
+- Xometry laser tube cutting 6061 aluminum OD wall thickness max length file types lead time minimum order instant quote (site:xometry.com)
+- Protolabs and Protolabs Network tube laser cutting -> flat sheet metal and CNC machining only, no dedicated rotary tube laser (left out of tube_laser)
+- Ponoko, Fictiv, Protocase, eMachineShop tube laser cutting -> flat sheet laser / CNC / tube bending only, no 3D rotary tube laser (left out of tube_laser)
+- instant quote tube laser cutting 6061 aluminum online USA and Canada no minimum
+- fast turn custom tube laser cutting 6061 aluminum job shop USA TruLaser Tube OR BLM OR FabriGear OR ByTube OR Bodor OR HSG
+- tube laser cutting 6061 aluminum prototype low volume New England MA NH CT NY NJ PA
+- custom laser tube cutting aluminum 6061 fast turnaround Midwest OH MI IL WI, West/South CA TX UT CO NV AZ FL, Canada ON QC BC MB
+- site-scoped verification across 38 vendor domains for aluminum/6061 support, OD/wall/length limits, file types, quoting mode, lead time, min order, machines, and addresses
+
 ## Blocked
 
 - https://www.freeform.co: 403 (claude_n_digital-factories_20261216)
@@ -869,3 +884,4 @@
 - hhengineering.com: 403 (claude_n_resolve-7_20261215)
 - mhengineering.com: Incapsula (not M&H's site; theirs is mheng.com) (claude_n_resolve-7_20261215)
 - Thomasnet/GlobalSpec/YellowPages/BBB: not fetched (403 per brief); BBB/YP facts taken from search snippets only (claude_n_resolve-7_20261215)
+- Direct shell HTTP fetches returned 403 in sandbox environment; all vendor facts were gathered and cross-checked via web search scoped to each vendor's own domain (site:<domain>). (gemini_n_tube-laser_20261217)
