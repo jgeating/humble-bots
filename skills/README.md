@@ -10,6 +10,7 @@ The one home for shared agent skills: each folder is a `SKILL.md` plus any scrip
 | [`quiet-cooling`](quiet-cooling/SKILL.md) | thermal | Quiet forced-air cooling: heat map, fins, duct, fan, soft mount, then CFD |
 | [`magnetic-fea`](magnetic-fea/SKILL.md) | em | Magnetostatic FEA for PM and PCB-stator machines |
 | [`screw-modeling`](screw-modeling/SKILL.md) | cad | Real fasteners and holes in CAD |
+| [`structural-brackets`](structural-brackets/SKILL.md) | cad | Brackets stiff for their weight and makeable: tool directions, wheelbase, ribs, section numbers |
 | [`sketch-geometry`](sketch-geometry/SKILL.md) | cad | Planar outlines built like a CAD sketch |
 | [`onshape-api-tools`](onshape-api-tools/SKILL.md) | cad | Onshape REST API, exports, MCP setup |
 | [`onshape-featurescript`](onshape-featurescript/SKILL.md) | cad | Writing and testing FeatureScript |

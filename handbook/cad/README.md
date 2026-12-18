@@ -1,7 +1,7 @@
 ---
 owner: cad-architect
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-18
 sources: [owner feedback 2026-11-27 to 2026-12-16, cad/METHOD.md, cad/METHOD_TRADE.md, cad/AGENT.md, cad/dfm/RULES.md, tools/cad/, skills/screw-modeling/, cad/agents/cad-*.md]
 ---
 
@@ -20,7 +20,9 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 7. **One owner per interface.** Geometry another stream owns is never set or derived here: send measured facts and a proposal, model what comes back ([interface changes](methods/interface-change.md)).
 8. **Blind critics, two lenses.** A DFM reviewer and a clearance critic, each a fresh context, report facts with severity and a re-runnable check; only the architect edits and triages ([DFM](../../cad/agents/cad-dfm-review.md), [clearance](../../cad/agents/cad-clearance-critic.md)).
 9. **Show the real model.** Real CAD screenshots in the standard view (axis horizontal, motor left, output right, section, parallel projection), tidy tree ([handover hygiene](methods/handover-hygiene.md)); say when a state is saved and ready to open. Script-built geometry: judge it yourself, then show every version in [cadview](../../tools/viewer/README.md); check in per meaningful unit, not per feature, once the direction is settled.
-10. **CAM only after the owner approves the CAD;** scratch-post every job; the owner runs the machine ([`cad/AGENT.md`](../../cad/AGENT.md) §5).
+10. **Structure that earns its mass.** Fix the tool directions first (default: two setups along the bolt-install direction), then put material on the load lines: wide wheelbase at each interface, a bolt under every wall, ribs that end on something, depth before lightening, cutter-sized fillets, one clean outline outside (rounds that read, no bolt-on lumps). Print section numbers beside every candidate and let the owner rate them ([structural-brackets](../../skills/structural-brackets/SKILL.md)).
+11. **A blind DFM pass on every new part before it is called done.** Clash-clean is not makeable: a fresh reviewer finds the 0.02 mm walls and the unreachable slots ([DFM](../../cad/agents/cad-dfm-review.md)).
+12. **CAM only after the owner approves the CAD;** scratch-post every job; the owner runs the machine ([`cad/AGENT.md`](../../cad/AGENT.md) §5).
 
 ## Methods
 

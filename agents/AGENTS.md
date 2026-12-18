@@ -29,6 +29,7 @@ For several model agents (Claude, Gemini, ChatGPT) and one owner building real h
   - Analytical B-rep only.
   - Bearings by ISO 281 / ISO 76.
   - Every screw and hole modelled as the real part ([`skills/screw-modeling`](skills/screw-modeling/SKILL.md)).
+  - Every structural part designed for stiffness per gram and a two-setup mill ([`skills/structural-brackets`](skills/structural-brackets/SKILL.md)).
 - **Reporting:**
   - Visual first, with 10× less prose.
   - Every operating point shows the watts dissipated.
