@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-26 drops · 21 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+29 drops · 23 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,7 +10,6 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | aliexpress-makers | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | pneumatic-oem | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-13 | 3 | 7 | 23 | no |
-| metals-shops | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-13 | 9 | 2 | 0 | no |
 | extrusion-catalogs | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-13 | 8 | 1 | 0 | no |
 | custom-extruders | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-13 | 6 | 2 | 6 | no |
 | vendor-list | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) | 2026-12-15 | 94 | 250 | 102 | no |
@@ -23,12 +22,15 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | fill-outer2 | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 14 | 0 | 0 | no |
 | fill-sections-kgm | searched | 1 | claude-subagent (claude-opus-5-5), extrusions brief E1 (evening run) | 2026-12-16 | 38 | 4 | 0 | no |
 | housings | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 65 | 8 | 44 | no |
+| fill-outer-size | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 3 | 0 | 0 | no |
 | pneumatic-tube-world | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 130 | 34 | 129 | no |
+| vector-sections | searched | 1 | claude-subagent (claude-sonnet-5-5), extrusions brief vector-sections | 2026-12-17 | 36 | 3 | 67 | no |
+| metals-shops | searched | 2 | claude-subagent (claude-sonnet-5-5), library@gemini (Gemini 4 Carbon) | 2026-12-17 | 31 | 6 | 1 | no |
 | fixes | searched | 2 | claude (library agent), claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-16 | 8 | 2 | 0 | yes |
 | pneumatic-tube-cn | searched | 6 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 530 | 16 | 319 | no |
-| pneumatic-tube-eu | searched | 4 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 41 | 12 | 83 | no |
 | aliexpress | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 45 | 37 | 1 | yes |
 | marketplaces | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 46 | 11 | 36 | no |
+| pneumatic-tube-eu | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5), library@gemini (Gemini 4 Carbon) | 2026-12-17 | 69 | 16 | 104 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 | cn-1688 | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
@@ -94,6 +96,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | Tectra Automation | 2026-12-15 | 0 | blocked | – | nothing (cert error per master) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | TNutz | 2026-12-15 | 0 | blocked | tnutz.com | nothing (bot check per master) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | Foshan Sinogar Aluminium Co., Ltd. | 2026-12-14 | 0 | partial | sedinoaluminium.com | per-size tables as pictures in product descriptions: SDNC 6431 (d32-125), 6430 square (d32-100), Type B compact (d20-100), 6431 mickey SMC (d32-100) | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions brief E1 |
+| Jindal Aluminium Ltd. | 2026-12-15 | 1 | partial | pscaluminium.com | vector outlines and kg/m for every die in the catalogue; no price (dealer sells by kg) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices), claude-subagent (claude-sonnet-5-5), extrusions brief vector-sections |
 | Ningbo Xinchao Automatization Component Co., Ltd. (XCPC) | 2026-12-14 | 0 | partial | xcpc.com | own site found; tube page lists DNC 32-125, SI 32-200, DNT 32-100, ADN 12-63, ADVU 20-80, SDA/CQ2 12-100 bores with photos; no profile dimensions, catalogue PDF page 110 the same | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-5), extrusions brief E1 |
 | 1688.com | 2026-12-15 | 0 | done | 1688.com | no new page read this round | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | 3D Printing Canada | 2026-12-15 | 0 | done | 3dprintingcanada.com | no new page read this round | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
@@ -172,7 +175,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | JAC Products | 2026-12-15 | 0 | done | jacproducts.com | master notes: automotive roof racks/ditch mouldings, captive extrusion | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | Jambo Gear Precision Industries Co. | 2026-12-15 | 0 | done | jambo-gear.en.alibaba.com, panjiva.com | Alibaba profile snippet: Xinwu, Taoyuan; industrial aluminium extrusion main business since 2000; also bicycle forgings, solar frames, LED lighting; US shipments since 2007 (HS 7616.99). / die cost: None; MOQ: 300 kg (Alibaba price tier, per vendor master); lead time: None; alloys: None (https://jambo-gear.en.alibaba.com/company_profile.html (search snippet)) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | Jiangsu Jinmeicheng | 2026-12-15 | 0 | done | sourceready.com | Snippets: Jiangsu Jinmeicheng Metal Products Co., Suzhou, est. 2018, 11-50 staff, in-house tooling; thermal-break, industrial, curtain-wall profiles, fire-resistant windows. | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
-| Jindal Aluminium Ltd | 2026-12-15 | 0 | done | jindalaluminium.com, alcircle.com | own site again returned only a title; alcircle listing snippet: MOQ 1000 kg, customisation on request, 11 presses / die cost: None; MOQ: 1000 kg (alcircle listing snippet); lead time: None; alloys: None (https://www.alcircle.com/biz/product/jindal-aluminium-sections-11689) | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | JK Aluminum Co., Ltd. | 2026-12-15 | 0 | done | – | master notes: Paju extruded profile maker, job-site listing only | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | KosmosProfil (KLAK) | 2026-12-15 | 0 | done | – | no new page read this round | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
 | Landefeld | 2026-12-15 | 0 | done | landefeld.de | search snippet: round tubes steel 1.0037 or aluminium EN AW-6060 | claude-subagent (claude-opus-5-5), extrusions collector round 2 (with 3 helper contexts for the C-CN, C-other and D slices) |
@@ -304,10 +306,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | pdf.directindustry.com | HTTP 403 to curl | 2026-12-13, 2026-12-15 | 4 |
 | pneumaxspa.com | www.pneumaxspa.com / pneumaxspa.com / www.pneumax.it: no connection (HTTP 000) 2026-12-15; not a site refusal | 2026-12-15 | 1 |
 | polycase.com | Cloudflare challenge | 2026-12-15 | 1 |
+| previously recorded site-refused hosts i | Previously recorded site-refused hosts in SEARCHED.md (1688.com, alibaba.com, aliexpress item pages, camozzi.com, ebay.com, globalsources.co | 2026-12-17 | 1 |
 | reichelt.de | 503 | 2026-12-15 | 1 |
 | sager.com | no connection | 2026-12-15 | 1 |
 | session network (since allowed) | session network (since allowed): www.mcmaster.com, www.metalsdepot.com, www.directindustry.com, us.misumi-ec.com, www.onlinemetals.com, drp. | 2026-12-13 | 1 |
-| shop.inometa.de | shop.inometa.de: prices only after configuring and logging in (Login / Register), not tried | 2026-12-15 | 1 |
+| shop.inometa.de | shop.inometa.de: login wall for per-metre prices (already in LOGIN_QUEUE.md; not attempted) | 2026-12-15, 2026-12-17 | 2 |
 | soselectronic.com | 403 | 2026-12-15 | 1 |
 | starrapid.com | starrapid.com: cert error (master); used search snippet only | 2026-12-15 | 1 |
 | stuermer-machines.com | 404 (search hit, page gone) | 2026-12-13 | 1 |
@@ -326,6 +329,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | host | why (latest) | when | drops |
 |---|---|---|---|
 | ftp.festo.com | and Documentation/2014/EN/DNC_EN.PDF: curl exit 000 (TLS handshake fails, unknown CA via proxy, even with proxy CA bundle); not an HTTP refu | 2026-12-13 | 1 |
+| inometa.de | and  HTTP 403 from sandboxed shell client (stopped immediately, not retried; indexed public AGB and cached datasheet citations used) | 2026-12-17 | 1 |
 
 ## How far each space went
 
@@ -333,11 +337,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-oem_20261213**: 3 pages, 23 new records, saturated no. Only Chalco published section tables (outer, bore, corner hole d). No OEM (Festo, SMC, Airtac, Metal Work etc.) sells bare barrel or shows tube mass/price; Camozzi/Parker/Mecafluid/DirectIndustry 403, ftp.festo.com unreachable. No prices or mass found; Chalco is RFQ, MOQ 500 kg.
   Queries (7): ISO 15552 aluminium profile tube barrel price per metre · Festo DNC profile barrel dimensions corner hole datasheet · pneumatic cylinder profile tube ISO 15552 buy by the metre · ISO 15552 aluminium cylinder profile tube bore 32-63 per metre price buy · pneumatic cylinder barrel extrusion profile ISO 15552 section drawing weight kg/m · Festo DNC-40 barrel profile mass per metre drawing pdf · aluminum cylinder tube ISO 15552 DSBC supplier price per meter 6063 T5
-
-### metals-shops (searched)
-
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_metals-shops_20261213**: 9 pages, 0 new records, saturated no. Web search worked, but WebFetch cannot resolve any shop host (Misumi, Metals Depot, directindustry, Bimba). No shop page read. Search found no per-metre shop listing of ISO 15552 barrel profile; Misumi corner holes appear only as an end-tapping alteration on plain tube. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: Speedy Metals, alu-verkauf, McMaster (JS shell) read: only plain tube, no corner-bore closed profile; Metals Depot, OnlineMetals, Misumi US, Metals4U, RS 403; Aluminium Warehouse no connect. Honest zero yield; no shop sells ISO 15552 barrel profile by the metre in what was reachable.
-  Queries (2): aluminium profile ISO 15552 cylinder tube extrusion bore 40 corner holes buy per metre · Misumi aluminum square pipe with corner holes extrusion hollow profile
 
 ### extrusion-catalogs (searched)
 
@@ -402,10 +401,26 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_housings_20261215**: 65 pages, 44 new records, saturated no. Most Chinese housing extruders are custom-only, with no dimensions. Jindal PSC-JA.pdf is the richest source: drawings and kg/m per die, but the alloy is not stated per die. Hengdong own site is 429. Misumi US and DirectIndustry were already blocked, so not retried.
   Queries (8): electric cylinder aluminium profile · servo motor housing extrusion · linear actuator housing profile · linear module housing · LED driver aluminium housing · power supply housing extrusion · heatsink housing screw boss · extruder standard profile catalogue kg/m (Jindal, Hindalco, Hydro, Alfiniti, Bora, Turkish)
 
+### fill-outer-size (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_outer-size_20261217**: 3 pages, 0 new records, saturated no. Filled Sinogar ADVU 16/20/25 outer size (table image). The other 96 L0 records are listed as not published in the 12-16 notes or need blocked hosts.
+
 ### pneumatic-tube-world (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_pneumatic-tube-world_20261215**: 130 pages, 129 new records, saturated no. Turkish extruders (Özen, Punto: same dies and kg/m) are the richest non-China source with a section drawing and kg/m per profile; Erkan Hidrolik (TR) sells profile barrels by the metre with card checkout (TRY, outside the FX table). Pneuparts (NL) sells ICP 3 m tubes online, prices hidden. Taiwan (Honest Prosper) and Korea (Al-trion) give bore/OD/holes without mass. Italian makers (Pneumax, Tecnoprofili, Alutec) unreachable; Camozzi and Janatics 403. Not saturated: Germany/Spain/Poland/Czechia/US/UK queries found no bare-barrel per-bore data.
   Queries (34): tubo profilato cilindri pneumatici ISO 15552 kg/m alesaggio catalogo pdf · Zylinderrohr Profil ISO 15552 Aluminium kg/m Bohrung 32 40 50 63 Meterware · pneumatic cylinder kit barrel profile ISO 15552 sold per metre UK shop · Janatics aluminium profile barrel tube pneumatic cylinder kit catalogue · profile tube / profile barrel ISO 15552 kg/m cylinder kit components spare parts catalogue · Metal Work kit cylinder ISO 15552 profile tube spare part code tubo kit componenti · Mindman cylinder kit tube aluminium profile MCQV kit parts catalogue · pnömatik silindir profil borusu ISO 15552 kg/m kesit · Aluminium Zylinderprofil Pneumatikzylinder Profilrohr Meterware kaufen Bohrung 50 · profile barrel extrusion for pneumatic cylinders catalogue weight kg/m tie rod profile manufacturer Europe · pneumatic cylinder tube aluminium profile manufacturer India ISO 15552 profile tube kg per meter chart · pnömatik silindir profili alüminyum profil kataloğu gr/m · profil do siłowników pneumatycznych aluminiowy kg/m katalog ISO 15552 sprzedaż metr · aluminium-profiles-italy.eu pneumatica tubi calibrati ISO 15552 (Omar mirror, skipped) · Tecnoprofili profilati alluminio cilindri pneumatici · indiamart pneumatic cylinder aluminium profile tube ISO 15552 price per meter kg · Taiwan cylinder kit aluminum profile tube SI SC DNC kits manufacturer catalogue weight kg/m · componenti per cilindri tubo profilato ISO 15552 testate pistone kit · Zylinderbausatz Pneumatik Profilrohr ISO 15552 Rohr Meter · cylinder tube / barrel tube ISO 15552 profile 3 metre spare webshop · tubo perfil cilindro neumático ISO 15552 venta por metro aluminio perfil kit · profilová trubka pneumatický válec ISO 15552 hliníkový profil metr · Jindal Aluminium section catalogue pneumatic cylinder profile die number kg/m · pnomatik profilleri alüminyum profil kodu kg/m; silindir profili alüminyum profil katalog pnömatik ağırlık; Pnömatik Profiller alüminyum · profilati per pneumatica alluminio estrusione cilindri (only Omar mirrors: pneumatica.sm, cilindri-iso.eu, automazione.sm) · Pneumatikprofile / Zylinderprofile Aluminium Strangpress Katalog · aluminium extrusion catalogue pneumatic cylinder profiles Greece/Spain/Portugal/Poland; Vietnam/Thailand/Malaysia/Indonesia/Korea · indiamart.com pneumatic cylinder aluminium profile tube; cylinder barrel aluminium profile ISO VDMA tube per meter (indiamart/tradeindia/exportersindia) · pneumatic cylinder kit India profile tube end cover; profile tube kit Korea/Taiwan/Japan · perfil de alumínio para cilindro pneumático (PT); camisa perfil aluminio cilindro neumatico (ES); профиль для пневмоцилиндра (RU); پروفیل جک پنوماتیک (FA) · 공압 실린더 튜브 알루미늄 프로파일 (KO); エアシリンダ チューブ 押出 形材 (JA); 氣壓缸 鋁管 型材 台灣 (ZH-TW) · 2000-47 2000-48 alüminyum profil pnömatik; profile codes 3417 3418 3419 · pnömatik silindir alüminyum profil boru metre fiyatı; silindir borusu alüminyum profil metre fiyat KDV · ISO 15552 profile barrel spare 40mm UK; Profilrohr Ersatzteil Pneumatikzylinder ISO 15552 Rohr einzeln kaufen
+
+### vector-sections (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5), extrusions brief vector-sections · claude_n_vector-sections_20261217**: 36 pages, 67 new records, saturated no. Every filed section: single connected outline with at least one void, bounding box equal to the two printed envelope numbers within 1.2 % of the mass-derived scale, published kg/m within 1 % of the section at 2.70 g/cm3 (max 0.96 %).
+  Queries (3): Jindal PSC-JA.pdf: page.get_drawings() fills on every kg/m page, union per cell, closed and hollow, matched to the printed envelope and kg/m · pump body and actuator body (PDF pages 1192-1212) · motor body (PDF pages 1213-1227)
+
+### metals-shops (searched)
+
+- **2026-12-17 · library@gemini (Gemini 4 Carbon) · gemini_n_buyability_20261217**: 22 pages, 1 new records, saturated no. Zero US online metals/MRO shops sell bare ISO 15552 cylinder barrel extrusions by credit card without a quote; for non-barrel closed corner-channel profiles, Bopla Alubos 1000 mm Meterware bars (ABP 600-1000..ABP 2070-1000) are buyable today by US consumer credit card on Mouser ($205.43/m in stock for ABP 1000-1000) and Newark ($199.43/m).
+  Queries (4): Bopla 84060000 84080000 84820000 84090001 84100000 84040000 84130000 84680000 84207000 Mouser Newark 1000 mm · site:amazon.com pneumatic cylinder tube ISO 15552 DNC aluminum profile · site:tameson.com cylinder barrel profile tube ISO 15552 · site:boxenclosures.com custom length minimum; Takachi 1000 mm custom length MOQ
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_metals-shops_20261213**: 9 pages, 0 new records, saturated no. Web search worked, but WebFetch cannot resolve any shop host (Misumi, Metals Depot, directindustry, Bimba). No shop page read. Search found no per-metre shop listing of ISO 15552 barrel profile; Misumi corner holes appear only as an end-tapping alteration on plain tube. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: Speedy Metals, alu-verkauf, McMaster (JS shell) read: only plain tube, no corner-bore closed profile; Metals Depot, OnlineMetals, Misumi US, Metals4U, RS 403; Aluminium Warehouse no connect. Honest zero yield; no shop sells ISO 15552 barrel profile by the metre in what was reachable.
+  Queries (2): aluminium profile ISO 15552 cylinder tube extrusion bore 40 corner holes buy per metre · Misumi aluminum square pipe with corner holes extrusion hollow profile
 
 ### fixes (searched)
 
@@ -429,17 +444,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-tube_20261213**: 8 pages, 66 new records, saturated no. Chalco, HTS Alu dimension tables ingested (no wall, mass or price); Eastai MIC page gives only USD 4.3/kg MOQ 1000 kg; Chinese-language queries and Alibaba not tried
   Queries (3): ISO 15552 cylinder tube price per meter made-in-china · Ningbo aluminum cylinder tube DNC SI manufacturer · indiamart pneumatic cylinder aluminium profile tube
 
-### pneumatic-tube-eu (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_fill-outer_20261215**: 15 pages, 0 new records, saturated no. 10 of 15 Omar MM envelopes + sections (unchecked, no Omar kg/m). 5 left null: ear shape not fixed by the drawing.
-  Queries (1): fill: outer envelope of Omar serie 80/90 from each size's drawing
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_inometa_20261215**: 6 pages, 23 new records, saturated no. INOMETA (Herford, DE) publishes kg/m for every stocked pneumatic profile: 14 MM (mickey-mouse) sizes with full ear dimensions, 6 compact, 3 short-stroke. 8 MM sections built from the table and checked against kg/m.
-  Queries (3): pneumatic cylinder profile tube aluminium kg/m DXF download ISO 15552 profile barrel · cylinder barrel profile weight kg/m ISO 15552 tube catalogue pdf aluminium extruded honed · Zylinderrohr Profilrohr ISO 15552 Gewicht kg/m Aluminium DXF Download Pneumatikzylinder Bausatz
-- **2026-12-14 · claude-subagent (claude-opus-5-5) · claude_n_new-extruders_20261214**: 20 pages, 60 new records, saturated no. Omar srl (Milan) 53 drawings across ISO 15552 square, mickey-mouse, tie-rod, short-stroke, ISO 21287 compact and Light series; Technomatic (GR) 7 rows with kg/m. Poland/Turkey searches found only complete cylinders.
-  Queries (4): profil aluminiowy do siłowników pneumatycznych ISO 15552 · pnömatik silindir alüminyum profil boru ISO 15552 · pneumatic cylinder profile tube supplier Turkey profil boru · DIN 59705 / Omar alluminio
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-tube_20261213**: 0 pages, 0 new records, saturated no. search results were only complete cylinders (Festo, Tameson, eBay) and plain round tube; no EU seller of bare ISO 15552 barrel by the metre found
-  Queries (4): Zylinderrohr ISO 15552 Meter kaufen · profile aluminium tube verin ISO 15552 · Profilrohr Ersatz DNC-40 · spare cylinder barrel ISO 15552 sold by length
-
 ### aliexpress (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_pneumatic-tube-cn-deep_20261215**: 5 pages, 0 new records, saturated yes. No captcha met. Every in-scope hit (one) is already in the registry; two result pages past it with no new find. Results are complete cylinders, round tube, PU hose, door-lock cylinders.
@@ -457,4 +461,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (2): made-in-china search terms (17) · alibaba trade search (captcha)
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_marketplaces_20261213**: 12 pages, 22 new records, saturated no. Per-metre prices essentially absent: B2B listings price per kg/ton or per m with MOQ 1000 m and masked ranges; AliExpress/Amazon/eBay/IndiaMART yield only complete cylinders (eBay and Global Sources 403). Geometry came from Chalco and Wellste tables (7+4+9 records), quote-only.
   Queries (5): made-in-china DNC cylinder tube · alibaba cylinder tube per meter · indiamart aluminium cylinder tube · aliexpress cylinder barrel · per-metre DNC price
+
+### pneumatic-tube-eu (searched)
+
+- **2026-12-17 · library@gemini (Gemini 4 Carbon) · gemini_n_buyability_20261217**: 28 pages, 21 new records, saturated no. Settled INOMETA B2B terms (EUR 250 semi-finished order minimum, Net-30, 9%-pt B2B default interest) and discovered AZ Pneumatica 3200 mm ISO 15552 barrel bars (Series N 000.510.7..000.515.7 and Series E Easy four-ear 000.530.7..000.535.7) with published kg/m and a local Massachusetts US subsidiary (AZ Pneumatics LLC, Stoughton, MA).
+  Queries (4): site:inometa.de AGB Verkaufs- und Lieferbedingungen Halbzeuge 250 Mindestauftragswert · barre per camicia ISO 15552 000.510.7 000.511.7 000.530.7 000.531.7 AZ Pneumatica · site:pneuparts.com TUBE40ICP3000 betalen ruilen-en-retourneren · rura profilowa ISO 15552 koszyk; tube profile ISO 15552 3000 panier
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_fill-outer_20261215**: 15 pages, 0 new records, saturated no. 10 of 15 Omar MM envelopes + sections (unchecked, no Omar kg/m). 5 left null: ear shape not fixed by the drawing.
+  Queries (1): fill: outer envelope of Omar serie 80/90 from each size's drawing
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_inometa_20261215**: 6 pages, 23 new records, saturated no. INOMETA (Herford, DE) publishes kg/m for every stocked pneumatic profile: 14 MM (mickey-mouse) sizes with full ear dimensions, 6 compact, 3 short-stroke. 8 MM sections built from the table and checked against kg/m.
+  Queries (3): pneumatic cylinder profile tube aluminium kg/m DXF download ISO 15552 profile barrel · cylinder barrel profile weight kg/m ISO 15552 tube catalogue pdf aluminium extruded honed · Zylinderrohr Profilrohr ISO 15552 Gewicht kg/m Aluminium DXF Download Pneumatikzylinder Bausatz
+- **2026-12-14 · claude-subagent (claude-opus-5-5) · claude_n_new-extruders_20261214**: 20 pages, 60 new records, saturated no. Omar srl (Milan) 53 drawings across ISO 15552 square, mickey-mouse, tie-rod, short-stroke, ISO 21287 compact and Light series; Technomatic (GR) 7 rows with kg/m. Poland/Turkey searches found only complete cylinders.
+  Queries (4): profil aluminiowy do siłowników pneumatycznych ISO 15552 · pnömatik silindir alüminyum profil boru ISO 15552 · pneumatic cylinder profile tube supplier Turkey profil boru · DIN 59705 / Omar alluminio
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-tube_20261213**: 0 pages, 0 new records, saturated no. search results were only complete cylinders (Festo, Tameson, eBay) and plain round tube; no EU seller of bare ISO 15552 barrel by the metre found
+  Queries (4): Zylinderrohr ISO 15552 Meter kaufen · profile aluminium tube verin ISO 15552 · Profilrohr Ersatz DNC-40 · spare cylinder barrel ISO 15552 sold by length
 
