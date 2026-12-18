@@ -242,7 +242,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
   el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + " families" : _n(rs.length) + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
-    ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span>in order of ${esc(F(S.x)[0])} · swipe</span></div>
+    ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span></div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
