@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import records as rec, searchlog, progress, privacy, pipeline as pl  # noqa: E402  (shared with the arms library)
+from common import records as rec, searchlog, progress, privacy, files, pipeline as pl  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
@@ -26,6 +26,7 @@ import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
 import explorer_data  # noqa: E402
 import gear_class  # noqa: E402
+import direct  # noqa: E402  (1:1 -> motors, owner 2026-12-18)
 import drive_meta  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -214,8 +215,7 @@ def motors_compact():
     for r in ms:
         r["derived"] = motorlib.derive(r)
         links.attach_links(r)
-    est = motorlib.attach_estimates(ms)
-    return ms, est
+    return ms
 
 
 def link_motors(acts, motors):
@@ -266,7 +266,8 @@ def build(check=False):
         if r["id"] in seen:
             r["id"] = slug(f"{r['vendor']}_{r['name']}")
         seen.add(r["id"])
-    motors, motor_est = motors_compact()
+    motors = motors_compact()
+    acts, d11 = direct.split(acts)  # a motor is 1:1, an actuator is > 1:1 (owner 2026-12-18)
     link_motors(acts, motors)
     for r in acts:
         r["flags"] = sorted(set(r["flags"] + rec.implausible(r, PLAUSIBLE)))
@@ -277,9 +278,21 @@ def build(check=False):
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
-    pl.attach_photos(HERE, acts)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
+    pl.attach_photos(HERE, acts + d11)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
     progress.attach("actuators", acts)  # per-record progress chain and blockers (owner 2026-12-16)
+    for r in d11:
+        r["flags"] = sorted(set(r["flags"] + rec.implausible(r, PLAUSIBLE)))
+        r["derived"] = derive(r)
+        r["tier"] = tier(r)
+        r["agree"] = sorted(r.get("agree", []))
+    links.attach(d11)
+    moved, dup = direct.as_motors(d11, motors, dup_key)
+    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))
     progress.attach("motors", motors)
+    motors += moved
+    motor_est = motorlib.attach_estimates(motors)
+    n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
+                                  {**{r["id"]: m["id"] for r, m in zip([x for x in d11 if x["id"] not in dup], moved)}, **dict.fromkeys(dup)})
     lin = lineage.attach(acts, drops)
     for r in acts:  # one country style for readers, as the motors: ISO codes ("Poland" -> "PL")
         for k in ("made_in", "country"):
@@ -292,6 +305,8 @@ def build(check=False):
     searchlog.write(HERE, drops, coverage.COVERAGE_MD, "actuators")
     meta = {"built": __import__("datetime").date.today().isoformat(), "n_actuators": len(acts),
             "n_vendors": len({r["vendor"] for r in acts}), "n_motors": len(motors),
+            "split": {"rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)", "moved_to_motors": len(moved),
+                      "already_in_motor_base": dup, "thumbs_moved": n_thumb},
             "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "coverage": coverage.summarize(drops),
             "drops": [{"drop": d.get("drop"), "kind": d.get("kind", "records"), "path": d["path"],
                        "n": len(d.get("records", [])) or len(d.get("links", [])) + len(d.get("vendors", [])),
@@ -303,9 +318,10 @@ def build(check=False):
     privacy.check(acts, "actuators")   # no email that names a person (public repo)
     json.dump({"meta": meta, "actuators": acts}, open(os.path.join(OUT, "actuators.json"), "w"),
               ensure_ascii=False, indent=0)
-    json.dump(motors, open(os.path.join(OUT, "motors_compact.json"), "w"), ensure_ascii=False)
+    json.dump(motors, open(os.path.join(OUT, "motors_compact.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     explorer_data.write(EXPLORER, meta, acts)  # slim copy + detail shards fetched on demand
-    __import__("shutil").copy(os.path.join(OUT, "motors_compact.json"), os.path.join(EXPLORER, "motors_compact.json"))
+    json.dump([{k: v for k, v in m.items() if k not in explorer_data.UNUSED} for m in motors],  # provenance the viewer never shows
+              open(os.path.join(EXPLORER, "motors_compact.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     write_registry(acts)
     print(f"{len(acts)} actuators from {len(drops)} drops, {meta['n_vendors']} vendors; "
           f"{sum(r['tier'] == 'T4' for r in acts)} corroborated (T4); {len(motors)} motors; "

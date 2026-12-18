@@ -7,10 +7,12 @@ Contributors (Claude sweeps, Codex, Gemini, Dot) all write **drops** in this for
 
 ## Scope
 
-Rotary robot-joint actuators sold as one unit: motor + gearbox (or direct drive), usually with
-driver and encoder. Gear classes (`derived.class`, set by `gear_class.py`): planetary 1 stage,
+Rotary robot-joint actuators sold as one unit: motor + gearbox, usually with driver and encoder. An actuator
+has a gear ratio above 1:1; a 1:1 product is a motor, with or without a driver (owner 2026-12-18). The build
+moves the 1:1 records the sweeps find onto the motor page (`direct.py`); a record with no ratio stays here only
+when it is geared (hobby and smart servos publish no ratio but always have a gear train). Gear classes (`derived.class`, set by `gear_class.py`): planetary 1 stage,
 planetary 2+ stage, planetary with stages unknown, strain-wave (harmonic), cycloid, spur (smart servos),
-direct drive, gear not stated, ratio unknown. Stage count comes from the maker's stated count in the
+gear not stated, ratio unknown. Stage count comes from the maker's stated count in the
 record's text, then the model code (P1/P2), then the ratio (≤ 12:1 one stage, ≤ 100:1 two, above three),
 the ratio only for records whose gear is planetary; `derived.stages_by` and `class_basis` say which. Size focus 40–130 mm OD, 1–200 N·m peak;
 anything outside is kept but flagged `out_of_focus`. Linear actuators are out of scope for now.

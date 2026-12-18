@@ -15,7 +15,8 @@ import shutil
 SHARD = 64
 DETAIL = ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos")
-UNUSED = ("field_src", "filled_by", "drops", "agree", "images")  # provenance the viewer never shows; in data/ only
+UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt")  # the viewer never reads these; in data/ only
+UNUSED_DERIVED = ("Trated_per_kg",)
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
 
@@ -42,7 +43,8 @@ def write(explorer, meta, acts):
     for p in meta.get("clone_candidates") or []:
         for k in (p.get("a"), p.get("b")):
             twins.setdefault(k, []).append(p)
-    slim = [{k: v for k, v in r.items() if k not in DETAIL and k not in UNUSED} for r in acts]
+    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED} if k == "derived" else v)
+             for k, v in r.items() if k not in DETAIL and k not in UNUSED} for r in acts]
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
     _dump({"meta": m, "actuators": slim}, os.path.join(explorer, "actuators.json"))

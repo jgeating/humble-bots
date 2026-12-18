@@ -56,7 +56,22 @@ def load():
 
 
 def resolve(rows, end, same=None):
-    """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor). same: {lib: {duplicate id: kept id}}."""
+    """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor). same: {lib: {duplicate id: kept id}}.
+    A 1:1 product the actuator sweeps found now lives on the motor page (owner 2026-12-18), so an actuators end
+    that only the motors have resolves there."""
+    if end.get("lib") == "actuators":
+        mid, acts, mots = end.get("id"), rows.get("actuators", {}), rows.get("motors", {})
+        if mid and mid not in acts and mid in mots:
+            return _resolve(rows, {**end, "lib": "motors"}, same)
+        got = _resolve(rows, end, same)
+        if not mid and got[1] is None:
+            alt = _resolve(rows, {**end, "lib": "motors"}, same)
+            return alt if alt[1] else got
+        return got
+    return _resolve(rows, end, same)
+
+
+def _resolve(rows, end, same=None):
     lib = end.get("lib")
     if end.get("id") and (same or {}).get(lib, {}).get(end["id"]):
         end = {**end, "id": same[lib][end["id"]]}
