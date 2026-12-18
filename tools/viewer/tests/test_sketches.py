@@ -50,6 +50,12 @@ def test_shot_sheet_history_delete(tmp_path):
     listed = store.gallery("s1 build 2")
     assert [(g["view"], g["n"]) for g in listed] == [(V, 1)] and store.gallery("other model") == []
 
+    try:                                                   # a picture drawn on is never dropped
+        shots.drop(V)
+        raise AssertionError("dropped a picture with a sheet")
+    except ValueError:
+        pass
+    assert shots.drop("arm-v3-2") == {"dropped": 1} and "arm-v3-2" not in shots.views()
     gone = shots.delete(V, 1)                        # filed away, never erased
     assert gone["deleted"] >= 4 and shots.sheets(V) == []
     assert any(f.name.endswith(f"shots_{V}_1.png") for f in (shots.sk / "deleted").iterdir())

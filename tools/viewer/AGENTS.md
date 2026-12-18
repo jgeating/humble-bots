@@ -151,7 +151,7 @@ python -m pytest tests            # or any Python with build123d
 
 **The live page.** `npm run check -- --live URL` (URL: the owner's hub page on the lab, from the private repo's lab notes) runs the same checks on the
 owner's real hub (behind Cloudflare Access), at 2560 and 1280 px, and checks that sketches reach the sketches server
-when it is running; it draws nothing there. It signs in with an Access service token kept in the macOS Keychain
+when it is running; it draws nothing there, and drops the picture it took (`POST /api/drop`, refused once a sheet exists). It grants Chrome's local-network permission in its own profile, as the owner does once by saying yes to Chrome's prompt. It signs in with an Access service token kept in the macOS Keychain
 (item `humblehustle-lab-access`, accounts `client-id` and `client-secret`), or `CF_ACCESS_CLIENT_ID` /
 `CF_ACCESS_CLIENT_SECRET`. The owner makes the token once: Cloudflare Zero Trust, Access, Service credentials,
 Service Tokens, Create; then the lab's Access application gets a policy with action Service Auth that includes it;

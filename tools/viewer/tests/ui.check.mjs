@@ -64,12 +64,15 @@ async function viewerIn(page, framed) {
 }
 
 async function run(name, size, url, framed, live = null) {
-  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, ...(live ? { extraHTTPHeaders: live.headers } : {}) });
-  if (live) {                                          // as if the owner said yes to Chrome's "reach devices on your network?"
-    const cdp = await browser.newBrowserCDPSession();
-    await cdp.send('Browser.grantPermissions', { permissions: ['localNetworkAccess'], origin: new URL(url).origin, browserContextId: undefined }).catch((e) => console.log('note: could not pre-grant local network access:', e.message));
-  }
+  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1 });
+  // the token goes to the live site only: sent everywhere it breaks other hosts' CORS, the sketches server's too
+  if (live) await ctx.route((u) => u.origin === new URL(url).origin, (r) => r.continue({ headers: { ...r.request().headers(), ...live.headers } }));
   const page = await ctx.newPage(), errors = [];
+  if (live) {        // as if the owner said yes to Chrome's "reach devices on your network?", in this check's own profile
+    const cdp = await browser.newBrowserCDPSession(), { targetInfo } = await (await ctx.newCDPSession(page)).send('Target.getTargetInfo');
+    for (const perm of ['localNetworkAccess', 'localNetwork', 'loopbackNetwork'])          // the name varies across Chrome versions
+      await cdp.send('Browser.grantPermissions', { permissions: [perm], origin: new URL(url).origin, browserContextId: targetInfo.browserContextId }).catch(() => {});
+  }
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
   const f = await viewerIn(page, framed);
@@ -115,7 +118,12 @@ async function run(name, size, url, framed, live = null) {
   check(sk.nTools >= 20 && sk.offscreen.length === 0, `${tag} ${sk.nTools} sketch tools, all on screen (off: ${sk.offscreen.join(', ') || 'none'})`);
   check(sk.fill > 0.85, `${tag} the picture fills the board (${(sk.fill * 100).toFixed(0)} %)`);
 
-  if (live) { await f.evaluate(() => window.cadview.sketch.close()); check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`); return ctx.close(); }
+  if (live) {
+    const v = await f.evaluate(() => window.cadview.sketch.state.meta.view);
+    await f.evaluate(() => window.cadview.sketch.close());
+    if (sk.store === 'server') await fetch(`http://127.0.0.1:8779/api/drop/shots/${v}`, { method: 'POST' }).catch(() => {});   // nothing drawn: not the owner's to keep
+    check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`); return ctx.close();
+  }
   // a stroke is kept
   const board = f.locator('.cv-sk-board'), bb = await board.boundingBox();
   await page.mouse.move(bb.x + bb.width * 0.4, bb.y + bb.height * 0.4); await page.mouse.down();     // boundingBox is in page coordinates

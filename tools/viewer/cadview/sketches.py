@@ -32,6 +32,7 @@ HTTP (JSON unless said):
     POST /api/underlay                  a picture from the viewer -> {"ok", "set": "shots", "view": "<model>-v<version>-<k>"}
     POST /api/save/<set>/<view>/<n>.png|json|under[?ink=0][&edited=1]
     POST /api/delete/<set>/<view>/<n>   filed in deleted/, never erased
+    POST /api/drop/<set>/<view>         a picture with no sheets, moved to dropped/ (refused once drawn on)
     POST /api/send                      {"agent", "set", "view", "n", "note"} -> a mail file for that agent
     POST /api/register                  {"name", "dir", "sketches"} a set of pictures to draw on
     POST /api/reveal                    {"file"} shows a sheet file in Finder
@@ -156,6 +157,21 @@ class SheetSet:
         for f in files:
             os.replace(f, box / f"{stamp}_{f.name}")
         return {"deleted": len(files), "to": f"deleted/{stamp}_{st.name}.*"}
+
+    def drop(self, view: str) -> dict:
+        """A picture nobody drew on (an automated check's, a shot taken and left): out of the list. Refused once it has a
+        sheet: anything drawn on is kept for good."""
+        d = self.views().get(view)
+        if d is None:
+            return {"dropped": 0}
+        if self.sheets(view):
+            raise ValueError(f"{view} has sheets: kept")
+        box = self.dir / "dropped"
+        box.mkdir(exist_ok=True)
+        for f in (self.dir / d["image"], self.dir / f"{view}.json"):
+            if f.exists():
+                os.replace(f, box / f.name)
+        return {"dropped": 1}
 
     def _to_history(self, f: Path, st: Path, suffix: str) -> None:
         h = self.sk / "history"
@@ -482,6 +498,9 @@ def make_handler(store: Store, origins: tuple[str, ...]):
                     if sys.platform == "darwin":
                         subprocess.run(["open", "-R", str(f)], check=False)
                     return self.js(200, {"ok": True})
+                m = re.match(r"^/api/drop/([A-Za-z0-9-]+)/([a-z0-9][a-z0-9-]*)$", path)
+                if m:
+                    return self.js(200, store.set(m.group(1)).drop(m.group(2)))
                 m = re.match(r"^/api/delete/([A-Za-z0-9-]+)/([a-z0-9][a-z0-9-]*)/(\d+)$", path)
                 if m:
                     return self.js(200, store.set(m.group(1)).delete(m.group(2), int(m.group(3))))
