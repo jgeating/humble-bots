@@ -1,0 +1,1726 @@
+{
+  "drop": "gemini_2_leader-arms_20261217",
+  "author": "gemini (antigravity)",
+  "agent": "gemini",
+  "space": "leader-arms",
+  "date": "2026-12-17",
+  "searched": [
+    "https://arxiv.org/html/2309.13037v2",
+    "https://github.com/wuphilipp/gello_mechanical",
+    "https://github.com/wuphilipp/gello_software",
+    "https://robotis.us/products/gello-ur5-bundle",
+    "https://robotis.us/products/gello-franka-fer-bundle",
+    "https://robotis.us/products/gello-xarm7-bundle",
+    "https://robotis.us/products/gello-yam-passive-bundle",
+    "https://robotis.us/products/gello-yam-active-bundle",
+    "https://franka.de/gello",
+    "https://robotis.us/products/omy-l100",
+    "https://robotis.us/products/omx-ai-us",
+    "https://www.trossenrobotics.com/glide-cockpit",
+    "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+    "https://arxiv.org/html/2304.13705v1",
+    "https://arxiv.org/html/2401.02117v1",
+    "https://docs.openarm.dev/hardware/openarm-ker/general",
+    "https://github.com/TheRobotStudio/SO-ARM100",
+    "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+    "https://wiki.seeedstudio.com/lerobot_starai_arm/",
+    "https://www.agilex.ai/products/universal-master-arm-teleoperation-leader-arm",
+    "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+    "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+    "https://www.agilex.ai/products/open-piper-bimanual-manipulation",
+    "https://www.agilex.ai/products/open-nero-bimanual-teleoperation-platform",
+    "https://arxiv.org/html/2503.03081v3",
+    "https://shop.elephantrobotics.com/products/myarm-c650",
+    "https://shop.elephantrobotics.com/products/mycontroller-s570",
+    "https://doc.i2rt.com/products/yam-leader",
+    "https://www.linkerbot.cn/details/LinkerTA"
+  ],
+  "blocked": [
+    {
+      "url": "https://www.dobot-robots.com/products/humanoid-robots/x-trainer.html",
+      "reason": "Product datasheets gated behind contact lead-generation form"
+    }
+  ],
+  "leads": [
+    "Dobot X-Trainer datasheets (form-gated PDFs)",
+    "Wearables space candidates found during sweep: Sharpa AE01 Data Glove, WUJI Glove, Shadow Glove",
+    "ARX leader kits, LeKiwi / XLeRobot teleop rigs"
+  ],
+  "coverage": [
+    {
+      "space": "leader-arms",
+      "queries": [
+        "GELLO leader arm Franka UR5 xArm7 YAM Lite6 ROBOTIS bundles",
+        "ALOHA Mobile ALOHA Trossen Glide Cockpit SO-101 Leader Koch OpenArm KER",
+        "AgileX Universal Master Arm COBOT MAGIC OPEN PiPER OPEN NERO I2RT YAM Leader Elephant myArm C650 S570 Linker TA"
+      ],
+      "pages_read": 29,
+      "new_records": 27,
+      "new_fields": 0,
+      "saturated": false,
+      "notes": "First-pass sweep across 25 kinematic leader arms, ALOHA/NERO rigs, and upper-limb teleop exoskeletons with arm and actuator links."
+    }
+  ],
+  "records": [
+    {
+      "id": "gello_open_framework",
+      "vendor": "UC Berkeley (GELLO)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "GELLO Open-Source Leader Arm",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 300.0,
+      "family": "GELLO",
+      "country": "US",
+      "camera": null,
+      "tracking": "Joint-angle DYNAMIXEL servos matching target arm kinematics",
+      "sensors": null,
+      "output": null,
+      "robots": "Franka FER / FR3, Universal Robots UR5, UFactory xArm7, I2RT YAM, Lite 6, AR4",
+      "open_source": "yes (STL, CAD, gello_software + ROS 2)",
+      "price_route": "diy",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Canonical kinematic-replica teleoperation framework (~$300 DIY cost with 3D printed links and DYNAMIXEL XL330 servos; arXiv:2309.13037).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2309.13037v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/wuphilipp/gello_mechanical",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/wuphilipp/gello_software",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://github.com/wuphilipp/gello_software/raw/main/imgs/title.png",
+          "page": "https://github.com/wuphilipp/gello_software",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Core UR5 GELLO reference kinematic replica.",
+          "source": "https://arxiv.org/html/2309.13037v2",
+          "id": "universal_robots_ur5e"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Official Franka FER / FR3 GELLO configurations.",
+          "source": "https://github.com/wuphilipp/gello_mechanical",
+          "id": "franka_robotics_franka_research_3"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Official xArm7 GELLO configuration.",
+          "source": "https://github.com/wuphilipp/gello_mechanical",
+          "id": "ufactory_xarm_7"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "Uses DYNAMIXEL XL330-M288-T joint encoders/actuators in standard GELLO builds.",
+          "source": "https://github.com/wuphilipp/gello_mechanical/tree/main/lite6",
+          "id": "robotis_dynamixel_xl330_m288_t"
+        }
+      ]
+    },
+    {
+      "id": "robotis_gello_ur5_bundle",
+      "vendor": "ROBOTIS",
+      "maker": "UC Berkeley (GELLO)",
+      "seller_role": "reseller",
+      "vendor_id": "robotis",
+      "name": "GELLO UR5 Bundle",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 257.2,
+      "family": "GELLO",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "Universal Robots UR5 / UR5e",
+      "open_source": "yes (3D parts printed separately)",
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Official ROBOTIS motor + U2D2 bundle for GELLO UR5: 6x XL330-M288-T + 1x XL330-M077-T + U2D2 + Power Hub.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/gello-ur5-bundle",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/GELLO_3__97259.1761590962.1280.1280.png?v=1786000275",
+          "page": "https://robotis.us/products/gello-ur5-bundle",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Kinematic leader replica specifically for Universal Robots UR5.",
+          "source": "https://robotis.us/products/gello-ur5-bundle",
+          "id": "universal_robots_ur5e"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "6x DYNAMIXEL XL330-M288-T included in BOM.",
+          "source": "https://robotis.us/products/gello-ur5-bundle",
+          "id": "robotis_dynamixel_xl330_m288_t"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "1x DYNAMIXEL XL330-M077-T for gripper trigger included in BOM.",
+          "source": "https://robotis.us/products/gello-ur5-bundle",
+          "id": "robotis_dynamixel_xl330_m077_t"
+        }
+      ]
+    },
+    {
+      "id": "robotis_gello_franka_fer_bundle",
+      "vendor": "ROBOTIS",
+      "maker": "UC Berkeley (GELLO)",
+      "seller_role": "reseller",
+      "vendor_id": "robotis",
+      "name": "GELLO Franka FER Bundle",
+      "category": "leader_arm",
+      "dof_captured": 8,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 295.96,
+      "family": "GELLO",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "Franka Research 3 / Franka FER",
+      "open_source": "yes (3D parts printed separately)",
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Official ROBOTIS bundle for 7-DoF Franka arms: 7x XL330-M288-T + 1x XL330-M077-T + U2D2.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/gello-franka-fer-bundle",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/GELLO_4__94189.1780419864.1280.1280.png?v=1786000279",
+          "page": "https://robotis.us/products/gello-franka-fer-bundle",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "7-DoF + gripper kinematic replica for Franka arms.",
+          "source": "https://robotis.us/products/gello-franka-fer-bundle",
+          "id": "franka_robotics_franka_research_3"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "7x DYNAMIXEL XL330-M288-T included in BOM.",
+          "source": "https://robotis.us/products/gello-franka-fer-bundle",
+          "id": "robotis_dynamixel_xl330_m288_t"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "1x DYNAMIXEL XL330-M077-T included in BOM.",
+          "source": "https://robotis.us/products/gello-franka-fer-bundle",
+          "id": "robotis_dynamixel_xl330_m077_t"
+        }
+      ]
+    },
+    {
+      "id": "robotis_gello_xarm7_bundle",
+      "vendor": "ROBOTIS",
+      "maker": "UC Berkeley (GELLO)",
+      "seller_role": "reseller",
+      "vendor_id": "robotis",
+      "name": "GELLO xArm7 Bundle",
+      "category": "leader_arm",
+      "dof_captured": 8,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 284.69,
+      "family": "GELLO",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "UFactory xArm 7",
+      "open_source": "yes (3D parts printed separately)",
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Official ROBOTIS bundle for xArm7: 7x XL330-M288-T + 1x XL330-M077-T + U2D2.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/gello-xarm7-bundle",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/GELLO_2__11844.1761590837.1280.1280.png?v=1786000261",
+          "page": "https://robotis.us/products/gello-xarm7-bundle",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Kinematic leader replica matched to 7-DoF UFactory xArm 7.",
+          "source": "https://robotis.us/products/gello-xarm7-bundle",
+          "id": "ufactory_xarm_7"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "7x DYNAMIXEL XL330-M288-T included in BOM.",
+          "source": "https://robotis.us/products/gello-xarm7-bundle",
+          "id": "robotis_dynamixel_xl330_m288_t"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "1x DYNAMIXEL XL330-M077-T included in BOM.",
+          "source": "https://robotis.us/products/gello-xarm7-bundle",
+          "id": "robotis_dynamixel_xl330_m077_t"
+        }
+      ]
+    },
+    {
+      "id": "robotis_gello_yam_passive_bundle",
+      "vendor": "ROBOTIS",
+      "maker": "GELLO / I2RT",
+      "seller_role": "reseller",
+      "vendor_id": "robotis",
+      "name": "GELLO YAM Passive Bundle",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 289.32,
+      "family": "GELLO",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "I2RT YAM",
+      "open_source": "yes (3D parts printed separately)",
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Passive GELLO servo bundle for I2RT YAM: 6x XL330-M288-T + 1x XL330-M077-T + horns + U2D2.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/gello-yam-passive-bundle",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/GELLO__37677.1761590538.1280.1280.png?v=1786000252",
+          "page": "https://robotis.us/products/gello-yam-passive-bundle",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Kinematic passive leader arm bundle built for I2RT YAM follower.",
+          "source": "https://robotis.us/products/gello-yam-passive-bundle",
+          "id": "i2rt_yam"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "6x DYNAMIXEL XL330-M288-T included in BOM.",
+          "source": "https://robotis.us/products/gello-yam-passive-bundle",
+          "id": "robotis_dynamixel_xl330_m288_t"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "1x DYNAMIXEL XL330-M077-T included in BOM.",
+          "source": "https://robotis.us/products/gello-yam-passive-bundle",
+          "id": "robotis_dynamixel_xl330_m077_t"
+        }
+      ]
+    },
+    {
+      "id": "robotis_gello_yam_active_bundle",
+      "vendor": "ROBOTIS",
+      "maker": "GELLO / I2RT",
+      "seller_role": "reseller",
+      "vendor_id": "robotis",
+      "name": "GELLO YAM Active Bundle",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 1375.47,
+      "family": "GELLO",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "I2RT YAM",
+      "open_source": "yes (3D parts printed separately)",
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Active force-feedback GELLO bundle for I2RT YAM: 5x XC330-T288-T + 2x XM430-W210-T + U2D2.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/gello-yam-active-bundle",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/GELLO_1__09598.1761590706.1280.1280.png?v=1786000266",
+          "page": "https://robotis.us/products/gello-yam-active-bundle",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Active force-feedback GELLO leader arm bundle for I2RT YAM.",
+          "source": "https://robotis.us/products/gello-yam-active-bundle",
+          "id": "i2rt_yam"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "5x DYNAMIXEL XC330-T288-T included in BOM.",
+          "source": "https://robotis.us/products/gello-yam-active-bundle",
+          "id": "robotis_dynamixel_xc330_t288_t"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "2x DYNAMIXEL XM430-W210-T shoulder/base servos in BOM.",
+          "source": "https://robotis.us/products/gello-yam-active-bundle",
+          "id": "robotis_dynamixel_xm430_w210_t"
+        }
+      ]
+    },
+    {
+      "id": "franka_gello_duo",
+      "vendor": "Franka Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "franka-robotics",
+      "name": "Franka GELLO Duo",
+      "category": "leader_arm",
+      "dof_captured": 16,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "Franka GELLO",
+      "country": "DE",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "Franka Research 3, FR3 Duo",
+      "open_source": "yes (STLs, ROS 2 stack, plus factory-assembled kits)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Factory-supported dual-arm GELLO teleoperation device for FR3 and FR3 Duo (single-arm Franka GELLO also offered).",
+      "sources": [
+        {
+          "url": "https://franka.de/gello",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/wuphilipp/gello_mechanical/tree/main/franka_fr3",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0
+      },
+      "images": [
+        {
+          "url": "https://franka.de/hs-fs/hubfs/250925_Gello_01_fp%20(1).png?width=1920&name=250925_Gello_01_fp%20(1).png",
+          "page": "https://franka.de/gello",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Official joint-level teleoperation controller for FR3 and FR3 Duo over ROS 2.",
+          "source": "https://franka.de/gello",
+          "id": "franka_robotics_franka_research_3"
+        }
+      ]
+    },
+    {
+      "id": "robotis_omy_l100",
+      "vendor": "ROBOTIS",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "robotis",
+      "name": "OMY-L100 Leader",
+      "category": "leader_arm",
+      "dof_captured": 6,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 2873.85,
+      "family": "ROBOTIS OMY",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": "Low-latency Ethernet",
+      "robots": "ROBOTIS OMY-F3M",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "6-DOF lightweight leader controller built for OMY-F3M imitation learning and teleoperation.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/omy-l100",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/tn_L100_500__00095.1752517614.1280.1280.png?v=1785999975",
+          "page": "https://robotis.us/products/omy-l100",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "robotis_omx_ai",
+      "vendor": "ROBOTIS",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "robotis",
+      "name": "OMX-AI (OMX-L Leader + OMX-F Set)",
+      "category": "leader_arm",
+      "dof_captured": 5,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 343.85,
+      "family": "ROBOTIS OMX",
+      "country": "KR",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": "ROS 2, LeRobot native",
+      "robots": "ROBOTIS OMX-F (5-DOF + Gripper)",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Entry-level Physical AI leader-follower set bundling the 5-DOF OMX-L leader and OMX-F follower built on DYNAMIXEL-X.",
+      "sources": [
+        {
+          "url": "https://robotis.us/products/omx-ai-us",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.robotis.com/docs/systems/omx/introduction",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0770/5634/4204/files/tn_OMX__96242.1758133578.1280.1280.png?v=1786000172",
+          "page": "https://robotis.us/products/omx-ai-us",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "trossen_glide",
+      "vendor": "Trossen Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "trossen-robotics",
+      "name": "Glide (Single Arm)",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 2495.0,
+      "family": "Trossen Glide",
+      "country": "US",
+      "camera": null,
+      "tracking": "Passive encoder-only joints + deep-groove bearings + spring/cam counterbalance",
+      "sensors": "Trigger, buttons, joystick, vibration feedback on handle",
+      "output": null,
+      "robots": "WidowX Core, WidowX Pro, WidowX Heavy",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Passive carbon-fiber encoder-only leader arm (20% academic discount -> $1,996; L/R pair $4,990).",
+      "sources": [
+        {
+          "url": "https://www.trossenrobotics.com/glide-cockpit",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://docs.trossenrobotics.com/trossen_arm/main/_images/glide_hero.webp",
+          "page": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Kinematically matched passive teleoperation leader for WidowX Core.",
+          "source": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/arms.html",
+          "id": "trossen_robotics_widowx_core"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Compatible follower via Trossen SDK.",
+          "source": "https://www.trossenrobotics.com/glide-cockpit",
+          "id": "trossen_robotics_widowx_pro"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Compatible follower via Trossen SDK.",
+          "source": "https://www.trossenrobotics.com/glide-cockpit",
+          "id": "trossen_robotics_widowx_heavy"
+        }
+      ]
+    },
+    {
+      "id": "trossen_cockpit_glide_pair",
+      "vendor": "Trossen Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "trossen-robotics",
+      "name": "Glide Pair + Cockpit Station",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 6995.0,
+      "family": "Trossen Glide",
+      "country": "US",
+      "camera": null,
+      "tracking": "Dual 6-DoF + handle passive carbon-fiber Glide arms on fixed-geometry stand",
+      "sensors": null,
+      "output": null,
+      "robots": "Trossen Rivet, Workbench, WidowX Core / Pro / Heavy",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Rolling powder-coated Cockpit stand + L/R Glide pair ($5,596 academic price) eliminating cross-session calibration drift.",
+      "sources": [
+        {
+          "url": "https://www.trossenrobotics.com/glide-cockpit",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/systems.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://docs.trossenrobotics.com/trossen_arm/main/_images/cockpit_hero.webp",
+          "page": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/systems.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Bimanual operator cockpit station for WidowX followers.",
+          "source": "https://www.trossenrobotics.com/glide-cockpit",
+          "id": "trossen_robotics_widowx_core"
+        }
+      ]
+    },
+    {
+      "id": "stanford_aloha",
+      "vendor": "Stanford / Trossen",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "ALOHA Stationary Bimanual Rig",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": 4,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 20000.0,
+      "family": "ALOHA",
+      "country": "US",
+      "camera": "4x Intel RealSense D405 (2x wrist, top, front)",
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "Trossen WidowX 250 (leaders) & ViperX 300 (followers)",
+      "open_source": "yes (ACT paper + Trossen 2.0 BOM)",
+      "price_route": "literature",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Canonical bimanual joint-space teleoperation station (<$20k BOM cited in arXiv:2304.13705; updated ALOHA 2.0 uses WXAI leader / 4x D405).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2304.13705v1",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/_images/header.png",
+          "page": "https://docs.trossenrobotics.com/aloha_docs/2.0/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "uses",
+          "note": "Uses 2x WidowX 250 6-DOF leader arms in classic ALOHA build.",
+          "source": "https://arxiv.org/html/2304.13705v1",
+          "id": "trossen_robotics_widowx_250"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Teleoperates 2x ViperX 300 6-DOF follower arms in classic ALOHA.",
+          "source": "https://arxiv.org/html/2304.13705v1",
+          "id": "trossen_robotics_viperx_300"
+        }
+      ]
+    },
+    {
+      "id": "stanford_mobile_aloha",
+      "vendor": "Stanford Mobile ALOHA",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Mobile ALOHA",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": 3,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ALOHA",
+      "country": "US",
+      "camera": "2x wrist cameras + 1x top camera",
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "2x ViperX 300 followers, 2x WidowX 250 leaders, Tracer mobile base",
+      "open_source": "yes (hardware BOM + ROS code)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Whole-body mobile bimanual teleoperation rig recording 14-DoF arm joints plus base linear/angular velocity (arXiv:2401.02117).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2401.02117v1",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/MarkFzp/mobile-aloha",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2401.02117v1/hardware.png",
+          "page": "https://arxiv.org/html/2401.02117v1",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Twin ViperX 300 follower arms mounted on mobile platform.",
+          "source": "https://arxiv.org/html/2401.02117v1",
+          "id": "trossen_robotics_viperx_300"
+        },
+        {
+          "lib": "arms",
+          "kind": "uses",
+          "note": "Twin WidowX 250 leader arms for operator teleoperation.",
+          "source": "https://arxiv.org/html/2401.02117v1",
+          "id": "trossen_robotics_widowx_250"
+        }
+      ]
+    },
+    {
+      "id": "enactic_openarm_ker",
+      "vendor": "Enactic",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "enactic",
+      "name": "OpenArm KER (Kinematic Equivalent Replica)",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": 1.7,
+      "price_usd": null,
+      "family": "OpenArm",
+      "country": "JP",
+      "camera": null,
+      "tracking": "70%-scale motorless CFRP/aluminum leader arm with TLE5012B 15-bit magnetic encoders",
+      "sensors": null,
+      "output": null,
+      "robots": "Enactic OpenArm 2.0",
+      "open_source": "yes (CERN-OHL-S v2 CAD + BOM)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "1.7 kg passive kinematic equivalent replica with zero retargeting required for OpenArm 2.0.",
+      "sources": [
+        {
+          "url": "https://docs.openarm.dev/hardware/openarm-ker/general",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/enactic/openarm",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://docs.openarm.dev/assets/images/openarm-ker-4cc8f7e80484702d6c9f4d2e4990fd62.png",
+          "page": "https://docs.openarm.dev/hardware/openarm-ker/general",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "70%-scale 1:1 kinematic leader arm built specifically for OpenArm 2.0.",
+          "source": "https://docs.openarm.dev/hardware/openarm-ker/general",
+          "id": "enactic_openarm"
+        }
+      ]
+    },
+    {
+      "id": "lerobot_so_101_leader",
+      "vendor": "TheRobotStudio / Hugging Face LeRobot",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "therobotstudio-hugging-face-lerobot",
+      "name": "SO-101 Leader Arm",
+      "category": "leader_arm",
+      "dof_captured": 6,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "SO-ARM10x",
+      "country": "FR",
+      "camera": null,
+      "tracking": "7.4 V Feetech STS3215 serial bus servos",
+      "sensors": null,
+      "output": null,
+      "robots": "SO-101 Follower, LeKiwi mobile manipulator",
+      "open_source": "yes (STL, BOM, LeRobot native)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Low-cost open-source 6-DOF leader arm pairing directly with LeRobot SO-101 follower; always uses 7.4 V STS3215 servos ($13.89/unit on Alibaba).",
+      "sources": [
+        {
+          "url": "https://github.com/TheRobotStudio/SO-ARM100",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://wiki.seeedstudio.com/lerobot_so100m_new/",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0
+      },
+      "images": [
+        {
+          "url": "https://github.com/TheRobotStudio/SO-ARM100/raw/main/media/SO101_Leader.webp?raw=true",
+          "page": "https://github.com/TheRobotStudio/SO-ARM100",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Official matching leader arm for LeRobot SO-101.",
+          "source": "https://github.com/TheRobotStudio/SO-ARM100",
+          "id": "lerobot_so_101"
+        },
+        {
+          "lib": "actuators",
+          "kind": "uses",
+          "note": "Uses 7.4 V Feetech STS3215 servos listed in official SO-ARM100/101 BOM.",
+          "source": "https://github.com/TheRobotStudio/SO-ARM100",
+          "id": "feetech_sts3215_c001_7_4_v"
+        }
+      ]
+    },
+    {
+      "id": "koch_low_cost_leader",
+      "vendor": "Alexander Koch / Jess Moss",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "alexander-koch-jess-moss",
+      "name": "Low-Cost Robot Leader Arm",
+      "category": "leader_arm",
+      "dof_captured": 6,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 180.0,
+      "family": "Koch v1.1",
+      "country": "DE",
+      "camera": null,
+      "tracking": "DYNAMIXEL XL330 servos + Waveshare serial bus board",
+      "sensors": null,
+      "output": null,
+      "robots": "Koch v1.1 Follower",
+      "open_source": "yes (STL, BOM, LeRobot)",
+      "price_route": "diy",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "GELLO-inspired ~$180 open-source leader arm pairing with the ~$250 follower (total ~$430 pair).",
+      "sources": [
+        {
+          "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://github.com/AlexanderKoch-Koch/low_cost_robot/raw/main/pictures/leader_arm.png",
+          "page": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Low-cost ~$180 leader arm designed to teleoperate Koch v1.1 follower.",
+          "source": "https://github.com/AlexanderKoch-Koch/low_cost_robot",
+          "id": "koch_v1_1_follower"
+        }
+      ]
+    },
+    {
+      "id": "seeed_starai_violin",
+      "vendor": "Seeed Studio",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "seeed-studio",
+      "name": "StarAI Violin Leader Arm",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "StarAI",
+      "country": "CN",
+      "camera": null,
+      "tracking": "6+1 DOF arm w/ Hover Lock handle freeze button, UC-01 hub (12 V / 10 A XT30)",
+      "sensors": null,
+      "output": "LeRobot, ROS 2, MoveIt2, Gazebo",
+      "robots": "StarAI Viola, StarAI Cello",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "470 mm reach leader arm using RX8-U50H-M x2, RA8-U25H-M x4, RA8-U26H-M x1 servos.",
+      "sources": [
+        {
+          "url": "https://wiki.seeedstudio.com/lerobot_starai_arm/",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0
+      },
+      "images": [
+        {
+          "url": "https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/violin.jpg",
+          "page": "https://wiki.seeedstudio.com/lerobot_starai_arm/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "agilex_universal_master_arm",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "Universal Master Arm",
+      "category": "leader_arm",
+      "dof_captured": 6,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": 0.1,
+      "mass_kg": 0.6,
+      "price_usd": null,
+      "family": "Agilex Master",
+      "country": "CN",
+      "camera": null,
+      "tracking": "16-bit encoders, 505 mm effective radius, +/-1 deg / +/-5 mm repeatability, USB Type-C (5 V)",
+      "sensors": null,
+      "output": "ROS 2",
+      "robots": "AgileX PiPER, PiPER-X, NERO",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "0.6 kg 6-DoF desktop master arm with 0.1 ms refresh/latency and Cartesian IK safety bounding.",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/universal-master-arm-teleoperation-leader-arm",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "latency_ms": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_6aa3bc2f0e51cea781bcbb75_1789122495905-896544270.jpg",
+          "page": "https://www.agilex.ai/products/universal-master-arm-teleoperation-leader-arm",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Controls AgileX PiPER and multiple AgileX arms via pose mapping + IK.",
+          "source": "https://www.agilex.ai/products/universal-master-arm-teleoperation-leader-arm",
+          "id": "agilex_robotics_piper"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Compatible with AgileX 7-DoF NERO.",
+          "source": "https://www.agilex.ai/products/universal-master-arm-teleoperation-leader-arm",
+          "id": "agilex_robotics_nero"
+        }
+      ]
+    },
+    {
+      "id": "agilex_cobot_magic",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "COBOT MAGIC",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": 3,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ALOHA Commercial",
+      "country": "CN",
+      "camera": "3x Orbbec Dabai depth cameras",
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "2x AgileX PiPER + Tracer 2.0 mobile base (w/ 2x AgileX master arms)",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Turnkey Mobile ALOHA platform combining Tracer 2.0 base, 2x PiPER followers w/ grippers, custom leaders, and RTX 4060 IPC.",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_690aef2d5e78cfa260412cb5_1762324391141-521590441.png",
+          "page": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "includes",
+          "note": "Integrates dual PiPER 6-axis follower arms with grippers.",
+          "source": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+          "id": "agilex_robotics_piper"
+        }
+      ]
+    },
+    {
+      "id": "agilex_modular_aloha",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "Modular ALOHA",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": 3,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ALOHA Commercial",
+      "country": "CN",
+      "camera": "3x depth cameras + 1x LiDAR",
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "4x AgileX PiPER + RANGER MINI 3.0 mobile base",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Decoupled mobile bimanual rig (separate 2x leader arms) on elevating RANGER MINI 3.0 chassis (120 kg load, 1891.6 mm max height).",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_69a91e590a52fd338d02b22b_1772691267969-902836322.jpg",
+          "page": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "includes",
+          "note": "Configured with 4x AgileX PiPER arms (2 leader + 2 follower).",
+          "source": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+          "id": "agilex_robotics_piper"
+        }
+      ]
+    },
+    {
+      "id": "agilex_open_piper",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "OPEN PiPER",
+      "category": "leader_arm",
+      "dof_captured": 14,
+      "n_cameras": 3,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ALOHA Commercial",
+      "country": "CN",
+      "camera": "3x depth cameras",
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": "4x AgileX PiPER (1.5 kg payload, 626 mm reach)",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Desktop bimanual teleoperation workstation with 4x PiPER arms (or 2x followers + 2x master arms).",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/open-piper-bimanual-manipulation",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_69cce7c9f70ae516ed948dc9_1780905831697-352910869.jpg",
+          "page": "https://www.agilex.ai/products/open-piper-bimanual-manipulation",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "includes",
+          "note": "Desktop kit with PiPER arms.",
+          "source": "https://www.agilex.ai/products/open-piper-bimanual-manipulation",
+          "id": "agilex_robotics_piper"
+        }
+      ]
+    },
+    {
+      "id": "agilex_open_nero",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "OPEN NERO",
+      "category": "leader_arm",
+      "dof_captured": 12,
+      "n_cameras": 3,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "NERO",
+      "country": "CN",
+      "camera": "Orbbec DaBai DC1 depth cameras",
+      "tracking": null,
+      "sensors": null,
+      "output": "MCAP, LeRobot, ROS 2 Humble",
+      "robots": "2x AgileX NERO 7-DoF followers (driven by 2x 6-DoF Master Arms)",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Desktop bimanual 7-DoF follower + 6-DoF teleop leader kit with i5-12450H IPC and 0-100 mm grippers.",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/open-nero-bimanual-teleoperation-platform",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_6b07fbae3915cd418ea8ed42_1795686021847-58520165.png",
+          "page": "https://www.agilex.ai/products/open-nero-bimanual-teleoperation-platform",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "includes",
+          "note": "Integrates dual 7-DoF NERO follower arms with 6-DoF master controllers.",
+          "source": "https://www.agilex.ai/products/open-nero-bimanual-teleoperation-platform",
+          "id": "agilex_robotics_nero"
+        }
+      ]
+    },
+    {
+      "id": "airexo_2",
+      "vendor": "AirExo Team",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "AirExo-2",
+      "category": "exoskeleton",
+      "dof_captured": 14,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "AirExo",
+      "country": "CN",
+      "camera": null,
+      "tracking": "Dual wearable upper-limb exoskeletons with joint encoders + RGB-D",
+      "sensors": null,
+      "output": null,
+      "robots": "2x Flexiv Rizon 4 + Robotiq 2F-85",
+      "open_source": "yes (code, hardware guide, RISE-2)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Low-cost wearable bimanual exoskeleton enabling both in-the-wild pseudo-robot data adaptation and real teleop (arXiv:2503.03081).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2503.03081v3",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/AirExo/AirExo-2",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2503.03081v3/airexo2.png",
+          "page": "https://arxiv.org/html/2503.03081v3",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Evaluated on dual Flexiv Rizon 4 robotic arms in official AirExo-2 repo.",
+          "source": "https://github.com/AirExo/AirExo-2",
+          "id": "flexiv_rizon_4"
+        }
+      ]
+    },
+    {
+      "id": "elephant_myarm_c650",
+      "vendor": "Elephant Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "elephant-robotics",
+      "name": "myArm C650",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": 50.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 859.0,
+      "family": "myArm M&C",
+      "country": "CN",
+      "camera": null,
+      "tracking": null,
+      "sensors": "6-DOF joint encoders + fingertip controller + 2 smart buttons",
+      "output": null,
+      "robots": "Elephant myArm M750",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Universal 6-DOF leader collector (expandable to 7 DOF) outputting joint angles or endpoint coordinates at 50 Hz.",
+      "sources": [
+        {
+          "url": "https://shop.elephantrobotics.com/products/myarm-c650",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "rate_hz": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myArm-C650.jpg?v=1788246929",
+          "page": "https://shop.elephantrobotics.com/products/myarm-c650",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Master-slave teleoperation pair built specifically for myArm M750 follower.",
+          "source": "https://shop.elephantrobotics.com/products/myarm-c650",
+          "id": "elephant_myarm_m750"
+        }
+      ]
+    },
+    {
+      "id": "elephant_mycontroller_s570",
+      "vendor": "Elephant Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "elephant-robotics",
+      "name": "myController S570",
+      "category": "exoskeleton",
+      "dof_captured": null,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 1300.0,
+      "family": "myController",
+      "country": "CN",
+      "camera": null,
+      "tracking": null,
+      "sensors": null,
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Portable wearable exoskeleton robot controller for teleoperation data capture.",
+      "sources": [
+        {
+          "url": "https://shop.elephantrobotics.com/products/mycontroller-s570",
+          "kind": "shop",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/s570-1.png?v=1788247626",
+          "page": "https://shop.elephantrobotics.com/products/mycontroller-s570",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "i2rt_yam_leader",
+      "vendor": "i2RT Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "i2rt",
+      "name": "YAM Leader Arm",
+      "category": "leader_arm",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 2999.0,
+      "family": "YAM Cell",
+      "country": "US",
+      "camera": null,
+      "tracking": "6-DOF YAM CAN arm + passive encoder yam_teaching_handle_v1 (0.258 kg) or v2 (0.244 kg)",
+      "sensors": null,
+      "output": "CAN bus (1 Mbps), Python SDK, MuJoCo bilateral KP",
+      "robots": "I2RT YAM / YAM Pro / YAM Ultra 2",
+      "open_source": null,
+      "price_route": "direct_shop",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Kinematically identical 6-DOF YAM leader arm fitted with passive encoder teaching trigger and 2 buttons; supports bilateral force feedback.",
+      "sources": [
+        {
+          "url": "https://doc.i2rt.com/products/yam-leader",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://doc.i2rt.com/products/end-effectors.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://doc.i2rt.com/images/yam-leader/YAM-Leader-i2rt-1.webp",
+          "page": "https://doc.i2rt.com/products/yam-leader",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Kinematically identical bilateral leader arm for I2RT YAM followers in YAM Cell.",
+          "source": "https://doc.i2rt.com/products/yam-leader",
+          "id": "i2rt_yam"
+        }
+      ]
+    },
+    {
+      "id": "linkerbot_linker_ta",
+      "vendor": "LinkerBot",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "linkerbot",
+      "name": "Linker TA (LTA1-02)",
+      "category": "exoskeleton",
+      "dof_captured": 14,
+      "n_cameras": null,
+      "rate_hz": 200.0,
+      "latency_ms": null,
+      "mass_kg": 1.4,
+      "price_usd": null,
+      "family": "Linker TeleDex",
+      "country": "CN",
+      "camera": null,
+      "tracking": "Chest-worn 14-DoF exoskeleton arm (658 mm single-arm span), 12-bit absolute encoders, CAN 1 Mbps",
+      "sensors": null,
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "1.4 kg 14-DOF wearable teleoperation arm sampling at 200 Hz (24 V, 0.075 A).",
+      "sources": [
+        {
+          "url": "https://www.linkerbot.cn/details/LinkerTA",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "rate_hz": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-ta/detail-2.png",
+          "page": "https://www.linkerbot.cn/details/LinkerTA",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    }
+  ]
+}

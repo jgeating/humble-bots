@@ -1,0 +1,669 @@
+{
+  "drop": "gemini_n_vr-mocap_20261218",
+  "author": "gemini",
+  "date": "2026-12-18",
+  "searched": [
+    "Unitree xr_teleoperate avp_teleoperate Open-TeleVision Bunny-VisionPro OpenTeach specs",
+    "TWIST arXiv:2505.02833 TWIST2 arXiv:2511.02832 OmniH2O arXiv:2406.08858 HumanPlus arXiv:2406.10454",
+    "Movella Xsens MVN Link MVN Awinda & Phospho Meta Quest VR teleop specs price",
+    "https://arxiv.org/abs/2403.07870",
+    "https://arxiv.org/abs/2406.08858",
+    "https://arxiv.org/abs/2406.10454",
+    "https://arxiv.org/abs/2407.01512",
+    "https://arxiv.org/abs/2407.03162",
+    "https://arxiv.org/abs/2505.02833",
+    "https://arxiv.org/abs/2511.02832",
+    "https://arxiv.org/html/2403.07788v2",
+    "https://github.com/OpenTeleVision/TeleVision",
+    "https://github.com/aadhithya14/Open-Teach",
+    "https://github.com/phospho-app/phosphobot",
+    "https://github.com/unitreerobotics/xr_teleoperate",
+    "https://phospho.ai/",
+    "https://www.movella.com/products/motion-capture/xsens-mvn-awinda",
+    "https://www.movella.com/products/motion-capture/xsens-mvn-link"
+  ],
+  "blocked": [],
+  "leads": [],
+  "coverage": [
+    {
+      "space": "vr-mocap",
+      "queries": [
+        "Unitree xr_teleoperate avp_teleoperate Open-TeleVision Bunny-VisionPro OpenTeach specs",
+        "TWIST arXiv:2505.02833 TWIST2 arXiv:2511.02832 OmniH2O arXiv:2406.08858 HumanPlus arXiv:2406.10454",
+        "Movella Xsens MVN Link MVN Awinda & Phospho Meta Quest VR teleop specs price"
+      ],
+      "pages_read": 15,
+      "new_records": 12,
+      "new_fields": 1,
+      "saturated": false,
+      "notes": "Covered VR teleop frameworks, whole-body mocap teleop rigs, Movella Xsens MVN Link/Awinda, Phospho VR kits, and filled Stanford DexCap."
+    }
+  ],
+  "records": [
+    {
+      "id": "unitree_xr_teleoperate",
+      "vendor": "Unitree Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Unitree XR Teleoperate (avp_teleoperate)",
+      "family": "xr_teleoperate",
+      "country": "CN",
+      "category": "vr_kit",
+      "dof_captured": 29,
+      "n_cameras": 2,
+      "camera": "Stereo head-mounted Intel RealSense D405 / binocular RGB via WebRTC televuer",
+      "rate_hz": 60,
+      "latency_ms": null,
+      "tracking": "Apple Vision Pro / Meta Quest 3 / PICO 4 Ultra Enterprise optical hand & head SLAM + DexPilot retargeting",
+      "sensors": "XR headset inside-out optical hand/wrist tracking",
+      "mass_kg": null,
+      "output": "Unitree DDS / LeRobot HDF5 & Parquet demonstration datasets",
+      "robots": "Unitree G1 (29-DOF), H1-2, Dex3-1, Inspire RH56DFX",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://github.com/unitreerobotics/xr_teleoperate",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "Open-source official Unitree XR teleoperation stack; pairs with consumer Meta Quest 3 (~$500), PICO 4 Ultra, or Apple Vision Pro (~$3,499).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_g1_d_arm",
+          "kind": "pairs_with",
+          "note": "Primary bimanual teleoperation stack for Unitree G1 humanoid arms.",
+          "source": "https://github.com/unitreerobotics/xr_teleoperate"
+        },
+        {
+          "lib": "arms",
+          "id": "unitree_h1_2_arm",
+          "kind": "pairs_with",
+          "note": "Supports Unitree H1-2 bimanual arm and dexterous hand retargeting.",
+          "source": "https://github.com/unitreerobotics/xr_teleoperate"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "mit_ucsd_open_television",
+      "vendor": "UC San Diego / MIT",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Open-TeleVision",
+      "family": "Open-TeleVision",
+      "country": "US",
+      "category": "vr_kit",
+      "dof_captured": 38,
+      "n_cameras": 2,
+      "camera": "Active 2-DOF gimbal stereo RGB camera matching operator head yaw/pitch",
+      "rate_hz": 60,
+      "latency_ms": null,
+      "tracking": "Apple Vision Pro / Meta Quest 3 optical head, wrist & 25-joint per-hand tracking via WebRTC",
+      "sensors": "VR optical hand tracking + robot-side active stereo gimbal",
+      "mass_kg": null,
+      "output": "ACT / Diffusion Policy demonstration trajectories",
+      "robots": "Unitree H1 + Inspire Hands, Fourier GR-1, Franka Panda",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2407.01512",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/OpenTeleVision/TeleVision",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [
+        "derived:dof_captured"
+      ],
+      "notes": "2x (6-DOF wrist + 12-DOF dexterous hand) + 2-DOF active head gimbal = 38 DOFs tracked across humanoid teleop configurations (arXiv:2407.01512).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_h1_2_arm",
+          "kind": "pairs_with",
+          "note": "Demonstrated on Unitree H1 humanoid with active stereo head camera.",
+          "source": "https://arxiv.org/abs/2407.01512"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "ucsd_bunny_visionpro",
+      "vendor": "UC San Diego",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Bunny-VisionPro",
+      "family": "Bunny-VisionPro",
+      "country": "US",
+      "category": "vr_kit",
+      "dof_captured": 44,
+      "n_cameras": 2,
+      "camera": "Robot-mounted RGB-D cameras streamed to Apple Vision Pro",
+      "rate_hz": 60,
+      "latency_ms": null,
+      "tracking": "Apple Vision Pro optical bimanual wrist + 16-DOF dexterous hand retargeting with collision avoidance",
+      "sensors": "Vision Pro hand tracking + wearable ERM vibrotactile haptic feedback modules",
+      "mass_kg": null,
+      "output": "Real-time ROS 2 bimanual dexterous trajectories for Diffusion Policy",
+      "robots": "Bimanual 7-DOF arms (xArm7 / Franka) + 16-DOF Allegro / Ability / LEAP hands",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2407.03162",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [
+        "derived:dof_captured"
+      ],
+      "notes": "Bimanual 2x (6-DOF arm pose + 16-DOF dexterous hand) = 44 DOFs commanded with wearable low-cost ERM haptic feedback (arXiv:2407.03162).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "ufactory_xarm_7",
+          "kind": "pairs_with",
+          "note": "Evaluated on bimanual 7-DOF arm manipulation cells.",
+          "source": "https://arxiv.org/abs/2407.03162"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "nyu_openteach",
+      "vendor": "NYU CILVR",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "OpenTeach VR Teleoperation",
+      "family": "OpenTeach",
+      "country": "US",
+      "category": "vr_kit",
+      "dof_captured": 23,
+      "n_cameras": 4,
+      "camera": "Multi-view RGB-D workspace cameras streamed into Meta Quest 3 mixed-reality widgets",
+      "rate_hz": 90,
+      "latency_ms": null,
+      "tracking": "Meta Quest 3 inside-out optical hand & controller tracking (calibration-free)",
+      "sensors": "Quest 3 optical hand tracking",
+      "mass_kg": 0.515,
+      "output": "ROS / ZMQ multi-embodiment imitation learning trajectories",
+      "robots": "Franka Research 3, UFactory xArm, Kinova Jaco, Allegro Hand, Hello Robot Stretch",
+      "open_source": true,
+      "price_usd": 500.0,
+      "price_date": "2026-12-18",
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2403.07870",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/aadhithya14/Open-Teach",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "Built around a stock $500 Meta Quest 3 (515 g headset); operates up to 90 Hz across 7-DOF arm + 16-DOF Allegro Hand (23 DOF) or bimanual/mobile setups.",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "franka_robotics_franka_research_3",
+          "kind": "pairs_with",
+          "note": "Supported arm embodiment in OpenTeach.",
+          "source": "https://arxiv.org/abs/2403.07870"
+        },
+        {
+          "lib": "arms",
+          "id": "hello_robot_stretch_3_arm",
+          "kind": "pairs_with",
+          "note": "Supports mobile manipulation teleoperation on Hello Robot Stretch.",
+          "source": "https://arxiv.org/abs/2403.07870"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "mass_kg": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "stanford_twist_mocap",
+      "vendor": "Stanford / SFU (TWIST)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "TWIST Whole-Body MoCap Teleop",
+      "family": "TWIST",
+      "country": "US",
+      "category": "mocap",
+      "dof_captured": 29,
+      "n_cameras": 0,
+      "camera": null,
+      "rate_hz": 120,
+      "latency_ms": null,
+      "tracking": "Optical/inertial full-body motion capture retargeted in real time to 29-DOF humanoid RL controller",
+      "sensors": "Whole-body mocap markers/suit",
+      "mass_kg": null,
+      "output": "50 Hz whole-body loco-manipulation demonstration trajectories",
+      "robots": "Unitree G1 (29-DOF)",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2505.02833",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "120 Hz mocap input driving a 50 Hz RL whole-body tracking controller on the 29-DOF Unitree G1 (arXiv:2505.02833).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_g1_d_arm",
+          "kind": "pairs_with",
+          "note": "Whole-body teleoperation demonstrated on 29-DOF Unitree G1.",
+          "source": "https://arxiv.org/abs/2505.02833"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "stanford_twist2_portable",
+      "vendor": "Stanford (TWIST2)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "TWIST2 Portable VR + Active Neck Teleop",
+      "family": "TWIST",
+      "country": "US",
+      "category": "vr_kit",
+      "dof_captured": 31,
+      "n_cameras": 2,
+      "camera": "Stereo egocentric camera on custom $250 2-DOF active robot neck",
+      "rate_hz": 50,
+      "latency_ms": null,
+      "tracking": "PICO 4 Ultra VR headset + leg/ankle trackers (mocap-room-free whole-body tracking)",
+      "sensors": "VR inside-out SLAM + wearable body trackers",
+      "mass_kg": null,
+      "output": "50 Hz portable whole-body humanoid datasets",
+      "robots": "Unitree G1 (29-DOF + 2-DOF active neck)",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2511.02832",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "Replaces room-scale optical mocap with PICO 4 Ultra VR + custom $250 2-DOF active stereo neck (arXiv:2511.02832).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_g1_d_arm",
+          "kind": "pairs_with",
+          "note": "Portable whole-body teleoperation system for Unitree G1.",
+          "source": "https://arxiv.org/abs/2511.02832"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "cmu_omnih2o",
+      "vendor": "CMU (OmniH2O)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "OmniH2O Humanoid Teleop",
+      "family": "OmniH2O",
+      "country": "US",
+      "category": "vr_kit",
+      "dof_captured": 31,
+      "n_cameras": 1,
+      "camera": "ZED stereo / RGB camera or VR headset passthrough",
+      "rate_hz": 50,
+      "latency_ms": 20,
+      "tracking": "VR headset or monocular RGB kinematic pose estimation -> sim-to-real RL whole-body policy",
+      "sensors": "VR headset or RGB camera",
+      "mass_kg": null,
+      "output": "50 Hz whole-body humanoid demonstration datasets",
+      "robots": "Unitree H1 + dexterous hands",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2406.08858",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "50 Hz policy execution with ~20 ms end-to-end latency on dual Jetson Orin NX (arXiv:2406.08858).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_h1_2_arm",
+          "kind": "pairs_with",
+          "note": "Evaluated on full-sized Unitree H1 humanoid.",
+          "source": "https://arxiv.org/abs/2406.08858"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "latency_ms": 0
+      }
+    },
+    {
+      "id": "stanford_humanplus",
+      "vendor": "Stanford (HumanPlus)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "HumanPlus Monocular RGB Shadowing Rig",
+      "family": "HumanPlus",
+      "country": "US",
+      "category": "camera_rig",
+      "dof_captured": 33,
+      "n_cameras": 1,
+      "camera": "Single RGB webcam for operator whole-body + hand pose estimation + binocular robot-ego cameras",
+      "rate_hz": 30,
+      "latency_ms": null,
+      "tracking": "Monocular RGB WHAM body + HaMeR hand pose estimation driving 33-DOF humanoid policy",
+      "sensors": "Single RGB webcam (zero wearable sensors on operator)",
+      "mass_kg": null,
+      "output": "30 Hz whole-body + bimanual 6-DOF hand trajectories",
+      "robots": "Unitree H1 (19-DOF body + 2x 1-DOF wrists) + 2x 6-DOF Inspire RH56DFX hands",
+      "open_source": true,
+      "price_usd": null,
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2406.10454",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "33 total DOFs tracked and shadowed at 30 Hz from a single RGB webcam without wearable mocap suits (arXiv:2406.10454).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "unitree_h1_2_arm",
+          "kind": "pairs_with",
+          "note": "Built on Unitree H1 with Inspire-Robots RH56DFX hands.",
+          "source": "https://arxiv.org/abs/2406.10454"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "movella_xsens_mvn_link",
+      "vendor": "Movella (Xsens)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Xsens MVN Link",
+      "family": "Xsens MVN",
+      "country": "NL",
+      "category": "mocap",
+      "dof_captured": 51,
+      "n_cameras": 0,
+      "camera": null,
+      "rate_hz": 240,
+      "latency_ms": 20,
+      "tracking": "17 wired high-rate 9-axis IMU trackers in Lycra eSuit with magnetic-immune sensor fusion",
+      "sensors": "17 wired inertial sensors + Body Pack data logger/Wi-Fi streamer",
+      "mass_kg": null,
+      "output": "MVN real-time network stream (ROS 2, C++, Python, UDP, FBX)",
+      "robots": "Industrial & research humanoid whole-body teleoperation and motion dataset capture",
+      "open_source": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "sources": [
+        {
+          "url": "https://www.movella.com/products/motion-capture/xsens-mvn-link",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [
+        "derived:dof_captured"
+      ],
+      "notes": "Enterprise quote via Movella. 17 wired body IMUs (51 rotational DOFs + full 23-segment 6-DOF biomechanical skeleton) at 240 Hz and 20 ms latency.",
+      "related": [],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "latency_ms": 0
+      }
+    },
+    {
+      "id": "movella_xsens_mvn_awinda",
+      "vendor": "Movella (Xsens)",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Xsens MVN Awinda",
+      "family": "Xsens MVN",
+      "country": "NL",
+      "category": "mocap",
+      "dof_captured": 51,
+      "n_cameras": 0,
+      "camera": null,
+      "rate_hz": 60,
+      "latency_ms": 30,
+      "tracking": "17 wireless MTw Awinda strap-mounted 9-axis IMUs",
+      "sensors": "17 wireless MTw inertial sensors",
+      "mass_kg": null,
+      "output": "MVN real-time network stream (ROS 2, UDP, Python)",
+      "robots": "Strap-on humanoid whole-body teleoperation",
+      "open_source": false,
+      "price_usd": null,
+      "price_route": "rfq",
+      "sources": [
+        {
+          "url": "https://www.movella.com/products/motion-capture/xsens-mvn-awinda",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [
+        "derived:dof_captured"
+      ],
+      "notes": "Enterprise quote via Movella. 17 wireless strap-on trackers at 60 Hz output and 30 ms latency.",
+      "related": [],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "latency_ms": 0
+      }
+    },
+    {
+      "id": "phospho_vr_teleop_kit",
+      "vendor": "Phospho",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Phospho Meta Quest VR Teleop App & Bridge",
+      "family": "phosphobot",
+      "country": "FR",
+      "category": "vr_kit",
+      "dof_captured": 14,
+      "n_cameras": 2,
+      "camera": "USB / stereo cameras streamed via phosphobot server",
+      "rate_hz": 60,
+      "latency_ms": null,
+      "tracking": "Meta Quest 2 / 3 / 3S / Pro 6-DOF controller + trigger tracking via phosphobot",
+      "sensors": "Meta Quest inside-out optical tracking",
+      "mass_kg": null,
+      "output": "LeRobot v2 Parquet / Hugging Face datasets (ACT, pi0, GR00T)",
+      "robots": "SO-ARM100, SO-ARM101, Koch v1.1, AgileX Piper, WidowX",
+      "open_source": true,
+      "price_usd": 239.99,
+      "price_date": "2026-12-18",
+      "price_route": "card",
+      "sources": [
+        {
+          "url": "https://phospho.ai/",
+          "kind": "store",
+          "accessed": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/phospho-app/phosphobot",
+          "kind": "product",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "Direct card purchase on Meta Quest Store ($239.99) paired with open-source phosphobot server for single or bimanual (up to 14-DOF) LeRobot data collection.",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "lerobot_so_101",
+          "kind": "pairs_with",
+          "note": "Turnkey VR teleoperation and LeRobot dataset recording for SO-100/SO-101.",
+          "source": "https://phospho.ai/"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "price_usd": 0
+      }
+    },
+    {
+      "id": "phospho_starter_pack",
+      "vendor": "Phospho",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Phospho Starter Pack (Dev Kit)",
+      "family": "phosphobot",
+      "country": "FR",
+      "category": "leader_arm",
+      "dof_captured": 6,
+      "n_cameras": 2,
+      "camera": "Wrist + workspace RGB cameras bundled",
+      "rate_hz": 60,
+      "latency_ms": null,
+      "tracking": "Feetech STS3215 12-bit magnetic joint encoders or Meta Quest VR controller",
+      "sensors": "Joint magnetic encoders + RGB cameras",
+      "mass_kg": null,
+      "output": "LeRobot dataset (Hugging Face Hub)",
+      "robots": "SO-ARM100 / SO-ARM101",
+      "open_source": true,
+      "price_usd": null,
+      "price_orig": 995.0,
+      "price_currency_orig": "EUR",
+      "price_date": "2026-12-18",
+      "price_route": "card",
+      "sources": [
+        {
+          "url": "https://phospho.ai/",
+          "kind": "store",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "images": [],
+      "flags": [],
+      "notes": "Direct card order at phospho.ai (EUR 995 starter pack including assembled SO-ARM100 arms, cameras, power and phosphobot software).",
+      "related": [
+        {
+          "lib": "arms",
+          "id": "lerobot_so_101",
+          "kind": "pairs_with",
+          "note": "Turnkey LeRobot SO-100/101 starter hardware kit.",
+          "source": "https://phospho.ai/"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      }
+    },
+    {
+      "id": "stanford_dexcap",
+      "vendor": "Stanford Movement Lab",
+      "name": "DexCap",
+      "category": "mocap",
+      "dof_captured": 54,
+      "rate_hz": 30,
+      "mass_kg": 1.8,
+      "price_usd": 4000.0,
+      "price_date": "2026-12-18",
+      "price_route": "diy",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2403.07788v2",
+          "kind": "datasheet",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "flags": [
+        "derived:dof_captured"
+      ],
+      "notes": "Portable 1.8 kg (3.96 lb) chest-camera + dual EMF data-glove backpack rig (<$4,000 total BOM); captures bimanual 6-DOF wrists + dual 21-DOF finger poses (54 DOF) at 30 Hz.",
+      "field_src": {
+        "dof_captured": 0,
+        "rate_hz": 0,
+        "mass_kg": 0,
+        "price_usd": 0
+      }
+    }
+  ]
+}

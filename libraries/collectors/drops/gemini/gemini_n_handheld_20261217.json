@@ -1,0 +1,1166 @@
+{
+  "drop": "gemini_1_handheld_20261217",
+  "author": "gemini (antigravity)",
+  "agent": "gemini",
+  "space": "handheld",
+  "date": "2026-12-17",
+  "searched": [
+    "https://arxiv.org/html/2402.10329v3",
+    "https://github.com/real-stanford/universal_manipulation_interface",
+    "https://arxiv.org/html/2409.19499v2",
+    "https://www.lumosbot.tech/products/fastumi-pro",
+    "https://www.lumosbot.tech/products/fastumi-go",
+    "https://www.lumosbot.tech/products/ego",
+    "https://docs.trossenrobotics.com/trumi/specifications.html",
+    "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+    "https://doc.i2rt.com/products/yumi.html",
+    "https://doc.i2rt.com/products/yes-cap.html",
+    "https://arxiv.org/html/2509.19169",
+    "https://arxiv.org/html/2601.09988v1",
+    "https://arxiv.org/html/2410.07554v3",
+    "https://arxiv.org/html/2506.01941v4",
+    "https://arxiv.org/html/2507.15062v2",
+    "https://arxiv.org/html/2504.06156v2",
+    "https://arxiv.org/html/2511.05858v2",
+    "https://arxiv.org/html/2510.01607v1",
+    "https://arxiv.org/html/2505.21864v3",
+    "https://arxiv.org/html/2606.06033v2",
+    "https://arxiv.org/html/2403.07788v2"
+  ],
+  "blocked": [],
+  "leads": [
+    "Commercial pricing for Lumos FastUMI Pro/Go, AgileX PiKA PRO, I2RT Yumi/YES Cap (quote-based)",
+    "Standalone Ego wearables sweep for additional non-UMI camera caps"
+  ],
+  "coverage": [
+    {
+      "space": "handheld",
+      "queries": [
+        "UMI FastUMI FastUMI Pro TRumi PiKA Sense I2RT Yumi YES Cap",
+        "UMI-FT ForceMimic FreeTacMan Touch in the Wild ViTaMIn ViTaMIn-B MagiClaw",
+        "DexUMI RealDexUMI ActiveUMI DexCap arXiv hardware specs"
+      ],
+      "pages_read": 21,
+      "new_records": 20,
+      "new_fields": 0,
+      "saturated": false,
+      "notes": "First-pass handheld UMI, tactile-UMI, wearable DexUMI, and ego-capture rig sweep across academic & commercial devices."
+    }
+  ],
+  "records": [
+    {
+      "id": "stanford_umi",
+      "vendor": "Stanford IRIS / REAL",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "UMI (Universal Manipulation Interface)",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": 0.78,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "US",
+      "camera": "GoPro fisheye (155 deg FoV)",
+      "tracking": "On-camera Visual-Inertial SLAM (ORB-SLAM3) + side stereo mirrors",
+      "sensors": "ArUco finger-width fiducials + IMU",
+      "output": "Relative SE(3) trajectory + gripper width (Zarr)",
+      "robots": "Universal Robots UR5, Franka Research 3, Weiss WSG 50",
+      "open_source": "yes (hardware guide, CAD, SLAM repo)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "780 g (cited in arXiv:2606.06033 comparison table); 6-DoF wrist pose + 1-DoF compliant Fin-Ray jaw.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2402.10329v3",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/real-stanford/universal_manipulation_interface",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://arxiv.org/html/2606.06033v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 2,
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2402.10329v3/UMI_hardware_v2.png",
+          "page": "https://arxiv.org/html/2402.10329v3",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Standard bimanual UR5 evaluation platform for UMI policies.",
+          "source": "https://github.com/real-stanford/universal_manipulation_interface",
+          "id": "universal_robots_ur5e"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Franka mounting flange documented in UMI hardware implementation.",
+          "source": "https://arxiv.org/html/2402.10329v3",
+          "id": "franka_robotics_franka_research_3"
+        },
+        {
+          "lib": "grippers",
+          "kind": "pairs_with",
+          "note": "Matches the WSG 50 finger width and geometry during robot deployment.",
+          "source": "https://github.com/real-stanford/universal_manipulation_interface",
+          "vendor": "Weiss Robotics",
+          "name": "WSG 50-110"
+        }
+      ]
+    },
+    {
+      "id": "fastumi",
+      "vendor": "FastUMI Team",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "FastUMI",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 2,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "CN",
+      "camera": "GoPro 155 deg RGB + RealSense T265",
+      "tracking": "Hardware RealSense T265 visual-inertial tracking (replaces offline SLAM)",
+      "sensors": null,
+      "output": null,
+      "robots": "UFactory xArm Gripper, general cobots",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Decouples wrist pose capture into an off-the-shelf T265 module + standardized plug-in fingertips; 10,000+ demo trajectories dataset.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2409.19499v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2409.19499v2/fig_overview.png",
+          "page": "https://arxiv.org/html/2409.19499v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "grippers",
+          "kind": "pairs_with",
+          "note": "Plug-in fingertip design integrates directly with xArm parallel gripper.",
+          "source": "https://arxiv.org/html/2409.19499v2",
+          "vendor": "UFactory",
+          "name": "xArm Gripper G2 (AG1200)"
+        },
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Target deployment manipulator shown with plug-in FastUMI fingers.",
+          "source": "https://arxiv.org/html/2409.19499v2",
+          "id": "ufactory_xarm_7"
+        }
+      ]
+    },
+    {
+      "id": "lumos_fastumi_pro",
+      "vendor": "Lumos Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "lumos",
+      "name": "FastUMI Pro",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": 200.0,
+      "latency_ms": null,
+      "mass_kg": 0.635,
+      "price_usd": null,
+      "family": "FastUMI",
+      "country": "CN",
+      "camera": "240 deg FoV camera + ToF (100 scans/s tracker, 7 m coverage)",
+      "tracking": "Sub-millimeter 6-DoF optical/SLAM tracker (0.1% vision error, 1 mm static accuracy)",
+      "sensors": "Gripper encoder (88+/-2 mm jaw, 2 kg force) + optional visuo-tactile",
+      "output": "MP4 RGB, PCD ToF point cloud, gripper width, fused 6-DoF pose",
+      "robots": "Lumos Touch R1 and general cobots",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "635 g lightest variant; 200 Hz output frequency; expands with FastUMI Go wearable compute backpack.",
+      "sources": [
+        {
+          "url": "https://www.lumosbot.tech/products/fastumi-pro",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "rate_hz": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://delivery.lumosbot.tech/www/lumos-website/images/products/fastumi-pro/front.webp",
+          "page": "https://www.lumosbot.tech/products/fastumi-pro",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "collectors",
+          "kind": "pairs_with",
+          "note": "Pairs with FastUMI Go wearable i9 backpack for untethered field recording.",
+          "source": "https://www.lumosbot.tech/products/fastumi-go",
+          "vendor": "Lumos Robotics",
+          "name": "FastUMI Go"
+        }
+      ]
+    },
+    {
+      "id": "lumos_fastumi_go",
+      "vendor": "Lumos Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "lumos",
+      "name": "FastUMI Go",
+      "category": "camera_rig",
+      "dof_captured": null,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": 4.415,
+      "price_usd": null,
+      "family": "FastUMI",
+      "country": "CN",
+      "camera": null,
+      "tracking": null,
+      "sensors": "Core i9 14c/20t host, 32 GB RAM, 1 TB NVMe, 23000 mAh LiFePO4 (>2 h)",
+      "output": "Ubuntu 20.04, ROS / ROS 2, real-time data evaluation",
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "4.415 kg ergonomic data-collection backpack linking Lumos FastUMI Pro and Ego STD/Lite via USB 3.0 & PD.",
+      "sources": [
+        {
+          "url": "https://www.lumosbot.tech/products/fastumi-go",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://delivery.lumosbot.tech/www/lumos-website/images/products/fastumi-go/front.webp",
+          "page": "https://www.lumosbot.tech/products/fastumi-go",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "collectors",
+          "kind": "pairs_with",
+          "note": "Provides mobile compute, battery power, and storage for FastUMI Pro grippers.",
+          "source": "https://www.lumosbot.tech/products/fastumi-go",
+          "vendor": "Lumos Robotics",
+          "name": "FastUMI Pro"
+        },
+        {
+          "lib": "collectors",
+          "kind": "pairs_with",
+          "note": "Connects Ego STD headband over USB 3.0 for synchronized egocentric capture.",
+          "source": "https://www.lumosbot.tech/products/fastumi-go",
+          "vendor": "Lumos Robotics",
+          "name": "Ego STD"
+        }
+      ]
+    },
+    {
+      "id": "lumos_ego_std",
+      "vendor": "Lumos Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "lumos",
+      "name": "Ego STD",
+      "category": "camera_rig",
+      "dof_captured": 42,
+      "n_cameras": 6,
+      "rate_hz": 500.0,
+      "latency_ms": null,
+      "mass_kg": 0.235,
+      "price_usd": null,
+      "family": "Lumos Ego",
+      "country": "CN",
+      "camera": "1x RGB fisheye (1280x1280 @ 60 fps, 200 deg DFOV) + 4x SLAM (640x480 @ 30 fps) + 1x ToF (320x240 @ 30 fps)",
+      "tracking": "4-camera SLAM + 500 Hz 6-axis ICM42688 IMU; 42 two-hand keypoints",
+      "sensors": null,
+      "output": "USB 3.2 Type-C 10 Gbps, hardware-timestamped Ubuntu 20.04 SDK",
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "235 g head-worn egocentric rig (<4 W @ 5 V); captures 42 two-hand keypoints + synchronized depth/SLAM.",
+      "sources": [
+        {
+          "url": "https://www.lumosbot.tech/products/ego",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://delivery.lumosbot.tech/www/lumos-website/images/products/ego/front.webp",
+          "page": "https://www.lumosbot.tech/products/ego",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "trossen_trumi",
+      "vendor": "Trossen Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "trossen-robotics",
+      "name": "TRumi",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": 0.8,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "US",
+      "camera": "GoPro HERO13 Black + Ultra Wide Lens Mod (177 deg FOV)",
+      "tracking": "Visual-Inertial SLAM on GoPro video and IMU + embedded multicolor finger identifiers",
+      "sensors": null,
+      "output": "Zarr, MCAP (single or bimanual configurations)",
+      "robots": null,
+      "open_source": "yes (docs + data pipeline)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "~800 g handheld UMI gripper (242.9x215.7x176.0 mm, 0.4 lb trigger pull).",
+      "sources": [
+        {
+          "url": "https://docs.trossenrobotics.com/trumi/specifications.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://docs.trossenrobotics.com/trumi/",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://docs.trossenrobotics.com/trumi/_images/trumi_action_shot.png",
+          "page": "https://docs.trossenrobotics.com/trumi/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Trossen UMI data collection ecosystem targeting Trossen arms.",
+          "source": "https://docs.trossenrobotics.com/trumi/overview.html",
+          "id": "trossen_robotics_widowx_core"
+        }
+      ]
+    },
+    {
+      "id": "agilex_pika_sense",
+      "vendor": "AgileX Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "agilex-robotics",
+      "name": "PiKA Sense",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": null,
+      "rate_hz": 120.0,
+      "latency_ms": null,
+      "mass_kg": 0.448,
+      "price_usd": null,
+      "family": "PiKA PRO",
+      "country": "CN",
+      "camera": null,
+      "tracking": "Optical localization (+/-1.5 mm unobstructed) @ 120 Hz, 9 h tracker battery",
+      "sensors": "Ultra-wide RGB + depth + 2 kg force gripper state, Type-C",
+      "output": "ROS 1 / ROS 2 / URDF",
+      "robots": "AgileX PiKA Gripper / PiPER arms",
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "448 g handheld spatial collector (215x220x257 mm) in the PiKA PRO kit paired with PiKA Gripper inference actuator.",
+      "sources": [
+        {
+          "url": "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+          "kind": "product_page",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/agilexrobotics/pika_ros",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "rate_hz": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://www.agilex.ai/raw/images/page-manage_690ac4905e78cfa260412ca1_1787900231091-958511794.jpg",
+          "page": "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Part of AgileX embodied AI manipulation and PiKA ecosystem.",
+          "source": "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+          "id": "agilex_robotics_piper"
+        }
+      ]
+    },
+    {
+      "id": "i2rt_yumi_handheld",
+      "vendor": "i2RT Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "i2rt",
+      "name": "Yumi Handheld (UMI)",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": 250.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "US",
+      "camera": "MF150 fisheye (800x600 @ 30 fps) or MF118 variant",
+      "tracking": "HTC VIVE Tracker 3.0 via SteamVR/OpenVR @ 250 Hz",
+      "sensors": "Passive 1-DOF absolute CAN encoder (id 0x50E, 1 Mbps @ 250 Hz)",
+      "output": "Python SDK + Viser visualizer (x86-64 Linux + SteamVR)",
+      "robots": "I2RT YAM arms",
+      "open_source": "yes (MIT licensed SDK)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Motorless UMI handheld combining CAN encoder (250 Hz), VIVE Tracker 3.0 (250 Hz), and MF150 UVC camera.",
+      "sources": [
+        {
+          "url": "https://doc.i2rt.com/products/yumi.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      },
+      "images": [
+        {
+          "url": "https://doc.i2rt.com/images/yumi/yumi-i2rt-1.webp",
+          "page": "https://doc.i2rt.com/products/yumi.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "arms",
+          "kind": "pairs_with",
+          "note": "Captures synchronized end-effector pose and jaw opening for YAM manipulation policies.",
+          "source": "https://doc.i2rt.com/products/yumi.html",
+          "id": "i2rt_yam"
+        }
+      ]
+    },
+    {
+      "id": "i2rt_yes_cap",
+      "vendor": "i2RT Robotics",
+      "maker": null,
+      "seller_role": "maker",
+      "vendor_id": "i2rt",
+      "name": "YES Cap",
+      "category": "camera_rig",
+      "dof_captured": 6,
+      "n_cameras": 2,
+      "rate_hz": 60.0,
+      "latency_ms": null,
+      "mass_kg": 0.4,
+      "price_usd": null,
+      "family": "Egocentric Capture",
+      "country": "US",
+      "camera": "AR0234 calibrated global-shutter stereo (up to 4000x1200 @ 60 fps, 131 deg HFOV) + side cameras",
+      "tracking": "Hardware-synced stereo + 6-axis IMU + 6 TOPS onboard NPU (<0.5 px calibration drift)",
+      "sensors": "Plug-and-play aviation wrist camera connector, alignment laser, speaker prompts",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "400 g head-worn egocentric stereo cap engineered for geometrically stable human demonstration recording.",
+      "sources": [
+        {
+          "url": "https://doc.i2rt.com/products/yes-cap.html",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://doc.i2rt.com/images/yes-cap/yes-cap-i2rt-1.webp",
+          "page": "https://doc.i2rt.com/products/yes-cap.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "ancoraspring_asmagiclaw",
+      "vendor": "AncoraSpring",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "asMagiClaw",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 2,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": null,
+      "country": "CN",
+      "camera": "Dual in-finger miniature SPN cameras + detachable iPhone RGB-D mount",
+      "tracking": "iPhone ARKit / LiDAR 6-DoF pose + asMagic iOS/Python SDK",
+      "sensors": "2x Soft Polyhedral Network (SPN) fingertips inferring 6-DoF F/T & deformation + backdrivable actuator",
+      "output": "Rerun multi-modal synchronized streams",
+      "robots": null,
+      "open_source": "yes (3D print files, hardware docs, iOS app)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Dual-purpose 4-bar parallel gripper: handheld via iPhone mount or robot-mounted for deployment (arXiv:2509.19169).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2509.19169",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://doc.ancoraspring.com/asmagiclaw",
+          "kind": "docs",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2509.19169v1/fig-overview.png",
+          "page": "https://arxiv.org/html/2509.19169",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "stanford_umi_ft",
+      "vendor": "Stanford REAL Lab",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "UMI-FT",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "US",
+      "camera": "Wrist fisheye camera",
+      "tracking": null,
+      "sensors": "Dual finger-mounted CoinFT 6-axis capacitive F/T sensors ($10 BOM/sensor) + depth + 6-DoF pose",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Integrates compact CoinFT 6-axis F/T sensor per finger (bypasses gripper inertia) for Adaptive Compliance Policy training (arXiv:2601.09988).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2601.09988v1",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2601.09988v1/umift_finger_calibration-compressed.png",
+          "page": "https://arxiv.org/html/2601.09988v1",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "forcemimic_forcecapture",
+      "vendor": "ForceMimic Team",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "ForceCapture",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 2,
+      "rate_hz": 1000.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": 50.0,
+      "family": "ForceMimic",
+      "country": null,
+      "camera": "RealSense T265 (200 Hz) + external RealSense L515 (30 Hz)",
+      "tracking": "RealSense T265 6-DoF VIO @ 200 Hz",
+      "sensors": "6-axis F/T sensor @ 1000 Hz (isolated by unidirectional locking handle) + jaw encoder",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": "diy",
+      "price_date": "2026-12-17",
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "~$50 printed body + encoder BOM (excl. commercial sensors); fixed-tool and movable gripper versions (arXiv:2410.07554).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2410.07554v3",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0,
+        "price_usd": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2410.07554v3/hardware.png",
+          "page": "https://arxiv.org/html/2410.07554v3",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "opendrivelab_freetacman",
+      "vendor": "OpenDriveLab",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "FreeTacMan",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": null,
+      "country": "CN",
+      "camera": "Wrist camera + visuo-tactile fingertip cameras",
+      "tracking": "Motion capture rig (NOKOV / OptiTrack)",
+      "sensors": "Modular in-situ visuo-tactile fingertip sensors",
+      "output": null,
+      "robots": null,
+      "open_source": "yes (hardware guide, code, >10k trajectory dataset)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "In-situ handheld visuo-tactile gripper with direct human finger force feedback and identical sensorized fingers on robot follower (arXiv:2506.01941).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2506.01941v4",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/OpenDriveLab/FreeTacMan",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2506.01941v4/HardwareDesign.png",
+          "page": "https://arxiv.org/html/2506.01941v4",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "touch_in_the_wild_gripper",
+      "vendor": "Columbia / Stanford",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "Touch in the Wild Gripper",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 1,
+      "rate_hz": 23.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": null,
+      "country": "US",
+      "camera": "GoPro fisheye camera",
+      "tracking": null,
+      "sensors": "Dual 12x32 flexible piezoresistive tactile pads streamed via Arduino @ 23 Hz",
+      "output": null,
+      "robots": null,
+      "open_source": "yes (hardware, firmware, >2,700 demo pretraining dataset)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Portable Fin-Ray visuo-tactile handheld gripper embedding triple-layer 12x32 piezoresistive matrices in soft fingers (arXiv:2507.15062).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2507.15062v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/binghao-huang/touch_in_the_wild",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2507.15062v2/system.png",
+          "page": "https://arxiv.org/html/2507.15062v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "vitamin_handheld",
+      "vendor": "Tsinghua / ViTaMIn",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "ViTaMIn",
+      "category": "handheld_gripper",
+      "dof_captured": 7,
+      "n_cameras": 2,
+      "rate_hz": 60.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ViTaMIn",
+      "country": "CN",
+      "camera": "GoPro Hero 10 155 deg fisheye (2704x2028 @ 60 fps) + tactile sync camera",
+      "tracking": "GoPro IMU + ArUco SLAM",
+      "sensors": "Dual compliant AllTact Fin-Ray visuotactile sensors",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Embodiment-free visuo-tactile handheld gripper pairing AllTact compliant tactile fingers with GoPro 60 fps RGB (arXiv:2504.06156).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2504.06156v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0,
+        "rate_hz": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2504.06156v2/system-8.0.png",
+          "page": "https://arxiv.org/html/2504.06156v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "vitamin_b_handheld",
+      "vendor": "Tsinghua / Berkeley",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "ViTaMIn-B",
+      "category": "handheld_gripper",
+      "dof_captured": 14,
+      "n_cameras": 2,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "ViTaMIn",
+      "country": "CN",
+      "camera": null,
+      "tracking": "Unified bimanual 6-DoF Meta Quest 3 controllers (eliminates SLAM drift)",
+      "sensors": "DuoTact compliant visuotactile fingers reconstructing 3D deformation point clouds",
+      "output": "Zarr",
+      "robots": null,
+      "open_source": "yes (code + hardware setup)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Bimanual visuo-tactile handheld interface using Meta Quest 3 controllers + DuoTact compliant sensors (arXiv:2511.05858).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2511.05858v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/chuanyune/ViTaMIn-B_code",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2511.05858v2/data_collection_device.png",
+          "page": "https://arxiv.org/html/2511.05858v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "activeumi_kit",
+      "vendor": "ActiveUMI Team",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "ActiveUMI",
+      "category": "vr_kit",
+      "dof_captured": 14,
+      "n_cameras": null,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": null,
+      "camera": null,
+      "tracking": "Meta Quest 3S HMD (egocentric head view) + modified Meta Quest 3S gripper controllers",
+      "sensors": "Micro-motor actuated controller jaws + portable PC/battery backpack",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "In-the-wild bimanual VR+gripper UMI kit capturing active head perception alongside robot-matched end-effector pose (arXiv:2510.01607).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2510.01607v1",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2510.01607v1/system_structure.png",
+          "page": "https://arxiv.org/html/2510.01607v1",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "stanford_dexumi",
+      "vendor": "Stanford REAL Lab",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "DexUMI",
+      "category": "exoskeleton",
+      "dof_captured": null,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": "US",
+      "camera": "Wrist OAK-1 150 deg DFOV wide-angle + iPhone Record3D wrist pose",
+      "tracking": null,
+      "sensors": "Joint-matched wearable hand exoskeleton w/ resistive Alps encoders + fingertip tactile",
+      "output": null,
+      "robots": "Inspire RH56, XHand dexterous hands",
+      "open_source": "yes (hardware guide, code, SAM2/ProPainter pipeline)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Kinematics-optimized wearable exoskeleton + visual inpainting pipeline transferring human hand demonstrations to Inspire Hand and XHand (arXiv:2505.21864).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2505.21864v3",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/real-stanford/dexumi",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2505.21864v3/Hardware_Method_Figure.png",
+          "page": "https://arxiv.org/html/2505.21864v3",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "grippers",
+          "kind": "pairs_with",
+          "note": "Custom DexUMI exoskeleton variant built to match Inspire Hand joint-to-fingertip kinematics.",
+          "source": "https://arxiv.org/html/2505.21864v3",
+          "vendor": "Inspire-Robots",
+          "name": "RH56DFX"
+        }
+      ]
+    },
+    {
+      "id": "realdexumi_system",
+      "vendor": "RealDexUMI Team",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "RealDexUMI",
+      "category": "exoskeleton",
+      "dof_captured": 11,
+      "n_cameras": 1,
+      "rate_hz": null,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": "UMI",
+      "country": null,
+      "camera": "In-hand RGB camera",
+      "tracking": "6-DoF wrist tracker",
+      "sensors": "11-DoF wearable dexterous hand module + fingertip piezoresistive tactile arrays + palm isomorphic teleop glove",
+      "output": null,
+      "robots": null,
+      "open_source": null,
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Wearable dexterous UMI reusing the deployable PC-shell 11-DoF hand directly during human demo collection (arXiv:2606.06033).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2606.06033v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "dof_captured": 0,
+        "n_cameras": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2606.06033v2/system.png",
+          "page": "https://arxiv.org/html/2606.06033v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": []
+    },
+    {
+      "id": "stanford_dexcap",
+      "vendor": "Stanford Movement Lab",
+      "maker": null,
+      "seller_role": "maker",
+      "name": "DexCap",
+      "category": "mocap",
+      "dof_captured": null,
+      "n_cameras": 4,
+      "rate_hz": 60.0,
+      "latency_ms": null,
+      "mass_kg": null,
+      "price_usd": null,
+      "family": null,
+      "country": "US",
+      "camera": "1x chest RealSense L515 LiDAR + 3x RealSense T265 SLAM cameras (1 chest + 2 wrist-mounted)",
+      "tracking": "T265 SLAM + EMF Rokoko Smartglove @ 60 Hz",
+      "sensors": null,
+      "output": null,
+      "robots": "LEAP Hand V1 + robot arms",
+      "open_source": "yes (hardware, Windows/NUC capture, DexIL)",
+      "price_route": null,
+      "price_date": null,
+      "price_orig": null,
+      "price_currency_orig": null,
+      "notes": "Portable chest+glove 60 Hz in-the-wild 3D hand mocap rig retargeted to LEAP Hand (arXiv:2403.07788).",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2403.07788v2",
+          "kind": "paper",
+          "accessed": "2026-12-17"
+        },
+        {
+          "url": "https://github.com/j96w/DexCap",
+          "kind": "repo",
+          "accessed": "2026-12-17"
+        }
+      ],
+      "field_src": {
+        "n_cameras": 0,
+        "rate_hz": 0
+      },
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2403.07788v2/sys_v6.png",
+          "page": "https://arxiv.org/html/2403.07788v2",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "related": [
+        {
+          "lib": "grippers",
+          "kind": "pairs_with",
+          "note": "Collected human mocap trajectories are retargeted directly to LEAP Hand via DexIL IK.",
+          "source": "https://arxiv.org/html/2403.07788v2",
+          "vendor": "LEAP Hand",
+          "name": "LEAP Hand V1"
+        }
+      ]
+    }
+  ]
+}
