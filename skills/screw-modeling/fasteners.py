@@ -38,7 +38,8 @@ COUNTERSUNK = {2.5: (4.7, 1.5, 1.5, 0.85), 3.0: (5.54, 1.86, 2.0, 1.1), 4.0: (7.
 CROSS_CSK = {1.6: (3.0, 1.0, 0, 1.6), 2.0: (3.8, 1.2, 0, 1.9), 2.5: (4.7, 1.5, 1, 2.9)}
 # ISO 4762 hex socket head cap screw: dk (max), k (max), s, t (min), b (thread length of partly threaded screws)
 # (table "according to ISO 4762" at fasteners.eu/standards/ISO/4762, read 2026-11-29)
-SOCKET_CAP = {2.0: (3.8, 2.0, 1.5, 1.0, 16.0), 2.5: (4.5, 2.5, 2.0, 1.1, 17.0), 3.0: (5.5, 3.0, 2.5, 1.3, 18.0), 4.0: (7.0, 4.0, 3.0, 2.0, 20.0)}
+SOCKET_CAP = {2.0: (3.8, 2.0, 1.5, 1.0, 16.0), 2.5: (4.5, 2.5, 2.0, 1.1, 17.0), 3.0: (5.5, 3.0, 2.5, 1.3, 18.0), 4.0: (7.0, 4.0, 3.0, 2.0, 20.0),
+              5.0: (8.5, 5.0, 4.0, 2.5, 22.0)}
 # Brass heat-set inserts, plain knurled (no flange): length, body OD (max), hole for printed nylon. ruthex RX-M3x5.7
 # listing (3djake.com, length) + accu-components insert hole chart (OD 4.4 max, 4.0 pilot for nylon), read 2026-11-29.
 # Confirm against the maker's drawing before release.
