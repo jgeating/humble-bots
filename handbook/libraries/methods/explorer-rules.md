@@ -36,6 +36,12 @@ Every library chart draws the same marker, so a reader learns it once. The share
 - **Checkbox groups** (types, colours, facets) carry Show all and Hide all above the list, the same buttons as the actuator vendor list; a new group in the shared viewer gets them from `_bar()`.
 - **Motors vs actuators** (owner, 2026-12-18): a motor has gear ratio 1:1, an actuator above 1. The motor chart no longer draws actuator-divided-by-ratio rings unless the reader turns them on.
 
+## Big libraries: keep the page small (owner asked for a shared pattern, 2026-12-18)
+
+- **Never put every record in the page as elements.** Fans has 15,000 records; a full table was 220,000 elements, which made every later click slower, even on other tabs. The viewer draws points on one canvas, the gallery and the strip show a window of cards, and the table shows 250 rows and adds 250 as the reader scrolls (`table()` in `scatter.js`).
+- **A new view of all records** (a list, a map, a grid) gets a window like these, or it does not ship.
+- Still to do: a slim first-load file plus detail shards for the actuator and motor pages (they parse about 7.5 MB before first paint).
+
 ## Check it worked
 
 Open the page cold: every value has a source on hover, no dead link in the nightly report, first paint under a few seconds.
