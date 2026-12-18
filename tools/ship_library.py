@@ -90,7 +90,8 @@ def ship(a, src: Path, home: Path, wt: Path, rel: str):
         sh(sys.executable, build.name, cwd=build.parent)
     sh(sys.executable, "tools/handbook/handbook_check.py", "--root", ".", cwd=wt,
        env=dict(os.environ, HANDBOOK_PRIVATE_TERMS=os.environ.get("HANDBOOK_PRIVATE_TERMS", str(home.parent / "geats/handbook/.private-terms"))))
-    outside = [f for f in sh("git", "status", "--porcelain", cwd=wt).splitlines() if not f[3:].startswith(rel + "/")]
+    changed = sh("git", "ls-files", "-m", "-o", "-d", "--exclude-standard", cwd=wt).splitlines()
+    outside = [f for f in changed if f and not f.startswith(rel + "/")]
     if outside:
         sys.exit("the build changed files outside the library; not shipping:\n" + "\n".join(outside))
     sh("git", "add", "-A", rel, cwd=wt)
@@ -113,7 +114,8 @@ def scan(wt: Path, home: Path):
         sys.exit(f"no private-terms list at {f}: can't prove the change is public-safe, so not shipping")
     terms = [t.strip() for t in f.read_text().splitlines() if t.strip() and not t.startswith("#")]
     added = [l[1:] for l in sh("git", "diff", "--cached", "-U0", cwd=wt).splitlines() if l.startswith("+") and not l.startswith("+++")]
-    hits = sorted({t for t in terms for l in added if t.lower() in l.lower()})
+    pats = [re.compile(r"(?<![A-Za-z0-9])" + re.escape(t) + r"(?![A-Za-z0-9]|\.\d)", re.I) for t in terms]  # whole words; not arc radii in SVG path data:
+    hits = sorted({t for t, p in zip(terms, pats) for l in added if p.search(l)})  # short codes hide inside part numbers
     if hits:
         sys.exit(f"private terms in the added lines ({len(hits)} terms); not shipping. Remove them and run again.")
     print(f"privacy: {len(added)} added lines clear of {len(terms)} private terms")
