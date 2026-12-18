@@ -1,9 +1,13 @@
-// Sketch mode: draw with a pen over a picture of the view, kept for good by the sketches server (cadview/sketches.py).
-// The ink is a canvas at the picture's own pixel size, saved alone (a transparent PNG, never rescaled) so the server
-// reads it back in mm. Pen only: every action has a button or a pen gesture; keys are extras.
+// Sketch mode: draw with a pen over a picture of the view, kept for good (src/sketchstore.js: the sketches server,
+// cadview/sketches.py, or this browser until the server can be reached). The ink is a canvas at the picture's own
+// pixel size, saved alone (a transparent PNG, never rescaled) so the server reads it back in mm. Pen only: every action
+// has a button or a pen gesture; keys are extras.
+// The layer covers the whole window (fixed, on <body>, topmost), so nothing on the page or around it can sit over its
+// toolbar; checkOnTop() makes sure of it once laid out (the hidden-toolbar bug of 2026-12-18).
 //   right-button drag pans, middle-button drag zooms about the press (up = in), a middle click fits;
 //   the lasso moves picture and ink together; each sheet keeps its own ink; ‹ › steps through a picture's sheets.
 import { pieceOf, insidePoly, bboxOf, applyMove } from './sketchlasso.js';
+import { pickStore, browserStore } from './sketchstore.js';
 
 const INK = { red: 'rgb(220,40,40)', blue: 'rgb(40,80,220)', green: 'rgb(40,160,60)', black: 'rgb(20,20,20)' };
 const SIZE_MM = [0.3, 0.6, 1.2];          // full-pressure line width, mm on the view plane
@@ -36,17 +40,18 @@ const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onlo
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 const toBlob = (c) => new Promise((r) => c.toBlob(r, 'image/png'));
 
-/** Open sketch mode over `host`.
- *  opt: { api (the sketches server), set, view, underlay?: Blob (the picture, when the caller just took it),
- *         onClose(), onSaved({set, view, n}), say(text) } */
+/** Open sketch mode for the viewer in `host` (its theme is copied; the layer itself goes on <body>).
+ *  opt: { api (the sketches server, may be ''), shot?: {req, blob} (a picture just taken: kept, then drawn on)
+ *         or set + view (a picture already kept), model (the model's title: the list opens on its sketches),
+ *         tips(el) (hover tips for the layer), onClose, onSaved({set, view, n}), say(text) } */
 export function openSketch(host, opt) {
-  const api = opt.api.replace(/\/$/, ''), say = opt.say || (() => {});
+  const say = opt.say || (() => {});
+  let store = null;
   const tool = { ink: 'red', size: 1, erase: false, select: false };
   let meta = null, cur = null, T = { s: 1, x: 0, y: 0 }, drag = null, stroke = null, selecting = false, spaceDown = false, closed = false;
   const urls = [];                                      // object URLs to free on close
   const objUrl = (b) => { const u = URL.createObjectURL(b); urls.push(u); return u; };
-  const get = async (path) => { const r = await fetch(api + path, { cache: 'no-store' }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `${r.status}`); return r; };
-  const blobImg = async (path) => loadImg(objUrl(await (await get(path)).blob()));   // through fetch: never taints a canvas
+  const blobImg = async (b) => (b ? loadImg(objUrl(b)) : null);            // from a Blob: never taints a canvas
 
   // ---- the page
   const inks = Object.keys(INK).map((k) => btn('', { red: 'Red: structure, load path (R)', blue: 'Blue: cables, clearance (U)', green: 'Green: alternatives, notes (G)', black: 'Black: general (K)' }[k], { class: 'cv-sk-ink', 'data-ink': k, onclick: () => setInk(k) }));
@@ -56,7 +61,7 @@ export function openSketch(host, opt) {
     lasso: btn('Lasso', 'Select: draw round an area, then drag from inside it to move picture and ink together (L)', { class: 'cv-sk-lasso', html: `<svg viewBox="0 0 24 24" aria-hidden="true">${IC.lasso}</svg><span>Lasso</span>`, onclick: () => setSelect(!tool.select) }),
     undo: icon('undo', 'Undo (Cmd+Z)', { onclick: () => undo() }), redo: icon('redo', 'Redo (Shift+Cmd+Z)', { onclick: () => redo() }),
     zout: icon('zout', 'Zoom out (−)', { onclick: () => zoomMid(1 / 1.5) }), zpct: el('span', { class: 'cv-sk-pct', 'data-tip': '100 % is one picture pixel per screen pixel' }),
-    zin: icon('zin', 'Zoom in (+)', { onclick: () => zoomMid(1.5) }), fit: icon('fit', 'Fit (0, or a middle click)', { onclick: () => fit() }),
+    zin: icon('zin', 'Zoom in (+)', { onclick: () => zoomMid(1.5) }), fit: icon('fit', 'Fit (0, or a middle click)', { onclick: () => { fit(); userMoved = false; } }),
     fade: icon('fade', 'Fade the picture under the ink (F)', { onclick: () => { stage.classList.toggle('cv-sk-faded'); B.fade.setAttribute('aria-pressed', String(stage.classList.contains('cv-sk-faded'))); } }),
     prev: btn('‹', 'The sheet before ([)', { class: 'cv-sk-step', onclick: () => stepSheet(-1) }), which: el('span', { class: 'cv-sk-which' }),
     next: btn('›', 'The sheet after (])', { class: 'cv-sk-step', onclick: () => stepSheet(1) }),
@@ -70,13 +75,14 @@ export function openSketch(host, opt) {
     done: btn('Done', 'Save and go back to the 3-D view (Esc)', { class: 'cv-primary', onclick: () => close() }),
   };
   const status = el('span', { class: 'cv-sk-status', role: 'status' }), where = el('span', { class: 'cv-sk-where' });
+  const localChip = el('span', { class: 'cv-sk-local', hidden: true, text: 'In this browser', 'data-tip': 'The sketches server on this computer could not be reached (not running, or Chrome kept this page from it). Your sketch is kept in this browser and moves to the sketches folder the next time sketch mode reaches the server. Start it with: python -m cadview pad' });
   // a set with several pictures of one design (an agent's front / side / top): pick the picture here
   const viewSel = el('select', { class: 'cv-sk-views', hidden: true, 'data-tip': 'The other pictures of this set', 'aria-label': 'Picture',
     onchange: () => load(meta.set, viewSel.value) });
   const grp = (...k) => el('div', { class: 'cv-sk-grp' }, ...k);
   const bar = el('div', { class: 'cv-sk-bar' }, grp(...inks), grp(B.erase, B.lasso), grp(...sizes), grp(B.undo, B.redo),
     grp(B.zout, B.zpct, B.zin, B.fit, B.fade), grp(viewSel, B.prev, B.which, B.next, B.add, B.del), el('div', { class: 'cv-sk-gap' }),
-    where, B.list, B.copy, B.down, B.send, B.help, status, B.done);
+    where, localChip, B.list, B.copy, B.down, B.send, B.help, status, B.done);
   const under = el('img', { alt: '', draggable: 'false' });
   const stage = el('div', { class: 'cv-sk-stage' }, under);
   const cursor = el('div', { class: 'cv-sk-cursor' });
@@ -95,15 +101,23 @@ export function openSketch(host, opt) {
     <h4>Sheets</h4><p>Each picture keeps its own sheets: ‹ › steps through them, <b>New sheet</b> starts a blank one, the bin files one away (never erased). It saves by itself, and anything you draw on is kept for good. <b>Sketches</b> lists every one you have kept.</p>
     <h4>Keys (extras)</h4><p>R U G K inks · E eraser · L lasso · 1 2 3 sizes · F fade · 0 fit · + − zoom · [ ] sheets · Cmd+Z undo · Esc done</p>` });
   const listFly = el('div', { class: 'cv-sk-list', hidden: true, role: 'listbox', 'aria-label': 'Sketches' });
-  const root = el('div', { class: 'cv-sk', role: 'dialog', 'aria-label': 'Sketch' }, bar, board, hintEl, sendPanel, helpPanel, listFly);
-  host.append(root);
+  const theme = [...host.classList].filter((c) => c === 'cv-dark' || c === 'cv-light').join(' ');
+  const root = el('div', { class: `cv cv-sk ${theme}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sketch' }, bar, board, hintEl, sendPanel, helpPanel, listFly);
+  document.body.append(root); opt.tips?.(root);
+  // the toolbar must be the topmost thing where it is drawn: if anything covers it, say so and lift the layer again
+  function checkOnTop() {
+    const r = bar.getBoundingClientRect(), hit = r.width && document.elementFromPoint(r.left + Math.min(40, r.width / 2), r.top + r.height / 2);
+    if (hit && !root.contains(hit)) { console.error('cadview sketch: toolbar covered by', hit); document.body.append(root); root.style.zIndex = '2147483647'; }
+    return !hit || root.contains(hit);
+  }
 
   // ---- view transform (board pixels)
   const box = () => board.getBoundingClientRect();
+  let userMoved = false;                // the picture stays fitted to the window until the pen pans or zooms it
   function apply() { stage.style.transform = `translate(${T.x}px,${T.y}px) scale(${T.s})`; if (cur) cur.T = { ...T }; B.zpct.textContent = Math.round(T.s * 100) + '%'; sizeCursor(); }
   const fitScale = () => { const r = box(); return Math.min((r.width - 24) / meta.width_px, (r.height - 40) / meta.height_px); };
   function fit() { if (!meta) return; const r = box(), s = fitScale(); T = { s, x: (r.width - meta.width_px * s) / 2, y: (r.height - 28 - meta.height_px * s) / 2 }; apply(); }
-  function zoomAt(x, y, f) { const s = Math.min(4, Math.max(fitScale() * 0.5, T.s * f)), k = s / T.s; T = { s, x: x - (x - T.x) * k, y: y - (y - T.y) * k }; apply(); }
+  function zoomAt(x, y, f) { userMoved = true; const s = Math.min(4, Math.max(fitScale() * 0.5, T.s * f)), k = s / T.s; T = { s, x: x - (x - T.x) * k, y: y - (y - T.y) * k }; apply(); }
   const zoomMid = (f) => { const r = box(); zoomAt(r.width / 2, r.height / 2, f); };
   const local = (e) => { const r = box(); return [e.clientX - r.left, e.clientY - r.top]; };
   const toImg = (e) => { const [x, y] = local(e); return [(x - T.x) / T.s, (y - T.y) / T.s]; };
@@ -206,16 +220,15 @@ export function openSketch(host, opt) {
     clearTimeout(sh.timer);
     if (!sh.dirty || sh.deleted) return;
     sh.dirty = false; setStatus('saving');
-    const url = `${api}/api/save/${meta.set}/${meta.view}/${sh.n}`, post = async (u, body) => { const r = await fetch(u, { method: 'POST', body }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status); };
     try {
-      if (sh.uDirty && sh.uc) await post(url + '.under', await toBlob(sh.uc));     // the moved picture: this sheet's own
+      if (sh.uDirty && sh.uc) await store.save(meta, sh.n, 'under', await toBlob(sh.uc));     // the moved picture: this sheet's own
       sh.uDirty = false;
       const inked = sh.history.length + sh.strokes.length > 0 || !!sh.base ? 1 : 0;   // blank sheets are not archived
-      await post(url + `.png?ink=${inked}&edited=${sh.uc ? 1 : 0}`, await toBlob(sh.canvas));
-      await post(url + '.json', JSON.stringify({ strokes: sh.history.concat(sh.strokes), resumed_from_png: !!sh.base }));
+      await store.save(meta, sh.n, 'png', await toBlob(sh.canvas), `?ink=${inked}&edited=${sh.uc ? 1 : 0}`);
+      await store.save(meta, sh.n, 'json', new Blob([JSON.stringify({ strokes: sh.history.concat(sh.strokes), resumed_from_png: !!sh.base })], { type: 'application/json' }));
       if (!meta.sheets.includes(sh.n)) meta.sheets.push(sh.n);
       opt.onSaved?.({ set: meta.set, view: meta.view, n: sh.n });
-      setStatus(sh.dirty ? 'unsaved' : 'saved'); labelSheets();
+      setStatus(sh.dirty ? 'unsaved' : store.kind === 'browser' ? 'saved in this browser' : 'saved'); labelSheets();
     } catch (err) {                     // the ink stays here; keep trying until the server answers
       sh.dirty = true; setStatus('not saved, retrying: ' + err.message, true);
       clearTimeout(sh.timer); sh.timer = setTimeout(() => save(sh), 4000);
@@ -228,12 +241,11 @@ export function openSketch(host, opt) {
     const canvas = el('canvas', { class: 'cv-sk-ink-c', width: meta.width_px, height: meta.height_px });
     const sh = { n, canvas, ctx: canvas.getContext('2d'), strokes: [], redo: [], history: [], base: null, dirty: false, T: null };
     if (meta.sheets.includes(n)) {
-      const stem = meta.stem + n;
-      try { sh.base = await blobImg(`${stem}.png?t=${Date.now()}`); } catch (e) { /* no PNG yet */ }
-      try { sh.history = (await (await get(`${stem}.pad.json`)).json()).strokes || []; } catch (e) { /* none */ }
+      try { sh.base = await blobImg(await store.file(meta, n, 'png')); } catch (e) { /* no PNG yet */ }
+      try { sh.history = JSON.parse((await (await store.file(meta, n, 'json'))?.text()) || '{}').strokes || []; } catch (e) { /* none */ }
       if (sh.history.some((s) => s.move)) {          // moved before: go on from the picture as it was left
         sh.uEdited = true;
-        try { sh.uBase = await blobImg(`${stem}.underlay.png?t=${Date.now()}`); } catch (e) { /* the plain picture */ }
+        try { sh.uBase = (await blobImg(await store.file(meta, n, 'under'))) || undefined; } catch (e) { /* the plain picture */ }
       }
     }
     redraw(sh); return sh;
@@ -271,8 +283,7 @@ export function openSketch(host, opt) {
     const sh = cur;
     if (!confirm(`Delete sheet ${sheetList().indexOf(sh.n) + 1}?\n\nIt leaves the list but is kept in the deleted folder, so it can be brought back.`)) return;
     clearTimeout(sh.timer); sh.dirty = false; sh.deleted = true; clearSel();
-    const r = await fetch(`${api}/api/delete/${meta.set}/${meta.view}/${sh.n}`, { method: 'POST' });
-    if (!r.ok) { setStatus('not deleted: ' + ((await r.json().catch(() => ({}))).error || r.status), true); return; }
+    try { await store.del(meta, sh.n); } catch (e) { setStatus('not deleted: ' + e.message, true); return; }
     meta.sheets = meta.sheets.filter((n) => n !== sh.n);
     const n = meta.sheets.filter((k) => k < sh.n).pop() ?? meta.sheets[0] ?? 1;
     const nx = await openSheet(n); nx.T = sh.T; show(nx); setStatus('deleted (kept in deleted/)');
@@ -282,38 +293,51 @@ export function openSketch(host, opt) {
   async function load(set, view, blob, n) {
     if (cur?.dirty) await save(cur);
     setStatus('loading');
-    meta = await (await get(`/api/sheet?set=${encodeURIComponent(set)}&view=${encodeURIComponent(view)}`)).json();
-    under.src = blob ? objUrl(blob) : (await blobImg(meta.underlay)).src;
+    meta = await store.sheet(set, view);
+    under.src = objUrl(blob || (await store.underlay(meta)));
     await under.decode().catch(() => {});
     under.width = meta.width_px; under.height = meta.height_px;
     stage.style.width = meta.width_px + 'px'; stage.style.height = meta.height_px + 'px';
     viewSel.hidden = !(meta.views?.length > 1); viewSel.textContent = '';
     for (const x of meta.views || []) viewSel.append(el('option', { value: x, text: x, selected: x === meta.view }));
-    where.textContent = [meta.model || (meta.set !== 'shots' ? meta.set : ''), meta.to_scale ? `${+meta.px_per_mm.toFixed(2)} px/mm` : 'perspective: not to scale'].filter(Boolean).join(' · ');
-    where.dataset.tip = `${meta.set} · ${meta.view}` + (meta.to_scale ? ' · to scale: the ink is read back in mm' : ' · orientation only: the ink is read back in pixels');
-    cur = null; show(await openSheet(n ?? Math.max(1, ...meta.sheets)));
-    setStatus('ready');
+    where.textContent = [meta.model || (!/^(shots|browser)$/.test(meta.set) ? meta.set : ''), meta.to_scale ? `${+meta.px_per_mm.toFixed(2)} px/mm` : 'not to scale'].filter(Boolean).join(' · ');
+    where.dataset.tip = `${meta.set} · ${meta.view}` + (meta.to_scale ? ' · to scale: the ink is read back in mm' : ' · orientation only: the ink is read back in pixels') + ` · kept in ${store.where}`;
+    localChip.hidden = store.kind !== 'browser';
+    cur = null; userMoved = false; show(await openSheet(n ?? Math.max(1, ...meta.sheets)));
+    setStatus(store.kind === 'browser' ? 'ready (this browser)' : 'ready'); requestAnimationFrame(checkOnTop);
   }
 
   // ---- the list of kept sketches
+  // The list: this model's sketches (or every model's), grouped by version, newest first, each with its picture.
+  let listAll = false;
   async function toggleList(on = listFly.hidden) {
     listFly.hidden = !on; B.list.setAttribute('aria-expanded', String(on)); B.list.setAttribute('aria-pressed', String(on));
     if (!on) return;
     listFly.textContent = 'Loading…';
     try {
-      const all = await (await get('/api/gallery')).json(); listFly.textContent = '';
-      if (!all.length) listFly.textContent = 'Nothing kept yet: a sheet is kept once you draw on it.';
-      for (const g of all.slice(0, 80)) {
-        const img = el('img', { alt: '' }), card = el('button', { type: 'button', 'data-tip': `${g.model || g.set}${g.version ? ' v' + g.version : ''} · ${new Date(g.t * 1000).toLocaleString()}`, class: 'cv-sk-card',
-          'aria-selected': String(meta && g.set === meta.set && g.view === meta.view && g.n === cur?.n),
-          onclick: async () => { toggleList(false); await load(g.set, g.view, null, g.n); } }, img,
-          el('b', { text: g.model ? g.model + (g.version ? ' v' + g.version : '') : g.set }), el('span', { text: new Date(g.t * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) }));
-        listFly.append(card);
-        get(g.img).then((r) => r.blob()).then((b) => { img.src = objUrl(b); }).catch(() => {});
+      const all = await store.gallery(), M = (opt.model || '').toLowerCase(), mine = (g) => !M || [g.model, g.version_name].some((x) => x && x.toLowerCase() === M);
+      const shown = listAll ? all : all.filter(mine);
+      listFly.textContent = '';
+      const seg = el('div', { class: 'cv-seg' }, ...[['This model', false], ['All models', true]].map(([t, a]) => btn(t, a ? 'Every model\'s sketches' : `Sketches of ${opt.model || 'this model'}`, { 'aria-pressed': String(listAll === a), onclick: () => { listAll = a; toggleList(true); } })));
+      listFly.append(el('div', { class: 'cv-sk-lhead' }, el('b', { text: 'Sketches' }), M ? seg : null, el('span', { class: 'cv-sk-lnote', text: `${shown.length} kept${store.kind === 'browser' ? ' in this browser' : ''}` }),
+        btn('✕', 'Close the list (Esc)', { class: 'cv-x', onclick: () => toggleList(false) })));
+      if (!shown.length) listFly.append(el('p', { text: listAll || !M ? 'Nothing kept yet: a sheet is kept once you draw on it.' : `No sketches of ${opt.model} yet. "All models" shows the rest.` }));
+      const groups = new Map();
+      for (const g of shown) { const k = (listAll ? (g.model || g.set) + ' · ' : '') + (g.version ? 'v' + g.version + (g.version_name ? ' · ' + g.version_name : '') : g.version_name || 'no version'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(g); }
+      for (const [k, list] of groups) {
+        const row = el('div', { class: 'cv-sk-cards' });
+        listFly.append(el('h4', { text: k }), row);
+        for (const g of list.slice(0, 60)) {
+          const img = el('img', { alt: '' }), when = new Date(g.t * 1000);
+          row.append(el('button', { type: 'button', class: 'cv-sk-card', 'data-tip': `${g.view}, sheet ${g.n} · ${when.toLocaleString()}${g.local ? ' · in this browser only' : ''}`,
+            'aria-selected': String(!!meta && g.set === meta.set && g.view === meta.view && g.n === cur?.n),
+            onclick: async () => { toggleList(false); await load(g.set, g.view, null, g.n); } }, img,
+          el('span', { text: when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' + when.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }) + (g.n > 1 ? ` · sheet ${g.n}` : '') })));
+          g.img().then((b) => { img.src = objUrl(b); }).catch(() => {});
+        }
       }
     } catch (e) { listFly.textContent = 'Could not list the sketches: ' + e.message; }
   }
-  listFly.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { listFly.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 
   // ---- copy, download, send
   function flat() {
@@ -329,10 +353,10 @@ export function openSketch(host, opt) {
     document.body.append(a); a.click(); a.remove();
   }
   async function loadAgents() {
-    const list = await (await get('/api/agents')).json().catch(() => []);
+    const list = await store.agents().catch(() => []);
     agentSel.textContent = ''; for (const a of list) agentSel.append(el('option', { value: a.id, text: a.name }));
     const keep = localStorage.getItem('cadview.agent'); if (keep && list.some((a) => a.id === keep)) agentSel.value = keep;
-    sendGo.disabled = !list.length; if (!list.length) sendMsg.textContent = 'No agent takes sketches yet (agents.json).';
+    sendGo.disabled = !list.length; if (!list.length) sendMsg.textContent = store.kind === 'browser' ? 'Sending needs the sketches server on this computer (python -m cadview pad). The sketch is kept; it goes over next time.' : 'No agent takes sketches yet (agents.json).';
   }
   async function sendToAgent() {
     const agent = agentSel.value; localStorage.setItem('cadview.agent', agent);
@@ -340,8 +364,7 @@ export function openSketch(host, opt) {
     try {
       cur.dirty = true; await save(cur);
       await new Promise((r) => setTimeout(r, 1800));   // the mm read-back runs just after a save
-      const r = await fetch(api + '/api/send', { method: 'POST', body: JSON.stringify({ agent, set: meta.set, view: meta.view, n: cur.n, note: note.value }) });
-      const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+      const j = await store.send({ agent, set: meta.set, view: meta.view, n: cur.n, note: note.value });
       note.value = ''; sendMsg.textContent = `Sent to ${j.to}.`; setStatus(`sent to ${j.to}`);
       setTimeout(() => togglePanel(sendPanel, B.send, false), 1500);
     } catch (e) { sendMsg.textContent = 'Not sent: ' + e.message; }
@@ -388,7 +411,7 @@ export function openSketch(host, opt) {
     if (drag) {
       drag.moved = Math.max(drag.moved, Math.hypot(x - drag.x, y - drag.y));
       if (drag.zoom) { T = { s: drag.s, x: drag.tx, y: drag.ty }; zoomAt(drag.x, drag.y, Math.exp((drag.y - y) / 150)); }
-      else { T.x = drag.tx + x - drag.x; T.y = drag.ty + y - drag.y; apply(); }
+      else { userMoved = true; T.x = drag.tx + x - drag.x; T.y = drag.ty + y - drag.y; apply(); }
       return;
     }
     if (selecting) return selMove(e);
@@ -397,7 +420,7 @@ export function openSketch(host, opt) {
     (co.length ? co : [e]).forEach(addPoint);
   });
   const up = () => {
-    if (drag) { if (drag.zoom && drag.moved < 4) fit(); drag = null; board.classList.remove('cv-sk-panning', 'cv-sk-zooming'); }
+    if (drag) { if (drag.zoom && drag.moved < 4) { fit(); userMoved = false; } drag = null; board.classList.remove('cv-sk-panning', 'cv-sk-zooming'); }
     if (selecting) { selecting = false; selUp(); }
     endStroke();
   };
@@ -405,7 +428,7 @@ export function openSketch(host, opt) {
   board.addEventListener('pointerleave', () => { if (!stroke) cursor.style.display = 'none'; });
   board.addEventListener('contextmenu', (e) => e.preventDefault());
   board.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = local(e); zoomAt(x, y, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015))); }, { passive: false });
-  const ro = new ResizeObserver(() => { root.style.setProperty('--cv-sk-bar', bar.offsetHeight + 'px'); if (cur && !cur.T) fit(); });
+  const ro = new ResizeObserver(() => { root.style.setProperty('--cv-sk-bar', bar.offsetHeight + 'px'); if (cur && !userMoved) fit(); });
   ro.observe(board); ro.observe(bar);
 
   const typing = (e) => e.target.closest?.('input, textarea, select, [contenteditable]');
@@ -440,7 +463,19 @@ export function openSketch(host, opt) {
   }
 
   buttons(); setStatus('loading');
-  const ready = load(opt.set, opt.view, opt.underlay).catch((e) => { setStatus('could not open the picture: ' + e.message, true); say?.('Sketch: ' + e.message); });
-  return { close, ready, get state() { return { meta, n: cur?.n, T: { ...T }, dirty: !!cur?.dirty, strokes: cur?.strokes.length ?? 0 }; }, toImg: (x, y) => { const r = box(); return [(x - r.left - T.x) / T.s, (y - r.top - T.y) / T.s]; }, save: () => cur && (cur.dirty = true, save(cur)) };
+  async function start() {
+    store = await pickStore(opt.api || '');
+    if (store.kind === 'server') browserSync(store);
+    let set = opt.set, view = opt.view;
+    if (opt.shot) ({ set, view } = await store.importShot(opt.shot.req, opt.shot.blob));
+    await load(set, view, opt.shot?.blob);
+  }
+  // sketches kept in this browser while the server was out of reach go to it now
+  async function browserSync(server) {
+    try { const n = await browserStore().syncTo(server); if (n) say(`${n} sketch${n > 1 ? 'es' : ''} kept in this browser went to the sketches folder`); }
+    catch (e) { console.warn('cadview sketch: browser sketches not moved yet', e); }
+  }
+  const ready = start().catch((e) => { setStatus('could not open the picture: ' + e.message, true); say?.('Sketch: ' + e.message); console.error(e); });
+  return { close, ready, checkOnTop, get state() { return { meta, n: cur?.n, T: { ...T }, dirty: !!cur?.dirty, strokes: cur?.strokes.length ?? 0, store: store?.kind }; }, toImg: (x, y) => { const r = box(); return [(x - r.left - T.x) / T.s, (y - r.top - T.y) / T.s]; }, save: () => cur && (cur.dirty = true, save(cur)) };
 }
 

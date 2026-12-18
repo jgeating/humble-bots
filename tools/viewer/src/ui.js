@@ -15,6 +15,7 @@ import { snapshot } from './snapshot.js';
 import { bytesOf, parse } from './format.js';
 import { measure, describe } from './measure.js';
 import { openSketch } from './sketch.js';
+import { viewCube } from './viewcube.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (tag, attrs = {}, ...kids) => {
@@ -36,6 +37,9 @@ const ICON = {
   tip: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v7H7l-3 3v-3H2z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
 };
 ICON.sun = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.4"/></svg>';
+ICON.flip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M5 5.5 8 2.5l3 3M5 10.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ICON.undo = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2.5 7.5 6 11M2.5 7.5h7a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ICON.redo = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l3.5 3.5L10 11M13.5 7.5h-7a4 4 0 0 0 0 8H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ICON.moon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>';
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
@@ -47,10 +51,11 @@ export const KEYS = [
   ['View', [['Shift+1 … 6', 'front, back, left, right, top, bottom', 1], ['Shift+7', 'isometric', 1], ['F', 'zoom to fit', 1],
     ['N', 'normal to the selected face; again to look from the other side', 1], ['Shift+Z / Z', 'zoom in / out', 1], ['W', 'zoom to a box you drag', 1],
     ['← → ↑ ↓', 'turn 15°', 1], ['Shift + arrows', 'turn 90°', 1], ['Ctrl + arrows', 'turn 5°', 1], ['Ctrl+Shift + arrows', 'pan', 1],
-    ['Shift+V', 'views menu', 1], ['Shift+N', 'square up to the nearest straight-on view'], ['O', 'parallel / perspective'], [', .', 'spin about the page axis'], ['+ −', 'zoom in / out']]],
+    ['Shift+V', 'views menu', 1], ['Shift+N', 'square up to the nearest straight-on view'], ['O', 'parallel / perspective'], [', .', 'spin about the page axis'], ['+ −', 'zoom in / out'],
+    ['view cube', 'click a face, edge or corner to look from it; drag it to turn; the house goes home'], ['⇅ (bottom right)', 'upside down: turn the view over']]],
   ['Select and measure', [['click', 'select a face, edge or corner; click again to take it out', 1], ['Space', 'deselect everything', 1], ['[', 'measure (point to point, snapped to corners and the section outline)', 1],
     ['S', 'the menu at the pointer (Onshape: shortcut toolbar)', 1], ['right-click', 'hide, isolate, section here, look at', 1], ['Esc', 'leave what you are doing', 1]]],
-  ['Parts', [['Y', 'hide the selected parts', 1], ['Shift+Y', 'show hidden parts', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
+  ['Parts', [['Y', 'hide the selected parts', 1], ['Shift+Y', 'show hidden parts', 1], ['Ctrl+Z / Ctrl+Y', 'undo / redo showing, hiding and see-through', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
     ['Shift+T', 'see-through on / off for the selected parts', 1]]],
   ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
@@ -58,7 +63,7 @@ export const KEYS = [
 ];
 // The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
 export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit', 1],
-  ['N', 'normal to the selected face', 1], ['click / Space', 'select / deselect', 1], ['[', 'measure', 1], ['Y / Shift+Y', 'hide / show hidden', 1],
+  ['N', 'normal to the selected face', 1], ['click / Space', 'select / deselect', 1], ['[', 'measure', 1], ['Y / Shift+Y', 'hide / show hidden', 1], ['Ctrl+Z', 'bring back what you hid', 1],
   ['Shift+I', 'isolate', 1], ['Shift+X', 'section', 1], ['Shift+S', 'sketch over the view', 1], ['?', 'this list', 1]];
 const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
@@ -97,7 +102,8 @@ export function mountApp(host, o = {}) {
     chg = btn('Changes', 'Colour what changed since the version before: new or altered parts green, what they replaced red', { 'data-key': 'C', 'aria-pressed': 'false', hidden: true });
     B.parts = btn('☰', 'Parts list', { class: 'cv-partsbtn', label: 'Parts list', 'aria-pressed': 'false' });
     stamp = el('div', { class: 'cv-stamp' });
-    const header = el('header', { class: 'cv-bar cv-head' }, B.parts, h1, tabs, verBox, chg, stamp);
+    // not a <header>: pages that add their own controls to the first <header> (the lab's Reset view) leave this alone
+    const header = el('div', { class: 'cv-bar cv-head', role: 'banner' }, B.parts, h1, tabs, verBox, chg, stamp);
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
@@ -106,30 +112,44 @@ export function mountApp(host, o = {}) {
     B.treeKin = btn('Kinematics', 'Group the parts by the rigid body they move with: base, upper shoulder, lower shoulder…, one group each', { 'aria-pressed': 'false', onclick: () => setTreeMode('kin') });
     const modeBox = el('div', { class: 'cv-seg cv-treemode', role: 'group', 'aria-label': 'Group parts by', hidden: true }, B.treeType, B.treeKin);
     B.treeTitle = el('b', { text: 'Parts' });
-    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.expand, B.showAll), search, tree);
+    B.undoVis = ibtn('undo', 'Undo the last show, hide or see-through', { 'data-key': 'Ctrl+Z', onclick: () => undoVis(false) });
+    B.redoVis = ibtn('redo', 'Redo it', { 'data-key': 'Ctrl+Y', onclick: () => undoVis(true) });
+    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.undoVis, B.redoVis, B.expand, B.showAll), search, tree);
     B.modeBox = modeBox;
     host.append(header, el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
   if (interactive) view.append(bar, corner);
+  // the view cube (top right) and upside down (bottom right): full viewer only
+  let cube = null;
+  if (ui === 'full') {
+    cube = viewCube(v, view);
+    B.flip = ibtn('flip', 'Upside down: turn the view over, as 3DEXPERIENCE does (again to turn it back)', { class: 'cv-ib cv-flip', 'aria-pressed': 'false', onclick: () => v.roll(Math.PI) });
+    view.append(B.flip);
+    const upV = new v.THREE.Vector3();
+    v.on('frame', () => { upV.set(0, 1, 0).applyQuaternion(v.cam.q); press(B.flip, upV.z < -0.2); });
+  }
 
   // ---- tips: one small box near the pointer, for buttons (data-tip, data-key) and for what is under it in the view
-  const tip = el('div', { class: 'cv-tip', role: 'tooltip', hidden: true });
-  host.append(tip);
-  let tipsOn = (() => { try { return localStorage.getItem('cadview.tips') !== '0'; } catch (e) { return true; } })(), tipTimer = 0, tipFor = null;
-  function showTip(text, key, x, y) {
+  // attachTips(box): the same tips for another layer (sketch mode, which sits on <body>)
+  let tipsOn = (() => { try { return localStorage.getItem('cadview.tips') !== '0'; } catch (e) { return true; } })(), tipTimer = 0, tipFor = null, tip = null;
+  function showTip(text, key, x, y, box = host) {
     if (!text) return;
-    tip.textContent = ''; tip.append(el('span', { text })); if (key) tip.append(el('kbd', { text: key }));
-    tip.hidden = false; const r = host.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip = box._tip; tip.textContent = ''; tip.append(el('span', { text })); if (key) tip.append(el('kbd', { text: key }));
+    tip.hidden = false; const r = box.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(4, Math.min(x - r.left + 12, r.width - w - 4)) + 'px'; tip.style.top = (y - r.top + 20 + h > r.height ? y - r.top - h - 10 : y - r.top + 20) + 'px';
   }
-  const hideTip = () => { clearTimeout(tipTimer); tip.hidden = true; tipFor = null; };
-  host.addEventListener('pointerover', (e) => {
-    const t = e.target.closest?.('[data-tip]'); if (!t || t === tipFor || !host.contains(t)) return;
-    hideTip(); if (!tipsOn) return; tipFor = t;
-    tipTimer = setTimeout(() => { if (tipFor === t) showTip(t.dataset.tip, t.dataset.key, e.clientX, e.clientY); }, 450);
-  });
-  host.addEventListener('pointerout', (e) => { if (tipFor && !tipFor.contains(e.relatedTarget)) hideTip(); });
-  host.addEventListener('pointerdown', hideTip, true);
+  const hideTip = () => { clearTimeout(tipTimer); if (tip) tip.hidden = true; tipFor = null; };
+  function attachTips(box) {
+    box._tip = el('div', { class: 'cv-tip', role: 'tooltip', hidden: true }); box.append(box._tip);
+    box.addEventListener('pointerover', (e) => {
+      const t = e.target.closest?.('[data-tip]'); if (!t || t === tipFor || !box.contains(t)) return;
+      hideTip(); if (!tipsOn) return; tipFor = t;
+      tipTimer = setTimeout(() => { if (tipFor === t) showTip(t.dataset.tip, t.dataset.key, e.clientX, e.clientY, box); }, 450);
+    });
+    box.addEventListener('pointerout', (e) => { if (tipFor && !tipFor.contains(e.relatedTarget)) hideTip(); });
+    box.addEventListener('pointerdown', hideTip, true);
+  }
+  attachTips(host); tip = host._tip;
   // in the view: when the pointer rests on the model, what is under it
   let viewTipAt = null;
   v.canvas.addEventListener('pointermove', (e) => {
@@ -230,7 +250,7 @@ export function mountApp(host, o = {}) {
   const sBg = radio('Background', [['#ffffff', 'White'], ['transparent', 'None']], '#ffffff');
   const sOrtho = el('input', { type: 'checkbox', checked: true });
   const sSave = btn('Download PNG', 'Save the picture'), sCopy = btn('Copy', 'Copy the picture to the clipboard'), sNote = el('div', { class: 'cv-note' });
-  const sPad = btn('Sketch on it', 'Draw on this picture (sketch mode); it is kept with this model and version, and a parallel view keeps its scale so the ink reads back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad });
+  const sPad = btn('Sketch on it', 'Draw on this picture (sketch mode); it is kept with this model and version, and a parallel view keeps its scale so the ink reads back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad, onclick: () => sketchMode() });
   shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot to sketch on' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
     el('div', { class: 'cv-row' }, el('span', { text: 'Style' }), sStyle), el('div', { class: 'cv-row' }, el('span', { text: 'Size' }), sScale),
     el('div', { class: 'cv-row' }, el('span', { text: 'Background' }), sBg),
@@ -252,31 +272,16 @@ export function mountApp(host, o = {}) {
     try { const s = await takeShot(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': s.blob })]); sNote.textContent += ' · copied'; }
     catch (e) { sNote.textContent = 'Copy is not allowed here: use Download. (' + e.message + ')'; }
   };
-  // Send to sketchpad: POST the picture and where it is (underlay.py's sidecar fields) to the pad. An open sketchpad page
-  // switches to the new sheet by itself and the pad opens one if none is open, so this page opens nothing.
-  async function sendToPad(quiet = false) {
-    if (!o.sketchpad || !v.model) return null;
-    if (shotPanel.hidden && !quiet) toggleShot(true);
-    try {
-      const s = await takeShot(), f = s.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-      const bytes = new Uint8Array(await s.blob.arrayBuffer()); let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      const name = [title || 'model', doc?.v ? 'v' + doc.v : '', new Date().toTimeString().slice(0, 8).replace(/:/g, '')].filter(Boolean).join('_').replace(/[^\w.-]+/g, '_');
-      const body = { source: 'cadview', name, view: 'cadview', image_png_b64: btoa(bin), width_px: s.width, height_px: s.height, to_scale: !!s.pxPerUnit,
-        px_per_mm: s.pxPerUnit || null, right: f.right, up: f.up, look: f.look, center_uv_mm: [dot(f.centre, f.right), dot(f.centre, f.up)], plane_point_mm: f.centre,
-        units: U(), model: title || '', version: doc?.v ?? null, version_name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '', hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
-        section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
-      sNote.textContent = 'Sending to the sketchpad…';
-      const r = await fetch(o.sketchpad.replace(/\/$/, '') + '/api/underlay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || 'the sketchpad answered ' + r.status);
-      sNote.textContent = `Kept as ${j.view}: ${s.width} × ${s.height} px` + (s.pxPerUnit ? `, ${s.pxPerUnit.toFixed(2)} px per ${U()} (to scale)` : ', perspective: for orientation only');
-      return { ...j, blob: s.blob };
-    } catch (e) {
-      sNote.textContent = /fetch|network|load failed/i.test(e.message) ? `The sketches server is not running at ${o.sketchpad} (python -m cadview pad). Use Download PNG meanwhile.` : 'Not sent: ' + e.message;
-      if (quiet) flash(sNote.textContent);
-      return null;
-    }
+  // The picture for sketch mode and what it shows: the plane, its scale (parallel views), the model, version, section and
+  // hidden parts. sketchstore.js keeps it (the sketches server or this browser) beside the sheets drawn on it.
+  async function shotRequest() {
+    const s = await takeShot(), f = s.frame, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const vname = (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '';
+    const req = { source: 'cadview', name: [title || 'model', doc?.v ? 'v' + doc.v : ''].filter(Boolean).join(' '), view: 'cadview', width_px: s.width, height_px: s.height, to_scale: !!s.pxPerUnit,
+      px_per_mm: s.pxPerUnit || null, right: f.right, up: f.up, look: f.look, center_uv_mm: [dot(f.centre, f.right), dot(f.centre, f.up)], plane_point_mm: f.centre,
+      units: U(), model: title || '', version: doc?.v ?? null, version_name: vname, hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
+      section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
+    return { req, blob: s.blob };
   }
   // Sketch mode (Onshape's Shift+S): the view becomes a picture kept with this model and version (the sketches server,
   // cadview/sketches.py), and src/sketch.js opens over the viewer with its pens, lasso and sheets; Done comes back.
@@ -284,20 +289,18 @@ export function mountApp(host, o = {}) {
   let sketch = null;
   async function sketchMode(set, view) {
     if (sketch || !o.sketchpad) return;
-    let j = null;
+    let shot = null;
     if (!set) {
       if (!v.model) return;
       flash('Taking the picture for the sketch…');
-      const wasOpen = !shotPanel.hidden; j = await sendToPad(true);
-      if (!wasOpen) toggleShot(false);
-      if (!j) return;
+      try { shot = await shotRequest(); } catch (e) { flash('Could not take the picture: ' + e.message); return; }
+      toggleShot(false);
     }
-    host.classList.add('cv-sketching'); closeMenus?.();
-    sketch = openSketch(host, { api: o.sketchpad, set: set || j.set || 'shots', view: view || j.view, underlay: j?.blob, say: flash,
-      onClose: () => { sketch = null; host.classList.remove('cv-sketching'); } });
+    host.classList.add('cv-sketching'); closeMenus?.(); hideTip();
+    sketch = openSketch(host, { api: o.sketchpad === true ? '' : o.sketchpad, shot, set, view, model: title, say: flash, tips: attachTips,
+      onClose: () => { sketch = null; app.sketch = null; host.classList.remove('cv-sketching'); } });
     app.sketch = sketch;
   }
-  sPad.onclick = () => sketchMode();
   function toggleShot(on = shotPanel.hidden) { shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
 
   // ---- triad
@@ -491,6 +494,25 @@ export function mountApp(host, o = {}) {
     for (const n of nodes) if (n.vis) { const on = n.all.filter((it) => it.on).length; setVis(n.vis, on === n.all.length, on > 0); }
   }
   function sync() { syncVis(); v.refresh(); }
+  // Undo for showing, hiding and see-through (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z; the arrows above the tree), so a part
+  // hidden by mistake can always be brought back. Every change of what is shown is kept, from any button or key.
+  const visHist = { undo: [], redo: [], last: '', busy: false };
+  const visNow = () => { let st = ''; for (const it of v.items) st += it.on ? (it.see ? 'S' : '1') : '0'; return st; };
+  function noteVis() {
+    if (visHist.busy || !v.items.length) return;
+    const now = visNow(); if (now === visHist.last) return;
+    if (visHist.last.length === now.length) { visHist.undo.push(visHist.last); if (visHist.undo.length > 200) visHist.undo.shift(); visHist.redo = []; }
+    visHist.last = now; drawUndo();
+  }
+  function resetVis() { visHist.undo = []; visHist.redo = []; visHist.last = visNow(); drawUndo(); }
+  function drawUndo() { if (B.undoVis) { B.undoVis.disabled = !visHist.undo.length; B.redoVis.disabled = !visHist.redo.length; } }
+  function undoVis(redo) {
+    const from = redo ? visHist.redo : visHist.undo, to = redo ? visHist.undo : visHist.redo;
+    if (!from.length) return flash(redo ? 'Nothing to redo' : 'Nothing to undo: hiding, showing and see-through can be undone');
+    to.push(visHist.last); const st = from.pop();
+    visHist.busy = true; v.items.forEach((it, i) => { it.on = st[i] !== '0'; it.see = st[i] === 'S'; }); syncVis(); v.refresh(); visHist.busy = false;
+    visHist.last = st; drawUndo();
+  }
   function markTree() { const s = new Set(v.selection.map((r) => r.k)); for (const it of v.items) it.row?.classList.toggle('sel', s.has(it.k)); }
   function reveal(it) {
     if (!it?.node || !tree) return; const path = []; for (let n = it.node; n; n = n.up) path.unshift(n);
@@ -523,7 +545,7 @@ export function mountApp(host, o = {}) {
     mSec?.firstChild.classList.toggle('on', S.axis !== 'off');
     mDisp?.firstChild.classList.toggle('on', S.photo || S.explode > 0 || changes || !S.edges);
   }
-  v.on('change', () => { reflect(); saveHash(); });
+  v.on('change', () => { reflect(); saveHash(); noteVis(); });
 
   // ---- view links: the view goes in the address bar (#view=...), so a link opens the same view
   let hashTimer = 0, restoring = false;
@@ -551,10 +573,10 @@ export function mountApp(host, o = {}) {
     doc = m; const first = !v.model; v.load(m, { keepView });
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
-    buildTree(m); drawPresets(m);
+    buildTree(m); drawPresets(m); resetVis();
     if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); }
     const tris = m._tris || 0;
-    if (stamp) stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · ');
+    if (stamp) { stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · '); stamp.dataset.tip = stamp.textContent; }
     if (tris > BIG_TRIS && ui === 'full') {
       note.textContent = '';
       note.append(el('b', { text: 'Large model' }), `: ${(tris / 1e6).toFixed(1)} million triangles. It works, but turns slowly on small computers and is heavy for a web page. For the site, export it lighter (detail="coarse", fasteners hidden, or only the parts that matter).${tris > 1e7 ? ' Highlighting under the pointer is off at this size.' : ''} `,
@@ -700,7 +722,8 @@ export function mountApp(host, o = {}) {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, sh = e.shiftKey, c = e.code, ctl = e.ctrlKey || e.metaKey;
     const ARROW = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     let act;
-    if (ctl) {                                  // Onshape: Ctrl+arrow turns 5°, Ctrl+Shift+arrow pans; other Ctrl keys stay the browser's
+    if (ctl) {                                  // Onshape: Ctrl+arrow turns 5°, Ctrl+Shift+arrow pans, Ctrl+Z / Ctrl+Y undo and redo; other Ctrl keys stay the browser's
+      if (k === 'z' || k === 'y') { e.preventDefault(); return undoVis(k === 'y' || sh); }
       if (!ARROW) return;
       if (sh) { const h = view.clientHeight * 0.1; act = () => v.pan(-ARROW[0] * h, -ARROW[1] * h); }
       else { const q = 5 * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
@@ -764,7 +787,7 @@ export function mountApp(host, o = {}) {
   });
 
   v.theme();                           // now that the view is in the page, its colours can be read
-  const app = { viewer: v, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
+  const app = { viewer: v, cube, undoVis, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
   if (o.src) { open(o.src).then(() => { if (o.live) live(o.live); }); }
   else if (o.live) live(o.live);
   else if (!o.sketch) fail(ui === 'full' ? 'Drop a .cvz, .json or .stl file here, or open the page with ?src=model.cvz' : 'No model given');

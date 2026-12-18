@@ -29,7 +29,7 @@ HTTP (JSON unless said):
     GET  /api/shots?model=              a model's shots and their sheets
     GET  /api/agents
     GET  /u/<set>/<file>  /s/<set>/<file>   a picture / a sheet file
-    POST /api/underlay                  a picture from the viewer -> {"ok", "set": "shots", "view": "shot<N>"}
+    POST /api/underlay                  a picture from the viewer -> {"ok", "set": "shots", "view": "<model>-v<version>-<k>"}
     POST /api/save/<set>/<view>/<n>.png|json|under[?ink=0][&edited=1]
     POST /api/delete/<set>/<view>/<n>   filed in deleted/, never erased
     POST /api/send                      {"agent", "set", "view", "n", "note"} -> a mail file for that agent
@@ -222,7 +222,8 @@ class SheetSet:
                     r = d.get("request", {})
                     out.append({"set": self.name, "view": v, "n": n, "t": st.with_suffix(".png").stat().st_mtime,
                                 "img": f"/s/{self.name}/{comp.name}?v={int(comp.stat().st_mtime)}", "file": str(comp),
-                                "model": d.get("model") or "", "version": r.get("version"), "label": d.get("label") or ""})
+                                "model": r.get("model") or d.get("model") or "", "version": r.get("version"),
+                                "version_name": r.get("version_name") or "", "taken": d.get("taken") or "", "label": d.get("label") or ""})
         return out
 
     def readback(self, st: Path) -> None:
@@ -239,6 +240,16 @@ class SheetSet:
         threading.Thread(target=run, daemon=True).start()
 
 
+def shot_name(folder: Path, req: dict) -> str:
+    """<model>-v<version>-<k>, so a folder of shots reads by model and version (joint-v3-2); shot<N> with no model."""
+    slug = re.sub(r"[^a-z0-9]+", "-", str(req.get("model") or "").lower()).strip("-")[:28].strip("-")
+    ver = req.get("version")
+    stem = (f"{slug}-v{int(ver)}" if slug and isinstance(ver, (int, float)) else slug) if slug else "shot"
+    pat = re.compile(rf"^{re.escape(stem)}-?(\d+)\.json$")
+    nums = [int(m.group(1)) for f in folder.glob(f"{stem}*.json") if (m := pat.match(f.name))]
+    return f"{stem}{'-' if slug else ''}{max(nums, default=0) + 1}"
+
+
 def import_shot(folder: Path, req: dict) -> dict:
     """A picture from the viewer: shot<N>.png and its sidecar (the plane it shows, its scale, the model) in folder.
 
@@ -249,12 +260,11 @@ def import_shot(folder: Path, req: dict) -> dict:
     if (req.get("width_px"), req.get("height_px")) not in ((None, None), (W, H)):
         raise ValueError(f"PNG is {W} x {H} px, request says {req.get('width_px')} x {req.get('height_px')}")
     folder.mkdir(parents=True, exist_ok=True)
-    nums = [int(m.group(1)) for f in folder.glob("shot*.json") if (m := re.match(r"shot(\d+)\.json$", f.name))]
-    name = f"shot{max(nums, default=0) + 1}"
+    name = shot_name(folder, req)
     side = {"image": f"{name}.png", "view": name, "width_px": W, "height_px": H, "shot": True,
             "model": str(req.get("version_name") or req.get("model") or req.get("name") or "unknown"),
             "label": str(req.get("view") or ""), "source": str(req.get("source") or ""),
-            "taken": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "taken": str(req.get("taken") or time.strftime("%Y-%m-%d %H:%M:%S")),
             "request": {k: v for k, v in req.items() if k != "image_png_b64"}}
     if req.get("to_scale"):
         s = float(req["px_per_mm"])
@@ -472,10 +482,10 @@ def make_handler(store: Store, origins: tuple[str, ...]):
                     if sys.platform == "darwin":
                         subprocess.run(["open", "-R", str(f)], check=False)
                     return self.js(200, {"ok": True})
-                m = re.match(r"^/api/delete/([A-Za-z0-9-]+)/([a-z0-9]+)/(\d+)$", path)
+                m = re.match(r"^/api/delete/([A-Za-z0-9-]+)/([a-z0-9][a-z0-9-]*)/(\d+)$", path)
                 if m:
                     return self.js(200, store.set(m.group(1)).delete(m.group(2), int(m.group(3))))
-                m = re.match(r"^/api/save/([A-Za-z0-9-]+)/([a-z0-9]+)/(\d+)\.(png|json|under)$", path)
+                m = re.match(r"^/api/save/([A-Za-z0-9-]+)/([a-z0-9][a-z0-9-]*)/(\d+)\.(png|json|under)$", path)
                 if m:
                     return self.js(200, store.set(m.group(1)).save(m.group(2), int(m.group(3)), m.group(4), self.body(),
                                                                    ink=q.get("ink") != "0", edited=q.get("edited") == "1"))

@@ -103,9 +103,17 @@ one counts as a plane), and edges cannot be picked.
 
 **Toolbar** over the view: **View** (standard views, fit, look at the selected face, square up, parallel),
 **Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's presets),
-**Display** (edges, photo rendering, changes, explode), **Measure**, **Snapshot**. In the corner: hover tips on/off
-(remembered by the browser) and the shortcuts. Tips explain each button and, when the pointer rests on the model,
-say what is under it.
+**Display** (edges, photo rendering, changes, explode), **Measure**, **Snapshot**, **Sketch**. In the corner: light
+and dark, hover tips on/off (remembered by the browser) and the shortcuts. Tips explain each button and, when the
+pointer rests on the model, say what is under it.
+
+**View cube** (top right, as in Fusion and Onshape): click a face to look straight at it, an edge to look from
+between its two faces, a corner for that isometric view; drag the cube to turn the model; the house goes home
+(isometric, all in view); the curved arrows roll the view 90°. **Upside down** (⇅, bottom right, as in
+3DEXPERIENCE) turns the view over; it stays lit while the view is upside down.
+
+**Undo** for showing and hiding: Ctrl+Z (Ctrl+Y or Ctrl+Shift+Z redoes), or the arrows above the parts tree. Every
+hide, show, isolate and see-through counts, from any button, menu or key, so a part hidden by mistake comes back.
 
 **Parts tree** (left; ☰ on a phone): every level of the assembly, from the Compound labels in build123d. The eye
 shows or hides a part or a whole subassembly; a half-open eye means some of it is hidden. A click on a name selects
@@ -140,8 +148,9 @@ keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body
 mode over the viewer (`src/sketch.js`, in the viewer's light or dark). It is made for a pen: pressure-width ink in
 four colours and three sizes, an eraser (or the pen's eraser end), a lasso that moves picture and ink together,
 undo, zoom and fade. The pen's lower button pans, its upper button zooms (a click fits), and every action also has a
-button. Each picture keeps its own sheets (‹ ›, New sheet, the bin files one away). **Sketches** lists every sheet
-ever drawn on, newest first, to reopen. **Copy** / **Download** give picture and ink flattened, and **Send to agent**
+button. Each picture keeps its own sheets (‹ ›, New sheet, the bin files one away). **Sketches** lists the sheets
+drawn on this model, grouped by version, newest first (**All models** shows the rest), to reopen. Pictures are named
+by model and version (`joint-v3-2`). **Copy** / **Download** give picture and ink flattened, and **Send to agent**
 leaves the sheet and a note in an agent's mailbox. **Done** (or Esc) saves and returns to the 3-D view. It saves by
 itself about a second after each stroke.
 
@@ -153,7 +162,9 @@ view reads back in mm, a perspective one in pixels. The server also serves this 
 `http://127.0.0.1:8779/?sketch=SET/VIEW` opens one kept picture to draw on with nothing else around it. That is how
 another program's to-scale pictures (a set of front / side / top views: `cadview.sketches.register`) are drawn on.
 Sketch mode is offered on pages served from this computer and on pages that ask with `?sketchpad=1` (an owner-only
-hub, whose site the server must allow with `--allow-origin`). Public widgets never offer it.
+hub, whose site the server must allow with `--allow-origin`, and whose frames need `allow="local-network-access"`).
+Public widgets never offer it. If the server cannot be reached, sketch mode still works and keeps the sheets in this
+browser ("In this browser" in its toolbar); they move to the server's folder the next time sketch mode reaches it.
 
 ### Selection, light and dark
 

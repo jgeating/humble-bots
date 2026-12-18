@@ -23,31 +23,33 @@ def test_shot_sheet_history_delete(tmp_path):
            "px_per_mm": 2.0, "right": [1, 0, 0], "up": [0, 0, 1], "look": [0, 1, 0], "plane_point_mm": [0, 0, 0],
            "model": "Arm", "version": 3, "version_name": "S1 build 2"}
     r = import_shot(shots.dir, req)
-    assert r["view"] == "shot1" and r["to_scale"]
-    assert import_shot(shots.dir, req)["view"] == "shot2"
-    sheet = shots.sheet("shot1")
+    V = r["view"]                                          # named by model and version, so the folder reads by them
+    assert V == "arm-v3-1" and r["to_scale"]
+    assert import_shot(shots.dir, req)["view"] == "arm-v3-2"
+    assert import_shot(shots.dir, {**req, "model": ""})["view"] == "shot1"
+    sheet = shots.sheet(V)
     assert (sheet["width_px"], sheet["height_px"], sheet["px_per_mm"], sheet["model"]) == (40, 30, 2.0, "S1 build 2")
 
     try:                                                   # a sheet of another size is refused: it would break the mm
-        shots.save("shot1", 1, "png", png(41, 30))
+        shots.save(V, 1, "png", png(41, 30))
         raise AssertionError("a wrong size was saved")
     except ValueError:
         pass
     shots.readback = lambda st: None                       # the mm read-back is strokes.py's own business
-    shots.save("shot1", 1, "png", png(40, 30))
-    shots.save("shot1", 1, "json", json.dumps({"strokes": [{"ink": "red", "pts": [[1, 1, 2]]}]}).encode())
-    st = shots.stem("shot1", 1)
+    shots.save(V, 1, "png", png(40, 30))
+    shots.save(V, 1, "json", json.dumps({"strokes": [{"ink": "red", "pts": [[1, 1, 2]]}]}).encode())
+    st = shots.stem(V, 1)
     assert st.with_suffix(".png").exists() and Path(f"{st}.underlay.png").exists()
     assert json.loads(Path(f"{st}.view.json").read_text())["px_per_mm"] == 2.0          # the scale, frozen
     assert json.loads(Path(f"{st}.pad.json").read_text())["view_json"] == f"{st.name}.view.json"
-    shots.save("shot1", 1, "png", png(40, 30))             # a second save keeps the first in history/
-    assert len(list((shots.sk / "history").glob("shots_shot1_1.*.png"))) == 1
-    assert shots.sheets("shot1") == [1]
+    shots.save(V, 1, "png", png(40, 30))             # a second save keeps the first in history/
+    assert len(list((shots.sk / "history").glob(f"shots_{V}_1.*.png"))) == 1
+    assert shots.sheets(V) == [1]
 
     shots.composite(st)
     listed = store.gallery("s1 build 2")
-    assert [(g["view"], g["n"]) for g in listed] == [("shot1", 1)] and store.gallery("other model") == []
+    assert [(g["view"], g["n"]) for g in listed] == [(V, 1)] and store.gallery("other model") == []
 
-    gone = shots.delete("shot1", 1)                        # filed away, never erased
-    assert gone["deleted"] >= 4 and shots.sheets("shot1") == []
-    assert any(f.name.endswith("shots_shot1_1.png") for f in (shots.sk / "deleted").iterdir())
+    gone = shots.delete(V, 1)                        # filed away, never erased
+    assert gone["deleted"] >= 4 and shots.sheets(V) == []
+    assert any(f.name.endswith(f"shots_{V}_1.png") for f in (shots.sk / "deleted").iterdir())

@@ -15,7 +15,7 @@ Every change has to keep all of them working. Check each one that your change ca
 | Drawing underlays for concept sketches (private CAD work) | `cadview.snap.ortho(..., level=0)` | speed, exact camera, `ids` per pixel |
 | Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection; thumbnails, not models, until one is picked |
 | Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output; the output moves with the next body but is listed with the housing's (`listedWith`, matched by `g`) |
-| Sketching over a view (owner, with a pen) | Sketch (Shift+S), Snapshot panel Enter, `/?sketch=SET/VIEW` on the sketches server | pen only, nothing drawn on ever lost, exact scale in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub) |
+| Sketching over a view (owner, with a pen) | Sketch (Shift+S), Snapshot panel Enter, `/?sketch=SET/VIEW` on the sketches server | pen only, nothing drawn on ever lost, exact scale in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub, framed twice inside the lab over https); works with the sketches server out of reach |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
@@ -48,8 +48,12 @@ mate connectors, sketch tools) the viewer lacks.
 | kinematic bodies, joints, posing | `src/viewer.js` `poseBodies`, `setJoint`, `joints`; parts placed by `holder.matrix` in `apply` (pose × explode); the section outline is cut in each part's own frame (`outline`) |
 | Type / Kinematics tree, Pose menu | `src/ui.js` `pathOf`, `setTreeMode`, `drawPose` |
 | light / dark switch | `src/ui.js` (`B.theme`, `cadview.theme` in localStorage); `src/style.css` `.cv-light` / `.cv-dark` |
-| the picture for a sketch | `src/ui.js` `sendToPad` (POST to the sketches server); the camera frame from `src/snapshot.js` (`shot.frame`) |
-| sketch mode: pen, strokes, sheets, saving, the Sketches list | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
+| the picture for a sketch | `src/ui.js` `shotRequest` (the picture and what it shows); the camera frame from `src/snapshot.js` (`shot.frame`) |
+| sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
+| where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
+| view cube (top right), upside down (bottom right) | `src/viewcube.js` `viewCube`; `src/ui.js` (`B.flip`) |
+| undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
+| the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
 | the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
 
@@ -59,15 +63,20 @@ off as one, and a `title` would show anyway.
 
 ## The sketch request
 
-`sendToPad` POSTs JSON to `<sketchpad>/api/underlay` (the sketches server answers CORS for this computer's pages and
+`shotRequest` builds the request and `sketchstore.js` POSTs it as JSON to `<sketchpad>/api/underlay` (the sketches server answers CORS for this computer's pages and
 the sites given with `--allow-origin`):
 `image_png_b64`, `name`, `view` ("cadview"), `width_px`, `height_px`, `to_scale`, `px_per_mm` (null in perspective),
 `right`, `up`, `look` (eye into the scene), `center_uv_mm`, `plane_point_mm` (`underlay.py`'s sidecar: pixel (x, y) is
 u = center_u + (x - W/2)/s, v = center_v - (y - H/2)/s, world = u·right + v·up + (plane_point·look)·look), plus
 `source`, `units`, `model`, `version`, `version_name`, `hidden` (part names), `section`. The server
-(`cadview/sketches.py`, http://127.0.0.1:8779) answers `{"ok": true, "set": "shots", "view": "shot3"}` or
-`{"ok": false, "error"}` with 400, and sketch mode opens on that picture. Sheets the owner draws on are kept for
-good; a picture never drawn on may be dropped.
+(`cadview/sketches.py`, http://127.0.0.1:8779) answers `{"ok": true, "set": "shots", "view": "joint-v3-2"}`
+(named by model and version, `shot<N>` with no model) or `{"ok": false, "error"}` with 400, and sketch mode opens
+on that picture. Sheets the owner draws on are kept for good; a picture never drawn on may be dropped.
+
+When the server does not answer within 1.5 s (not running, or Chrome's Local Network Access keeping an https page
+from 127.0.0.1), sketch mode keeps everything in IndexedDB (`cadview-sketches`) and says "In this browser"; the
+next time it reaches the server it moves every inked sheet over and clears the browser copy. Frames between the
+site and the viewer need `allow="local-network-access"` for Chrome to even ask.
 
 Sketch mode rules (owner): pen only, so every action has a button or a pen gesture and keys are extras that never
 fire while a text box has focus; nothing drawn on is ever lost (history, deleted/, a failed save retries and keeps
@@ -77,6 +86,15 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **Sketch mode broke where no check looked (2026-12-18).** Every check ran on 127.0.0.1 in a 1200 px window; the
+  owner sketches on the lab (https, the viewer two frames deep) on a 2560 px screen. There: the toolbar was hidden
+  under the viewer's top row, the picture opened tiny in a corner, the lab added a second Reset view to the
+  viewer's `<header>`, and Chrome kept the page from the sketches server. Now: the sketch layer is `position: fixed`
+  on `<body>` at the top z-index and `checkOnTop()` proves its toolbar is hit-testable; the picture refits until the
+  pen pans or zooms; the top row is a `div role=banner`; sketches fall back to the browser. **`npm run check` covers
+  those cases (two frames from another origin under a sticky `<header>`, 2560 × 1300, the server out of reach); run
+  it before every release, and add a case to it for every bug a user finds.** Then look at the lab itself (build it
+  with `lab/` in the private repo, or ask the owner) before saying a sketch change works.
 - **Lines.** WebGL draws lines one device pixel wide: on a Retina screen half a pixel, nearly invisible (sections
   looked edgeless). Edges, the cut outline and highlighted edges are `LineSegments2` with `LineMaterial`. They must be
   opaque (each segment is its own quad; half-transparent ones darken where neighbours overlap: dotted lines), drawn
@@ -127,6 +145,7 @@ the site goes through the site manager and the owner's release (`../../AGENTS.md
 
 ```bash
 cd tools/viewer && npm run build && npm test
+npm run check                     # the UI in real Chrome: framed, big screen, sketch with no server (needs Google Chrome)
 python -m pytest tests            # or any Python with build123d
 ```
 
