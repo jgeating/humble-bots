@@ -21,7 +21,9 @@ DS_KINDS = {"datasheet", "maker_catalogue_pdf", "manual", "maker_drawing", "cata
 CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d-?model|cad-?download|traceparts|"
                     r"partcommunity|cadenas", re.I)
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
-DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs", "grippers": "Full specs", "collectors": "Full specs"}
+DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs",
+        "grippers": "Full specs", "collectors": "Full specs",
+        "gearboxes": "Full specs & backdrive", "linear_transmissions": "Efficiency & stiffness"}
 CAD = {"motors": "CAD model", "actuators": "CAD model", "arms": "CAD model", "extrusions": "DXF"}
 SPECS_MOTOR = [("outer diameter", "OD_mm"), ("mass", "mass_g"), ("torque", ("T_rated_Nm", "T_peak_Nm"))]
 
@@ -202,6 +204,30 @@ def deep_arm(r, lib="arms"):
     return _step("deep", "Full specs", "none", "Not published: " + ", ".join(miss) + ".", "agent")
 
 
+def deep_gearbox(r):
+    miss = [lab for lab, t in levels.LEVELS["gearboxes"]["L2"] if not t(r, ())]
+    if not miss and r.get("backdrive_efficiency_pct") is not None:
+        return _step("deep", "Full specs & backdrive", "done",
+                     "Peak torque, mass, length, backlash and backdrive efficiency all on file.")
+    if not miss:
+        return _step("deep", "Full specs & backdrive", "part",
+                     "Peak torque, mass, length and backlash on file; backdrive efficiency not published yet.", "agent")
+    return _step("deep", "Full specs & backdrive", "none" if r.get("sources") else "todo",
+                 "Missing: " + ", ".join(miss) + ".", "agent")
+
+
+def deep_linear_transmission(r):
+    miss = [lab for lab, t in levels.LEVELS["linear_transmissions"]["L2"] if not t(r, ())]
+    if not miss and r.get("stiffness_N_um") is not None:
+        return _step("deep", "Efficiency & stiffness", "done",
+                     "Static rating, efficiency, nut length, nut mass and stiffness all on file.")
+    if not miss:
+        return _step("deep", "Efficiency & stiffness", "part",
+                     "Static rating, efficiency, nut length and mass on file; axial stiffness not published yet.", "agent")
+    return _step("deep", "Efficiency & stiffness", "none" if r.get("sources") else "todo",
+                 "Missing: " + ", ".join(miss) + ".", "agent")
+
+
 def step_specs(lib, r):
     if lib == "motors":
         miss = [lab for lab, f in SPECS_MOTOR if not any(r.get(x) for x in (f if isinstance(f, tuple) else (f,)))]
@@ -225,7 +251,9 @@ def progress(lib, r, ledger, drafts=()):
     ds = step_datasheet(r, ledger)
     out += [ds, step_specs(lib, r)]
     out.append(deep_motor(r) if lib == "motors" else deep_actuator(r) if lib == "actuators" else
-               deep_fan(r, ds) if lib == "fans" else deep_extrusion(r, drafts) if lib == "extrusions" else deep_arm(r, lib))
+               deep_fan(r, ds) if lib == "fans" else deep_extrusion(r, drafts) if lib == "extrusions" else
+               deep_gearbox(r) if lib == "gearboxes" else deep_linear_transmission(r) if lib == "linear_transmissions" else
+               deep_arm(r, lib))
     if out[3]["state"] == "done" and ds["state"] == "todo":   # the key item was read from the maker's sheet
         out[1] = _step("datasheet", "Datasheet", "part", "The maker's data sheet was read; it is not saved to the archive yet.", "agent")
     if lib in CAD:

@@ -1,0 +1,51 @@
+{
+  "drop": "gemini_n_marketplaces_20261217",
+  "author": "gemini",
+  "date": "2026-12-17",
+  "searched": [
+    "https://us.misumi-ec.com/vona2/mech/M0100000000/M0110000000/",
+    "https://www.mcmaster.com/products/ball-screws/",
+    "https://www.automationdirect.com/adc/shopping/catalog/linear_motion/ball_screws"
+  ],
+  "blocked": [
+    {
+      "vendor": "Misumi US",
+      "url": "https://us.misumi-ec.com/vona2/mech/M0100000000/M0110000000/",
+      "reason": "Client-rendered VONA configurator; static HTTP returns React shell without spec/price table"
+    },
+    {
+      "vendor": "McMaster-Carr",
+      "url": "https://www.mcmaster.com/products/ball-screws/",
+      "reason": "HTTP 200 app shell with dynamic spec/price loading and anti-scraping protection"
+    },
+    {
+      "vendor": "AutomationDirect",
+      "url": "https://www.automationdirect.com/adc/shopping/catalog/linear_motion/ball_screws",
+      "reason": "HTTP 410 Gone on direct category URL"
+    },
+    {
+      "vendor": "AliExpress / Amazon / eBay",
+      "url": "https://www.aliexpress.com/",
+      "reason": "Dynamic client-side marketplace pricing + inconsistent C7 SFU vendor datasheets"
+    }
+  ],
+  "leads": [
+    "Use dedicated browser pass for McMaster-Carr / Misumi US SKU spot-pricing on SFU1204/1605/2005 and precision C5 assemblies"
+  ],
+  "coverage": [
+    {
+      "space": "marketplaces",
+      "queries": [
+        "Misumi US ball screws",
+        "McMaster-Carr ball screws",
+        "AutomationDirect linear motion"
+      ],
+      "pages_read": 3,
+      "new_records": 0,
+      "new_fields": 0,
+      "saturated": false,
+      "notes": "Probed major US industrial & marketplace portals; all automated non-browser paths returned JS shells or HTTP 410."
+    }
+  ],
+  "records": []
+}

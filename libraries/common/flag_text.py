@@ -16,6 +16,16 @@ FIELD = {"mass_kg": "mass", "reach_mm": "reach", "payload_kg": "payload", "repea
          "mass_kg_m": "mass per metre", "corner_hole_pitch_mm": "corner hole pitch", "corner_hole_d_mm": "corner hole size",
          "alloy": "alloy", "outer_w_mm": "width", "outer_h_mm": "height", "bore_mm": "bore",
          "wall_mm": "wall thickness", "T_peak_Nm": "peak torque", "T_rated_Nm": "rated torque",
+         "T_max_Nm": "momentary max torque", "T_backdrive_Nm": "backdrive torque",
+         "efficiency_pct": "forward efficiency", "backdrive_efficiency_pct": "backdrive efficiency",
+         "backlash_arcmin": "backlash", "lost_motion_arcmin": "lost motion",
+         "stiffness_Nm_per_arcmin": "torsional stiffness", "OD_mm": "outer diameter", "L_mm": "length",
+         "screw_d_mm": "screw diameter", "lead_mm": "lead", "pitch_mm": "pitch",
+         "nut_od_mm": "nut diameter", "flange_od_mm": "flange diameter", "nut_L_mm": "nut length",
+         "mass_nut_kg": "nut mass", "mass_shaft_kg_m": "shaft mass per metre",
+         "Ca_kN": "dynamic load rating", "C0a_kN": "static load rating",
+         "F_rated_kN": "rated thrust", "F_peak_kN": "peak thrust",
+         "stiffness_N_um": "axial stiffness", "axial_play_mm": "axial play", "drag_torque_Nm": "drag torque",
          "corner_holes": "number of corner holes", "lengths_mm": "stock lengths", "moq": "minimum order",
          "ship_region": "shipping region", "price_usd_m": "price", "section_ear_end_shape": "shape of the lug ends"}
 INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"

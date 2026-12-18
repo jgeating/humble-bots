@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Gearbox Library</title>
+<meta name="claude:search" content="An interactive explorer of robotics gearboxes and speed reducers: efficiency vs ratio, peak torque vs diameter, backdrive vs forward drive efficiency, torque density, backlash, table, gallery and sources.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Gearbox <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+const GR = ["#1a9850", "#7fbc41", "#d4b106", "#f46d43", "#d73027"];
+const CAT = { planetary: "Planetary", strain_wave: "Strain-wave", cycloidal: "Cycloidal / RV", compound_planetary: "Compound planetary", bevel_hypoid: "Bevel / hypoid", spur: "Spur", worm: "Worm", other: "Other" };
+const PKG = { component_set: "Component set", housed_unit: "Housed unit", gearhead: "Gearhead", other: "Other" };
+let TH = null; fetch("thumbs.json").then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const pic = (r) => TH && TH.by_id[r.id] ? `<img loading="lazy" src="img/${TH.by_id[r.id]}.webp" alt="" style="max-width:160px;max-height:140px;display:block;margin-bottom:4px">` : "";
+window.CFG = {
+  data: "gearboxes.json", rows: "gearboxes",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} gearboxes · ${m.n_vendors} makers · built ${m.built}`,
+  fields: {
+    ratio: ["Ratio", ":1", (r) => r.ratio],
+    efficiency_pct: ["Forward efficiency", "%", (r) => r.efficiency_pct],
+    OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm],
+    size_mm: ["Outer dia / flange size", "mm", (r) => r.OD_mm ?? D("size_mm")(r)],
+    L_mm: ["Length", "mm", (r) => r.L_mm],
+    T_peak_Nm: ["Peak torque", "N·m", (r) => r.T_peak_Nm],
+    T_rated_Nm: ["Rated torque", "N·m", (r) => r.T_rated_Nm],
+    T_max_Nm: ["Momentary max torque", "N·m", (r) => r.T_max_Nm],
+    T_backdrive_Nm: ["Backdrive torque", "N·m", (r) => r.T_backdrive_Nm],
+    mass_kg: ["Mass", "kg", (r) => r.mass_kg],
+    backlash_arcmin: ["Backlash", "arcmin", (r) => r.backlash_arcmin],
+    stiffness_Nm_per_arcmin: ["Torsional stiffness", "N·m/arcmin", (r) => r.stiffness_Nm_per_arcmin],
+    bore_mm: ["Through bore", "mm", (r) => r.bore_mm],
+    speed_in_max_rpm: ["Max input speed", "rpm", (r) => r.speed_in_max_rpm],
+    load_radial_N: ["Radial load", "N", (r) => r.load_radial_N],
+    load_axial_N: ["Axial load", "N", (r) => r.load_axial_N],
+    torque_density_Nm_kg: ["Peak torque density", "N·m/kg", D("torque_density_Nm_kg")],
+    torque_per_L_Nm: ["Torque / volume", "N·m/L", D("torque_per_L_Nm")],
+    usd_per_Nm: ["Price / peak torque", "USD/N·m", D("usd_per_Nm")],
+    price_usd: ["Price", "USD", (r) => r.price_usd],
+  },
+  presets: [
+    ["Efficiency vs ratio", "ratio", "efficiency_pct", true, false],
+    ["Peak torque vs diameter", "size_mm", "T_peak_Nm", true, true],
+    ["Torsional stiffness vs peak torque", "T_peak_Nm", "stiffness_Nm_per_arcmin", true, true],
+    ["Torque density vs ratio", "ratio", "torque_density_Nm_kg", true, true],
+    ["Backlash vs ratio", "ratio", "backlash_arcmin", true, true],
+    ["Price vs peak torque", "T_peak_Nm", "price_usd", true, true],
+  ],
+  facet: { label: "Architecture", get: (r) => CAT[r.category] || "Other", order: ["Planetary", "Strain-wave", "Cycloidal / RV", "Compound planetary", "Bevel / hypoid", "Spur", "Worm", "Other"] },
+  group: { label: "Architecture", get: (r) => CAT[r.category] || "Other", order: ["Planetary", "Strain-wave", "Cycloidal / RV", "Compound planetary", "Bevel / hypoid", "Spur", "Worm", "Other"],
+           colors: { "Planetary": "#3b7be0", "Strain-wave": "#14a596", "Cycloidal / RV": "#8b5cf6", "Compound planetary": "#ea7f1c", "Bevel / hypoid": "#db3f86", "Spur": "#c08a0c", "Worm": "#d0453a", "Other": "#9aa4a0" } },
+  colorBy: [
+    { label: "Efficiency", get: (r) => r.efficiency_pct == null ? "efficiency unknown" : r.efficiency_pct >= 94 ? "94%+" : r.efficiency_pct >= 88 ? "88–94%" : r.efficiency_pct >= 75 ? "75–88%" : r.efficiency_pct >= 60 ? "60–75%" : "under 60%",
+      order: ["94%+", "88–94%", "75–88%", "60–75%", "under 60%", "efficiency unknown"],
+      colors: { "94%+": GR[0], "88–94%": GR[1], "75–88%": GR[2], "60–75%": GR[3], "under 60%": GR[4], "efficiency unknown": "#b8bec7" } },
+    { label: "Packaging", get: (r) => PKG[r.packaging] || "Other",
+      order: ["Gearhead", "Housed unit", "Component set", "Other"] },
+    { label: "Backdrivable", get: (r) => r.backdrivable === true ? "Yes" : r.backdrivable === false ? "No" : "Not stated",
+      order: ["Yes", "No", "Not stated"],
+      colors: { "Yes": "#14a596", "No": "#d0453a", "Not stated": "#b8bec7" } },
+    { label: "Hollow bore", get: (r) => r.hollow === true ? "Hollow" : r.hollow === false ? "Solid" : "Unknown",
+      order: ["Hollow", "Solid", "Unknown"],
+      colors: { "Hollow": "#3b7be0", "Solid": "#8b5cf6", "Unknown": "#b8bec7" } },
+    { label: "Seller", get: (r) => r.seller_role || "unknown" },
+    { label: "Level", get: (r) => "L" + r.level },
+  ],
+  gallery: { first: false, noun: "gearboxes", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TH && TH.by_id[r.id] ? { html: `<img loading="lazy" decoding="async" src="img/${TH.by_id[r.id]}.webp" alt="">` } : null,
+             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
+             lines: (r) => { const b = CFG.buy(r), sz = r.OD_mm ?? D("size_mm")(r); return [`${E(CAT[r.category] || "Other")} · ${n(r.ratio, ":1")}`, `${n(sz, "mm")} · ${n(r.T_peak_Nm, "N·m")} peak · ${n(r.efficiency_pct, "%")}`, `${b.price != null ? "$" + n(b.price) : "no price"} · ${E(b.route)}`]; },
+             famLines: (g) => { const od = [...new Set(g.map((x) => x.OD_mm ?? D("size_mm")(x)).filter((v) => v != null))].sort((a, b) => a - b);
+                                return [E(CAT[g[0].category] || "Other"), `${g.length} models${od.length ? ` · ${od.length > 1 ? n(od[0]) + "–" + n(od.at(-1)) : n(od[0])} mm` : ""}`]; },
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${CAT[r.category] || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || ((a.OD_mm ?? D("size_mm")(a)) || 0) - ((b.OD_mm ?? D("size_mm")(b)) || 0) || (a.ratio || 0) - (b.ratio || 0) },
+  noun: "gearboxes",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor", marketplace: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TH && TH.by_id[r.id] ? `<img loading="lazy" src="img/${TH.by_id[r.id]}.webp" alt="">` : `<div class="ph">${E(CAT[r.category] || r.category)} · ${n(r.ratio, ":1")}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.OD_mm ?? D("size_mm")(r), "mm")} · ${n(r.T_peak_Nm, "N·m")} · ${n(r.efficiency_pct, "%")}</span>`,
+  family: (r) => { const f = r.family || r.name.split(/[\s-]/)[0], vs = r.vendor.toLowerCase().split(/[\s/]+/); return vs.some((w) => w.length > 2 && f.toLowerCase().startsWith(w)) ? f : `${r.vendor} ${f}`; },
+  hollow: (r) => r.level < 2,
+  legend: "Filled = complete L2 specs (ratio, size, peak torque, efficiency, mass, length, backlash/hysteresis) · hollow = L1 only.",
+  tip: (r) => `${pic(r)}<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(CAT[r.category] || r.category)} (${E(PKG[r.packaging] || "unit")}) · ${n(r.ratio, ":1")} · ${n(r.OD_mm ?? D("size_mm")(r), "mm")} · ${n(r.T_peak_Nm, "N·m")} peak · fwd ${n(r.efficiency_pct, "%")}${r.T_backdrive_Nm != null ? ` · backdrive torque ${n(r.T_backdrive_Nm, "N·m")}` : ""}${r.missing && r.missing.length ? `<br>missing: ${r.missing.map(E).join(", ")}` : ""}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k]) : E(r[k] ?? "–")}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const meta = [CAT[r.category] || r.category, PKG[r.packaging], r.country].filter(Boolean).map(E).join(" · ");
+    return `${pic(r)}<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${meta}</p>
+      <details open><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}
+      ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
+  },
+  table: ["ratio", "size_mm", "T_rated_Nm", "T_peak_Nm", "efficiency_pct", "T_backdrive_Nm", "backlash_arcmin", "mass_kg", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

@@ -37,14 +37,16 @@ sys.path.insert(0, LIBS)
 from common.images import UA, META, CONTENT, BAD  # noqa: E402
 
 DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("arms/data/arms.json", "arms"),
-        "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles")}
+        "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
+        "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
+        "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions")}
 PAGE_KINDS = {"store", "official", "manufacturer", "maker_page", "storefront", "product", "catalog", None, ""}
 LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
 ZOOM = re.compile(r'data-(?:large_image|zoom-image|zoom|full|large|original)=["\']([^"\']+)["\']', re.I)
 SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
-KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2}
+KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2}
 
 
 def pages(r):

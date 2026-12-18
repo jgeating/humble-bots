@@ -1,0 +1,53 @@
+{
+  "drop": "gemini_n_marketplaces_20261217",
+  "author": "gemini",
+  "date": "2026-12-17",
+  "searched": [
+    "https://www.aliexpress.com/item/1005005926845207.html",
+    "https://www.ebay.com/sch/i.html?_nkw=harmonic+drive+gearbox",
+    "https://www.amazon.com/s?k=planetary+gearbox+nema23",
+    "https://us.misumi-ec.com/vona2/mech/M1000000000/M1005000000/"
+  ],
+  "blocked": [
+    {
+      "vendor": "AliExpress",
+      "url": "https://www.aliexpress.com/item/1005005926845207.html",
+      "reason": "JS SPA gated behind needLogin=!0 account sign-in wall"
+    },
+    {
+      "vendor": "Amazon",
+      "url": "https://www.amazon.com/s?k=planetary+gearbox+nema23",
+      "reason": "HTTP 200 AWS WAF anti-bot challenge (2,295 B stub page)"
+    },
+    {
+      "vendor": "eBay",
+      "url": "https://www.ebay.com/sch/i.html?_nkw=harmonic+drive+gearbox",
+      "reason": "HTTP 403 bot challenge"
+    },
+    {
+      "vendor": "Misumi USA",
+      "url": "https://us.misumi-ec.com/",
+      "reason": "HTTP 403 automated request block"
+    }
+  ],
+  "leads": [
+    "Human browser-authenticated sessions for AliExpress/Misumi factory stores in LOGIN_QUEUE.md"
+  ],
+  "coverage": [
+    {
+      "space": "marketplaces",
+      "queries": [
+        "AliExpress harmonic gearbox",
+        "Amazon planetary NEMA23",
+        "eBay harmonic drive",
+        "Misumi gearheads"
+      ],
+      "pages_read": 4,
+      "new_records": 0,
+      "new_fields": 0,
+      "saturated": false,
+      "notes": "Probed all four major marketplaces; all four return WAF/403 or login walls to headless/HTTP fetches."
+    }
+  ],
+  "records": []
+}

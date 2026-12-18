@@ -31,6 +31,8 @@ const ALL: Section[] = [
       { slug: 'motors', heading: 'Motor Library', title: 'Motors', group: 'Component libraries', blurb: 'Frameless and housed motors for robot joints: size, torque, Km, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/motors/explorer/' } ] },
       { slug: 'fans', heading: 'Fan Library', title: 'Fans', group: 'Component libraries', blurb: 'Axial fans and blowers: airflow, pressure, noise and P-Q curves.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/fans/explorer/' } ] },
       { slug: 'extrusions', heading: 'Extrusion Library', title: 'Extrusions', group: 'Component libraries', blurb: 'Closed aluminium profiles.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/extrusions/explorer/' } ] },
+      { slug: 'gearboxes', heading: 'Gearbox Library', title: 'Gearboxes', group: 'Component libraries', blurb: 'Planetary, strain-wave and cycloidal reducers: ratio, torque, efficiency, backlash.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/gearboxes/explorer/' } ] },
+      { slug: 'linear-transmissions', heading: 'Linear Transmission Library', title: 'Linear transmissions', group: 'Component libraries', blurb: 'Ball screws, roller screws and efficient lead screws: lead, load rating, efficiency.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/linear_transmissions/explorer/' } ] },
       // The library dashboard (records per agent, gaps) is an operations page: it is not on the public site.
       // Its old entry framed this site inside itself, because libraries/dashboard/ is also the page's own address.
     ],

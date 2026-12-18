@@ -36,7 +36,9 @@ def encode(im):
     return "data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()
 
 THUMBS = {"actuators": "explorer/thumbs.json", "arms": "arms/explorer/thumbs.json",
-          "fans": "fans/explorer/thumbs.json", "extrusions": "extrusions/explorer/thumbs.json"}
+          "fans": "fans/explorer/thumbs.json", "extrusions": "extrusions/explorer/thumbs.json",
+          "gearboxes": "gearboxes/explorer/thumbs.json",
+          "linear_transmissions": "linear_transmissions/explorer/thumbs.json"}
 
 
 def main():

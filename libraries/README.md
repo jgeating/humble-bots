@@ -12,6 +12,8 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `grippers/` | robot grippers and hands (started 2026-12-17) | `python3 libraries/grippers/build_grippers.py` |
 | `collectors/` | robot data collection devices: handheld rigs, leader arms, gloves (started 2026-12-17) | `python3 libraries/collectors/build_collectors.py` |
 | `common/relations.py` | links between libraries (arm → actuator, rig → gripper), run after the builds | `python3 libraries/common/relations.py` |
+| `gearboxes/` | planetary, strain-wave, cycloidal and robotics reducers (started 2026-12-17) | `python3 libraries/gearboxes/build_gearboxes.py` |
+| `linear_transmissions/` | ballscrews, planetary roller screws and >60% leadscrews (started 2026-12-17) | `python3 libraries/linear_transmissions/build_linear_transmissions.py` |
 | `dashboard/` | health page for every library (records, agents, fill, coverage, gaps) | `python3 libraries/common/dashboard.py` |
 | `status/` | agent-status data for the owner's dashboard | `python3 libraries/status/build_status.py` |
 

@@ -36,6 +36,8 @@ from common import files  # noqa: E402
 
 DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("arms/data/arms.json", "arms"),
         "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
+        "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
+        "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions"),
         "motors": ("actuators/data/motors_compact.json", None)}
 PATTERNS = {"datasheet": re.compile(r"\.pdf(\?|#|$)", re.I),
             "cad": re.compile(r"\.(step|stp|igs|iges|x_t|sldprt)(\?|$)|(cad|3d|step)[^/]*\.zip(\?|$)", re.I),

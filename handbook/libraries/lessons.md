@@ -9,6 +9,9 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-17 **A new library went to release without its links file, the viewer's link code or a menu entry** → before the PR, list the library in `common/relations.py` (it writes the page's `related.json`, even empty, so the page does not 404), load `linked.js` before `scatter.js` in its `index.html`, run `common/explorer/sync.py`, then add its `nav.ts` entry (a new public page needs the owner's own words).
+- 2026-12-17 **Eye-reading efficiency charts and multi-column PDF tables slipped by up to 4.5 pp and swapped F/L columns** → calibrate chart curves directly against pixel gridlines, verify PDF text extraction against rendered drawings (`65` mm typo vs `165` mm, swapped `L`/`F` columns), and run an independent blind spot check (`reviews/*_spotcheck_flags.json`).
+- 2026-12-17 **Ad-hoc library scaffolding drifted from common/pipeline.py, broke explorer columns, and skipped thumbnails** → scaffold with `common/new_library.py`, audit built non-null counts so presets/tables have zero empty columns, generate `explorer/thumbs.json` + inspect contact sheets via `fetch_images.py`, and run `explorer/sync.py --check` ([explorer rules](methods/explorer-rules.md)).
 - 2026-12-10 **A project's own target design appeared among the bought products** → libraries hold bought products only; an own-work filter in the builder.
 - 2026-12-10 **Colour-by used one neutral scale for metrics with a clear good direction** → good/bad metrics run red (bad) to green (good); neutral fields keep viridis.
 - 2026-12-09 **Agent asked the owner where a spec table came from** → find the source document yourself first; the user manual carries the motor constants and inertia that the figures of merit need ([manual hunt](methods/manual-hunt.md)).

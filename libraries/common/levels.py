@@ -54,6 +54,19 @@ LEVELS = {
         "L1": [("reach", _f("reach_mm")), ("payload", _f("payload_kg")), ("image", _image)],
         "L2": [("repeatability", _f("repeatability_mm")), ("mass", _f("mass_kg")), ("axes", _f("dof"))],
         "price": "price_usd"},
+    "gearboxes": {   # efficiency vs ratio, peak torque vs diameter, backdrive vs forward
+        "L1": [("ratio", _f("ratio")), ("diameter", lambda r, th: _has(r.get("OD_mm")) or _has(r.get("width_mm"))),
+               ("torque", lambda r, th: _has(r.get("T_peak_Nm")) or _has(r.get("T_rated_Nm"))),
+               ("efficiency", _f("efficiency_pct"))],
+        "L2": [("peak torque", _f("T_peak_Nm")), ("mass", _f("mass_kg")), ("length", _f("L_mm")),
+               ("backlash", lambda r, th: _has(r.get("backlash_arcmin")) or _has(r.get("lost_motion_arcmin")))],
+        "price": "price_usd"},
+    "linear_transmissions": {  # ballscrews & planetary roller screws (leadscrews >60% eff only)
+        "L1": [("screw dia", _f("screw_d_mm")), ("lead", _f("lead_mm")),
+               ("nut OD", _f("nut_od_mm")), ("load rating", lambda r, th: _has(r.get("Ca_kN")) or _has(r.get("F_rated_kN")))],
+        "L2": [("static load", _f("C0a_kN")), ("efficiency", _f("efficiency_pct")),
+               ("nut length", _f("nut_L_mm")), ("nut mass", _f("mass_nut_kg"))],
+        "price": "price_usd"},
     "actuators": {   # later (owner 2026-12-15); provisional
         "L1": [("mass", _f("mass_g")), ("torque", lambda r, th: _has(r.get("T_peak_Nm")) or _has(r.get("T_rated_Nm"))),
                ("ratio", _f("ratio"))],
