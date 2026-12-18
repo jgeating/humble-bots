@@ -202,6 +202,25 @@ def localize(lib, by_id):
             os.remove(os.path.join(d, f))
 
 
+def rejects(lib):
+    """Image URLs checked by eye and rejected (site banners, logos): <lib>/image_rejects.txt, one per line."""
+    f = os.path.join(LIBS, lib, "image_rejects.txt")
+    return {l.strip() for l in open(f, encoding="utf-8") if l.strip() and not l.startswith("#")} if os.path.exists(f) else set()
+
+
+def purge(by_id, rej):
+    """Drop rejected photos already saved; a record left with none loses its entry. Returns how many went."""
+    n = 0
+    for rid in list(by_id):
+        keep = [p for p in by_id[rid] if (p.get("orig") or p.get("url")) not in rej]
+        n += len(by_id[rid]) - len(keep)
+        if keep:
+            by_id[rid] = keep
+        else:
+            del by_id[rid]
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lib", required=True, choices=sorted(DATA))
@@ -212,6 +231,9 @@ def main():
     rows = json.load(open(os.path.join(LIBS, f), encoding="utf-8"))[k]
     outp = os.path.join(LIBS, a.lib, "data", "photos.json")
     old = json.load(open(outp))["by_id"] if os.path.exists(outp) else {}
+    rej = rejects(a.lib)
+    if purge(old, rej):
+        print("dropped rejected photos (image_rejects.txt)")
     if a.localize:
         localize(a.lib, old)
         json.dump({"built": datetime.date.today().isoformat(), "by_id": old}, open(outp, "w"), ensure_ascii=False, indent=0)
@@ -242,7 +264,7 @@ def main():
             share.setdefault((urlparse(p).netloc, u[0]), set()).add(p)
     want = {}
     for rid, ps in page_of.items():
-        lst = [(u, p, rk) for p in ps for u, rk in found.get(p, []) if len(share[(urlparse(p).netloc, u)]) <= 6]
+        lst = [(u, p, rk) for p in ps for u, rk in found.get(p, []) if len(share[(urlparse(p).netloc, u)]) <= 6 and u not in rej]
         seen, keep = set(), []
         for u, p, rk in sorted(lst, key=lambda x: x[2]):
             if u not in seen:
