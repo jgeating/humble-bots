@@ -44,6 +44,10 @@ That is all. The site's script (`public/theme.js`, loaded into every framed page
 
 `cd site && npm run build && npm run qa`. The **bar** rule fails a page whose bar is not at the top, is not 48–56 px high on desktop, has a title not at 15 px, or on a phone starts under the menu button. A release runs the same check, so a drifting bar never reaches the live site.
 
+## Pages with their own Reset view
+
+The site adds a "Reset view" button to the first `<header>` of every framed page. A page that has its own reset opts out with `<meta name="hb-reset" content="off">` (or `<html data-hb-reset="off">`); it keeps the bar styling and loses only the button.
+
 ## Known limits
 
 - Pages that open on their own (not in the site's frame) keep their own header styling; the rule applies inside the site.

@@ -64,6 +64,8 @@
       }
       head.style.setProperty('margin-top', '0', 'important');
     }
+    // a page with its own reset opts out: <meta name="hb-reset" content="off"> (or <html data-hb-reset="off">)
+    if (document.querySelector('meta[name="hb-reset"][content="off"]') || root.dataset.hbReset === 'off') return;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'hb-reset'; b.title = 'Reset filters, sort and layout to how this page first opened'; b.setAttribute('aria-label', 'Reset view');
     b.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset view</span>';
