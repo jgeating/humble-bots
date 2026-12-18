@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-33 drops · 17 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+35 drops · 19 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,6 +10,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | aliexpress | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-13 | 32 | 30 | 17 | no |
 | aliexpress-makers | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 6 | 4 | 0 | no |
+| mass-repeat | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 100 | 4 | 0 | no |
+| reach-payload-image | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 25 | 1 | 0 | no |
 | review | searched | 2 | claude (claude-opus-5-5), arms conflict reviewer, claude (claude-opus-5-5), arms joint-range reviewer | 2026-12-15 | 82 | 0 | 0 | no |
 | zfill-hobby | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 62 | 19 | 0 | no |
 | zfill-images | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 62 | 1 | 0 | no |
@@ -69,12 +71,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | alibaba.com | www.alibaba.com product-detail: captcha/punish page | 2026-12-15 | 1 |
 | aliexpress-only records (unbranded abxy | AliExpress-only records (unbranded ABXY clamp kit, SCARA UNO kit, AR3 6-axis, 6DOF 20/25KG servo arm, AR4-style 2KG, eBay ARM-21N2): login w | 2026-12-15 | 1 |
 | aliexpress.us | aliexpress.us/.com: login-walled (recorded 2026-12-13, not retried); unbranded AliExpress records not filled | 2026-12-13, 2026-12-15 | 2 |
-| anninrobotics.com | not fetched per brief (Vercel bot wall); AR4 MK5 picture. Unblock: workstation browser | 2026-12-15 | 4 |
+| anninrobotics.com | not fetched per brief (Vercel bot wall); AR4 MK5 picture. Unblock: workstation browser | 2026-12-15, 2026-12-17 | 5 |
 | arx-x.com | JS single-page app with no specs (store arx-global.us not tried) | 2026-12-15 | 1 |
 | aubo-robotics.com | and  TLS certificate expired / host name mismatch (curl error 60); AUBO global English site unreadable | 2026-12-15 | 1 |
 | automate.org | 403 Cloudflare challenge | 2026-12-15 | 1 |
 | blueskyrobotics.com | parked domain; blueskyrobotics.ai is an unrelated hospital-vision company; no site found for the UFACTORY reseller | 2026-12-15 | 1 |
 | borunte.com | the product page loads its data (and picture) by a POST to this endpoint; not queried this run (the page itself shows nothing without it), B | 2026-12-15 | 1 |
+| borunte.net | 403 on first request; host stopped | 2026-12-17 | 1 |
 | cdn.kyklo.co | (image CDN of shop1.us.mitsubishielectric.com): Cloudflare 403 "Attention Required" on direct image fetch; store pictures unusable | 2026-12-15 | 1 |
 | chaifuglobal.com | SF ARC welding series has no per-model spec block on the page (table not parsed) | 2026-12-15 | 1 |
 | daihen-robot.com | standard specification sheets and CAD need a login; public catalogue shares used | 2026-12-15 | 1 |
@@ -92,22 +95,23 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | e-mechatronics.com | (directory URL): 403 Apache 'Forbidden' (no index page; the sitemap-listed spec.html pages answer 200 and were used) | 2026-12-15 | 1 |
 | ebay.co.uk | www.ebay.co.uk/itm/175239920656: 403 | 2026-12-15 | 1 |
 | efort-overseas.com | TCP connection refused on the first request (tried once, as briefed); stopped | 2026-12-15 | 2 |
+| efort.com | www.efort.com and www.annin.io: DNS did not resolve | 2026-12-17 | 1 |
 | efort.com.cn | (robots.txt and /en/ product pages): 403 "Sorry, you have been blocked - Denied by http_ratelimit" (Alibaba ESA WAF) on the first request of | 2026-12-15 | 2 |
 | elektor.com | 429 | 2026-12-15 | 2 |
 | en.borunte.com | TLS handshake failure;  expired certificate (Chinese www.borunte.com used instead) | 2026-12-15 | 1 |
-| en.estun.com | product detail pages and  images: 502 Bad Gateway throughout the session (WTS gateway); www.estun.com redirect loop. Estun records carry lis | 2026-12-15 | 1 |
+| en.estun.com | product detail pages and  images: 502 Bad Gateway throughout the session (WTS gateway); www.estun.com redirect loop. Estun records carry lis | 2026-12-15, 2026-12-17 | 2 |
 | estun.com | redirect loop (302 to itself) on robots.txt; en.estun.com not tried (brief: other hosts only) | 2026-12-15 | 1 |
 | fanuc.eu | www.fanuc.eu, new.abb.com, en.wikipedia.org, crossco.com, robodk.com: WebFetch could not resolve host (network allowlist); not retried. All  | 2026-12-13 | 1 |
 | fanucamerica.com | HTTP 429 when fetched 6 in parallel; re-fetched sequentially at 5 s spacing with the same tool, all 153 pages then returned 200 | 2026-12-15 | 1 |
 | galaxea-dynamics.com | 429 (Shopify rate limit) | 2026-12-15 | 1 |
 | global.agilex.ai | 429 on | 2026-12-13, 2026-12-15 | 4 |
 | heavth.en.alibaba.com | Alibaba bot wall; used heavth.com instead | 2026-12-15 | 1 |
-| hiwin.com | and HIWIN-Product-Directory-2023W.pdf: 404 (removed) | 2026-12-15 | 1 |
+| hiwin.com | and HIWIN-Product-Directory-2023W.pdf: 404 (removed) | 2026-12-15, 2026-12-17 | 2 |
 | hiwin.tw | hiwin.tw (robots), kawasakirobotics.com (403), efort.com.cn / efort-overseas.com (403), daihen-usa.com (robots): known refusals, skipped wit | 2026-12-15 | 2 |
 | hiwonder.com | (Shopify): not fetched per brief (429 local_rate_limited from this address on 2026-12-15); the Hiwonder, Yahboom SE/Pro/Ultra and WLKATA Mir | 2026-12-15 | 4 |
 | hiwonder.com.cn | redirects to www.hiwonder.com (Shopify, 429 local_rate_limited) | 2026-12-15 | 1 |
 | hiwonder.hk | www.hiwonder.hk: robots.txt request answered 301 (to the blocked hiwonder.com family); not followed | 2026-12-16 | 1 |
-| i2rt.com | Cloudflare 403 'Verifying your connection' (unblock: workstation browser) | 2026-12-15 | 1 |
+| i2rt.com | Cloudflare 403 'Verifying your connection' (unblock: workstation browser) | 2026-12-15, 2026-12-17 | 2 |
 | janomeie.com | empty reply / HTTP2 stream error to a browser user agent (Janome desktop and SCARA robots); not retried with another client | 2026-12-15 | 1 |
 | kassowrobots.com | per-model 'Product specifications' behind a contact form (not submitted) | 2026-12-15 | 1 |
 | kawasakirobotics.cn | not tried (same-maker mirror of a blocking host; left alone) | 2026-12-15 | 1 |
@@ -115,6 +119,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | kinovarobotics.com | robots.txt disallows ClaudeBot (Disallow: /); not fetched | 2026-12-15 | 1 |
 | knoxlabs.com | 429 (brands taken from search index instead) | 2026-12-15 | 2 |
 | kuka.com | returns results only with a terms= parameter, which robots.txt disallows (Disallow: /*?*terms=*); without it totalResults=0. Old /-/media/ku | 2026-12-15 | 2 |
+| kukaroboticsuk.madeinthemidlands.com | 403; host stopped | 2026-12-17 | 1 |
 | library.e.abb.com | 403 on the old unsigned link; current datasheets reached through one.robotics.abb.com 'Datasheet' links (search.abb.com redirect with a sign | 2026-12-13, 2026-12-15 | 2 |
 | m.indiamart.com | 429 (IndiaMART) | 2026-12-15 | 1 |
 | makerfabs.com | and wiki.makerfabs.com: robots.txt disallows ClaudeBot / anthropic-ai / Claude-Web, so not read (unblock: owner decision or a human read) | 2026-12-15 | 1 |
@@ -133,12 +138,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | peitian.com | connection timed out | 2026-12-15 | 1 |
 | pollen-robotics.com | 404 (removed); the docs hardware guide was used instead | 2026-12-15 | 2 |
 | poppy-project.org | poppy-project.org: domain lapsed (DropCatch sale page) | 2026-12-15 | 1 |
-| realman-robotics.com | robots.txt disallows /prop/, where every RM75 / GEN72 picture sits; not fetched | 2026-12-15 | 2 |
+| realman-robotics.com | robots.txt disallows /prop/, where every RM75 / GEN72 picture sits; not fetched | 2026-12-15, 2026-12-17 | 3 |
 | resources.mecademic.com | resources.mecademic.com, docs.niryo.com, www.igus.eu, robodk.com, robots.ros.org: WebFetch DNS failure (host outside session network allowli | 2026-12-13 | 2 |
 | rethinkrobotics.com | DNS does not resolve (site gone) | 2026-12-15 | 1 |
 | robodk.com | 404 | 2026-12-15 | 1 |
 | robotanno.en.alibaba.com | Alibaba bot wall (empty JS page); used maker site robotanno.com instead | 2026-12-15 | 1 |
-| robotics.kawasaki.com | connection timeout | 2026-12-13, 2026-12-15 | 4 |
+| robotics.kawasaki.com | connection timeout | 2026-12-13, 2026-12-15, 2026-12-17 | 5 |
 | robotis.us | Shopify store, skipped per brief (its robots.txt also carries agent-directed shopping instructions, ignored) | 2026-12-15 | 2 |
 | robots.com | 403 Cloudflare (robots.com also lists KUKA KR 3 R540) | 2026-12-15 | 1 |
 | robotsbritain.co.uk | www.robotsbritain.co.uk: Cloudflare 403 on the second request (page tool); host stopped | 2026-12-16 | 1 |
@@ -157,7 +162,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | unchainedrobotics.de | 404 | 2026-12-15 | 1 |
 | universal-robots.com | www.universal-robots.com, www.ufactory.cc, www.robotshop.com, robodk.com, www.fanucamerica.com: WebFetch failed with getaddrinfo ENOTFOUND ( | 2026-12-13 | 1 |
 | webfetch | WebFetch: every host failed DNS (www/docs/store.trossenrobotics.com, global.agilex.ai, robots.ros.org, en.wikipedia.org: getaddrinfo ENOTFOU | 2026-12-13 | 1 |
-| wlkata.com | 429 on | 2026-12-15 | 2 |
+| wlkata.com | 429 on | 2026-12-15, 2026-12-17 | 3 |
 | xpert.kuka.com | robots.txt Disallow: / (not fetched beyond robots.txt and the landing redirect) | 2026-12-15 | 1 |
 | yahboom.store | 429 on | 2026-12-15 | 2 |
 | yeerde.en.alibaba.com | Alibaba bot wall (punish/captcha page); also yeerde.m.en.alibaba.com and WebFetch of productlist return empty; no own site found | 2026-12-15 | 1 |
@@ -180,6 +185,16 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors-new-makers_20261215**: 6 pages, 0 new records, saturated no. all Alibaba storefronts behind bot wall; own sites used where found
   Queries (4): yeerde.en.alibaba.com · robotanno.en.alibaba.com · heavth.en.alibaba.com · WebSearch Yeerde/Tecmotion, Heavth
+
+### mass-repeat (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_mass-repeat_20261217**: 100 pages, 0 new records, saturated no. Fill pass only.
+  Queries (4): Kawasaki spec PDFs · Topstar product-data PDFs · ENCY Efort/STEP · vendor web searches
+
+### reach-payload-image (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_reach-payload-image_20261217**: 25 pages, 0 new records, saturated no. 8 pictures filed (7 Daihen, 1 Rokae); most remaining L0 records have no maker page with the number or picture.
+  Queries (1): see searched
 
 ### review (searched)
 
