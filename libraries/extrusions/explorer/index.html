@@ -11,7 +11,7 @@
 <header><h1>Extrusion <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Chart</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
 <div class="card" id="side"><h2>Hover or tap a point for its section; click or tap to pin</h2>
-<p class="legend">Colour: alloy as the source states it. Marker: ● card checkout · ◆ card or quote · ▲ distributor · ■ quote only.</p>
+<p class="legend">Colour: alloy as the source states it. Markers: see the Key button on the chart.</p>
 <details open><summary>Drawn sections</summary><p>Area, mass and stiffness are computed from a drawn section. Most sections come from the maker's CAD file or fully dimensioned drawing. A few are re-drawn from a drawing that leaves some sizes out: they are marked "re-drawn" and their figures are approximate. Other profiles show their published dimensions only.</p></details></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
@@ -19,7 +19,6 @@
 "use strict";
 const C = (k) => (r) => r.calc && r.calc[k];
 const AL = { "6061": "#3b7be0", "6063": "#14a596", "6061/6063 (either)": "#8b5cf6", other: "#ea7f1c", "not stated": "#9aa4a0" };
-const ROUTE = { credit_card: "circle", both: "diamond", distributor: "triangle", rfq: "square" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
@@ -63,7 +62,6 @@ window.CFG = {
     note: [r.moq ? `MOQ ${n(r.moq)} ${r.moq_unit || ""}` : "", r.ship_region ? "ships " + [].concat(r.ship_region).join(", ") : ""].filter(Boolean).join(" · ") }),
   card: (r) => `${(r.svg_markup && ownIds(r.svg_markup)) || (ph(r) ? `<img loading="lazy" alt="" src="${ph(r).src}" title="${E(ph(r).label)}">` : '<div class="ph">no exact drawing or image yet</div>')}<b>${E(r.supplier.split(" ")[0])} ${E(r.part_number || r.name)}</b><span>${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)} · ${n(r.mass_kg_m || (r.calc || {}).mass_kg_m_calc, "kg/m")}</span>`,
   family: (r) => `${r.supplier.split(" ")[0]} ${r.id.replace(/^[a-z]+_/, "").replace(/[_\d]+$/, "").replace(/_/g, " ").toUpperCase()}`,
-  shape: (r) => ROUTE[r.purchase_route] || "circle",
   hollow: (r) => !(r.calc && r.calc.svg) || !!r.calc.approx,
   legend: "Filled = drawn from the maker's full dimensions. Hollow = re-drawn and approximate, or not drawn yet.",
   tip: (r) => `${sec(r)}<b>${E(CFG.maker(r))} ${E(r.part_number || r.name)}</b><br>${[words(r.kind), r.standard].filter(Boolean).map(E).join(" · ")}<br>outer ${n(r.outer_w_mm)}×${n(r.outer_h_mm || r.outer_w_mm)} · bore ${n(r.bore_mm)}${r.corner_hole_d_mm ? ` · holes Ø${n(r.corner_hole_d_mm)}${r.corner_hole_type && r.corner_hole_type !== "unknown" ? " " + E(words(r.corner_hole_type)) : ""}` : ""}<br>${E([r.alloy || "alloy not stated", r.temper].filter(Boolean).join(" "))}${r.moq ? " · minimum order " + n(r.moq) + " " + E(r.moq_unit || "") : ""}`,

@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-18 **Every library chart uses one marker grammar:** a dot when the record has a picture, a diamond when it has none yet; filled or hollow by the library's own completeness rule; a ring for linked parts. Never squares or triangles (owner). A Key button on the chart explains each part.
 - 2026-12-17 **The top bar is split: the site owns the far-left corner, each app owns the rest** (owner, on a call). One row, 52 px, the same type on every page and app; the site sets the bar's size and look, the app fills it; the gate's `bar` rule stops a page that drifts.
 - 2026-12-17 **Libraries has three groups:** Vendor lists (Manufacturing; Components, Systems), Product libraries (robot arms, then grippers and data collection devices) and Component libraries (actuators, motors, fans, extrusions, then gearboxes and linear transmissions). Replaces the 2026-12-15 two groups.
 - 2026-12-16 **Manufacturing opens on every kind of shop, with every filter group folded** (owner, replacing the open basic groups on this page).

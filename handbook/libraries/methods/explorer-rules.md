@@ -23,6 +23,16 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 9. **Performance.** Minified core data for first paint, detail after; table shows plotted points, paged.
 10. **Cost and sourceability** next to performance in every view.
 
+## Chart markers: one grammar (owner, 2026-12-18)
+
+Every library chart draws the same marker, so a reader learns it once. The shared viewer (`libraries/common/explorer/scatter.js`) owns it; a library page never sets its own shapes (`CFG.shape` is gone).
+
+- **Colour** is the grouping the reader picked ("Colour by").
+- **Shape:** a dot if the record has a picture, a diamond if not. "Has a picture" is `CFG.hasPic(r)` if the page sets it, else the gallery's `pic(r)`, else `r.images`.
+- **Fill:** filled or hollow by the page's own completeness rule (`CFG.hollow`), worded in `CFG.legend`.
+- **Ring:** the record has linked parts in other libraries. **Big dark edge:** hovered or opened.
+- The **Key** button on the chart lists all of it. A new mark means a new row in `keyHTML()`, never a note in the page.
+
 ## Check it worked
 
 Open the page cold: every value has a source on hover, no dead link in the nightly report, first paint under a few seconds.

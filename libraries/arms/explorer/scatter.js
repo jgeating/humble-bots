@@ -3,7 +3,7 @@
 // window.CFG = {data, rows, stamp(meta), fields: {key: [label, unit, get]}, presets: [[name, x, y, logx, logy]],
 // group: {get, label, colors: {value: css}, order: [values, best first]}, colorBy: [more groups the colour can switch to],
 // facet: {label, get} (a first-order filter shown above the rest, independent of the colour), hollow(r),
-// shape(r) -> circle|square|diamond|triangle, tip(r), detail(r), table: [keys], maker(r) if a maker goes by more than one name, sources(meta) only to replace the shared makers table,
+// hasPic(r) (optional: a record has a picture; else the gallery's pic(r), else r.images), tip(r), detail(r), table: [keys], maker(r) if a maker goes by more than one name, sources(meta) only to replace the shared makers table,
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
 // buy, shown first on every card, hover card, detail and table row, and a "How to buy" colour} and
@@ -26,6 +26,31 @@ function buyHTML(r) { // price, route and shop, first-order on every view
 const tipOf = (r) => buyHTML(r) + CFG.tip(r) + (window.linkedTip ? linkedTip(r.id) : "") + (r.checked === false ? `<div class="tv ckl"><i></i>Not checked yet</div>` : "");
 const det = (r) => { let d = CFG.detail(r); const ph = window.photosHTML ? photosHTML(r, "../") : ""; if (ph) { const p0 = typeof pic === "function" ? pic(r) : ""; d = ph + (p0 && d.startsWith(p0) ? d.slice(p0.length) : d); } const  b = buyHTML(r) + (window.linkedHTML ? linkedHTML(r.id) : "") + (window.progressHTML ? progressHTML(r) : ""), i = d.indexOf("</h2>"); return i < 0 ? b + d : d.slice(0, i + 5) + b + d.slice(i + 5); };
 const gv = (r) => String(G().get(r) ?? "unknown");
+const hasPic = (r) => CFG.hasPic ? !!CFG.hasPic(r) : CFG.gallery && CFG.gallery.pic ? !!CFG.gallery.pic(r) : Array.isArray(r.images) && r.images.length > 0;
+// the Key: a flyout on the chart that says what every part of a marker means (colour, shape, fill, ring, outline)
+function keyHTML() {
+  const ink = "var(--ink)", mk = (inner, w = 22) => `<svg viewBox="0 0 22 22" width="${w}" height="${w}" aria-hidden="true">${inner}</svg>`;
+  const dot = (o = "") => `<circle cx="11" cy="11" r="5.5" fill="${ink}" fill-opacity=".85" ${o}/>`, dia = (o = "") => `<path d="M11 4.5L17.5 11L11 17.5L4.5 11Z" fill="${ink}" fill-opacity=".85" ${o}/>`;
+  const cnt = {}; S.rows.forEach((r) => (cnt[gv(r)] = (cnt[gv(r)] || 0) + 1)); const ord = G().order || [], gs = Object.keys(cnt).sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99) || cnt[b] - cnt[a]);
+  const nPic = S.rows.filter(hasPic).length, ringed = window.linkedOf && S.rows.some((r) => linkedOf(r.id).length);
+  const row = (icon, t, d) => `<div class="kr"><span class="ki">${icon}</span><span><b>${t}</b><br>${d}</span></div>`;
+  return `<h4>Key</h4>
+    <div class="kr"><span class="ki"><i class="dot" style="background:${col(gs[0] || "")}"></i></span><span><b>Colour: ${esc(G().label)}</b><br>${gs.slice(0, 8).map((g) => `<span class="kc"><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span>`).join("")}${gs.length > 8 ? ` <span class="kc">+${gs.length - 8} more</span>` : ""}<br><small>Change it with “Colour by” in the left panel.</small></span></div>
+    ${row(mk(dot()), "Dot: has a picture", `${nPic.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} records have a photo or drawing.`)}
+    ${row(mk(dia()), "Diamond: no picture yet", "Photo or drawing still to find.")}
+    ${CFG.legend ? row(`<svg viewBox="0 0 34 22" width="34" height="22" aria-hidden="true"><circle cx="9" cy="11" r="5.5" fill="${ink}" fill-opacity=".85"/><circle cx="25" cy="11" r="5.5" fill="none" stroke="${ink}" stroke-width="1.8"/></svg>`, "Filled or hollow", esc(CFG.legend.replace(/^Filled = /, "Filled: ").replace(/ · hollow = /, ". Hollow: ").replace(/ Hollow = /, " Hollow: ").replace(/\.?$/, "."))) : ""}
+    ${ringed ? row(mk(dot() + `<circle cx="11" cy="11" r="9" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="1.2"/>`), "Ring: linked parts", "Has linked parts in other libraries; open it to follow them.") : ""}
+    ${row(mk(`<circle cx="11" cy="11" r="7" fill="${ink}" fill-opacity=".85" stroke="${ink}" stroke-width="2.5"/>`, 22), "Big dark-edged marker", "The record under the pointer, or the one you opened.")}`;
+}
+function keyBtn() {
+  const pl = document.querySelector(".plot"); if (!pl || pl.querySelector(".keyb")) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "keyb"; b.textContent = "Key"; b.setAttribute("aria-expanded", "false"); b.title = "What the markers mean";
+  const f = document.createElement("div"); f.className = "keyf"; f.hidden = true; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", "Marker key");
+  const set = (on) => { f.hidden = !on; b.setAttribute("aria-expanded", on); b.classList.toggle("on", on); if (on) f.innerHTML = keyHTML(); };
+  b.onclick = (e) => { e.stopPropagation(); set(f.hidden); }; f.onclick = (e) => e.stopPropagation();
+  document.addEventListener("click", () => set(false)); document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  pl.append(b, f);
+}
 function col(v) { // the grouping's own colour, else a fixed palette by frequency (rarest beyond nine: grey)
   const g = G(); if (g.colors && g.colors[v]) return g.colors[v];
   if (!g.pal) { const n = {}; S.rows.forEach((r) => { const k = String(g.get(r) ?? "unknown"); n[k] = (n[k] || 0) + 1; });
@@ -100,7 +125,9 @@ async function boot() {
   window.addEventListener("resize", draw);
   // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
   new ResizeObserver(() => { const c = $("cv"), h = c.parentElement.getBoundingClientRect(); if (h.height > 0 && Math.abs(h.height - parseFloat(c.style.height || 0)) > 1) requestAnimationFrame(draw); }).observe($("cv").parentElement); window.addEventListener("hashchange", route);
-  route();
+  route(); keyBtn();
+  // the dot/diamond choice needs the pictures index: draw again once it has loaded
+  if (CFG.gallery && CFG.gallery.wait && !CFG.gallery.wait()) { let n = 0; const t = setInterval(() => { if (CFG.gallery.wait() || ++n > 40) { clearInterval(t); draw(); } }, 150); }
   // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with their rings
   const go = () => { const id = window.linkedTarget && linkedTarget(), r = id && S.rows.find((x) => x.id === id); if (!id) return;
     if (!r) { history.replaceState(null, "", "#chart"); route(); return; } // gone from this library: open the chart as usual
@@ -162,8 +189,9 @@ function rail() {
     ${_sec("group", G().label, `<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
     ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
-    <p class="legend">${CFG.legend || ""}${window.linkedOf && S.rows.some((r) => linkedOf(r.id).length) ? " Ringed dot: has linked parts in other libraries." : ""}${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
+    <p class="legend"><button type="button" class="keylink" data-key>What do the markers mean?</button>${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
   const R = $("rail"), redo = () => { rail(); draw(); };
+  const kl = R.querySelector("[data-key]"); if (kl) kl.onclick = (e) => { e.stopPropagation(); const b = document.querySelector(".keyb"); b && b.click(); };
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
   $("ys").onchange = (e) => { S.y = e.target.value; draw(); }; $("xs").onchange = (e) => { S.x = e.target.value; draw(); };
@@ -210,10 +238,8 @@ function draw() {
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
   for (const p of S.pts) {
     const c = col(gv(p.r)), hol = CFG.hollow && CFG.hollow(p.r), sel = p.r === S.sel || p.r === S.hov;
-    const sh = CFG.shape ? CFG.shape(p.r) : "circle", z = sel ? 6.5 : 4.5; g.beginPath();
-    if (sh === "square") g.rect(p.x - z, p.y - z, 2 * z, 2 * z);
-    else if (sh === "diamond") { g.moveTo(p.x, p.y - z - 1); g.lineTo(p.x + z + 1, p.y); g.lineTo(p.x, p.y + z + 1); g.lineTo(p.x - z - 1, p.y); g.closePath(); }
-    else if (sh === "triangle") { g.moveTo(p.x, p.y - z - 1); g.lineTo(p.x + z + 1, p.y + z); g.lineTo(p.x - z - 1, p.y + z); g.closePath(); }
+    const z = sel ? 6.5 : 4.5; g.beginPath(); // the one marker grammar (owner 2026-12-18): a dot; a diamond when the record has no picture yet
+    if (!hasPic(p.r)) { g.moveTo(p.x, p.y - z - 1); g.lineTo(p.x + z + 1, p.y); g.lineTo(p.x, p.y + z + 1); g.lineTo(p.x - z - 1, p.y); g.closePath(); }
     else g.arc(p.x, p.y, z, 0, 7);
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
