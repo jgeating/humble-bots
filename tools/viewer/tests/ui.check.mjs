@@ -5,13 +5,26 @@
 //                and whose script adds a button to the first <header> it finds (as the lab's does)
 // Sketch mode is checked with the sketches server out of reach (Chrome may block a site from 127.0.0.1): it must still
 // open, show every tool on top of everything, fit the picture, and keep the ink (in the browser).
+//   live         --live URL: the real page (the owner's lab hub), through Cloudflare Access with a service token
+//                (CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET, or the macOS Keychain item "humblehustle-lab-access",
+//                accounts client-id and client-secret). Draws nothing there: the owner's sketches folder stays his.
+//                   npm run check -- --live URL      (the hub page's address is in the private repo)
 // Why: on 2026-12-18 sketch mode opened with its toolbar hidden, the picture tiny in a corner, two Reset view buttons,
 // and nothing saved on the lab, while every check run from 127.0.0.1 passed. These are those cases.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
+
+const LIVE = process.argv.includes('--live') ? process.argv[process.argv.indexOf('--live') + 1] : null;
+function accessHeaders() {
+  const kc = (a) => { try { return execFileSync('security', ['find-generic-password', '-s', 'humblehustle-lab-access', '-a', a, '-w'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+  const id = process.env.CF_ACCESS_CLIENT_ID || kc('client-id'), secret = process.env.CF_ACCESS_CLIENT_SECRET || kc('client-secret');
+  if (!id || !secret) { console.error('--live needs a Cloudflare Access service token: see tools/viewer/AGENTS.md, "Checking a change".'); process.exit(2); }
+  return { 'CF-Access-Client-Id': id, 'CF-Access-Client-Secret': secret };
+}
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.cvz': 'application/octet-stream', '.json': 'application/json', '.png': 'image/png' };
@@ -43,13 +56,19 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 
 async function viewerIn(page, framed) {
   if (!framed) return page;
-  const outer = page.frameLocator('iframe'), inner = outer.frameLocator('iframe');
-  await inner.locator('.cv').waitFor({ timeout: 20000 });
-  return page.frames().find((f) => f.url().includes('index.html?src='));
+  for (let t = 0; t < 120; t++) {                     // the viewer's frame, however deep: the page that runs cadview
+    for (const f of page.frames()) if (await f.evaluate(() => !!window.cadview).catch(() => false)) return f;
+    await page.waitForTimeout(250);
+  }
+  throw new Error('no viewer frame on ' + page.url());
 }
 
-async function run(name, size, url, framed) {
-  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1 });
+async function run(name, size, url, framed, live = null) {
+  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, ...(live ? { extraHTTPHeaders: live.headers } : {}) });
+  if (live) {                                          // as if the owner said yes to Chrome's "reach devices on your network?"
+    const cdp = await browser.newBrowserCDPSession();
+    await cdp.send('Browser.grantPermissions', { permissions: ['localNetworkAccess'], origin: new URL(url).origin, browserContextId: undefined }).catch((e) => console.log('note: could not pre-grant local network access:', e.message));
+  }
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
@@ -90,11 +109,13 @@ async function run(name, size, url, framed) {
     const covered = tools.filter((b) => { const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !b.contains(hit); }).map((b) => b.textContent || b.dataset.tip);
     return { store: s.state.store, top: s.checkOnTop(), nTools: tools.length, offscreen, covered, fill: Math.max(stage.width / board.width, stage.height / board.height), barTop: bar.top, chip: !document.querySelector('.cv-sk-local').hidden };
   });
-  check(sk.store === 'browser' && sk.chip, `${tag} sketch keeps to the browser when the server is out of reach, and says so`);
+  if (live) check(sk.store === live.expect, `${tag} sketches go to the ${live.expect === 'server' ? 'sketches server' : 'browser'} (got ${sk.store})`);
+  else check(sk.store === 'browser' && sk.chip, `${tag} sketch keeps to the browser when the server is out of reach, and says so`);
   check(sk.top && sk.covered.length === 0, `${tag} every sketch tool is on top (covered: ${sk.covered.join(', ') || 'none'})`);
   check(sk.nTools >= 20 && sk.offscreen.length === 0, `${tag} ${sk.nTools} sketch tools, all on screen (off: ${sk.offscreen.join(', ') || 'none'})`);
   check(sk.fill > 0.85, `${tag} the picture fills the board (${(sk.fill * 100).toFixed(0)} %)`);
 
+  if (live) { await f.evaluate(() => window.cadview.sketch.close()); check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`); return ctx.close(); }
   // a stroke is kept
   const board = f.locator('.cv-sk-board'), bb = await board.boundingBox();
   await page.mouse.move(bb.x + bb.width * 0.4, bb.y + bb.height * 0.4); await page.mouse.down();     // boundingBox is in page coordinates
@@ -108,11 +129,18 @@ async function run(name, size, url, framed) {
 }
 
 try {
+  if (LIVE) {
+    const up = await fetch('http://127.0.0.1:8779/api/ping').then((r) => r.ok).catch(() => false);
+    console.log(`live: ${LIVE}; sketches server on this computer ${up ? 'running' : 'not running'}`);
+    await run('live', { width: 2560, height: 1300 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
+    await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
+  } else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   await run('standalone', { width: 1280, height: 800 }, solo, false);
   await run('standalone', { width: 2560, height: 1300 }, solo, false);
   await run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true);
   await run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true);
+  }
 } finally { await browser.close(); server.close(); }
 console.log(fails.length ? `\n${fails.length} failed` : '\nall passed');
 process.exit(fails.length ? 1 : 0);

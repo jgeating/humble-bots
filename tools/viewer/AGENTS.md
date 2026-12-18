@@ -149,6 +149,15 @@ npm run check                     # the UI in real Chrome: framed, big screen, s
 python -m pytest tests            # or any Python with build123d
 ```
 
+**The live page.** `npm run check -- --live URL` (URL: the owner's hub page on the lab, from the private repo's lab notes) runs the same checks on the
+owner's real hub (behind Cloudflare Access), at 2560 and 1280 px, and checks that sketches reach the sketches server
+when it is running; it draws nothing there. It signs in with an Access service token kept in the macOS Keychain
+(item `humblehustle-lab-access`, accounts `client-id` and `client-secret`), or `CF_ACCESS_CLIENT_ID` /
+`CF_ACCESS_CLIENT_SECRET`. The owner makes the token once: Cloudflare Zero Trust, Access, Service credentials,
+Service Tokens, Create; then the lab's Access application gets a policy with action Service Auth that includes it;
+then on the Mac `security add-generic-password -U -s humblehustle-lab-access -a client-id -w` and the same with
+`-a client-secret` (each asks for the value, so it never passes through a chat).
+
 Then in a browser (`python -m http.server 8780 -d tools/viewer`): `index.html?src=examples/joint.cvz` and
 `examples/widget.html`, light and dark, a phone width; click faces and check the numbers against `examples/joint.py`;
 a section (Alt+Y) has its outline and edges; Snapshot; and `python -m cadview snap examples/joint.cvz out.png
