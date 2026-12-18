@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-47 drops · 10 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+49 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -11,13 +11,14 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | distributors | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | makers-tw-jp | searched | 14 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 4230 | 23 | 7058 | no |
-| makers-west | searched | 15 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 2615 | 26 | 6190 | yes |
 | makers-cn | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 737 | 7 | 1929 | no |
 | fans-pq-curves | searched | 11 | claude-subagent (claude-opus-5-5) | 2026-12-16 | 0 | 11 | 0 | no |
 | fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
+| pq-curve | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 76 | 1 | 0 | no |
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | zfill-pq-gdstime-ystech | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 6 | 2 | 0 | no |
 | zfill-pq-protechnic-evercool | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 114 | 2 | 0 | yes |
+| makers-west | searched | 16 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 2659 | 28 | 6190 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -35,7 +36,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | Noctua | 2026-12-15 | 1 | blocked | noctua.at | L1 via distributor and maker datasheets hosted by it | claude-subagent (claude-opus-5-5) |
 | Micronel AG | 2026-12-15 | 0 | partial | micronel.com | 55 records L1 minus noise for 41; 14 spec sheets with noise and vector P-Q | claude-subagent (claude-opus-5-5) |
 | Ningbo Wonsmart Motor Fan | 2026-12-15 | 0 | partial | wonsmart.com.cn, wonsmart.com | 44 blower records (L1 complete 24), 30 printed P-Q tables | claude-subagent (claude-opus-5-5) |
-| Pelonis Technologies | 2026-12-15 | 0 | partial | catalog.pelonistechnologies.com, pelonistechnologies.com | 1396 records incl. 251 crossflow | claude-subagent (claude-opus-5-5) |
+| Pelonis Technologies | 2026-12-15 | 1 | partial | catalog.pelonistechnologies.com | P-Q curves for 963 DC axial rows from the Intelligent Motion brochure | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) |
 | Shenzhen Gdstime Technology Co., Ltd. | 2026-12-15 | 0 | partial | gdstime.com | 1036 DC fan/blower rows with L1 from 60 raster tables | claude-subagent (claude-opus-5-5) |
 | Wakefield Thermal | 2026-12-15 | 0 | partial | wakefieldthermal.com | 37 DC blowers L1 complete | claude-subagent (claude-opus-5-5) |
 | Yen Sun Technology (Y.S. Tech) | 2026-12-15 | 0 | partial | ystechusa.com | 720 DC fans/blowers via the US arm | claude-subagent (claude-opus-5-5) |
@@ -56,6 +57,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 |---|---|---|---|
 | avc.co | Imperva/Incapsula bot challenge page (noindex, JS resource), no content to a scripted fetch | 2026-12-15 | 1 |
 | avcfan.com | site suspended page ('站点已暂停') | 2026-12-15 | 1 |
+| catalog.orientalmotor.com | catalog.orientalmotor.com: HTTP 429 on the 38th item page at 1 request/1.1 s; stopped for the run (only 37 pages and 1 chart image fetched) | 2026-12-17 | 1 |
 | catalog.pelonistechnologies.com | catalog.pelonistechnologies.com: not refetched (HTTP 429 earlier today; SEARCHED.md lists it blocked) | 2026-12-15 | 2 |
 | cdn-reichelt.de | and 17 more Noctua datasheets (NF-F12 industrialPPC, NF-P14s/P14r redux, NF-R8 redux, NF-S12A, NF-S12B redux): browser-check page after ~30  | 2026-12-15 | 1 |
 | datasheets.ibselectronics.com | HTTP 403 'Enable JavaScript and cookies' (bot wall) | 2026-12-15 | 1 |
@@ -120,39 +122,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-nmb-pq_20261215b**: 85 pages, 0 new records, saturated no. Fill: pq_curve for NMB fans traced from low-resolution raster charts (round-2 tracer), kept only when both ends match within 5 %: 174 of 421; 110 series PDFs missing locally (404 in round 1) or no chart. Today's builder does not merge pq_curve from a fill drop; see round-2 notes.
   Queries (1): vendor-files/minebeamitsumi: series PDFs (round 1), 290 px 'Characteristic Curves' pictures, upscaled 3x
 
-### makers-west (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_comair-rotron_20261215**: 560 pages, 407 new records, saturated yes. Comair Rotron (US) DC range: catalogue 2027 tables (axial, mixflow, EC, blowers, COTS) plus product-page-only variants; P-Q read from the catalogue's vector curves matched by letter and checked against the table ends. AC fans and impellers skipped.
-  Queries (2): Comair Rotron catalogue 2027 tables and vector P-Q charts · Comair Rotron product pages (sitemap)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_ebm-papst_20261215**: 407 pages, 685 new records, saturated yes. ebm-papst DC range (axial, diagonal, centrifugal/blowers, tangential; 25-250 mm) finished from the maker's catalogues and product search: 685 records, 597 with P-Q. Saturated for the maker's public site; Noctua in a separate drop.
-  Queries (3): ebm-papst product search (Solr) all products · ebm-papst DC axial + DC centrifugal catalogues 2025-08, every table and chart · ebm-papst web datasheets for product-search-only models
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_mechatronics_20261215**: 8 pages, 0 new records, saturated no. blocked; 0 records
-  Queries (1): Mechatronics sitemap
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_micronel_20261215**: 120 pages, 55 new records, saturated yes. Micronel AG (CH) public range finished: 55 base articles from the product finder (31 radial blowers, 8 tube fans counted axial, 16 flat fans); 46 nozzle/flange option articles skipped as same-performance options (named in notes of none; listed in the product overview). L1 complete except noise: noise and P-Q only for the 14 articles whose spec sheet is public via a distributor mirror; the rest is behind Micronel's registered-account wall.
-  Queries (3): Micronel product finder (sitemap) · Micronel product overview catalogue · Micronel spec sheets (distributor mirror)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_noctua_20261215**: 234 pages, 53 new records, saturated no. Noctua: 53 fans with L1 (size, voltage, airflow, noise) from reichelt's spec tables and Noctua's own datasheets; static pressure for 23; no P-Q curves (Noctua publishes none in its datasheets). Not saturated: maker site blocked, so models reichelt does not stock are missing.
-  Queries (3): noctua.at (blocked) · reichelt product sitemap, all Noctua articles · Noctua datasheets on cdn-reichelt.de
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_orion-fans_20261215**: 240 pages, 791 new records, saturated yes. Orion Fans (Knight Electronics, Dallas TX) DC range: 791 records (737 axial, 54 blowers/centrifugal) from the maker's series datasheets; option-variant pages (with PWM / tach / alarm suffixes, same numbers) not repeated; motorized impellers skipped. No P-Q (raster charts).
-  Queries (1): Orion Fans sitemap, all DC series pages and datasheets
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_pelonis-technologies_20261215**: 430 pages, 1396 new records, saturated no. Pelonis Technologies (Exton PA): 1396 records (1030 DC axial, 115 blowers, 251 DC and EC crossflow / tangential fans 98-485 mm long). DC axial voltage for listing-only rows read from the part number (rule checked against 68 item pages, 0 mismatches; flagged from_part_number:voltage_V). Crossflow size_mm = impeller length A, so lengths over 250 mm are filed as printed. Not saturated: item pages rate-limited.
-  Queries (1): Pelonis catalogue (all DC fan, blower and crossflow series listings)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_qualtek_20261215b**: 60 pages, 534 new records, saturated yes. Qualtek DC range finished from the maker's own product data: 1178 DC axial part numbers (25x25x10 to 172x150x51 mm, 5-48 V) collapse to 534 records with distinct numbers; part numbers that differ only by lead count, FG/RD/PWM option keep one record (the 2-wire part) and are listed in notes. Every record has L1. Qualtek lists no DC blowers on qualtekusa.com.
-  Queries (2): qualtekusa.com WooCommerce Store API, category dc_fans (154), all pages · qualtekusa.com series spec sheets (21)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_same-sky_20261215**: 6 pages, 2069 new records, saturated yes. Same Sky (formerly CUI Devices) current DC range finished: 1693 axial + 376 centrifugal blowers, L1 complete for all from the maker's own parametric table. No P-Q (raster charts).
-  Queries (1): Same Sky DC fan parametric table (all series)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_sepa-europe_20261215b**: 340 pages, 163 new records, saturated yes. SEPA Europe (Eschbach, DE) whole public DC range: 137 axial + 26 blowers, all L1 (size and depth from the product page, numbers from the datasheet). 88 of them carry ADDA part numbers (AD/AG/AS/AB) and are filed as reseller records with maker ADDA; the rest (MF, MFB, LF, PLB, HY, HYB, HFB, LY) are SEPA's own lines (seller_role maker). Noise is 'typical @1 m' per the product page. life_h = L10 at 40 C; MTTF in notes.
-  Queries (3): sepa-europe.com REST product list, categories Axiallüfter DC + Radiallüfter DC · sepa-europe.com per-product datasheets (163) · SEPA catalogue 2024 + News 2026
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_wakefield-thermal_20261215**: 15 pages, 37 new records, saturated no. Wakefield Thermal: 37 DC blowers (40-120 mm, 12 V) from the maker's DC Blowers datasheet via Farnell. DC axial and server fans not reached (maker site 418). Not saturated.
-  Queries (1): Wakefield Thermal DC blowers datasheet (distributor copy)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-ebm-papst-lwa_20261215b**: 2 pages, 0 new records, saturated no. Fill: noise_LwA_dB for ebm-papst fans at L0 for lack of noise. 109 from the catalogue tables (LwA at operating point 1 = free air, Bel(A) x10 -> dB), 19 from the product search record. 46 records (R1G/G1G/D1G centrifugal tables, 6312 TDH, W1G250HJ1402) publish no noise in any source read: left null. Named 'zfill' so it sorts after the drop it fills: the builder folds duplicates into the first drop seen (by path), and a fill seen first becomes the base record.
-  Queries (2): vendor-files/ebm-papst DC_axial_compact_fans_catalog.pdf and DC-centrifugal-fans-catalog.pdf (2025-08): every table page with a 'Sound power level' Bel(A) column · vendor-files/ebm-papst solr_products_start*.json (the maker's product search, saved round 1): SCHALLLEIST_BEL, SCHALLDRUCK
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-orion-fans-pq_20261215b**: 108 pages, 0 new records, saturated no. Fill: pq_curve for Orion fans traced from raster charts (round-2 tracer; several curves per chart, the one whose ends match the model's table row taken), kept only when both ends match within 5 %: 510 of 791. Units identified from the table ratio among CFM/m3/min x inH2O/mmH2O/Pa. Today's builder does not merge pq_curve from a fill drop; see round-2 notes.
-  Queries (1): vendor-files/orion-fans: 108 series datasheet PDFs (round 1), the raster P-Q chart on each page that names the model
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-pelonis-fix_20261215b**: 0 pages, 0 new records, saturated no. Correction fill for the Pelonis parser bugs found by the 2026-12-15 spot check: 31 EC crossflow '0~X A' currents (upper value, derived:current_A), 7 item-page records with airflow, pressure, noise and speed also filed 0, 14 'x oz' weights filed as x g (now x*0.02835 kg, converted_units + doubt flag). Each record carries 'supersedes' {field: the spot-check file} so the builder replaces the old value, and 'corrects' {field: old value} for the record.
-  Queries (1): claude_n_makers-west_pelonis-technologies_20261215 notes (page text transcribed in round 1) for the 41 ids in reviews/20261215_spotcheck_flags.json
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-same-sky-pq_20261215b**: 85 pages, 0 new records, saturated no. Fill: pq_curve for Same Sky fans from the raster P-Q charts (round-2 tracer, axes from the chart's own OCR'd tick labels, units from the PDF's axis titles), kept only when free-air and shut-off ends both match the table within 5 %. 1355 of 2069 kept; 320 no chart for that model in the series PDF, 382 ends off or not traced. Named zfill so it sorts after the drop it fills. NOTE: today's builder does not merge pq_curve from a fill drop (records.merge lists only numeric/text fields); see round-2 notes.
-  Queries (1): vendor-files/same-sky: 85 series datasheet PDFs (fetched today), PERFORMANCE CURVES pages, one raster chart per model
-
 ### makers-cn (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_gdstime_20261215b**: 341 pages, 1036 new records, saturated no. GDSTIME (Shenzhen) DC range from its raster data-sheet tables: 60 model tables, 1036 rows (one record per voltage x speed row). Read by OCR and checked by eye on 3 tables (all numbers matched; OCR drops a few current cells, filed null). Rated voltage taken from the operating-voltage range of each block. Size and depth from the model code (flag derived:size_mm). Not saturated: 28 product pages carry no table (server, RGB, EC, some blowers).
@@ -192,6 +161,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-delta-pq_20261215b**: 0 pages, 0 new records, saturated no. Delta P-Q curves traced from chart images; only curves passing the 5% free-air end gate
   Queries (1): delta catalogue P-Q charts (raster trace)
 
+### pq-curve (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_pq-curve_20261217**: 76 pages, 0 new records, saturated no. Pelonis brochure: 963 of 1392 Pelonis rows filled, 429 rows without a curve within the gate (blowers, crossflow, micro fans and series not in the brochure).
+  Queries (1): Pelonis Intelligent Motion DC axial brochure P-Q charts (vector, pq_fill --catalog)
+
 ### zfill-l0 (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_zfill-l0_20261215**: 36 pages, 0 new records, saturated no. Fill of L0 fans: 63 of 96 records get their missing field (Orion 12 frame, NMB 9 frame, Oriental Motor 12 frame, ebm-papst 8 frame + 1 voltage, Comair Rotron 6 voltage, Wonsmart 15 frame (2 with noise, 1 more noise)). Not published: Xinruilian 15 airflow, YS Tech 10 noise (only '<17'), Nidec 3 noise, Wonsmart 2 noise. Left: Wonsmart 3 frame sizes (drawing images on a CDN that refuses scripts).
@@ -206,4 +180,39 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-pq-protechnic-evercool_20261216**: 114 pages, 0 new records, saturated yes. Protechnic Electric prints no P-Q chart anywhere on its public site (product pages hold a photo and an outline drawing; no catalogue PDF; sitemap lists no download page): 0 of 1,033 fillable. Evercool: 55 more P-Q curves, all on the grey (M or H) speed line that the colour tracer could not separate from the grid.
   Queries (2): protechnic.com.tw size pages (46), images viewed · evercool.com.tw P-Q chart images re-traced
+
+### makers-west (searched)
+
+- **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_l0-noise-frame_20261217**: 44 pages, 0 new records, saturated no. Fill of size_mm / size_h_mm / depth_mm for Pelonis blowers at L0 for lack of frame size; no new records.
+  Queries (2): Pelonis blower series header dimensions · Pelonis mini blower datasheets
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_comair-rotron_20261215**: 560 pages, 407 new records, saturated yes. Comair Rotron (US) DC range: catalogue 2027 tables (axial, mixflow, EC, blowers, COTS) plus product-page-only variants; P-Q read from the catalogue's vector curves matched by letter and checked against the table ends. AC fans and impellers skipped.
+  Queries (2): Comair Rotron catalogue 2027 tables and vector P-Q charts · Comair Rotron product pages (sitemap)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_ebm-papst_20261215**: 407 pages, 685 new records, saturated yes. ebm-papst DC range (axial, diagonal, centrifugal/blowers, tangential; 25-250 mm) finished from the maker's catalogues and product search: 685 records, 597 with P-Q. Saturated for the maker's public site; Noctua in a separate drop.
+  Queries (3): ebm-papst product search (Solr) all products · ebm-papst DC axial + DC centrifugal catalogues 2025-08, every table and chart · ebm-papst web datasheets for product-search-only models
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_mechatronics_20261215**: 8 pages, 0 new records, saturated no. blocked; 0 records
+  Queries (1): Mechatronics sitemap
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_micronel_20261215**: 120 pages, 55 new records, saturated yes. Micronel AG (CH) public range finished: 55 base articles from the product finder (31 radial blowers, 8 tube fans counted axial, 16 flat fans); 46 nozzle/flange option articles skipped as same-performance options (named in notes of none; listed in the product overview). L1 complete except noise: noise and P-Q only for the 14 articles whose spec sheet is public via a distributor mirror; the rest is behind Micronel's registered-account wall.
+  Queries (3): Micronel product finder (sitemap) · Micronel product overview catalogue · Micronel spec sheets (distributor mirror)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_noctua_20261215**: 234 pages, 53 new records, saturated no. Noctua: 53 fans with L1 (size, voltage, airflow, noise) from reichelt's spec tables and Noctua's own datasheets; static pressure for 23; no P-Q curves (Noctua publishes none in its datasheets). Not saturated: maker site blocked, so models reichelt does not stock are missing.
+  Queries (3): noctua.at (blocked) · reichelt product sitemap, all Noctua articles · Noctua datasheets on cdn-reichelt.de
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_orion-fans_20261215**: 240 pages, 791 new records, saturated yes. Orion Fans (Knight Electronics, Dallas TX) DC range: 791 records (737 axial, 54 blowers/centrifugal) from the maker's series datasheets; option-variant pages (with PWM / tach / alarm suffixes, same numbers) not repeated; motorized impellers skipped. No P-Q (raster charts).
+  Queries (1): Orion Fans sitemap, all DC series pages and datasheets
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_pelonis-technologies_20261215**: 430 pages, 1396 new records, saturated no. Pelonis Technologies (Exton PA): 1396 records (1030 DC axial, 115 blowers, 251 DC and EC crossflow / tangential fans 98-485 mm long). DC axial voltage for listing-only rows read from the part number (rule checked against 68 item pages, 0 mismatches; flagged from_part_number:voltage_V). Crossflow size_mm = impeller length A, so lengths over 250 mm are filed as printed. Not saturated: item pages rate-limited.
+  Queries (1): Pelonis catalogue (all DC fan, blower and crossflow series listings)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_qualtek_20261215b**: 60 pages, 534 new records, saturated yes. Qualtek DC range finished from the maker's own product data: 1178 DC axial part numbers (25x25x10 to 172x150x51 mm, 5-48 V) collapse to 534 records with distinct numbers; part numbers that differ only by lead count, FG/RD/PWM option keep one record (the 2-wire part) and are listed in notes. Every record has L1. Qualtek lists no DC blowers on qualtekusa.com.
+  Queries (2): qualtekusa.com WooCommerce Store API, category dc_fans (154), all pages · qualtekusa.com series spec sheets (21)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_same-sky_20261215**: 6 pages, 2069 new records, saturated yes. Same Sky (formerly CUI Devices) current DC range finished: 1693 axial + 376 centrifugal blowers, L1 complete for all from the maker's own parametric table. No P-Q (raster charts).
+  Queries (1): Same Sky DC fan parametric table (all series)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_sepa-europe_20261215b**: 340 pages, 163 new records, saturated yes. SEPA Europe (Eschbach, DE) whole public DC range: 137 axial + 26 blowers, all L1 (size and depth from the product page, numbers from the datasheet). 88 of them carry ADDA part numbers (AD/AG/AS/AB) and are filed as reseller records with maker ADDA; the rest (MF, MFB, LF, PLB, HY, HYB, HFB, LY) are SEPA's own lines (seller_role maker). Noise is 'typical @1 m' per the product page. life_h = L10 at 40 C; MTTF in notes.
+  Queries (3): sepa-europe.com REST product list, categories Axiallüfter DC + Radiallüfter DC · sepa-europe.com per-product datasheets (163) · SEPA catalogue 2024 + News 2026
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_wakefield-thermal_20261215**: 15 pages, 37 new records, saturated no. Wakefield Thermal: 37 DC blowers (40-120 mm, 12 V) from the maker's DC Blowers datasheet via Farnell. DC axial and server fans not reached (maker site 418). Not saturated.
+  Queries (1): Wakefield Thermal DC blowers datasheet (distributor copy)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-ebm-papst-lwa_20261215b**: 2 pages, 0 new records, saturated no. Fill: noise_LwA_dB for ebm-papst fans at L0 for lack of noise. 109 from the catalogue tables (LwA at operating point 1 = free air, Bel(A) x10 -> dB), 19 from the product search record. 46 records (R1G/G1G/D1G centrifugal tables, 6312 TDH, W1G250HJ1402) publish no noise in any source read: left null. Named 'zfill' so it sorts after the drop it fills: the builder folds duplicates into the first drop seen (by path), and a fill seen first becomes the base record.
+  Queries (2): vendor-files/ebm-papst DC_axial_compact_fans_catalog.pdf and DC-centrifugal-fans-catalog.pdf (2025-08): every table page with a 'Sound power level' Bel(A) column · vendor-files/ebm-papst solr_products_start*.json (the maker's product search, saved round 1): SCHALLLEIST_BEL, SCHALLDRUCK
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-orion-fans-pq_20261215b**: 108 pages, 0 new records, saturated no. Fill: pq_curve for Orion fans traced from raster charts (round-2 tracer; several curves per chart, the one whose ends match the model's table row taken), kept only when both ends match within 5 %: 510 of 791. Units identified from the table ratio among CFM/m3/min x inH2O/mmH2O/Pa. Today's builder does not merge pq_curve from a fill drop; see round-2 notes.
+  Queries (1): vendor-files/orion-fans: 108 series datasheet PDFs (round 1), the raster P-Q chart on each page that names the model
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-pelonis-fix_20261215b**: 0 pages, 0 new records, saturated no. Correction fill for the Pelonis parser bugs found by the 2026-12-15 spot check: 31 EC crossflow '0~X A' currents (upper value, derived:current_A), 7 item-page records with airflow, pressure, noise and speed also filed 0, 14 'x oz' weights filed as x g (now x*0.02835 kg, converted_units + doubt flag). Each record carries 'supersedes' {field: the spot-check file} so the builder replaces the old value, and 'corrects' {field: old value} for the record.
+  Queries (1): claude_n_makers-west_pelonis-technologies_20261215 notes (page text transcribed in round 1) for the 41 ids in reviews/20261215_spotcheck_flags.json
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_zfill-same-sky-pq_20261215b**: 85 pages, 0 new records, saturated no. Fill: pq_curve for Same Sky fans from the raster P-Q charts (round-2 tracer, axes from the chart's own OCR'd tick labels, units from the PDF's axis titles), kept only when free-air and shut-off ends both match the table within 5 %. 1355 of 2069 kept; 320 no chart for that model in the series PDF, 382 ends off or not traced. Named zfill so it sorts after the drop it fills. NOTE: today's builder does not merge pq_curve from a fill drop (records.merge lists only numeric/text fields); see round-2 notes.
+  Queries (1): vendor-files/same-sky: 85 series datasheet PDFs (fetched today), PERFORMANCE CURVES pages, one raster chart per model
 
