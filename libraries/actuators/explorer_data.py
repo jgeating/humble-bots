@@ -5,6 +5,9 @@
     explorer/actuators_detail/NNN.json the detail keys of SHARD records each, {"recs": [{...}, ...], "twins": {id: [...]}},
                                        fetched when a record's detail panel opens (record i is recs[i % SHARD] of shard i // SHARD)
     explorer/actuators_more.json       meta.drops and the de-duplicated lineage links, fetched by the Sources tab
+    explorer/meta.json                 the meta alone, plus detail_motors
+    explorer/motors.json               every motor without the MOTOR_DETAIL keys (a list)
+    explorer/motors_detail/NNN.json    the motors' detail keys, SHARD records each, by position as above
 
 data/actuators.json stays the full truth; no value is changed here, keys are only moved or (UNUSED) left out.
 """
@@ -17,6 +20,10 @@ DETAIL = ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos")
 UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg",)
+# motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
+# detail shards when a record opens, so it no longer parses the actuator file up front
+MOTOR_DETAIL = ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
+                "buy_note", "topology_full", "status", "lead_time")
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
 
@@ -48,6 +55,7 @@ def write(explorer, meta, acts):
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
     _dump({"meta": m, "actuators": slim}, os.path.join(explorer, "actuators.json"))
+    _dump(m, os.path.join(explorer, "meta.json"))  # the same meta, alone: pages that do not need the actuators read this
     d = os.path.join(explorer, "actuators_detail")
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
@@ -58,3 +66,20 @@ def write(explorer, meta, acts):
               os.path.join(d, f"{s:03d}.json"))
     _dump({"drops": meta.get("drops") or [], "lineage_links": lineage_links(acts)},
           os.path.join(explorer, "actuators_more.json"))
+
+
+def write_motors(explorer, meta_path, motors):
+    """explorer/motors.json (chart and card fields, a list) + explorer/motors_detail/NNN.json (MOTOR_DETAIL keys of SHARD
+    records each, by position, {"recs": [...]}); meta.json gains "detail_motors": {dir, shard, n}."""
+    slim = [{k: v for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED} for r in motors]
+    _dump(slim, os.path.join(explorer, "motors.json"))
+    d = os.path.join(explorer, "motors_detail")
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    n = (len(motors) + SHARD - 1) // SHARD
+    for s in range(n):
+        _dump({"recs": [{k: r[k] for k in MOTOR_DETAIL if k in r} for r in motors[s * SHARD:(s + 1) * SHARD]]},
+              os.path.join(d, f"{s:03d}.json"))
+    meta = json.load(open(meta_path, encoding="utf-8"))
+    meta["detail_motors"] = {"dir": "motors_detail", "shard": SHARD, "n": n}
+    _dump(meta, meta_path)
