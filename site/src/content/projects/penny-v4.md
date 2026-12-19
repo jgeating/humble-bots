@@ -11,7 +11,7 @@ status: "agentically authored overview - placeholder until human authoring"
 
 ## Zero belts: eight direct-drive frameless motors
 
-After retiring the [2024 twisted-belt prototype](/projects/penny/v4-twisted-belt/), Penny v4 removed every belt, pulley, and gearbox from the drivetrain (first public ride video coming soon). Each corner pairs two CubeMars RO-100 frameless torque motors with mjbots moteus N1 CAN-FD servo controllers:
+After retiring the [2024 twisted-belt prototype](/projects/penny/v4-twisted-belt/), Penny v4 removed every belt, pulley, and gearbox from the drivetrain. Each corner pairs two CubeMars RO-100 frameless torque motors with mjbots moteus N1 CAN-FD servo controllers:
 
 - **Direct-drive steering:** The upper motor turns the module turret directly around a hollow center bore carrying power and CAN across a slip ring.
 - **Direct-drive wheel hub:** The lower motor sits directly inside a 156 mm (6 in) Hoyt St pneumatic tire, combining zero-lash torque delivery with pneumatic tire compliance so all four wheels stay planted over floor seams.
