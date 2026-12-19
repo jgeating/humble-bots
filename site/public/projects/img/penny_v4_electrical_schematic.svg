@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="Penny v4 whole-system electrical schematic">
+  <defs>
+    <style>
+      .bg { fill: #f8faf9; }
+      .box { fill: #ffffff; stroke: #cbd5d1; stroke-width: 1.5; rx: 10; }
+      .box-pwr { fill: #fff5f4; stroke: #d9483b; stroke-width: 2; rx: 10; }
+      .box-ctrl { fill: #eef8f7; stroke: #0e7c74; stroke-width: 2; rx: 10; }
+      .box-sens { fill: #fffaf0; stroke: #c97a16; stroke-width: 1.75; rx: 10; }
+      .box-safe { fill: #f0f6ff; stroke: #2563eb; stroke-width: 1.75; rx: 10; }
+      .t-h { font: 700 14px system-ui, -apple-system, sans-serif; fill: #121816; }
+      .t-s { font: 500 11.5px system-ui, -apple-system, sans-serif; fill: #4b5753; }
+      .t-b { font: 700 11px system-ui, -apple-system, sans-serif; }
+      .w-pwr { stroke: #d9483b; stroke-width: 3; fill: none; }
+      .w-can1 { stroke: #0e7c74; stroke-width: 2.4; fill: none; }
+      .w-can2 { stroke: #1a9c92; stroke-width: 2.4; stroke-dasharray: 7 4; fill: none; }
+      .w-ana { stroke: #c97a16; stroke-width: 2; fill: none; }
+      .w-sig { stroke: #2563eb; stroke-width: 2; fill: none; }
+      .node { fill: #ffffff; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="680" rx="12" />
+
+  <!-- Title -->
+  <text x="24" y="34" style="font:700 18px system-ui,sans-serif;fill:#121816">Penny v4 — Whole-System Electrical Schematic</text>
+  <text x="24" y="54" class="t-s">48 V direct-drive traction bus · Dual 1 Mbps CAN-FD motor buses · 8× footpad load cells · Dual-path safety stop</text>
+
+  <!-- Legend -->
+  <g transform="translate(565, 22)">
+    <line x1="0" y1="8" x2="22" y2="8" class="w-pwr" /><text x="27" y="12" class="t-s">48 V Power</text>
+    <line x1="102" y1="8" x2="124" y2="8" class="w-can1" /><text x="129" y="12" class="t-s">CAN1 Back</text>
+    <line x1="202" y1="8" x2="224" y2="8" class="w-can2" /><text x="229" y="12" class="t-s">CAN2 Front</text>
+    <line x1="306" y1="8" x2="328" y2="8" class="w-ana" /><text x="333" y="12" class="t-s">Analog</text>
+    <line x1="384" y1="8" x2="406" y2="8" class="w-sig" /><text x="411" y="12" class="t-s">RC / Safety</text>
+  </g>
+
+  <!-- 12S Battery -->
+  <rect x="24" y="84" width="210" height="92" class="box-pwr" />
+  <text x="38" y="108" class="t-h">12S Li-ion Battery Pack</text>
+  <text x="38" y="128" class="t-s">44.4 V nom (36.0–50.4 V)</text>
+  <text x="38" y="146" class="t-s">XT90 main discharge · ~70 A peak</text>
+  <text x="38" y="164" class="t-s">Central bay beneath truss</text>
+
+  <!-- Precharge / Disconnect / PMB1 -->
+  <rect x="278" y="84" width="286" height="92" class="box-pwr" />
+  <text x="292" y="108" class="t-h">Power Stage (Precharge / PMB1)</text>
+  <text x="292" y="128" class="t-s">Now: Rotary disconnect + 20 A / 2 Ω precharge</text>
+  <text x="292" y="146" class="t-s">Upgrade (PMB1): Analog hot-swap FETs +</text>
+  <text x="292" y="164" class="t-s">54 V regen brake clamp + &lt;70 ms RC kill</text>
+
+  <!-- Battery -> Power Stage -->
+  <line x1="234" y1="130" x2="278" y2="130" class="w-pwr" />
+  <text x="242" y="122" class="t-b" fill="#d9483b">XT90</text>
+
+  <!-- 48V Traction Bus Rail -->
+  <path d="M 564 114 L 1076 114" class="w-pwr" />
+  <text x="580" y="106" class="t-b" fill="#d9483b">48 V TRACTION BUS (8× XT60 · 54 V ABS MAX)</text>
+  <!-- Drop lines to 4 corners -->
+  <line x1="650" y1="114" x2="650" y2="160" class="w-pwr" />
+  <line x1="890" y1="114" x2="890" y2="160" class="w-pwr" />
+  <line x1="650" y1="114" x2="650" y2="416" class="w-pwr" stroke-opacity="0.35" />
+  <line x1="890" y1="114" x2="890" y2="416" class="w-pwr" stroke-opacity="0.35" />
+
+  <!-- Always-on XT30 feed to RCB3-CR -->
+  <path d="M 380 176 L 380 236" class="w-pwr" />
+  <text x="388" y="212" class="t-b" fill="#d9483b">48 V XT30 (3 A fuse, always-on)</text>
+
+  <!-- RCB3-CR Control Board -->
+  <rect x="248" y="236" width="316" height="236" class="box-ctrl" />
+  <text x="264" y="262" class="t-h">RCB3-CR Control Board (4-Layer)</text>
+  <text x="264" y="282" class="t-s">MCU: STM32H723ZGT6 (550 MHz · 1 kHz loop)</text>
+  <text x="264" y="302" class="t-s">Power: F101 3 A → LM5013 (5 V) → AP63203 (3.3 V)</text>
+  <text x="264" y="320" class="t-s">Precision ADC VREF: LP5907 2.50 V (U104)</text>
+  <text x="264" y="344" class="t-s">CAN-FD: 3× TCAN1044AV (CAN1 / CAN2 / CAN3)</text>
+  <text x="264" y="364" class="t-s">Analog: 8× TI INA122P (Gain 430.5 → 16-bit ADC)</text>
+  <text x="264" y="384" class="t-s">IMU: LSM6DSV16X (SPI4) · Logger: microSD 4-bit</text>
+  <text x="264" y="404" class="t-s">Radio: ESP32-C6-MINI-1 (Wi-Fi UDP telemetry)</text>
+  <text x="264" y="424" class="t-s">Debug: USB-C DFU + STDC14 SWD header</text>
+  <text x="264" y="452" class="t-b" fill="#0e7c74">115 × 108 mm · Face-up serviceable tray</text>
+
+  <!-- RC / Safety Left Column -->
+  <rect x="24" y="236" width="184" height="96" class="box-safe" />
+  <text x="38" y="260" class="t-h">FrSky RC Receiver</text>
+  <text x="38" y="280" class="t-s">SBUS (100 kbaud inv.)</text>
+  <text x="38" y="298" class="t-s">Arm / Mode / Trim → J701</text>
+  <text x="38" y="316" class="t-s">PWM Kill → PMB1 (&lt;70 ms)</text>
+  <line x1="208" y1="284" x2="248" y2="284" class="w-sig" />
+  <path d="M 116 236 L 116 196 L 320 196 L 320 176" class="w-sig" />
+
+  <rect x="24" y="352" width="184" height="82" class="box-safe" />
+  <text x="38" y="376" class="t-h">E-STOP Safety Loop</text>
+  <text x="38" y="396" class="t-s">Wireless + tethered NC</text>
+  <text x="38" y="414" class="t-s">RUN interlock → J702</text>
+  <line x1="208" y1="392" x2="248" y2="392" class="w-sig" />
+
+  <!-- Wi-Fi Telemetry Host -->
+  <rect x="24" y="456" width="184" height="72" class="box-safe" />
+  <text x="38" y="480" class="t-h">Telemetry &amp; Logging</text>
+  <text x="38" y="500" class="t-s">50–200 Hz UDP over Wi-Fi</text>
+  <text x="38" y="516" class="t-s">ESP32-C6 → Laptop / Web</text>
+  <path d="M 208 492 L 230 492 L 230 412 L 248 412" class="w-sig" stroke-dasharray="5 3" />
+
+  <!-- 8x Load Cells Bottom -->
+  <rect x="24" y="556" width="248" height="96" class="box-sens" />
+  <text x="38" y="580" class="t-h">Left Footplate (4× Load Cells)</text>
+  <text x="38" y="600" class="t-s">LC0–LC3 · 5-pin JST-GH shielded</text>
+  <text x="38" y="618" class="t-s">3× TAS606 + 1× RB-Phi-121 (350 Ω)</text>
+  <text x="38" y="636" class="t-s">2.5 V excitation · 4-wire bridge</text>
+
+  <rect x="296" y="556" width="268" height="96" class="box-sens" />
+  <text x="310" y="580" class="t-h">Right Footplate (4× Load Cells)</text>
+  <text x="310" y="600" class="t-s">LC4–LC7 · 5-pin JST-GH shielded</text>
+  <text x="310" y="618" class="t-s">3× TAS606 + 1× RB-Phi-121 (350 Ω)</text>
+  <text x="310" y="636" class="t-s">Center-of-pressure &amp; yaw twist</text>
+
+  <!-- Load cell wires to RCB3 -->
+  <path d="M 148 556 L 148 536 L 340 536 L 340 472" class="w-ana" />
+  <path d="M 430 556 L 430 472" class="w-ana" />
+  <text x="352" y="528" class="t-b" fill="#c97a16">8× Shielded Bridges → J410–J480</text>
+
+  <!-- FRONT CORNERS (CAN2) -->
+  <rect x="616" y="160" width="218" height="196" class="box" />
+  <text x="630" y="184" class="t-h">Front Right Corner</text>
+  <text x="630" y="204" class="t-s">Steer: RO-100 + moteus N1 (ID 10)</text>
+  <rect x="630" y="218" width="190" height="32" rx="6" fill="#eef1f0" stroke="#9aa5a0" />
+  <text x="642" y="238" class="t-b" fill="#121816">6-Wire 10 A Hollow Slip Ring</text>
+  <text x="630" y="272" class="t-s">Drive: RO-100 + moteus N1 (ID 20)</text>
+  <text x="630" y="292" class="t-s">156 mm pneumatic wheel hub</text>
+  <text x="630" y="316" class="t-s">AS5048A absolute steer encoder</text>
+  <text x="630" y="340" class="t-b" fill="#1a9c92">Bus: CAN2 (Front · 1 Mbps)</text>
+
+  <rect x="858" y="160" width="236" height="196" class="box" />
+  <text x="872" y="184" class="t-h">Front Left Corner</text>
+  <text x="872" y="204" class="t-s">Steer: RO-100 + moteus N1 (ID 13)</text>
+  <rect x="872" y="218" width="208" height="32" rx="6" fill="#eef1f0" stroke="#9aa5a0" />
+  <text x="884" y="238" class="t-b" fill="#121816">6-Wire 10 A Hollow Slip Ring</text>
+  <text x="872" y="272" class="t-s">Drive: RO-100 + moteus N1 (ID 23)</text>
+  <text x="872" y="292" class="t-s">156 mm pneumatic wheel hub</text>
+  <text x="872" y="316" class="t-s">AS5048A absolute steer encoder</text>
+  <text x="872" y="340" class="t-b" fill="#1a9c92">Bus: CAN2 (120 Ω end term)</text>
+
+  <!-- BACK CORNERS (CAN1) -->
+  <rect x="616" y="416" width="218" height="196" class="box" />
+  <text x="630" y="440" class="t-h">Back Right Corner</text>
+  <text x="630" y="460" class="t-s">Steer: RO-100 + moteus N1 (ID 11)</text>
+  <rect x="630" y="474" width="190" height="32" rx="6" fill="#eef1f0" stroke="#9aa5a0" />
+  <text x="642" y="494" class="t-b" fill="#121816">6-Wire 10 A Hollow Slip Ring</text>
+  <text x="630" y="528" class="t-s">Drive: RO-100 + moteus N1 (ID 21)</text>
+  <text x="630" y="548" class="t-s">156 mm pneumatic wheel hub</text>
+  <text x="630" y="572" class="t-s">AS5048A absolute steer encoder</text>
+  <text x="630" y="596" class="t-b" fill="#0e7c74">Bus: CAN1 (Back · 1 Mbps)</text>
+
+  <rect x="858" y="416" width="236" height="196" class="box" />
+  <text x="872" y="440" class="t-h">Back Left Corner</text>
+  <text x="872" y="460" class="t-s">Steer: RO-100 + moteus N1 (ID 12)</text>
+  <rect x="872" y="474" width="208" height="32" rx="6" fill="#eef1f0" stroke="#9aa5a0" />
+  <text x="884" y="494" class="t-b" fill="#121816">6-Wire 10 A Hollow Slip Ring</text>
+  <text x="872" y="528" class="t-s">Drive: RO-100 + moteus N1 (ID 22)</text>
+  <text x="872" y="548" class="t-s">156 mm pneumatic wheel hub</text>
+  <text x="872" y="572" class="t-s">AS5048A absolute steer encoder</text>
+  <text x="872" y="596" class="t-b" fill="#0e7c74">Bus: CAN1 (120 Ω end term)</text>
+
+  <!-- CAN2 (Front) routing -->
+  <path d="M 564 316 L 602 316 L 602 260 L 616 260" class="w-can2" />
+  <line x1="834" y1="260" x2="858" y2="260" class="w-can2" />
+  <text x="568" y="308" class="t-b" fill="#1a9c92">CAN2</text>
+
+  <!-- CAN1 (Back) routing -->
+  <path d="M 564 366 L 602 366 L 602 516 L 616 516" class="w-can1" />
+  <line x1="834" y1="516" x2="858" y2="516" class="w-can1" />
+  <text x="568" y="358" class="t-b" fill="#0e7c74">CAN1</text>
+
+  <!-- Footer note -->
+  <text x="616" y="640" class="t-s">Each corner passes 48 V drive power and CAN-FD across a</text>
+  <text x="616" y="656" class="t-s">6-wire 10 A hollow-bore slip ring into the rotating wheel hub.</text>
+</svg>

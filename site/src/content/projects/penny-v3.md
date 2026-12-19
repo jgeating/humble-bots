@@ -40,10 +40,35 @@ To move beyond handheld RC sticks, Penny v3 added dual force-sensing footpads (i
 
 *Progression recap from 2015 to 2023 ending with hands-free weight-shift riding on Penny v3 ([watch on YouTube ↗](https://www.youtube.com/watch?v=rDSnNYSkQrA)).*
 
+## Interactive 3D CAD: 2021 gimbal footpad & load frame
+
+Explore the machined load frame and gimbal footpad concept from Penny v3's 2021 upgrade — orbit, toggle individual parts, or slice cross-sections right in the browser:
+
+<div class="hh-3d-box" id="v3-3d-box" style="border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin:1rem 0">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)"><strong style="color:var(--ink)">Penny v3 — Gimbal Load Frame & Footpad (139 kB)</strong><br />Orbit, hide/show parts, or slice cross-sections in the browser.</p>
+    <button type="button" id="v3-3d-btn" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer">Load 3D CAD</button>
+  </div>
+</div>
+<script>
+(function() {
+  const b = document.getElementById('v3-3d-btn');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    if (!document.querySelector('script[src="/cadview/cadview.js"]')) {
+      const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.appendChild(s);
+    }
+    document.getElementById('v3-3d-box').innerHTML = '<cad-view src="/projects/cad/penny-v3-gimbal.cvz" ui="full" style="display:block;width:100%;height:460px"></cad-view>';
+  });
+})();
+</script>
+
+*Interactive 3D CAD of the Penny v3 gimbal load frame and footpad assembly (click to load; toggle parts or slice sections from the toolbar).*
+
 ## Why v3 forced a clean-sheet v4 redesign
 
 Penny v3 proved four-wheel weight-shift riding worked, but years of upgrades exposed three limits that couldn't be fixed incrementally:
 
 1. **Steering belts and encoder headaches.** Timing-belt steering stacks and eccentric idlers added compliance around steering zero, while getting AS5048 magnetic encoders to behave reliably across VESC firmware revisions was a constant fight.
 2. **Rigid four-point contact on uneven floors.** With four hard polyurethane hub sleeves and no suspension, slight floor crowns unloaded one corner, breaking traction and disturbing yaw.
-3. **Point-to-point harness density.** Eight VESC controllers, custom slip rings, load-cell amplifiers, and a ribbon-wired perfboard controller packed the central bay so tightly that chasing one intermittent wire meant hours of teardown — motivating both the [2024 twisted-belt experiment](/projects/penny/v4-twisted-belt/) and [today's direct-drive Penny v4](/projects/penny/).
+3. **Point-to-point harness density.** Eight VESC controllers, custom slip rings, stacked Arduino Due / RobotShop load-cell shields (see the full [Penny PCBA generations breakdown](/projects/penny/pcbas/)), and a ribbon-wired controller packed the central bay so tightly that chasing one intermittent wire meant hours of teardown — motivating both the [2024 twisted-belt experiment](/projects/penny/v4-twisted-belt/) and [today's direct-drive Penny v4](/projects/penny/).

@@ -21,6 +21,27 @@ Before committing to direct-drive frameless rings, the first v4 design (Nov 2023
 
 *May 2024 CAD layout showing four corner clamshell modules with all eight 6374 outrunner cans mounted stationary beneath the frame.*
 
+<div class="hh-3d-box" id="tb-3d-box" style="border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin:1rem 0">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)"><strong style="color:var(--ink)">Penny v4 (Twisted Belt) — Swerve Module Assembly (644 kB)</strong><br />Orbit, hide/show housings and brackets, or slice cross-sections in the browser.</p>
+    <button type="button" id="tb-3d-btn" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer">Load 3D CAD</button>
+  </div>
+</div>
+<script>
+(function() {
+  const b = document.getElementById('tb-3d-btn');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    if (!document.querySelector('script[src="/cadview/cadview.js"]')) {
+      const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.appendChild(s);
+    }
+    document.getElementById('tb-3d-box').innerHTML = '<cad-view src="/projects/cad/penny-v4-twisted-belt.cvz" ui="full" style="display:block;width:100%;height:460px"></cad-view>';
+  });
+})();
+</script>
+
+*Interactive 3D CAD of the July 2024 twisted-belt swerve module assembly — click to load, orbit, and toggle individual housings and brackets.*
+
 ## Inside the twisted-belt module
 
 Opening the top clamshell of the 3D-printed prototype exposes how two independent belt stages shared one concentric axis:

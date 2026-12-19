@@ -30,7 +30,7 @@ Each corner used a chassis-mounted yaw motor driving a vertical steering shaft v
 | **Kinematics** | 3-wheel independent swerve (6 actuators total: 3 steer, 3 drive) |
 | **Mass & Rating** | ~40 kg (88 lb) curb mass; 136 kg (300 lb) deck load rating |
 | **Pass-through** | 4-circuit slip rings (48 V, GND, CANH, CANL) for unlimited yaw |
-| **Control** | Position-controlled yaw with motion profiling; velocity-controlled VESC drive |
+| **Control** | Position-controlled yaw with motion profiling; velocity-controlled VESC drive; [Gen 1 Arduino Due shield](/projects/penny/pcbas/) |
 
 ## The wheel compound trials
 

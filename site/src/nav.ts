@@ -54,7 +54,8 @@ const ALL: Section[] = [
         { slug: 'v4-twisted-belt', title: 'v4 (twisted belt)', md: 'penny-v4-twisted-belt' },
         { slug: 'v3', title: 'v3', md: 'penny-v3' },
         { slug: 'v2', title: 'v2', md: 'penny-v2' },
-        { slug: 'v1', title: 'v1', md: 'penny-v1' } ] },
+        { slug: 'v1', title: 'v1', md: 'penny-v1' },
+        { slug: 'pcbas', title: 'PCBAs', md: 'penny-pcbas' } ] },
       { slug: 'knob', title: 'Knob', blurb: 'A viscous-damped rotary dimmer for a wooden lamp.', tabs: [
         { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
