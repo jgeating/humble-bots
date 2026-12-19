@@ -2,7 +2,7 @@
 title: How the arm came together
 ---
 
-*A short picture story of the design so far. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-16.*
+*A short picture story of the design so far, oldest first. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-18.*
 
 ## 1. Pick the motors first
 
@@ -253,3 +253,85 @@ The upper arm and forearm are plain round tubes, Josh's choice. The question now
 The newest idea is a barrel nut: a small metal cylinder with a threaded hole, pushed through the tube wall. A screw running along the tube pulls the tube tight onto a plate on the motor. The fabric cover hides the small hole.
 
 Next: choose a tube joint, then move on to the wrist and the covers.
+
+## 17. A bake-off: five designs, made blind
+
+*2026-12-17*
+
+![The five entries. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.](./img/14-bakeoff.jpg)
+
+*The five entries. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.*
+
+Josh wrote one brief: tie rods to hold the tubes, few unique parts, parts a small 3-axis mill can make, quiet fans for the elbow and wrist, and a nicer lower elbow. Five AI entries asked him two rounds of questions, then each designed the same section of the arm alone, without seeing the others.
+
+His answers changed the brief in useful ways: the elbow must bend a full 180°, the wrist offset stays small, and parts that don't carry load can be printed.
+
+Each AI worked without knowing which entry was whose, and Josh judged them blind too. Then he dropped the blindfold so he could form real opinions about each model. He hasn't picked a direction yet.
+
+## 18. Bake-off 2: the whole arm, redrawn
+
+*2026-12-17*
+
+![Each AI's tie-rod version. In the 3-D model tab, versions 22 to 25 are the tie-rod arms and 26 to 29 the extrusion arms, in the same order (A to D), so you can flip between them.](./img/15-bakeoff2.jpg)
+
+*Each AI's tie-rod version. In the 3-D model tab, versions 22 to 25 are the tie-rod arms and 26 to 29 the extrusion arms, in the same order (A to D), so you can flip between them.*
+
+That evening Josh wrote a bigger brief: redesign the whole arm from scratch. Each joint sits off to the side of the tube like a knuckle, rods run down every tube to the motor bolts, the fans sit on soft sheet mounts so they stay quiet, and as a side quest, try aluminium extrusion for the tubes.
+
+Four AIs took it on: Gemini 4 Carbon, GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2. Each drew the whole arm twice, once with tie rods and once with extrusions. This time everyone knew who made what.
+
+Josh hasn't scored them or picked a direction yet.
+
+## 19. Start over at the shoulder
+
+*2026-12-18*
+
+![The first try: one knuckle part used twice, a base collar made from two of its caps, and a fan on the side.](./img/16-k1-shoulder.jpg)
+
+*The first try: one knuckle part used twice, a base collar made from two of its caps, and a fan on the side.*
+
+Josh took the best idea from the second bake-off, a joint that sits beside the tube like a knuckle, and asked for just the first three joints, with a fan built into the side.
+
+The design agent made one knuckle part that serves twice, and a base collar made from two of its caps. It fit and moved, but it was mostly a thin plate standing on edge.
+
+The next morning Josh asked for a much stiffer shape for its weight: a wide stance, ribs that do real work, and deep sections.
+
+## 20. Five shapes, none right
+
+*2026-12-18*
+
+![Five shapes for the same part, each with its weight and stiffness written underneath, for Josh to rate.](./img/17-k2-five-shapes.jpg)
+
+*Five shapes for the same part, each with its weight and stiffness written underneath, for Josh to rate.*
+
+The agent drew five shapes for the same part and printed how stiff each one is.
+
+Josh didn't like any of them. The part has to be cut from the direction its bolts go in, from two sides only, with a flat face where the next motor bolts on, tapering down from there.
+
+Lesson: choose the cutting direction before drawing anything. All five had been cut the wrong way. That rule now opens a shared guide that every design agent uses for brackets.
+
+## 21. Cut from two sides, then ribs from a sketch
+
+*2026-12-18*
+
+![Left: the two-sided part with one round outline. Right: after Josh's sketch, with diagonal ribs and a lighter floor.](./img/18-k3-before-after.jpg)
+
+*Left: the two-sided part with one round outline. Right: after Josh's sketch, with diagonal ribs and a lighter floor.*
+
+The new part is cut from two sides. Its clamp bolts hide in a groove around the motor. A quick hand check showed that two small bolts couldn't hold the motor's torque, so they became two bigger M5 bolts plus a key. A reviewer that had never seen the design found 20 making problems, such as walls a few hundredths of a millimetre thick, and 11 were fixed.
+
+Josh wanted nothing sticking out: from outside it should read as clean rounds. Then he drew diagonal ribs over a picture of it to make it less boxy.
+
+The agents built his three diagonal options and tested each one in a detailed computer stress run on the workstation. The version with all three is about 10% lighter than the boxy one, and a little stiffer.
+
+## 22. The whole arm, rebuilt around the knuckle
+
+*2026-12-18*
+
+![All seven joints with the new knuckle parts and two 500 mm tubes. It can be posed joint by joint in the hub's 3-D tab (version 37).](./img/19-full-arm-k3.jpg)
+
+*All seven joints with the new knuckle parts and two 500 mm tubes. It can be posed joint by joint in the hub's 3-D tab (version 37).*
+
+With the shoulder settled for now, the agent rebuilt the whole arm around the same family of knuckle parts. The second shoulder joint reuses the first one's parts unchanged. The joints step sideways and back so the forearm and wrist stay over the base, and the elbow folds a full 180°.
+
+The same day, Josh handed the design lead role from Claude to Gemini, with every note and lesson passed along.

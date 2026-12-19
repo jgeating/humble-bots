@@ -7,8 +7,9 @@ Story tab). The owner released it for the public site on 2026-12-17. Run this fr
 
     python3 projects/robot-arm/sync_story.py
 
-Public rules applied here: the owner's own words are paraphrased, never quoted (QUOTES below; the run stops
-on a quote it has no paraphrase for), and the text is checked for private names before anything is written.
+The hub's Story tab and this page are one story (owner, 2026-12-18): same words, pictures and order. The hub
+story is written public-ready (the owner paraphrased, never quoted); this only drops the {J:}/{A:} colour marks,
+and stops on an owner quote or a private name rather than changing any text.
 """
 import json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -22,22 +23,13 @@ HUB = 'projects/robot-arm/hub/'  # read as pushed (origin/main), never from a wo
 def pushed(path):
     subprocess.run(['git', '-C', str(GEATS), 'fetch', '-q', 'origin', 'main'], check=True)
     return subprocess.run(['git', '-C', str(GEATS), 'show', f'origin/main:{HUB}{path}'], check=True, capture_output=True).stdout
-# the owner's quoted words in the story -> how the public page says them
-QUOTES = {
-    'Josh called it "a terrible wart".': 'Josh found it ugly.',
-    'Josh: "No extra bearings. We\'re risking it."': 'Josh decided against an extra bearing and accepted the risk.',
-    'Josh: "The sharp bend is cringe."': "Josh didn't like the sharp bend.",
-    'Josh wants the fans "whisper quiet".': 'Josh wants the fans close to silent.',
-}
 PRIVATE = re.compile(r'\bA0\b|AFM|ENC0|CYC0|geats|/Users/|P620|lab\.humblehustle|100\.79\.|tailscale', re.I)
 
 
 def text(p):
-    for q, said in QUOTES.items():
-        p = p.replace(q, said)
     p = re.sub(r'\{[AJ]:(.*?)\}', r'\1', p)  # who said what is already in each sentence
     if re.search(r'Josh[^.]*"', p):
-        sys.exit(f'a quote of the owner with no paraphrase in QUOTES: {p[:120]}')
+        sys.exit(f'the hub story quotes the owner; paraphrase it there first (the two stories are one): {p[:120]}')
     return p
 
 
@@ -45,7 +37,7 @@ def main():
     st = json.loads(pushed('story.json'))
     chapters = st['chapters']
     last = max(c['d'] for c in chapters)
-    intro = text(st['intro']).replace(', oldest first', '').replace(' New steps are added at the bottom.', '')  # about the hub, not the arm
+    intro = text(st['intro'])
     out = ['---', f"title: {st['title']}", '---', '',
            f"*{intro} Last step added {last}.*", '']
     img = HERE / 'img'
