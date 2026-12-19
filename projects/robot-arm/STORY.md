@@ -300,9 +300,9 @@ The next morning Josh asked for a much stiffer shape for its weight: a wide stan
 
 *2026-12-18*
 
-![Five shapes for the same part, A to E, each scored for weight and stiffness for Josh to rate.](./img/17-k2-five-shapes.jpg)
+![Five shapes for the same part, A to E, for Josh to rate.](./img/17-k2-five-shapes.jpg)
 
-*Five shapes for the same part, A to E, each scored for weight and stiffness for Josh to rate.*
+*Five shapes for the same part, A to E, for Josh to rate.*
 
 The agent drew five shapes for the same part and printed how stiff each one is.
 
