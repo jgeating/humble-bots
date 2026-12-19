@@ -49,9 +49,14 @@ const ALL: Section[] = [
   {
     slug: 'projects', title: 'Projects', icon: 'projects', blurb: 'Hardware in progress.',
     pages: [
-      { slug: 'penny', title: 'Penny', blurb: 'A rideable swerve-drive robot.', tabs: [
-        { slug: '', title: 'Overview', md: 'penny' } ] },
-      { slug: 'knob', title: 'Knob', blurb: 'Coming soon.', tabs: [] },
+      { slug: 'penny', title: 'Penny', blurb: 'A rideable swerve-drive robot across four generations.', tabs: [
+        { slug: '', title: 'v4', md: 'penny-v4' },
+        { slug: 'v4-twisted-belt', title: 'v4 (twisted belt)', md: 'penny-v4-twisted-belt' },
+        { slug: 'v3', title: 'v3', md: 'penny-v3' },
+        { slug: 'v2', title: 'v2', md: 'penny-v2' },
+        { slug: 'v1', title: 'v1', md: 'penny-v1' } ] },
+      { slug: 'knob', title: 'Knob', blurb: 'A viscous-damped rotary dimmer for a wooden lamp.', tabs: [
+        { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
         { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' } ] },
     ],
@@ -65,7 +70,7 @@ const ALL: Section[] = [
 // Any other page keeps its name in the sidebar but shows only a placeholder, and none of its files
 // are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
 // 2026-12-17: the owner released the robot arm's picture story under Projects.
-export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/robot-arm']);
+export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/penny', 'projects/knob', 'projects/robot-arm']);
 const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
 const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
 
