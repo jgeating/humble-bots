@@ -258,9 +258,9 @@ Next: choose a tube joint, then move on to the wrist and the covers.
 
 *2026-12-17*
 
-![The five entries. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.](./img/14-bakeoff.jpg)
+![One render of each entry. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.](./img/14-bakeoff.jpg)
 
-*The five entries. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.*
+*One render of each entry. A: Claude Opus 5.5 in Antigravity. B: Claude Fable 5.2 in Claude Code. C: Claude Opus 5.5 in Claude Code. D: Gemini 4 Carbon in Antigravity. E: GPT-6.3 Astra in Codex.*
 
 Josh wrote one brief: tie rods to hold the tubes, few unique parts, parts a small 3-axis mill can make, quiet fans for the elbow and wrist, and a nicer lower elbow. Five AI entries asked him two rounds of questions, then each designed the same section of the arm alone, without seeing the others.
 
@@ -272,9 +272,9 @@ Each AI worked without knowing which entry was whose, and Josh judged them blind
 
 *2026-12-17*
 
-![Each AI's tie-rod version. In the 3-D model tab, versions 22 to 25 are the tie-rod arms and 26 to 29 the extrusion arms, in the same order (A to D), so you can flip between them.](./img/15-bakeoff2.jpg)
+![Each AI's tie-rod version. A: Gemini 4 Carbon. B: GPT-6.3 Astra. C: Claude Opus 5.5. D: Claude Fable 5.2.](./img/15-bakeoff2.jpg)
 
-*Each AI's tie-rod version. In the 3-D model tab, versions 22 to 25 are the tie-rod arms and 26 to 29 the extrusion arms, in the same order (A to D), so you can flip between them.*
+*Each AI's tie-rod version. A: Gemini 4 Carbon. B: GPT-6.3 Astra. C: Claude Opus 5.5. D: Claude Fable 5.2.*
 
 That evening Josh wrote a bigger brief: redesign the whole arm from scratch. Each joint sits off to the side of the tube like a knuckle, rods run down every tube to the motor bolts, the fans sit on soft sheet mounts so they stay quiet, and as a side quest, try aluminium extrusion for the tubes.
 
@@ -300,23 +300,23 @@ The next morning Josh asked for a much stiffer shape for its weight: a wide stan
 
 *2026-12-18*
 
-![Five shapes for the same part, each with its weight and stiffness written underneath, for Josh to rate.](./img/17-k2-five-shapes.jpg)
+![Five shapes for the same part, A to E, each scored for weight and stiffness for Josh to rate.](./img/17-k2-five-shapes.jpg)
 
-*Five shapes for the same part, each with its weight and stiffness written underneath, for Josh to rate.*
+*Five shapes for the same part, A to E, each scored for weight and stiffness for Josh to rate.*
 
 The agent drew five shapes for the same part and printed how stiff each one is.
 
 Josh didn't like any of them. The part has to be cut from the direction its bolts go in, from two sides only, with a flat face where the next motor bolts on, tapering down from there.
 
-Lesson: choose the cutting direction before drawing anything. All five had been cut the wrong way. That rule now opens a shared guide that every design agent uses for brackets.
+Lesson: choose the cutting direction before drawing anything. All five had been cut the wrong way.
 
 ## 21. Cut from two sides, then ribs from a sketch
 
 *2026-12-18*
 
-![Left: the two-sided part with one round outline. Right: after Josh's sketch, with diagonal ribs and a lighter floor.](./img/18-k3-before-after.jpg)
+![Before: the two-sided part with one round outline. After: Josh's diagonal ribs and a lighter floor.](./img/18-k3-before-after.jpg)
 
-*Left: the two-sided part with one round outline. Right: after Josh's sketch, with diagonal ribs and a lighter floor.*
+*Before: the two-sided part with one round outline. After: Josh's diagonal ribs and a lighter floor.*
 
 The new part is cut from two sides. Its clamp bolts hide in a groove around the motor. A quick hand check showed that two small bolts couldn't hold the motor's torque, so they became two bigger M5 bolts plus a key. A reviewer that had never seen the design found 20 making problems, such as walls a few hundredths of a millimetre thick, and 11 were fixed.
 
@@ -328,10 +328,8 @@ The agents built his three diagonal options and tested each one in a detailed co
 
 *2026-12-18*
 
-![All seven joints with the new knuckle parts and two 500 mm tubes. It can be posed joint by joint in the hub's 3-D tab (version 37).](./img/19-full-arm-k3.jpg)
+![All seven joints with the new knuckle parts and two 500 mm tubes.](./img/19-full-arm-k3.jpg)
 
-*All seven joints with the new knuckle parts and two 500 mm tubes. It can be posed joint by joint in the hub's 3-D tab (version 37).*
+*All seven joints with the new knuckle parts and two 500 mm tubes.*
 
 With the shoulder settled for now, the agent rebuilt the whole arm around the same family of knuckle parts. The second shoulder joint reuses the first one's parts unchanged. The joints step sideways and back so the forearm and wrist stay over the base, and the elbow folds a full 180°.
-
-The same day, Josh handed the design lead role from Claude to Gemini, with every note and lesson passed along.
